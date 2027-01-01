@@ -2602,8 +2602,8 @@ struct ActiveEffect {
 
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
-    void* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
-    void* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
+    ActiveEffectList* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
+    ActiveEffectList* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
     ActiveEffect* peffectToTransfer = *reinterpret_cast<ActiveEffect**>(arspEffect);
     if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
         peffectToTransfer->uiFlags &= 0xbfffffffU;
@@ -11259,26 +11259,22 @@ struct KeywordDispelFunctor {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordForm* self, KeywordDispelFunctor* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
-                void* p = arFunc->spThisEffect;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
-                    arFunc->pCurrentKeyword = item;
-                    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
-                    void** vtbl = *reinterpret_cast<void***>(q);
-                    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
-                    if (r != nullptr) {
-                        ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                        BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
-                        --*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                    }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
+            void* p = arFunc->spThisEffect;
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
+                arFunc->pCurrentKeyword = item;
+                void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
+                void** vtbl = *reinterpret_cast<void***>(q);
+                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
+                if (r != nullptr) {
+                    ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
+                    BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
+                    --*(reinterpret_cast<uint8_t*>(r) + 0x18);
                 }
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
 
     void** vtbl = *reinterpret_cast<void***>(self);
@@ -12101,7 +12097,7 @@ public:
     virtual void IsCausingHealthDamage(); virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame();
     virtual void LoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare();
     virtual void HandleEvent(); virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath();
-    virtual bool CheckSlot20();         // 0xa0
+    virtual bool GetAllowMultipleCastingSourceStacking();         // 0xa0
 
     bool IsCaster(const Actor* caster) const;
     EffectSetting* QEffectSetting() const;
@@ -12160,7 +12156,7 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
     ActiveEffect* effect = arspEffect.get();
     if (effect && !effect->IsFlag18() && effect->pSpell == rData->pSpell)
     {
-        if (arspEffect->CheckSlot20())
+        if (arspEffect->GetAllowMultipleCastingSourceStacking())
         {
             if (rData->eCastingSource != arspEffect->eCastingSource || rData->pSource != arspEffect->pSource)
                 return BSContainer::Continue;
@@ -12944,7 +12940,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12953,7 +12949,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicT
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget
 
@@ -13074,10 +13070,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicTarget {
 extern float fHk2BSScaleSC_MagicTarget;
 extern float fBS2HkScaleSC_MagicTarget;
 
-float init_bhkConvert_fBS2HkScaleSC_MagicTarget()
+void init_bhkConvert_fBS2HkScaleSC_MagicTarget()
 {
     fBS2HkScaleSC_MagicTarget = 1.0f / fHk2BSScaleSC_MagicTarget;
-    return 1.0f / fHk2BSScaleSC_MagicTarget;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicTarget
 

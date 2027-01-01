@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "types/NiRTTI.h"
 #include "NiPoint3.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd7ea0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:62
 namespace ns_NiVectorExtraData_CopyMembers {
@@ -25,10 +26,7 @@ struct NiVectorExtraData
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int m_afVector[4]; // +0x18
 };
 
 void NiExtraData_CopyMembers();
@@ -36,11 +34,11 @@ void NiExtraData_CopyMembers();
 void NiVectorExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	pDest->u18 = u18;
-	pDest->u1c = u1c;
-	pDest->u20 = u20;
+	pDest->m_afVector[0] = u18;
+	pDest->m_afVector[1] = u1c;
+	pDest->m_afVector[2] = u20;
 	unsigned int u242 = u24;
-	pDest->u24 = u242;
+	pDest->m_afVector[3] = u242;
 }
 }   // namespace ns_NiVectorExtraData_CopyMembers
 
@@ -54,7 +52,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
+    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
@@ -67,7 +65,7 @@ public:
     void ReadBytes(void* buffer, uint32_t size)
     {
         NiBinaryStream* in = m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->Read(buffer, size);
+        in->m_uiAbsoluteCurrentPos += in->DoRead(buffer, size);
     }
 
     uint8_t                unk000[0x398];
@@ -150,7 +148,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiVectorExtraData@@); the fields this function streams

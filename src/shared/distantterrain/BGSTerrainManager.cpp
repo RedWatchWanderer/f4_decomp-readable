@@ -494,7 +494,7 @@ uint64_t BGSTerrainManager_SetupActiveCullState(uint64_t);
 extern uint64_t BGSTerrainManager_pActiveManager;
 extern uint8_t BGSTerrainManager_bUpgradeLODTextures;
 
-uint64_t BGSTerrainManager_Show()
+void BGSTerrainManager_Show()
 {
     BGSTerrainChunk_AttachWater(1);
     const uint64_t callResult2 = BSDistantObjectInstanceRenderer_QInstance();
@@ -502,11 +502,10 @@ uint64_t BGSTerrainManager_Show()
     const uint64_t value4 = BGSTerrainManager_pActiveManager;
     if (value4 == 0) {
         BGSTerrainManager_bUpgradeLODTextures = 1;
-        return callResult2;
+        return;
     }
-    const uint64_t callResult3 = BGSTerrainManager_SetupActiveCullState(value4);
+    BGSTerrainManager_SetupActiveCullState(value4);
     BGSTerrainManager_bUpgradeLODTextures = 1;
-    return callResult3;
 }
 }   // namespace ns_BGSTerrainManager_Show
 
@@ -922,7 +921,7 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 
 // @f4 0x1407c2d50  shared/distantterrain/BGSTerrainManager.cpp:915
-uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
+void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3a);
     if (value1 != 0) {
@@ -931,7 +930,7 @@ uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
         *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
         *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-        return static_cast<uint32_t>(value4);
+        return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x35);
     *reinterpret_cast<uint32_t*>(self + 0x30) = value2;
@@ -942,7 +941,6 @@ uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
     const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
     *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
     *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
-    return static_cast<uint32_t>(value8);
 }
 
 // @f4 0x1407c2d80  shared/distantterrain/BGSTerrainManager.cpp:925
@@ -1591,7 +1589,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
-uint64_t BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
+void BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
 {
     BGSTerrainNode_Update(reinterpret_cast<uint64_t>(apNode), aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
@@ -1600,9 +1598,8 @@ uint64_t BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint
     reinterpret_cast<DispatchInterface_4f*>(value5)->FlushReleases();
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     reinterpret_cast<DispatchInterface_5c*>(value8)->FlushReleases();
-    const uint64_t callResult5 = BGSTerrainManager_SetupActiveCullState(self);
+    BGSTerrainManager_SetupActiveCullState(self);
     apNode->uiNodeState = (apNode->uiNodeState & 0xffffefffu);
-    return callResult5;
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate
 
@@ -1614,15 +1611,15 @@ uint64_t TES_InitDistantTextureBlending(uint64_t);
 extern uint8_t BGSTerrainManager_bLoadScreen;
 extern uint64_t tes;
 
-uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell)
+void BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell)
 {
     const uint8_t value1 = BGSTerrainManager_bLoadScreen;
     if (value1 != 0) {
-        return apCurrentCell;
+        return;
     }
     BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, 0xe2);
     const uint64_t value3 = tes;
-    return TES_InitDistantTextureBlending(value3);
+    TES_InitDistantTextureBlending(value3);
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate_CellGridShift
 
@@ -2276,7 +2273,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2285,7 +2282,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager
 
@@ -2329,8 +2326,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BG
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainManager
 
@@ -2397,8 +2394,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainMana
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager
 
@@ -2406,8 +2403,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager(voi
 extern uint8_t atexit_BGSTerrainManager_spLODLandRoot;
 void* atexit_atonexit(void*);
 
-void* init_BGSTerrainManager_spLODLandRoot(void) {
-    return atexit_atonexit(&atexit_BGSTerrainManager_spLODLandRoot);
+void init_BGSTerrainManager_spLODLandRoot(void) {
+    atexit_atonexit(&atexit_BGSTerrainManager_spLODLandRoot);
 }
 
 // @f4 0x142a67470  shared/distantterrain/BGSTerrainManager.cpp:67
@@ -2434,8 +2431,8 @@ namespace ns_init_BGSTerrainManager_spLODObjectRoot {
 extern uint8_t atexit_BGSTerrainManager_spLODObjectRoot;
 void* atexit_atonexit(void*);
 
-void* init_BGSTerrainManager_spLODObjectRoot(void) {
-    return atexit_atonexit(&atexit_BGSTerrainManager_spLODObjectRoot);
+void init_BGSTerrainManager_spLODObjectRoot(void) {
+    atexit_atonexit(&atexit_BGSTerrainManager_spLODObjectRoot);
 }
 }   // namespace ns_init_BGSTerrainManager_spLODObjectRoot
 
@@ -2462,8 +2459,8 @@ void init_BGSTerrainManager_spLODObjectRootPerLevel()
 extern uint8_t atexit_BGSTerrainManager_spLODRoot;
 void* atexit_atonexit(void*);
 
-void* init_BGSTerrainManager_spLODRoot(void) {
-    return atexit_atonexit(&atexit_BGSTerrainManager_spLODRoot);
+void init_BGSTerrainManager_spLODRoot(void) {
+    atexit_atonexit(&atexit_BGSTerrainManager_spLODRoot);
 }
 
 // @f4 0x142a674f0  shared/distantterrain/BGSTerrainManager.cpp:61
@@ -2471,8 +2468,8 @@ namespace ns_init_BGSTerrainManager_spTreeNode {
 extern uint8_t atexit_BGSTerrainManager_spTreeNode;
 void* atexit_atonexit(void*);
 
-void* init_BGSTerrainManager_spTreeNode(void) {
-    return atexit_atonexit(&atexit_BGSTerrainManager_spTreeNode);
+void init_BGSTerrainManager_spTreeNode(void) {
+    atexit_atonexit(&atexit_BGSTerrainManager_spTreeNode);
 }
 }   // namespace ns_init_BGSTerrainManager_spTreeNode
 
@@ -2481,8 +2478,8 @@ namespace ns_init_BGSTerrainManager_spWaterNode {
 extern uint8_t atexit_BGSTerrainManager_spWaterNode;
 void* atexit_atonexit(void*);
 
-void* init_BGSTerrainManager_spWaterNode(void) {
-    return atexit_atonexit(&atexit_BGSTerrainManager_spWaterNode);
+void init_BGSTerrainManager_spWaterNode(void) {
+    atexit_atonexit(&atexit_BGSTerrainManager_spWaterNode);
 }
 }   // namespace ns_init_BGSTerrainManager_spWaterNode
 

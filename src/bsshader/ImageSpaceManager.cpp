@@ -451,10 +451,9 @@ void ResetOwner::ImageSpaceManager_ReloadShaders() {
 // @f4 0x1427da0a0  bsshader/ImageSpaceManager.cpp:956
 uint64_t ImageSpaceManager_RenderEffectRange(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
+void ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
 {
-    const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
-    return callResult1;
+    ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
 }
 
 // @f4 0x1427da0d0  bsshader/ImageSpaceManager.cpp:1093
@@ -724,7 +723,7 @@ uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 extern unsigned char ImageSpaceManager_kBaseDataLock[];
 
-uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
+void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
@@ -735,7 +734,8 @@ uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
         const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
         *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value6;
         self->UseBokehDepthOfField = false;
-        return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+        BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+        return;
     }
     const ImageSpaceBaseData* value4 = self->pBaseData;
     const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value4));
@@ -743,7 +743,7 @@ uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
     const uint32_t value7 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
     *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value7;
     self->UseBokehDepthOfField = false;
-    return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+    BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
 }
 
 // @f4 0x1427dac60  bsshader/ImageSpaceManager.cpp:1453
@@ -973,10 +973,10 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
 void* ImageSpaceEffectRadialBlur_GetBoundParams(void* a, void* b, void* scratch);
 
 // Calls ImageSpaceEffectRadialBlur_GetBoundParams with a scratch value in the third argument's slot.
-void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* aWorldBound, void* aCenter)
+void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* aWorldBound, void* aCenter)
 {
     char scratch;
-    return ImageSpaceEffectRadialBlur_GetBoundParams(aWorldBound, aCenter, &scratch);
+    ImageSpaceEffectRadialBlur_GetBoundParams(aWorldBound, aCenter, &scratch);
 }
 
 // @f4 0x1427db1b0  bsshader/ImageSpaceManager.cpp:693

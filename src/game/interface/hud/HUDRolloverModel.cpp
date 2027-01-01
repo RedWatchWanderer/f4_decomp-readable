@@ -335,8 +335,8 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
-    unsigned char handled = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, MultiActivateManager::BTN_A);
-    if (handled == 0)
+    bool handled = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, MultiActivateManager::BTN_A);
+    if (!handled)
     {
         if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
         {
@@ -14269,7 +14269,7 @@ struct Source
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;                      // 0x08
 };
 
@@ -14300,7 +14300,7 @@ static inline void Release(Resolved* p)
 {
     NiRefObject* r = &p->owner;
     if (((_InterlockedExchangeAdd((long*)&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-        r->Destroy();
+        r->DeleteThis();
 }
 
 Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)

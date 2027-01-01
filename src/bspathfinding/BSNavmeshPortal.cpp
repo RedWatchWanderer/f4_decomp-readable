@@ -22,13 +22,13 @@ struct BSPathingStreamWrite {
     virtual void WriteUInt8(uint8_t value);
     virtual void Unused9();
     virtual void Unused10();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 // Writes the record's 32-bit id, 16-bit index and byte (offsets 0, 4 and 6) to the stream.
 void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& arStream)
 {
-    arStream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
+    arStream.DoWriteNumericID(*reinterpret_cast<const uint32_t*>(record));
     arStream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
     arStream.WriteUInt8(*(record + 6));
 }
@@ -95,17 +95,17 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
+void BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
 {
     reinterpret_cast<DispatchInterface_19*>(arStream)->DoReadNumericID(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->GetStaticDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult3) < 0x80)) {
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream);
-        return reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
+        reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
+        return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x6) = 3;
-    return callResult3;
 }
 
 // @f4 0x142510020  bspathfinding/BSNavmeshPortal.cpp:73

@@ -255,7 +255,7 @@ protected:
 // src: PC_PDB_2019 0x140f44870
 void PlayerControls::HandleMovementInput()
 {
-    int uiNewMoveMode = 0;
+    unsigned int uiNewMoveMode = 0;
     if (Data.bAutoMove)
         Data.MoveInputVec.y = 1.0f;
 
@@ -2631,7 +2631,7 @@ namespace ns_ToggleRunHandler_HandleEvent {
 struct PlayerControlsData { char pad00[0x45]; bool bRunning; };   // the members used here
 struct ToggleRunHandler { char pad00[0x10]; PlayerControlsData* rData; };   // the members used here
 
-__m128 ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
+void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
 {
     const float value31 = apEvent->fValue;
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
@@ -2643,7 +2643,7 @@ __m128 ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent*
         }
     }
     apEvent->eHandled = 2;
-    return _mm_setzero_ps();
+    _mm_setzero_ps();
 }
 }   // namespace ns_ToggleRunHandler_HandleEvent
 
@@ -2934,7 +2934,7 @@ struct ActivateHandler
 struct Type
 {
 	char pad00[0xa5c];
-	unsigned int ua5c;
+	unsigned int hLoopingActivateRef;
 };
 
 struct Local10
@@ -2970,7 +2970,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->ua5c = activatePickRef->iBits;
+	v0->hLoopingActivateRef = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
@@ -2989,7 +2989,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_END_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 0;
-	pPlayer->ua5c = BSUntypedPointerHandle_21_5_hNull;
+	pPlayer->hLoopingActivateRef = BSUntypedPointerHandle_21_5_hNull;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	ActivateHandler_ReenableInput(this);
 	}

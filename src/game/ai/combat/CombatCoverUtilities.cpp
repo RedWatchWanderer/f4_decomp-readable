@@ -283,12 +283,12 @@ namespace ns_CombatCoverData_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatFlagsT_short_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatCoverData_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatCoverData_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x5, 1, 1);
-    return CombatFlagsT_short_LoadGame(self + 0x6, apLoadGameBuffer);
+    CombatFlagsT_short_LoadGame(self + 0x6, apLoadGameBuffer);
 }
 }   // namespace ns_CombatCoverData_LoadGame
 
@@ -2965,6 +2965,12 @@ bool CombatCoverUtilities::CheckCoverEdges(const CombatNavmeshSearchNode& arNode
 
 // @f4 0x14100c490  game/ai/combat/CombatCoverUtilities.cpp:1449
 namespace ns_CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode {
+struct CombatCoverLocation
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 typedef void (code_t)(void*);
 
 struct CombatNavmeshSearchNode
@@ -3014,9 +3020,9 @@ bool CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode(CombatNavme
     if (pResult)
     {
         int64_t* spLocation = pResult;
-        _InterlockedIncrement((long*)((uint8_t*)pResult + 8));
+        _InterlockedIncrement(&((CombatCoverLocation*)pResult)->m_uiRefCount);
         CombatCoverSearch_SetCoverLocation(apCoverSearch, &spLocation);
-        if (_InterlockedDecrement((long*)((uint8_t*)pResult + 8)) == 0)
+        if (_InterlockedDecrement(&((CombatCoverLocation*)pResult)->m_uiRefCount) == 0)
         {
             (*(code_t**)(*pResult + 8))(pResult);
         }

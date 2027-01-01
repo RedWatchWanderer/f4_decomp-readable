@@ -566,14 +566,14 @@ class Owner
 {
 public:
     float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(Target* target, int a, uint16_t id, void* extra);
-    float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
+    void DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
 };
 
-float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
+void Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
 {
     Vec3 newVert(*arNewVertLoc);
     uint16_t newVertIndex = BSNavmesh_AddVertex(apNavmesh, newVert);
-    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
+    DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
 }
 
 // @f4 0x1424deee0  bspathfinding/BSDynamicNavmesh.cpp:206
@@ -775,6 +775,20 @@ void GatherOpenEdges_BSTSmartPointer(const BSTSmartPointer_NavMesh& arspNavmesh,
 
 // @f4 0x1424df6b0  bspathfinding/BSDynamicNavmesh.cpp:335
 namespace ns_PartitionNavmeshInCells {
+struct TES
+{
+    char pad0[0x18];
+    __int64 pGridCellA; // +0x18
+    char pad20[0x38];
+    __int64 pInteriorCell; // +0x58
+};
+
+struct GridCellArray
+{
+    char pad0[0x10];
+    unsigned int iDimension; // +0x10
+};
+
 struct BSScrapArray { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -900,7 +914,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
             threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1063));
             v1077 = (__int64)((__int64)(*(__int64*)tes));
             new ((HeapPair*)((char*)&lframe + 80)) HeapPair((void*)threadScrapHeap);
-            v1078 = (__int64)(*(__int64*)((char*)(v1077) + 88));
+            v1078 = (__int64)(((TES*)v1077)->pInteriorCell);
             v1079 = (__int64)((__int64)&pparentCell);
             *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1079);
             v1080 = (__int64)((__int64)&lframe + (__int64)48);
@@ -911,8 +925,8 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                 v1081 = (__int64)((__int64)&lframe + (__int64)16);
                 BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1081), (__int64)(v1078));
             } else {
-                v1095 = (__int64)(*(__int64*)((char*)(v1077) + 24));
-                v1096 = (unsigned int)(*(int*)((char*)(v1095) + 16));
+                v1095 = (__int64)(((TES*)v1077)->pGridCellA);
+                v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
                 v1097 = (unsigned int)((int)1);
                 v1098 = (unsigned int)((unsigned int)0);
                 if (v1096 != (unsigned int)0) {
@@ -935,10 +949,10 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                                     }
                                 }
                                 v1099 = (unsigned int)(v1099 + (unsigned int)1);
-                                if (v1099 < (unsigned int)*(int*)((char*)(v1095) + 16)) goto LocalL;
+                                if (v1099 < (unsigned int)((GridCellArray*)v1095)->iDimension) goto LocalL;
                             }
                         }
-                        v1096 = (unsigned int)(*(int*)((char*)(v1095) + 16));
+                        v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
                         v1098 = (unsigned int)(v1098 + (unsigned int)1);
                     } while (v1098 < v1096);
                     if (v1097 != (unsigned int)1) goto LCopy;
@@ -1563,16 +1577,14 @@ void ArrayBuildHeap_ConnectExternalPortals(ValidPortalLinkArray& arArray, unsign
 {
 	ValidPortalLink start = arArray.pBuffer[auiStart];
 	unsigned int hole = auiStart;
-	unsigned int uichildIndex = 2 * auiStart + 1;
 
-	while (uichildIndex < auiEnd) {
+	for (unsigned int uichildIndex = 2 * auiStart + 1; uichildIndex < auiEnd; uichildIndex = 2 * uichildIndex + 1) {
 		if (uichildIndex + 1 < auiEnd && arFunctor(arArray.pBuffer[uichildIndex], arArray.pBuffer[uichildIndex + 1]) < 0)
 			++uichildIndex;
 		if (arFunctor(arArray.pBuffer[uichildIndex], start) < 0)
 			break;
 		arArray.pBuffer[hole] = arArray.pBuffer[uichildIndex];
 		hole = uichildIndex;
-		uichildIndex = 2 * uichildIndex + 1;
 	}
 	arArray.pBuffer[hole] = start;
 }
@@ -2868,7 +2880,7 @@ uint32_t DynamicNavmesh_BuildThread_ConnectExternalPortalsVoid_2_ValidPortalLink
 namespace ns_BSTObjectArena_Begin_NavMesh {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2884,13 +2896,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_NavMesh(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_NavMesh
@@ -3195,16 +3207,12 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_ushort(BSTScatterTableBase* se
 {
     Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (node->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(node, reinterpret_cast<uint8_t*>(node) + 2);
-                    node->unk08 = nullptr;
-                }
-                node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (node->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(node, reinterpret_cast<uint8_t*>(node) + 2);
+                node->unk08 = nullptr;
+            }
+            node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -3963,7 +3971,7 @@ void BSTObjectArena_RemoveHeadPage_NavMesh(NodeQueue* queue, bool abFreeMemory)
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4247,7 +4255,7 @@ void BSTArrayInternal_SwapItems_Swap_DynamicNavmesh(void* apItem1, void* apItem2
 namespace ns_BSTObjectArena_begin_NavMesh {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -4263,13 +4271,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_NavMesh(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_NavMesh
@@ -4281,9 +4289,9 @@ extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDy
 int atexit_atonexit(void* entry);
 
 // Static initialiser: passes one static entry to its handler.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
 {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh
 

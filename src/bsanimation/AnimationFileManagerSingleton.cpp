@@ -355,10 +355,10 @@ uint64_t BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(uint64_t,
 
 uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t self, uint64_t arManagerC)
 {
-    uint8_t breturnVal;
+    bool breturnVal;
     uint64_t outputValue2;
     outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
-    breturnVal = 0;
+    breturnVal = false;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value4 = breturnVal;
     return static_cast<uint32_t>(value4);
@@ -1129,10 +1129,10 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint8_t bsent;
+    bool bsent;
     localState1.value1 = arSendEventA;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
-    bsent = 0;
+    bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
     const uint8_t value6 = bsent;
@@ -1477,8 +1477,8 @@ int BSTArray_Add_LoadingIdleAnimData(BSTArray_LoadingIdleAnimData* apArg1, void*
     int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
+    if (iindex != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }

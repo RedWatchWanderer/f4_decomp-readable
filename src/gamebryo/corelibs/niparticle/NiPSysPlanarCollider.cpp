@@ -10,6 +10,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "NiAVObject.h"
 #include "NiRefObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -33,14 +34,14 @@ struct NiPSysPlanarCollider
 struct Arg1
 {
 	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
+	unsigned int m_fWidth;
+	unsigned int m_fHeight;
+	unsigned int m_kXAxis_x;
+	unsigned int m_kXAxis_y;
+	unsigned int m_kXAxis_z;
+	unsigned int m_kYAxis_x;
+	unsigned int m_kYAxis_y;
+	unsigned int m_kYAxis_z;
 };
 
 void NiPSysCollider_CopyMembers();
@@ -48,15 +49,15 @@ void NiPSysCollider_CopyMembers();
 void NiPSysPlanarCollider::CopyMembers(Arg1* pkDest)
 {
 	NiPSysCollider_CopyMembers();
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
-	pkDest->u50 = u50;
-	pkDest->u54 = u54;
-	pkDest->u58 = u58;
-	pkDest->u5c = u5c;
-	pkDest->u60 = u60;
+	pkDest->m_fWidth = u48;
+	pkDest->m_fHeight = u4c;
+	pkDest->m_kXAxis_x = u50;
+	pkDest->m_kXAxis_y = u54;
+	pkDest->m_kXAxis_z = u58;
+	pkDest->m_kYAxis_x = u5c;
+	pkDest->m_kYAxis_y = u60;
 	unsigned int u642 = m_kYAxis_z;
-	pkDest->u64 = u642;
+	pkDest->m_kYAxis_z = u642;
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers
 
@@ -74,6 +75,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -87,7 +94,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -159,7 +166,7 @@ template <class T>
 inline void ColliderSaveBinary(ColliderStream& stream, const T& value)
 {
     ColliderBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysPlanarCollider@@, an NiPSysCollider); the fields this function streams

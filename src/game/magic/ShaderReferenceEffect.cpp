@@ -1666,7 +1666,7 @@ struct PlayerCharacter {
     virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
     virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
-    virtual GlobalState* unk458(int mode);
+    virtual GlobalState* Get3D(int mode);
 };
 
 extern PlayerCharacter* pPlayer;
@@ -1751,9 +1751,9 @@ void ShaderReferenceEffect::StartParticleShaders()
 
     if (target == reinterpret_cast<TESObjectREFR*>(pPlayer))
     {
-        if (pPlayer->unk458(0))
+        if (pPlayer->Get3D(0))
         {
-            GlobalState* state = pPlayer->unk458(0);
+            GlobalState* state = pPlayer->Get3D(0);
             if ((static_cast<uint8_t>(~state->unk108) & 1) != 0)
                 uiFlags |= 1;
             else
@@ -2950,7 +2950,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sha
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2959,7 +2959,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Shader
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
 
@@ -3076,10 +3076,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect {
 extern float fHk2BSScaleSC_ShaderReferenceEffect;
 extern float fBS2HkScaleSC_ShaderReferenceEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect()
+void init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect()
 {
     fBS2HkScaleSC_ShaderReferenceEffect = 1.0f / fHk2BSScaleSC_ShaderReferenceEffect;
-    return 1.0f / fHk2BSScaleSC_ShaderReferenceEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect
 
@@ -3224,11 +3223,10 @@ extern unsigned char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[
 extern void* sDefaultMagicShaderEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDefaultMagicShaderEffectFactory()
+void atexit_sDefaultMagicShaderEffectFactory()
 {
     sDefaultMagicShaderEffectFactory = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
     ITempEffectFactory_UnregisterFactory(0xa);
     sDefaultMagicShaderEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDefaultMagicShaderEffectFactory

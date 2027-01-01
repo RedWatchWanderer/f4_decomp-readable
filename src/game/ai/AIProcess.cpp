@@ -725,7 +725,7 @@ TESObjectREFR* AIProcess_GetLocationForPackage(AIProcess* object, void* arg, voi
 
 TESObjectREFR* AIProcess::SetLocationForPackage(Actor* apActor, bool abSecondLoc)
 {
-    void* ppack = CurrentPackage_pPackage;
+    TESPackage* ppack = CurrentPackage_pPackage;
     if (ppack)
     {
         TESObjectREFR* presult = AIProcess_GetLocationForPackage(this, apActor, ppack, abSecondLoc);
@@ -4373,8 +4373,7 @@ void AIProcess::AIProcess_SortObjectListByDistance() {
         bool bSwappedItems = true;
         while (pFirst && bSwappedItems) {
             bSwappedItems = false;
-            BSSimpleList_ObjectstoAcquire_ptr* pSecond = pFirst;
-            while (pSecond) {
+            for (BSSimpleList_ObjectstoAcquire_ptr* pSecond = pFirst; pSecond; pSecond = pSecond->m_pkNext) {
                 ObjectstoAcquire* pFirstData = pFirst->m_item;
                 ObjectstoAcquire* pSecondData = pSecond->m_item;
                 if (pFirstData->iWantValue > pSecondData->iWantValue) {
@@ -4382,7 +4381,6 @@ void AIProcess::AIProcess_SortObjectListByDistance() {
                     bSwappedItems = true;
                     pSecond->m_item = pFirstData;
                 }
-                pSecond = pSecond->m_pkNext;
             }
             pFirst = pFirst->m_pkNext;
         }
@@ -7107,7 +7105,7 @@ void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_dtor
 
@@ -8052,7 +8050,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -8098,7 +8096,7 @@ void BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_Remove(u
                 {
                     NiRefObject* counted = it->counted;
                     if (counted && AtomicDecrement(&counted->refCount) == 0)
-                        counted->Destroy();
+                        counted->DeleteThis();
                     TBO_InstanceData* object = it->object;
                     if (object && AtomicDecrement(&object->refCount) == 0)
                         object->DeleteThis(1);
@@ -8169,7 +8167,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIP
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8178,7 +8176,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess
 
@@ -8313,10 +8311,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess {
 extern float fHk2BSScaleSC_AIProcess;
 extern float fBS2HkScaleSC_AIProcess;
 
-float init_bhkConvert_fBS2HkScaleSC_AIProcess()
+void init_bhkConvert_fBS2HkScaleSC_AIProcess()
 {
     fBS2HkScaleSC_AIProcess = 1.0f / fHk2BSScaleSC_AIProcess;
-    return 1.0f / fHk2BSScaleSC_AIProcess;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess
 

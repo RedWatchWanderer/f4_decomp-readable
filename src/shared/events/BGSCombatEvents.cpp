@@ -643,7 +643,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -652,7 +652,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCom
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents
 
@@ -660,8 +660,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCom
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCombatEvents(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCombatEvents(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a69660  bsresource/bsresourcestreamer.h:162
@@ -669,8 +669,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents
 
@@ -679,8 +679,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCom
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
@@ -753,7 +753,7 @@ void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(); // BSTSingletonImpl
 unsigned int BGSStoryEventManager_RegisterEvent(void* manager, const char* eventName, const char* eventCode, void* memberArray, bool flag); // BGSStoryEventManager::RegisterEvent  // src: PDB 1.10.155
 
 // dynamic initializer for 'RegisterBGSAssualtActorEvent'  // src: PDB 1.10.155
-unsigned int init_RegisterBGSAssualtActorEvent()
+void init_RegisterBGSAssualtActorEvent()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 108;
@@ -764,7 +764,6 @@ unsigned int init_RegisterBGSAssualtActorEvent()
 
     etMemContextS = savedGuard;
     BGSAssualtActorEvent_uiIndex = result;
-    return result;
 }
 }   // namespace ns_init_RegisterBGSAssualtActorEvent
 

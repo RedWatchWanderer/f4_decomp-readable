@@ -562,7 +562,7 @@ struct LockFreeQueue {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1ff) == 0) {
             Sleep(0);
@@ -571,7 +571,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0
         }
     }
     QueueA[i & 0x1ff] = item;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -707,7 +707,7 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
 // @f4 0x1424aac00  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -723,13 +723,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

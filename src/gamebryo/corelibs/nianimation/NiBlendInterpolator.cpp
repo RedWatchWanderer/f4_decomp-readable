@@ -152,7 +152,7 @@ namespace ns_NiBlendInterpolator_dtor {
 // src: PDB 1.10.155
 struct NiRefObject {
     virtual void GetRTTI() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;
 };
 
@@ -203,7 +203,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
             if (object != nullptr) {
                 unsigned int remaining = _InterlockedDecrement(&object->m_uiRefCount);
                 if (remaining == 0)
-                    object->Release();
+                    object->DeleteThis();
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -899,7 +899,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
+void NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t callResult241 = NiStream_ResolveLinkID(kStream);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
@@ -928,7 +928,6 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t 
     const uint64_t value1661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->DoRead(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value1661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1661 + 0x8) + callResult1791);
-    return callResult1791;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary
 
@@ -990,7 +989,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
+void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
@@ -1006,7 +1005,6 @@ uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t 
     const uint64_t value16 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->DoWrite(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value16 + 0x8) = (*reinterpret_cast<const uint64_t*>(value16 + 0x8) + callResult5);
-    return callResult5;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_SaveBinary
 
@@ -1021,11 +1019,17 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
+	is->Read(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1041,11 +1045,17 @@ struct NiBinaryStream
 	virtual void DoRead();
 	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
+	os->Write(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 

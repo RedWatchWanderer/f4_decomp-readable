@@ -75,13 +75,13 @@ void atexit_sTimeSpanSunset();
 int atexit_atonexit(void (*callback)());
 
 // src: string sTimeSpanSunset; registers the game setting and its exit handler.
-int RegisterSTimeSpanSunset() {
+void RegisterSTimeSpanSunset() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sTimeSpanSunset);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sTimeSpanSunset);
+    atexit_atonexit(atexit_sTimeSpanSunset);
 }
 }   // namespace ns_init_sTimeSpanSunset
 

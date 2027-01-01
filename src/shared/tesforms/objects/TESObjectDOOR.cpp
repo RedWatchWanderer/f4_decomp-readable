@@ -2744,9 +2744,9 @@ struct Capture
     void** ptransdoor;
     void* arDoorRef;
     char* bnewnode;
-    CallbackObj** field20;
-    void* field28;
-    void** field30;
+    CallbackObj** pnode;
+    void* ud;
+    void** phkworld;
 };
 
 // <lambda_967a31034e3e0bb2cabbe4becbf0a191>::operator()  // src: PC_PDB_2019 0x1403400a0
@@ -2767,12 +2767,12 @@ int TESObjectDOOR_lambda_967a3103_operator_call(Capture* cap, RefObj* ref)
     ref = (RefObj*)NiObject_Clone(model);
     if (ref != nullptr)
         _InterlockedIncrement(&ref->refCount);
-    CallbackObj* cb = *cap->field20;
+    CallbackObj* cb = *cap->pnode;
     cb->vtbl->callback(cb, ref, true);
     struct EmptyFunctor { char unused; } functor = {};
-    BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563(*cap->field20, &functor);
-    NiAVObject_Update(ref, cap->field28);
-    void* world = *cap->field30;
+    BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563(*cap->pnode, &functor);
+    NiAVObject_Update(ref, cap->ud);
+    void* world = *cap->phkworld;
     bhkWorld_AddObjects(world, ref, true, true, 0, true, nullptr);
     if (ref != nullptr && _InterlockedDecrement(&ref->refCount) == 0)
         ref->vtbl->DeleteThis(ref);

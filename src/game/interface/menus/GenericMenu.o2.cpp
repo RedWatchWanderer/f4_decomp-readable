@@ -364,10 +364,10 @@ void atexit_GenericMenu_strAnim();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_GenericMenu_strAnim()
+void init_GenericMenu_strAnim()
 {
     BSFixedString_ctor(&GenericMenu_strAnim);
-    return atexit_atonexit(atexit_GenericMenu_strAnim);
+    atexit_atonexit(atexit_GenericMenu_strAnim);
 }
 }   // namespace ns_init_GenericMenu_strAnim
 
@@ -380,10 +380,10 @@ void atexit_GenericMenu_strAnimClose();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_GenericMenu_strAnimClose()
+void init_GenericMenu_strAnimClose()
 {
     BSFixedString_ctor(&GenericMenu_strAnimClose);
-    return atexit_atonexit(atexit_GenericMenu_strAnimClose);
+    atexit_atonexit(atexit_GenericMenu_strAnimClose);
 }
 }   // namespace ns_init_GenericMenu_strAnimClose
 
@@ -396,10 +396,10 @@ void atexit_GenericMenu_strPath();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_GenericMenu_strPath()
+void init_GenericMenu_strPath()
 {
     BSFixedString_ctor(&GenericMenu_strPath);
-    return atexit_atonexit(atexit_GenericMenu_strPath);
+    atexit_atonexit(atexit_GenericMenu_strPath);
 }
 }   // namespace ns_init_GenericMenu_strPath
 

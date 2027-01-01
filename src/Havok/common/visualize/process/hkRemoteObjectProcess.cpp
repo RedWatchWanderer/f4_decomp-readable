@@ -226,11 +226,10 @@ struct Object2
 
 extern unsigned char remoteObject_cmds[];
 
-void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* commands, Object2* numCommands)
+void hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = remoteObject_cmds;
     numCommands->m0 = 1;
-    return remoteObject_cmds;
 }
 }   // namespace ns_hkRemoteObjectProcess_getConsumableCommands
 

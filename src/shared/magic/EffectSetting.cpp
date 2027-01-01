@@ -874,7 +874,7 @@ static_assert(sizeof(EffectSetting) == 0x1b0, "Effect setting layout");
 // src: CommonLibF4 EffectSetting and TESForm copy interface.
 void EffectSetting::Copy(TESForm* apCopy)
 {
-    const auto* psetting = dynamic_cast<EffectSetting*>(apCopy);
+    const EffectSetting* psetting = dynamic_cast<EffectSetting*>(apCopy);
     if (!psetting)
         return;
 
@@ -2984,7 +2984,7 @@ void BSSimpleList_EffectSetting_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_EffectSetting_dtor
 
@@ -3459,11 +3459,17 @@ void* BGSMenuDisplayObject_GetMenuDisplayObject(HolderB* self)
 
 // @f4 0x140071a90  shared/tesforms/objects/BGSProjectile.h:198
 namespace ns_BGSProjectile_GetMotionType {
+struct BGSProjectile
+{
+    char pad0[0xC0];
+    uint32_t Data_iFlags; // +0xC0
+};
+
 class EffectSetting;
 
 uint32_t BGSProjectile_GetMotionType(const EffectSetting* setting)
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xc0) & 0x7f0000;
+    return ((BGSProjectile*)setting)->Data_iFlags & 0x7f0000;
 }
 }   // namespace ns_BGSProjectile_GetMotionType
 
@@ -3621,21 +3627,33 @@ bool TESForm_IsBoundObject()
 
 // @f4 0x140071bd0  shared/magic/BGSDualCastData.h:107
 namespace ns_BGSDualCastData_IsFlagSet {
+struct BGSDualCastData
+{
+    char pad0[0x90];
+    uint32_t Data_uiFlags; // +0x90
+};
+
 class EffectSetting;
 
 bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & aeFlag) != 0;
+    return (((BGSDualCastData*)setting)->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSDualCastData_IsFlagSet
 
 // @f4 0x140071be0  shared/tesforms/objects/BGSExplosion.h:196
 namespace ns_BGSExplosion_IsFlagSet {
+struct BGSExplosion
+{
+    char pad0[0x134];
+    uint32_t Data_uiFlags; // +0x134
+};
+
 class EffectSetting;
 
 bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & aeFlag) != 0;
+    return (((BGSExplosion*)setting)->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSExplosion_IsFlagSet
 
@@ -3681,7 +3699,7 @@ struct Node { uint64_t m_item; Node* m_pkNext; };
 
 int FUN_140071C40(Node* p)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (p) {
         if (p->m_item) ++uiItems;
         p = p->m_pkNext;
@@ -3765,9 +3783,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
@@ -3777,9 +3795,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting
 

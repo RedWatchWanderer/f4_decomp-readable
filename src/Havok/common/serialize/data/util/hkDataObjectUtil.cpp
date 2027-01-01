@@ -1718,12 +1718,10 @@ int64_t hkMapBase_findKey_Copier(hkMapBase* table, const Key* key)
     if (mask > 0) {
         uint64_t first = key->key0;
         Slot* slots = table->m_elem;
-        uint32_t index = (uint32_t)(first >> 4) * 0x9E3779B1u & (uint32_t)mask;
-        while (slots[index].key0 != (uint64_t)-1) {
+        for (uint32_t index = (uint32_t)(first >> 4) * 0x9E3779B1u & (uint32_t)mask; slots[index].key0 != (uint64_t)-1; index = (index + 1) & (uint32_t)mask) {
             Slot* slot = &slots[index];
             if (slot->key0 == first && slot->key1 == key->key1)
                 return index;
-            index = (index + 1) & (uint32_t)mask;
         }
     }
     return mask + 1;

@@ -311,10 +311,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter {
 extern float fHk2BSScaleSC_HUDCriticalMeter;
 extern float fBS2HkScaleSC_HUDCriticalMeter;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter()
+void init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter()
 {
     fBS2HkScaleSC_HUDCriticalMeter = 1.0f / fHk2BSScaleSC_HUDCriticalMeter;
-    return 1.0f / fHk2BSScaleSC_HUDCriticalMeter;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter
 

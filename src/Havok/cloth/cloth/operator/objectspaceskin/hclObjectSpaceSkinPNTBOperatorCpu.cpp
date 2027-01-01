@@ -420,10 +420,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatC
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -521,10 +521,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -622,10 +622,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -723,10 +723,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -824,10 +824,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -925,10 +925,10 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockD
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -1026,10 +1026,10 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu(Wor
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -1128,10 +1128,10 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2(W
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -1230,10 +1230,10 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3(W
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 
@@ -1332,10 +1332,10 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4(W
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtPrepare Matrices");
 
-    void* first = worker->field_20;
+    void* first = worker->m_boneFromSkinMeshTransforms_m_data;
     void* input = transformSetIn->m_transforms_m_data;
     if (useWorker)
-        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->field_30, first, count, memory);
+        hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(bufferOut->field_c0, input, worker->m_transformSubset_m_data, first, count, memory);
     else
         hclObjectSpaceDeformer_buildCompositeMatricesCpu(bufferOut->field_c0, input, first, count, memory);
 

@@ -772,7 +772,7 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(StaticTextureIndexed* se
                 v1058 = (__int64)&((LoadDesc*)(v1009))[v1056];
                 v1059 = v1010;
                 bwasLooseLoaded = (unsigned char)BSTextureArray_StaticTexture_LoadSliceFromDesc((__int64)(v1059), (__int64)(v1058), (__int64)(v1045));
-                if ((__int64)v1010->pRendererTexture == (__int64)0) goto LocalL;
+                if ((__int64)v1010->pRendererTexture == (__int64)0) break;
                 if ((unsigned char)*(unsigned char*)((char*)(v1040) + 8) != (unsigned char)0) {
                     v1010->uiFailureCount -= (int)1;
                     if (bwasLooseLoaded != (unsigned char)0) {
@@ -796,7 +796,6 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(StaticTextureIndexed* se
                 }
             }
         } while (((++ui), (v1040 = (__int64)(v1040 + (__int64)24)), ui) < v1008);
-        LocalL:;
     }
     v1084 = (unsigned int)(v1008 - (unsigned int)v1010->uiFailureCount);
     v1087 = (unsigned int)(v1084);

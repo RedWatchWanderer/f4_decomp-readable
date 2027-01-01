@@ -21,13 +21,13 @@ void SettingDestructor_fChancesToPlayAlternateIntro_General();  // src: symbol n
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BGSMoviePlayer_fChancesToPlayAlternateIntro()
+void init_BGSMoviePlayer_fChancesToPlayAlternateIntro()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&BGSMoviePlayer_fChancesToPlayAlternateIntro);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fChancesToPlayAlternateIntro_General);
+	atexit_atonexit(SettingDestructor_fChancesToPlayAlternateIntro_General);
 }
 }   // namespace ns_init_BGSMoviePlayer_fChancesToPlayAlternateIntro

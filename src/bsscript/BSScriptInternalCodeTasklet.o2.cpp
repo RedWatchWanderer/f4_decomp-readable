@@ -28,7 +28,7 @@ void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -38,7 +38,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg
 
@@ -70,7 +70,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -82,7 +82,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot remove values from an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg
 
@@ -133,10 +133,10 @@ struct CachedErrorMessage
     BSScript_Internal_CodeTasklet* const* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* output);
 };
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* arMessage)
 {
     if (sCachedValue.pData == EmptyMessage().pData)
     {
@@ -145,7 +145,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_operator_shl(&sCachedValue, buffer);
     }
 
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg
 
@@ -177,7 +177,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -189,7 +189,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot create a struct into a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg
 
@@ -257,7 +257,7 @@ void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -267,7 +267,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg
 
@@ -349,7 +349,7 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -359,7 +359,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg
 
@@ -443,7 +443,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -455,7 +455,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't a struct and therefore has no member variables", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg
 
@@ -486,7 +486,7 @@ struct CachedErrorMessage {
     BSFixedString cachedMessage;
 };
 
-BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetErrorMsg(CachedErrorMessage* self, BSFixedString& arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetErrorMsg(CachedErrorMessage* self, BSFixedString& arMessage)
 {
     int initialized = BSFixedString_QEmptyString_local_static_guard;
     if (!(initialized & 1)) {
@@ -501,7 +501,7 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
         BSScript_FormatError_Stack(inner->pStack, "Struct variable name must be a string", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         BSFixedString_operator_shl(&self->cachedMessage, buffer);
     }
-    return BSFixedString_operator_assign(&arMessage, &self->cachedMessage);
+    BSFixedString_operator_assign(&arMessage, &self->cachedMessage);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetErrorMsg
 
@@ -533,7 +533,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -545,7 +545,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot access a member variable of a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg
 
@@ -613,7 +613,7 @@ void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -623,7 +623,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg
 
@@ -674,10 +674,10 @@ struct CachedErrorMessage
     BSScript_Internal_CodeTasklet* const* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* output);
 };
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* arMessage)
 {
     if (sCachedValue.pData == EmptyMessage().pData)
     {
@@ -686,7 +686,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_operator_shl(&sCachedValue, buffer);
     }
 
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg
 
@@ -718,7 +718,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -730,7 +730,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot create an array into a non-array variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg
 
@@ -1020,7 +1020,7 @@ void BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1030,7 +1030,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg
 
@@ -1204,7 +1204,7 @@ struct CachedErrorMessage
     ErrorSource* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* result);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* result);
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -1216,7 +1216,7 @@ void BSFixedString_operator_shl(BSFixedString*, const char*);
 BSFixedString* BSFixedString_operator_assign(BSFixedString*, const BSFixedString*);
 void BSScript_FormatError_Stack(void*, const char*, uint32_t, char*, uint32_t);
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1230,7 +1230,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSScript_FormatError_Stack(Functor->__this->pStack, "Variable isn't an array and cannot be inserted into", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg
 
@@ -1302,7 +1302,7 @@ struct CachedErrorMessage
     ErrorContext* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* output);
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -1314,7 +1314,7 @@ void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(ErrorContext* con
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1324,7 +1324,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     }
     if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
         BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(Functor, &sCachedValue);
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg
 
@@ -1392,7 +1392,7 @@ void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1402,7 +1402,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg
 
@@ -1470,7 +1470,7 @@ void BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1480,7 +1480,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg
 
@@ -1507,7 +1507,7 @@ struct CachedErrorMessage
     BSScript_Internal_CodeTasklet** Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* output);
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -1521,7 +1521,7 @@ void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, i
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1535,7 +1535,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSScript_FormatError_Stack((*Functor)->pStack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg
 
@@ -1551,7 +1551,7 @@ void BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1561,7 +1561,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg
 
@@ -1588,7 +1588,7 @@ struct CachedErrorMessage
     BSScript_Internal_CodeTasklet** Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* output);
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -1602,7 +1602,7 @@ void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, i
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1616,7 +1616,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSScript_FormatError_Stack((*Functor)->pStack, "Type of element to find doesn't match array element type", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg
 
@@ -1632,7 +1632,7 @@ void BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1642,7 +1642,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg
 
@@ -1674,7 +1674,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1686,7 +1686,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array of structs and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg
 
@@ -1702,7 +1702,7 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1712,7 +1712,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg
 
@@ -1744,7 +1744,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1756,7 +1756,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot insert a value into an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg
 
@@ -1772,7 +1772,7 @@ void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1782,7 +1782,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_df72233b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg
 
@@ -1878,7 +1878,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds the cached error text on first use and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg(CachedErrorMessage* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg(CachedErrorMessage* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1890,7 +1890,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg
 
@@ -1906,7 +1906,7 @@ void BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(void* owner, Stri
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1916,7 +1916,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg
 
@@ -1948,7 +1948,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString
 void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
-FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg(MessageObject* cached, FixedString* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1960,7 +1960,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMs
         BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg
 

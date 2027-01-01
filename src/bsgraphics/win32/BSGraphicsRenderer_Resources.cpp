@@ -14,6 +14,7 @@
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "layout/BSGraphics_RendererData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -718,7 +719,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uifilesize, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(pbuffer, uifilesize);
+    reinterpret_cast<NiBinaryStream*>(stream)->Read(pbuffer, uifilesize);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
@@ -2295,25 +2296,19 @@ void InitImagespaceLUT()
     MemoryManager::AutoScrapBuffer buffer(0x4000, 8);
 
     uint8_t* ppixels = (uint8_t*)buffer.pPtr;
-    uint32_t k = 0;
-    do
+    for (uint32_t k = 0; k <= 0xff; k += 0x11)
     {
-        uint32_t j = 0;
-        do
+        for (uint32_t j = 0; j <= 0xff; j += 0x11)
         {
-            uint32_t i = 0;
-            do
+            for (uint32_t i = 0; i <= 0xff; i += 0x11)
             {
                 *ppixels++ = (uint8_t)i;
                 *ppixels++ = (uint8_t)j;
                 *ppixels++ = (uint8_t)k;
                 *ppixels++ = 0xff;
-                i += 0x11;
-            } while (i <= 0xff);
-            j += 0x11;
-        } while (j <= 0xff);
-        k += 0x11;
-    } while (k <= 0xff);
+            }
+        }
+    }
 
     D3D11_SUBRESOURCE_DATA srd;
     srd.pSysMem = buffer.pPtr;

@@ -13808,8 +13808,8 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
     uint8_t ** a7 = (uint8_t **)&writer;
     uint8_t ** a8 = (uint8_t **)&grid;
     int * a9 = (int *)&linkIdx;
-    uint32_t cellIdxA;
-    uint32_t cellIdxB;
+    int cellIdxA;
+    int cellIdxB;
     int64_t v3;
     int64_t v4;
 

@@ -348,8 +348,8 @@ bool StaticAvoidNodeManager::RemoveAvoidNode(BSPathingLocation& arLocation, floa
             searchNode.fRadius = afRadius;
             searchNode.uiFlags = auiFlags;
             float findPrevNode = fNodeDistanceThresholdSC_uValue_str * fNodeDistanceThresholdSC_uValue_str;
-            int32_t uinodeIndex = Find_StaticAvoidNode(parray, &searchNode, 0, &findPrevNode);
-            if (uinodeIndex != -1) {
+            unsigned int uinodeIndex = Find_StaticAvoidNode(parray, &searchNode, 0, &findPrevNode);
+            if (uinodeIndex != 0xFFFFFFFF) {
                 BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(parray, uinodeIndex, 1);
                 removed = true;
             }
@@ -996,8 +996,7 @@ void BSTScatterTableBase_dtor_StaticAvoidNodeArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray(entry, &entry->owner);
                 entry->data = 0;

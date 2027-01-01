@@ -293,12 +293,12 @@ namespace ns_PathingRequestLOS_Read {
 class BSPathingStreamRead {
 public:
     virtual void Unk00();
-    virtual bool Read(float& arValue);
+    virtual bool DoRead(float& arValue);
 
     void ReadPoint(NiPoint3& arPoint) {
-        Read(arPoint.x);
-        Read(arPoint.y);
-        Read(arPoint.z);
+        DoRead(arPoint.x);
+        DoRead(arPoint.y);
+        DoRead(arPoint.z);
     }
 };
 
@@ -341,9 +341,9 @@ extern "C" bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Re
 void PathingRequestLOS::Read(BSPathingStreamRead& arStream) {
     PathingRequest_Read(this, arStream);
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Read(arStream, IgnoreLocations);
-    arStream.Read(fIgnoreLocationRadius);
+    arStream.DoRead(fIgnoreLocationRadius);
     arStream.ReadPoint(SearchCenter);
-    arStream.Read(fSearchCenterRadius);
+    arStream.DoRead(fSearchCenterRadius);
 }
 }   // namespace ns_PathingRequestLOS_Read
 

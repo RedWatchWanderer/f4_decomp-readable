@@ -2602,7 +2602,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
 {
     __int64 ptr;
     __int64 ptr2;
-    unsigned int i;
+    int i;
     __int64 index;
     __int64 cursor2;
     if (apNode != 0) {
@@ -2611,7 +2611,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
             ptr2 = *(__int64*)(ptr + 0x68);
             if (ptr2 != 0) {
                 i = 0;
-                if (*(int*)(ptr2 + 0x38) > (int)i) {
+                if (*(int*)(ptr2 + 0x38) > i) {
                     index = i;
                     cursor2 = i;
                     again:
@@ -2622,7 +2622,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
                         ++i;
                         cursor2 += 8;
                         index += 6;
-                        if ((int)i < *(int*)(ptr2 + 0x38)) goto again;
+                        if (i < *(int*)(ptr2 + 0x38)) goto again;
                     }
                     return BSAnimGraphVisit::Stop;
                 }

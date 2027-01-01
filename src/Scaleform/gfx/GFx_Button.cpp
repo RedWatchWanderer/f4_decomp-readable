@@ -2257,6 +2257,18 @@ int Scaleform_GFx_Button_GetType()
 
 // @f4 0x1422745b0  Scaleform/gfx/GFx_Button.cpp:277
 namespace ns_Scaleform_GFx_Button_OnEventLoad {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct Button
+        {
+            char pad0[0x6D];
+            uint8_t AvmObjOffset; // +0x6D
+        };
+    }
+}
+
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_OnEventLoad(void);
@@ -2267,7 +2279,7 @@ void Scaleform_GFx_Button_OnEventLoad(int64_t self)
   int64_t *value2;
 
   Scaleform_GFx_InteractiveObject_OnEventLoad();
-  value1 = *(uint8_t *)(self + 0x6d);
+  value1 = ((Scaleform::GFx::Button*)self)->AvmObjOffset;
   if (value1 == 0) {
     return;
   }
@@ -2943,7 +2955,7 @@ struct Button
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
-    virtual void vf70();
+    virtual void Restart();
     virtual void vf71();
     virtual bool OnEvent(EventId*);
 };
@@ -3522,7 +3534,7 @@ struct DisplayObjectBase
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
-    virtual void vf70();
+    virtual void Restart();
 };
 
 struct Button
@@ -3545,7 +3557,7 @@ void Button::Restart()
             DisplayObjectBase* c = group->data[i].pCharacter;
             if (c != 0)
             {
-                c->vf70();
+                c->Restart();
             }
         }
         group = (StateGroup*)((uint8_t*)group + 0x20);
@@ -3635,7 +3647,7 @@ struct DisplayObjectBase {
     virtual void unk260();
     virtual void unk268();
     virtual void unk270();
-    virtual void unk278(uint8_t flag);
+    virtual void SetStateChangeFlags(uint8_t flag);
 };
 
 struct Slot {
@@ -3668,7 +3680,7 @@ void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
         {
             DisplayObjectBase* entry = group->slots[i].entry;
             if (entry)
-                entry->unk278(flag);
+                entry->SetStateChangeFlags(flag);
         }
     }
 }

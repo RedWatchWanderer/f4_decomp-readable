@@ -6174,11 +6174,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_4[];
@@ -6195,10 +6195,10 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_4;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager
@@ -6216,11 +6216,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_3[];
@@ -6237,10 +6237,10 @@ Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* _Wh
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_3;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2
@@ -6263,7 +6263,7 @@ extern const void* const std_Func_impl_vftable_Callable_obj_Bind_1_2[];
 struct std__Func_impl
 {
     const void* const* vftable;  // 00
-    void* _Callee__Object__Myfun;                // 08 member function pointer
+    void* _Myfun;                // 08 member function pointer
     void* methodAdjust;          // 10
     void* manager;               // 18
     void* placeholders[3];       // 20
@@ -6290,7 +6290,7 @@ std__Func_impl* std__Func_impl::Copy(void* _Where) const
     }
     std__Func_impl* copy = static_cast<std__Func_impl*>(_Where);
     copy->vftable = std_Func_impl_vftable_Callable_obj_Bind_1_2;
-    copy->_Callee__Object__Myfun = _Callee__Object__Myfun;
+    copy->_Myfun = _Myfun;
     copy->methodAdjust = methodAdjust;
     copy->manager = manager;
     copy->boundArg = boundArg;
@@ -6311,10 +6311,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSModsManager[];
@@ -6331,9 +6331,9 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSModsManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Pmf_wrap_BSModsManager
@@ -6351,10 +6351,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x18];
-	unsigned __int64 u30;
+	unsigned __int64 _Myfirst;
 	char pad38[0x8];
 };
 extern void* std_Func_impl_vftable_BSModsManager_3[];
@@ -6371,9 +6371,9 @@ Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSModsManager_3;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u30 = apThis->u30;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSModsManager_3
@@ -6391,11 +6391,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1[];
@@ -6412,10 +6412,10 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2(Object* apThis, v
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_4
@@ -6854,7 +6854,7 @@ void DestroyRange(void* unused, bnet__impl_FixedString_128_1_1_bnet__impl_StdAll
 namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -6863,7 +6863,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager
 
@@ -6871,7 +6871,7 @@ void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager(std__Func_impl* obj
 namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2 {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -6880,7 +6880,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2
 
@@ -6888,7 +6888,7 @@ void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* o
 namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3 {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -6897,7 +6897,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3
 
@@ -6925,7 +6925,7 @@ struct std_Func_impl_Do_call_BSModsManager_3_Callback
     void std_Func_impl_Do_call_BSModsManager_3(const uint32_t* a, void* const* b, void* const* c);
 
     uint64_t         unk00;
-    std_Func_impl_Do_call_BSModsManager_3_Fn _Callee__Object__Myfun;     // 0x08
+    std_Func_impl_Do_call_BSModsManager_3_Fn _Myfun;     // 0x08
     void*            user;   // 0x10
     uint8_t          unk18[0x18];
     void*            target; // 0x30
@@ -6933,14 +6933,14 @@ struct std_Func_impl_Do_call_BSModsManager_3_Callback
 
 void std_Func_impl_Do_call_BSModsManager_3_Callback::std_Func_impl_Do_call_BSModsManager_3(const uint32_t* a, void* const* b, void* const* c)
 {
-    _Callee__Object__Myfun(target, *a, *b, *c, user);
+    _Myfun(target, *a, *b, *c, user);
 }
 
 // @f4 0x142597fe0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4 {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -6949,7 +6949,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* const& _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_4
 
@@ -7617,11 +7617,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_4[];
@@ -7638,10 +7638,10 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_4;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager
@@ -7664,7 +7664,7 @@ void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, boo
 struct std__Func_impl
 {
     const void* vftable;          // 0x00
-    const void* _Callee__Object__Myfun;   // 0x08
+    const void* _Myfun;   // 0x08
     const void* firstBoundArg;    // 0x10
     const void* secondBoundArg;   // 0x18
     unsigned char reserved[0x18]; // 0x20 - 0x37
@@ -7686,7 +7686,7 @@ void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* sel
         }
     }
     _Where->vftable = std_Func_impl_vftable_Callable_obj_Bind_1_3;
-    _Where->_Callee__Object__Myfun = self->_Callee__Object__Myfun;
+    _Where->_Myfun = self->_Myfun;
     _Where->firstBoundArg = self->firstBoundArg;
     _Where->secondBoundArg = self->secondBoundArg;
     _Where->thirdBoundArg = self->thirdBoundArg;
@@ -7707,11 +7707,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1_2[];
@@ -7728,10 +7728,10 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, v
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1_2;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3
@@ -7749,10 +7749,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSModsManager[];
@@ -7769,9 +7769,9 @@ Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSModsManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Pmf_wrap_BSModsManager
@@ -7789,10 +7789,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x18];
-	unsigned __int64 u30;
+	unsigned __int64 _Myfirst;
 	char pad38[0x8];
 };
 extern void* std_Func_impl_vftable_BSModsManager_3[];
@@ -7809,9 +7809,9 @@ Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSModsManager_3;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u30 = apThis->u30;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_BSModsManager_3
@@ -7829,11 +7829,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_Callable_obj_Bind_1[];
@@ -7850,10 +7850,10 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4(Object* apThis, v
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Callable_obj_Bind_1;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4
@@ -9814,7 +9814,7 @@ void std_vector::Reserve(size_t _Count) {
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
 
 
-uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
+void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -9822,9 +9822,9 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(u
         if (!(_Count <= 0x3fffffffffffffffULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
-        return std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
+        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
+        return;
     }
-    return static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2));
 }
 
 // @f4 0x14259a9c0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
@@ -10524,10 +10524,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiDefaultNumSearchResults()
+void init_uiDefaultNumSearchResults()
 {
     reinterpret_cast<SettingInit &>(uiDefaultNumSearchResults).SettingInit::SettingInit();
-    return atexit(atexit_uiDefaultNumSearchResults);
+    atexit(atexit_uiDefaultNumSearchResults);
 }
 }   // namespace ns_init_uiDefaultNumSearchResults
 
@@ -10561,10 +10561,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiDownloadBufferSize()
+void init_uiDownloadBufferSize()
 {
     reinterpret_cast<SettingInit &>(uiDownloadBufferSize).SettingInit::SettingInit();
-    return atexit(atexit_uiDownloadBufferSize);
+    atexit(atexit_uiDownloadBufferSize);
 }
 }   // namespace ns_init_uiDownloadBufferSize
 
@@ -10598,10 +10598,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiUploadBufferSize()
+void init_uiUploadBufferSize()
 {
     reinterpret_cast<SettingInit &>(uiUploadBufferSize).SettingInit::SettingInit();
-    return atexit(atexit_uiUploadBufferSize);
+    atexit(atexit_uiUploadBufferSize);
 }
 }   // namespace ns_init_uiUploadBufferSize
 

@@ -709,7 +709,7 @@ struct VarArray {
 };
 
 struct Src {
-    const void* f0;
+    const void* aStat;
     uint32_t f1;
 };
 
@@ -720,7 +720,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
     {
         Variable tmp(TypeInfo(2));
-        BSScript_Variable_FromString(&tmp, src.f0);
+        BSScript_Variable_FromString(&tmp, src.aStat);
         tmp.Swap(outArr.pBuffer[0]);
     }
     {
@@ -740,16 +740,16 @@ namespace ns_GameScript_Internal_StatsEventList_Unregister {
 struct StatsEventList {
     void* unk00;   // 00
     char Objects_pBuffer[8];  // 08
-    void* Unregister(void* item);
+    void Unregister(void* item);
 };
 
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
 // src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
-void* StatsEventList::Unregister(void* aspObject)
+void StatsEventList::Unregister(void* aspObject)
 {
     void* local = aspObject;
-    return BSTArray_ConditionalRemove_lambda_ef217828(Objects_pBuffer, &local, true);
+    BSTArray_ConditionalRemove_lambda_ef217828(Objects_pBuffer, &local, true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Unregister
 
@@ -768,13 +768,13 @@ void* BSTArray_ConditionalRemove_lambda_1c5c8b85(void* list, const Item& item, b
 struct StatsEventList {
     void* unk00;   // 00
     char Objects_pBuffer[8];  // 08
-    void* DispatchEvents(void* first, int second, void* third);
+    void DispatchEvents(void* first, int second, void* third);
 };
 
 // src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
-void* StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
+void StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
 {
-    return BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);
+    BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_DispatchEvents
 
@@ -3836,7 +3836,7 @@ void BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call(void* o
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -3846,7 +3846,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_GetErrorMsg
 
@@ -4518,9 +4518,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_aStat;
+    void* aStat;
     void* capture1;
-    void* _Callee__Object_arVM;
+    void* arVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4536,9 +4536,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_1591a3a9_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1591a3a9;
-        copy->_Callee__Object_aStat = impl->_Callee__Object_aStat;
+        copy->aStat = impl->aStat;
         copy->capture1 = impl->capture1;
-        copy->_Callee__Object_arVM = impl->_Callee__Object_arVM;
+        copy->arVM = impl->arVM;
     }
     return copy;
 }
@@ -4581,13 +4581,13 @@ struct Lambda1591a3a9FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda1591a3a9FuncImpl() {}
 
-    void* _Callee__Object_aStat;
-    BSTThreadScrapSTLAllocator _Callee__Object_aValue;
+    void* aStat;
+    BSTThreadScrapSTLAllocator aValue;
 };
 
 void Lambda1591a3a9FuncImpl::_Delete_this(bool _Deallocate)
 {
-    BSTThreadScrapSTLAllocator al = _Callee__Object_aValue;
+    BSTThreadScrapSTLAllocator al = aValue;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -4662,9 +4662,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_aStat;
+    void* aStat;
     void* capture1;
-    void* _Callee__Object_arVM;
+    void* arVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4680,9 +4680,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_1591a3a9_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1591a3a9;
-        copy->_Callee__Object_aStat = impl->_Callee__Object_aStat;
+        copy->aStat = impl->aStat;
         copy->capture1 = impl->capture1;
-        copy->_Callee__Object_arVM = impl->_Callee__Object_arVM;
+        copy->arVM = impl->arVM;
     }
     return copy;
 }

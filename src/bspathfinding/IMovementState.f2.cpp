@@ -47,7 +47,7 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
         }
 
         float speed = GetMovementSpeed();
-        int dir;
+        Movement::SPEED_DIRECTION dir;
         if (movementEuler.z < 0.7853982f) {
             dir = Movement::FORWARD;
             speed *= cosf(movementEuler.z);
@@ -58,7 +58,7 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
             dir = Movement::BACK;
             speed = cosf(movementEuler.z) * speed * -1.0f;
         } else {
-            dir = 0;
+            dir = Movement::TRANSLATION;
             speed = sinf(movementEuler.z) * speed * -1.0f;
         }
 

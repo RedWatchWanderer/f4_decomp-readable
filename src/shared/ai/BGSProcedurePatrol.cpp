@@ -49,6 +49,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "shared/IBSTCreator.h"
+class IProcedureTreeExecState;
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1546,7 +1548,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
     if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback3*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
 
     }
 
@@ -1566,7 +1568,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
     if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback5*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
 
     }
 
@@ -1834,7 +1836,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
 
         if (held.m_pObject != 0 && TESObjectREFR_IsFurniture(held.m_pObject))
         {
-            void* ppackTarget = task->FurnTarget_Pointer;
+            PackageTarget* ppackTarget = task->FurnTarget_Pointer;
             PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, *task->pPatrolData->PatrolActorPackageData_GetCurrentReference(&second));
@@ -2071,12 +2073,12 @@ struct BSTArray_BSPathingLocation_BSScrapArrayAllocator
 void BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator(BSTArray_BSPathingLocation_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     uint64_t wideIndex = aiStartIndex;
-    Item* ploc = (Item*)((uint8_t*)owner->pBuffer + (wideIndex * 3) * 16);
+    BSPathingLocation* ploc = (BSPathingLocation*)((uint8_t*)owner->pBuffer + (wideIndex * 3) * 16);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc)
             BSPathingLocation_ctor_2(ploc, aP0);
-        ploc = (Item*)((uint8_t*)ploc + 0x30);
+        ploc = (BSPathingLocation*)((uint8_t*)ploc + 0x30);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator
@@ -2918,7 +2920,7 @@ namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
@@ -2937,7 +2939,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes(uint32_t iparamIndex)
 {
-    kProcedurePatrolParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedurePatrolParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 
@@ -3104,7 +3106,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3113,7 +3115,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol
 
@@ -3488,10 +3490,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol {
 extern float fHk2BSScaleSC_BGSProcedurePatrol;
 extern float fBS2HkScaleSC_BGSProcedurePatrol;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol()
 {
     fBS2HkScaleSC_BGSProcedurePatrol = 1.0f / fHk2BSScaleSC_BGSProcedurePatrol;
-    return 1.0f / fHk2BSScaleSC_BGSProcedurePatrol;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol
 

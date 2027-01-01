@@ -196,30 +196,30 @@ public:
 class IVirtualMachine : public BSIntrusiveRefCounted {
 public:
     virtual ~IVirtualMachine();
-    virtual void VSlot01();
-    virtual void VSlot02();
-    virtual void VSlot03();
-    virtual void VSlot04();
-    virtual void VSlot05();
-    virtual void VSlot06();
-    virtual void VSlot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void VSlot08();
     virtual void VSlot09();
     virtual void VSlot10();
     virtual void VSlot11();
-    virtual void VSlot12();
-    virtual void VSlot13();
-    virtual void VSlot14();
-    virtual void VSlot15();
-    virtual void VSlot16();
-    virtual void VSlot17();
-    virtual void VSlot18();
-    virtual void VSlot19();
-    virtual void VSlot20();
-    virtual void VSlot21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void VSlot22();
     virtual void VSlot23();
-    virtual void VSlot24();
+    virtual void CreateStruct();
     virtual bool CreateArray(const TypeInfo& arType, uint32_t auiSize, BSTSmartPointer<Array>& aspOutArray) = 0;
 };
 

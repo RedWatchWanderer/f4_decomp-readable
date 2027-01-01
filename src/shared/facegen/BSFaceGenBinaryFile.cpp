@@ -551,17 +551,17 @@ ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryF
 namespace ns_std_vector_char_std_allocator_char_ctor_uint64 {
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	char* _Myfirst;
+	char* _Mylast;
+	char* _Myend;
 };
 void std_vector_char_std_allocator_char_resize(Object* apThis);
 
 Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->_Myfirst = 0;
+	apThis->_Mylast = 0;
+	apThis->_Myend = 0;
 	std_vector_char_std_allocator_char_resize(apThis);
 	return apThis;
 }
@@ -1108,8 +1108,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFace
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
@@ -1117,8 +1117,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBina
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
 }
 
 // @f4 0x142a53240  bsanimation/BSSubGraphDataTypes.h:71

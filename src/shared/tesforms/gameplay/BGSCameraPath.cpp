@@ -1310,11 +1310,11 @@ void BGSCameraPath::BGSCameraPath_InsertChildAfterPath(Item* apPrevPath, Entry* 
 {
     if (apNewChild)
     {
-        int iindex = 0;
+        unsigned int iindex = 0;
         if (apPrevPath)
         {
             iindex = IndexOf(apPrevPath);
-            if (iindex != -1)
+            if (iindex != 0xFFFFFFFF)
                 ++iindex;
         }
         BGSCameraPath_InsertChildAtIndex(iindex, apNewChild);
@@ -1341,7 +1341,7 @@ struct Array {
     void** data;
     uint32_t capacity;
     uint32_t size;
-    uint32_t unk18;
+    uint32_t m_uiESize;
 };
 
 struct CameraPath {
@@ -1378,7 +1378,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(BGSCameraPath* self, uint32_t a
         void* old = a->data[aiIndex];
         a->data[aiIndex] = nullptr;
         if (old != nullptr) {
-            a->unk18--;
+            a->m_uiESize--;
         }
         uint32_t newSize = a->size - 1;
         if (aiIndex == newSize) {
@@ -1829,7 +1829,7 @@ void BSSimpleList_BGSCameraShot_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_dtor
 

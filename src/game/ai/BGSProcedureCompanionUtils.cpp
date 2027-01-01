@@ -304,7 +304,7 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWar
     if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
         if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
             void* pworldspace = TESObjectREFR_GetWorldSpace(aWarpToTarget);
-            void* pparentcell = aWarpToTarget->pParentCell;
+            TESObjectCELL* pparentcell = aWarpToTarget->pParentCell;
             bool ok = false;
             if (pworldspace != nullptr) {
                 if (TESWorldSpace_PlayerFollowersCantWarpHere(pworldspace)) {
@@ -623,7 +623,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -632,7 +632,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils
 

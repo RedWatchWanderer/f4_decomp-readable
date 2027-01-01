@@ -7944,16 +7944,12 @@ void BSTScatterTableBase_KillTable_uint_BSSoundHandle(BSTScatterTableBase* table
 {
     BSTScatterTableEntry_unsigned_int_BSSoundHandle_ptr* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BSSoundHandle_ptr* storage = table->pTable;
@@ -7999,16 +7995,12 @@ void BSTScatterTableBase_KillTable_BGSSoundCategory_BSTSetKeyValuePolicy(EntryTa
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -8263,31 +8255,27 @@ struct Table {
     Entry* pTable;
 };
 
-uint32_t BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback aFunctor, bool abFreeMemory)
 {
     Entry* pentry = t->pTable;
     if (pentry) {
-        uint32_t uisize = t->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    RepeaterData* obj = pentry->Value;
-                    pentry->pNext = 0;
-                    if (obj) {
-                        if (_InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
-                            if (obj->CurrSound_iSoundID != -1)
-                                BSSoundHandle_FadeOutAndRelease(&obj->CurrSound_iSoundID, 500);
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(obj, false);
-                        }
+        for (uint32_t uisize = t->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                RepeaterData* obj = pentry->Value;
+                pentry->pNext = 0;
+                if (obj) {
+                    if (_InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
+                        if (obj->CurrSound_iSoundID != -1)
+                            BSSoundHandle_FadeOutAndRelease(&obj->CurrSound_iSoundID, 500);
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Instance_cbuffer.Deallocate(obj, false);
                     }
                 }
-                ++pentry;
-            } while (uisize);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* block = t->pTable;
@@ -8303,7 +8291,6 @@ uint32_t BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCall
     uint32_t c = t->uiSize;
     t->uiFree = c;
     t->uiLastFree = c;
-    return c;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESAudio_RepeaterData
 
@@ -8334,16 +8321,12 @@ void BSTScatterTableBase_KillTable_CategoryDuckingType(EntryTable* table, void (
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -8458,7 +8441,7 @@ void BSTScatterTableBase_dtor_PipboyMapData(void*);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*, void*, int);
 
-int BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor, bool abFreeMemory)
 {
     RefTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -8501,7 +8484,6 @@ int BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_f0a1b286
 
@@ -10438,8 +10420,7 @@ void BSTScatterTableBase_dtor_uint_BSSoundHandle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BSSoundHandle(entry, &entry->owner);
                 entry->data = 0;
@@ -10489,16 +10470,12 @@ void BSTScatterTableBase_dtor_BGSSoundCategory_BSTSetKeyValuePolicy(BSTScatterTa
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -10545,8 +10522,7 @@ void BSTScatterTableBase_dtor_SnapTransitionData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SnapTransitionData(entry, &entry->owner);
                 entry->data = 0;
@@ -10595,16 +10571,12 @@ void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableScrapAllocator(BSTSc
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -10648,8 +10620,7 @@ void BSTScatterTableBase_dtor_DuckingMgmt(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_DuckingMgmt(entry, &entry->owner);
                 entry->data = 0;
@@ -10699,16 +10670,12 @@ void BSTScatterTableBase_dtor_CategoryDuckingType(BSTScatterTableBase* container
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_CategoryDuckingType(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_CategoryDuckingType(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

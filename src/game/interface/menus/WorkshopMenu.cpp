@@ -1273,13 +1273,13 @@ uint32_t WorkshopMenu_lambda_60567912_operator_call(void* apArg1, Form* apForm)
         }
         else
         {
-            int i = 0;
+            unsigned int i = 0;
             uint32_t found = -1;
             do
             {
-                if ((uint32_t)i >= 7)
+                if (i >= 7)
                     break;
-                const char* s = BSGameDataSystemUtility_GetDLCMasterFile((uint32_t)i);
+                const char* s = BSGameDataSystemUtility_GetDLCMasterFile(i);
                 if (_stricmp(name, s) == 0)
                     found = i + 1;
                 i++;
@@ -1547,8 +1547,7 @@ struct BSScrapArray_BGSPerk_ptr {
 };
 
 void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, BSScrapArray_BGSPerk_ptr* arOutA) {
-    TESConditionItem* pitem = arRecipe.Conditions;
-    while (pitem) {
+    for (TESConditionItem* pitem = arRecipe.Conditions; pitem; pitem = pitem->pNext) {
         if (static_cast<uint32_t>(pitem->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* pperk = pitem->m_o20;
             if (pperk) {
@@ -1565,7 +1564,6 @@ void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecip
                 }
             }
         }
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe
@@ -8406,7 +8404,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8415,7 +8413,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu
 
@@ -8590,14 +8588,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu();
 
-uint64_t init_g_WorkshopMenuFactory()
+void init_g_WorkshopMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "WorkshopMenu", (void*)&TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "WorkshopMenu", (void*)&TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_WorkshopMenuFactory
 
@@ -8653,10 +8651,10 @@ void atexit_nsWorkshopMenu_strUpdateButtons();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Update Buttons" string and schedules its release.  src: STRING "Update Buttons"
-int init_nsWorkshopMenu_strUpdateButtons()
+void init_nsWorkshopMenu_strUpdateButtons()
 {
     BSFixedString_ctor_char(&strUpdateButtons, "Update Buttons");
-    return atexit_atonexit(atexit_nsWorkshopMenu_strUpdateButtons);
+    atexit_atonexit(atexit_nsWorkshopMenu_strUpdateButtons);
 }
 }   // namespace ns_init_nsWorkshopMenu_strUpdateButtons
 

@@ -2446,7 +2446,7 @@ extern "C" CombatStaticBlackboardMemberArray BSTSingletonImplicit_instance_Comba
 // src: PDB 1.10.155 BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow,CombatBehaviorContextBase> > >::QInstance
 extern "C" CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextThrow;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextThrow;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextThrow, 1, 0);
@@ -2672,9 +2672,9 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Comba
 __int64 __fastcall atexit_atonexit(__int64);
 __int64 __fastcall atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow(void);
 
-__int64 __fastcall init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow()
+void __fastcall init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow()
 {
-  return atexit_atonexit((__int64)atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow);
+  atexit_atonexit((__int64)atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow
 

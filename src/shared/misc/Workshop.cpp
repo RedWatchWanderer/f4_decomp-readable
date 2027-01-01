@@ -1,5 +1,6 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiTransform.h"
@@ -3266,7 +3267,7 @@ struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -3375,7 +3376,7 @@ struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -3603,7 +3604,7 @@ struct BSTObjectArena {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedEdgeArray_IndexOf(BSTObjectArena* arObjectArena, const IdPair* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     IdPair* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     IdPair* current = it.current;
@@ -3684,7 +3685,7 @@ struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedDwordArray_IndexOf(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     uint32_t* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     uint32_t* current = it.current;
@@ -6595,6 +6596,7 @@ struct TESObjectCELL
     uint64_t WaterSet_pTable;
     uint64_t kSpinLock;
     void* pWorldSpace;
+    void* GetWorldSpace() const { return (flags & 1) ? 0 : pWorldSpace; }
 };
 
 struct GridCell
@@ -6633,9 +6635,9 @@ int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* ar
                     continue;
                 apStartCell = 0;
             }
-            void* a = (pcell->flags & 1) ? 0 : pcell->pWorldSpace;
+            void* a = pcell->GetWorldSpace();
             TESObjectCELL* other = *arFunctor->prefCell;
-            void* b = (other->flags & 1) ? 0 : other->pWorldSpace;
+            void* b = other->GetWorldSpace();
             if (a != b)
                 continue;
             TESObjectCELL_ForEachReference_lambda_3f2169cc(pcell, arFunctor->findNearestWorkshopFunctor);
@@ -9545,150 +9547,17 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 
 // @f4 0x140226cb0  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_0d86108d {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class Lambda0d86108d;
-typedef Lambda0d86108d LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_0d86108d(const Lambda0d86108d& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140226cb0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
-done:
-    return result;
-}
+class Lambda0d86108d;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_0d86108d
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_0d86108d::Lambda0d86108d& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140226d40  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
-class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
-typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_e6d372fb(const lambda_3f2169ccefc70eb09a2669d4a0b9edc6& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140226d40
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
-done:
-    return result;
-}
+class lambda_e6d372fb0353050c23c27b164e4f5965;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_e6d372fb::lambda_e6d372fb0353050c23c27b164e4f5965& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140226dd0  shared/extradata/BGSObjectInstanceExtra.h:162
 // Second argument points at an 8-byte value the callee reads.
@@ -9748,16 +9617,21 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanc
 parse_loop:
     {
         uint8_t tag = cursor[3];
-        if (tag == 0)
-            goto parse_zero;
-        if (tag == 0xff)
-            goto empty;
-        uint32_t word = *(uint32_t*)cursor;
-        ++passes;
-        cursor += 4;
-        sum += word & 0xffffff;
-        if (passes < 1)
-            goto parse_loop;
+        if (tag == 0) {
+            uint32_t packed = *(uint32_t*)cursor;
+            uint32_t shifted = packed >> 3;
+            items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
+            count = shifted & 0x1fffff;
+            goto loop_check;
+        }
+        if (tag != 0xff) {
+            uint32_t word = *(uint32_t*)cursor;
+            ++passes;
+            cursor += 4;
+            sum += word & 0xffffff;
+            if (passes < 1)
+                goto parse_loop;
+        }
     }
 
 empty:
@@ -9771,37 +9645,26 @@ loop_check:
             uint32_t value = *(uint32_t*)entry;
             layout::Attachment_Mod* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
-                goto next_item;
+                continue;
             const lambda_1e44b046* node = arFunctor->arFunctor;
             if (entry[6] != 0)
-                goto next_item;
+                continue;
             if (*(uint8_t*)node->abIgnoreCollections != 0) {
                 uint8_t bit = (uint8_t)(resolved->iFormFlags >> 7);
                 if ((bit & 1) != 0)
-                    goto next_item;
+                    continue;
             }
             const lambda_aabeb3da* sink = node->arFunctor;
             BGSConstructibleObject* next = BGSConstructibleObject_FindRecipe(resolved);
             if (!next)
-                goto next_item;
+                continue;
             uint8_t bit2 = (uint8_t)(next->iFormFlags >> 5);
-            if ((bit2 & 1) != 0)
-                goto next_item;
-            Workshop_lambda_b620b0be_operator_call(sink->_processConstructibleObject, next);
-        next_item:
-            ;
+            if ((bit2 & 1) == 0) {
+                Workshop_lambda_b620b0be_operator_call(sink->_processConstructibleObject, next);
+            }
         }
     }
     return;
-
-parse_zero:
-    {
-        uint32_t packed = *(uint32_t*)cursor;
-        uint32_t shifted = packed >> 3;
-        items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
-        count = shifted & 0x1fffff;
-        goto loop_check;
-    }
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f
 
@@ -12621,7 +12484,7 @@ struct Functor
 
 uint32_t BSTBTreePolicy_IterateNode_lambda_7d192be0(BSTBTreePolicy_Node* apNode, const Functor& arFunctor) throw()
 {
-    int32_t uientry = apNode->uiUsedEntries;
+    unsigned int uientry = apNode->uiUsedEntries;
     const Functor* pf = &arFunctor;
     BSTBTreePolicy_Node* pNode = apNode;
     char* pDelta = reinterpret_cast<char*>(pNode);
@@ -15675,6 +15538,12 @@ Item* std_Allocate_lambda_f84b8c60(size_t _Count)
 
 // @f4 0x14022d150  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
+struct ActorValue
+{
+    char pad0[0x410];
+    ActorValueInfo* pLOGIC_OUTPUT; // +0x410
+};
+
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -15692,7 +15561,7 @@ extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, layo
             uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
                 reinterpret_cast<uint8_t*>(obj) + 0x58,
-                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
+                ((ActorValue*)mgr2)->pLOGIC_OUTPUT,
                 -1.0f);
         }
     }

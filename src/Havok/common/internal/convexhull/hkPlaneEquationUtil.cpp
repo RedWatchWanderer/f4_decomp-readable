@@ -271,7 +271,6 @@ void hkPlaneEquationUtil::weldXsortedVertices(float weldTolerance,
     int needed;
     float scratchForTolerance;
 
-
     remaining = verts.getSize() - 1;
     cur = verts.begin();
     tol = _mm_load_ss(&weldTolerance);
@@ -292,17 +291,17 @@ loopTop:
     minX = _mm_sub_ps(_mm_shuffle_ps(currVec, currVec, 0),
                       _mm_shuffle_ps(xTolPacked, xTolPacked, 0));
 
-checkScan:
-    scanVec = scan->m_quad;
-    scanX = _mm_shuffle_ps(scanVec, scanVec, 0);
-    if (_mm_ucomilt_ss(scanX, minX))
-        goto copyVertex;
-    dist = DistanceSum(scanVec, currVec);
-    if (_mm_ucomilt_ss(dist, tol))
-        goto secondLoop;
-    scan = scan - 1;
-    if (scan >= verts.begin())
-        goto checkScan;
+    do
+    {
+        scanVec = scan->m_quad;
+        scanX = _mm_shuffle_ps(scanVec, scanVec, 0);
+        if (_mm_ucomilt_ss(scanX, minX))
+            break;
+        dist = DistanceSum(scanVec, currVec);
+        if (_mm_ucomilt_ss(dist, tol))
+            goto secondLoop;
+        scan = scan - 1;
+    } while (scan >= verts.begin());
 
 copyVertex:
     copiedValue = cur->m_quad;
@@ -322,15 +321,15 @@ secondLoop:
         goto skipVertex;
     refVec = scan->m_quad;
 
-scanLoop:
-    dist = DistanceSum(refVec, (cur + 1)->m_quad);
-    if (!_mm_ucomilt_ss(dist, tol))
-        goto skipVertex;
-    cur = cur + 1;
-    remaining = remaining - 1;
-    inner = inner - 1;
-    if (inner >= 0)
-        goto scanLoop;
+    do
+    {
+        dist = DistanceSum(refVec, (cur + 1)->m_quad);
+        if (!_mm_ucomilt_ss(dist, tol))
+            break;
+        cur = cur + 1;
+        remaining = remaining - 1;
+        inner = inner - 1;
+    } while (inner >= 0);
 
 skipVertex:
     cur = cur + 1;
@@ -492,15 +491,15 @@ public:
 
 void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate
 
@@ -508,7 +507,7 @@ void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(Val
 namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack {
 struct IntersectionPoint
 {
-    __m128 unk00;
+    __m128 m_location;
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack
@@ -519,7 +518,7 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack {
 struct VisitedEdge
 {
     __m128 unk00;
-    __m128 unk10;
+    __m128 m_intersectionLineDir;
 };
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack
 template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge&);
@@ -594,7 +593,7 @@ int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* objec
 namespace ns_hkArray_pushBack_IntersectionPoint {
 struct IntersectionPoint
 {
-    __m128 unk00;
+    __m128 m_location;
     __m128 unk10;
 };
 }   // namespace ns_hkArray_pushBack_IntersectionPoint
@@ -605,7 +604,7 @@ namespace ns_hkArray_pushBack_VisitedEdge {
 struct VisitedEdge
 {
     __m128 unk00;
-    __m128 unk10;
+    __m128 m_intersectionLineDir;
 };
 }   // namespace ns_hkArray_pushBack_VisitedEdge
 template void hkArray<ns_hkArray_pushBack_VisitedEdge::VisitedEdge, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_VisitedEdge::VisitedEdge&);

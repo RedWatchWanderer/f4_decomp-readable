@@ -676,14 +676,14 @@ LazyTableEntry* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAn
 void* BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void* data, void* argument);
 
 // src: reasoned name (resolves and caches a table entry on first use, then forwards to it)
-void* ForwardToCachedEntry(void* apSink)
+void ForwardToCachedEntry(void* apSink)
 {
     LazyTableEntry* entry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
     if (!entry) {
         entry = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->key);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = entry;
     }
-    return BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, apSink);
+    BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_DialogueMenu
 
@@ -1257,10 +1257,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueMenu {
 extern float fHk2BSScaleSC_DialogueMenu;
 extern float fBS2HkScaleSC_DialogueMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_DialogueMenu()
+void init_bhkConvert_fBS2HkScaleSC_DialogueMenu()
 {
     fBS2HkScaleSC_DialogueMenu = 1.0f / fHk2BSScaleSC_DialogueMenu;
-    return 1.0f / fHk2BSScaleSC_DialogueMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueMenu
 
@@ -1303,14 +1302,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu();
 
-uint64_t init_g_DialogueMenuFactory()
+void init_g_DialogueMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_DialogueMenuFactory
 

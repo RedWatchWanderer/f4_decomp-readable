@@ -7925,29 +7925,27 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     count = *(int*)(obj + 0x38);
     cursor = *(__int64*)(obj + 0x30);
     value = ptr + 128;
-    if (count != 0) {
-        do {
-            value2 = *(int*)cursor;
-            ptr2 = *(__int64*)aFunctor;
-            value3 = (__int64)&value4;
-            value5 = value2;
-            --count;
-            ptr3 = ptr2 + 288;
-            BSCRC32_GenerateCRC_2(value3, value5, 0);
-            ptr4 = *(__int64*)(ptr3 + 0x20);
-            if (ptr4 != 0) {
-                value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
-                value7 = value6 + (value6 << 1);
-                ptr5 = ptr4 + (value7 << 3);
-                if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
-                    ptr6 = 0;
-                    again:
-                    if (*(int*)ptr5 != (int)value2) {
-                        ptr6 = ptr5;
-                        ptr5 = *(__int64*)(ptr5 + 0x10);
-                        if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
-                        goto done;
-                    }
+    while (count != 0) {
+        value2 = *(int*)cursor;
+        ptr2 = *(__int64*)aFunctor;
+        value3 = (__int64)&value4;
+        value5 = value2;
+        --count;
+        ptr3 = ptr2 + 288;
+        BSCRC32_GenerateCRC_2(value3, value5, 0);
+        ptr4 = *(__int64*)(ptr3 + 0x20);
+        if (ptr4 != 0) {
+            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
+            value7 = value6 + (value6 << 1);
+            ptr5 = ptr4 + (value7 << 3);
+            if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {
+                ptr6 = 0;
+                again:
+                if (*(int*)ptr5 != (int)value2) {
+                    ptr6 = ptr5;
+                    ptr5 = *(__int64*)(ptr5 + 0x10);
+                    if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
+                } else {
                     ptr7 = *(__int64*)(ptr5 + 0x10);
                     value8 = *(__int64*)(ptr3 + 0x10);
                     value9 = *(__int64*)(ptr5 + 8);
@@ -7971,16 +7969,15 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
                     }
                 }
             }
-            done:
-            cursor += 4;
-            if ((unsigned __int64)cursor >= (unsigned __int64)value) {
-                ptr = *(__int64*)(ptr + 0x80);
-                if (ptr != 0) {
-                    cursor = ptr;
-                    value = ptr + 128;
-                }
+        }
+        cursor += 4;
+        if ((unsigned __int64)cursor >= (unsigned __int64)value) {
+            ptr = *(__int64*)(ptr + 0x80);
+            if (ptr != 0) {
+                cursor = ptr;
+                value = ptr + 128;
             }
-        } while (count != 0);
+        }
     }
     return BSContainer::Continue;
 }
@@ -8810,7 +8807,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_5d82e822(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5d82e822(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -8831,7 +8828,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5d82e822(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5d82e822
 
@@ -10330,25 +10326,21 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* ref = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (ref != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* ref = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (ref != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
                     }
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -10398,25 +10390,21 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* ref = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (ref != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* ref = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (ref != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
                     }
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -10563,23 +10551,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     Entry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    SharedBlock* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                SharedBlock* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_BSISoundCategoryUtils(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -10758,17 +10742,13 @@ void BSTScatterTableBase_KillTable_BSAudio(BSTScatterTableBase* table, SlotCallb
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                uisize--;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, pentry->field_8);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry++;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, pentry->field_8);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            pentry++;
         }
         if (abFreeMemory) {
             table->uiSize = 0;
@@ -13921,8 +13901,7 @@ void BSTScatterTableBase_dtor_BSGameSound(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSGameSound(entry, &entry->owner);
                 entry->data = 0;
@@ -13974,8 +13953,7 @@ void BSTScatterTableBase_dtor_BSMultisound(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSMultisound(entry, &entry->owner);
                 entry->data = 0;
@@ -14027,8 +14005,7 @@ void BSTScatterTableBase_dtor_BSSoundInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSoundInfo(entry, &entry->owner);
                 entry->data = 0;
@@ -14280,8 +14257,7 @@ void BSTScatterTableBase_dtor_NiAVObject_BSISoundOutputModel(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSISoundOutputModel(entry, &entry->owner);
                 entry->data = 0;
@@ -14385,17 +14361,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAudio() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSAudio(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSAudio(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;
@@ -17754,7 +17726,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils(ArrayAllocator
 // @f4 0x141ae1c30  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -17770,13 +17742,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

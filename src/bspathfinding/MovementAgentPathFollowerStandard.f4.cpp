@@ -1554,7 +1554,7 @@ struct BSTSmartPointer_IMovementPlayIdleResult {
 };
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadInt(int &) = 0;
@@ -1567,13 +1567,13 @@ public:
   virtual void ReadBool(bool &) = 0;
   virtual void ReadLocation(void *) = 0;
   virtual void ReadNode(void *) = 0;
-  virtual void ReadRequest(BSPathingRequest *&) = 0;
-  virtual void ReadSolution(BSPathingSolution *&) = 0;
-  virtual void ReadIdleResult(BSTSmartPointer_IMovementPlayIdleResult &) = 0;
+  virtual void DoReadPathingRequest(BSPathingRequest *&) = 0;
+  virtual void DoReadPathingSolution(BSPathingSolution *&) = 0;
+  virtual void DoReadPlayIdleResult(BSTSmartPointer_IMovementPlayIdleResult &) = 0;
   virtual void ReadAction(void *) = 0;
   virtual void ReadSpeed(void *) = 0;
   virtual void ReadParameter(void *) = 0;
-  virtual unsigned GetVersion() const = 0;
+  virtual unsigned GetDynamicDataVersionNumber() const = 0;
   template <class T> void ReadEnum(T &e) {
     unsigned raw;
     ReadUnsigned(raw);
@@ -1755,17 +1755,17 @@ public:
 void MovementAgentPathFollowerStandard::LoadGame(
     BSPathingStreamRead &arStream) {
   arStream.ReadEnum(eState);
-  arStream.ReadRequest(spRequest);
-  arStream.ReadSolution(spPath);
+  arStream.DoReadPathingRequest(spRequest);
+  arStream.DoReadPathingSolution(spPath);
   LastMovementEuler.Read(arStream);
   LastPointOnPath.Read(arStream);
   arStream.ReadFloat(fLastParameter);
   BSTSmartPointer_IMovementPlayIdleResult spthisAsPlayIdleResult(this);
-  arStream.ReadIdleResult(spthisAsPlayIdleResult);
+  arStream.DoReadPlayIdleResult(spthisAsPlayIdleResult);
   arStream.ReadFloat(fPointOnRadiusParameter);
   arStream.ReadFloat(fNextActionParameter);
   arStream.ReadFloat(fNextActionSpeed);
-  if (arStream.GetVersion() >= 28)
+  if (arStream.GetDynamicDataVersionNumber() >= 28)
     arStream.ReadBool(bNextActionNormalized);
   else
     bNextActionNormalized = false;
@@ -1774,7 +1774,7 @@ void MovementAgentPathFollowerStandard::LoadGame(
   TweenerOutput.movement.Read(arStream);
   TweenerOutput.rotation.Read(arStream);
   bool bsavedStoredIdle = false;
-  if (arStream.GetVersion() >= 22) {
+  if (arStream.GetDynamicDataVersionNumber() >= 22) {
     arStream.ReadBool(bsavedStoredIdle);
     if (bsavedStoredIdle) {
       spStoredIdle = new PathIdleData();
@@ -2390,7 +2390,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>.
 // src: PC_PDB_2019 0x142b3ae40
-int InitMovementAgentPathFollowerStandardCreator() {
+void InitMovementAgentPathFollowerStandardCreator() {
     {
         if ((S7_MovementAgentPathFollowerStandard & 1) == 0) {
             S7_MovementAgentPathFollowerStandard |= 1;
@@ -2404,7 +2404,7 @@ int InitMovementAgentPathFollowerStandardCreator() {
         autoRegisterMovementAgentPathFollowerStandard = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementAgentPathFollowerStandard));
         MovementAgent::RegisterSaveType(13, typeString_MovementAgentPathFollowerStandard);
     }
-    return atexit(atexit_autoRegisterMovementAgentPathFollowerStandard);
+    atexit(atexit_autoRegisterMovementAgentPathFollowerStandard);
 }
 }   // namespace ns_init_autoRegisterMovementAgentPathFollowerStandard
 

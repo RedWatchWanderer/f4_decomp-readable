@@ -1883,8 +1883,8 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    int32_t uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
-    if (uielementIndex == -1)
+    unsigned int uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    if (uielementIndex == 0xFFFFFFFF)
     {
         uielementIndex = Size;
         void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve();
@@ -2517,7 +2517,7 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
@@ -4927,17 +4927,13 @@ struct CollectQualifyingSubgraphsFunctor {
 
 extern "C" void CollectQualifyingSubgraphsFunctor_CollateData(CollectQualifyingSubgraphsFunctor* self)
 {
-    uint32_t ui = 0;
-    if (self->CollectedData_iSize > 0) {
-        do {
-            void* base = self->CollectedData_pBuffer;
-            void* items = self->rSubGraphA;
-            uint64_t offset = static_cast<uint64_t>(ui) * 3;
-            offset <<= 4;
-            void* item = static_cast<uint8_t*>(base) + 0x20 + offset;
-            AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(items, item);
-            ++ui;
-        } while (ui < self->CollectedData_iSize);
+    for (uint32_t ui = 0; ui < self->CollectedData_iSize; ++ui) {
+        void* base = self->CollectedData_pBuffer;
+        void* items = self->rSubGraphA;
+        uint64_t offset = static_cast<uint64_t>(ui) * 3;
+        offset <<= 4;
+        void* item = static_cast<uint8_t*>(base) + 0x20 + offset;
+        AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(items, item);
     }
 }
 }   // namespace ns_CollectQualifyingSubgraphsFunctor_CollateData
@@ -5732,13 +5728,12 @@ LocalHkVector4Comparison hkSimdFloat32::hkSimdFloat32_greater(const hkSimdFloat3
 }   // namespace ns_hkSimdFloat32_greater
 
 // @f4 0x1401a3100  Havok/physics/physics/collide/shape/convex/hknpConvexShape.inl:74
-uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
+void hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
     *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
     *reinterpret_cast<float*>(self + 0x14) = radius;
     *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(numVertices);
     *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
-    return 0xfff0;
 }
 
 // @f4 0x1401a3130  Havok/physics/physics/collide/shape/hknpShape.inl:60
@@ -5850,8 +5845,8 @@ void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t newMe
 {
     newMemSizeAndFlags <<= 16;
     for (;;) {
-        long oldVal = flags->m_memSizeAndRefCount;
-        long newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
+        unsigned int oldVal = flags->m_memSizeAndRefCount;
+        unsigned int newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
         if (_InterlockedCompareExchange(&flags->m_memSizeAndRefCount, newVal, oldVal) == oldVal)
             break;
     }

@@ -235,7 +235,7 @@ void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arS
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
     arStream->unk08(self->fNextNodeParameter);
-    int uifunctorIndex = arFunctorMapper->unk08(self->pEndReachedFunctor);
+    unsigned int uifunctorIndex = arFunctorMapper->unk08(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
     arStream->unk50(self->bActorVectorToPathContributing);
     arStream->unk50(self->bPassedParameterIsGoal);
@@ -602,7 +602,7 @@ struct IMovementState
     virtual void DoGetMovementHeight();
     virtual void DoGetMovementPitch();
     virtual void DoGetLookingHeight();
-    virtual float GetSlot17() const;
+    virtual float DoGetPathingRadius() const;
 };
 bool IMovementState_IsCharacterStateGroundBased(const IMovementState* apMovementState);
 struct PathFollowerStateUpdateData
@@ -664,7 +664,7 @@ contributing:
         {
             float fdistFromPathForFollowingRadiusMult = fDistFromPathForFollowingRadiusMultSC_uValue_str;
             XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
-            float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).GetSlot17() * fdistFromPathForFollowingRadiusMult);
+            float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).DoGetPathingRadius() * fdistFromPathForFollowingRadiusMult);
             if (fRatio > 1.0f)
                 fRatio = 1.0f;
             else if (!(fRatio >= 0.0f))

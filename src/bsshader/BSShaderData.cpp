@@ -485,7 +485,7 @@ public:
     virtual uint64_t DeleteThis(uint64_t, uint64_t) = 0;
 };
 
-uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
+void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
@@ -506,7 +506,6 @@ uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
     const uint32_t value701 = self->eClampMode;
     *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
-    return value701;
 }
 }   // namespace ns_BSShaderData_SetupTexturesLightingShader
 
@@ -2286,14 +2285,14 @@ namespace ns_BSShaderData_CopyTemplateData {
 
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
         uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
-            Release();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -2562,21 +2561,21 @@ namespace ns_ParseColorHelper {
 
 float ParseColorHelper(const uint8_t* apColorDef)
 {
-    uint8_t ones = apColorDef[1];
+    char ones = apColorDef[1];
     if ((uint8_t)(ones - 'A') <= 5)
-        ones = (uint8_t)(ones + 0xC9);
+        ones = (ones + 0xC9);
     else if ((uint8_t)(ones - 'a') <= 5)
-        ones = (uint8_t)(ones + 0xA9);
+        ones = (ones + 0xA9);
     else
-        ones = (uint8_t)(ones + 0xD0);
+        ones = (ones + 0xD0);
 
-    uint8_t sixteens = apColorDef[0];
+    char sixteens = apColorDef[0];
     if ((uint8_t)(sixteens - 'A') <= 5)
-        sixteens = (uint8_t)(sixteens + 0xC9);
+        sixteens = (sixteens + 0xC9);
     else if ((uint8_t)(sixteens - 'a') <= 5)
-        sixteens = (uint8_t)(sixteens + 0xA9);
+        sixteens = (sixteens + 0xA9);
     else
-        sixteens = (uint8_t)(sixteens + 0xD0);
+        sixteens = (sixteens + 0xD0);
 
     int value = ((int8_t)sixteens << 4) + (int8_t)ones;
     return (float)value * 0.003921569f;
@@ -4390,8 +4389,7 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
-    uint64_t count = 2;
-    do
+    for (uint64_t count = 2; count != 0; --count)
     {
         self->pLoc[0] = p[-2];
         ++self->pLoc;
@@ -4406,8 +4404,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
         self->pLoc[0] = p[3];
         ++self->pLoc;
         p += 6;
-        --count;
-    } while (count != 0);
+    }
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor
@@ -4773,7 +4770,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 
 // @f4 0x1427ca010  bsshader/shaders/BSEffectShaderProperty.h:201
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
+void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
@@ -4784,7 +4781,6 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* se
     *reinterpret_cast<uint32_t*>(value2 + 0x50) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x54) = value8;
-    return value8;
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 
@@ -4976,7 +4972,7 @@ void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0  bsshader/shaders/BSEffectShaderProperty.h:159
-uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
+void BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -4987,7 +4983,6 @@ uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffD
     *reinterpret_cast<uint32_t*>(value2 + 0x40) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x44) = value8;
-    return value8;
 }
 
 // @f4 0x1427ca0e0  bsshader/shaders/BSLightingShaderProperty.h:437
@@ -5528,13 +5523,12 @@ extern void* ALPHA_MODE_BLEND_NAMES_1;
 extern void* ALPHA_MODE_BLEND_NAMES_2;
 extern void* ALPHA_MODE_BLEND_NAMES_3;
 
-void* init_ALPHA_MODE_BLEND_NAMES()
+void init_ALPHA_MODE_BLEND_NAMES()
 {
     ALPHA_MODE_BLEND_NAMES = BLEND_MODE_NONE;
     ALPHA_MODE_BLEND_NAMES_1 = BLEND_MODE_STANDARD;
     ALPHA_MODE_BLEND_NAMES_2 = BLEND_MODE_ADDITIVE;
     ALPHA_MODE_BLEND_NAMES_3 = BLEND_MODE_MULTIPLICATIVE;
-    return BLEND_MODE_MULTIPLICATIVE;
 }
 }   // namespace ns_init_ALPHA_MODE_BLEND_NAMES
 

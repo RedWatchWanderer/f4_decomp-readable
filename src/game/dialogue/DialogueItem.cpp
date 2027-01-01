@@ -489,14 +489,14 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
     if (target != 0)
     {
         uint32_t count = array->lResponses_iSize;
-        int index = -1;
+        unsigned int index = 0xFFFFFFFF;
         uint32_t i = 0;
-        for (; i < count && index == -1; ++i)
+        for (; i < count && index == 0xFFFFFFFF; ++i)
         {
             if (array->lResponses_pBuffer[i] == target)
                 index = i;
         }
-        if (index != -1)
+        if (index != 0xFFFFFFFF)
             array->CurrentResponse = index;
     }
     else
@@ -1111,7 +1111,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dia
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1120,7 +1120,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem
 

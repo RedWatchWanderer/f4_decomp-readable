@@ -18,7 +18,7 @@ struct Object
 struct Arg1
 {
 	char pad00[0x78];
-	unsigned int u78;
+	unsigned int m_fEmitterRadius;
 };
 
 void NiPSysVolumeEmitter_CopyMembers();
@@ -27,7 +27,7 @@ void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
 	unsigned int u782 = apThis->u78;
-	apArg1->u78 = u782;
+	apArg1->m_fEmitterRadius = u782;
 }
 
 // @f4 0x141c79520  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:94
@@ -44,6 +44,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -57,7 +63,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);

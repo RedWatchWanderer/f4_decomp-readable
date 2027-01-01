@@ -499,65 +499,65 @@ namespace ns_GameScript_st_Utility_GetMinFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -597,65 +597,65 @@ namespace ns_GameScript_st_Utility_GetMaxFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -936,65 +936,65 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual void Unk09();
         virtual void Unk10();
         virtual void Unk11();
-        virtual void Unk12();
-        virtual void Unk13();
-        virtual void Unk14();
-        virtual void Unk15();
-        virtual void Unk16();
-        virtual void Unk17();
-        virtual void Unk18();
-        virtual void Unk19();
-        virtual void Unk20();
-        virtual void Unk21();
+        virtual void GetTypeIDForScriptObject();
+        virtual void GetScriptObjectsWithATypeID();
+        virtual void GetParentNativeType();
+        virtual void TypeIsValid();
+        virtual void ReloadType();
+        virtual void TasksToJobs();
+        virtual void CalculateFullReloadList();
+        virtual void GetScriptStructType();
+        virtual void GetScriptStructTypeNoLoad();
+        virtual void GetChildStructTypes();
         virtual void Unk22();
         virtual void Unk23();
-        virtual void Unk24();
+        virtual void CreateStruct();
         virtual void Unk25();
         virtual void Unk26();
-        virtual void Unk27();
+        virtual void BindNativeMethod();
         virtual void Unk28();
         virtual void Unk29();
-        virtual void Unk30();
-        virtual void Unk31();
-        virtual void Unk32();
-        virtual void Unk33();
-        virtual void Unk34();
-        virtual void Unk35();
-        virtual void Unk36();
+        virtual void ForEachBoundObject();
+        virtual void FindBoundObject();
+        virtual void MoveBoundObjects();
+        virtual void ResetAllBoundObjects();
+        virtual void CastObject();
+        virtual void SetPropertyValue();
+        virtual void GetPropertyValue();
         virtual void Unk37();
         virtual void Unk38();
-        virtual void Unk39();
-        virtual void Unk40();
-        virtual void Unk41();
-        virtual void Unk42();
-        virtual void Unk43();
-        virtual void Unk44();
+        virtual void HandleImplementsEvent();
+        virtual void AddEventRelay();
+        virtual void RemoveEventRelay();
+        virtual void RemoveAllEventRelays();
+        virtual void SendEvent();
+        virtual void DispatchStaticCall();
         virtual void Unk45();
         virtual void Unk46();
-        virtual void Unk47();
-        virtual void Unk48();
-        virtual void Unk49();
-        virtual void Unk50();
+        virtual void DispatchUnboundMethodCall();
+        virtual void IsWaitingOnLatent();
+        virtual void ReturnFromLatent();
+        virtual void GetErrorLogger();
         virtual void Unk51();
         virtual void Unk52();
         virtual void Unk53();
         virtual void Unk54();
-        virtual void Unk55();
-        virtual void Unk56();
-        virtual void Unk57();
-        virtual void Unk58();
-        virtual void Unk59();
+        virtual void GetSavePatcherInterface();
+        virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent();
+        virtual void RegisterForStatsEvent();
+        virtual void UnregisterForStatsEvent();
         virtual void TraceStack(const Internal::CachedErrorMessage& message, uint32_t stackID, ErrorSeverity severity);
         void Trace(const Internal::CachedErrorMessage& message, uint32_t stackID, ErrorSeverity severity) throw()
         {
@@ -1105,30 +1105,30 @@ struct NativeFunction
 struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -2141,13 +2141,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& objectType);
 
@@ -3323,7 +3323,7 @@ void BGSUtilityBindings_lambda_2c634954_operator_call(void* owner, StringHandle*
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -3333,7 +3333,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSUtilityBindings_lambda_2c634954_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg
 

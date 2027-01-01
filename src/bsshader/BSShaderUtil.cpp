@@ -97,10 +97,9 @@ void BSShaderUtil_SetMaterialAlpha(NiAVObject* apAVObj, float afAlpha, bool abOn
 // @f4 0x14281a8c0  bsshader/BSShaderUtil.cpp:144
 uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
+void BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
 {
-    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, BSShaderProperty::BSSP_FLAG_COUNT);
-    return callResult1;
+    BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, BSShaderProperty::BSSP_FLAG_COUNT);
 }
 
 // @f4 0x14281a9f0  bsshader/BSShaderUtil.cpp:2255
@@ -601,7 +600,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void unk20();
+    virtual void IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -705,12 +704,12 @@ struct Message {
 void* BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(void* object, Message* message);
 
 // Sends message 26 with the flag.
-void* BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* apRoot, bool abEnable)
+void BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* apRoot, bool abEnable)
 {
     Message enableFunctor;
     enableFunctor.id = 26;
     enableFunctor.flag = abEnable;
-    return BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(apRoot, &enableFunctor);
+    BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(apRoot, &enableFunctor);
 }
 }   // namespace ns_BSShaderUtil_EnableBloodDecalGeometry
 
@@ -1038,7 +1037,7 @@ struct NiAVObject
     virtual void* DeleteThis();
     virtual void* GetRTTI();
     virtual void* unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
     virtual void* IsSwitchNode();
     virtual void* IsFadeNode();
 
@@ -1665,9 +1664,9 @@ struct DoSetProjectedUVData {
 void* BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(void* object, const DoSetProjectedUVData& pair);
 
 // src: reasoned; BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData with the two values packed into a pair. Name unknown.
-void* BSShaderUtil_RecursiveSetProjectedData(NiAVObject* apObject, void* arParams, void* arColor)
+void BSShaderUtil_RecursiveSetProjectedData(NiAVObject* apObject, void* arParams, void* arColor)
 {
-    return BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, DoSetProjectedUVData(arParams, arColor));
+    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, DoSetProjectedUVData(arParams, arColor));
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedData
 
@@ -2011,9 +2010,9 @@ struct NiTransform {
 void* BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(void* a, NiTransform* source, void* point, float radius);
 
 // Calls BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3 with the source's point (+0x30) and radius (+0x3c).
-void* BSShaderUtil_GetD3DTransposeFromNi_NiTransform(void* kD3D, NiTransform* kNi)
+void BSShaderUtil_GetD3DTransposeFromNi_NiTransform(void* kD3D, NiTransform* kNi)
 {
-    return BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->m_Translate, kNi->m_fScale);
+    BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->m_Translate, kNi->m_fScale);
 }
 }   // namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiTransform
 
@@ -3828,7 +3827,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -3876,7 +3875,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
                 }
             }
         }
-        if (Node* pnode = apAVObject->unk20()) {
+        if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

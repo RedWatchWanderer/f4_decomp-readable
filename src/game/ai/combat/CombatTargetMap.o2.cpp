@@ -207,10 +207,10 @@ void atexit_registerCombatTargetLocation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetLocation()
+void init_registerCombatTargetLocation()
 {
     AutoRegisterCombatObject_CombatTargetLocation_ctor(&registerCombatTargetLocation);
-    return atexit_atonexit(atexit_registerCombatTargetLocation);
+    atexit_atonexit(atexit_registerCombatTargetLocation);
 }
 }   // namespace ns_init_registerCombatTargetLocation
 
@@ -222,10 +222,10 @@ void atexit_registerCombatTargetLocationSearch();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetLocationSearch()
+void init_registerCombatTargetLocationSearch()
 {
     AutoRegisterCombatObject_CombatTargetLocationSearch_ctor(&registerCombatTargetLocationSearch);
-    return atexit_atonexit(atexit_registerCombatTargetLocationSearch);
+    atexit_atonexit(atexit_registerCombatTargetLocationSearch);
 }
 
 // @f4 0x142abaca0  game/ai/combat/CombatTargetMap.cpp:51
@@ -237,10 +237,10 @@ void atexit_registerCombatTargetLocationSearchResult();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetLocationSearchResult()
+void init_registerCombatTargetLocationSearchResult()
 {
     AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor(&registerCombatTargetLocationSearchResult);
-    return atexit_atonexit(atexit_registerCombatTargetLocationSearchResult);
+    atexit_atonexit(atexit_registerCombatTargetLocationSearchResult);
 }
 }   // namespace ns_init_registerCombatTargetLocationSearchResult
 
@@ -330,7 +330,7 @@ extern void* autoRegisterCombatPathingRequestFindTargetLocation_at_18;
 extern void* autoRegisterCombatPathingRequestFindTargetLocation_at_20;
 extern void* autoRegisterCombatPathingRequestFindTargetLocation_at_28;
 
-void* atexit_autoRegisterCombatPathingRequestFindTargetLocation()
+void atexit_autoRegisterCombatPathingRequestFindTargetLocation()
 {
     autoRegisterCombatPathingRequestFindTargetLocation_at_28 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindTargetLocation_at_20 = IBSTCreator_CombatObjectBase_vftable;
@@ -338,7 +338,6 @@ void* atexit_autoRegisterCombatPathingRequestFindTargetLocation()
     autoRegisterCombatPathingRequestFindTargetLocation_at_10 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindTargetLocation_at_8 = IPathBuilderFactoryBase_vftable;
     autoRegisterCombatPathingRequestFindTargetLocation = IBSTCreator_BSPathingRequest_vftable;
-    return IBSTCreator_BSPathingRequest_vftable;
 }
 
 // @f4 0x142beadc0

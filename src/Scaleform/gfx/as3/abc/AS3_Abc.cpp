@@ -422,7 +422,7 @@ struct ExceptionInfo
 {
     void* m0; // +0x0
     void* m8; // +0x8
-    int m10; // +0x10
+    unsigned long var_name_ind; // +0x10
 };
 
 
@@ -430,7 +430,7 @@ ExceptionInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(Exception
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->var_name_ind = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor
@@ -687,21 +687,16 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* sel
 {
   uint64_t value1;
   uint64_t *value2;
-  uint64_t index;
 
   value1 = self->Info.Data.Size;
-  index = 0;
-  if (value1 != 0) {
-    do {
-      value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
-      if (value2 != (uint64_t *)0x0) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2[8]);
-        value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value2);
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
-      }
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; ++index) {
+    value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
+    if (value2 != (uint64_t *)0x0) {
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2[8]);
+      value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value2);
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+    }
   }
                      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)self->Info.Data.Data);
   return;
@@ -3875,12 +3870,10 @@ void Scaleform_ArrayData_Resize_StringView(Scaleform_ArrayData* array, uint64_t 
 
     if (newSize > oldCount) {
         void** slot = array->Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (slot)
                 *slot = &Scaleform_GFx_AS3_Abc_StringView_Empty;
             ++slot;
-            --remaining;
         }
     }
 }

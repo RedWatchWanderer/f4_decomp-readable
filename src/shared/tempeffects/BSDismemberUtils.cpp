@@ -903,8 +903,8 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
     Context findboneid;
     findboneid.pbonetree = &pbonetree;
     findboneid.apSkinInstance = &apSkinInstance;
-    int uiret = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
-    if (uiret != -1)
+    unsigned int uiret = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
+    if (uiret != 0xFFFFFFFF)
         return uiret;
 
     BSStaticStringT_4096 strSkinBone;
@@ -4342,13 +4342,13 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 
     uint32_t DecRef() {
         uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
-            ReleaseThis();
+            DeleteThis();
         }
         return r;
     }
@@ -5261,7 +5261,7 @@ extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -5316,7 +5316,7 @@ void BSTObjectArena::Clear(bool freePages) {
         if (obj != NULL) {
             long left = _InterlockedDecrement(&obj->m_uiRefCount);
             if (left == 0) {
-                obj->ReleaseThis();
+                obj->DeleteThis();
             }
         }
         Page* cur = pHead;
@@ -6136,9 +6136,18 @@ int BSTObjectArena_QSize_BSSubIndexTriShape(BSTObjectArena* p) { return p->Size;
 }   // namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape
 
 // @f4 0x1402a1a00  shared/tempeffects/BSDismember.h:393
+namespace BSDismember
+{
+    struct DismembermentData
+    {
+        char pad0[0x347150];
+        unsigned int uiStride; // +0x347150
+    };
+}
+
 unsigned int BSDismember_DismembermentData_QStride(void* self)
 {
-    return *(unsigned int*)((char*)self + 0x347150);
+    return ((BSDismember::DismembermentData*)self)->uiStride;
 }
 
 // @f4 0x1402a1a10  bscore/bsstring.h:698
@@ -6655,9 +6664,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 processBone;
+	unsigned __int64 segmentid;
+	unsigned __int64 fn;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
@@ -6674,9 +6683,9 @@ Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->processBone = apThis->processBone;
+	pObject->segmentid = apThis->segmentid;
+	pObject->fn = apThis->fn;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSFlattenedBoneTree
@@ -6746,9 +6755,9 @@ struct Result0
 struct Object
 {
 	char pad00[0x8];
-	unsigned __int64 _Callee__Object_processBone;
-	Type3_10* _Callee__Object_segmentid;
-	unsigned __int64 _Callee__Object_fn;
+	unsigned __int64 processBone;
+	Type3_10* segmentid;
+	unsigned __int64 fn;
 };
 
 struct Type3_10
@@ -6769,10 +6778,10 @@ void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 
 	{
 	if (v1->u100)
 	{
-	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->_Callee__Object_processBone, v1, apThis->_Callee__Object_segmentid->u0);
+	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->processBone, v1, apThis->segmentid->u0);
 	}
 	}
-	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->_Callee__Object_fn);
+	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->fn);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSFlattenedBoneTree
 
@@ -6818,9 +6827,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 processBone;
+	unsigned __int64 segmentid;
+	unsigned __int64 fn;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_BSFlattenedBoneTree[];
@@ -6837,9 +6846,9 @@ Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSFlattenedBoneTree;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->processBone = apThis->processBone;
+	pObject->segmentid = apThis->segmentid;
+	pObject->fn = apThis->fn;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_BSFlattenedBoneTree
@@ -6899,9 +6908,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_processBone;  // 08
-    uint64_t _Callee__Object_segmentid;  // 10
-    uint64_t _Callee__Object_fn;  // 18
+    uint64_t processBone;  // 08
+    uint64_t segmentid;  // 10
+    uint64_t fn;  // 18
     uint64_t unk20;  // 20
 };
 

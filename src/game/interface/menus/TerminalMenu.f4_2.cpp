@@ -1511,12 +1511,10 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
     char* ptarget = buf.pPtr;
     if (source)
     {
-        const char* p = source;
-        while (p && *p)
+        for (const char* p = source; p && *p; ++p)
         {
             if (*p != '\r')
                 *ptarget++ = *p;
-            p++;
         }
     }
     *ptarget = '\0';

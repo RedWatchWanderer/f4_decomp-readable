@@ -5551,9 +5551,9 @@ CombatAnimation::~CombatAnimation()
 namespace ns_CombatSharedPathT_CombatPath_BeginPath {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy() throw();
+  virtual void DeleteThis() throw();
   volatile long m_uiRefCount;
-  __forceinline void DestroyReference() throw() { destroy(); }
+  __forceinline void DestroyReference() throw() { DeleteThis(); }
   __forceinline void release() throw() {
     unsigned refs = _InterlockedDecrement(&m_uiRefCount);
     if (!(refs & 0x3ff))

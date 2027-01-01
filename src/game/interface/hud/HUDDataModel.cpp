@@ -3501,7 +3501,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* arEvent)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
     if (singleton == NULL)
@@ -3509,7 +3509,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState(void* arE
         singleton = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(&singleton->unknown010, arEvent);
+    BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_FaderMenuDisplayState
 
@@ -3592,7 +3592,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* arEvent)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
     if (singleton == NULL)
@@ -3600,7 +3600,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent(void* ar
         singleton = BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_VATSCommandTargetEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(&singleton->unknown010, arEvent);
+    BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent
 
@@ -3685,7 +3685,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEne
 Singleton* BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* arEvent)
+void BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;
     if (singleton == NULL)
@@ -3693,7 +3693,7 @@ void* BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent(void* arEvent)
         singleton = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = singleton;
     }
-    return BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
+    BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent
 
@@ -3872,7 +3872,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSFo
 Singleton* BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(void* object, void* context);
 
-void* BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* apSink)
+void BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* apSink)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
     if (singleton == NULL)
@@ -3880,7 +3880,7 @@ void* BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent(void* apSink
         singleton = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = singleton;
     }
-    return BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(&singleton->unknown010, apSink);
+    BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(&singleton->unknown010, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent
 

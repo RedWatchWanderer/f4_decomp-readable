@@ -713,11 +713,9 @@ struct Object2
 };
 
 
-void* hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& klass, int newVersion)
+void hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& klass, int newVersion)
 {
-    void* value = klass.m_impl;
     klass.m_impl->m20 = newVersion;
-    return value;
 }
 }   // namespace ns_hkDataWorldDict_setClassVersion
 
@@ -6402,44 +6400,42 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     if (value != 0) {
         ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(value2 + 120, value, 0, ptr2);
         value3 = ptr;
-        if (ptr != 0) goto done;
-        strDup = hkString_strDup(value);
-        value5 = value2 + 120;
-        value6 = strDup;
-        value7 = strDup;
-        value3 = strDup;
-        ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
-        goto done;
+        if (ptr == 0) {
+            strDup = hkString_strDup(value);
+            value5 = value2 + 120;
+            value6 = strDup;
+            value7 = strDup;
+            value3 = strDup;
+            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
+        }
+    } else {
+        value3 = 0;
     }
-    value3 = 0;
-    done:
     ptr3 = *(__int64*)(obj + 0x10);
-    if (ptr3 != 0) {
-        do {
-            value8 = *(int*)(ptr3 + 0x48);
-            index = 0;
-            index2 = 0;
-            if (value8 > 0) {
-                cursor = *(__int64*)(ptr3 + 0x40);
-                do {
-                    if (*(__int64*)cursor == value3) goto done2;
-                    ++index2;
-                    ++index;
-                    cursor += 32;
-                } while (index2 < value8);
-            }
-            ptr3 = *(__int64*)(ptr3 + 0x28);
-        } while (ptr3 != 0);
+    while (ptr3 != 0) {
+        value8 = *(int*)(ptr3 + 0x48);
+        index = 0;
+        index2 = 0;
+        if (value8 > 0) {
+            cursor = *(__int64*)(ptr3 + 0x40);
+            do {
+                if (*(__int64*)cursor == value3) {
+                    value9 = ((__int64)(int)index << 5) + *(__int64*)(ptr3 + 0x40);
+                    if (value9 == 0) goto again;
+                    *(__int64*)(obj2 + 8) = value9;
+                    *(__int64*)obj2 = obj;
+                    return obj2;
+                }
+                ++index2;
+                ++index;
+                cursor += 32;
+            } while (index2 < value8);
+        }
+        ptr3 = *(__int64*)(ptr3 + 0x28);
     }
     again:
     *(__int64*)obj2 = 0;
     *(__int64*)(obj2 + 8) = 0;
-    return obj2;
-    done2:
-    value9 = ((__int64)(int)index << 5) + *(__int64*)(ptr3 + 0x40);
-    if (value9 == 0) goto again;
-    *(__int64*)(obj2 + 8) = value9;
-    *(__int64*)obj2 = obj;
     return obj2;
 }
 
@@ -8431,16 +8427,16 @@ struct Object
     StructArrayImplementation* m_impl;  // 0x10
     uint32_t m_index;        // 0x18
 
-    bool StructArrayImplementation_Object_assign_char(const char* name, MemberValue* value);
+    void StructArrayImplementation_Object_assign_char(const char* name, MemberValue* value);
 };
 
 int StructArrayImplementation_findOrAdd(StructArrayImplementation* array, const char* name);
 
 // Sets the named member of this element.
-bool Object::StructArrayImplementation_Object_assign_char(const char* handle, MemberValue* valueIn)
+void Object::StructArrayImplementation_Object_assign_char(const char* handle, MemberValue* valueIn)
 {
     int column = StructArrayImplementation_findOrAdd(m_impl, handle);
-    return m_impl->m_memberData_m_data[column].m_values->SetElementValue(m_index, valueIn);
+    m_impl->m_memberData_m_data[column].m_values->SetElementValue(m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_char
 
@@ -8561,14 +8557,14 @@ struct Object
 
 int StructArrayImplementation_findOrAdd(void* table, void* key);
 
-void* StructArrayImplementation_Object_assign_int64(Object* self, void* handle, void* valueIn)
+void StructArrayImplementation_Object_assign_int64(Object* self, void* handle, void* valueIn)
 {
     int index = StructArrayImplementation_findOrAdd(self->m_impl, handle);
 
     DispatchEntry* entries = (DispatchEntry*)self->m_impl->m_memberData_m_data;
     DispatchObject* object = (DispatchObject*)entries[index].object;
 
-    return object->vtbl->dispatch(object, self->m_index, valueIn);
+    object->vtbl->dispatch(object, self->m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_int64
 
@@ -9415,7 +9411,7 @@ struct InternedStringRefCounted
     virtual void m_vfunc00();
     virtual void m_vfunc08();
     virtual void m_vfunc10();
-    virtual void m_vfunc18();
+    virtual void deleteThisReferencedObject();
 
     RefWord m_uRef;  // 0x08
 };
@@ -9465,7 +9461,7 @@ void InternedStringHandle::clear()
     {
         long next = DecrementRef(&target->m_uRef.m_iWord);
         if ((unsigned short)next == 0)
-            target->m_vfunc18();
+            target->deleteThisReferencedObject();
     }
 
     m_pField0 = &InternedNullRefCounted;
@@ -9574,7 +9570,7 @@ struct hkDataArrayImpl
 {
     virtual void Reserved0();
     virtual void getType();
-    virtual void* Call();   // vtable +0x10
+    virtual void* clear();   // vtable +0x10
 };
 
 struct ArrayOfTuplesImplementation { unsigned char pad18[0x18]; hkDataArrayImpl* m_impl; };
@@ -9583,7 +9579,7 @@ struct View { unsigned char pad10[0x10]; ArrayOfTuplesImplementation* m_owner; }
 // Calls the target's virtual method through the two levels of indirection.
 extern "C" void* ArrayOfTuplesImplementation_View_clear(View* self)
 {
-    return self->m_owner->m_impl->Call();
+    return self->m_owner->m_impl->clear();
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_clear
 
@@ -11894,15 +11890,15 @@ struct hkDataObject_Handle;
 
 struct hkDataObject_Handle
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* p0; // +0x0
+    void* p1; // +0x8
 };
 
 
 hkDataObject_Handle* hkDataObjectDict_getHandle(void* apArg1, hkDataObject_Handle* apArg2)
 {
-    apArg2->m0 = apArg1;
-    apArg2->m8 = 0;
+    apArg2->p0 = apArg1;
+    apArg2->p1 = 0;
     return apArg2;
 }
 }   // namespace ns_hkDataObjectDict_getHandle

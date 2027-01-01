@@ -556,16 +556,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_dtor
 
@@ -586,16 +586,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_float_hkContainerTempAllocator_dtor
 
@@ -1197,15 +1197,15 @@ public:
 
 void hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate
 
@@ -1389,16 +1389,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate
 

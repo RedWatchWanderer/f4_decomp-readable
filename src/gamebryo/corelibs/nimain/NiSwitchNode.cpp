@@ -91,13 +91,12 @@ struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short_NiSwitchNode m_
 
 uint64_t NiNode_LoadBinary();
 
-uint64_t NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
+void NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
 {
     NiNode_LoadBinary();
     kStream->m_pkIstr->Read(&self->m_uFlags, 2);
-    const uint64_t callResult3 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
     self->m_uFlags.Flags = (self->m_uFlags.Flags | 2);
-    return callResult3;
 }
 }   // namespace ns_NiSwitchNode_LoadBinary
 
@@ -1578,8 +1577,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -1594,7 +1599,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_int_NiStream(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
+    s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiStream
 
@@ -1607,8 +1612,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -1623,7 +1634,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
+    s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1637,8 +1648,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
@@ -1653,7 +1670,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_int(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
+    s->Write(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_int_NiSwitchNode
 
@@ -1667,8 +1684,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
@@ -1683,7 +1706,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
+    s->Write(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode
 

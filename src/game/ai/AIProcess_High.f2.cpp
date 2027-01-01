@@ -975,6 +975,12 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* aStartPoint, float a
 }
 
 // @f4 0x140e626f0  game/ai/AIProcess_High.cpp:609
+struct ActorValue
+{
+    char pad0[0xE8];
+    ActorValueInfo* pIDLE_CHATTER_TIME_MIN; // +0xE8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float TESRace_GetChatterMinValue(void* self);
 extern "C" float TESRace_GetChatterMaxValue(void* self);
@@ -994,7 +1000,7 @@ struct Race {
 extern "C" void CalcRandomIdleChatterTime(Cls* self)
 {
     void* a = BSTSingletonImplicit_ActorValue_QInstance();
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0xe8);
+    void* rdi = ((ActorValue*)a)->pIDLE_CHATTER_TIME_MIN;
     void* b = BSTSingletonImplicit_ActorValue_QInstance();
     void* maxInfo = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0xf0);
 

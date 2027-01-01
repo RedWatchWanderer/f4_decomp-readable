@@ -1588,7 +1588,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1597,7 +1597,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQue
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText
 
@@ -1605,16 +1605,16 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQue
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d4240  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText);
 }
 
 // @f4 0x1429d4250  bsresource/bsresourcestreamer.h:162
@@ -1622,8 +1622,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQue
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText
 
@@ -1632,8 +1632,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestIns
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText
 
@@ -1642,8 +1642,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstan
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
@@ -1732,10 +1732,10 @@ void BSFixedString_ctor_char(const char** storage, const char* text);
 void atexit_PlayerLabel();
 int atexit_atonexit(void (*cleanup)());
 
-int init_PlayerLabel()
+void init_PlayerLabel()
 {
     BSFixedString_ctor_char(&PlayerLabel, "Player");
-    return atexit_atonexit(atexit_PlayerLabel);
+    atexit_atonexit(atexit_PlayerLabel);
 }
 }   // namespace ns_init_PlayerLabel
 
@@ -1759,10 +1759,9 @@ void init_RelationshipTag()
 extern float fHk2BSScaleSC_BGSQuestInstanceText;
 extern float fBS2HkScaleSC_BGSQuestInstanceText;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSQuestInstanceText()
+void init_bhkConvert_fBS2HkScaleSC_BGSQuestInstanceText()
 {
     fBS2HkScaleSC_BGSQuestInstanceText = 1.0f / fHk2BSScaleSC_BGSQuestInstanceText;
-    return 1.0f / fHk2BSScaleSC_BGSQuestInstanceText;
 }
 
 // @f4 0x1429d43e0  bspathfinding/MovementDefines.h:247

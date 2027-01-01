@@ -1365,12 +1365,12 @@ struct TargetObject {
 };
 
 extern "C" uint8_t Main_CheckForExit() {
-    uint8_t bexit = 0;
+    bool bexit = false;
     void* rax = BSSystemUtility_QInstance();
     TargetObject* self = reinterpret_cast<TargetObject*>(rax);
 
     if (self->flag != 0) {
-        bexit = 1;
+        bexit = true;
     }
 
     return bexit;
@@ -1745,17 +1745,16 @@ uint64_t BSShaderManager_SetFOV(float);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint64_t Main_spWorldRoot;
 
-uint64_t Main_SetCameraFOV(uint64_t self, float afFOV)
+void Main_SetCameraFOV(uint64_t self, float afFOV)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_VATS;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x40);
     if (value2 == 1) {
-        return value1;
+        return;
     }
     const uint64_t value3 = Main_spWorldRoot;
     BSShaderUtil_SetCameraFOV_BSSceneGraph(value3, afFOV, 0, 0, 1);
-    const uint64_t callResult2 = BSShaderManager_SetFOV(afFOV);
-    return callResult2;
+    BSShaderManager_SetFOV(afFOV);
 }
 }   // namespace ns_Main_SetCameraFOV
 
@@ -2360,10 +2359,10 @@ void Main_InstallNewDLC()
 void Main_RegisterResourceArchives();
 void* BSTextureStreamer_RefreshFromSources();
 
-void* Main_InitArchive()
+void Main_InitArchive()
 {
     Main_RegisterResourceArchives();
-    return BSTextureStreamer_RefreshFromSources();
+    BSTextureStreamer_RefreshFromSources();
 }
 
 // @f4 0x140d3ef60  game/misc/Main.cpp:7546
@@ -2728,25 +2727,25 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t ShaderGarbageCollectorAdd(uint64_t apObject)
+void ShaderGarbageCollectorAdd(uint64_t apObject)
 {
     uint64_t outputValue1;
     outputValue1 = apObject;
     if (!(apObject == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apObject)->value);
     }
-    const uint64_t callResult231 = NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
+    NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
     if (value281 == 0) {
-        return callResult231;
+        return;
     } else {
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (atomicValue381 != 0) {
-            return callResult231;
+            return;
         } else {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
-            const uint64_t callResult471 = reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
-            return callResult471;
+            reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
+            return;
         }
     }
 }
@@ -4857,17 +4856,13 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_M
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -4914,17 +4909,13 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_M
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;

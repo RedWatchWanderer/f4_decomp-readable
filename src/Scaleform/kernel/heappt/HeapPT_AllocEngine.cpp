@@ -986,7 +986,7 @@ struct AllocEngine
     uint8_t pad29[0x707];
     HeapSegment* pCachedBSeg; // +0x730
     Object3* pCachedTSeg; // +0x738
-    int ReleaseCachedMem();
+    void ReleaseCachedMem();
 };
 
 struct HeapSegment
@@ -1005,7 +1005,7 @@ void Scaleform_HeapPT_AllocEngine_freeSegment(AllocEngine*, void*);
 void Scaleform_HeapPT_AllocEngine_freeSegmentTiny(AllocEngine*, void*);
 void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(void*, void*);
 
-int AllocEngine::ReleaseCachedMem()
+void AllocEngine::ReleaseCachedMem()
 {
     if (pCachedBSeg != 0)
     {
@@ -1024,7 +1024,6 @@ int AllocEngine::ReleaseCachedMem()
     }
     pCachedBSeg = 0;
     pCachedTSeg = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_ReleaseCachedMem
 

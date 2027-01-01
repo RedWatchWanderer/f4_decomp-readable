@@ -1695,14 +1695,13 @@ void Array::BSTArray_InitialReserve_Interactions(uint32_t aiReserveSize)
 // @f4 0x140e957b0  bsanimation/BSAnimationGraphChannel.h:119
 uint64_t ActorCopyGraphVariableChannel_Actor_int_operator_call(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint32_t BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
 {
     uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
-    return value3;
 }
 
 // @f4 0x140e957f0  bsanimation/BSAnimationGraphChannel.h:119
@@ -1760,7 +1759,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Int
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1769,7 +1768,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Intera
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Interactions
 
@@ -1862,10 +1861,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Interactions {
 extern float fHk2BSScaleSC_Interactions;
 extern float fBS2HkScaleSC_Interactions;
 
-float init_bhkConvert_fBS2HkScaleSC_Interactions()
+void init_bhkConvert_fBS2HkScaleSC_Interactions()
 {
     fBS2HkScaleSC_Interactions = 1.0f / fHk2BSScaleSC_Interactions;
-    return 1.0f / fHk2BSScaleSC_Interactions;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Interactions
 

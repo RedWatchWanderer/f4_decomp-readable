@@ -1457,10 +1457,10 @@ void TESFurniture_SetupSpecial(int64_t self)
 
 {
   int64_t instance;
-  char bval;
+  bool bval;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  bval = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
   if (bval != '\0') {
     ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
     return;
@@ -3298,8 +3298,7 @@ void BSTScatterTableBase_dtor_TESFurniture(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESFurniture(entry, &entry->owner);
                 entry->data = 0;
@@ -5159,9 +5158,23 @@ uint32_t MaskByteAt17FBy1(const uint8_t* fields) {
 // @f4 0x14031a1d0  shared/tesforms/objects/BGSMod_Object.h:276
 // movzx eax, byte ptr [rcx + 0xc5]. // src: reasoned name
 
+namespace BGSMod
+{
+    namespace Attachment
+    {
+        struct Mod
+        {
+            char pad0[0xC2];
+            unsigned char cTargetFormType; // +0xC2
+            char padC3[0x2];
+            char cPriority; // +0xC5
+        };
+    }
+}
+
 unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc5);
+    return ((BGSMod::Attachment::Mod*)self)->cPriority;
 }
 
 // @f4 0x14031a1e0  shared/tesforms/objects/BGSMod_Object.h:270
@@ -5169,7 +5182,7 @@ unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 
 unsigned char BGSMod_Attachment_Mod_QTarget(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xc2);
+    return ((BGSMod::Attachment::Mod*)self)->cTargetFormType;
 }
 
 // @f4 0x14031a1f0  bscore/BSTScatterTable.h:163

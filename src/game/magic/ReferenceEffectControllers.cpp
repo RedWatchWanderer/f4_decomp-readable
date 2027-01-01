@@ -2345,7 +2345,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   uint8_t h8 [8];
   struct { uint8_t m0[8]; uint64_t * m8; } s18;
 
-  u4 = (uint32_t)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster));
+  u4 = (uint32_t)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource());
   u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   u6 = Actor_GetMagicEquipSlot(u9,u4);
   pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
@@ -2367,7 +2367,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     iFirstPerson = 0;
   }
   *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;
-  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)) == 0)) {
+  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource()) == 0)) {
     u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetTorchBone(l10,u8);
   }
@@ -2875,7 +2875,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ref
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2884,7 +2884,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers
 
@@ -2986,10 +2986,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers {
 extern float fHk2BSScaleSC_ReferenceEffectControllers;
 extern float fBS2HkScaleSC_ReferenceEffectControllers;
 
-float init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers()
+void init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers()
 {
     fBS2HkScaleSC_ReferenceEffectControllers = 1.0f / fHk2BSScaleSC_ReferenceEffectControllers;
-    return 1.0f / fHk2BSScaleSC_ReferenceEffectControllers;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers
 

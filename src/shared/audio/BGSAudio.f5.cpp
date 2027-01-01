@@ -81,14 +81,14 @@ void SettingDestructor_fSidechainAttackSecs_Audio();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fSidechainAttackSecs()
+void init_fSidechainAttackSecs()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fSidechainAttackSecs);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fSidechainAttackSecs_Audio);
+	atexit_atonexit(SettingDestructor_fSidechainAttackSecs_Audio);
 }
 }   // namespace ns_init_fSidechainAttackSecs
 
@@ -111,14 +111,14 @@ void SettingDestructor_fSidechainReleaseSecs_Audio();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fSidechainReleaseSecs()
+void init_fSidechainReleaseSecs()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fSidechainReleaseSecs);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fSidechainReleaseSecs_Audio);
+	atexit_atonexit(SettingDestructor_fSidechainReleaseSecs_Audio);
 }
 }   // namespace ns_init_fSidechainReleaseSecs
 
@@ -141,14 +141,14 @@ void SettingDestructor_fSidechainThresholdMaxDB_Audio();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fSidechainThresholdMaxDB()
+void init_fSidechainThresholdMaxDB()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fSidechainThresholdMaxDB);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fSidechainThresholdMaxDB_Audio);
+	atexit_atonexit(SettingDestructor_fSidechainThresholdMaxDB_Audio);
 }
 }   // namespace ns_init_fSidechainThresholdMaxDB
 

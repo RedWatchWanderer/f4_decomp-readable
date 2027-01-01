@@ -40,7 +40,7 @@ struct hkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
     uint16_t m_refCount;
     uint16_t m_memSize;
 };
@@ -78,7 +78,7 @@ hkbModifierList::~hkbModifierList()
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if ((uint16_t)newVal == 0)
             {
-                modifier->DeleteThisReferencedObject();
+                modifier->deleteThisReferencedObject();
             }
         }
     }
@@ -664,15 +664,15 @@ public:
 
 void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkbModifier_clearAndDeallocate
 

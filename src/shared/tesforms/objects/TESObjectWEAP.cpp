@@ -3069,7 +3069,7 @@ extern "C" BGSImpactData* BGSImpactDataSet_GetImpactData_uint(void* self);
 
 extern "C" void* TESObjectWEAP_GetDecalTextureSet(layout::TESObjectWEAP* self, void* aehkMatType, layout::TESObjectWEAP_InstanceData* apData)
 {
-    void* pset;
+    BGSImpactDataSet* pset;
     if (apData != nullptr) {
         pset = apData->pImpactDataSet;
     } else {
@@ -3093,7 +3093,7 @@ extern void *BGSImpactDataSet_GetImpactData_uint(void *state);
 void *ResolveOverrideOrOwnerState(layout::TESObjectWEAP* owner, void *aehkMatType,
                                   const layout::TESObjectWEAP_InstanceData* apData) {
   (void)aehkMatType;
-  void *pset =
+  BGSImpactDataSet *pset =
       apData
           ? apData->pImpactDataSet
           : owner->WeaponData.pImpactDataSet;
@@ -9144,7 +9144,7 @@ uint16_t BGSMod_Property_Mod_StepValue_int(void* target, uint16_t first, uint32_
 
 void WeaponProperties_ModusAttackDamage(InstanceData* arData, void* arMod, TESBoundObject* apObj, uint8_t acRank)
 {
-    uint32_t ibasedata;
+    int ibasedata;
     if (apObj && apObj->GetBaseInstanceData())
         ibasedata = apObj->GetBaseInstanceData()->usAttackDamage;
     else
@@ -9196,7 +9196,7 @@ extern "C" void WeaponProperties_ModuiValue(InstanceData* arData, void* arMod, v
         r8d = 0;
     }
     uint32_t edx = arData->uiValue;
-    uint32_t ival = BGSMod_Property_Mod_StepValue_int(arMod, edx, r8d, acRank);
+    int ival = BGSMod_Property_Mod_StepValue_int(arMod, edx, r8d, acRank);
     arData->uiValue = ival;
 }
 }   // namespace ns_WeaponProperties_ModuiValue

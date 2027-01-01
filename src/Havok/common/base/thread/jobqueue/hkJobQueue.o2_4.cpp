@@ -201,25 +201,22 @@ __forceinline int hkJobQueue::findNextJob(hkJobQueue::JobQueueEntry& jobOut, hkJ
             queueIndices++;
             if (!queue->isEmpty())
             {
-                goto GOT_JOB;
+                {
+                    __declspec(align(16)) hkJobQueue::JobQueueEntry job;
+                    queue->dequeue(job);
+
+                    if (m_popJobFunc(*this, data, job, jobOut) == DO_NOT_POP_QUEUE_ENTRY)
+                    {
+                        queue->enqueueInFront(job);
+                        checkQueueAndReleaseOneWaitingThread(queueIndex, data);
+                    }
+                    data->m_numActiveJobs[job.m_jobType]++;
+                }
+                return queueIndex;
             }
         }
     }
     return -1;
-
-GOT_JOB:
-    {
-        __declspec(align(16)) hkJobQueue::JobQueueEntry job;
-        queue->dequeue(job);
-
-        if (m_popJobFunc(*this, data, job, jobOut) == DO_NOT_POP_QUEUE_ENTRY)
-        {
-            queue->enqueueInFront(job);
-            checkQueueAndReleaseOneWaitingThread(queueIndex, data);
-        }
-        data->m_numActiveJobs[job.m_jobType]++;
-    }
-    return queueIndex;
 }
 
 hkJobQueue::JobStatus hkJobQueue::findJobInternal(int queueIndexOfNewJob, hkJobQueue::DynamicData* data, hkJobQueue::WaitStatus waitStatus, hkJobQueue::JobQueueEntry& jobOut)

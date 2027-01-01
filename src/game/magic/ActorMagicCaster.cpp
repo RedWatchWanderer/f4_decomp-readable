@@ -1813,7 +1813,7 @@ void ActorMagicCaster::SwitchCastingNode()
     if (self->pCasterActor != (void*)TESObjectREFR_pPlayerRefr)
         return;
 
-    unsigned char bhandleCastingArt;
+    bool bhandleCastingArt;
     if (self->CastingArtData.spRoot == nullptr || self->CastingArtData.spAttaching == nullptr)
     {
         bhandleCastingArt = false;
@@ -2598,9 +2598,9 @@ namespace ns_ActorMagicCaster_SaveReticuleController {
 extern unsigned char reticuleController[];
 void* ReticuleController_SaveGame(void*, void*);
 
-void* ActorMagicCaster_SaveReticuleController(char* apSaveGameBuffer)
+void ActorMagicCaster_SaveReticuleController(char* apSaveGameBuffer)
 {
-    return ReticuleController_SaveGame(reticuleController, apSaveGameBuffer);
+    ReticuleController_SaveGame(reticuleController, apSaveGameBuffer);
 }
 }   // namespace ns_ActorMagicCaster_SaveReticuleController
 
@@ -2611,9 +2611,9 @@ namespace ns_ActorMagicCaster_LoadReticuleController {
 extern unsigned char reticuleController[];
 void* ReticuleController_LoadGame(void*, void*);
 
-void* ActorMagicCaster_LoadReticuleController(char* apLoadGameBuffer)
+void ActorMagicCaster_LoadReticuleController(char* apLoadGameBuffer)
 {
-    return ReticuleController_LoadGame(reticuleController, apLoadGameBuffer);
+    ReticuleController_LoadGame(reticuleController, apLoadGameBuffer);
 }
 }   // namespace ns_ActorMagicCaster_LoadReticuleController
 
@@ -2640,12 +2640,12 @@ struct ActorMagicCaster
     char pad1[0xf4 - 0xc0];
     int eCastingSource;
 
-    void* PrepareSound(void* a, void* b);
+    void PrepareSound(void* a, void* b);
 };
 
 void* MagicCaster_PrepareSound(ActorMagicCaster* self, void* a, void* b);
 
-void* ActorMagicCaster::PrepareSound(void* aeID, void* apSpell)
+void ActorMagicCaster::PrepareSound(void* aeID, void* apSpell)
 {
     if (!apSpell)
     {
@@ -2653,7 +2653,7 @@ void* ActorMagicCaster::PrepareSound(void* aeID, void* apSpell)
         if (s && (unsigned)eCastingSource <= 3)
             apSpell = s->pSelectedSpell[eCastingSource];
     }
-    return MagicCaster_PrepareSound(this, aeID, apSpell);
+    MagicCaster_PrepareSound(this, aeID, apSpell);
 }
 }   // namespace ns_ActorMagicCaster_PrepareSound
 
@@ -5614,7 +5614,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5623,7 +5623,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster
 
@@ -5765,10 +5765,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster {
 extern float fHk2BSScaleSC_ActorMagicCaster;
 extern float fBS2HkScaleSC_ActorMagicCaster;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster()
+void init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster()
 {
     fBS2HkScaleSC_ActorMagicCaster = 1.0f / fHk2BSScaleSC_ActorMagicCaster;
-    return 1.0f / fHk2BSScaleSC_ActorMagicCaster;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster
 

@@ -3767,10 +3767,10 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
                    uint8_t formType, const char* description);
 int atexit_atonexit(void (*cleanup)());
 
-int init_PlayerVoiceSoundCategory()
+void init_PlayerVoiceSoundCategory()
 {
     BGSDefaultObject_ctor(&PlayerVoiceSoundCategory, "PlayerVoiceSoundCategory_DO", 0x86, "The SoundCategory to use for all player voice sounds.");
-    return atexit_atonexit(atexit_PlayerVoiceSoundCategory);
+    atexit_atonexit(atexit_PlayerVoiceSoundCategory);
 }
 }   // namespace ns_init_PlayerVoiceSoundCategory
 

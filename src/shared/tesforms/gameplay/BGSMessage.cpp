@@ -794,16 +794,12 @@ increment:
 
 endCheck:
     if (!valid)
-        goto falseReturn;
-    if (eState != 0)
-        goto falseReturn;
-    if (uinumArgs > 10)
-        goto falseReturn;
-    goto trueReturn;
-falseReturn:
+        return false;
+    if (eState == 0)
+    {
+        if (uinumArgs <= 10) return true;
+    }
     return false;
-trueReturn:
-    return true;
 }
 
 // @f4 0x1404b5e30  shared/tesforms/character/BGSBaseAlias.h:166
@@ -942,7 +938,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_dtor
 

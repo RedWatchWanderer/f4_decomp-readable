@@ -917,16 +917,12 @@ void BGSStoryManager::ClearData()
     SetEntry* entry = EventBranchMap_pTable;
     void* zero = 0;
     if (entry != 0) {
-        uint32_t remaining = EventBranchMap_uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent(entry, &entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = EventBranchMap_uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent(entry, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
     } else {
         EventBranchMap_uiSize = 0;
@@ -1242,8 +1238,7 @@ void EntryTable::BSTScatterTableBase_KillTable_BGSStoryManagerQuestNode(TableEnt
 {
 	BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pentry = entries;
 	if (pentry) {
-		uint32_t uisize = capacity;
-		while (uisize--) {
+		for (uint32_t uisize = capacity; uisize-- != 0;) {
 			if (pentry->pNext) {
 				aFunctor(pentry, &pentry->value);
 				pentry->pNext = 0;
@@ -1290,16 +1285,12 @@ void BSTScatterTableBase_KillTable_TESQuest_BSTSetKeyValuePolicy(EntryTable* tab
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -1643,8 +1634,7 @@ void BSTScatterTableBase_dtor_BGSStoryManagerQuestNode(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSStoryManagerQuestNode(entry, &entry->owner);
                 entry->data = 0;
@@ -1694,16 +1684,12 @@ void BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy(BSTScatterTableBase*
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1750,8 +1736,7 @@ void BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent(entry, &entry->owner);
                 entry->data = 0;

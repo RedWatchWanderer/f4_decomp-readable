@@ -55,11 +55,11 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
 void atexit_ActionSwimStop();
 int atexit_atonexit(void (*cleanup)());
 
-int init_ActionSwimStop()
+void init_ActionSwimStop()
 {
     BGSDefaultObject_ctor(&ActionSwimStop, "ActionSwimStop_DO", 6,
                    "The action sent when an actor should stop swimming.");
-    return atexit_atonexit(atexit_ActionSwimStop);
+    atexit_atonexit(atexit_ActionSwimStop);
 }
 }   // namespace ns_init_ActionSwimStop
 

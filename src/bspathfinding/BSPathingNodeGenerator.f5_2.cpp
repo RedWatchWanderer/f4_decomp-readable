@@ -21,14 +21,14 @@ void DestroyINISetting_fMaxDistanceFromNavmeshMult_Pathfinding();  // src: symbo
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxDistanceFromNavmeshMultSC()
+void init_fMaxDistanceFromNavmeshMultSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxDistanceFromNavmeshMultSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxDistanceFromNavmeshMult_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fMaxDistanceFromNavmeshMult_Pathfinding);
 }
 }   // namespace ns_init_fMaxDistanceFromNavmeshMultSC
 

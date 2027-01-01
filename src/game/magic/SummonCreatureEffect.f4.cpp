@@ -854,7 +854,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     int64_t *spSummonVisual_m_pObject2;
     uint8_t *this_00;
     int64_t *summonCreatureEffect;
-    char bvisualExists;
+    bool bvisualExists;
 
     MemoryContextScope ctx0(0x5c);
     ((ActiveEffect *)(self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));

@@ -8,6 +8,12 @@
 #include <math.h>
 
 // @f4 0x140ff4960  game/ai/combat/CombatAimController.cpp:1261
+struct NiAVObject
+{
+    char pad0[0xA0];
+    float m_kWorld_m_Translate_x; // +0xA0
+};
+
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -77,7 +83,7 @@ void CombatProjectileAimController::CalculateFireLocation(
         ((((uint32_t)*(const uint32_t*)((const uint8_t*)apActor + 0x134) >> 14) & 0xfU) - 5U) <= 3U)
     {
         NiPoint3 offsetVector;
-        offsetVector.x = *(float*)((uint8_t*)fireNode + 0xa0) - *(const float*)((const uint8_t*)apActor + 0xd0);
+        offsetVector.x = ((NiAVObject*)fireNode)->m_kWorld_m_Translate_x - *(const float*)((const uint8_t*)apActor + 0xd0);
         offsetVector.y = *(float*)((uint8_t*)fireNode + 0xa4) - *(const float*)((const uint8_t*)apActor + 0xd4);
         offsetVector.z = *(float*)((uint8_t*)fireNode + 0xa8) - *(const float*)((const uint8_t*)apActor + 0xd8);
 

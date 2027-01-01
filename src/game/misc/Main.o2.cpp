@@ -529,9 +529,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MainSinks_characterCollisionPlayerEventAdapter is statically initialised with the CharacterCollisionMessagePlayerAdapter vtable)
 // Registers the exit-time destructor of that CharacterCollisionMessagePlayerAdapter object.
-int RegisterExitDestructor_CharacterCollisionMessagePlayerAdapter()
+void RegisterExitDestructor_CharacterCollisionMessagePlayerAdapter()
 {
-    return atexit_atonexit(atexit_MainSinks_characterCollisionPlayerEventAdapter);
+    atexit_atonexit(atexit_MainSinks_characterCollisionPlayerEventAdapter);
 }
 }   // namespace ns_init_MainSinks_characterCollisionPlayerEventAdapter
 
@@ -591,9 +591,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MainSinks_doorObstacleAdapter is statically initialised with the DoorObstacleAdapter vtable)
 // Registers the exit-time destructor of that DoorObstacleAdapter object.
-int RegisterExitDestructor_DoorObstacleAdapter()
+void RegisterExitDestructor_DoorObstacleAdapter()
 {
-    return atexit_atonexit(atexit_MainSinks_doorObstacleAdapter);
+    atexit_atonexit(atexit_MainSinks_doorObstacleAdapter);
 }
 }   // namespace ns_init_MainSinks_doorObstacleAdapter
 
@@ -602,10 +602,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Main {
 extern float fHk2BSScaleSC_Main;
 extern float fBS2HkScaleSC_Main;
 
-float init_bhkConvert_fBS2HkScaleSC_Main()
+void init_bhkConvert_fBS2HkScaleSC_Main()
 {
     fBS2HkScaleSC_Main = 1.0f / fHk2BSScaleSC_Main;
-    return 1.0f / fHk2BSScaleSC_Main;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Main
 
@@ -684,9 +683,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MainSinks_movementAvoidBoxManagerEventAdapter is statically initialised with the MovementAvoidBoxEventAdapter vtable)
 // Registers the exit-time destructor of that MovementAvoidBoxEventAdapter object.
-int RegisterExitDestructor_MovementAvoidBoxEventAdapter()
+void RegisterExitDestructor_MovementAvoidBoxEventAdapter()
 {
-    return atexit_atonexit(atexit_MainSinks_movementAvoidBoxManagerEventAdapter);
+    atexit_atonexit(atexit_MainSinks_movementAvoidBoxManagerEventAdapter);
 }
 }   // namespace ns_init_MainSinks_movementAvoidBoxManagerEventAdapter
 
@@ -709,9 +708,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MainSinks_pathManagerPositionPlayerEventAdapter is statically initialised with the PathManagerPositionPlayerAdapter vtable)
 // Registers the exit-time destructor of that PathManagerPositionPlayerAdapter object.
-int RegisterExitDestructor_PathManagerPositionPlayerAdapter()
+void RegisterExitDestructor_PathManagerPositionPlayerAdapter()
 {
-    return atexit_atonexit(atexit_MainSinks_pathManagerPositionPlayerEventAdapter);
+    atexit_atonexit(atexit_MainSinks_pathManagerPositionPlayerEventAdapter);
 }
 }   // namespace ns_init_MainSinks_pathManagerPositionPlayerEventAdapter
 
@@ -748,7 +747,7 @@ void SettingT_RegSettingCollection_InitCollection();
 void atexit_sBasePathS();
 int atexit_atonexit(void (*cleanup)());
 
-int init_sBasePathS()
+void init_sBasePathS()
 {
     int32_t* context = &etMemContextS;
     const int32_t previous = etMemContextS;
@@ -756,7 +755,7 @@ int init_sBasePathS()
     SettingT_RegSettingCollection_InitCollection();
     SettingT_RegSettingCollection_pCollection->Add(&sBasePathS);
     *context = previous;
-    return atexit_atonexit(atexit_sBasePathS);
+    atexit_atonexit(atexit_sBasePathS);
 }
 }   // namespace ns_init_sBasePathS
 
@@ -1060,10 +1059,10 @@ void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Main();
 
-int init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main()
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main()
 {
     BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_Main, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Main);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Main);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main
 
@@ -1074,9 +1073,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MainSinks_sleepWaitMovementAdapter is statically initialised with the PlayerSleepWaitMovementControllerAdapter vtable)
 // Registers the exit-time destructor of that PlayerSleepWaitMovementControllerAdapter object.
-int RegisterExitDestructor_PlayerSleepWaitMovementControllerAdapter()
+void RegisterExitDestructor_PlayerSleepWaitMovementControllerAdapter()
 {
-    return atexit_atonexit(atexit_MainSinks_sleepWaitMovementAdapter);
+    atexit_atonexit(atexit_MainSinks_sleepWaitMovementAdapter);
 }
 }   // namespace ns_init_MainSinks_sleepWaitMovementAdapter
 

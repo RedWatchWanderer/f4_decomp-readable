@@ -485,9 +485,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
+void init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra
 

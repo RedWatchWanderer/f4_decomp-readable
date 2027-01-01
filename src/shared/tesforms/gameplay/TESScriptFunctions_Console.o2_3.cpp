@@ -155,7 +155,7 @@ struct BSResource_EntryBucketQueue
 
 uint32_t BSResource_EntryBucketQueue_UpdateStep(BSResource_EntryBucketQueue* object)
 {
-    long uioldstep;
+    unsigned int uioldstep;
     do
     {
         uioldstep = object->uiStep;

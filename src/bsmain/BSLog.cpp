@@ -720,22 +720,22 @@ int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
     __int64 scurBufferPos;
-    __int64 uiremainingSize;
-    __int64 uibytesWritten;
-    unsigned char bsuccess;
+    unsigned __int64 uiremainingSize;
+    unsigned __int64 uibytesWritten;
+    bool bsuccess;
     unsigned int doWrite;
     scurBufferPos = pBuffer;
     uiremainingSize = (unsigned int)auiBufferLength;
     uibytesWritten = 0;
-    bsuccess = 1;
+    bsuccess = true;
     if (auiBufferLength != (unsigned int)0) {
         again:
-        if (bsuccess != 0) {
+        if (bsuccess) {
             doWrite = BSSystemFile_DoWrite(akFile, scurBufferPos, uiremainingSize, (__int64)&uibytesWritten);
             akFile->uiFlags &= -2147483647 - 1;
             akFile->uiFlags |= (int)doWrite;
             if (doWrite != 0) {
-                bsuccess = 0;
+                bsuccess = false;
             } else {
                 uiremainingSize -= uibytesWritten;
                 scurBufferPos += uibytesWritten;

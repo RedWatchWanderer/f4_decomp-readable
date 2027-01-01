@@ -20,6 +20,7 @@
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "types/BSTextureSet.h"
 
 // @f4 0x1403aac00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLandTexture_lambda_3917b636_operator_call {
@@ -700,7 +701,7 @@ void TESLandTexture::GetBaseImage(int64_t** aspTexture)
     int64_t* tex = pTextureSet;
     if (tex)
     {
-        (**(code_t**)(*(int64_t*)((uint8_t*)tex + 0x68) + 0x158))((uint8_t*)tex + 0x68, 0, &sptex, 0);
+        reinterpret_cast<BSTextureSet*>((uint8_t*)tex + 0x68)->GetTexture(0, &sptex, 0);
     }
     int64_t* old = *aspTexture;
     if (old != sptex)
@@ -944,7 +945,7 @@ void BSSimpleList_TESGrass_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESGrass_dtor
 

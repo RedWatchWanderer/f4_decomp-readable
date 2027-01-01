@@ -36,9 +36,9 @@ struct hkSkinnedRefMeshShape
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_skinnedMeshShape; // +0x10
+    void* m_bones_m_data; // +0x18
+    int m_bones_m_size; // +0x20
     unsigned int m24; // +0x24
     void* m28; // +0x28
     int m30; // +0x30
@@ -72,10 +72,10 @@ void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg
     {
         HkAddReference(fullSkin);
     }
-    (&apArg1->m10)[0] = fullSkin;
+    (&apArg1->m_skinnedMeshShape)[0] = fullSkin;
     apArg1->m24 = 0x80000000;
-    apArg1->m18 = 0;
-    (&apArg1->m20)[0] = 0;
+    apArg1->m_bones_m_data = 0;
+    (&apArg1->m_bones_m_size)[0] = 0;
     apArg1->m28 = 0;
     apArg1->m30 = 0;
     apArg1->m34 = 0x80000000;

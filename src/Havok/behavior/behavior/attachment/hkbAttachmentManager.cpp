@@ -1185,15 +1185,15 @@ public:
 
 void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 
 // @f4 0x1418c8c60  Havok/common/base/container/array/hkarray.inl:274

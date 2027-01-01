@@ -115,7 +115,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
     BGSLoadFormData_ctor(reinterpret_cast<uint8_t*>(&lfb) + 0x28);
     lfb.vtable = BGSLoadFormBuffer_vftable;
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
-    void* pref = apForm->IsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref != nullptr) {
         TESObjectREFR_LoadAnimation(pref, &lfb);
     } else {
@@ -1224,16 +1224,12 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBas
 {
     BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    QueuedSubBufferLoadFunctor_operator_call(aFunctor, entry->Key, entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                QueuedSubBufferLoadFunctor_operator_call(aFunctor, entry->Key, entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -1373,8 +1369,7 @@ void BSTScatterTableBase_dtor_BGSLoadGameSubBuffer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer(entry, &entry->owner);
                 entry->data = 0;
@@ -1470,38 +1465,36 @@ struct QueuedSubBufferLoadFunctor
 void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffer aBuffer) const
 {
     TESObjectREFR* pref = (TESObjectREFR *)((::TESForm *)apForm)->IsReference();
-    if (pref == nullptr)
-        goto loadBuffer;
-
-    bool bhas3D = TESObjectREFR_Get3D(pref) != nullptr;
-    void* form65 = (pref->cFormType == 65) ? pref : nullptr;
-    if (bhas3D)
-        goto loadBuffer;
-
-    switch (eType)
+    if (pref != nullptr)
     {
-    case 0: // QUEUED_SUB_BUFFER_ANIMATION
-        if (form65 != nullptr)
-            BGSLoadGameSubBuffer_DeleteBuffer(&aBuffer);
-        else
-            ExtraDataList_SetSavedAnimation(pref->spExtraList, &aBuffer);
-        return;
-    case 1: // QUEUED_SUB_BUFFER_CHAR_CONTROLLER
-    {
-        char* pBuffer = aBuffer.pBuffer;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBuffer, false);
-        return;
+        bool bhas3D = TESObjectREFR_Get3D(pref) != nullptr;
+        void* form65 = (pref->cFormType == 65) ? pref : nullptr;
+        if (!bhas3D)
+        {
+            switch (eType)
+            {
+            case 0: // QUEUED_SUB_BUFFER_ANIMATION
+                if (form65 != nullptr)
+                    BGSLoadGameSubBuffer_DeleteBuffer(&aBuffer);
+                else
+                    ExtraDataList_SetSavedAnimation(pref->spExtraList, &aBuffer);
+                return;
+            case 1: // QUEUED_SUB_BUFFER_CHAR_CONTROLLER
+            {
+                char* pBuffer = aBuffer.pBuffer;
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBuffer, false);
+                return;
+            }
+            case 2: // QUEUED_SUB_BUFFER_HAVOK_DATA
+                ExtraDataList_SetSavedHavokData(pref->spExtraList, &aBuffer);
+                return;
+            default:
+                return;
+            }
+        }
     }
-    case 2: // QUEUED_SUB_BUFFER_HAVOK_DATA
-        ExtraDataList_SetSavedHavokData(pref->spExtraList, &aBuffer);
-        return;
-    default:
-        return;
-    }
-
-loadBuffer:
     switch (eType)
     {
     case 0:
@@ -1939,7 +1932,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1948,7 +1941,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer
 
@@ -2047,10 +2040,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer {
 extern float fHk2BSScaleSC_BGSLoadGameSubBuffer;
 extern float fBS2HkScaleSC_BGSLoadGameSubBuffer;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer()
+void init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer()
 {
     fBS2HkScaleSC_BGSLoadGameSubBuffer = 1.0f / fHk2BSScaleSC_BGSLoadGameSubBuffer;
-    return 1.0f / fHk2BSScaleSC_BGSLoadGameSubBuffer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer
 

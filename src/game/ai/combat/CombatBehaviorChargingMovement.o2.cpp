@@ -719,16 +719,12 @@ void BSTScatterTableBase_dtor_BSTTuple_uchar(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t count = table->counts.uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (entry->item) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->key);
-                    entry->item = 0;
-                }
-                ++entry;
-            } while (count != 0);
+        for (uint32_t count = table->counts.uiSize; count-- != 0;) {
+            if (entry->item) {
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->key);
+                entry->item = 0;
+            }
+            ++entry;
         }
         void* memory = table->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -11915,18 +11911,18 @@ struct Arg1
 {
 	char pad00[0x168];
 	unsigned __int64 u168;
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-	unsigned int u17c;
-	unsigned int u180;
-	unsigned int u184;
-	unsigned int u188;
+	unsigned int GoalData_StartLocation_x;
+	unsigned int GoalData_StartLocation_y;
+	unsigned int GoalData_StartLocation_z;
+	unsigned int GoalData_GoalLocation_x;
+	unsigned int GoalData_GoalLocation_y;
+	unsigned int GoalData_GoalLocation_z;
+	unsigned int GoalData_fChargeDistance;
 	char pad18c[0x4];
 	unsigned __int64 u190;
 	unsigned __int64 u198;
 	unsigned __int64 u1a0;
-	unsigned int u1a8;
+	unsigned int SearchData_fGoalDirection;
 };
 
 void CombatPathingRequest_CopyTo();
@@ -11935,18 +11931,18 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyWithdraw(Object* 
 {
 	CombatPathingRequest_CopyTo();
 	apRequest->u168 = apThis->GoalData_pSearch;
-	apRequest->u170 = apThis->GoalData_StartLocation_x;
-	apRequest->u174 = apThis->GoalData_StartLocation_y;
-	apRequest->u178 = apThis->GoalData_StartLocation_z;
-	apRequest->u17c = apThis->GoalData_GoalLocation_x;
-	apRequest->u180 = apThis->GoalData_GoalLocation_y;
-	apRequest->u184 = apThis->GoalData_GoalLocation_z;
-	apRequest->u188 = apThis->GoalData_fChargeDistance;
+	apRequest->GoalData_StartLocation_x = apThis->GoalData_StartLocation_x;
+	apRequest->GoalData_StartLocation_y = apThis->GoalData_StartLocation_y;
+	apRequest->GoalData_StartLocation_z = apThis->GoalData_StartLocation_z;
+	apRequest->GoalData_GoalLocation_x = apThis->GoalData_GoalLocation_x;
+	apRequest->GoalData_GoalLocation_y = apThis->GoalData_GoalLocation_y;
+	apRequest->GoalData_GoalLocation_z = apThis->GoalData_GoalLocation_z;
+	apRequest->GoalData_fChargeDistance = apThis->GoalData_fChargeDistance;
 	apRequest->u190 = apThis->SearchData_pSearch;
 	apRequest->u198 = apThis->SearchData_pRequest;
 	apRequest->u1a0 = apThis->u1a0;
 	unsigned int u1a82 = apThis->SearchData_fGoalDirection;
-	apRequest->u1a8 = u1a82;
+	apRequest->SearchData_fGoalDirection = u1a82;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyWithdraw
 

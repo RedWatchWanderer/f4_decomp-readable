@@ -1925,13 +1925,13 @@ void atexit_iFloraEmptyAlpha();
 int atexit_atonexit(void (*callback)());
 
 // src: string iFloraEmptyAlpha; registers the game setting and its exit handler.
-int RegisterIFloraEmptyAlpha() {
+void RegisterIFloraEmptyAlpha() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iFloraEmptyAlpha);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iFloraEmptyAlpha);
+    atexit_atonexit(atexit_iFloraEmptyAlpha);
 }
 }   // namespace ns_init_iFloraEmptyAlpha
 
@@ -1951,13 +1951,13 @@ void atexit_iFloraFullAlpha();
 int atexit_atonexit(void (*callback)());
 
 // src: string iFloraFullAlpha; registers the game setting and its exit handler.
-int RegisterIFloraFullAlpha() {
+void RegisterIFloraFullAlpha() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iFloraFullAlpha);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iFloraFullAlpha);
+    atexit_atonexit(atexit_iFloraFullAlpha);
 }
 }   // namespace ns_init_iFloraFullAlpha
 

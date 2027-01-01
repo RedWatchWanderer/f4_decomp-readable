@@ -2697,7 +2697,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sum
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2706,7 +2706,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Summon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect
 
@@ -2850,10 +2850,9 @@ void InitializePlaceActorFixedString()
 extern float fHk2BSScaleSC_SummonCreatureEffect;
 extern float fBS2HkScaleSC_SummonCreatureEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect()
+void init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect()
 {
     fBS2HkScaleSC_SummonCreatureEffect = 1.0f / fHk2BSScaleSC_SummonCreatureEffect;
-    return 1.0f / fHk2BSScaleSC_SummonCreatureEffect;
 }
 
 // @f4 0x142a98dd0  bspathfinding/MovementDefines.h:247
@@ -3037,11 +3036,10 @@ extern unsigned char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[
 extern void* sDefaultSummonEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDefaultSummonEffectFactory()
+void atexit_sDefaultSummonEffectFactory()
 {
     sDefaultSummonEffectFactory = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
     ITempEffectFactory_UnregisterFactory(0xb);
     sDefaultSummonEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDefaultSummonEffectFactory

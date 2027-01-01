@@ -4082,7 +4082,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -4115,7 +4115,7 @@ struct VM {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t _2;
 };
 
 // src: reasoned name
@@ -4147,13 +4147,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Vector3D(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -4527,14 +4527,14 @@ struct ColorTransform
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
+	unsigned __int64 alphaMultiplier;
+	unsigned __int64 alphaOffset;
+	unsigned __int64 blueMultiplier;
+	unsigned __int64 blueOffset;
+	unsigned __int64 greenMultiplier;
+	unsigned __int64 greenOffset;
+	unsigned __int64 redMultiplier;
+	unsigned __int64 redOffset;
 };
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ColorTransform* apThis);
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable[];
@@ -4543,14 +4543,14 @@ ColorTransform* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(ColorTra
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
-	apThis->u70 = 0x3ff0000000000000;
-	apThis->u60 = 0x3ff0000000000000;
-	apThis->u50 = 0x3ff0000000000000;
-	apThis->u40 = 0x3ff0000000000000;
-	apThis->u78 = 0;
-	apThis->u68 = 0;
-	apThis->u58 = 0;
-	apThis->u48 = 0;
+	apThis->redMultiplier = 0x3ff0000000000000;
+	apThis->greenMultiplier = 0x3ff0000000000000;
+	apThis->blueMultiplier = 0x3ff0000000000000;
+	apThis->alphaMultiplier = 0x3ff0000000000000;
+	apThis->redOffset = 0;
+	apThis->greenOffset = 0;
+	apThis->blueOffset = 0;
+	apThis->alphaOffset = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor
@@ -4692,12 +4692,12 @@ struct Matrix
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
+	unsigned __int64 a;
+	unsigned __int64 b;
+	unsigned __int64 c;
+	unsigned __int64 d;
+	unsigned __int64 tx;
+	unsigned __int64 ty;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Matrix* apThis);
@@ -4706,12 +4706,12 @@ Matrix* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor(Matrix* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
+	apThis->a = 0;
+	apThis->b = 0;
+	apThis->c = 0;
+	apThis->d = 0;
+	apThis->tx = 0;
+	apThis->ty = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor
@@ -4853,8 +4853,8 @@ struct Point
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 x;
+	unsigned __int64 y;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Point* apThis);
@@ -4863,8 +4863,8 @@ Point* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Point* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->x = 0;
+	apThis->y = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor
@@ -4919,10 +4919,10 @@ struct Rectangle
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
+	unsigned __int64 height;
+	unsigned __int64 width;
+	unsigned __int64 x;
+	unsigned __int64 y;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Rectangle* apThis);
@@ -4931,10 +4931,10 @@ Rectangle* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor(Rectangle* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
+	apThis->height = 0;
+	apThis->width = 0;
+	apThis->x = 0;
+	apThis->y = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor
@@ -9046,14 +9046,7 @@ struct Object;
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 M[2][4]; // +0x0
 };
 
 struct Object
@@ -9069,14 +9062,14 @@ struct Object
 
 Arg1* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u10 = 0;
-	apArg1->u30 = 0;
-	apArg1->u0 = apThis->a;
-	apArg1->u20 = apThis->b;
-	apArg1->u8 = apThis->c;
-	apArg1->u28 = apThis->d;
-	apArg1->u18 = apThis->tx;
-	apArg1->u38 = apThis->ty;
+	apArg1->M[0][2] = 0;
+	apArg1->M[1][2] = 0;
+	apArg1->M[0][0] = apThis->a;
+	apArg1->M[1][0] = apThis->b;
+	apArg1->M[0][1] = apThis->c;
+	apArg1->M[1][1] = apThis->d;
+	apArg1->M[0][3] = apThis->tx;
+	apArg1->M[1][3] = apThis->ty;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix
@@ -9647,12 +9640,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
 // @f4 0x1423cadd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:437
@@ -9675,7 +9668,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* context);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* context);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* source, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -9693,7 +9686,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, v
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject
 
@@ -9791,7 +9784,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* context, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* context, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -9807,7 +9800,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* contex
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject
 
@@ -9864,7 +9857,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -9880,7 +9873,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject
 
@@ -9941,7 +9934,7 @@ struct Scaleform_Render_Point3_double { double x; double y; double z; };   // th
 
 double sqrt_2(double, double, double);
 
-double Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* self)
+void Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* self)
 {
     const double value111 = self->x;
     const double value201 = self->y;
@@ -9950,7 +9943,6 @@ double Scaleform_Render_Point3_double_Normalize(Scaleform_Render_Point3_double* 
     self->x = (value111 / callResult711);
     self->y = (value201 / callResult711);
     self->z = (value371 / callResult711);
-    return callResult711;
 }
 }   // namespace ns_Scaleform_Render_Point3_double_Normalize
 
@@ -9998,22 +9990,7 @@ struct Localm88;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
+	unsigned __int64 M[4][4]; // +0x0
 };
 
 struct Localm88
@@ -10041,22 +10018,22 @@ void Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt(Object*, void*, uns
 void Scaleform_Render_Matrix4x4_double_Prepend(Object* apThis, unsigned __int64 matrixA)
 {
 	Localm88 matrixThis;
-	matrixThis.u0 = apThis->u0;
-	matrixThis.u8 = apThis->u8;
-	matrixThis.u10 = apThis->u10;
-	matrixThis.u18 = apThis->u18;
-	matrixThis.u20 = apThis->u20;
-	matrixThis.u28 = apThis->u28;
-	matrixThis.u30 = apThis->u30;
-	matrixThis.u38 = apThis->u38;
-	matrixThis.u40 = apThis->u40;
-	matrixThis.u48 = apThis->u48;
-	matrixThis.u50 = apThis->u50;
-	matrixThis.u58 = apThis->u58;
-	matrixThis.u60 = apThis->u60;
-	matrixThis.u68 = apThis->u68;
-	matrixThis.u70 = apThis->u70;
-	matrixThis.u78 = apThis->u78;
+	matrixThis.u0 = apThis->M[0][0];
+	matrixThis.u8 = apThis->M[0][1];
+	matrixThis.u10 = apThis->M[0][2];
+	matrixThis.u18 = apThis->M[0][3];
+	matrixThis.u20 = apThis->M[1][0];
+	matrixThis.u28 = apThis->M[1][1];
+	matrixThis.u30 = apThis->M[1][2];
+	matrixThis.u38 = apThis->M[1][3];
+	matrixThis.u40 = apThis->M[2][0];
+	matrixThis.u48 = apThis->M[2][1];
+	matrixThis.u50 = apThis->M[2][2];
+	matrixThis.u58 = apThis->M[2][3];
+	matrixThis.u60 = apThis->M[3][0];
+	matrixThis.u68 = apThis->M[3][1];
+	matrixThis.u70 = apThis->M[3][2];
+	matrixThis.u78 = apThis->M[3][3];
 	Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt(apThis, &matrixThis, matrixA);
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Prepend
@@ -10350,14 +10327,13 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectan
 // @f4 0x1423cbd50  Scaleform/render/Render_Matrix4x4.h:608
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
+void Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
 {
     memset_2(self, 0, 0x80);
     *reinterpret_cast<uint64_t*>(self) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0x3ff0000000000000ULL;
     *reinterpret_cast<uint64_t*>(self + 0x78) = 0x3ff0000000000000ULL;
-    return 0x3ff0000000000000ULL;
 }
 
 // @f4 0x1423cbd90  Scaleform/render/Render_Matrix2x4.h:907
@@ -12836,7 +12812,7 @@ struct Vector3D
     double x; // +0x40
     double y; // +0x48
     double z; // +0x50
-    double lengthSquaredGet(Object2* apArg2);
+    void lengthSquaredGet(Object2* apArg2);
 };
 
 struct Object2
@@ -12845,11 +12821,9 @@ struct Object2
 };
 
 
-double Vector3D::lengthSquaredGet(Object2* result)
+void Vector3D::lengthSquaredGet(Object2* result)
 {
-    double value = y * y;
     result->m0 = ((x * x) + (y * y)) + (z * z);
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet
 
@@ -13290,11 +13264,11 @@ struct Vector3D
     double m48; // +0x48
     double m50; // +0x50
     double m58; // +0x58
-    double project(const Scaleform::GFx::AS3::Value& result);
+    void project(const Scaleform::GFx::AS3::Value& result);
 };
 
 
-double Vector3D::project(const Scaleform::GFx::AS3::Value& result)
+void Vector3D::project(const Scaleform::GFx::AS3::Value& result)
 {
     double value = m58;
     double value2 = m48 / m58;
@@ -13302,7 +13276,6 @@ double Vector3D::project(const Scaleform::GFx::AS3::Value& result)
     double value3 = m50;
     m48 = value2;
     m50 = value3 / value;
-    return value3 / value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project
 

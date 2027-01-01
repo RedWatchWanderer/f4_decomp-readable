@@ -1325,7 +1325,7 @@ struct BGSSaveFormBuffer {
 
 extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* apSaveGameBuffer, CombatBehaviorThread* apThread)
 {
-    int isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    unsigned int isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
     CombatBehaviorThread_SaveGame(apThread, apSaveGameBuffer);
     uint32_t delta = apSaveGameBuffer->iBufferPosition - iposition1;
@@ -1345,10 +1345,10 @@ struct BGSLoadFormBuffer {
 
 extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* apLoadGameBuffer, CombatBehaviorThread* apThread)
 {
-    int uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    unsigned int uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     uint32_t uisaveGameBufferPosition = apLoadGameBuffer->iBufferPosition;
     CombatBehaviorThread_LoadGame(apThread, apLoadGameBuffer);
-    uint32_t total = uisaveGameBufferPosition + static_cast<uint32_t>(uisaveGameSubBufferSize);
+    uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
     if (apLoadGameBuffer->iBufferPosition < total) {
         apLoadGameBuffer->iBufferPosition = total;
     }
@@ -2579,7 +2579,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2588,7 +2588,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread
 

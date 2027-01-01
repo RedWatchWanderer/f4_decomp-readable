@@ -316,6 +316,12 @@ const void* AlchemyItem::GetDefaultKeyword() const
 
 // @f4 0x140069df0  shared/magic/AlchemyItem.cpp:205
 namespace ns_AlchemyItem_GetAssociatedSkill {
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 class AlchemyItem : public TESForm {
 public:
     void* GetAssociatedSkill() const;
@@ -327,7 +333,7 @@ extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 void* AlchemyItem::GetAssociatedSkill() const
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    return ((ActorValue*)resources)->pALCHEMY;
 }
 }   // namespace ns_AlchemyItem_GetAssociatedSkill
 
@@ -621,7 +627,7 @@ struct Data {
 };
 
 void Data::LoadFrom(ScrapStreamer* arStreamer) {
-    uint32_t ivalue = 0;
+    int ivalue = 0;
     uint32_t uivalue = 0;
     uint32_t uiaddictionItem = 0;
     uint32_t uiconsumptionSound = 0;
@@ -630,7 +636,7 @@ void Data::LoadFrom(ScrapStreamer* arStreamer) {
     arStreamer->Read(&uiaddictionItem, 4);
     arStreamer->Read(&fAddictionChance, 4);
     arStreamer->Read(&uiconsumptionSound, 4);
-    iCostOverride = (int32_t)ivalue;
+    iCostOverride = ivalue;
     iFlags = uivalue;
     pAddictionItem = uiaddictionItem;
     pConsumptionSound = uiconsumptionSound;
@@ -2372,7 +2378,7 @@ extern "C" BGSDefaultObjectManager BSTSingletonImplicit_BGSDefaultObjectManager_
 // src: PDB 1.10.155 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance
 extern "C" BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier, 1, 0);
@@ -2566,9 +2572,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
@@ -2578,9 +2584,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 

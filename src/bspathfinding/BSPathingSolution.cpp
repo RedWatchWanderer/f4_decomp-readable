@@ -1729,7 +1729,7 @@ struct BSPathingStreamWrite {
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(uint32_t n) = 0;
+    virtual void DoWrite(uint32_t n) = 0;
     bool Write(BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal);
 };
 
@@ -1738,7 +1738,7 @@ extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 // src: reasoned from disassembly
 bool BSPathingStreamWrite::Write(BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal) {
     uint32_t n = arVal->iSize;
-    vfn4(n);
+    DoWrite(n);
     for (uint32_t i = 0; i < n; ++i) {
         BSPathingNode_Write(&arVal->pBuffer[i], this);
     }
@@ -2763,7 +2763,7 @@ struct BSPathingStreamRead {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* outCount);
+    virtual void DoRead(void* outCount);
 };
 
 struct BSTArray_BSPathingNode_BSScrapArrayAllocator {
@@ -2781,7 +2781,7 @@ void BSPathingNode_Read(Item* item, void* source);
 bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* source, BSTArray_BSPathingNode_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t count;
-    source->unk20(&count);
+    source->DoRead(&count);
     BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(arRetVal, count);
 
     for (uint32_t i = 0; i < count; ++i)
@@ -3277,7 +3277,7 @@ struct BSPathingStreamWrite {
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(uint32_t n) = 0;
+    virtual void DoWrite(uint32_t n) = 0;
 };
 
 extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
@@ -3285,7 +3285,7 @@ extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 // src: reasoned from disassembly
 bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(BSPathingStreamWrite* arStream, BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal) {
     uint32_t n = arVal->iSize;
-    arStream->vfn4(n);
+    arStream->DoWrite(n);
     for (uint32_t i = 0; i < n; ++i) {
         BSPathingNode_Write(&arVal->pBuffer[i], arStream);
     }

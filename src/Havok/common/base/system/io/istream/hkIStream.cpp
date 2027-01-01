@@ -139,7 +139,7 @@ struct hkMemoryAllocator;
 struct hkIstream
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     void* m_streamReader;
 };
@@ -182,7 +182,7 @@ static inline void HkRemoveReference(void* p)
 
 hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);

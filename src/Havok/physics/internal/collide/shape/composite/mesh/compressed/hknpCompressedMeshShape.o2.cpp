@@ -2973,8 +2973,8 @@ void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(hkcdStaticMeshTree_Decod
     uint32_t sharedBase = (uint32_t)obj->m_mesh->m_sections_m_size << 16;
 
     for (int i = 0; i < 4; ++i) {
-        uint32_t index = primitive->m_indices[i];
-        if ((int32_t)index >= obj->m_firstSharedIndex)
+        int index = primitive->m_indices[i];
+        if (index >= obj->m_firstSharedIndex)
             ids[i] = (uint32_t)obj->m_sharedVerticesIndex[index] + sharedBase;
         else
             ids[i] = index + packedBase;
@@ -2991,7 +2991,7 @@ struct hknpCompressedMeshShapeCinfo;
 struct Object
 {
     uint8_t pad0[0x8];
-    GeometryProvider* m8; // +0x8
+    GeometryProvider* m_provider; // +0x8
 };
 
 struct GeometryProvider
@@ -3010,7 +3010,7 @@ struct hknpCompressedMeshShapeCinfo
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertex(Object* apArg1)
 {
-    apArg1->m8->m_cInfo->getVertex();
+    apArg1->m_provider->m_cInfo->getVertex();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex
 
@@ -3066,7 +3066,7 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
 };
 
-uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
+void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -3092,8 +3092,7 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uin
     const uint32_t value23 = localState1.value2;
     reinterpret_cast<DispatchInterface_67*>(self)->Invoke(value23, verticesOut + 0x10);
     const uint32_t value33 = localState1.value3;
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
-    return callResult4;
+    reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
 }
 
 // @f4 0x1415e7650  Havok/common/base/container/pointermap/hkMap.h:125
@@ -3278,7 +3277,7 @@ void hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
 // @f4 0x1415e8980  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:236
 extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
-int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
+void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
 {
     __int64 v1002;
     __int64 v1003;
@@ -3325,7 +3324,6 @@ int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, _
     unsigned int v1017;
     v1017 = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
     *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);
-    return (int)((int)(v1017));
 }
 
 // @f4 0x1415e8a50  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:516
@@ -4098,6 +4096,16 @@ void CodecParameters::load(const float* const data)
 
 // @f4 0x1415e9390  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t growBy, uint32_t frontCount, uint32_t newCapacity);
@@ -4114,13 +4122,7 @@ void hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity(hkArray_uns
     if (shrinkExact != 0) {
         newCapacity = numFreeElemsLeft + array->m_size;
     } else {
-        uint32_t needed = numFreeElemsLeft - 1 + array->m_size;
-        needed |= needed >> 16;
-        needed |= needed >> 8;
-        needed |= needed >> 4;
-        needed |= needed >> 2;
-        needed |= needed >> 1;
-        newCapacity = needed + 1;
+        newCapacity = hkNextPowerOf2(numFreeElemsLeft + array->m_size);
     }
 
     if ((int32_t)newCapacity < (int32_t)(array->m_capacityAndFlags & 0x3fffffff)) {
@@ -4259,6 +4261,16 @@ void hkArray_optimizeCapacity_Primitive(hkArray_hkcdStaticMeshTreeBase_Primitive
 
 // @f4 0x1415e9630  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_Connectivity {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* owner, uint32_t itemSize, uint32_t unused, uint32_t newCapacity);
@@ -4279,13 +4291,7 @@ void hkArray_optimizeCapacity_Connectivity(hkArray_hkcdStaticMeshTreeBase_Connec
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + table->m_size;
-        v |= v >> 16;
-        v |= v >> 8;
-        v |= v >> 4;
-        v |= v >> 2;
-        v |= v >> 1;
-        newCapacity = v + 1;
+        newCapacity = hkNextPowerOf2(numFreeElemsLeft + table->m_size);
     }
 
     if ((int32_t)newCapacity < (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
@@ -4297,6 +4303,16 @@ void hkArray_optimizeCapacity_Connectivity(hkArray_hkcdStaticMeshTreeBase_Connec
 
 // @f4 0x1415e96a0  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t itemSize, uint32_t unused, uint32_t minCount);
@@ -4317,13 +4333,7 @@ void hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun(hkArray_hknpCom
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + array->m_size;
-        v |= v >> 16;
-        v |= v >> 8;
-        v |= v >> 4;
-        v |= v >> 2;
-        v |= v >> 1;
-        required = v + 1;
+        required = hkNextPowerOf2(numFreeElemsLeft + array->m_size);
     }
 
     uint32_t capacity = array->m_capacityAndFlags & 0x3fffffff;

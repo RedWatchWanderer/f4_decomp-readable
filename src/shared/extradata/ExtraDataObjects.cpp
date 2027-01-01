@@ -1309,7 +1309,7 @@ class ExtraTeleport  // src: RTTI ??_7ExtraTeleport@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint64_t pTeleportData;
 
@@ -1322,7 +1322,7 @@ ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t apTeleport)
     self->cEtype = 0x2b;
     self->pTeleportData = apTeleport;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraTeleport::ExtraTeleport();
     return self;
 }
@@ -1371,7 +1371,7 @@ class ExtraMapMarker  // src: RTTI ??_7ExtraMapMarker@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint64_t pMapData;
 
@@ -1384,7 +1384,7 @@ ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t apMapData)
     self->cEtype = 0x2c;
     self->pMapData = apMapData;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraMapMarker::ExtraMapMarker();
     return self;
 }
@@ -1492,7 +1492,7 @@ class ExtraAction  // src: RTTI ??_7ExtraAction@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t unk13;
     uint32_t unk14;
@@ -1511,7 +1511,7 @@ ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t aFl
     self->cEtype = 0xd;
     self->eAction = aFlag;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraAction::ExtraAction();
     self->pActionRef = apActionRef;
     return self;
@@ -1736,7 +1736,7 @@ class ExtraLockList  // src: RTTI ??_7ExtraLockList@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint64_t pList;
 
@@ -1749,7 +1749,7 @@ ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t apList)
     self->cEtype = 0xa3;
     self->pList = apList;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraLockList::ExtraLockList();
     return self;
 }
@@ -1822,7 +1822,7 @@ class ExtraRank  // src: RTTI ??_7ExtraRank@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t unk13;
     uint32_t unk14;
@@ -1837,7 +1837,7 @@ ExtraRank* ExtraRank_ctor(ExtraRank* self, int aiRank)
     self->cEtype = 0x23;
     self->iRank = aiRank;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraRank::ExtraRank();
     return self;
 }
@@ -1963,7 +1963,7 @@ class ExtraShouldWear  // src: RTTI ??_7ExtraShouldWear@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
 
     virtual ~ExtraShouldWear() {}
@@ -1974,7 +1974,7 @@ ExtraShouldWear* ExtraShouldWear_ctor(ExtraShouldWear* self)
 {
     self->cEtype = 0x96;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraShouldWear::ExtraShouldWear();
     return self;
 }
@@ -2050,7 +2050,7 @@ class ExtraTimeLeft  // src: RTTI ??_7ExtraTimeLeft@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t unk13;
     uint32_t unk14;
@@ -2065,7 +2065,7 @@ ExtraTimeLeft* ExtraTimeLeft_ctor(ExtraTimeLeft* self, float afTime)
     self->fTime = afTime;
     self->cEtype = 0x27;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraTimeLeft::ExtraTimeLeft();
     return self;
 }
@@ -2156,7 +2156,7 @@ bool RecordBytesDiffer(const Record* left, const Record* arCompare)
 struct ExtraSeed {
     virtual void vf();
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t pad13[5];
     uint8_t iSeed;
@@ -2168,7 +2168,7 @@ ExtraSeed* ExtraSeed_ctor(ExtraSeed* self, uint8_t aiSeed) {
     self->cEtype = 0x30;
     self->iSeed = aiSeed;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraSeed::ExtraSeed();
     return self;
 }
@@ -2314,7 +2314,7 @@ ExtraMasterFileCell* ExtraMasterFileCell_ctor(ExtraMasterFileCell* self, uint64_
 struct ExtraLocation {
     virtual void vf();
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t pad13[5];
     uint64_t pLocation;
@@ -2326,7 +2326,7 @@ ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t apLoc) {
     self->cEtype = 0x89;
     self->pLocation = apLoc;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraLocation::ExtraLocation();
     return self;
 }
@@ -2354,7 +2354,7 @@ bool ExtraLocation::CompareImpl(const BSExtraData& arCompare) const
 struct ExtraMasterLocation {
     virtual void vf();
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t pad13[5];
     uint64_t pMasterLoc;
@@ -2366,7 +2366,7 @@ ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_
     self->cEtype = 0x8a;
     self->pMasterLoc = apLoc;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraMasterLocation::ExtraMasterLocation();
     return self;
 }
@@ -2458,7 +2458,7 @@ ExtraPackage::ExtraPackage(TESPackage* apPack, int32_t aiIndex, const BSPointerH
 struct ExtraTresPassPackage {
     virtual void vf();
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t pad13[5];
     uint64_t pPack;
@@ -2470,7 +2470,7 @@ ExtraTresPassPackage* ExtraTresPassPackage_ctor(ExtraTresPassPackage* self, uint
     self->cEtype = 0x1a;
     self->pPack = apPack;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraTresPassPackage::ExtraTresPassPackage();
     return self;
 }
@@ -6402,7 +6402,7 @@ class ExtraRefractionProperty  // src: RTTI ??_7ExtraRefractionProperty@@6B@
 {
 public:
     uint64_t pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t cEtype;
     uint8_t pad[5];
     float fRefractionPower;
@@ -6415,7 +6415,7 @@ ExtraRefractionProperty* ExtraRefractionProperty_ctor(ExtraRefractionProperty* s
     self->cEtype = 0x47;
     self->fRefractionPower = afRefractionPower;
     self->pNext = 0;
-    self->unk10 = 0;
+    self->usFlags = 0;
     self->ExtraRefractionProperty::ExtraRefractionProperty();
     return self;
 }
@@ -10471,7 +10471,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 BSFixedStringCS_QString(__int64);
 
-__int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
+void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
 {
     struct Locals {
         __int64 first;
@@ -10563,7 +10563,6 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
         value12 = result;
         result = ReplaceTagsWithText_TextPairParserFunc(arOutString, value11);
     }
-    return result;
 }
 }   // namespace ns_ExtraTextDisplayData_BuildDisplayName
 
@@ -12050,7 +12049,7 @@ void ExtraRefrPath::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(fSpeed);
     apSaveGameBuffer->Write(fMaxRotSpeed);
     apSaveGameBuffer->Write(fCurrentParameter);
-    int32_t itype = eType;
+    unsigned int itype = eType;
     apSaveGameBuffer->Write(itype);
 }
 }   // namespace ns_ExtraRefrPath_SaveGame
@@ -12567,7 +12566,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 uint64_t BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x1c);
@@ -12576,7 +12575,7 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x30, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x3c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
 }
 }   // namespace ns_ExtraGroupConstraint_LoadGame
 
@@ -13034,22 +13033,18 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdependentManager;
 
     if (arRef.m_graphManagerHolder.GetAnimationGraphManager(spselfManager)) {
-        unsigned int ui = 0;
-        if (DependentManagerA_iSize > 0) {
-            do {
-                NiPointer<TESObjectREFR> spdependentRefr;
-                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
-                    DependentManagerA[ui].handle;
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
-                RefrRef refr = { spdependentRefr.m_pObject };
-                if (refr.p) {
-                    if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
-                        spselfManager.pPtr->RemoveDependentManager(spdependentManager);
-                    releaseRefr(refr.p);
-                }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+        for (unsigned int ui = 0; ui < DependentManagerA_iSize; ++ui) {
+            NiPointer<TESObjectREFR> spdependentRefr;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
+                DependentManagerA[ui].handle;
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
+            RefrRef refr = { spdependentRefr.m_pObject };
+            if (refr.p) {
+                if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
+                    spselfManager.pPtr->RemoveDependentManager(spdependentManager);
+                releaseRefr(refr.p);
+            }
         }
     }
 }
@@ -13125,31 +13120,26 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 
     if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
-        uint32_t ui = 0;
-        if (ui < DependentManagerA_iSize)
+        for (uint32_t ui = 0; ui < DependentManagerA_iSize; ++ui)
         {
-            do
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
+            ReferenceObject* refr = spdependentRefr.m_pObject;
+            if (refr != 0)
             {
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
-                ReferenceObject* refr = spdependentRefr.m_pObject;
-                if (refr != 0)
-                {
-                    if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
-                        BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
+                if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
+                    BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
 
-                    NiRefObject* handleRef = &refr->handleRef;
-                    long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
-                    if ((remaining - 1) & 0x3ff)
-                    {
-                    }
-                    else
-                    {
-                        handleRef->DeleteThis();
-                    }
+                NiRefObject* handleRef = &refr->handleRef;
+                long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
+                if ((remaining - 1) & 0x3ff)
+                {
                 }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+                else
+                {
+                    handleRef->DeleteThis();
+                }
+            }
         }
     }
 
@@ -14176,7 +14166,7 @@ void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cState, 1, 1);
     if (apLoadGameBuffer->GetVersion() >= 0x10 && apLoadGameBuffer->GetVersion() < 0x3d)
     {
-        uint8_t bignore;
+        bool bignore;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bignore, 1, 1);
     }
     bAllowExit = true;
@@ -16382,7 +16372,7 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    void* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);

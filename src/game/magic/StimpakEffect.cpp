@@ -397,7 +397,7 @@ struct StimpakEffect
 struct Result1
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pHEALTH;
 };
 
 extern void* StimpakEffect_vftable[];
@@ -410,7 +410,7 @@ StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis)
 	apThis->pVtable = StimpakEffect_vftable;
 	apThis->EssentialTeammate = 0;
 	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	apThis->pWhichActorValue = instance->ud8;
+	apThis->pWhichActorValue = instance->pHEALTH;
 	return apThis;
 }
 }   // namespace ns_StimpakEffect_ctor
@@ -697,7 +697,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sti
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -706,7 +706,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stimpa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect
 
@@ -798,10 +798,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect {
 extern float fHk2BSScaleSC_StimpakEffect;
 extern float fBS2HkScaleSC_StimpakEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_StimpakEffect()
+void init_bhkConvert_fBS2HkScaleSC_StimpakEffect()
 {
     fBS2HkScaleSC_StimpakEffect = 1.0f / fHk2BSScaleSC_StimpakEffect;
-    return 1.0f / fHk2BSScaleSC_StimpakEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect
 

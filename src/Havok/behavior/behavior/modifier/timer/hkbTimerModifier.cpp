@@ -23,7 +23,7 @@ struct hkbTimerModifier
     uint8_t pad51[0x7];
     float m_alarmTimeSeconds;
     uint8_t pad5c[0x4];
-    unsigned int m60;
+    int m_alarmEvent_m_id;
     uint8_t pad64[0x4];
     void* m_alarmEvent_m_payload;
     int32_t m_secondsElapsed;
@@ -38,7 +38,7 @@ void* hkbTimerModifier_ctor(hkbTimerModifier* apArg1)
     (&apArg1->m0)[0] = hkbTimerModifier_vftable;
     (&apArg1->m_alarmTimeSeconds)[0] = 0;
     apArg1->m_alarmEvent_m_payload = 0;
-    (&apArg1->m60)[0] = 0xffffffff;
+    (&apArg1->m_alarmEvent_m_id)[0] = 0xffffffff;
     apArg1->m_secondsElapsed = 0;
     return apArg1;
 }
@@ -51,13 +51,13 @@ struct hkbTimerModifier;
 struct hkbTimerModifier
 {
     uint8_t pad0[0x70];
-    int m70; // +0x70
+    float m_secondsElapsed; // +0x70
 };
 
 
 void hkbTimerModifier_activate(hkbTimerModifier* apArg1)
 {
-    apArg1->m70 = 0;
+    apArg1->m_secondsElapsed = 0;
 }
 }   // namespace ns_hkbTimerModifier_activate
 

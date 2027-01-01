@@ -2868,7 +2868,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {
@@ -3005,7 +3005,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -3014,7 +3014,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -3032,7 +3032,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
 // @f4 0x1427b8b60  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -3048,13 +3048,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSPrecomputedVisibility(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -3871,7 +3871,7 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -3881,7 +3881,7 @@ void* PopPointer(LockFreePointerRing* ring)
     }
     void* pelement = ring->QueueA[i & 0x7f];
     ring->QueueA[i & 0x7f] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0x7f]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;

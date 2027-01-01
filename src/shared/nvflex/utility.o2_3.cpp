@@ -39,7 +39,7 @@ void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transform, hkAabb& aa
 {
     hkAabb aabb;
     aabb.setEmpty();
-    const hkcdVertex* verts = m_vertices.begin();
+    const hkVector4f* verts = m_vertices.begin();
     const int numVertices = m_vertices.getSize();
     for (int i = 0; i < numVertices; i += 4)
     {

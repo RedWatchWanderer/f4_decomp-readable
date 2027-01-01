@@ -1628,7 +1628,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -1661,7 +1661,7 @@ struct VM {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t _2;
 };
 
 // src: reasoned name
@@ -1693,13 +1693,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundTransformTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -3598,12 +3598,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object, void* result, void* t)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(found, t);
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject
 
@@ -3615,7 +3615,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -3627,7 +3627,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, v
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject
 
@@ -3639,7 +3639,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -3651,7 +3651,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* ob
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject
 
@@ -3696,7 +3696,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -3708,7 +3708,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* 
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject
 

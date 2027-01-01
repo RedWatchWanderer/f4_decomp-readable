@@ -857,7 +857,7 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks(
 
 int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 {
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
+    return this->m_numFrames;
 }
 
 // @f4 0x141ec4ec0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:179

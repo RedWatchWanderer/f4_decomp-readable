@@ -806,8 +806,7 @@ inline const hknpBody& hkl_getBody(hknpWorld* world, hknpBodyId bodyId)
 
 void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThreadContext& tl, hkArray<CacheInfo, hkContainerHeapAllocator>& cacheInfos, hkBlockStream<hknpCollisionCache>::Reader& reader)
 {
-    const hknpCollisionCache* cache = reader.access();
-    while (cache)
+    for (const hknpCollisionCache* cache = reader.access(); cache; cache = reader.advanceAndAccessNext(cache))
     {
         CacheInfo& cacheInfo = *cacheInfos.expandByUnchecked(1);
         hknpBodyId bodyIdA = cache->m_bodyA;
@@ -823,8 +822,6 @@ void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThread
             cacheInfo.m_linkIndex = (int)bodyA.m_indexIntoActiveListOrDeactivatedIslandId;
         else
             cacheInfo.m_linkIndex = (int)bodyB.m_indexIntoActiveListOrDeactivatedIslandId;
-
-        cache = reader.advanceAndAccessNext(cache);
     }
 }
 }   // namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting

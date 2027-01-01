@@ -700,11 +700,17 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_char(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
+	is->Read(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_char
 
@@ -765,7 +771,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint64_t size);   // 0x28
+    virtual uint64_t DoRead(void* buffer, uint64_t size);   // 0x28
 
     uint64_t m_uiAbsoluteCurrentPos;   // 0x08
     void NiBinaryStreamLoad_NiPoint3(void* buffer, uint32_t count);
@@ -773,7 +779,7 @@ public:
 
 void NiBinaryStream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumEls)
 {
-    m_uiAbsoluteCurrentPos += Read(apValue, (uint64_t)auiNumEls * 12);
+    m_uiAbsoluteCurrentPos += DoRead(apValue, (uint64_t)auiNumEls * 12);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiPoint3
 
@@ -786,7 +792,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_char_AnimationStanceData(void* buffer);
@@ -795,7 +801,7 @@ struct NiBinaryStream {
 // Reads 1 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 1);
+    m_uiAbsoluteCurrentPos += DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiBinaryStream
 
@@ -808,7 +814,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_AnimationBoneTransform(void* buffer);
@@ -817,7 +823,7 @@ struct NiBinaryStream {
 // Reads 28 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 28);
+    m_uiAbsoluteCurrentPos += DoRead(value, 28);
 }
 }   // namespace ns_NiStreamLoadBinary_AnimationBoneTransform
 
@@ -830,7 +836,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_NiPoint3(void* buffer);
@@ -839,7 +845,7 @@ struct NiBinaryStream {
 // Reads 12 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_NiPoint3(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 12);
+    m_uiAbsoluteCurrentPos += DoRead(value, 12);
 }
 }   // namespace ns_NiStreamLoadBinary_NiPoint3
 
@@ -2434,7 +2440,7 @@ void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(ChainTarget* apEn
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAnimationStanceData
 
@@ -3604,14 +3610,13 @@ struct CountingRecordStream {
 // src: reasoned transfer of three consecutive 28-byte records.
 void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
-  uint64_t remaining = 3;
-  do {
+  for (uint64_t remaining = 3; remaining != 0; --remaining) {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);
     uint64_t transferred =
         reinterpret_cast<Transfer>(arStream->vtable[5])(arStream, record, 0x1C);
     record += 0x1C;
     arStream->m_uiAbsoluteCurrentPos += transferred;
-  } while (--remaining);
+  }
 }
 
 // @f4 0x1416b23f0  bsanimation/AnimationStanceData.cpp:148
@@ -3631,12 +3636,11 @@ struct NiBinaryStream {
 // Reads three twelve-byte records into the destination.
 void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStream* arStream)
 {
-    int64_t count = 3;
-    do {
+    for (int64_t count = 3; count != 0; --count) {
         size_t size = arStream->vtable->read(arStream, dest, 12);
         dest += 12;
         arStream->m_uiAbsoluteCurrentPos += size;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary
 

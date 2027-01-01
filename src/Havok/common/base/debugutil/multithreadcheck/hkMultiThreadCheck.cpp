@@ -108,7 +108,7 @@ extern void* s_stackTreeMemory_2;
 void* hkCriticalSection_ctor(void*, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
+void hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->blockAlloc(0x28);
@@ -127,7 +127,6 @@ void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
     s_stackTreeMemory_3 = -1;
     s_stackTreeMemory_2 = memoryAllocator;
     hkMultiThreadCheck_s_stackTree = &s_stackTreeMemory;
-    return &s_stackTreeMemory;
 }
 }   // namespace ns_hkMultiThreadCheck_staticInit
 
@@ -599,10 +598,10 @@ void atexit_hkMultiThreadCheck_s_stackTracer();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_hkMultiThreadCheck_s_stackTracer()
+void init_hkMultiThreadCheck_s_stackTracer()
 {
     hkStackTracer_ctor(&hkMultiThreadCheck_s_stackTracer);
-    return atexit_atonexit(atexit_hkMultiThreadCheck_s_stackTracer);
+    atexit_atonexit(atexit_hkMultiThreadCheck_s_stackTracer);
 }
 
 // @f4 0x142bfca70

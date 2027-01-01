@@ -9967,7 +9967,7 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
             NiAVObject* p3d = spref->Get3D();
             if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3d) {
                 BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)p3d);
-                int havokFlag = pFlags ? pFlags->m_iValue & 2 : 0;
+                unsigned int havokFlag = pFlags ? pFlags->m_iValue & 2 : 0;
                 if (havokFlag || spref->pExtraList->GetAttachRefChildren())
                     iDelay = iMaxAnimatedRefPhysicsDelayFrames.uValue.i;
             }

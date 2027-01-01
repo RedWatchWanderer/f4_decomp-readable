@@ -825,8 +825,8 @@ struct MappedTexture
     void* m18; // +0x18
     int m20; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    void* m30; // +0x30
+    void* Data_pPlanes; // +0x28
+    void* Data_pPalette; // +0x30
     unsigned char m38; // +0x38
     uint8_t pad39[0x1f];
     void* m58; // +0x58
@@ -861,10 +861,10 @@ MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
 {
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    (&apArg1->m28)[0] = &apArg1->m38;
+    (&apArg1->Data_pPlanes)[0] = &apArg1->m38;
     apArg1->m18 = 0;
     apArg1->m20 = 0x10000;
-    apArg1->m30 = 0;
+    apArg1->Data_pPalette = 0;
     Object2* sub = (Object2*)&apArg1->m38;
     sub->m0 = 0;
     sub->m8 = 0;
@@ -1122,16 +1122,32 @@ template BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocat
 template BSTEventSource<SFRendererInitializedEvent>::~BSTEventSource();
 
 // @f4 0x14204e530
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace D3D1x
+        {
+            struct HALInitParams
+            {
+                char pad0[0x18];
+                void* pTextureManager; // +0x18
+                void* pRenderBufferManager; // +0x20
+            };
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
 
 void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
-    void* ptr1 = *(void**)((uint8_t*)self + 0x20);
+    void* ptr1 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pRenderBufferManager;
     if (ptr1 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr1);
     }
-    void* ptr2 = *(void**)((uint8_t*)self + 0x18);
+    void* ptr2 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pTextureManager;
     if (ptr2 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr2);
     }

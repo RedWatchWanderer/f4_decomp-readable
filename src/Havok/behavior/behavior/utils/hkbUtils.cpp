@@ -164,7 +164,7 @@ uint64_t hkMapBase_dtor_uint64(uint64_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, uint64_t flags, uint64_t nodeInfo)
+void hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, uint64_t flags, uint64_t nodeInfo)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -177,8 +177,7 @@ uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, ui
     nodeToIndexMap.value2 = 0;
     hkbUtils_collectNodesLeafFirstInternal(rootNode, behavior, flags, nodeInfo, reinterpret_cast<uintptr_t>(&nodeToIndexMap));
     hkMapBase_clearAndDeallocate_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
-    const uint64_t callResult3 = hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap));
-    return callResult3;
+    hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&nodeToIndexMap));
 }
 }   // namespace ns_hkbUtils_collectNodesLeafFirst
 
@@ -337,6 +336,12 @@ void hkbUtils::copyMapToArray(const hkPointerMap<int, bool>& symbolsIn, hkArray<
 
 // @f4 0x141883470  Havok/behavior/behavior/utils/hkbUtils.cpp:332
 namespace ns_hkbUtils_collectActiveNodesInternal {
+struct hkbNodeInfo
+{
+    char pad0[0x3C];
+    unsigned char m_flags; // +0x3C
+};
+
 struct hkbNodeInfo;
 
 struct Object : hkArray<hkbNodeInfo*, hkContainerHeapAllocator>
@@ -369,7 +374,7 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
         do
         {
             unsigned char parentActive =
-                (unsigned char)(*(unsigned char*)(info + 60) & (unsigned char)1);
+                (unsigned char)(((hkbNodeInfo*)info)->m_flags & (unsigned char)1);
             __int64 children = *(__int64*)(info + 40);
             __int64 child = *(__int64*)(children + offset + 8);
             __int64 childInfo = *(__int64*)(child + 72);
@@ -462,7 +467,7 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             } while (count != (__int64)0);
         }
 
-        *(unsigned char*)(info + 60) &= (unsigned char)83;
+        ((hkbNodeInfo*)info)->m_flags &= (unsigned char)83;
         {
             __int64& currentInfo = info;
             *(unsigned char*)(currentInfo + 60) |= (unsigned char)40;

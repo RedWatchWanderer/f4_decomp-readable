@@ -322,17 +322,16 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
 // @f4 0x141c616a0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:114
 uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData* UpdateData, uint64_t uFlags)
+void NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData* UpdateData, uint64_t uFlags)
 {
     const uint32_t value1 = UpdateData->Flags;
     if (!((static_cast<uint8_t>((value1 >> 1)) & 1) == 0)) {
         UpdateData->Flags = (value1 | (1u << 16));
-        return (value1 >> 1);
+        return;
     }
     NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, value1);
     const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
     *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
-    return value3;
 }
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
@@ -455,7 +454,7 @@ namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags {
 uint64_t NiParticleSystem_SetSelectiveUpdateFlags(uint64_t, uint64_t, uint8_t);
 typedef uint64_t (*MemberCallback_3a)(uint64_t, uint64_t, uint8_t, uint64_t);
 
-uint64_t NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t self, uint64_t bSelectiveUpdate, uint64_t arg3, uint64_t bRigid)
+void NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t self, uint64_t bSelectiveUpdate, uint64_t arg3, uint64_t bRigid)
 {
     NiParticleSystem_SetSelectiveUpdateFlags(self, bSelectiveUpdate, 1);
     const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x160);
@@ -465,7 +464,6 @@ uint64_t NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t self, uint64_t bS
     *reinterpret_cast<uint8_t*>(bRigid) = 0;
     const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value321 + 0xb0);
     *reinterpret_cast<uint64_t*>(value671 + 0x108) = (*reinterpret_cast<const uint64_t*>(value671 + 0x108) & 0xffffffffffffffefULL);
-    return value671;
 }
 }   // namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags
 
@@ -633,7 +631,7 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
 // @f4 0x141c61920  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:188
 uint64_t BSGeometry_UpdateWorldBound();
 
-float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
+void NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
 {
     BSGeometry_UpdateWorldBound();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x160);
@@ -646,7 +644,6 @@ float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value3 + 0xb8);
     *reinterpret_cast<uint32_t*>(self + 0xb8) = value9;
     *reinterpret_cast<float*>(self + 0xbc) = value5;
-    return value5;
 }
 
 // @f4 0x141c61980  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222

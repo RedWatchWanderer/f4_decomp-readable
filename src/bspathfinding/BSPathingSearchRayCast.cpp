@@ -19,6 +19,7 @@
 #include "types/BSPathingSearchRayCast.h"
 #include "layout/BSPrecisionTimer.h"
 #include "BSTArray.inl"
+#include "types/BSPathingCell.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -133,7 +134,7 @@ bool InitializeCompanionConfiguration(unsigned char* owner) {
     unsigned char* component = *reinterpret_cast<unsigned char**>(owner + 0x68);
     void* source = *BSPathingLocation_GetCell(component + 0x10);
     auto methods = *static_cast<ResolveInstanceMethod**>(source);
-    void* instance = methods[7](source);
+    void* instance = reinterpret_cast<BSPathingCell*>(source)->GetBhkWorld();
     *reinterpret_cast<void**>(owner + 0x98) = instance;
     if (!instance) {
         return false;

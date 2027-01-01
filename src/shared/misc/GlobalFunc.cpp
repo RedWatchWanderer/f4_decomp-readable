@@ -611,11 +611,11 @@ uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
 uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 {
-    uint32_t iindex;
+    int iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    iindex = static_cast<uint32_t>(aiIndex);
+    iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex));
     return callResult1;
 }
@@ -749,11 +749,11 @@ uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, 
 
 uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint64_t abIgnoreDecals, uint64_t abRestrictToBlocks, uint64_t abIgnoreSkinnedDecals)
 {
-    uint32_t iindex;
+    int iindex;
     if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    iindex = static_cast<uint32_t>(aiIndex);
+    iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
     return callResult1;
 }
@@ -3904,11 +3904,10 @@ void SharedDataUser_SetBlock(BSShaderProperty* user, BSEffectShaderData* apData)
 }   // namespace ns_BSShaderProperty_SetEffectShaderData
 
 // @f4 0x1401d1ec0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:40
-uint32_t NiAlphaProperty_SetSrcBlendMode(layout::NiAlphaProperty* self, uint64_t eSrcBlend)
+void NiAlphaProperty_SetSrcBlendMode(layout::NiAlphaProperty* self, uint64_t eSrcBlend)
 {
     self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xffe1));
     self->m_uFlags.Flags = (self->m_uFlags.Flags | (static_cast<uint16_t>(eSrcBlend) + static_cast<uint16_t>(eSrcBlend)));
-    return 0xffe1;
 }
 
 // @f4 0x1401d1ee0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:78
@@ -4396,8 +4395,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Globa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc
 
@@ -4406,8 +4405,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc
 
@@ -4416,8 +4415,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Global
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc
 
@@ -4426,8 +4425,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFu
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc
 
@@ -4440,10 +4439,10 @@ void atexit_FixedStrings_ActorMobilityNotFullyCrippled();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bActorMobilityNotFullyCrippled" string and schedules its release.  src: STRING "bActorMobilityNotFullyCrippled"
-int init_FixedStrings_ActorMobilityNotFullyCrippled()
+void init_FixedStrings_ActorMobilityNotFullyCrippled()
 {
     BSFixedString_ctor_char(&FixedStrings_ActorMobilityNotFullyCrippled, "bActorMobilityNotFullyCrippled");
-    return atexit_atonexit(atexit_FixedStrings_ActorMobilityNotFullyCrippled);
+    atexit_atonexit(atexit_FixedStrings_ActorMobilityNotFullyCrippled);
 }
 }   // namespace ns_init_FixedStrings_ActorMobilityNotFullyCrippled
 
@@ -4474,10 +4473,10 @@ void atexit_FixedStrings_strActorResponse();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ActorResponse" string and schedules its release.  src: STRING "ActorResponse"
-int init_FixedStrings_strActorResponse()
+void init_FixedStrings_strActorResponse()
 {
     BSFixedString_ctor_char(&FixedStrings_strActorResponse, "ActorResponse");
-    return atexit_atonexit(atexit_FixedStrings_strActorResponse);
+    atexit_atonexit(atexit_FixedStrings_strActorResponse);
 }
 }   // namespace ns_init_FixedStrings_strActorResponse
 
@@ -4490,10 +4489,10 @@ void atexit_FixedStrings_strAimCrippleWobble();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "fCrippledWobbleWeight" string and schedules its release.  src: STRING "fCrippledWobbleWeight"
-int init_FixedStrings_strAimCrippleWobble()
+void init_FixedStrings_strAimCrippleWobble()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimCrippleWobble, "fCrippledWobbleWeight");
-    return atexit_atonexit(atexit_FixedStrings_strAimCrippleWobble);
+    atexit_atonexit(atexit_FixedStrings_strAimCrippleWobble);
 }
 }   // namespace ns_init_FixedStrings_strAimCrippleWobble
 
@@ -4506,10 +4505,10 @@ void atexit_FixedStrings_strAimHeadingCurrent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimHeadingCurrent" string and schedules its release.  src: STRING "AimHeadingCurrent"
-int init_FixedStrings_strAimHeadingCurrent()
+void init_FixedStrings_strAimHeadingCurrent()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimHeadingCurrent, "AimHeadingCurrent");
-    return atexit_atonexit(atexit_FixedStrings_strAimHeadingCurrent);
+    atexit_atonexit(atexit_FixedStrings_strAimHeadingCurrent);
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingCurrent
 
@@ -4522,10 +4521,10 @@ void atexit_FixedStrings_strAimHeadingMaxLeft();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimHeadingMaxCCW" string and schedules its release.  src: STRING "AimHeadingMaxCCW"
-int init_FixedStrings_strAimHeadingMaxLeft()
+void init_FixedStrings_strAimHeadingMaxLeft()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimHeadingMaxLeft, "AimHeadingMaxCCW");
-    return atexit_atonexit(atexit_FixedStrings_strAimHeadingMaxLeft);
+    atexit_atonexit(atexit_FixedStrings_strAimHeadingMaxLeft);
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingMaxLeft
 
@@ -4538,10 +4537,10 @@ void atexit_FixedStrings_strAimHeadingMaxRight();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimHeadingMaxCW" string and schedules its release.  src: STRING "AimHeadingMaxCW"
-int init_FixedStrings_strAimHeadingMaxRight()
+void init_FixedStrings_strAimHeadingMaxRight()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimHeadingMaxRight, "AimHeadingMaxCW");
-    return atexit_atonexit(atexit_FixedStrings_strAimHeadingMaxRight);
+    atexit_atonexit(atexit_FixedStrings_strAimHeadingMaxRight);
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingMaxRight
 
@@ -4554,10 +4553,10 @@ void atexit_FixedStrings_strAimLookingCurrent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimPitchCurrent" string and schedules its release.  src: STRING "AimPitchCurrent"
-int init_FixedStrings_strAimLookingCurrent()
+void init_FixedStrings_strAimLookingCurrent()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimLookingCurrent, "AimPitchCurrent");
-    return atexit_atonexit(atexit_FixedStrings_strAimLookingCurrent);
+    atexit_atonexit(atexit_FixedStrings_strAimLookingCurrent);
 }
 }   // namespace ns_init_FixedStrings_strAimLookingCurrent
 
@@ -4570,10 +4569,10 @@ void atexit_FixedStrings_strAimLookingMaxDown();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimPitchMaxDown" string and schedules its release.  src: STRING "AimPitchMaxDown"
-int init_FixedStrings_strAimLookingMaxDown()
+void init_FixedStrings_strAimLookingMaxDown()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimLookingMaxDown, "AimPitchMaxDown");
-    return atexit_atonexit(atexit_FixedStrings_strAimLookingMaxDown);
+    atexit_atonexit(atexit_FixedStrings_strAimLookingMaxDown);
 }
 }   // namespace ns_init_FixedStrings_strAimLookingMaxDown
 
@@ -4586,10 +4585,10 @@ void atexit_FixedStrings_strAimLookingMaxUp();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimPitchMaxUp" string and schedules its release.  src: STRING "AimPitchMaxUp"
-int init_FixedStrings_strAimLookingMaxUp()
+void init_FixedStrings_strAimLookingMaxUp()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimLookingMaxUp, "AimPitchMaxUp");
-    return atexit_atonexit(atexit_FixedStrings_strAimLookingMaxUp);
+    atexit_atonexit(atexit_FixedStrings_strAimLookingMaxUp);
 }
 }   // namespace ns_init_FixedStrings_strAimLookingMaxUp
 
@@ -4602,10 +4601,10 @@ void atexit_FixedStrings_strAimSightsName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimSight" string and schedules its release.  src: STRING "AimSight"
-int init_FixedStrings_strAimSightsName()
+void init_FixedStrings_strAimSightsName()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimSightsName, "AimSight");
-    return atexit_atonexit(atexit_FixedStrings_strAimSightsName);
+    atexit_atonexit(atexit_FixedStrings_strAimSightsName);
 }
 }   // namespace ns_init_FixedStrings_strAimSightsName
 
@@ -4618,10 +4617,10 @@ void atexit_FixedStrings_strAimWobble();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimWobble" string and schedules its release.  src: STRING "AimWobble"
-int init_FixedStrings_strAimWobble()
+void init_FixedStrings_strAimWobble()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimWobble, "AimWobble");
-    return atexit_atonexit(atexit_FixedStrings_strAimWobble);
+    atexit_atonexit(atexit_FixedStrings_strAimWobble);
 }
 }   // namespace ns_init_FixedStrings_strAimWobble
 
@@ -4634,10 +4633,10 @@ void atexit_FixedStrings_strAimWobbleSpeedMult();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AimWobbleSpeedMult" string and schedules its release.  src: STRING "AimWobbleSpeedMult"
-int init_FixedStrings_strAimWobbleSpeedMult()
+void init_FixedStrings_strAimWobbleSpeedMult()
 {
     BSFixedString_ctor_char(&FixedStrings_strAimWobbleSpeedMult, "AimWobbleSpeedMult");
-    return atexit_atonexit(atexit_FixedStrings_strAimWobbleSpeedMult);
+    atexit_atonexit(atexit_FixedStrings_strAimWobbleSpeedMult);
 }
 }   // namespace ns_init_FixedStrings_strAimWobbleSpeedMult
 
@@ -4650,10 +4649,10 @@ void atexit_FixedStrings_strAllowRotation();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bAllowRotation" string and schedules its release.  src: STRING "bAllowRotation"
-int init_FixedStrings_strAllowRotation()
+void init_FixedStrings_strAllowRotation()
 {
     BSFixedString_ctor_char(&FixedStrings_strAllowRotation, "bAllowRotation");
-    return atexit_atonexit(atexit_FixedStrings_strAllowRotation);
+    atexit_atonexit(atexit_FixedStrings_strAllowRotation);
 }
 }   // namespace ns_init_FixedStrings_strAllowRotation
 
@@ -4666,10 +4665,10 @@ void atexit_FixedStrings_strAmmoMultiple();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AmmoMultiple" string and schedules its release.  src: STRING "AmmoMultiple"
-int init_FixedStrings_strAmmoMultiple()
+void init_FixedStrings_strAmmoMultiple()
 {
     BSFixedString_ctor_char(&FixedStrings_strAmmoMultiple, "AmmoMultiple");
-    return atexit_atonexit(atexit_FixedStrings_strAmmoMultiple);
+    atexit_atonexit(atexit_FixedStrings_strAmmoMultiple);
 }
 }   // namespace ns_init_FixedStrings_strAmmoMultiple
 
@@ -4682,10 +4681,10 @@ void atexit_FixedStrings_strAmmoSingle();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AmmoSingle" string and schedules its release.  src: STRING "AmmoSingle"
-int init_FixedStrings_strAmmoSingle()
+void init_FixedStrings_strAmmoSingle()
 {
     BSFixedString_ctor_char(&FixedStrings_strAmmoSingle, "AmmoSingle");
-    return atexit_atonexit(atexit_FixedStrings_strAmmoSingle);
+    atexit_atonexit(atexit_FixedStrings_strAmmoSingle);
 }
 }   // namespace ns_init_FixedStrings_strAmmoSingle
 
@@ -4698,10 +4697,10 @@ void atexit_FixedStrings_strAnimObjDraw();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AnimObjDraw" string and schedules its release.  src: STRING "AnimObjDraw"
-int init_FixedStrings_strAnimObjDraw()
+void init_FixedStrings_strAnimObjDraw()
 {
     BSFixedString_ctor_char(&FixedStrings_strAnimObjDraw, "AnimObjDraw");
-    return atexit_atonexit(atexit_FixedStrings_strAnimObjDraw);
+    atexit_atonexit(atexit_FixedStrings_strAnimObjDraw);
 }
 }   // namespace ns_init_FixedStrings_strAnimObjDraw
 
@@ -4714,10 +4713,10 @@ void atexit_FixedStrings_strAnimObjLoad();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AnimObjLoad" string and schedules its release.  src: STRING "AnimObjLoad"
-int init_FixedStrings_strAnimObjLoad()
+void init_FixedStrings_strAnimObjLoad()
 {
     BSFixedString_ctor_char(&FixedStrings_strAnimObjLoad, "AnimObjLoad");
-    return atexit_atonexit(atexit_FixedStrings_strAnimObjLoad);
+    atexit_atonexit(atexit_FixedStrings_strAnimObjLoad);
 }
 }   // namespace ns_init_FixedStrings_strAnimObjLoad
 
@@ -4730,10 +4729,10 @@ void atexit_FixedStrings_strAnimVariableScaleName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "fScale" string and schedules its release.  src: STRING "fScale"
-int init_FixedStrings_strAnimVariableScaleName()
+void init_FixedStrings_strAnimVariableScaleName()
 {
     BSFixedString_ctor_char(&FixedStrings_strAnimVariableScaleName, "fScale");
-    return atexit_atonexit(atexit_FixedStrings_strAnimVariableScaleName);
+    atexit_atonexit(atexit_FixedStrings_strAnimVariableScaleName);
 }
 }   // namespace ns_init_FixedStrings_strAnimVariableScaleName
 
@@ -4746,10 +4745,10 @@ void atexit_FixedStrings_strAnimationDriven();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bAnimationDriven" string and schedules its release.  src: STRING "bAnimationDriven"
-int init_FixedStrings_strAnimationDriven()
+void init_FixedStrings_strAnimationDriven()
 {
     BSFixedString_ctor_char(&FixedStrings_strAnimationDriven, "bAnimationDriven");
-    return atexit_atonexit(atexit_FixedStrings_strAnimationDriven);
+    atexit_atonexit(atexit_FixedStrings_strAnimationDriven);
 }
 }   // namespace ns_init_FixedStrings_strAnimationDriven
 
@@ -4762,10 +4761,10 @@ void atexit_FixedStrings_strArmorModBodyPartPropName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ebBodyPart" string and schedules its release.  src: STRING "ebBodyPart"
-int init_FixedStrings_strArmorModBodyPartPropName()
+void init_FixedStrings_strArmorModBodyPartPropName()
 {
     BSFixedString_ctor_char(&FixedStrings_strArmorModBodyPartPropName, "ebBodyPart");
-    return atexit_atonexit(atexit_FixedStrings_strArmorModBodyPartPropName);
+    atexit_atonexit(atexit_FixedStrings_strArmorModBodyPartPropName);
 }
 }   // namespace ns_init_FixedStrings_strArmorModBodyPartPropName
 
@@ -4778,10 +4777,10 @@ void atexit_FixedStrings_strArrow0();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Arrow:0" string and schedules its release.  src: STRING "Arrow:0"
-int init_FixedStrings_strArrow0()
+void init_FixedStrings_strArrow0()
 {
     BSFixedString_ctor_char(&FixedStrings_strArrow0, "Arrow:0");
-    return atexit_atonexit(atexit_FixedStrings_strArrow0);
+    atexit_atonexit(atexit_FixedStrings_strArrow0);
 }
 }   // namespace ns_init_FixedStrings_strArrow0
 
@@ -4794,10 +4793,10 @@ void atexit_FixedStrings_strArrow();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Arrow" string and schedules its release.  src: STRING "Arrow"
-int init_FixedStrings_strArrow()
+void init_FixedStrings_strArrow()
 {
     BSFixedString_ctor_char(&FixedStrings_strArrow, "Arrow");
-    return atexit_atonexit(atexit_FixedStrings_strArrow);
+    atexit_atonexit(atexit_FixedStrings_strArrow);
 }
 }   // namespace ns_init_FixedStrings_strArrow
 
@@ -4810,10 +4809,10 @@ void atexit_FixedStrings_strArrowQuiver();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ArrowQuiver" string and schedules its release.  src: STRING "ArrowQuiver"
-int init_FixedStrings_strArrowQuiver()
+void init_FixedStrings_strArrowQuiver()
 {
     BSFixedString_ctor_char(&FixedStrings_strArrowQuiver, "ArrowQuiver");
-    return atexit_atonexit(atexit_FixedStrings_strArrowQuiver);
+    atexit_atonexit(atexit_FixedStrings_strArrowQuiver);
 }
 }   // namespace ns_init_FixedStrings_strArrowQuiver
 
@@ -4826,10 +4825,10 @@ void atexit_FixedStrings_strArrowRelease();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "arrowRelease" string and schedules its release.  src: STRING "arrowRelease"
-int init_FixedStrings_strArrowRelease()
+void init_FixedStrings_strArrowRelease()
 {
     BSFixedString_ctor_char(&FixedStrings_strArrowRelease, "arrowRelease");
-    return atexit_atonexit(atexit_FixedStrings_strArrowRelease);
+    atexit_atonexit(atexit_FixedStrings_strArrowRelease);
 }
 }   // namespace ns_init_FixedStrings_strArrowRelease
 
@@ -4842,10 +4841,10 @@ void atexit_FixedStrings_strAttachLight();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "p-AttachLight" string and schedules its release.  src: STRING "p-AttachLight"
-int init_FixedStrings_strAttachLight()
+void init_FixedStrings_strAttachLight()
 {
     BSFixedString_ctor_char(&FixedStrings_strAttachLight, "p-AttachLight");
-    return atexit_atonexit(atexit_FixedStrings_strAttachLight);
+    atexit_atonexit(atexit_FixedStrings_strAttachLight);
 }
 }   // namespace ns_init_FixedStrings_strAttachLight
 
@@ -4858,10 +4857,10 @@ void atexit_FixedStrings_strAttachLightOverride();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "p-AttachLightOverride" string and schedules its release.  src: STRING "p-AttachLightOverride"
-int init_FixedStrings_strAttachLightOverride()
+void init_FixedStrings_strAttachLightOverride()
 {
     BSFixedString_ctor_char(&FixedStrings_strAttachLightOverride, "p-AttachLightOverride");
-    return atexit_atonexit(atexit_FixedStrings_strAttachLightOverride);
+    atexit_atonexit(atexit_FixedStrings_strAttachLightOverride);
 }
 }   // namespace ns_init_FixedStrings_strAttachLightOverride
 
@@ -4874,10 +4873,10 @@ void atexit_FixedStrings_strAttachSound();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AttachSound" string and schedules its release.  src: STRING "AttachSound"
-int init_FixedStrings_strAttachSound()
+void init_FixedStrings_strAttachSound()
 {
     BSFixedString_ctor_char(&FixedStrings_strAttachSound, "AttachSound");
-    return atexit_atonexit(atexit_FixedStrings_strAttachSound);
+    atexit_atonexit(atexit_FixedStrings_strAttachSound);
 }
 }   // namespace ns_init_FixedStrings_strAttachSound
 
@@ -4890,10 +4889,10 @@ void atexit_FixedStrings_strAttackStopEvent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "attackStop" string and schedules its release.  src: STRING "attackStop"
-int init_FixedStrings_strAttackStopEvent()
+void init_FixedStrings_strAttackStopEvent()
 {
     BSFixedString_ctor_char(&FixedStrings_strAttackStopEvent, "attackStop");
-    return atexit_atonexit(atexit_FixedStrings_strAttackStopEvent);
+    atexit_atonexit(atexit_FixedStrings_strAttackStopEvent);
 }
 }   // namespace ns_init_FixedStrings_strAttackStopEvent
 
@@ -4986,10 +4985,10 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_te
 void atexit_FixedStrings_strBip01Spine();
 int atexit_atonexit(void (*a_function)());
 
-int init_FixedStrings_strBip01Spine()
+void init_FixedStrings_strBip01Spine()
 {
     BSFixedString_ctor_char(&FixedStrings_strBip01Spine, "NPC Spine [Spn0]");
-    return atexit_atonexit(atexit_FixedStrings_strBip01Spine);
+    atexit_atonexit(atexit_FixedStrings_strBip01Spine);
 }
 }   // namespace ns_init_FixedStrings_strBip01Spine
 
@@ -7263,10 +7262,10 @@ void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_FixedStrings_strTweenPosition();
 int atexit_atonexit(void (*cleanup)());
 
-int init_FixedStrings_strTweenPosition()
+void init_FixedStrings_strTweenPosition()
 {
     BSFixedString_ctor_char(&FixedStrings_strTweenPosition, "TweenPosition");
-    return atexit_atonexit(atexit_FixedStrings_strTweenPosition);
+    atexit_atonexit(atexit_FixedStrings_strTweenPosition);
 }
 }   // namespace ns_init_FixedStrings_strTweenPosition
 

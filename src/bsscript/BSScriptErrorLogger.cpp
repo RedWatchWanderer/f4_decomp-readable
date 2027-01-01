@@ -1582,16 +1582,12 @@ void BSTScatterTableBase_KillTable_PerThreadErrorCounts(BSTScatterTableBase* map
 {
     BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry, &entry->value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -2215,7 +2211,7 @@ void BSScriptErrorLogger_lambda_96ccd348_operator_call(void* owner, StringHandle
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2225,7 +2221,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptErrorLogger_lambda_96ccd348_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg
 
@@ -2249,10 +2245,10 @@ struct NamedObject
     NameSource* source;
     BSFixedString name;
 
-    BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output);
 };
 
-BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& arMessage)
+void NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -2264,7 +2260,7 @@ BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c793
     if (name.pData == BSFixedString_QEmptyString_empty.pData)
         BSScriptErrorLogger_lambda_c7936a9e_operator_call(source, name);
 
-    return BSFixedString_operator_assign(&arMessage, name);
+    BSFixedString_operator_assign(&arMessage, name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg
 

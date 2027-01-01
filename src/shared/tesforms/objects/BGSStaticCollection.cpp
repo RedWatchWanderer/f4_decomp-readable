@@ -1314,7 +1314,7 @@ void BGSStaticCollection::BuildCreatedNIFName(char* apFilename, unsigned int aiM
 {
     TESFile* pownerFile = GetFile(0);
     const char* pfilename;
-    unsigned int idMask;
+    int idMask;
     if (pownerFile) {
         pfilename = (const char*)pownerFile + 0x70;
         if (TESFile_GetSmallFile(pownerFile)) {
@@ -4062,8 +4062,7 @@ void BSTScatterTableBase_dtor_BGSStaticCollection(CacheTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             entry->Clear();
             ++entry;
@@ -4517,10 +4516,10 @@ FlaggedObject* Setting_operator_assign_bool(FlaggedObject* self, bool abValue)
 
 // @f4 0x140302f80
 namespace ns_hknpBodyCinfo_operator_assign {
-struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void deleteThisReferencedObject();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
- void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
+ void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)deleteThisReferencedObject();}}
 };
 
 struct Name{const char* m_stringAndFlag;void hkStringPtr_operator_assign(const Name&);};
@@ -5633,7 +5632,7 @@ void* TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryAllocator::
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -5649,13 +5648,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Begin
@@ -7331,7 +7330,7 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject(NodeQueue* queue, bool a
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -7366,7 +7365,7 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_NiNode(NodeQueue* queue, bool abFre
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -7742,7 +7741,7 @@ void std_Func_class_Tidy_TESBoundObject(std__Func_class* self)
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -7758,13 +7757,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_begin

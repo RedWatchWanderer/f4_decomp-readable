@@ -253,6 +253,14 @@ void PipboyPerksData::DoClearSink()
 
 // @f4 0x140c336d0  game/interface/PipboyPerksData.cpp:220
 namespace ns_PipboyPerksData_ProcessEvent {
+struct BGSPerk
+{
+    char pad0[0x59];
+    unsigned char Data_cLevel; // +0x59
+    char pad5A[0x26];
+    __int64 pNextPerk; // +0x80
+};
+
 extern unsigned char pPlayer[];
 extern unsigned char hPlayer[];
 int PipboyArray_GetSize(__int64);
@@ -304,10 +312,10 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         v1026 = (__int64)(*(__int64*)((char*)(v1010) + 8));
         v1027 = (unsigned int)((unsigned int)0);
         v1028 = (unsigned int)((unsigned int)(v1027));
-        auto t1 = v1026 != (__int64)0 ? *(__int64*)((char*)(v1026) + 128) : v1027;
+        auto t1 = v1026 != (__int64)0 ? ((BGSPerk*)v1026)->pNextPerk : v1027;
         v1029 = (__int64)(t1);
         if (v1029 != (__int64)0) {
-            v1030 = (unsigned int)(*(unsigned char*)((char*)(v1026) + 89));
+            v1030 = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
             do {
                 if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(v1030))) goto LCopy;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
@@ -1529,7 +1537,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1538,7 +1546,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData
 
@@ -1763,10 +1771,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData()
 extern float fHk2BSScaleSC_PipboyPerksData;
 extern float fBS2HkScaleSC_PipboyPerksData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
 {
     fBS2HkScaleSC_PipboyPerksData = 1.0f / fHk2BSScaleSC_PipboyPerksData;
-    return 1.0f / fHk2BSScaleSC_PipboyPerksData;
 }
 
 // @f4 0x142a91ff0  bspathfinding/MovementDefines.h:247

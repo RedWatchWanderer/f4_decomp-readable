@@ -799,7 +799,7 @@ struct UI3DSceneManager
     BSCullingProcess* p3dInterfaceCullingProcess;
     BSShaderAccumulator* sp3dInterfaceAccum;
     SceneCamera* spUICamera;
-    bool GetRayFromScreenPoint(WorldPosition* origin, WorldDirection* direction, const NiPoint2& point);
+    void GetRayFromScreenPoint(WorldPosition* origin, WorldDirection* direction, const NiPoint2& point);
 };
 
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
@@ -808,9 +808,9 @@ extern uint32_t BSGraphics_gState_uiBackBufferHeight;
 bool NiCamera_WindowPointToRay(SceneCamera* camera, int32_t x, int32_t y, WorldDirection* direction,
                    WorldPosition* origin, float viewportWidth, float viewportHeight);
 
-bool UI3DSceneManager::GetRayFromScreenPoint(WorldPosition* arDir, WorldDirection* arOrig, const NiPoint2& arPoint)
+void UI3DSceneManager::GetRayFromScreenPoint(WorldPosition* arDir, WorldDirection* arOrig, const NiPoint2& arPoint)
 {
-    return NiCamera_WindowPointToRay(spUICamera, static_cast<int32_t>(arPoint.x), static_cast<int32_t>(arPoint.y),
+    NiCamera_WindowPointToRay(spUICamera, static_cast<int32_t>(arPoint.x), static_cast<int32_t>(arPoint.y),
                          arOrig, arDir, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 }
 }   // namespace ns_UI3DSceneManager_GetRayFromScreenPoint
@@ -1002,7 +1002,7 @@ void UI3DSceneManager::InitLightingSchemes()
     guard.Enter(0x42);
 
     LightingSchemes.Resize(8);
-    for (uint32_t i = 0; i < 8; ++i)
+    for (int i = 0; i < 8; ++i)
     {
         LightingSchemes[i] = 0;
     }

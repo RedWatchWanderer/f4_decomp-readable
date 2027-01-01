@@ -1457,6 +1457,18 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_GetPatternChain
 
 // @f4 0x142361150  Scaleform/render/Render_TreeCacheNode.cpp:2076
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Bundle
+        {
+            char pad0[0x30];
+            bool NeedUpdate; // +0x30
+        };
+    }
+}
+
 struct StreamResult
 {
     void* begin;
@@ -1498,7 +1510,7 @@ struct Stream
     uint16_t unk82;
     uint64_t unk88;
     uint64_t unk90;
-    void* unk98;
+    void* SorterShapeNode_pBundle;
     uint8_t SorterShapeNode_Removed;
 };
 
@@ -1527,9 +1539,9 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
 
     if (unk38 == 0 && (stream->UpdateFlags & 0x7e0000) == 0)
     {
-        void* unk98 = stream->unk98;
+        void* unk98 = stream->SorterShapeNode_pBundle;
         if (unk98 != 0)
-            *(uint8_t*)((uint8_t*)unk98 + 0x30) = 1;
+            ((Scaleform::Render::Bundle*)unk98)->NeedUpdate = 1;
         stream->SorterShapeNode_pChain = 0;
         stream->SorterShapeNode_ChainHeight = 0;
         return true;
@@ -2492,7 +2504,7 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 }
 
 // @f4 0x142361b80  Scaleform/kernel/sf_list.h:69
-uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
+void Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
@@ -2502,7 +2514,6 @@ uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint6
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
-    return value6;
 }
 
 // @f4 0x142361bb0  Scaleform/render/render_types2d.h:754

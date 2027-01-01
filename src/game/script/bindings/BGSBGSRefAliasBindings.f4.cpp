@@ -170,21 +170,21 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-        virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-        virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-        virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-        virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-        virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-        virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-        virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-        virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-        virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-        virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-        virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-        virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-        virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-        virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b();
+        virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
+        virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void Virtual08();
+        virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void GetTypeIDForScriptObject();
+        virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType();
+        virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+        virtual void GetChildStructTypes(); virtual void Virtual16(); virtual void Virtual17(); virtual void CreateStruct();
+        virtual void Virtual19(); virtual void Virtual1a(); virtual void BindNativeMethod(); virtual void Virtual1c();
+        virtual void Virtual1d(); virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects();
+        virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue();
+        virtual void Virtual25(); virtual void Virtual26(); virtual void HandleImplementsEvent(); virtual void AddEventRelay();
+        virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
+        virtual void Virtual2d(); virtual void Virtual2e(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
+        virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void Virtual33(); virtual void Virtual34();
+        virtual void Virtual35(); virtual void Virtual36(); virtual void GetSavePatcherInterface(); virtual void RegisterForLogEvent();
+        virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
         virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, uint32_t aeSeverity);  // 3c
     };
 }

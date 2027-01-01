@@ -1496,17 +1496,13 @@ void BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper(BSTScatterTableB
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                uisize--;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, pentry->field_8);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry++;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, pentry->field_8);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            pentry++;
         }
         if (abFreeMemory) {
             table->uiSize = 0;
@@ -2050,17 +2046,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;
@@ -2508,7 +2500,7 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSAnimationGraphMana
 namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2524,13 +2516,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BShkbAnimationGraph(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph
@@ -3665,7 +3657,7 @@ bool BSTArray_SetSize_BShkbAnimationGraph(BSTArray* array, uint32_t aiNewSize)
 namespace ns_BSTObjectArena_begin_BShkbAnimationGraph {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3681,13 +3673,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_BShkbAnimationGraph(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_BShkbAnimationGraph

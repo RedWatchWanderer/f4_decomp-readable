@@ -673,7 +673,7 @@ public:
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void EmptyHandle();
-    virtual void* GetObject(uint8_t type, TESObjectREFR* form) throw();
+    virtual void* GetHandleForObject(uint8_t type, TESObjectREFR* form) throw();
 };
 
 class BasicEventHandler
@@ -702,7 +702,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
 {
     ScopedMemoryContext memoryContext(0x12);
     {
-        void* object = policy->GetObject(arEvt.rTransmitter->GetFormType(), arEvt.rTransmitter);
+        void* object = policy->GetHandleForObject(arEvt.rTransmitter->GetFormType(), arEvt.rTransmitter);
         ScriptArgumentFunction callback;
         GameScript::SingleSimpleArgument<bool> argument(arEvt.Detected, context);
         ScriptArgumentFunction args(argument, BSTThreadScrapSTLAllocator<void>());
@@ -4970,7 +4970,7 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
@@ -5066,7 +5066,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x0, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -5109,7 +5109,7 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
@@ -5205,7 +5205,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x40, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -5248,7 +5248,7 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
@@ -5344,7 +5344,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x62, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x62, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -5387,7 +5387,7 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
@@ -5483,7 +5483,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x4, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x4, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {

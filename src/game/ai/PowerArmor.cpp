@@ -2126,7 +2126,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 arEquippedIte
     unsigned char ok2;
     __int64 f8;
     __int64 framePtr;
-    int uistackcount;
+    unsigned int uistackcount;
     __int64 f16;
     __int64 armorAddr;
     __int64 countAddr;
@@ -2225,10 +2225,10 @@ struct LinkOwner {
 };
 
 // src: reasoned name. Computes the owner's value and applies it to its linked object.
-void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
+void PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
 {
     ComputedValue* praceToBecome = PowerArmor_GetPowerArmorRace(owner);
-    return ExtraDataList_SetPowerArmorRace(owner->spExtraList, praceToBecome);
+    ExtraDataList_SetPowerArmorRace(owner->spExtraList, praceToBecome);
 }
 
 // @f4 0x1409d1400  game/ai/PowerArmor.cpp:448
@@ -13951,10 +13951,8 @@ struct BGSInventoryItem {
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_9e61a92d(BGSInventoryItem* apItem, const LocalLambda& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    Stack* pstack = apItem->spStackData;
-    while (eResult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eResult = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eResult;
 }
@@ -15128,10 +15126,10 @@ namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound {
 void* BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(void* part, void** object);
 
 // src: reasoned; BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a on the +0x10 part with the address of a copy of the object pointer. Name unknown.
-void* FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
+void FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
 {
     void* self = object;
-    return BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(object + 0x10, &self);
+    BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(object + 0x10, &self);
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound
 
@@ -15152,8 +15150,8 @@ struct Stack {
 // The extra-data removal this functor tails into.
 bool ExtraDataList_RemoveLevelItemExtra(ExtraDataList*);
 
-bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
-    return ExtraDataList_RemoveLevelItemExtra(arStack->spExtra);
+void RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
+    ExtraDataList_RemoveLevelItemExtra(arStack->spExtra);
 }
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 
@@ -15205,7 +15203,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -15214,7 +15212,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerA
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor
 
@@ -15382,7 +15380,7 @@ void atexit_PowerArmor_bPreloadPAEnter();                    // atexit destructo
 
 
 // Registers the power-armor preload-enter setting with the INI collection. // src: PDB 1.10.155
-__int64 init_PowerArmor_bPreloadPAEnter()
+void init_PowerArmor_bPreloadPAEnter()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -15394,7 +15392,7 @@ __int64 init_PowerArmor_bPreloadPAEnter()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_PowerArmor_bPreloadPAEnter);
+    atexit_atonexit((__int64)atexit_PowerArmor_bPreloadPAEnter);
 }
 }   // namespace ns_init_PowerArmor_bPreloadPAEnter
 
@@ -15427,10 +15425,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor {
 extern float fHk2BSScaleSC_PowerArmor;
 extern float fBS2HkScaleSC_PowerArmor;
 
-float init_bhkConvert_fBS2HkScaleSC_PowerArmor()
+void init_bhkConvert_fBS2HkScaleSC_PowerArmor()
 {
     fBS2HkScaleSC_PowerArmor = 1.0f / fHk2BSScaleSC_PowerArmor;
-    return 1.0f / fHk2BSScaleSC_PowerArmor;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor
 
@@ -15511,7 +15508,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 class NiRefObject {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -15531,7 +15528,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
         --slot;
         NiRefObject* object = slot->object;
         if (object && (_InterlockedDecrement((long*)&object->m_uiRefCount) & 0x3ff) == 0) {
-            object->Destroy();
+            object->DeleteThis();
         }
     } while (--index >= 0);
 }
@@ -15602,12 +15599,11 @@ extern void* PowerArmor_EventHandlerInstance;
 extern void* PowerArmor_EventHandlerInstance_at_8;
 extern void* PowerArmor_EventHandlerInstance_at_10;
 
-void* atexit_PowerArmor_EventHandlerInstance()
+void atexit_PowerArmor_EventHandlerInstance()
 {
     PowerArmor_EventHandlerInstance_at_10 = BSTEventSink_TESTriggerLeaveEvent_vftable;
     PowerArmor_EventHandlerInstance_at_8 = BSTEventSink_TESTriggerEnterEvent_vftable;
     PowerArmor_EventHandlerInstance = BSTEventSink_TESHitEvent_vftable;
-    return BSTEventSink_TESHitEvent_vftable;
 }
 }   // namespace ns_atexit_PowerArmor_EventHandlerInstance
 

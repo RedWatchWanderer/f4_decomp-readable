@@ -1094,7 +1094,7 @@ extern uint8_t InventoryUserUIInterface_INVALID_ENTRY;
 
 void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char aInContainer, int aIndex)
 {
-    int tentativeCount;
+    unsigned int tentativeCount;
     if (aInContainer != 0)
     {
         tentativeCount = apThis->ContainerTentativeInv_StackedEntriesA_iSize;
@@ -1103,7 +1103,7 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
     {
         tentativeCount = apThis->PlayerTentativeInv_StackedEntriesA_iSize;
     }
-    if ((unsigned int)aIndex < (unsigned int)tentativeCount)
+    if ((unsigned int)aIndex < tentativeCount)
     {
         if (aInContainer != 0)
         {
@@ -5913,17 +5913,13 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    InventoryInterface_Handle_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                InventoryInterface_Handle_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -5975,13 +5971,12 @@ struct ItemBarterData {
     uint64_t unk08;
 };
 
-int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     SlotEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->unk10 != 0)
             {
@@ -6018,7 +6013,6 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
@@ -6583,8 +6577,7 @@ void BSTScatterTableBase_dtor_InventoryInterface(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -7354,7 +7347,7 @@ void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ChainTarget* apEntr
         return;
     InventoryInterface_Handle_ctor_BGSInventoryInterface(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface
 
@@ -7724,11 +7717,11 @@ int BarterMenu::ItemBarterData::GetBarterQuantity() const
 struct UnkObject {
     uint64_t pObjectInterface;
     uint64_t unk08;
-    uint8_t unk10;
+    bool mValue_BValue;
 };
 
 unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
-    return self->unk10;
+    return self->mValue_BValue;
 }
 
 // @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234
@@ -8729,7 +8722,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bar
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8738,7 +8731,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barter
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 

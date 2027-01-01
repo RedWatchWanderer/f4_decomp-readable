@@ -1148,8 +1148,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             ploadlocation = spfastTravel->GetCurrentLocation();
             float fBestPathLength = FLT_MAX;
             TESObjectREFR* pCandidate = spfastTravel->GetLinkedRef(0);
-            TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0);
-            while (pDest)
+            for (TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0); pDest; pDest = pDest->GetLinkedRef(0))
             {
                 float fPathLength = 0.0f;
                 {
@@ -1161,7 +1160,6 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
                         fBestPathLength = fPathLength;
                     }
                 }
-                pDest = pDest->GetLinkedRef(0);
             }
             if (pCandidate)
             {

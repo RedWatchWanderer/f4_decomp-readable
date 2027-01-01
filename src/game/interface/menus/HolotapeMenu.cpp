@@ -181,7 +181,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
     int value;
     Object4* value2;
     void* value3;
-    int i = 0;
+    unsigned int i = 0;
     Object3* cur2;
     value = HolotapesDataA_iSize;
     if (value != 0)
@@ -193,7 +193,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
         {
             if (cur2->m0 == value3)
             {
-                BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)(unsigned int)i) << 4));
+                BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)i) << 4));
                 return true;
             }
             i = i + 1;
@@ -2304,7 +2304,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hol
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2313,7 +2313,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Holota
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
 }
 
 // @f4 0x142a86c40  bsmain/bspointerhandlemanager.h:614
@@ -2414,10 +2414,10 @@ void atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$LeaveMinigame" string and schedules its release.  src: STRING "$LeaveMinigame"
-int init_HolotapeMenu_QuitMinigameMenuTitleKeySC()
+void init_HolotapeMenu_QuitMinigameMenuTitleKeySC()
 {
     BSFixedStringCS_ctor_char(&HolotapeMenu_QuitMinigameMenuTitleKeySC, "$LeaveMinigame");
-    return atexit_atonexit(atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC);
+    atexit_atonexit(atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC);
 }
 }   // namespace ns_init_HolotapeMenu_QuitMinigameMenuTitleKeySC
 
@@ -2430,10 +2430,10 @@ void atexit_HolotapeMenu_strHolotapePath();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_HolotapeMenu_strHolotapePath()
+void init_HolotapeMenu_strHolotapePath()
 {
     BSFixedString_ctor(&HolotapeMenu_strHolotapePath);
-    return atexit_atonexit(atexit_HolotapeMenu_strHolotapePath);
+    atexit_atonexit(atexit_HolotapeMenu_strHolotapePath);
 }
 }   // namespace ns_init_HolotapeMenu_strHolotapePath
 

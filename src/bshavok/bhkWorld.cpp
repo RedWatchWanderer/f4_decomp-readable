@@ -1059,9 +1059,9 @@ struct Arg5
 
 uint32_t hknpWorld_attachBodies(void* a, void* b, void* c, void* d, Arg5 e);
 
-uint32_t hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, void* numIds, Arg5 updateMassProperties)
+void hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, void* numIds, Arg5 updateMassProperties)
 {
-    return hknpWorld_attachBodies(a, targetBodyId, bodyIds, numIds, updateMassProperties);
+    hknpWorld_attachBodies(a, targetBodyId, bodyIds, numIds, updateMassProperties);
 }
 }   // namespace ns_hknpBSWorld_attachBodies
 
@@ -2956,7 +2956,7 @@ struct Ref {
 
 extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
 {
-    void* pav = self->m_pkSceneObject;
+    NiAVObject* pav = self->m_pkSceneObject;
     if (pav == nullptr) {
         return;
     }
@@ -2975,7 +2975,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     if (r2->m_pkSceneObject == pav) {
         return;
     }
-    reinterpret_cast<NiCollisionObject*>(r2)->SetSceneGraphObject(reinterpret_cast<NiAVObject*>(pav));
+    reinterpret_cast<NiCollisionObject*>(r2)->SetSceneGraphObject(pav);
 }
 
 // @f4 0x141d71eb0  bshavok/bhkWorld.cpp:2509
@@ -3147,9 +3147,9 @@ unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 	{
 	hknpWorldSnapshot_ctor_hknpWorld(&snapShot, u602);
 	hkResult* r1 = hknpWorldSnapshot_save_char(&snapShot, &kLocal8, apFileName);
-	unsigned char bret = !r1->m_enum;
+	bool bret = !r1->m_enum;
 	hknpWorldSnapshot_dtor(&snapShot);
-	return (unsigned char)bret;
+	return bret;
 	}
 	return 0;
 }
@@ -3763,7 +3763,7 @@ unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, uns
 
 void bhkWorld::ResizeClothBuffer()
 {
-	unsigned int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
+	int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
 	unsigned int v0 = (unsigned int)bufferSize;
 	if ((int)((unsigned int)bufferSize) > (int)iClothStepBufferSize)
 	{
@@ -5715,16 +5715,12 @@ void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*aFuncto
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -9040,8 +9036,7 @@ void BSTScatterTableBase_dtor_bhkCharProxyController(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(entry, &entry->owner);
                 entry->data = 0;
@@ -9093,8 +9088,7 @@ void BSTScatterTableBase_dtor_bhkCharRigidBodyController(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController(entry, &entry->owner);
                 entry->data = 0;
@@ -9144,16 +9138,12 @@ void BSTScatterTableBase_dtor_hknpBSWorld(BSTScatterTableBase* container)
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_hknpBSWorld(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_hknpBSWorld(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -11960,7 +11950,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -11969,7 +11959,7 @@ void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLockle
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -12574,7 +12564,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     void DecRef()
     {
@@ -12585,7 +12575,7 @@ public:
             newValue = ((oldValue - 1) ^ oldValue) & 0xFFFF ^ oldValue;
         } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0) {
-            DeleteThis();
+            deleteThisReferencedObject();
         }
     }
 
@@ -13486,14 +13476,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -14171,13 +14161,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct bhkMultithreadedSystem {
     char unk00[0x38];
     void* JobsComplete;  // 38
-    unsigned long WaitJobsComplete() const;
+    void WaitJobsComplete() const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
-unsigned long bhkMultithreadedSystem::WaitJobsComplete() const
+void bhkMultithreadedSystem::WaitJobsComplete() const
 {
-    return WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
+    WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
 }
 }   // namespace ns_bhkMultithreadedSystem_WaitJobsComplete
 
@@ -14271,9 +14261,9 @@ struct hkSignal2_GlobalSlot {
 };
 
 // src: reasoned; calls the stored function with the two arguments. Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
+void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
 {
-    return callback->m_method(p0, p1);
+    callback->m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call
 
@@ -14287,9 +14277,9 @@ struct hkSignal2_GlobalSlot {
 };
 
 // src: reasoned; calls the stored function with the two arguments (a second callback type). Name unknown.
-void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
+void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const hkSignal2_GlobalSlot* callback, void* p0, void* p1)
 {
-    return callback->m_method(p0, p1);
+    callback->m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call
 
@@ -14301,12 +14291,12 @@ struct hkSignal2_GlobalSlot
     uint8_t unk00[0x18];
     void* (*m_method)(void* a, void* b); // 0x18
 
-    void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const;
+    void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* a, void* b) const;
 };
 
-void* hkSignal2_GlobalSlot::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* p0, void* p1) const
+void hkSignal2_GlobalSlot::hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call(void* p0, void* p1) const
 {
-    return m_method(p0, p1);
+    m_method(p0, p1);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call
 

@@ -7,4 +7,5 @@ struct IBSTCreator
 {
     virtual ~IBSTCreator();
     virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };

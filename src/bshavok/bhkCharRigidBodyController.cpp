@@ -4087,10 +4087,10 @@ struct Object
 
 struct HandleBumpedCharacterCmd
 {
-    __m128 m0;
-    __m128 m10;
-    void* m20;
-    void* m28;
+    __m128 ContactPoint_m_position;
+    __m128 ContactPoint_m_separatingNormal;
+    void* pMyController;
+    void* pOtherController;
 };
 
 struct Object3
@@ -4124,10 +4124,10 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;
-            sub->m0 = apArg1->m0;
-            sub->m10 = apArg1->m10;
-            sub->m20 = apArg1->m20;
-            sub->m28 = apArg1->m28;
+            sub->m0 = apArg1->ContactPoint_m_position;
+            sub->m10 = apArg1->ContactPoint_m_separatingNormal;
+            sub->m20 = apArg1->pMyController;
+            sub->m28 = apArg1->pOtherController;
         }
     }
     return iindex;

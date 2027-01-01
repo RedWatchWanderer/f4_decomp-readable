@@ -1201,11 +1201,10 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t
 
 extern "C" void LoadValueData(void* apLoadGameBuffer, uint8_t* arIntoData)
 {
-    uint64_t count = 3;
-    do {
+    for (uint64_t count = 3; count != 0; --count) {
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arIntoData, 4, 4);
         arIntoData += 4;
-    } while (--count);
+    }
 }
 
 // @f4 0x140e27790  bscore/BSTArray.inl:1478

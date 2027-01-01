@@ -2033,7 +2033,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     int nArgs = checkNumArgs(L, 2, 3, "setVariable");
     const char* name = hkbInternal::luaL_checklstring(L, 1, 0);
     const LuaOptions* options = getOptions(L);
-    const hkbBehaviorGraph* behavior = accessBehavior(L, options);
+    const hkbContext* behavior = accessBehavior(L, options);
     const hkbCharacter* character = accessCharacter(L, behavior);
     int variableId = character->m_world->getVariableId(name);
     hklua_error(L, variableId >= 0, "Variable \"%s\" was not found", name);
@@ -7377,8 +7377,8 @@ namespace ns_hkbLuaBase_hkQsTransform_setZero {
 
 struct Transform {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
 void* hkbLuaBase_checkNumArgs(void* self, uint32_t type, const char* name);
@@ -7390,8 +7390,8 @@ int hkbLuaBase_hkQsTransform_setZero(void* L)
     Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 zero = _mm_setzero_ps();
     transform->unk00 = zero;
-    transform->unk10 = zero;
-    transform->unk20 = zero;
+    transform->m_rotation = zero;
+    transform->m_scale = zero;
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_setZero

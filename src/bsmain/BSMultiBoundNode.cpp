@@ -75,7 +75,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
+void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
@@ -96,7 +96,6 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
     }
     const uint32_t value931 = self->CullingMode;
     *reinterpret_cast<uint32_t*>(pDest + 0x148) = value931;
-    return value931;
 }
 }   // namespace ns_BSMultiBoundNode_CopyMembers
 
@@ -104,16 +103,15 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
 uint64_t NiNode_LoadBinary();
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
+void BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
 {
     NiNode_LoadBinary();
-    const uint64_t callResult2 = NiStream_ReadLinkID(arStream);
+    NiStream_ReadLinkID(arStream);
     const uint32_t value3 = arStream->m_BSStreamHeader.uiVersion;
     if (value3 < 0x4e) {
-        return callResult2;
+        return;
     }
-    const uint64_t callResult3 = arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x148), 4);
-    return callResult3;
+    arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x148), 4);
 }
 
 // @f4 0x141cd85c0  bsmain/BSMultiBoundNode.cpp:170
@@ -133,28 +131,28 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
+void BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
 {
     NiNode_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arStream);
     BSMultiBound* value291 = self->spMultiBound.m_pObject;
     if (reinterpret_cast<uint64_t>(value291) == callResult241) {
-        return callResult241;
+        return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->spMultiBound.m_pObject = reinterpret_cast<BSMultiBound*>(callResult241);
         if (value291 == 0) {
-            return callResult241;
+            return;
         } else {
             const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (atomicValue621 != 0) {
-                return callResult241;
+                return;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
-                return callResult711;
+                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                return;
             }
         }
     }
@@ -918,8 +916,7 @@ struct PositionTrackingStream {
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = os->dispatch[6](os, value, 4);
-    os->m_uiAbsoluteCurrentPos += transferred;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
 
 // @f4 0x141cd8e70  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -966,6 +963,12 @@ public:
     virtual unsigned long long DoWrite(const void* data, unsigned int byteCount) = 0;
 
     unsigned long long m_uiAbsoluteCurrentPos; // +0x08
+    unsigned long long Write(const void* apBuffer, unsigned int auiBytes)
+    {
+        const unsigned long long uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -977,7 +980,7 @@ public:
 void NiStreamSaveEnum_BSCullingProcess_BSCPCullingType(NiStream* kStream, const void* value)
 {
     NiBinaryStream* out = kStream->m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->DoWrite(value, 4u);
+    out->Write(value, 4u);
 }
 }   // namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType
 

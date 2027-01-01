@@ -2475,7 +2475,7 @@ FixedString* StripFaceBonesName(FixedString* result, const FixedString* aOrigina
     const char* pfaceSuffixPos = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(aOriginalName), "_faceBones");
     if (pfaceSuffixPos)
     {
-        const size_t faceBoneNameOffset = pfaceSuffixPos - BSFixedString_QString(aOriginalName);
+        const __int64 faceBoneNameOffset = pfaceSuffixPos - BSFixedString_QString(aOriginalName);
         const uint32_t bufferSize = BSFixedString_QLength(aOriginalName) + 1;
         AutoScrapBuffer nonFaceBuffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&nonFaceBuffer, bufferSize, 8);
@@ -2828,7 +2828,7 @@ BSVisit::BSVisitControl BipedAnim_lambda_79cae000_operator_call(HideHeadTriLambd
     BSGeometrySegmentData* pseg = apGeom->GetSegmentData();
     if (pseg)
     {
-        int itestUserIndex = *self->aeBipedObject;
+        unsigned int itestUserIndex = *self->aeBipedObject;
         for (unsigned int i = 0; i < BSGeometrySegmentData_GetNumSegments(pseg); ++i)
         {
             unsigned int uisubSegmentIndex = pseg->GetSubSegmentIndex(i, itestUserIndex + 30);
@@ -3432,10 +3432,8 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
 {
     BSFixedString projectName;
     bool found = false;
-    uint32_t ui;
     BSFixedString_ctor(&projectName);
-    ui = 0;
-    do {
+    for (uint32_t ui = 0; ui < 0x2c; ++ui) {
         if (BipedAnim_RetrieveProjectForBipedSlot(self, ui, &projectName)) {
             void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(arProjectA);
             if (p != nullptr) {
@@ -3443,8 +3441,7 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
             }
             found = true;
         }
-        ++ui;
-    } while (ui < 0x2c);
+    }
     BSFixedString_dtor(&projectName);
     return found;
 }
@@ -4336,7 +4333,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* IsNode();
 };
 
 struct Node {
@@ -4357,7 +4354,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(NiAVObject* apAVObject, 
         if (result == 2) {
             result = 0;
         } else {
-            Node* node = (Node*)apAVObject->vf4();
+            Node* node = (Node*)apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->count;
                 if (count != 0) {
@@ -6400,8 +6397,8 @@ namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim);
+void init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim);
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim
 

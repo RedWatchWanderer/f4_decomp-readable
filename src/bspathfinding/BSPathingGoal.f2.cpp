@@ -111,7 +111,7 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 }   // namespace ns_BSPathingGoal_ComputeTargetAngle
 
 // @f4 0x142503940  bspathfinding/BSPathingGoal.cpp:49
-uint32_t BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, float afTolerance)
+void BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, float afTolerance)
 {
     self->Location.uiClientData = (self->Location.uiClientData & 0xfb);
     self->Location.uiClientData = (self->Location.uiClientData | 8);
@@ -125,5 +125,4 @@ uint32_t BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, flo
     if (!(afTolerance == value81)) {
         self->fTargetAngleTolerance = afTolerance;
     }
-    return value251;
 }

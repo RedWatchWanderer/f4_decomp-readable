@@ -1391,7 +1391,7 @@ void hkLocalBuffer_unsigned_short::hkLocalBuffer_unsigned_short_dtor()
 }   // namespace ns_hkLocalBuffer_unsigned_short_dtor
 
 // @f4 0x141fbd6c0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:223
-__int64 IteratorAB_next(__int64 self)
+void IteratorAB_next(__int64 self)
 {
     unsigned int v1004;
     __int64 v1003;
@@ -1432,7 +1432,12 @@ __int64 IteratorAB_next(__int64 self)
                 v1014 = (unsigned int)(v1011 - v1009);
                 v1015 = (unsigned int)(v1013 | v1014);
                 t2 = (unsigned int)(v1015 & (unsigned int)(-2147450880));
-                if (t2 == (unsigned int)0) goto LocalL;
+                if (t2 == (unsigned int)0) {
+                    *(__int64*)((char*)(v1006) + 16) = (__int64)(v1005);
+                    *(__int64*)((char*)(v1006) + 8) = (__int64)(v1003);
+                    *(int*)((char*)(v1006)) = (int)(v1004);
+                    return;
+                }
                 v1005 = (__int64)(v1005 + (__int64)16);
                 v1016 = (unsigned int)(*(unsigned short*)((char*)(v1005) + 0));
             } while ((int)(v1016) < (int)(v1007));
@@ -1458,15 +1463,8 @@ __int64 IteratorAB_next(__int64 self)
             v1003 = (__int64)(v1005);
             v1005 = (__int64)(v1019);
         }
-        if ((int)*(int*)((char*)(v1006) + 40) <= (int)0) goto LCopy;
+        if ((int)*(int*)((char*)(v1006) + 40) <= (int)0) break;
     } while ((int)*(int*)((char*)(v1006) + 44) > (int)0);
-    return (__int64)(v1005);
-    LocalL:;
-    *(__int64*)((char*)(v1006) + 16) = (__int64)(v1005);
-    *(__int64*)((char*)(v1006) + 8) = (__int64)(v1003);
-    *(int*)((char*)(v1006)) = (int)(v1004);
-    LCopy:;
-    return (__int64)(v1005);
 }
 
 // @f4 0x141fbd8b0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:316

@@ -86,11 +86,11 @@ public:
     virtual void Seek(int offset);
     virtual unsigned int GetPosition() const;
     virtual void SetEndianSwap(bool swap);
-    virtual size_t Read(void* destination, size_t size);
+    virtual size_t DoRead(void* destination, size_t size);
 
     size_t m_uiAbsoluteCurrentPos;
     void ReadBytes(void* destination, size_t size) {
-        m_uiAbsoluteCurrentPos += Read(destination, size);
+        m_uiAbsoluteCurrentPos += DoRead(destination, size);
     }
 };
 
@@ -237,9 +237,9 @@ public:
     virtual void GetPosition() throw();
     virtual void GetBufferInfo() throw();
     virtual void DoRead() throw();
-    virtual unsigned __int64 Write(void const* buf, size_t numBytes) throw();
+    virtual unsigned __int64 DoWrite(void const* buf, size_t numBytes) throw();
     unsigned __int64 m_uiAbsoluteCurrentPos;
-    void Save(const void* buf, unsigned int n) { m_uiAbsoluteCurrentPos += Write(buf, n); }
+    void Save(const void* buf, unsigned int n) { m_uiAbsoluteCurrentPos += DoWrite(buf, n); }
 };
 
 class NiStream
@@ -375,7 +375,7 @@ int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 
 // @f4 0x141dba100  bshavok/bhkStream.cpp:295
 
-uint64_t bhkStream_SaveBinary_hkQsTransformf(NiStream* arStream, uint64_t arTransf)
+void bhkStream_SaveBinary_hkQsTransformf(NiStream* arStream, uint64_t arTransf)
 {
     arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf), 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x4), 4);
@@ -386,8 +386,7 @@ uint64_t bhkStream_SaveBinary_hkQsTransformf(NiStream* arStream, uint64_t arTran
     arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x1c), 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x20), 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x24), 4);
-    const uint64_t callResult10 = arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x28), 4);
-    return callResult10;
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x28), 4);
 }
 
 // @f4 0x141dba260  bshavok/bhkStream.cpp:319

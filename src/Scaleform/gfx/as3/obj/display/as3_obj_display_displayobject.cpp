@@ -10324,7 +10324,7 @@ struct Descr {
     int32_t Method_Flags;
     uint64_t Method_Bonus;
     uint64_t Method_value_VNumber;
-    uint64_t Method_value_VS__2;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -10339,7 +10339,7 @@ void Scaleform_Alg_Swap_Instances(Descr* a, Descr* b)
     temp.Method_Flags = a->Method_Flags;
     temp.Method_Bonus = a->Method_Bonus;
     temp.Method_value_VNumber = a->Method_value_VNumber;
-    temp.Method_value_VS__2 = a->Method_value_VS__2;
+    temp.Method_value_2 = a->Method_value_2;
 
     int bitsCopy = a->Method_Flags;
     if ((bitsCopy & 0x1f) > 9) {
@@ -10650,19 +10650,19 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Scaleform_GFx_AS3_DefArgs3
 {
-    void* unk00;
-    uint32_t unk08;
+    void* _0;
+    unsigned long _1;
     uint32_t unk0c;
     uint32_t _2_Flags;
     uint32_t unk14;
     uint64_t _2_Bonus;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t _2_value_2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Value* source);
@@ -10670,12 +10670,12 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(Value* source);
 
 Scaleform_GFx_AS3_DefArgs3* Scaleform_GFx_AS3_DefArgs3_ctor_Instances(Scaleform_GFx_AS3_DefArgs3* dest, void* a0, uint32_t a1, Value* a2)
 {
-    dest->unk00 = a0;
-    dest->unk08 = a1;
+    dest->_0 = a0;
+    dest->_1 = a1;
     dest->_2_Flags = a2->Flags;
     dest->_2_Bonus = a2->Bonus;
     dest->unk20 = a2->unk10;
-    dest->unk28 = a2->unk18;
+    dest->_2_value_2 = a2->value_2;
 
     uint32_t flags = a2->Flags;
     if ((int)(flags & 0x1f) > 9)
@@ -10755,28 +10755,28 @@ struct Value
 
 struct Scaleform_GFx_AS3_DefArgs5
 {
-    void* unk00;
-    uint32_t unk08;
+    void* _0;
+    unsigned long _1;
     uint32_t unk0c;
     int32_t _2_Flags;
     uint32_t unk14;
     uint64_t _2_Bonus;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t _2_value_2;
+    uint64_t _3;
+    unsigned long _4;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
 void Scaleform_GFx_AS3_Value_AddRefInternal(Source*);
 
 Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_Instances(Scaleform_GFx_AS3_DefArgs5* self, void* a0, uint32_t a1, Value* a2, uint64_t a3, uint32_t a4)
 {
-    self->unk00 = a0;
-    self->unk08 = a1;
+    self->_0 = a0;
+    self->_1 = a1;
     self->_2_Flags = a2->bits;
     self->_2_Bonus = a2->value_VNumber;
     self->unk20 = a2->extra0;
-    self->unk28 = a2->extra1;
+    self->_2_value_2 = a2->extra1;
 
     int bitsCopy = a2->bits;
     if ((bitsCopy & 0x1F) > 9)
@@ -10787,8 +10787,8 @@ Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_Instances(Scaleform_
             Scaleform_GFx_AS3_Value_AddRefInternal((Source*)a2);
     }
 
-    self->unk30 = a3;
-    self->unk38 = a4;
+    self->_3 = a3;
+    self->_4 = a4;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_DefArgs5_ctor_Instances
@@ -12973,7 +12973,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
     int m0; // +0x0
-    int m4; // +0x4
+    long _1; // +0x4
 };
 
 struct Object3
@@ -13016,7 +13016,7 @@ Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* Scaleform_GFx_AS
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m18;
-    sub2->m0 = da->m4;
+    sub2->m0 = da->_1;
     if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
@@ -13208,7 +13208,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 struct Object2
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* _1; // +0x8
 };
 
 struct Object3
@@ -13251,7 +13251,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Val
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m18;
-    sub2->m0 = da->m8;
+    sub2->m0 = da->_1;
     if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m20, &tmp, sub2);
@@ -14122,7 +14122,7 @@ struct Object
 struct Object2
 {
     int m0; // +0x0
-    int m4; // +0x4
+    long _1; // +0x4
 };
 
 struct Object3
@@ -14138,7 +14138,7 @@ struct Object4
 struct VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
+    bool HandleException; // +0xa8
 };
 
 struct Object6
@@ -14166,8 +14166,8 @@ Object* Scaleform_GFx_AS3_UnboxArgV2_unsigned_long_long_long_ctor(Object* vm, VM
         Scaleform_GFx_AS3_Value_Convert2Int32(da, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&vm->m20;
-    sub2->m0 = apArg6->m4;
-    if (a_result->ma8 == 0 && (unsigned int)argv > 1)
+    sub2->m0 = apArg6->_1;
+    if (a_result->HandleException == 0 && (unsigned int)argv > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&da->m20, &tmp, sub2);
     }
@@ -14427,7 +14427,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 struct Scaleform_GFx_AS3_DefArgs2_unsigned_long_unsigned_long
 {
     int m0; // +0x0
-    int m4; // +0x4
+    unsigned long _1; // +0x4
 };
 
 struct Object3
@@ -14471,7 +14471,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(
         Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
-    sub2->m0 = da->m4;
+    sub2->m0 = da->_1;
     if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m20, &tmp, sub2);
@@ -14674,7 +14674,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_bool_double_double
 struct Object2
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* _1; // +0x8
 };
 
 struct Object3
@@ -14718,7 +14718,7 @@ Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bo
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
-    sub2->m0 = da->m8;
+    sub2->m0 = da->_1;
     if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m20, &tmp, sub2);
@@ -15132,7 +15132,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 struct VM {
@@ -15162,7 +15162,7 @@ struct VM {
 
 struct Source {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t _2;
 };
 
 struct Variant {
@@ -15193,13 +15193,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_long_Rectangle(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_bool_ctor(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk08;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal((LocalContext*)vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, (LocalVariant*)&variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -15319,7 +15319,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -15352,7 +15352,7 @@ struct VM {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t _2;
 };
 
 // src: reasoned name
@@ -15384,13 +15384,13 @@ inline void LocalVariant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_Rectangle_Point(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_BitmapData_Rectangle(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         LocalVariant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -15405,7 +15405,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -15438,7 +15438,7 @@ struct VM {
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t _2;
 };
 
 // src: reasoned name
@@ -15470,13 +15470,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_Object(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_Object(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->_2;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -16872,8 +16872,8 @@ struct Result {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t a2;
+    uint64_t a3;
 };
 
 struct VM {
@@ -16955,14 +16955,14 @@ Result* Scaleform_GFx_AS3_UnboxArgV4_ctor_ulong(Result* self, VM* vm, void* resu
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Point((Object*)self, vm, result, argc, argv, da);
     uint64_t* slot = (argc > 2) ? &argv->unk40 : &da->unk10;
-    self->unk28 = (uint64_t)slot;
-    self->unk30 = da->unk30;
+    self->a2 = (uint64_t)slot;
+    self->a3 = da->unk30;
     if (vm->HandleException == 0 && argc > 3) {
         LocalVariant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal((Context*)vm, &Scaleform_GFx_AS3_fl_geom_PointTI, (Variant*)&variant, &argv->unk60);
-        self->unk30 = variant.extra;
+        self->a3 = variant.extra;
         variant.Release();
     }
     return self;
@@ -17436,7 +17436,7 @@ struct Result {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t a4;
 };
 
 struct VM {
@@ -17469,7 +17469,7 @@ struct Source {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t _4;
 };
 
 struct Frame {
@@ -17520,13 +17520,13 @@ inline void LocalVariant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV5_ctor_BitmapData(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV4_ctor_BitmapData(self, vm, result, argc, argv, da);
-    self->unk30 = da->unk20;
+    self->a4 = da->_4;
     if (vm->HandleException == 0 && argc > 4) {
         LocalVariant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal((Context*)vm, &Scaleform_GFx_AS3_fl_geom_PointTI, (Variant*)&variant, &argv->unk80);
-        self->unk30 = variant.extra;
+        self->a4 = variant.extra;
         variant.Release();
     }
     return self;
@@ -17545,7 +17545,7 @@ struct Result {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t a4;
 };
 
 struct VM {
@@ -17629,13 +17629,13 @@ inline void LocalVariant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV5_ctor_Object(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV4_ctor_Object(self, vm, result, argc, argv, da);
-    self->unk30 = da->unk20;
+    self->a4 = da->unk20;
     if (vm->HandleException == 0 && argc > 4) {
         LocalVariant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal((Context*)vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, (Variant*)&variant, &argv->unk80);
-        self->unk30 = variant.extra;
+        self->a4 = variant.extra;
         variant.Release();
     }
     return self;
@@ -18701,7 +18701,7 @@ struct Descr {
     int32_t Method_Flags;
     uint64_t Method_Bonus;
     uint64_t Method_value_VNumber;
-    uint64_t Method_value_VS__2;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -18712,7 +18712,7 @@ Descr* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Descr_ctor_f
     dest->Method_Flags = o->Method_Flags;
     dest->Method_Bonus = o->Method_Bonus;
     dest->Method_value_VNumber = o->Method_value_VNumber;
-    dest->Method_value_VS__2 = o->Method_value_VS__2;
+    dest->Method_value_2 = o->Method_value_2;
 
     int32_t bitsCopy = o->Method_Flags;
     if ((bitsCopy & 0x1f) > 9)
@@ -18737,7 +18737,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Descr {
@@ -18745,7 +18745,7 @@ struct Descr {
     uint32_t unk04;
     uint64_t Method_Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Method_value_2;
     uint32_t Frame;
 };
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Source*);
@@ -18756,7 +18756,7 @@ Descr* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Descr_ctor_u
     result->Method_Flags = frMethod->Flags;
     result->Method_Bonus = frMethod->Bonus;
     result->unk10 = frMethod->unk10;
-    result->unk18 = frMethod->unk18;
+    result->Method_value_2 = frMethod->value_2;
 
     uint32_t flags = frMethod->Flags;
     if ((int)(flags & 0x1f) > 9)

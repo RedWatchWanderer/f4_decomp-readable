@@ -178,7 +178,7 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
 {
-    Object* pcopy = (Object*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
+    TESDialoguePackageData* pcopy = (TESDialoguePackageData*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
     void* value10 = 0;
     if (pcopy != 0)
     {
@@ -226,7 +226,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESTopic_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
+void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t itempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
@@ -237,7 +237,6 @@ uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
     const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
-    return callResult791;
 }
 
 // @f4 0x140722a70  shared/ai/PackageDataDialogue.cpp:245

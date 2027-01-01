@@ -2054,8 +2054,7 @@ void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*aFunctor)
     if (entries)
     {
         MapEntry* pentry = entries;
-        uint32_t uisize = capacity;
-        while (uisize--)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
             if (pentry->next)
             {
@@ -2109,17 +2108,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_int(BSTScatterTableBase* contai
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2582,7 +2577,7 @@ struct BSQueuedResourceCollection_BShkbHkxDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -2601,7 +2596,7 @@ BSQueuedResourceCollection_BShkbHkxDB* ConstructBSQueuedResourceCollection_BShkb
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BShkbHkxDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_ctor
@@ -3034,7 +3029,7 @@ struct BSResource_Streamer
     uint8_t pad1c411[0x5fef];
     int SchedProtect;
     uint8_t pad22404[0x3c];
-    __int64 m22440;
+    unsigned __int64 RescheduleSearchRequest_KeyHigh;
     __int64 RescheduleSearchRequest_KeyLow;
     void* RescheduleSearchRequest_pLeft;
     void* RescheduleSearchRequest_pRight;
@@ -3081,7 +3076,7 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
     } while (count >= 0);
 
     apArg1->SchedProtect = (int)zero;
-    (&apArg1->m22440)[0] = -1;
+    (&apArg1->RescheduleSearchRequest_KeyHigh)[0] = -1;
     (&apArg1->RescheduleSearchRequest_KeyLow)[0] = -1;
     apArg1->RescheduleSearchRequest_pLeft = (void*)zero;
     apArg1->RescheduleSearchRequest_pRight = (void*)zero;
@@ -3094,7 +3089,7 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
     apArg1->pTombstone = BSResource_Streamer_deadbeef_BSAnimationDBData;
     apArg1->pLowest = (void*)zero;
     apArg1->TableActive = (int)zero;
-    (*(void**)&apArg1->m22440) = (void*)zero;
+    (*(void**)&apArg1->RescheduleSearchRequest_KeyHigh) = (void*)zero;
     (*(void**)&apArg1->RescheduleSearchRequest_KeyLow) = (void*)zero;
     memset(apArg1, 0, 0x4000);
     return apArg1;
@@ -3477,8 +3472,7 @@ void BSTScatterTableBase_dtor_hkbStateMachine(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_hkbStateMachine(entry, &entry->owner);
                 entry->data = 0;
@@ -3543,8 +3537,7 @@ void BSTScatterTableBase_dtor_BSFixedString_int(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

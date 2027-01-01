@@ -99,6 +99,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -112,7 +118,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -160,6 +166,12 @@ struct NiBinaryStream {
     virtual void unused5() {}
     virtual uint64_t DoWrite(const void* data, uint64_t size) { return size; }
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -178,13 +190,13 @@ void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* pkKeys, uint32_t uiNumK
         NiFloatKey_SaveBinary(&owner, record);
 
         NiBinaryStream* stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word08, 4);
+        stream->Write(&record->word08, 4);
 
         stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word0C, 4);
+        stream->Write(&record->word0C, 4);
 
         stream = owner.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->word10, 4);
+        stream->Write(&record->word10, 4);
 
         ++record;
         --remaining;
@@ -226,7 +238,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
+void NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     NiFloatKey_SaveBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
@@ -238,7 +250,6 @@ uint64_t NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    return callResult4;
 }
 }   // namespace ns_NiTCBFloatKey_SaveBinary
 

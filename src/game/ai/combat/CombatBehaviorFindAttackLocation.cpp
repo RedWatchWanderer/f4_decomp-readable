@@ -372,6 +372,12 @@ void CombatBehaviorFindLateralAttackLocation::CombatBehaviorFindLateralAttackLoc
 
 // @f4 0x1411080c0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:193
 namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame {
+struct CombatBehaviorFindLateralAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindLateralAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -380,7 +386,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindLateralAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindLateralAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame
@@ -720,6 +726,12 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
 
 // @f4 0x141108e90  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:433
 namespace ns_CombatBehaviorFindAttackLocation_SaveGame {
+struct CombatBehaviorFindAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -728,7 +740,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindAttackLocation_SaveGame
@@ -1415,33 +1427,34 @@ int DistanceCheck::CombatBehaviorFindAttackLocation_lambda_dabc7b9d_operator_cal
 
 // @f4 0x14110a480  game/ai/combat/CombatBehaviorMisc.h:134
 namespace ns_CombatBehaviorSetBlackboardData_ctor {
-struct ValueTable
+struct CombatBlackboard
 {
     void CombatBlackboard_Set_AITimeStamp(const uint32_t& key, const float& value);
 };
 
-struct ProcessLists
+struct CombatController
 {
     uint8_t unk00[0x58];
-    ValueTable* LowActorHandleArray_pBuffer;
+    CombatBlackboard* pCombatBlackboard;
 };
 
-struct ProcessManager
+struct CombatBehaviorController
 {
     uint8_t unk00[0x68];
-    ProcessLists* unk68;
+    CombatController* pCombatController;
 };
 
-struct ThreadData
+struct CombatBehaviorThread
 {
     uint8_t unk000[0x158];
-    ProcessManager* unk158;
+    CombatBehaviorController* pController;
 };
 
-extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
 {
-    static ThreadData* GetThread() { return CombatBehaviorController_pCurrentThread; }
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
 };
 
 class CallResult
@@ -1454,8 +1467,8 @@ typedef float (*ValueGetter)();
 
 CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& apKey, const ValueGetter& arData)
 {
-    ValueTable* table = CombatBehaviorAccessors::GetThread()->unk158->unk68->LowActorHandleArray_pBuffer;
-    table->CombatBlackboard_Set_AITimeStamp(apKey, arData());
+    CombatBlackboard* pblackboard = CombatBehaviorAccessors::GetCombatController()->pCombatBlackboard;
+    pblackboard->CombatBlackboard_Set_AITimeStamp(apKey, arData());
     return CallResult();
 }
 }   // namespace ns_CombatBehaviorSetBlackboardData_ctor
@@ -1720,7 +1733,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1764,7 +1777,7 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
         result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            result3 = sub->vf1();
+            result3 = sub->DeleteThis();
         }
         value5 = tmp.m8;
     }
@@ -2645,7 +2658,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2665,7 +2678,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -2737,7 +2750,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2757,7 +2770,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -13618,7 +13631,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextFindAtt
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFindAttackLocation;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFindAttackLocation;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextFindAttackLocation, 1, 0);
         if (witness == 1) {
@@ -15266,9 +15279,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 304, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 304, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
@@ -15278,9 +15291,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 248, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 248, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
@@ -15789,7 +15802,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -15798,7 +15811,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation
 

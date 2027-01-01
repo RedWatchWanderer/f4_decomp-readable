@@ -2907,7 +2907,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -2923,7 +2923,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_4(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -2942,7 +2942,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -2958,7 +2958,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_5(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -2977,7 +2977,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -2993,7 +2993,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_3(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3012,7 +3012,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3028,7 +3028,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_5(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3047,7 +3047,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3063,7 +3063,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_7(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3082,7 +3082,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3098,7 +3098,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_9(Sca
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3117,7 +3117,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3133,7 +3133,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_17(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3193,7 +3193,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3209,7 +3209,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_21(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3228,7 +3228,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3244,7 +3244,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_23(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3263,7 +3263,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3279,7 +3279,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3298,7 +3298,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3314,7 +3314,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_27(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3333,7 +3333,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3349,7 +3349,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_33(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3368,7 +3368,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3384,7 +3384,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_13(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -3403,7 +3403,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -3419,7 +3419,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_15(Sc
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -5794,9 +5794,9 @@ struct CSMSettings
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
+	unsigned __int64 fontSize;
+	unsigned __int64 insideCutoff;
+	unsigned __int64 outsideCutoff;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CSMSettings* apThis);
@@ -5805,9 +5805,9 @@ CSMSettings* Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_ctor(CSMSettings* a
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
+	apThis->fontSize = 0;
+	apThis->insideCutoff = 0;
+	apThis->outsideCutoff = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_ctor
@@ -13093,12 +13093,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
 // @f4 0x1423b0d50  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:88
@@ -13109,7 +13109,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13121,7 +13121,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject(void* objec
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject
 
@@ -13165,7 +13165,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13177,7 +13177,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject
 
@@ -13192,14 +13192,14 @@ Node* Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ctor(Node* node, Target* ta
 void* Scaleform_GFx_AS3_Value_Pick_Object(Owner* owner, Node* node);
 
 // Finds the target's node, resolves it against the target, and hands the result to the owner.
-void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Owner* result, Target* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Owner* result, Target* t)
 {
     Node* node = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (node)
     {
         node = Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ctor(node, t);
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, node);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, node);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject
 
@@ -13223,7 +13223,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* context);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* context);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* source, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject(void* output, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject(void* output, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -13241,7 +13241,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject(void* 
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject
 
@@ -14886,7 +14886,7 @@ struct Type5_80
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 void Scaleform_GFx_AS3_ASVM_constructInstance(Type5_80*, Arg1*, unsigned __int64, unsigned int, unsigned __int64);
@@ -14897,7 +14897,7 @@ void TextField::defaultTextFormatGet(Arg1* result)
 	unsigned __int64 u382 = pDispObj->pe0->p10->u38;
 	unsigned __int64 u302 = pDispObj->pe0->p10->u30;
 	Scaleform_GFx_AS3_ASVM_constructInstance(pTraits->pVM, result, pTraits->pVM->u3a0, 0, 0);
-	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(result->u0, u302, u382);
+	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(result->pObject, u302, u382);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr
 

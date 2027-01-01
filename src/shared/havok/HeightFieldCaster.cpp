@@ -2279,9 +2279,9 @@ struct Object2
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
-    int mc; // +0xc
+    unsigned int uiAllocatedSize; // +0xc
     uint8_t pad10[0x8];
-    Object3* m18; // +0x18
+    Object3* pAvailNodes; // +0x18
 };
 
 struct Object3
@@ -2334,16 +2334,16 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
     if (tmp2.m0 != 0)
     {
         Object4* value5;
-        if (arpNode->m18 != 0)
+        if (arpNode->pAvailNodes != 0)
         {
-            void* value3 = arpNode->m18;
-            arpNode->m18 = (Object3*)arpNode->m18->m30;
+            void* value3 = arpNode->pAvailNodes;
+            arpNode->pAvailNodes = (Object3*)arpNode->pAvailNodes->m30;
             value5 = (Object4*)value3;
         }
         else
         {
             void* result2 = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
-            arpNode->mc += 6;
+            arpNode->uiAllocatedSize += 6;
             value5 = (Object4*)result2;
         }
         value5->uiUsedEntries = 1;
@@ -2465,8 +2465,7 @@ public:
         Entry* pentry = m_pTable;
         if (pentry)
         {
-            unsigned int uisize = m_uiCapacity;
-            while (uisize-- != 0)
+            for (unsigned int uisize = m_uiCapacity; uisize-- != 0;)
             {
                 if (pentry->next)
                 {
@@ -6246,9 +6245,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
+int hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->getNumHits();
+    return apArg1->m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits
 
@@ -6637,9 +6636,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
+bool hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->hasHit();
+    return apArg1->m_childCollector->hasHit();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit
 
@@ -6796,9 +6795,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightField
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster);
 }
 
 // @f4 0x1429a2ea0  bsresource/bsresourcestreamer.h:162
@@ -6807,9 +6806,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Heigh
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster
 
@@ -6819,9 +6818,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldC
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster
 
@@ -6831,9 +6830,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCas
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster
 
@@ -6842,9 +6841,9 @@ void atexit_CellsWithHiRes();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_CellsWithHiRes()
+void init_CellsWithHiRes()
 {
-    return atexit_atonexit(atexit_CellsWithHiRes);
+    atexit_atonexit(atexit_CellsWithHiRes);
 }
 
 // @f4 0x1429a2ee0  bsanimation/BSSubGraphDataTypes.h:71

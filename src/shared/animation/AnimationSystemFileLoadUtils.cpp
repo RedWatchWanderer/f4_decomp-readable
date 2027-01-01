@@ -611,8 +611,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Anima
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils
 
@@ -621,8 +621,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Animat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils
 
@@ -631,8 +631,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSyste
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils
 

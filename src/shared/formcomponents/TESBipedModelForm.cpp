@@ -362,7 +362,7 @@ const char* TESBipedModelForm::GetMessageIcon(TESForm* apObj, TESObjectREFR* apR
         if (!apRef)
             return pbipedModel->icons[0].path.QString();
         TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
-        int esex = pownerNPC ? pownerNPC->GetSex() : SEX_MALE;
+        SEX esex = pownerNPC ? pownerNPC->GetSex() : SEX_MALE;
         if (!pbipedModel->icons[esex].path.QLength() && esex == SEX_FEMALE)
             esex = SEX_MALE;
         return pbipedModel->icons[esex].path.QString();
@@ -839,14 +839,14 @@ struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
     void* Icon_TextureName; // +0x10
-    void GetMessageIconTextureNameLength();
+    unsigned int GetMessageIconTextureNameLength();
 };
 
 int BSFixedString_QLength(void*);
 
-void BGSMessageIcon::GetMessageIconTextureNameLength()
+unsigned int BGSMessageIcon::GetMessageIconTextureNameLength()
 {
-    BSFixedString_QLength(&Icon_TextureName);
+    return BSFixedString_QLength(&Icon_TextureName);
 }
 }   // namespace ns_BGSMessageIcon_GetMessageIconTextureNameLength
 
@@ -858,14 +858,14 @@ struct TESTexture
 {
     uint8_t pad0[0x8];
     void* TextureName; // +0x8
-    void GetTextureNameLength();
+    unsigned int GetTextureNameLength();
 };
 
 int BSFixedString_QLength(void*);
 
-void TESTexture::GetTextureNameLength()
+unsigned int TESTexture::GetTextureNameLength()
 {
-    BSFixedString_QLength(&TextureName);
+    return BSFixedString_QLength(&TextureName);
 }
 }   // namespace ns_TESTexture_GetTextureNameLength_TESBipedModelForm
 

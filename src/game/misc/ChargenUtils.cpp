@@ -1783,7 +1783,7 @@ void BGSChargenUtils::RandomizeHead()
         pTargetNPC->AddChange(0x800);
         bNeedsFaceUpdate = 1;
     }
-    int i = 0;
+    unsigned int i = 0;
     Object4* cur2 = (Object4*)&ma8;
     do
     {
@@ -6274,11 +6274,10 @@ void BGSChargenUtils::DoUpdate() {
 // @f4 0x140cb0e20  game/misc/ChargenUtils.cpp:2482
 uint64_t Actor_Reset3D(Actor*, uint32_t, uint32_t, uint8_t, uint32_t);
 
-uint64_t BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
+void BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
 {
     Actor* value1 = self->rTargetActor;
-    const uint64_t callResult1 = Actor_Reset3D(value1, 0, 0, 1, 0);
-    return callResult1;
+    Actor_Reset3D(value1, 0, 0, 1, 0);
 }
 
 // @f4 0x140cb0e80  game/misc/ChargenUtils.cpp:1763
@@ -6736,7 +6735,7 @@ char* BGSCharacterTint_Entries_CopyFrom(char*, char*);
 extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-char* CopyNPCFaceData(char* arCopyTo)
+void CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();
     char* value2 = pPlayer;
@@ -6746,11 +6745,12 @@ char* CopyNPCFaceData(char* arCopyTo)
         char* value5 = pPlayer;
         if (value4 != 0) {
             char* value6 = *reinterpret_cast<char**>((value5 + 0xD00));
-            return BGSCharacterTint_Entries_CopyFrom(value6, value4);
+            BGSCharacterTint_Entries_CopyFrom(value6, value4);
+            return;
         }
-        return PlayerCharacter_FreeTintingData(value5, value4);
+        PlayerCharacter_FreeTintingData(value5, value4);
+        return;
     }
-    return result3;
 }
 }   // namespace ns_CopyNPCFaceData
 
@@ -10007,16 +10007,12 @@ void BSTScatterTableBase_KillTable_BSFixedString_float(BSTScatterTableBase* map,
 {
     BSTScatterTableEntry_BSFixedString_ptr_float* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry->Key, &entry->value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry->Key, &entry->value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -11241,7 +11237,7 @@ struct HashTable
     int unk00;
     uint32_t count;    // 04
     uint32_t limit;    // 08
-    uint32_t unk0C;    // 0C
+    uint32_t uiLastFree;    // 0C
     void* end;         // 10
     int m_version;
     int m_mask;
@@ -11279,13 +11275,13 @@ void BSTScatterTableBase_dtor_BSFixedString_float(HashTable* table)
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->limit = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_float
@@ -11319,8 +11315,7 @@ void BSTScatterTableBase_dtor_BGSCharacterMorph_Group(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterMorph_Group(entry, &entry->owner);
                 entry->data = 0;
@@ -11372,8 +11367,7 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Template_Group(Collection* object
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Template_Group(entry, &entry->owner);
                 entry->data = 0;
@@ -11529,8 +11523,7 @@ void BSTScatterTableBase_dtor_Preset(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_Preset(entry, &entry->owner);
                 entry->data = 0;
@@ -11582,8 +11575,7 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Template_Entry(Collection* object
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Template_Entry(entry, &entry->owner);
                 entry->data = 0;
@@ -12079,7 +12071,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -12285,7 +12277,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Entry(Arra
 // @f4 0x140cb84d0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -12301,13 +12293,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_NiTexture(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -12679,16 +12671,12 @@ void TESNPC::CopyMorphSlidersTo(BSTHashMap_unsigned_int_float_BSTDefaultScatterT
 {
     SlotEntry* e = arCopyTo->pTable;
     if (e) {
-        uint32_t n = arCopyTo->uiSize;
-        if (n) {
-            do {
-                --n;
-                if (e->held) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_float(e, &e->key);
-                    e->held = 0;
-                }
-                ++e;
-            } while (n);
+        for (uint32_t n = arCopyTo->uiSize; n-- != 0;) {
+            if (e->held) {
+                BSTScatterTableKernel_NoOpFunctor_uint_float(e, &e->key);
+                e->held = 0;
+            }
+            ++e;
         }
     } else {
         arCopyTo->uiSize = 0;
@@ -16214,7 +16202,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cha
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -16223,7 +16211,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Charge
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils
 
@@ -16320,10 +16308,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ChargenUtils {
 extern float fHk2BSScaleSC_ChargenUtils;
 extern float fBS2HkScaleSC_ChargenUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_ChargenUtils()
+void init_bhkConvert_fBS2HkScaleSC_ChargenUtils()
 {
     fBS2HkScaleSC_ChargenUtils = 1.0f / fHk2BSScaleSC_ChargenUtils;
-    return 1.0f / fHk2BSScaleSC_ChargenUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ChargenUtils
 

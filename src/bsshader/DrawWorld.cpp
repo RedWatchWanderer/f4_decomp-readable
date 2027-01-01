@@ -1441,7 +1441,7 @@ extern uint64_t DrawWorld_pCamera;
 extern uint64_t DrawWorld_spDrawWorldAccum;
 extern uint64_t BSShaderManager_spCamera;
 
-uint64_t DrawWorld_DeferredPrePassLODAndBlendedDecals()
+void DrawWorld_DeferredPrePassLODAndBlendedDecals()
 {
     const uint64_t value1 = DrawWorld_pCamera;
     const uint64_t value2 = DrawWorld_spDrawWorldAccum;
@@ -1454,7 +1454,7 @@ uint64_t DrawWorld_DeferredPrePassLODAndBlendedDecals()
     const uint64_t value9 = DrawWorld_spDrawWorldAccum;
     BSShaderAccumulator_RenderGeometryGroup(value9, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
     const uint64_t value11 = DrawWorld_spDrawWorldAccum;
-    return BSShaderAccumulator_RenderBlendedDecals(value11);
+    BSShaderAccumulator_RenderBlendedDecals(value11);
 }
 }   // namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals
 
@@ -5550,10 +5550,10 @@ void atexit_DrawWorld_decalBufferManager();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_DrawWorld_decalBufferManager()
+void init_DrawWorld_decalBufferManager()
 {
     BSDecalStructuredBufferManager_ctor(&DrawWorld_decalBufferManager);
-    return atexit_atonexit(atexit_DrawWorld_decalBufferManager);
+    atexit_atonexit(atexit_DrawWorld_decalBufferManager);
 }
 }   // namespace ns_init_DrawWorld_decalBufferManager
 

@@ -78,6 +78,18 @@ TESIdleForm* TESIdleForm_ctor(TESIdleForm* apThis)
 // @f4 0x1405a8410  shared/tesforms/character/TESIdleForm.cpp:65
 namespace ns_TESIdleForm_dtor {
 // src: PC_PDB_2019 0x1405a8410 (declaration types; members are read and written at byte offsets)
+struct TESIdleForm
+{
+    char pad0[0x30];
+    uint64_t pChildIdles; // +0x30
+};
+
+struct NiFormArray
+{
+    char pad0[0x14];
+    uint32_t m_uiSize; // +0x14
+};
+
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESIdleManager;
@@ -110,7 +122,7 @@ void TESIdleForm_dtor(uint8_t* self)
     int32_t indexForForm;
     uint64_t t3;
     uint8_t* looseIdleArray;
-    int32_t iindex;
+    unsigned int iindex;
     uint64_t t6;
     uint32_t t7;
     uint64_t t8;
@@ -122,7 +134,7 @@ void TESIdleForm_dtor(uint8_t* self)
         if ((*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == (uint8_t)0x0)) {
             t0 = *(uint64_t *)&((fields::TESIdleForm *)self)->pParentIdle;
             if ((t0 != (uint64_t)0)) {
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x30);
+                t1 = ((TESIdleForm*)t0)->pChildIdles;
                 if ((t1 != (uint64_t)0)) {
                     indexForForm = NiFormArray_GetIndexForForm((uint8_t*)t1, self);
                     TESIdleForm_RemoveChildAtIndex((uint8_t*)t0, (uint32_t)indexForForm);
@@ -134,8 +146,8 @@ void TESIdleForm_dtor(uint8_t* self)
                 looseIdleArray = TESIdleManager_GetLooseIdleArray((uint8_t*)t3, self);
                 if (((uint64_t)looseIdleArray != (uint64_t)0)) {
                     iindex = NiFormArray_GetIndexForForm(looseIdleArray, self);
-                    if (((uint32_t)iindex != 0xffffffffu)) {
-                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, (uint32_t)iindex);
+                    if ((iindex != 0xffffffffu)) {
+                        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, iindex);
                         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(looseIdleArray);
                     }
                     v0 = looseIdleArray;
@@ -148,7 +160,7 @@ void TESIdleForm_dtor(uint8_t* self)
     }
     t6 = *(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
     if ((t6 != (uint64_t)0)) {
-        t7 = *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x14);
+        t7 = ((NiFormArray*)t6)->m_uiSize;
         if ((t7 != 0)) {
             i = 0;
             do {

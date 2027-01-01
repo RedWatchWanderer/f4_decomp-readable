@@ -2423,17 +2423,13 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSFixedString_uint(BSTScatterT
     Elem* elem = static_cast<Elem*>(self->pTable);
     uint32_t result = 0;
     if (elem != nullptr) {
-        uint32_t n = self->uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (elem->unk10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(elem, &elem->unk08);
-                    elem->unk10 = nullptr;
-                    BSFixedString_dtor(elem);
-                }
-                elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x18);
-            } while (n != 0);
+        for (uint32_t n = self->uiSize; n-- != 0;) {
+            if (elem->unk10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(elem, &elem->unk08);
+                elem->unk10 = nullptr;
+                BSFixedString_dtor(elem);
+            }
+            elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x18);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);

@@ -1051,9 +1051,21 @@ Rect<float> MeshKeySet::GetCorrectBounds(const Matrix2x4<float>& m, float morphR
 
 // @f4 0x14236e380  Scaleform/render/Render_MeshKey.h:190
 // Scaleform_Render_MeshKeySet_GetData: forward a virtual call to the held object.
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct MeshKeySet
+        {
+            char pad0[0x20];
+            void* pDelegate; // +0x20
+        };
+    }
+}
+
 void Scaleform_Render_MeshKeySet_GetData(void* self)
 {
-    void* obj = *(void**)((char*)self + 0x20);
+    void* obj = ((Scaleform::Render::MeshKeySet*)self)->pDelegate;
     void** vt = *(void***)((char*)obj + 0x10);
     ((void(__fastcall*)(void*))vt[3])((char*)obj + 0x10);
 }
@@ -1121,7 +1133,7 @@ public:
 	virtual void HitTestShape();  // 40
 	virtual void GetLayerCount();  // 48
 	virtual void GetFillCount();  // 50
-	virtual void Slot11(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 58
+	virtual void GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 58
 };
 
 // The shared part the owner points to.
@@ -1147,7 +1159,7 @@ struct MeshKeySet
 // Forwards to slot 11 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* data, void* layer, void* fillIndex, void* meshGenFlags)
 {
-	pDelegate->m_interface.Slot11(data, layer, fillIndex, meshGenFlags);
+	pDelegate->m_interface.GetFillData(data, layer, fillIndex, meshGenFlags);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillData
 

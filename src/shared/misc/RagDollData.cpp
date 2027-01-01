@@ -1259,10 +1259,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData {
 extern float fHk2BSScaleSC_RagDollData;
 extern float fBS2HkScaleSC_RagDollData;
 
-float init_bhkConvert_fBS2HkScaleSC_RagDollData()
+void init_bhkConvert_fBS2HkScaleSC_RagDollData()
 {
     fBS2HkScaleSC_RagDollData = 1.0f / fHk2BSScaleSC_RagDollData;
-    return 1.0f / fHk2BSScaleSC_RagDollData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData
 

@@ -216,10 +216,10 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject();
     CombatAcquireObject_LoadGame(self, apLoadGameBuffer);
@@ -227,22 +227,22 @@ uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apL
     const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value521 == callResult471) {
-        return callResult471;
+        return;
     } else {
         if (!(callResult471 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult471)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult471;
         if (value521 == 0) {
-            return callResult471;
+            return;
         } else {
             const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
             if (atomicValue791 != 0) {
-                return callResult471;
+                return;
             } else {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value521);
-                const uint64_t callResult881 = reinterpret_cast<NiRefObject*>(value521)->Invoke();
-                return callResult881;
+                reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
+                return;
             }
         }
     }
@@ -3018,7 +3018,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3046,7 +3046,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireFurniture(CombatBehavio
         NiRefObject* value3 = sub->m8;
         if (_InterlockedDecrement((long*)&sub->m8->m8) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -3092,7 +3092,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3113,7 +3113,7 @@ void CombatBehaviorStack::Deallocate()
         NiRefObject* value3 = sub->m0;
         if (_InterlockedDecrement((long*)&sub->m0->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     uiSize += -0x48;
@@ -3169,7 +3169,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;         // 0x08
 };
 
@@ -3198,7 +3198,7 @@ void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorFindObject()
     if (s)
     {
         if (AtomicDecrement(&s->refCount) == 0)
-            s->Destroy();
+            s->DeleteThis();
     }
     entry->Clear();
     uiSize -= 0x20;
@@ -7764,7 +7764,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7785,7 +7785,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit(void* apArg
         NiRefObject* value3 = sub->m0;
         if (_InterlockedDecrement((long*)&sub->m0->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     apArg2->Stack_uiSize += -0x48;
@@ -8657,7 +8657,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextAcquire
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextAcquireObject, 1, 0);
         if (witness == 1) {
@@ -8753,13 +8753,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Sav
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t CombatAcquireObject_SaveGame(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
     const uint32_t value1 = apThread->uiStackPosition;
     const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value3);
-    return CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, apSaveGameBuffer);
+    CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame
 
@@ -9279,7 +9279,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9288,7 +9288,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire
 
@@ -9493,10 +9493,10 @@ void atexit_registerCombatAcquireSearchDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAcquireSearchDebugData()
+void init_registerCombatAcquireSearchDebugData()
 {
     AutoRegisterCombatObject_CombatAcquireSearchDebugData_ctor(&registerCombatAcquireSearchDebugData);
-    return atexit_atonexit(atexit_registerCombatAcquireSearchDebugData);
+    atexit_atonexit(atexit_registerCombatAcquireSearchDebugData);
 }
 }   // namespace ns_init_registerCombatAcquireSearchDebugData
 

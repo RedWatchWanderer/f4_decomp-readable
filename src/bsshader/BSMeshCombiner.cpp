@@ -1715,8 +1715,7 @@ void BSTScatterTableBase_dtor_BSStaticTriShapeDB(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB(entry, &entry->owner);
                 entry->data = 0;
@@ -1768,8 +1767,7 @@ void BSTScatterTableBase_dtor_TriShape(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TriShape(entry, &entry->owner);
                 entry->data = 0;

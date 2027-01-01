@@ -40,14 +40,14 @@ struct NiExtraData
 {
     uint8_t unknown000[0x10];   // 0x00
     BSFixedString m_kName;         // 0x10
-    void* CopyMembers(NiExtraData* dest, void* container);
+    void CopyMembers(NiExtraData* dest, void* container);
 };
 
 // Copies this entry's pointer into another entry.  src: reasoned name
-void* NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
+void NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 {
     NiObject_CopyMembers(this, pDest, kCloning);
-    return BSFixedString_operator_assign(&pDest->m_kName, &m_kName);
+    BSFixedString_operator_assign(&pDest->m_kName, &m_kName);
 }
 }   // namespace ns_NiExtraData_CopyMembers
 

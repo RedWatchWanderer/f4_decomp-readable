@@ -346,10 +346,10 @@ public:
     uint32_t unk04;    // +0x04
     void* slot08;      // +0x08
 
-    void* BSScript_BoundScript_SimpleValue_AsString(void* a2);
+    void BSScript_BoundScript_SimpleValue_AsString(void* a2);
 };
 
-void* SimpleValue::BSScript_BoundScript_SimpleValue_AsString(void* arsValue)
+void SimpleValue::BSScript_BoundScript_SimpleValue_AsString(void* arsValue)
 {
     void* p;
     if (w00 == 2) {
@@ -363,7 +363,7 @@ void* SimpleValue::BSScript_BoundScript_SimpleValue_AsString(void* arsValue)
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    return BSFixedString_operator_assign(arsValue, p);
+    BSFixedString_operator_assign(arsValue, p);
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsString
 
@@ -1396,14 +1396,13 @@ uint64_t BSFixedString_ctor_3(uint64_t);
 uint64_t BSFixedString_operator_assign_2(uint64_t, uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BSSwap_BSFixedString(uint64_t at1, uint64_t at2)
+void BSSwap_BSFixedString(uint64_t at1, uint64_t at2)
 {
     uint64_t temp;
     BSFixedString_ctor_3(reinterpret_cast<uintptr_t>(&temp));
     BSFixedString_operator_assign_2(at2, at1);
     BSFixedString_operator_assign_2(at1, reinterpret_cast<uintptr_t>(&temp));
-    const uint64_t callResult4 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&temp));
-    return callResult4;
+    BSFixedString_dtor(reinterpret_cast<uintptr_t>(&temp));
 }
 }   // namespace ns_BSSwap_BSFixedString
 

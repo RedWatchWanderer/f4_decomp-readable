@@ -25,8 +25,7 @@ int32_t hknpCharacterProxyInternals_findContact(void* a, Context* referenceConta
     if (referenceContact->m_bodyB != 0x7fffffff)
     {
         float bestValue = fitnessThreshold;
-        int32_t i = 0;
-        while (i < contactList->m_size)
+        for (int32_t i = 0; i < contactList->m_size; ++i)
         {
             Contact* candidate = &contactList->m_data[i];
             float value = hknpCharacterProxyInternals_compareContacts(a, referenceContact, candidate);
@@ -35,7 +34,6 @@ int32_t hknpCharacterProxyInternals_findContact(void* a, Context* referenceConta
                 bestValue = value;
                 best = i;
             }
-            ++i;
         }
     }
     return best;

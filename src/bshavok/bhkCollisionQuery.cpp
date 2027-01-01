@@ -881,7 +881,7 @@ struct CountedArray
 
 int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
 {
-    int uihitCount = 0;
+    unsigned int uihitCount = 0;
     uint32_t count = array->uiResultSize;
     if (count == 0)
         return uihitCount;
@@ -2898,15 +2898,15 @@ public:
 
 void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hknpShape_clearAndDeallocate
 
@@ -3710,7 +3710,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_bForceToPPU();
 int atexit_atonexit(void (*cleanup)());
 
-int init_bForceToPPU()
+void init_bForceToPPU()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -3719,7 +3719,7 @@ int init_bForceToPPU()
     SettingT_INISettingCollection_pCollection->Add(&bForceToPPU);
     *context = previous;
 
-    return atexit_atonexit(atexit_bForceToPPU);
+    atexit_atonexit(atexit_bForceToPPU);
 }
 }   // namespace ns_init_bForceToPPU
 
@@ -3757,7 +3757,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -3788,7 +3788,7 @@ void atexit_ClosestRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -3806,7 +3806,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -3837,7 +3837,7 @@ void atexit_RayCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }
@@ -3855,7 +3855,7 @@ struct hkReferencedObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     uint16_t refCount;
     uint16_t flags;
 };
@@ -3886,7 +3886,7 @@ void atexit_ShapeCastRequestA()
                 if (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->refCount), static_cast<long>(newValue), static_cast<long>(oldValue)) == static_cast<long>(oldValue))
                 {
                     if (static_cast<uint16_t>(newValue) == 0)
-                        object->release();
+                        object->deleteThisReferencedObject();
                     break;
                 }
             }

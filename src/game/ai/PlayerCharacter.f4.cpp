@@ -3954,7 +3954,7 @@ bool PlayerCharacter::TryUnlockObject(TESObjectREFR *apLockedRef,
                                       bool abAutoAttempt) {
   bool unlocked = false;
   if (apLockedRef) {
-    int eUseItem;
+    PACKAGE_OBJECT_TYPE eUseItem;
     bool hasPick = Actor_HasObjects(this, pLockpick, POTYPE_NONE, 1, 0, &eUseItem);
     REFR_LOCK *plock = TESObjectREFR_GetLock(apLockedRef);
     ExtraLock *extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apLockedRef);

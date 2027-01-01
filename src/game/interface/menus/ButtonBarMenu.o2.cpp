@@ -780,14 +780,14 @@ struct VirtualTable
     void* unk18;
     void* unk20;
     int32_t unk28;
-    void* unk30;
+    void* rTypedOwner;
 };
 
 void BSTFunction_ButtonHintDataWithClone_CallFlashFunction(void* self)
 {
     VirtualTable* vtable = static_cast<VirtualTable*>(self);
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+    func(static_cast<char*>(vtable->rTypedOwner) + vtable->unk28);
 }
 
 // @f4 0x140b08070  bsmenu/IMenu.h:84
@@ -1302,7 +1302,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_But
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1311,7 +1311,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Button
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu
 

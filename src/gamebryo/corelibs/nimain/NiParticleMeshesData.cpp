@@ -35,28 +35,28 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
+void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     if (value291 == callResult241) {
-        return callResult241;
+        return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
         if (value291 == 0) {
-            return callResult241;
+            return;
         } else {
             const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (atomicValue621 != 0) {
-                return callResult241;
+                return;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<DispatchInterface_47*>(value291)->Invoke();
-                return callResult711;
+                reinterpret_cast<DispatchInterface_47*>(value291)->Invoke();
+                return;
             }
         }
     }
@@ -511,10 +511,10 @@ struct NiNode
     virtual void InsertChildAt();
     virtual void unk1e0();
     virtual void unk1e8();
-    virtual void unk1f0(uint32_t index, NiNode** out);
-    virtual void unk1f8(uint32_t index);
+    virtual void DetachChildAt(uint32_t index);
+    virtual void DetachChildAt(uint32_t index, NiNode** out);
     virtual void unk200();
-    virtual void unk208(uint32_t index, NiNode* mesh);
+    virtual void SetAt(uint32_t index, NiNode* mesh);
 
     long m_uiRefCount;
 };
@@ -580,15 +580,15 @@ void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t us
 
     if (usParticle == usLastParticle)
     {
-        self->m_spParticleMeshes->unk1f8(usLastParticle);
+        self->m_spParticleMeshes->DetachChildAt(usLastParticle);
     }
     else
     {
         NiNode* spLastMesh = 0;
-        self->m_spParticleMeshes->unk1f0(usLastParticle, &spLastMesh);
+        self->m_spParticleMeshes->DetachChildAt(usLastParticle, &spLastMesh);
         uint32_t index = usParticle;
-        self->m_spParticleMeshes->unk1f8(index);
-        self->m_spParticleMeshes->unk208(index, spLastMesh);
+        self->m_spParticleMeshes->DetachChildAt(index);
+        self->m_spParticleMeshes->SetAt(index, spLastMesh);
 
         if (spLastMesh != 0)
         {

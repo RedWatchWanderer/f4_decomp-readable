@@ -281,13 +281,12 @@ extern int NiRotKey_ms_kDefault_m_fX;
 extern int NiRotKey_ms_kDefault_m_fY;
 extern int NiRotKey_ms_kDefault_m_fZ;
 
-int init_NiRotKey_ms_kDefault()
+void init_NiRotKey_ms_kDefault()
 {
     NiRotKey_ms_kDefault = NiQuaternion_IDENTITY;
     NiRotKey_ms_kDefault_m_fX = NiQuaternion_IDENTITY_m_fX;
     NiRotKey_ms_kDefault_m_fY = NiQuaternion_IDENTITY_m_fY;
     NiRotKey_ms_kDefault_m_fZ = NiQuaternion_IDENTITY_m_fZ;
-    return NiQuaternion_IDENTITY_m_fZ;
 }
 }   // namespace ns_init_NiRotKey_ms_kDefault
 

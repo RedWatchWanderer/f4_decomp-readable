@@ -647,6 +647,12 @@ struct NiBinaryStream {
     virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes); // slot 5 (offset 0x28)
     unsigned __int64 m_uiAbsoluteCurrentPos; // offset 8
+    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -713,7 +719,7 @@ void BSSkin::Instance::LoadBinary(NiStream& arStream)
     if (arStream.m_BSStreamHeader.uiVersion >= 0x79) {
         NiBinaryStream* istr = arStream.m_pkIstr;
         unsigned int uiscales = 0;
-        istr->m_uiAbsoluteCurrentPos += istr->DoRead(&uiscales, sizeof(uiscales));
+        istr->Read(&uiscales, sizeof(uiscales));
         if (uiscales != 0) {
             this->pScaleA = new NiPoint3A[uiscales];
             for (unsigned int i = 0; i < uiscales; ++i) {
@@ -902,6 +908,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class SaveObject;
@@ -1087,7 +1099,7 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 
     uint32_t uibones = node->BoneTransA_iSize;
     NiBinaryStream* stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&uibones, 4);
+    stream->Write(&uibones, 4);
 
     for (SaveObject* object : node->BoneA)
         saver.SaveLinkID(object);
@@ -1095,7 +1107,7 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
     Entry* pscales = node->pScaleA;
     uint32_t uiscales = pscales ? uibones : 0;
     stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&uiscales, 4);
+    stream->Write(&uiscales, 4);
     if (uiscales) {
         for (uint32_t i = 0; i < uiscales; ++i)
             NiPoint3_SaveBinary(&pscales[i], &saver);

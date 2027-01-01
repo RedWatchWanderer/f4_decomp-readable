@@ -254,7 +254,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         uiCurrentOffset += 2;
         if (eBlockType < 0 || eBlockType >= kScriptBlockCount)
             return false;
-        int ibeginEndJumpDelta = *reinterpret_cast<const int*>(pCompiledData + uiCurrentOffset);
+        unsigned int ibeginEndJumpDelta = *reinterpret_cast<const int*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 4;
         const SCRIPT_PARAMETER* pParameterDef = scriptBlocks[eBlockType].pParameters;
         ExecuteFunction_t* pExecute = scriptBlocks[eBlockType].pExecuteFunction;

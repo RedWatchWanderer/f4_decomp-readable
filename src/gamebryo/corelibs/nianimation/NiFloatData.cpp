@@ -18,9 +18,15 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -51,7 +57,7 @@ void NiFloatData_ReplaceAnim(NiFloatData* value, void* data, int count, int type
 static inline void ReadBytes_141c1d250(NiStream* stream, void* buffer, uint32_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
+    r->Read(buffer, size);
 }
 
 void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
@@ -124,7 +130,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
@@ -359,7 +365,7 @@ void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, voi
 void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* apArg4)
 {
     NiRefObject* spDeepCopy;
-    int uiNewNumKeys;
+    unsigned int uiNewNumKeys;
     void* pkNewKeys;
     spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
@@ -434,14 +440,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
@@ -456,8 +468,7 @@ struct PositionTrackingStream141c1d840 {
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* os, void* value)
 {
-    const size_t transferred = os->dispatch[6](os, value, 4);
-    os->m_uiAbsoluteCurrentPos += transferred;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
 
 // @f4 0x141c1d860  gamebryo/corelibs/nimain/NiStream.inl:42

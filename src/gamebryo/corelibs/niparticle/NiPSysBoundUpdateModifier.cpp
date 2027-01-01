@@ -110,6 +110,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -123,7 +129,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -187,11 +193,10 @@ bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
 // @f4 0x141c6b720  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:410
 uint64_t NiPSysModifier_SaveBinary();
 
-uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
-    return callResult2;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
 }
 
 // @f4 0x141c6b770  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:417

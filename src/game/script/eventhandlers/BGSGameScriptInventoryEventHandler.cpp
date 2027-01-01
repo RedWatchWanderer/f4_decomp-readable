@@ -2506,7 +2506,7 @@ struct IObjectHandlePolicy {
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38
 };
 
 struct Registry {
@@ -2550,7 +2550,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(BS
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -3256,17 +3256,13 @@ void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* containe
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -4224,8 +4220,7 @@ void BSTScatterTableBase_dtor_InventoryFilter(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5308,7 +5303,7 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(void* owne
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -5318,7 +5313,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg
 
@@ -5334,7 +5329,7 @@ void BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(void* owne
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -5344,7 +5339,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg
 
@@ -5374,7 +5369,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -5393,7 +5388,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg
 
@@ -7201,10 +7196,10 @@ void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 void atexit_sOnContainerChangedEventC();
 int atexit_atonexit(void (*cleanup)());
 
-int init_sOnContainerChangedEventC()
+void init_sOnContainerChangedEventC()
 {
     BSFixedString_ctor_char(&sOnContainerChangedEventC, "OnContainerChanged");
-    return atexit_atonexit(atexit_sOnContainerChangedEventC);
+    atexit_atonexit(atexit_sOnContainerChangedEventC);
 }
 }   // namespace ns_init_sOnContainerChangedEventC
 

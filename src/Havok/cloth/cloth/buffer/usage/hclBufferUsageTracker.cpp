@@ -107,7 +107,7 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* clothData)
         int32_t selection = tracker.m_bufferUsage_m_capacityAndFlags;
         tracker.m_bufferUsage_m_size = 0;
         if (selection >= 0)
-            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, tracker.m_bufferUsage_m_data, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(tracker.m_bufferUsage_m_data, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
 }
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage

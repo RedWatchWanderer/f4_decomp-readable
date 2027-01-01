@@ -1590,7 +1590,7 @@ extern uint64_t appTimer_uiLastTime;
 void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESPackage::SaveGame(apSaveGameBuffer);
-    uint64_t ipathTimeDelta = appTimer_uiLastTime - iLastPathRequestTime;
+    __int64 ipathTimeDelta = appTimer_uiLastTime - iLastPathRequestTime;
     apSaveGameBuffer->Write(ipathTimeDelta);
     apSaveGameBuffer->Write(fTimer);
     apSaveGameBuffer->Write(fConversationTimer);
@@ -1653,7 +1653,7 @@ public:
 void SpectatorPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESPackage::LoadGame(apLoadGameBuffer);
-    uint64_t ipathTimeDelta = 0;
+    __int64 ipathTimeDelta = 0;
     apLoadGameBuffer->LoadDataEndian(&ipathTimeDelta, sizeof(ipathTimeDelta), sizeof(ipathTimeDelta));
     iLastPathRequestTime = appTimer_uiLastTime - ipathTimeDelta;
     apLoadGameBuffer->LoadDataEndian(&fTimer, sizeof(fTimer), sizeof(fTimer));
@@ -2391,7 +2391,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Spe
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2400,7 +2400,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Specta
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage
 

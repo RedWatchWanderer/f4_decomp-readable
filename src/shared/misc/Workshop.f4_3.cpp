@@ -807,26 +807,27 @@ namespace PowerUtils
             do
             {
                 if (pEntry->kKey == kKey)
-                    goto found;
+                {
+                    entry_type* pNext = pEntry->pNext;
+                    if (pNext == pSentinel)
+                    {
+                        if (pPrev)
+                            pPrev->pNext = pSentinel;
+                        pEntry->pNext = 0;
+                    }
+                    else
+                    {
+                        pEntry->pNext = 0;
+                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                        pNext->pNext = 0;
+                    }
+                    ++uiFree;
+                    return;
+                }
                 pPrev = pEntry;
                 pEntry = pEntry->pNext;
             } while (pEntry != pSentinel);
             return;
-        found:
-            entry_type* pNext = pEntry->pNext;
-            if (pNext == pSentinel)
-            {
-                if (pPrev)
-                    pPrev->pNext = pSentinel;
-                pEntry->pNext = 0;
-            }
-            else
-            {
-                pEntry->pNext = 0;
-                memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                pNext->pNext = 0;
-            }
-            ++uiFree;
         }
 
         class const_iterator

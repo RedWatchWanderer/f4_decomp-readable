@@ -353,6 +353,12 @@ void* CreateEffect(void* a, void* b, void* c) {
 
 // @f4 0x140c5b6b0  game/magic/DisguiseEffect.cpp:248
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
+struct DisguiseEffect
+{
+    char pad0[0x58];
+    MagicTarget* pTarget; // +0x58
+};
+
 class DisguiseEffect;
 extern "C" void DetectionCollector_ctor(void* self, int a);
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* self);
@@ -374,7 +380,7 @@ extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionCheck
     self->vftable = &DisguiseEffect_DetectionChecker_vftable;
     self->hEffectTarget = 0;
     if (apEffect != nullptr) {
-        void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x58);
+        void* rcx = apEffect->pTarget;
         if (rcx != nullptr) {
             Actor* rax = MagicTarget_GetTargetAsActor(rcx);
             if (rax != nullptr && (rax->m_uiRefCount & 0x3ff) == 0) {
@@ -1018,7 +1024,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dis
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1027,7 +1033,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disgui
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect);
 }
 
 // @f4 0x142a95860  bsmain/bspointerhandlemanager.h:614
@@ -1123,10 +1129,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DisguiseEffect {
 extern float fHk2BSScaleSC_DisguiseEffect;
 extern float fBS2HkScaleSC_DisguiseEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_DisguiseEffect()
+void init_bhkConvert_fBS2HkScaleSC_DisguiseEffect()
 {
     fBS2HkScaleSC_DisguiseEffect = 1.0f / fHk2BSScaleSC_DisguiseEffect;
-    return 1.0f / fHk2BSScaleSC_DisguiseEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DisguiseEffect
 

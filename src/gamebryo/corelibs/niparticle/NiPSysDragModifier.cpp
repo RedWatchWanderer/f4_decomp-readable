@@ -91,12 +91,12 @@ struct NiPSysDragModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int m_kDragAxis_x;
+	unsigned int m_kDragAxis_y;
+	unsigned int m_kDragAxis_z;
+	unsigned int m_fPercentage;
+	unsigned int m_fRange;
+	unsigned int m_fFalloff;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -104,13 +104,13 @@ void NiPSysModifier_CopyMembers();
 void NiPSysDragModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
+	pkDest->m_kDragAxis_x = u38;
+	pkDest->m_kDragAxis_y = u3c;
+	pkDest->m_kDragAxis_z = u40;
+	pkDest->m_fPercentage = u44;
+	pkDest->m_fRange = u48;
 	unsigned int u4c2 = m_fFalloff;
-	pkDest->u4c = u4c2;
+	pkDest->m_fFalloff = u4c2;
 }
 }   // namespace ns_NiPSysDragModifier_CopyMembers
 
@@ -128,6 +128,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -141,7 +147,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -219,7 +225,7 @@ public:
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
+void NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     NiAVObject* value3 = self->m_pkDragObj;
@@ -227,8 +233,7 @@ uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStre
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kDragAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
-    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
-    return callResult6;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
 }
 
 // @f4 0x141c6f380  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:30

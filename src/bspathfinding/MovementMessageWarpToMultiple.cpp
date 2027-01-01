@@ -734,15 +734,11 @@ extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathi
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &isize);
     BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            Elem* elem = reinterpret_cast<Elem*>(
-                reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x50);
-            void** evtbl = *reinterpret_cast<void***>(elem);
-            reinterpret_cast<void(*)(Elem*, BSPathingStreamRead*)>(evtbl[4])(elem, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        Elem* elem = reinterpret_cast<Elem*>(
+            reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x50);
+        void** evtbl = *reinterpret_cast<void***>(elem);
+        reinterpret_cast<void(*)(Elem*, BSPathingStreamRead*)>(evtbl[4])(elem, self);
     }
     return true;
 }

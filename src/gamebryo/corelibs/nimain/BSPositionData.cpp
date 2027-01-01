@@ -37,7 +37,7 @@ public:
 };
 uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
-uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
+void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     uint32_t uisize;
     NiExtraData_LoadBinary();
@@ -46,8 +46,7 @@ uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint32_t value7 = uisize;
-    const uint64_t callResult3 = BSPositionData_LoadData(self, arStream, value7);
-    return callResult3;
+    BSPositionData_LoadData(self, arStream, value7);
 }
 }   // namespace ns_BSPositionData_LoadBinary
 
@@ -258,6 +257,12 @@ public:
 	virtual void GetBufferInfo();
 	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct BSPositionData
@@ -284,8 +289,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	Local10 kLocal10;
 	NiBinaryStream* p3982 = apArg1.m_pkIstr;
 	kLocal10.u0 = 0;
-	unsigned __int64 r0 = p3982->DoRead(&kLocal10, 4);
-	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	p3982->Read(&kLocal10, 4);
 	BSPositionData* v2;
 	if (kLocal10.u0)
 	{

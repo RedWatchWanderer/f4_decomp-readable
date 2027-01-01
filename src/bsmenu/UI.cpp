@@ -3787,24 +3787,19 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = (uint32_t)apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m20 != zero)
             {
-                --uisize;
-                if (pentry->m20 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                (&pentry->m20)[0] = zero;
+                if (pentry->m8 != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                    (&pentry->m20)[0] = zero;
-                    if (pentry->m8 != nullptr)
-                    {
-                        Scaleform_RefCountImpl_Release(pentry->m8);
-                    }
-                    BSFixedString_dtor(pentry);
+                    Scaleform_RefCountImpl_Release(pentry->m8);
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x28);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x28);
         }
         if (abFreeMemory != 0)
         {

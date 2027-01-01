@@ -112,8 +112,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
     if (apThis->pWrinkleWeightData != 0)
     {
         uint64_t index = 0;
-        uint64_t count = 0x36;
-        do
+        for (uint64_t count = 0x36; count != 0; --count)
         {
             Object2* entry = (Object2*)(*(void**)((uint8_t*)apThis->pWrinkleWeightData + index));
             if (entry != 0)
@@ -135,8 +134,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
                 *(void**)((uint8_t*)apThis->pWrinkleWeightData + index) = 0;
             }
             index += 8;
-            --count;
-        } while (count != 0);
+        }
         void* table = apThis->pWrinkleWeightData;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -503,6 +501,12 @@ BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* arAccessor, co
 
 // @f4 0x1406840d0  shared/facegen/BSFaceGenMorphData.cpp:481
 namespace ns_BSFaceGenMorphDataHair_ctor {
+struct FffTriFileDataS
+{
+    char pad0[0x10];
+    uint32_t diffMorphList_iSize; // +0x10
+};
+
 extern "C" void* NiRefObject_vftable;
 extern "C" void* BSFaceGenMorphDataHair_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
@@ -523,7 +527,7 @@ extern "C" BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDat
     self->rTri = arFaceGenTri;
     self->vtable = &BSFaceGenMorphDataHair_vftable;
     uint32_t value = 0xFF;
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arFaceGenTri) + 0x10) > 0) {
+    if (((FffTriFileDataS*)arFaceGenTri)->diffMorphList_iSize > 0) {
         value = 0;
     }
     self->uiHairMorphIndex = value;
@@ -1616,7 +1620,7 @@ static inline void InitializeControl(FacialControl& control, const char* name, b
 }
 
 // src: facial animation channel names and the registered array cleanup.
-int init_BSFaceGenMorphData_Morphs()
+void init_BSFaceGenMorphData_Morphs()
 {
     InitializeControl(BSFaceGenMorphData_Morphs[0], "BrowSqueeze", true);
     InitializeControl(BSFaceGenMorphData_Morphs[1], "JawFwd", false);
@@ -1672,7 +1676,7 @@ int init_BSFaceGenMorphData_Morphs()
     InitializeControl(BSFaceGenMorphData_Morphs[51], "LookDown", false);
     InitializeControl(BSFaceGenMorphData_Morphs[52], "LookLeft", false);
     InitializeControl(BSFaceGenMorphData_Morphs[53], "LookRight", false);
-    return atexit_atonexit(atexit_BSFaceGenMorphData_Morphs);
+    atexit_atonexit(atexit_BSFaceGenMorphData_Morphs);
 }
 }   // namespace ns_init_BSFaceGenMorphData_Morphs
 

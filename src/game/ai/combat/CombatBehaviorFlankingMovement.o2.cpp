@@ -952,17 +952,17 @@ struct Object
 struct Arg1
 {
 	char pad00[0x168];
-	unsigned __int64 u168;
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-	unsigned int u17c;
-	unsigned int u180;
-	unsigned int u184;
-	unsigned int u188;
+	unsigned __int64 GoalData_pSearch;
+	unsigned int GoalData_StartLocation_x;
+	unsigned int GoalData_StartLocation_y;
+	unsigned int GoalData_StartLocation_z;
+	unsigned int GoalData_GoalLocation_x;
+	unsigned int GoalData_GoalLocation_y;
+	unsigned int GoalData_GoalLocation_z;
+	unsigned int GoalData_fFlankDistance;
 	char pad18c[0x4];
-	unsigned __int64 u190;
-	unsigned __int64 u198;
+	unsigned __int64 SearchData_pSearch;
+	unsigned __int64 SearchData_pRequest;
 	unsigned __int64 u1a0;
 };
 
@@ -971,16 +971,16 @@ void CombatPathingRequest_CopyTo();
 void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFlankDistant(Object* apThis, Arg1* apRequest)
 {
 	CombatPathingRequest_CopyTo();
-	apRequest->u168 = apThis->GoalData_pSearch;
-	apRequest->u170 = apThis->GoalData_StartLocation_x;
-	apRequest->u174 = apThis->GoalData_StartLocation_y;
-	apRequest->u178 = apThis->GoalData_StartLocation_z;
-	apRequest->u17c = apThis->GoalData_GoalLocation_x;
-	apRequest->u180 = apThis->GoalData_GoalLocation_y;
-	apRequest->u184 = apThis->GoalData_GoalLocation_z;
-	apRequest->u188 = apThis->GoalData_fFlankDistance;
-	apRequest->u190 = apThis->SearchData_pSearch;
-	apRequest->u198 = apThis->SearchData_pRequest;
+	apRequest->GoalData_pSearch = apThis->GoalData_pSearch;
+	apRequest->GoalData_StartLocation_x = apThis->GoalData_StartLocation_x;
+	apRequest->GoalData_StartLocation_y = apThis->GoalData_StartLocation_y;
+	apRequest->GoalData_StartLocation_z = apThis->GoalData_StartLocation_z;
+	apRequest->GoalData_GoalLocation_x = apThis->GoalData_GoalLocation_x;
+	apRequest->GoalData_GoalLocation_y = apThis->GoalData_GoalLocation_y;
+	apRequest->GoalData_GoalLocation_z = apThis->GoalData_GoalLocation_z;
+	apRequest->GoalData_fFlankDistance = apThis->GoalData_fFlankDistance;
+	apRequest->SearchData_pSearch = apThis->SearchData_pSearch;
+	apRequest->SearchData_pRequest = apThis->SearchData_pRequest;
 	unsigned __int64 u1a02 = apThis->u1a0;
 	apRequest->u1a0 = u1a02;
 }
@@ -2426,7 +2426,7 @@ struct CombatBehaviorThread
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float
 {
     uint8_t pad0[0x28];
-    float m28; // +0x28
+    float Data1; // +0x28
 };
 
 void* CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, int);
@@ -2441,7 +2441,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_Enter(CombatB
     apThread->Stack_uiSize = value;
     if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->m28, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->Data1, 3.402823466e+38f, 0);
     }
     CombatBehaviorMovementIdle_Enter((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)apThread->uiStackPosition));
 }
@@ -7160,13 +7160,13 @@ uint64_t CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, 4, 4);
-    return CombatPathingSearchPolicyStandard_LoadGame(self + 0x30, apLoadGameBuffer);
+    CombatPathingSearchPolicyStandard_LoadGame(self + 0x30, apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant
 
@@ -8991,13 +8991,13 @@ uint64_t CombatPathingRequest_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathingRequest_LoadGame();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x170, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x17c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x188, 4, 4);
-    return CombatPathingSearchPolicyStandard_LoadGame(self + 0x190, apLoadGameBuffer);
+    CombatPathingSearchPolicyStandard_LoadGame(self + 0x190, apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant
 
@@ -9095,7 +9095,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextFlankin
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement, 1, 0);
         if (witness == 1) {
@@ -11772,9 +11772,9 @@ namespace ns_CombatPathT_SetupDestination_CombatBehaviorFlankingMovement {
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatBehaviorFlankingMovement(char* rcx)
+void CombatPathT_SetupDestination_CombatBehaviorFlankingMovement(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatBehaviorFlankingMovement
 
@@ -11784,9 +11784,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_Co
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -11796,9 +11796,9 @@ namespace ns_CombatPathT_SetupDestination_CombatBehaviorFlankingMovement_2 {
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatBehaviorFlankingMovement_2(char* rcx)
+void CombatPathT_SetupDestination_CombatBehaviorFlankingMovement_2(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 280, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 280, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatBehaviorFlankingMovement_2
 
@@ -11808,9 +11808,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -11820,9 +11820,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -11831,9 +11831,9 @@ void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 224, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 224, rcx);
 }
 
 // @f4 0x141139880  game/ai/combat/CombatPath.h:269
@@ -11842,9 +11842,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -11854,9 +11854,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -11866,9 +11866,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 192, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 192, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -11878,9 +11878,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -11890,9 +11890,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -11902,9 +11902,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(char* rcx)
 {
-    return CombatPathDestinationLocation_SetupRequest(rcx + 136, rcx);
+    CombatPathDestinationLocation_SetupRequest(rcx + 136, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 

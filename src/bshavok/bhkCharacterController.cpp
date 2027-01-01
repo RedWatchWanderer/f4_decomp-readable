@@ -715,7 +715,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -738,7 +738,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -1228,7 +1228,7 @@ struct bhkCharacterController;
 struct bhkCharacterController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1467,7 +1467,7 @@ struct bhkCharacterController;
 struct bhkCharacterController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -1543,7 +1543,7 @@ struct Object4;
 struct bhkCharacterController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -2394,7 +2394,7 @@ struct bhkCharacterController;
 struct bhkCharacterController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -6637,8 +6637,7 @@ void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_DamageImpactData(entry, &entry->owner);
                 entry->data = 0;
@@ -6784,7 +6783,7 @@ void FindCharacterWorldObjFunctor_dtor(FindCharacterWorldObjFunctor* self) {
 // @f4 0x141da2060
 namespace ns_bhkCharacterControllerShapeManager_dtor {
 struct hkReferencedObject {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy();
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void deleteThisReferencedObject();
     union { volatile long refs; struct { unsigned short count; unsigned short flags; } parts; };
 };
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
@@ -6795,7 +6794,7 @@ inline void Release(hkReferencedObject* r) {
             old = r->refs;
             nv = (((old - 1) ^ old) & 0xFFFF) ^ old;
         } while (_InterlockedCompareExchange(&r->refs, nv, old) != old);
-        if ((unsigned short)nv == 0) r->Destroy();
+        if ((unsigned short)nv == 0) r->deleteThisReferencedObject();
     }
 }
 struct bhkCharacterControllerShapeManager {
@@ -9608,7 +9607,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -9622,7 +9621,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }

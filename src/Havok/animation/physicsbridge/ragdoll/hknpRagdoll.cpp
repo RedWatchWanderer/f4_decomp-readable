@@ -1064,7 +1064,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void destroy();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t refCount;
@@ -1092,7 +1092,7 @@ struct hkReferencedObject {
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
                 if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkReferencedObject*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
                     }
                     break;
                 }

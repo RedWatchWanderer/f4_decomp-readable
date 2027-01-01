@@ -418,7 +418,7 @@ void BSProceduralLightningTasklet::Process()
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    int uiknownref;
+    unsigned int uiknownref;
     uint8_t *v4;
     bool v5;
     uint8_t *v6;

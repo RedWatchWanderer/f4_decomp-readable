@@ -1794,7 +1794,7 @@ public:
     virtual void unresolved_vfunc_9();
     virtual void ReadBool(bool& abValue);           // slot 10 (+0x50)
     virtual void unresolved_vfunc_11();
-    virtual void ReadID(unsigned int& auiID);       // slot 12 (+0x60)
+    virtual void DoReadNumericID(unsigned int& auiID);       // slot 12 (+0x60)
 };
 
 // Reads a point's three coordinates.
@@ -1835,7 +1835,7 @@ struct AvoidActorInfo
 // src: PC_PDB_2019 0x142546aa0
 void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
 {
-    arStream.ReadID(iActorID);
+    arStream.DoReadNumericID(iActorID);
     ReadPoint(arStream, CurrentLocation);
     ReadPoint(arStream, AvoidNodeLocation);
     arStream.ReadFloat(fActorRadius);
@@ -2297,7 +2297,7 @@ __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bUseActorAvoidanceSC();                 // atexit destructor for the setting  // src: PDB 1.10.155
 
 
-__int64 init_bUseActorAvoidanceSC()
+void init_bUseActorAvoidanceSC()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -2308,7 +2308,7 @@ __int64 init_bUseActorAvoidanceSC()
 
     __int64 destructor = (__int64)&atexit_bUseActorAvoidanceSC;
     etMemContextS = savedGuard;
-    return atexit_atonexit(destructor);
+    atexit_atonexit(destructor);
 }
 }   // namespace ns_init_bUseActorAvoidanceSC
 

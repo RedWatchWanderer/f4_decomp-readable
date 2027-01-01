@@ -134,6 +134,7 @@
 #include "layout/TESRace.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -1433,7 +1434,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char MagicItem_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
+void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
@@ -1443,7 +1444,6 @@ uint64_t LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(MagicItem_RTTI_Type_Descriptor), 0);
     arData->pReanimateSpell = reinterpret_cast<MagicItem*>(callResult4);
-    return callResult4;
 }
 }   // namespace ns_LoadGame_ReanimateData
 
@@ -1490,7 +1490,7 @@ namespace ns_SaveGame_QueuedDialogType {
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
-uint64_t SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
+void SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData + 0x4, 4, 4, 0);
@@ -1499,7 +1499,7 @@ uint64_t SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value5, 0);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
-    return BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
 }
 }   // namespace ns_SaveGame_QueuedDialogType
 
@@ -2214,19 +2214,19 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
     StackObj58 tmp;
     void* result;
     void* result2;
-    unsigned char bisactor;
+    bool bisactor;
     if (apRef != 0)
     {
         if (apRef->IsActor() == 0)
         {
             goto L_38;
         }
-        bisactor = 1;
+        bisactor = true;
     }
     else
     {
         L_38: ;
-        bisactor = 0;
+        bisactor = false;
     }
     ((unsigned char*)arData)[(__int64)apArg4 + 588] = bisactor;
     int value3;
@@ -2240,7 +2240,7 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
         value3 = tmp.m0;
     }
     ((int*)arData)[(__int64)apArg4 + 141] = value3;
-    if (bisactor != 0)
+    if (bisactor)
     {
         result2 = OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
     }
@@ -2368,7 +2368,6 @@ void NonMorphFaceManagement_RequestInstanceHandle(__int64, int, __int64, __int64
 
 void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData, Actor* arActor)
 {
-    ;
     layout::TESRace* v1002;
     unsigned int uichannelCount;
     unsigned int v1004;
@@ -2376,7 +2375,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
     __int64 v1006;
     __int64 v1007;
     unsigned char t3;
-    ;
     if ((__int64)arData->NonMorphChannelsInstance.pInstanceData == (__int64)0) {
         v1002 = reinterpret_cast<layout::TESRace*>(arActor->pRace);
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
@@ -2387,7 +2385,7 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             if (t3 != (unsigned char)0) {
                 std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)((int)43);
             }
-            std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) goto LocalL;
+            std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
         if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
             v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
@@ -2396,7 +2394,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             return;
         }
     }
-    LocalL:;
     return;
 }
 }   // namespace ns_GetNonMorphFaceManagementHandleIfNecessary
@@ -2783,7 +2780,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
-    v2 = (*(char (**)(int64_t, uint64_t * *))(*(int64_t *)(arActorC + 0x48) + 0x20))(arActorC + 0x48,&spmanager);
+    v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -4780,7 +4777,7 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
     if (apOwner->IsInCombat() == 0 && cell == 0)
     {
         cell = apOwner->pParentCell;
-        unsigned char binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : 0;
+        bool binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : false;
         if ((binterior) != 0) {
                 uint16_t flags16 = *(uint16_t*)&cell->m40;
                 if (((uint8_t)(flags16 >> 9) & 1) != 0)
@@ -8504,8 +8501,7 @@ void BSTScatterTableBase_dtor_BGSKeyword_AITimeStamp(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp(entry, &entry->owner);
                 entry->data = 0;
@@ -9794,7 +9790,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSKeyword_AITimeStamp(ArrayAllocato
 namespace ns_BSTObjectArena_Begin_AnimationSpeedInformationTypes {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9810,13 +9806,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_AnimationSpeedInformationTypes(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_AnimationSpeedInformationTypes
@@ -11163,7 +11159,7 @@ void BSTObjectArena_RemoveHeadPage_AnimationSpeedInformationTypes(NodeQueue* que
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -11781,7 +11777,7 @@ void BSTArrayInternal_SwapItems_Swap_uint(Arg* apItem1, Arg* apItem2)
 namespace ns_BSTObjectArena_begin_AnimationSpeedInformationTypes {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -11797,13 +11793,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_AnimationSpeedInformationTypes(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_AnimationSpeedInformationTypes
@@ -11815,7 +11811,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIP
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -11824,7 +11820,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High
 
@@ -12183,10 +12179,9 @@ namespace ns_init_PlayerEyeSwapUV {
 extern void* PlayerEyeSwapUV;
 extern void* NiPoint2_ZERO;
 
-void* init_PlayerEyeSwapUV()
+void init_PlayerEyeSwapUV()
 {
     PlayerEyeSwapUV = NiPoint2_ZERO;
-    return NiPoint2_ZERO;
 }
 }   // namespace ns_init_PlayerEyeSwapUV
 
@@ -12211,9 +12206,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object eventProcessor is statically initialised with the `anonymous namespace'::RandomDialogueStoryEventProcessor vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::RandomDialogueStoryEventProcessor object.
-int RegisterExitDestructor_RandomDialogueStoryEventProcessor()
+void RegisterExitDestructor_RandomDialogueStoryEventProcessor()
 {
-    return atexit_atonexit(atexit_eventProcessor);
+    atexit_atonexit(atexit_eventProcessor);
 }
 }   // namespace ns_init_eventProcessor
 

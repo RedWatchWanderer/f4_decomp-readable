@@ -523,7 +523,7 @@ void* TESCustomPackageData_GetProcedureTree(TESCustomPackageData* node);
 // src: reasoned name (follows the link at +0x30 through its resolver to the last node, returns that node's value at +0x20)
 void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 {
-    void* retval = node->pProcedureTree;
+    IProcedureTreeItem* retval = node->pProcedureTree;
     if (node->pTemplateParent)
         return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->pTemplateParent));
     return retval;
@@ -532,6 +532,12 @@ void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 
 // @f4 0x140720550  shared/ai/PackageDataCustom.cpp:1060
 namespace ns_TESCustomPackageData_GetName {
+struct TESCustomPackageData
+{
+    char pad0[0x28];
+    void* spNameMap; // +0x28
+};
+
 extern "C" uint8_t BGSPackageDataList_GetUIDForData(void* self);
 extern "C" const char* BGSPackageDataNameMap_GetName(void* self, uint8_t index);
 
@@ -539,7 +545,7 @@ extern "C" const char* TESCustomPackageData_GetName(void* self)
 {
     uint8_t uid = BGSPackageDataList_GetUIDForData(reinterpret_cast<uint8_t*>(self) + 8);
     if (uid != 0xFF) {
-        void* table = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28);
+        void* table = ((TESCustomPackageData*)self)->spNameMap;
         if (table != nullptr) {
             return BGSPackageDataNameMap_GetName(table, uid);
         }
@@ -3010,11 +3016,10 @@ public:
     virtual uint64_t IsForceGreet() = 0;
 };
 
-uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
+void CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->IsForceGreet();
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
-    return callResult1;
 }
 
 // @f4 0x140722740  shared/ai/IProcedureTreeItem.h:94
@@ -3046,7 +3051,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pac
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3055,7 +3060,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom
 
@@ -3145,10 +3150,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom
 
@@ -3161,10 +3166,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_Packa
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom
 
@@ -3176,10 +3181,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_Pac
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom);
 }
 
 // @f4 0x142a62e40  shared/ai/BGSTypedItem.h:57
@@ -3191,10 +3196,10 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom()
+void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom
 
@@ -3207,10 +3212,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom(
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureFollowExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom
 
@@ -3223,10 +3228,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_PackageDataCustom
 
@@ -3239,10 +3244,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
+void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_PackageDataCustom
 
@@ -3255,10 +3260,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCus
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_PackageDataCustom
 
@@ -3271,10 +3276,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
+void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_PackageDataCustom
 
@@ -3287,10 +3292,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataC
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCustom
 
@@ -3302,10 +3307,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom
 InternedString* BSFixedString_ctor(InternedString* string);
 int atexit_atonexit(void (*cleanup)());
 
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom
 
@@ -3318,10 +3323,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageD
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_PackageDataCustom
 
@@ -3334,10 +3339,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
+void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_PackageDataCustom
 
@@ -3350,10 +3355,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCu
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCustom()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCustom()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCustom);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCustom);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_PackageDataCustom
 

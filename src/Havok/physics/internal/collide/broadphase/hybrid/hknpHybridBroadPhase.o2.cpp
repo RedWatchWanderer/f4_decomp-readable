@@ -127,16 +127,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkInplaceArray_char_1024_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_char_1024_hkContainerTempAllocator_dtor
 
@@ -819,7 +819,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -844,7 +844,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1224,7 +1224,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1256,7 +1256,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }

@@ -936,7 +936,7 @@ struct hkArrayUtilBase {};
 
 struct Entry
 {
-    __m128 unk00;
+    __m128 m_centerSpace;
     __m128 unk10;
 };
 
@@ -955,7 +955,7 @@ void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(hkAr
     Entry* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_centerSpace = t->m_centerSpace;
         slot->unk10 = t->unk10;
     }
 
@@ -1193,11 +1193,10 @@ struct hknpHybridAabbTree_NodeManager
 };
 
 
-int hknpHybridAabbTree_NodeManager_clear(hknpHybridAabbTree_NodeManager* apArg1)
+void hknpHybridAabbTree_NodeManager_clear(hknpHybridAabbTree_NodeManager* apArg1)
 {
     apArg1->m_nodes_m_size = 0;
     apArg1->m_freeList_m_size = 0;
-    return 0;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_clear
 
@@ -1881,7 +1880,7 @@ namespace ns_hkArray_pushBack_OptimizeStruct {
 
 struct Entry
 {
-    __m128 unk00;
+    __m128 m_centerSpace;
     __m128 unk10;
 };
 
@@ -1903,7 +1902,7 @@ void hkArray_pushBack_OptimizeStruct(hkArray_OptimizeStruct_unsigned_int_unsigne
     Entry* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_centerSpace = e->m_centerSpace;
         slot->unk10 = e->unk10;
     }
 

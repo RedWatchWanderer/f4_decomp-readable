@@ -159,7 +159,7 @@ struct IVirtualMachine
 	virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
 	virtual void DispatchStaticCall(); virtual void v2D(); virtual void v2E(); virtual void DispatchUnboundMethodCall();
 	virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-	virtual IObjectHandlePolicy* GetTarget();
+	virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 	virtual void v34(); virtual void v35(); virtual void v36(); virtual void GetSavePatcherInterface();
 	virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
 	virtual void TraceError(const CachedErrorMessage& a_message, unsigned int a_stack, int a_severity);
@@ -180,7 +180,7 @@ void IVirtualMachine::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsi
 {
 	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (pprofiler) {
-		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->GetHandleForObject(0xA3, apSelf));
+		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetObjectHandlePolicy()->GetHandleForObject(0xA3, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -1717,7 +1717,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1726,7 +1726,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAct
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings
 

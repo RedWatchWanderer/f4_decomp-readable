@@ -2661,8 +2661,8 @@ struct Context
 struct DICommand_ColorTransform
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -2721,8 +2721,8 @@ struct Context
 struct DICommand_Compare
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -2797,8 +2797,8 @@ struct Object5
 struct DICommand_CopyChannel
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
     uint8_t pad8[0x28];
     int SourceChannel; // +0x30
@@ -2871,8 +2871,8 @@ struct Context
 struct DICommand_CopyPixels
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -2931,8 +2931,8 @@ struct Context
 struct DICommand_CreateTexture
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -2998,8 +2998,8 @@ struct DICommandQueue
 struct DICommand_Draw
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3139,8 +3139,8 @@ struct Context
 struct DICommand_FloodFill
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3206,8 +3206,8 @@ struct DICommandQueue
 struct DICommand_GetColorBoundsRect
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3273,8 +3273,8 @@ struct Context
 struct DICommand_GetPixel32
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3340,8 +3340,8 @@ struct DICommandQueue
 struct DICommand_GetPixels
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3488,8 +3488,8 @@ struct DICommandQueue
 struct DICommand_HitTest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3696,8 +3696,8 @@ struct DICommandQueue
 struct DICommand_PaletteMap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3844,8 +3844,8 @@ struct DICommandQueue
 struct DICommand_PixelDissolve
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -3927,8 +3927,8 @@ struct Object5
 struct DICommand_Scroll
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
     uint8_t pad8[0x28];
     int X; // +0x30
@@ -4008,8 +4008,8 @@ struct DICommandQueue
 struct DICommand_SetPixel32
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -4082,8 +4082,8 @@ struct DICommandQueue
 struct DICommand_SetPixels
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -4149,8 +4149,8 @@ struct Context
 struct DICommand_Threshold
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void GetType();
+    virtual void GetCPUCaps();
     virtual unsigned int GetRenderCaps();
 };
 
@@ -6284,7 +6284,7 @@ struct DrawableImage
 {
     virtual void vf0();
     virtual void AddRef() throw();
-    virtual void vf2();
+    virtual void Release();
     virtual void vf3();
     virtual void vf4();
     virtual Object2* vf5(Object2*, Object4*, Object5*) throw();
@@ -9256,7 +9256,7 @@ struct Scaleform_Render_DICommandImpl
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -9861,7 +9861,7 @@ struct DICommand_GetColorBoundsRect
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -9897,7 +9897,7 @@ struct DICommand_GetPixel32
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -9933,7 +9933,7 @@ struct DICommand_GetPixels
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -9969,7 +9969,7 @@ struct DICommand_Histogram
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -10005,7 +10005,7 @@ struct DICommand_Noise
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -10055,7 +10055,7 @@ struct DICommand_PerlinNoise
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -10091,7 +10091,7 @@ struct DICommand_SetPixel32
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -10127,7 +10127,7 @@ struct DICommand_SetPixels
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -13048,7 +13048,7 @@ struct DrawableImage
     virtual void unk00();
     virtual void AddRef();
     virtual void Release();
-    virtual void unk18();
+    virtual void GetImageType();
     uint8_t unk20[0x48];
     DICommandQueue* pQueue;
     uint8_t unk58[0x58];
@@ -13180,7 +13180,7 @@ struct DrawableImageContext
     void* TreeRootKillList_Data_Size;
 };
 
-void* Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owner)
+void Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owner)
 {
     if (owner->pNext)
         Scaleform_Render_ContextImpl_Context_Capture(owner->pNext);
@@ -13188,7 +13188,7 @@ void* Scaleform_Render_DrawableImageContext_OnCapture(DrawableImageContext* owne
     if (owner->TreeRootKillList_Data_Size)
         Scaleform_Render_DICommandQueue_OnCapture(owner->TreeRootKillList_Data_Size);
 
-    return Scaleform_Render_DrawableImageContext_processTreeRootKillList(reinterpret_cast<char*>(owner) - 0x10);
+    Scaleform_Render_DrawableImageContext_processTreeRootKillList(reinterpret_cast<char*>(owner) - 0x10);
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_OnCapture
 

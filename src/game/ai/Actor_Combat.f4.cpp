@@ -4841,10 +4841,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b134410d9b3c3bc9223>(const lambda_f6564e63f8297b134410d9b3c3bc9223& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    const Stack* pstack = spStackData.ptr;
-    while (result == BSContainer::Continue && pstack) {
+    for (const Stack* pstack = spStackData.ptr; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack.ptr) {
         result = arFunctor(*pstack);
-        pstack = pstack->spNextStack.ptr;
     }
     return result;
 }

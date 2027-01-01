@@ -995,12 +995,10 @@ void hkgpMesh::collapseEdge(hkgpMeshBase::Edge edge, bool updatePlanes) {
     current = current.prev().twin();
   } while (current.m_triangle && current.encoded() != start.encoded());
   if (!current.m_triangle) {
-    current = start.twin().next();
-    while (current.m_triangle) {
+    for (current = start.twin().next(); current.m_triangle; current = current.twin().next()) {
       current.start() = vertex;
       if (updatePlanes)
         updatePlane(current.m_triangle);
-      current = current.twin().next();
     }
   }
   Edge opposite = edge.twin();
@@ -1704,13 +1702,11 @@ struct hkgpMesh {
 
 void hkgpMesh::copyPartIdToVerticesW()
 {
-    Triangle* node = m_triangles_m_used;
-    while (node != 0)
+    for (Triangle* node = m_triangles_m_used; node != 0; node = node->m_next)
     {
         node->targetA->value = node->m_partId | 0x3f000000;
         node->targetB->value = node->m_partId | 0x3f000000;
         node->targetC->value = node->m_partId | 0x3f000000;
-        node = node->m_next;
     }
 }
 }   // namespace ns_hkgpMesh_copyPartIdToVerticesW
@@ -9043,16 +9039,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_8_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_int_8_hkContainerHeapAllocator_dtor
 
@@ -17457,9 +17453,7 @@ struct Owner {
 #pragma pack(push, 1)
 struct EntryNode {
     char unknown_00[0x10];
-    void* field_10;
-    void* field_18;
-    void* field_20;
+    void* m_vertices[3]; // +0x10
     char unknown_28[0x1a];
     unsigned short field_42;
     unsigned short field_44;
@@ -17473,11 +17467,11 @@ void hkgpTriangulatorType_newTriangleNoRoot(Owner* self, void* a, void* b, void*
     EntryNode* node = hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh(self->m_mesh_m_triangles, a, b, c);
 
     if (node != 0) {
-        node->field_10 = a;
-        node->field_18 = b;
+        node->m_vertices[0] = a;
+        node->m_vertices[1] = b;
         node->field_42 = 0;
         node->field_44 = 0;
-        node->field_20 = c;
+        node->m_vertices[2] = c;
     }
 }
 }   // namespace ns_hkgpTriangulatorType_newTriangleNoRoot
@@ -18299,7 +18293,7 @@ struct PoolOwner {
 // src: reasoned name
 struct PoolEntry {
     void* data;                     // 0x00
-    uint32_t field08;               // 0x08
+    int m_tags_m_size;               // 0x08
     volatile int32_t sizeFlags;     // 0x0c
     uint8_t pad010[0x10];
     PoolOwner* volatile owner;      // 0x20
@@ -18326,7 +18320,7 @@ void hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase(PoolOwner**
         return;
 
     int32_t sizeFlags = object->sizeFlags;
-    object->field08 = 0;
+    object->m_tags_m_size = 0;
     if (sizeFlags >= 0)
         hkContainerHeapAllocator_s_alloc.vtable->releaseBlock(&hkContainerHeapAllocator_s_alloc, object->data,
                                            (uint32_t)(sizeFlags & 0x3fffffff) * 8);
@@ -19184,7 +19178,7 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object gIConvexOverlapImpl is statically initialised with the IConvexOverlapImpl vtable)
 // Registers the exit-time destructor of that IConvexOverlapImpl object.
-int RegisterExitDestructor_IConvexOverlapImpl()
+void RegisterExitDestructor_IConvexOverlapImpl()
 {
-    return atexit_atonexit(atexit_gIConvexOverlapImpl);
+    atexit_atonexit(atexit_gIConvexOverlapImpl);
 }

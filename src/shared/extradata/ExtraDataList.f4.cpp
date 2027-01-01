@@ -6795,7 +6795,7 @@ public:
 void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
     ExtraAction* action = static_cast<ExtraAction*>(GetExtraData(kAction));
     if (action) {
-        int newAction = action->eAction & ~aeType;
+        unsigned int newAction = action->eAction & ~aeType;
         if (newAction == 1 && !action->pActionRef) {
             BSAutoWriteLock guard(&ExtraRWLock);
             BSExtraData* extra = ExtraData.UnlinkExtra(action->cEtype);
@@ -6913,7 +6913,7 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(ExtraAction::EXTRATYPE));
     if (pExtra)
     {
-        int newAction = pExtra->eAction | aeType;
+        unsigned int newAction = pExtra->eAction | aeType;
         if (newAction == OBJECT_ACTION_USE_DEFAULT && !apRefIn)
         {
             BSAutoWriteLock locker(&ExtraRWLock);

@@ -426,6 +426,12 @@ float AiFormulas_ComputeTimeTillNextIdle(int aiEngergyLevel)
 
 // @f4 0x14065d800  shared/formulas/AiFormulas.cpp:1627
 namespace ns_AiFormulas_CalcBleedoutHealth {
+struct ActorValue
+{
+    char pad0[0xD8];
+    ActorValueInfo* pHEALTH; // +0xD8
+};
+
 struct TESActorBase {
     uint8_t unk00[0x70];
     uint32_t actorData_iActorBaseFlags;
@@ -458,7 +464,7 @@ float AiFormulas_CalcBleedoutHealth(ActorValueOwner* apActor, TESActorBase* apAc
         fmultiplier = apClass->data_fBleedoutDefault;
 
     void* data = BSTSingletonImplicit_ActorValue_QInstance(apActor);
-    float value = apActor->GetPermanentActorValue(*(void**)((uint8_t*)data + 0xd8));
+    float value = apActor->GetPermanentActorValue(((ActorValue*)data)->pHEALTH);
     return value * fmultiplier;
 }
 }   // namespace ns_AiFormulas_CalcBleedoutHealth
@@ -546,6 +552,14 @@ ActorValueInfo* AiFormulas_DetermineStimpakTarget(void* arTarget)
 }   // namespace ns_AiFormulas_DetermineStimpakTarget
 
 // @f4 0x14065dcc0  shared/formulas/AiFormulas.cpp:1795
+struct ActorValue
+{
+    char pad0[0xD8];
+    ActorValueInfo* pHEALTH; // +0xD8
+    char padE0[0xF0];
+    ActorValueInfo* pRADS; // +0x1D0
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c);
 extern "C" float powf_2(float base, float exp);
@@ -557,11 +571,11 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
 {
     void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
     void** vtbl = *reinterpret_cast<void***>(self);
-    float fbaseMaxHealth = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0xd8));
+    float fbaseMaxHealth = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(self, ((ActorValue*)mgr)->pHEALTH);
 
     mgr = BSTSingletonImplicit_ActorValue_QInstance();
     vtbl = *reinterpret_cast<void***>(self);
-    float v = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x1d0));
+    float v = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self, ((ActorValue*)mgr)->pRADS);
 
     float local = v;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_RADS_FOR_RAD_HEALTH_MAX, reinterpret_cast<uint8_t*>(self) - 0x58, &local);

@@ -3324,7 +3324,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pMessagesModesA()
+void init_pMessagesModesA()
 {
     InstallName(pMessagesModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pMessagesModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3347,7 +3347,7 @@ int init_pMessagesModesA()
     InstallName(pMessagesModesA_18_ModeString_pData, ContainerModeMode, S8_HUDModes, "ContainerMode", atexit_HUDMode_QContainerMode_ContainerModeMode);
     InstallName(pMessagesModesA_19_ModeString_pData, CharGen_InitMode, S6_HUDModes, "CharGen_Init", atexit_HUDMode_QCharGen_Init_CharGen_InitMode);
     InstallName(pMessagesModesA_20_ModeString_pData, CharGen_WalkingToVaultMode, S7_HUDModes, "CharGen_WalkingToVault", atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode);
-    return atexit_atonexit(atexit_pMessagesModesA);
+    atexit_atonexit(atexit_pMessagesModesA);
 }
 }   // namespace ns_init_pMessagesModesA
 
@@ -3451,7 +3451,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pPerkVaultBoyModesA()
+void init_pPerkVaultBoyModesA()
 {
     InstallName(pPerkVaultBoyModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pPerkVaultBoyModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3473,7 +3473,7 @@ int init_pPerkVaultBoyModesA()
     InstallName(pPerkVaultBoyModesA_17_ModeString_pData, PipboyMode, S24_HUDModes, "Pipboy", atexit_HUDMode_QPipboy_PipboyMode);
     InstallName(pPerkVaultBoyModesA_18_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pPerkVaultBoyModesA_19_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pPerkVaultBoyModesA);
+    atexit_atonexit(atexit_pPerkVaultBoyModesA);
 }
 }   // namespace ns_init_pPerkVaultBoyModesA
 
@@ -3691,7 +3691,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pQuestUpdateModesA()
+void init_pQuestUpdateModesA()
 {
     InstallName(pQuestUpdateModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pQuestUpdateModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -3713,7 +3713,7 @@ int init_pQuestUpdateModesA()
     InstallName(pQuestUpdateModesA_17_ModeString_pData, PipboyMode, S24_HUDModes, "Pipboy", atexit_HUDMode_QPipboy_PipboyMode);
     InstallName(pQuestUpdateModesA_18_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pQuestUpdateModesA_19_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pQuestUpdateModesA);
+    atexit_atonexit(atexit_pQuestUpdateModesA);
 }
 }   // namespace ns_init_pQuestUpdateModesA
 
@@ -3968,7 +3968,7 @@ BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* 
 int atexit_atonexit(void (*function)());
 void atexit_pSubtitlesModesA();
 
-int init_pSubtitlesModesA()
+void init_pSubtitlesModesA()
 {
     if (!(S3_HUDModes & 1))
     {
@@ -4075,7 +4075,7 @@ int init_pSubtitlesModesA()
         atexit_atonexit(atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     }
     BSFixedString_ctor_2(&pSubtitlesModesA[14], &FurnitureEnterExitMode);
-    return atexit_atonexit(atexit_pSubtitlesModesA);
+    atexit_atonexit(atexit_pSubtitlesModesA);
 }
 }   // namespace ns_init_pSubtitlesModesA
 
@@ -4183,7 +4183,7 @@ static inline void InstallName(BSFixedString& destination, BSFixedString& name,
     BSFixedString_ctor_2(&destination, &name);
 }
 
-int init_pTutorialTextModesA()
+void init_pTutorialTextModesA()
 {
     InstallName(pTutorialTextModesA, AllMode, S3_HUDModes, "All", atexit_HUDMode_QAll_AllMode);
     InstallName(pTutorialTextModesA_1_ModeString_pData, VATSMode, S31_HUDModes, "VATS", atexit_HUDMode_QVATS_VATSMode);
@@ -4206,7 +4206,7 @@ int init_pTutorialTextModesA()
     InstallName(pTutorialTextModesA_18_ModeString_pData, ScopeMenuMode, S26_HUDModes, "ScopeMenu", atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     InstallName(pTutorialTextModesA_19_ModeString_pData, FurnitureEnterExitMode, S12_HUDModes, "FurnitureEnterExit", atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     InstallName(pTutorialTextModesA_20_ModeString_pData, InsideMemoryMode, S15_HUDModes, "InsideMemory", atexit_HUDMode_QInsideMemory_InsideMemoryMode);
-    return atexit_atonexit(atexit_pTutorialTextModesA);
+    atexit_atonexit(atexit_pTutorialTextModesA);
 }
 }   // namespace ns_init_pTutorialTextModesA
 

@@ -256,7 +256,7 @@ struct CandidateList
 int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigned int start)
 {
     int best = 0;
-    int uihighestPriorityIndex = -1;
+    unsigned int uihighestPriorityIndex = 0xFFFFFFFF;
     for (unsigned int i = start + 1; i < list->uiChildCount; ++i)
     {
         Candidate* pchild = list->pChildArray[i];
@@ -264,7 +264,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
         if (uichildValue > (unsigned int)best)
         {
             best = (int)uichildValue;
-            uihighestPriorityIndex = (int)i;
+            uihighestPriorityIndex = i;
             if (uichildValue == 100)
                 break;
         }
@@ -1957,7 +1957,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1966,7 +1966,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl
 

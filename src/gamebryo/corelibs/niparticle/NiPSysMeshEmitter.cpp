@@ -114,7 +114,7 @@ namespace ns_NiPSysMeshEmitter_CopyMembers {
 uint64_t NiPSysEmitter_CopyMembers();
 uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
 
-uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
+void NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysEmitter_CopyMembers();
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0xc2);
@@ -126,7 +126,6 @@ uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
     const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0));
     _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), value8);
     *reinterpret_cast<uint8_t*>(pkDest + 0xa0) = 1;
-    return value6;
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers
 
@@ -145,6 +144,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -158,7 +163,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -215,9 +220,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 
@@ -242,7 +253,7 @@ public:
 
 __forceinline void WriteValue(NiStream* stream, const void* value) {
     NiBinaryStream* output = stream->m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(value, 4);
+    output->Write(value, 4);
 }
 
 struct NiPoint3A {
@@ -735,14 +746,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->Read(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -812,15 +829,21 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -833,15 +856,21 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
+	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 
@@ -1583,7 +1612,7 @@ template void BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAlloca
 // @f4 0x141c5bd80  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:73
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
-float ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
+void ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
     const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
@@ -1594,7 +1623,6 @@ float ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x4);
     const float callResult3 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value7));
     aPoint->z = callResult3;
-    return callResult3;
 }
 
 // @f4 0x141c5bdd0  gamebryo/corelibs/nimain/NiTCollection.h:42

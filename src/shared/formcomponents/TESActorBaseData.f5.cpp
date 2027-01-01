@@ -18,11 +18,11 @@ int atexit_atonexit(void (*fn)());
 
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
-int init_TESActorBaseData_fAlignGoodMinKarma() {
+void init_TESActorBaseData_fAlignGoodMinKarma() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&TESActorBaseData_fAlignGoodMinKarma);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_TESActorBaseData_fAlignGoodMinKarma);
+    atexit_atonexit(atexit_TESActorBaseData_fAlignGoodMinKarma);
 }

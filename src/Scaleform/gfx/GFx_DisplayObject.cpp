@@ -260,26 +260,15 @@ DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* objec
 namespace ns_Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor {
 struct IndirectTransformDataType
 {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
+    float OrigTransformMatrix_M[3][4]; // +0x0
 };
 
 IndirectTransformDataType* Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor(IndirectTransformDataType* matrix)
 {
     memset(matrix, 0, 0x30);
-    matrix->m00 = 1.0f;
-    matrix->m11 = 1.0f;
-    matrix->m22 = 1.0f;
+    matrix->OrigTransformMatrix_M[0][0] = 1.0f;
+    matrix->OrigTransformMatrix_M[1][1] = 1.0f;
+    matrix->OrigTransformMatrix_M[2][2] = 1.0f;
     return matrix;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IndirectTransformDataType_ctor
@@ -293,17 +282,7 @@ struct PerspectiveDataType
     float ProjectionCenter_x;
     float ProjectionCenter_y;
     uint64_t unk18;
-    float f20;
-    uint32_t pad24;
-    uint32_t pad28;
-    uint32_t pad2c;
-    uint32_t pad30;
-    float f34;
-    uint32_t pad38;
-    uint32_t pad3c;
-    uint32_t pad40;
-    uint32_t pad44;
-    float f48;
+    float ViewMatrix3D_M[3][4]; // +0x20
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
@@ -312,10 +291,10 @@ PerspectiveDataType* Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(Pe
 {
     transform->FieldOfView = 0;
     transform->FocalLength = 0;
-    memset(&transform->f20, 0, 0x30);
-    transform->f20 = 1.0f;
-    transform->f34 = 1.0f;
-    transform->f48 = 1.0f;
+    memset(&transform->ViewMatrix3D_M[0][0], 0, 0x30);
+    transform->ViewMatrix3D_M[0][0] = 1.0f;
+    transform->ViewMatrix3D_M[1][1] = 1.0f;
+    transform->ViewMatrix3D_M[2][2] = 1.0f;
     float x = (float)Scaleform_GFx_NumberUtil_NaN();
     transform->ProjectionCenter_x = x;
     float y = (float)Scaleform_GFx_NumberUtil_NaN();
@@ -1849,13 +1828,11 @@ public:
 Render::BlendMode DisplayObjectBase::GetActiveBlendMode() const
 {
     Render::BlendMode mode = Render::Blend_None;
-    const DisplayObjectBase* pobj = this;
-    while (pobj)
+    for (const DisplayObjectBase* pobj = this; pobj; pobj = pobj->pParent)
     {
         mode = pobj->GetBlendMode();
         if (mode > Render::Blend_Layer)
             return mode;
-        pobj = pobj->pParent;
     }
     return mode;
 }
@@ -2278,8 +2255,7 @@ extern "C" Log* Scaleform_GFx_MovieImpl_GetCachedLog(const MovieImpl* movie);
 // src: PC_PDB_2019 0x1421e5dc0
 Log* DisplayObjectBase::GetLog() const
 {
-    const DisplayObjectBase* obj = this;
-    while (obj)
+    for (const DisplayObjectBase* obj = this; obj; obj = obj->pParentChar)
     {
         uint16_t flags = obj->Flags;
         uint8_t flag = static_cast<uint8_t>(flags >> 7);
@@ -2289,7 +2265,6 @@ Log* DisplayObjectBase::GetLog() const
             MovieImpl* movie = root->pMovieImpl;
             return Scaleform_GFx_MovieImpl_GetCachedLog(movie);
         }
-        obj = obj->pParentChar;
     }
     return Scaleform_GFx_MovieImpl_GetCachedLog(0);
 }

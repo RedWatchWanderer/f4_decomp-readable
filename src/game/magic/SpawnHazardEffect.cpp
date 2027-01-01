@@ -762,7 +762,7 @@ public:
 struct Result1
 {
 	char pad00[0x78];
-	unsigned __int64 u78;
+	unsigned __int64 data_pAssociatedForm;
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
@@ -775,7 +775,7 @@ void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 	unsigned __int64 r0 = apThis->pTarget->GetTargetStatsObject();
 	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
-	if (effectSetting->u78)
+	if (effectSetting->data_pAssociatedForm)
 	{
 	if (v0)
 	{
@@ -822,10 +822,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect()
 extern float fHk2BSScaleSC_SpawnHazardEffect;
 extern float fBS2HkScaleSC_SpawnHazardEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
+void init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
 {
     fBS2HkScaleSC_SpawnHazardEffect = 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
-    return 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
 }
 
 // @f4 0x142aa3c80  bspathfinding/MovementDefines.h:247

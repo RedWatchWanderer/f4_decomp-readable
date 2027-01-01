@@ -182,7 +182,7 @@ uint64_t HUDComponentBase_EnableWidgetDisplay(uint64_t);
 
 extern uint32_t uLocationTextDisplayTime_uValue_str;
 
-uint32_t FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLocationText)
+void FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLocationText)
 {
     BSFixedString_operator_shl((reinterpret_cast<uint64_t>(&self->MostRecentLocationText)));
     BSGFxDisplayObject_SetText(reinterpret_cast<uint64_t>(self), apLocationText);
@@ -192,7 +192,6 @@ uint32_t FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t ap
     const float value6 = 0.001f;
     self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
-    return value4;
 }
 
 // @f4 0x140b34ab0  game/interface/menus/HUDFlashObjects.cpp:130
@@ -1785,14 +1784,14 @@ struct VirtualTable
     void* unk18;
     void* unk20;
     int32_t unk28;
-    void* unk30;
+    void* rTypedOwner;
 };
 
 void BSTFunction_FlashHitIndicator_CallFlashFunction(void* self)
 {
     VirtualTable* vtable = static_cast<VirtualTable*>(self);
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+    func(static_cast<char*>(vtable->rTypedOwner) + vtable->unk28);
 }
 
 // @f4 0x140b37030  bscore/BSTArray.inl:1188

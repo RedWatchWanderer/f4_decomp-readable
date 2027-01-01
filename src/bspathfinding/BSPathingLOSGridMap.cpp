@@ -1996,8 +1996,7 @@ void BSTScatterTableBase_dtor_BSPathingLOSGrid(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid(entry, &entry->owner);
                 entry->data = 0;
@@ -2584,13 +2583,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSPathingLOSGridCell(BSPathingStreamR
     void** vtbl = self->vtable;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &isize);
     BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = arRetVal->pBuffer;
-            BSPathingStream_Trait_BSPathingLOSGridCell_Read(self, &data[i]);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = arRetVal->pBuffer;
+        BSPathingStream_Trait_BSPathingLOSGridCell_Read(self, &data[i]);
     }
     return true;
 }

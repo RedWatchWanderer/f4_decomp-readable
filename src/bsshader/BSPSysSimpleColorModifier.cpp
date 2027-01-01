@@ -45,24 +45,24 @@ struct BSPSysSimpleColorModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
-	unsigned int u74;
+	unsigned int kColor1_r;
+	unsigned int kColor1_g;
+	unsigned int kColor1_b;
+	unsigned int kColor1_a;
+	unsigned int kColor2_r;
+	unsigned int kColor2_g;
+	unsigned int kColor2_b;
+	unsigned int kColor2_a;
+	unsigned int kColor3_r;
+	unsigned int kColor3_g;
+	unsigned int kColor3_b;
+	unsigned int kColor3_a;
+	unsigned int fFadeInPct;
+	unsigned int fFadeOutPct;
+	unsigned int fColor1EndPct;
+	unsigned int fColor2StartPct;
+	unsigned int fColor2EndPct;
+	unsigned int fColor3StartPct;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -70,25 +70,25 @@ void NiPSysModifier_CopyMembers();
 void BSPSysSimpleColorModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
-	pkDest->u50 = u50;
-	pkDest->u54 = u54;
-	pkDest->u58 = u58;
-	pkDest->u5c = u5c;
-	pkDest->u60 = u60;
-	pkDest->u64 = u64;
-	pkDest->u68 = u68;
-	pkDest->u6c = u6c;
-	pkDest->u70 = u70;
+	pkDest->kColor1_r = u30;
+	pkDest->kColor1_g = u34;
+	pkDest->kColor1_b = u38;
+	pkDest->kColor1_a = u3c;
+	pkDest->kColor2_r = u40;
+	pkDest->kColor2_g = u44;
+	pkDest->kColor2_b = u48;
+	pkDest->kColor2_a = u4c;
+	pkDest->kColor3_r = u50;
+	pkDest->kColor3_g = u54;
+	pkDest->kColor3_b = u58;
+	pkDest->kColor3_a = u5c;
+	pkDest->fFadeInPct = u60;
+	pkDest->fFadeOutPct = u64;
+	pkDest->fColor1EndPct = u68;
+	pkDest->fColor2StartPct = u6c;
+	pkDest->fColor2EndPct = u70;
 	unsigned int u742 = fColor3StartPct;
-	pkDest->u74 = u742;
+	pkDest->fColor3StartPct = u742;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers
 
@@ -106,6 +106,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -133,7 +139,7 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 inline void StreamRead(NiStream* stream, float* value)
 {
     NiBinaryStream* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
+    s->Read(value, 4);
 }
 
 void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& kStream)

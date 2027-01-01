@@ -311,7 +311,7 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
         switch (chunkid) {
         case 0x4A424F51u:
             if (reader->m_actualChunkSize == 4) {
-                uint32_t itemp = 0;
+                int itemp = 0;
                 TESFile_GetChunkData_uint(reader, &itemp, 4);
                 target->usIndex = (uint16_t)itemp;
             } else {
@@ -397,23 +397,18 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
 {
     if (apThis->pTargetsA != 0)
     {
-        unsigned int i = 0;
-        if (i < apThis->uiNumTargets)
+        for (unsigned int i = 0; i < apThis->uiNumTargets; ++i)
         {
-            do
+            void* target = (apThis->pTargetsA)[i];
+            if (target != 0)
             {
-                void* target = (apThis->pTargetsA)[i];
-                if (target != 0)
+                TESQuestTarget_dtor(target);
+                if (MemoryManager_Instance_uiinitFence != 2)
                 {
-                    TESQuestTarget_dtor(target);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                    {
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, 0);
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                ++i;
-            } while (i < apThis->uiNumTargets);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, 0);
+            }
         }
         void* targets = apThis->pTargetsA;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1767,7 +1762,7 @@ template unsigned int BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>::AddUnini
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -1783,13 +1778,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin
@@ -2006,7 +2001,7 @@ void BSTObjectArena_RemoveHeadPage_BGSQuestObjective(NodeQueue* queue, bool abFr
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -2037,7 +2032,7 @@ template void BSTEventSource<ObjectiveState::Event>::UnregisterSink(BSTEventSink
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2053,13 +2048,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin

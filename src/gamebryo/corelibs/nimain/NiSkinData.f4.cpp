@@ -88,7 +88,7 @@ void NiSkinData::LoadBinary(NiStream& stream)
     NiTransform_LoadBinary(&m_kRootParentToSkin, stream);
     stream.m_pkIstr->Read(m_uiBones);
     m_pkBoneData = new BoneData[m_uiBones];
-    bool bBoneVertData;
+    unsigned char bBoneVertData;
     stream.m_pkIstr->Read(bBoneVertData);
 
     if (stream.m_uiNifFileUserDefinedVersion < 11 && !stream.m_uiLastError && m_uiBones &&

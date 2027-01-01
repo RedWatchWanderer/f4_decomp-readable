@@ -229,11 +229,11 @@ BGSBtoDB_DBTraits_ArgsType* BGSBtoDB_DBTraits_ArgsType_operator_assign(BGSBtoDB_
 // @f4 0x1407a6fd0  shared/distantterrain/BGSDistantObjectBlock.cpp:564
 uint64_t BSTextureDB_WaitFor(uint64_t, uint8_t);
 
-uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
+void BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 {
     BSTextureDB_WaitFor((self + 16), 1);
     BSTextureDB_WaitFor(self + 0x18, 1);
-    return BSTextureDB_WaitFor(self + 0x20, 1);
+    BSTextureDB_WaitFor(self + 0x20, 1);
 }
 
 // @f4 0x1407a7210  shared/distantterrain/BGSDistantObjectBlock.cpp:611
@@ -1009,7 +1009,7 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self,
                 void* r = reinterpret_cast<NiObject*>(obj)->IsNode();
                 void* r2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x128);
                 void* r3 = *reinterpret_cast<void**>(r2);
-                void* pmesh = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
+                BSSubIndexTriShape* pmesh = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
                 if (pmesh != nullptr) {
                     BSShaderProperty* prop = static_cast<BSShaderProperty*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pmesh) + 0x138));
                     prop->fLODFade = afFade;
@@ -4651,7 +4651,7 @@ struct BSSubIndexTriShape
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void vf4();
+    virtual void IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -5113,7 +5113,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_BGSDistantObjectBlock(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -5232,7 +5232,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantObjectBlock(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3ff) == 0) {
             Sleep(0);
@@ -5241,7 +5241,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
         }
     }
     QueueA[i & 0x3ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -5259,7 +5259,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 // @f4 0x1407abdf0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -5275,13 +5275,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BGSDistantObjectBlock(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -6268,14 +6268,14 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantObjectBlock() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0x3ff];
             QueueA[i & 0x3ff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0x3ff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -7780,7 +7780,7 @@ struct BSResource_EntryDB_BGSBtoDB_DBTraits
 
 int BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(BSResource_EntryDB_BGSBtoDB_DBTraits* owner, BSResource_RHandleType* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = BSResource::EC_NOT_EXIST;
+    BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->pEntry;
     if (pentry)
     {

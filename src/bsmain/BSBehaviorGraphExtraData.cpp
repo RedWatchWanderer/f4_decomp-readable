@@ -106,16 +106,22 @@ public:
     virtual void     GetPosition();
     virtual void     GetBufferInfo();
     virtual void     DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t bytes); // slot 6
+    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes); // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Writes one value and advances the stream's position.
 template <class T>
 inline void SaveBinary(NiBinaryStream* stream, const T& value)
 {
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&value, sizeof(T));
+    stream->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiStream: the output stream at 0x3A0)

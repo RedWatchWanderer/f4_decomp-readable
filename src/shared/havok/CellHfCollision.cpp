@@ -757,7 +757,7 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
         if (slot) {
             *slot = obj;
             if (obj)
-                _InterlockedIncrement((long*)((char*)obj + 8));
+                _InterlockedIncrement(&((bhkNPCollisionObject*)obj)->m_uiRefCount);
         }
     }
     return iindex;
@@ -1895,7 +1895,7 @@ public:
     virtual void m_unk00();
     virtual void m_unk08();
     virtual void m_unk10();
-    virtual void DeleteThis();  // +0x18
+    virtual void deleteThisReferencedObject();  // +0x18
 
     union RefCount
     {
@@ -1966,7 +1966,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor(hkArray* self)
                                                static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         element->m_constraint = 0;
@@ -2338,16 +2338,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hknpMinMaxQuadTree_MinMaxLevel_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_dtor
 
@@ -3317,7 +3317,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3339,7 +3339,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3680,7 +3680,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3702,7 +3702,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3782,16 +3782,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate
 

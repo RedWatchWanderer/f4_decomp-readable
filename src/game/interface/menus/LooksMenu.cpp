@@ -3468,7 +3468,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3477,7 +3477,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu
 
@@ -3760,10 +3760,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_LooksMenu()
+void init_BSScript_Constants_sBaseObjectNameC_LooksMenu()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_LooksMenu, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_LooksMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_LooksMenu
 
@@ -3800,10 +3800,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_LooksMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_LooksMenu()
+void init_BSScript_Constants_sSelfVarNameC_LooksMenu()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_LooksMenu, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_LooksMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_LooksMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_LooksMenu
 
@@ -3816,10 +3816,10 @@ void atexit_BSScript_Constants_sStateVarNameC_LooksMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_LooksMenu()
+void init_BSScript_Constants_sStateVarNameC_LooksMenu()
 {
     BSFixedString_ctor_char(&sStateVarNameC_LooksMenu, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_LooksMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_LooksMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_LooksMenu
 

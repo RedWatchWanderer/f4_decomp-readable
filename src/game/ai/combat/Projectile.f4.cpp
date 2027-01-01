@@ -4904,7 +4904,7 @@ struct hkReferencedObject {
     virtual void Delete(unsigned);
     virtual void slot1();
     virtual void getClassType();
-    virtual void Release() throw();
+    virtual void deleteThisReferencedObject() throw();
     union {
         long m_memSizeAndRefCount;
         struct {
@@ -4920,7 +4920,7 @@ struct hkReferencedObject {
                 next = (old & 0xffff0000) | ((old - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, old) != old);
             if ((unsigned short)next == 0)
-                Release();
+                deleteThisReferencedObject();
         }
     }
 };

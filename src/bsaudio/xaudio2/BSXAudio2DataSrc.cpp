@@ -190,7 +190,7 @@ struct BSXAudio2DataSrc
 extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
 {
     unsigned short t = self->type;
-    int uiloopEnd = 0;
+    unsigned int uiloopEnd = 0;
     switch (t)
     {
     case 1:
@@ -199,7 +199,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         if ((low & 1) != 0)
             uiloopEnd = self->RiffData_uiPCMLoopEnd;
         else
-            uiloopEnd = (int)BSXAudio2DataSrc_GetTotalSamples(self);
+            uiloopEnd = BSXAudio2DataSrc_GetTotalSamples(self);
         break;
     }
     case 0x166:
@@ -228,10 +228,10 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
             result = (unsigned int)self->f38;
             break;
         }
-        if ((unsigned int)uiloopEnd != result)
+        if (uiloopEnd != result)
         {
             float f = (float)(unsigned __int64)(unsigned int)self->f24;
-            float t = (float)(unsigned __int64)(unsigned int)uiloopEnd;
+            float t = (float)(unsigned __int64)uiloopEnd;
             float k = 1000.0f / f;
             result = (unsigned int)(k * t) + 1;
         }
@@ -2232,7 +2232,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -2276,7 +2276,6 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c
 
@@ -2788,8 +2787,7 @@ void BSTScatterTableBase_dtor_BSXAudio2DataSrc(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc(entry, &entry->owner);
                 entry->data = 0;
@@ -4144,10 +4142,10 @@ void atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
+void init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 {
     BSTArrayBase_ctor(&BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_iSize);
-    return atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
+    atexit_atonexit(atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA);
 }
 }   // namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
@@ -4221,10 +4219,10 @@ void atexit_PacketPool();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_PacketPool()
+void init_PacketPool()
 {
     BSTArrayBase_ctor(&PacketPool_iSize);
-    return atexit_atonexit(atexit_PacketPool);
+    atexit_atonexit(atexit_PacketPool);
 }
 }   // namespace ns_init_PacketPool
 

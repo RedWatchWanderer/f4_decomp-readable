@@ -4017,7 +4017,7 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4101,8 +4101,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnima
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder
 
@@ -4111,8 +4111,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGrap
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder
 

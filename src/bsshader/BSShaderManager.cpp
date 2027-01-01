@@ -1273,10 +1273,10 @@ extern char BSShaderManager_IMap[];
 void* BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(void* object, void** value);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap with the address of the global at 0x1438c50c8.
-void* BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
+void BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
 {
     void* addToInstanceMap = BSShaderManager_IMap;
-    return BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(apSceneRoot, &addToInstanceMap);
+    BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(apSceneRoot, &addToInstanceMap);
 }
 }   // namespace ns_BSShaderManager_AddToMapForInstancing
 
@@ -1661,17 +1661,13 @@ void BSTScatterTableBase_KillTable_BSReloadShaderI(BSTScatterTableBase* containe
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1767,16 +1763,12 @@ void BSTScatterTableBase_KillTable_lambda_76939555(BSTScatterTableBase* map, Ent
 {
     BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->Key, entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->Key, entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -2238,8 +2230,7 @@ void BSTScatterTableBase_dtor_BSReloadShaderI(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2294,8 +2285,7 @@ void BSTScatterTableBase_dtor_uint64_BSGeometry(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_BSGeometry(entry, &entry->owner);
                 entry->data = 0;
@@ -3455,12 +3445,11 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHea
 namespace ns_BSEffectShaderProperty_SetExternalEmitColor {
 uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
 
-uint64_t BSEffectShaderProperty_SetExternalEmitColor(BSEffectShaderProperty* self, uint64_t apColor)
+void BSEffectShaderProperty_SetExternalEmitColor(BSEffectShaderProperty* self, uint64_t apColor)
 {
     self->pExternalEmitColor = reinterpret_cast<const NiColor*>(apColor);
-    const uint64_t callResult1 = BSShaderProperty_SetFlag(reinterpret_cast<uint64_t>(self), 0x3e, apColor == 0);
+    BSShaderProperty_SetFlag(reinterpret_cast<uint64_t>(self), 0x3e, apColor == 0);
     self->iLastRenderPassState = 0x7fffffff;
-    return callResult1;
 }
 }   // namespace ns_BSEffectShaderProperty_SetExternalEmitColor
 
@@ -3577,10 +3566,10 @@ void atexit_BSShaderManager_St();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSShaderManager_St()
+void init_BSShaderManager_St()
 {
     BSShaderManager_State_ctor(&BSShaderManager_St);
-    return atexit_atonexit(atexit_BSShaderManager_St);
+    atexit_atonexit(atexit_BSShaderManager_St);
 }
 }   // namespace ns_init_BSShaderManager_St
 
@@ -3595,13 +3584,12 @@ extern int BSShaderManager_fpInterfaceTint_g;
 extern int BSShaderManager_fpInterfaceTint_b;
 extern int BSShaderManager_fpInterfaceTint_a;
 
-int init_BSShaderManager_fpInterfaceTint()
+void init_BSShaderManager_fpInterfaceTint()
 {
     BSShaderManager_fpInterfaceTint = NiColorA_BLACK;
     BSShaderManager_fpInterfaceTint_g = NiColorA_BLACK_g;
     BSShaderManager_fpInterfaceTint_b = NiColorA_BLACK_b;
     BSShaderManager_fpInterfaceTint_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 }   // namespace ns_init_BSShaderManager_fpInterfaceTint
 
@@ -3614,12 +3602,11 @@ extern int BSShaderManager_kBackgroundColor;
 extern int BSShaderManager_kBackgroundColor_g;
 extern int BSShaderManager_kBackgroundColor_b;
 
-int init_BSShaderManager_kBackgroundColor()
+void init_BSShaderManager_kBackgroundColor()
 {
     BSShaderManager_kBackgroundColor = NiColor_BLACK;
     BSShaderManager_kBackgroundColor_g = NiColor_BLACK_g;
     BSShaderManager_kBackgroundColor_b = NiColor_BLACK_b;
-    return NiColor_BLACK_b;
 }
 }   // namespace ns_init_BSShaderManager_kBackgroundColor
 

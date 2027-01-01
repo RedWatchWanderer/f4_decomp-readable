@@ -173,16 +173,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkaNpRagdollPenetrationDetector(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_dtor_BonePenetrationStatus
 
@@ -318,8 +318,8 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatu
 struct Object
 {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_penetrationPoint;
+    __m128 m_penetrationNormal;
 };
 
 struct EntryArray
@@ -340,8 +340,8 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
-        slot->unk20 = entry->unk20;
+        slot->m_penetrationPoint = entry->m_penetrationPoint;
+        slot->m_penetrationNormal = entry->m_penetrationNormal;
     }
 
     array->m_size++;

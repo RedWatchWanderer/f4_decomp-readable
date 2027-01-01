@@ -2763,7 +2763,7 @@ namespace TESAudio {
 namespace DuckingMgmt {
 class InstancedIni {
 public:
-    virtual void Unknown00(const Setting& arSetting) = 0;  // the only slot; pure in this class
+    virtual void UpdateCachedVal(const Setting& arSetting) = 0;  // the only slot; pure in this class
 
     static void HandleINIChange(const Setting& arSetting);
 };
@@ -2779,7 +2779,7 @@ void TESAudio::DuckingMgmt::InstancedIni::HandleINIChange(const Setting& arSetti
     BSAutoLock<BSSpinLock> kAutoLock(TESAudio_DuckingMgmt_InstancedIni_IILookupLock);
     InstancedIni* pIni = 0;
     if (TESAudio_DuckingMgmt_InstancedIni_IILookupMap.GetValue(&arSetting, pIni) && pIni)
-        pIni->Unknown00(arSetting);
+        pIni->UpdateCachedVal(arSetting);
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_HandleINIChange
 
@@ -3072,7 +3072,7 @@ namespace TESAudio {
 namespace DuckingMgmt {
 class InstancedIni {
 public:
-    virtual void Unknown00(const Setting& arSetting) = 0;
+    virtual void UpdateCachedVal(const Setting& arSetting) = 0;
 
 protected:
     static void RegisterII(const Setting* apINI, InstancedIni* apInstance);

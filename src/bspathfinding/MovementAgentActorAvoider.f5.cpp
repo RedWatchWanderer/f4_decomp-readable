@@ -26,14 +26,14 @@ void DestroyINISetting_fAvoidanceTimeDelta_Pathfinding();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fAvoidanceTimeDeltaSC()
+void init_fAvoidanceTimeDeltaSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fAvoidanceTimeDeltaSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fAvoidanceTimeDelta_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fAvoidanceTimeDelta_Pathfinding);
 }
 }   // namespace ns_init_fAvoidanceTimeDeltaSC
 
@@ -56,14 +56,14 @@ void DestroyINISetting_fMaxAvoidanceRadius_Pathfinding();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxAvoidanceRadiusSC()
+void init_fMaxAvoidanceRadiusSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxAvoidanceRadiusSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxAvoidanceRadius_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fMaxAvoidanceRadius_Pathfinding);
 }
 }   // namespace ns_init_fMaxAvoidanceRadiusSC
 
@@ -86,14 +86,14 @@ void atexit_fMaxDistanceMovedSC();
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxDistanceMovedSC()
+void init_fMaxDistanceMovedSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxDistanceMovedSC);
 	etMemContextS = saved;
-	return atexit_atonexit(atexit_fMaxDistanceMovedSC);
+	atexit_atonexit(atexit_fMaxDistanceMovedSC);
 }
 }   // namespace ns_init_fMaxDistanceMovedSC
 
@@ -194,13 +194,13 @@ void atexit_fMinDistanceMovedSC();
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMinDistanceMovedSC()
+void init_fMinDistanceMovedSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMinDistanceMovedSC);
 	etMemContextS = saved;
-	return atexit_atonexit(atexit_fMinDistanceMovedSC);
+	atexit_atonexit(atexit_fMinDistanceMovedSC);
 }
 }   // namespace ns_init_fMinDistanceMovedSC

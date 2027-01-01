@@ -400,7 +400,7 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     GetOrientedBoxCorners(*this, kboxpoints);
 
     bool visible = true;
-    unsigned int iplaneActiveFlag = 1;
+    int iplaneActiveFlag = 1;
     int jstride = 1;
     int jstart = 0;
     uint32_t depthBits;

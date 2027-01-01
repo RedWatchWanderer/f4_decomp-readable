@@ -1653,7 +1653,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
                             TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                             ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iFade = 1;
+    int iFade = 1;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                          apScriptLocals, &iFade))
         return false;
@@ -2100,7 +2100,7 @@ public:
     virtual void VirtualSlot094();
     virtual void VirtualSlot095();
     virtual void VirtualSlot096();
-    virtual void VirtualSlot097(bool abForce);
+    virtual void StopCurrentDialogue(bool abForce);
     virtual void VirtualSlot098();
     virtual void VirtualSlot099();
     virtual void VirtualSlot100();
@@ -2195,7 +2195,7 @@ public:
     virtual void VirtualSlot189();
     virtual void VirtualSlot190();
     virtual void VirtualSlot191();
-    virtual bool VirtualSlot192(bool abCheck);
+    virtual bool IsDead(bool abCheck);
     uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
     void TESObjectREFR_SetSayToTopic(TESTopic* apTopic);
     void SetSayToTopic(TESTopic* apTopic) { TESObjectREFR_SetSayToTopic(apTopic); }
@@ -2294,8 +2294,8 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 
     if (ptopic) {
         if (pactor && ptarget) {
-            pactor->VirtualSlot097(false);
-            if (pactor->pCurrentProcess && !pactor->VirtualSlot192(true) && ptarget->pCurrentProcess) {
+            pactor->StopCurrentDialogue(false);
+            if (pactor->pCurrentProcess && !pactor->IsDead(true) && ptarget->pCurrentProcess) {
                 pactor->pCurrentProcess->ClearLipAnim(pactor);
                 pactor->pCurrentProcess->ClearGreetingInfoData();
                 if (pactor->GetCurrentProcessType() == PROCESS_TYPE_HIGH) {
@@ -2382,7 +2382,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue,
                    unsigned int& auiOffset)
 {
-    unsigned int iamount = 0;
+    int iamount = 0;
     char pstat[0x200];
 
     if (!Script::ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pstat,
@@ -2393,7 +2393,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
     if (valID == TESTrackedEvents_strGameDifficulty || valID == TESTrackedEvents_strSurvivalDenied)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Nice try.");
     else
-        MiscStatManager::ModVal(valID, (int)iamount, true);
+        MiscStatManager::ModVal(valID, iamount, true);
 
     return true;
 }
@@ -2924,7 +2924,7 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                                    float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iflags = 0;
+    int iflags = 0;
     if (apRefObject && ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflags))
     {
         DisplayInventoryFunctor displayInventory(apRefObject, iflags);

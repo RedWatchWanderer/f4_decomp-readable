@@ -981,15 +981,15 @@ struct Object
 {
 	volatile unsigned char u0;
 	char pad01[0xf];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
+	volatile unsigned __int64 _Mysize;
+	volatile unsigned __int64 _Myres;
 };
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(Object* apThis);
 
 Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris(Object* apThis)
 {
-	apThis->u18 = 0xf;
-	apThis->u10 = 0;
+	apThis->_Myres = 0xf;
+	apThis->_Mysize = 0;
 	apThis->u0 = 0;
 	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(apThis);
 	return apThis;

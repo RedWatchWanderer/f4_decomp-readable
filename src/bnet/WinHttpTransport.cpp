@@ -69,20 +69,6 @@ void* bnet_WinHttpTransport_ctor(void* self, void* request, void* onOperationCom
 }
 }   // namespace ns_bnet_WinHttpTransport_ctor
 
-// @f4 0x1426b6d90
-namespace ns_bnet_WinHttpTransport_dtor {
-extern char bnet_WinHttpTransport_vftable_Job[],bnet_WinHttpTransport_vftable_Observable[];
-extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
-extern void bnet_HttpTransport_dtor(void*);
-extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
-struct OperationView {void* vtable; unsigned __int64 field08,field10,field18,field20;};
-struct HttpStorage {void* vtable;unsigned __int64 field08,field10;OperationView operation;unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; ~HttpStorage(){bnet_HttpTransport_dtor(this);}};
-struct ByteBuffer {char* begin;char* end;char* capacity;unsigned __int64 count;~ByteBuffer(){if(begin!=end)end=begin;count=0;if(begin){bnet_impl_detail_ToValue_ctor_helper_address(begin);begin=0;end=0;capacity=0;}}};
-class bnet_WinHttpTransport_dtor:public HttpStorage {public:ByteBuffer incoming;char transferBuffer[4000];ByteBuffer outgoing;~bnet_WinHttpTransport_dtor();};
-// src: RTTI WinHttpTransport destructor, 0x1426b6d90
-bnet_WinHttpTransport_dtor::~bnet_WinHttpTransport_dtor(){vtable=bnet_WinHttpTransport_vftable_Job;operation.vtable=bnet_WinHttpTransport_vftable_Observable;bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(&operation);}
-}   // namespace ns_bnet_WinHttpTransport_dtor
-
 // @f4 0x1426b6f30
 namespace ns_bnet_WinHttpTransport_AbortRequest {
 extern "C" __declspec(dllimport) int __stdcall WinHttpCloseHandle(void* handle);

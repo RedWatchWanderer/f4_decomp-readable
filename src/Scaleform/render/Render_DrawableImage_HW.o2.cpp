@@ -66,10 +66,10 @@ struct RenderImageRef
 
 bool Scaleform_Render_DrawableImage_createTextureFromManager(TextureImage* destination, RenderImage* source, TextureManager* manager);
 
-bool Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
+void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
 {
     TextureManager* manager = source->pHAL->dispatch->GetTextureManager(source->pHAL);
-    return Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
+    Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
 }
 
 // @f4 0x1423fa350  Scaleform/render/Render_DrawableImage_HW.cpp:109
@@ -524,10 +524,10 @@ struct Arg1;
 
 struct Object
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
+	long x1;
+	long y1;
+	long x2;
+	long y2;
 };
 
 struct Arg1
@@ -538,8 +538,8 @@ struct Arg1
 
 Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 {
-	apArg1->Width = apThis->u8 - apThis->u0;
-	apArg1->Height = apThis->uc - apThis->u4;
+	apArg1->Width = apThis->x2 - apThis->x1;
+	apArg1->Height = apThis->y2 - apThis->y1;
 	return apArg1;
 }
 

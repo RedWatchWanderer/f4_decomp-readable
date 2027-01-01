@@ -261,7 +261,7 @@ __int64 InterfaceStrings_QFaderMenu();
 __int64 InterfaceStrings_QPauseMenu();
 void UIMessageQueue_AddMessage(__int64, __int64, int);
 
-__int64 MenuControls_ForcePauseGame(__int64 self)
+void MenuControls_ForcePauseGame(__int64 self)
 {
     struct { __int64 q[8]; } pauseEvent;
     __int64 v1003;
@@ -294,7 +294,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     __int64 pauseMenu;
     __int64 v1172;
     __int64 v1173;
-    unsigned char pauseMenuOpenedC;
+    bool pauseMenuOpenedC;
     __int64 v1187;
     __int64 pauseMenu2;
     unsigned int v1201;
@@ -371,7 +371,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     pauseMenu = (__int64)InterfaceStrings_QPauseMenu();
     v1172 = (__int64)(v1005);
     v1173 = (__int64)(pauseMenu);
-    pauseMenuOpenedC = (unsigned char)UI_GetMenuOpen_BSFixedString((__int64)(v1172), (__int64)(v1173));
+    pauseMenuOpenedC = UI_GetMenuOpen_BSFixedString((__int64)(v1172), (__int64)(v1173));
     if (pauseMenuOpenedC != (unsigned char)0) {
         v1187 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue));
         if (v1187 == (__int64)0) goto LocalL;
@@ -397,7 +397,6 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     v1248 = (__int64)((__int64)&appPausedEvent);
     v1003 = (__int64)BSTEventSource_BGSAppPausedEvent_Notify((__int64)(v1247), (__int64)(v1248));
     LCopy:;
-    return (__int64)(v1003);
 }
 }   // namespace ns_MenuControls_ForcePauseGame
 
@@ -2290,7 +2289,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, DeviceConnectEvent* apEvent)
 {
     UI_UpdateControllerType(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    uint8_t bconnected = apEvent->bConnected;
+    bool bconnected = apEvent->bConnected;
     UIUtils_UpdateGamepadDependentButtonCodes(bconnected);
     uint8_t* target = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_ControlMap);
     target[0x141] = bconnected;
@@ -3453,7 +3452,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned int v1006;
     unsigned int v1007;
     unsigned int v1008;
-    unsigned char deadOrDying;
+    bool deadOrDying;
     unsigned int v1010;
     unsigned int v1011;
     unsigned int v1012;
@@ -3488,11 +3487,11 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
         v1007 = (unsigned int)(v1006 & (unsigned int)15);
         v1008 = (unsigned int)(v1007 - (unsigned int)1);
         if (v1008 <= (unsigned int)1) {
-            deadOrDying = (unsigned char)((unsigned char)1);
+            deadOrDying = ((unsigned char)1);
             goto LocalL;
         }
     }
-    deadOrDying = (unsigned char)((unsigned char)0);
+    deadOrDying = ((unsigned char)0);
     LocalL:;
     if (v1002.rz_v != (__int64)0) {
         v1010 = (unsigned int)(*(int*)((char*)(v1002.rz_v) + 308));
@@ -3684,7 +3683,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Men
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3693,7 +3692,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuCo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls
 
@@ -3825,10 +3824,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls()
 extern float fHk2BSScaleSC_MenuControls;
 extern float fBS2HkScaleSC_MenuControls;
 
-float init_bhkConvert_fBS2HkScaleSC_MenuControls()
+void init_bhkConvert_fBS2HkScaleSC_MenuControls()
 {
     fBS2HkScaleSC_MenuControls = 1.0f / fHk2BSScaleSC_MenuControls;
-    return 1.0f / fHk2BSScaleSC_MenuControls;
 }
 
 // @f4 0x142ace6c0  bspathfinding/MovementDefines.h:247

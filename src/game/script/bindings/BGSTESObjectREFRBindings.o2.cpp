@@ -1272,7 +1272,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1292,7 +1292,7 @@ ScopeObject* BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_ct
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
@@ -1607,13 +1607,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& typeInfo) throw();
     };
@@ -1826,7 +1826,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1846,7 +1846,7 @@ ScopeObject* BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor(ScopeObject* 
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESObjectREFR_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
@@ -2132,13 +2132,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& objectType);
 
@@ -3644,13 +3644,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& objectType);
 
@@ -3834,13 +3834,13 @@ namespace BSScript
     {
     public:
         virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
+        virtual void SetOverstressed();
+        virtual void IsCompletelyFrozen();
+        virtual void RegisterObjectType();
         virtual void Unk08();
         virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& objectType);
 
@@ -11238,13 +11238,13 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 struct FuncImpl
 {
     void* m_pVtable;       // 0x00
-    uint8_t _Callee__Object_arg1[0x8]; // 0x08
+    uint8_t arg1[0x8]; // 0x08
 };
 
 // src: reasoned name — the deleting destructor for the implementation object.
 void* std_Func_impl_scalar_deleting_dtor_lambda_d82ec403(FuncImpl* self, uint32_t flags)
 {
-    uint8_t* string = self->_Callee__Object_arg1;
+    uint8_t* string = self->arg1;
     self->m_pVtable = std_Func_impl_vftable_lambda_d82ec403;
     BSFixedString_dtor(string);
     self->m_pVtable = std_Func_base_vftable_ExtraDataList;

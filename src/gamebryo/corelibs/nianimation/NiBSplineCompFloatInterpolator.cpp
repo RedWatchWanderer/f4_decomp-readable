@@ -23,8 +23,7 @@ struct NiBSplineCompFloatInterpolator
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int m_afCompScalars[2]; // +0x38
 };
 
 void NiBSplineFloatInterpolator_CopyMembers();
@@ -32,9 +31,9 @@ void NiBSplineFloatInterpolator_CopyMembers();
 void NiBSplineCompFloatInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineFloatInterpolator_CopyMembers();
-	pkDest->u38 = u38;
+	pkDest->m_afCompScalars[0] = u38;
 	unsigned int u3c2 = u3c;
-	pkDest->u3c = u3c2;
+	pkDest->m_afCompScalars[1] = u3c2;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CopyMembers
 
@@ -47,8 +46,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -72,7 +77,7 @@ void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_LoadBinary(N
 {
     NiBSplineFloatInterpolator_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
+    s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_LoadBinary
 
@@ -104,8 +109,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -129,7 +140,7 @@ void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_SaveBinary(N
 {
     NiBSplineFloatInterpolator_SaveBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
+    s->Write(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_SaveBinary
 

@@ -691,7 +691,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (a->spMovementController) MovementControllerNPC_FinishLoadGame(a->spMovementController);
     TESNPC* base = a->data_pObjectReference;
     if (base && (bool)((base->actorData_iActorBaseFlags >> 5) & 1) && !TESActorBaseData_GetUsesLeveledTemplate(&base->actorBaseData, 0xffffffffu)) {
-        void* pfaction = a->data_pObjectReference->pCrimeFaction;
+        TESFaction* pfaction = a->data_pObjectReference->pCrimeFaction;
         if (pfaction && Actor_GetFactionRank(a, pfaction, 0) == -1)
             a->data_pObjectReference->pCrimeFaction = 0;
     }

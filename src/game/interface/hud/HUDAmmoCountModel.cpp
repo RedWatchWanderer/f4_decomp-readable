@@ -1239,10 +1239,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel {
 extern float fHk2BSScaleSC_HUDAmmoCountModel;
 extern float fBS2HkScaleSC_HUDAmmoCountModel;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel()
+void init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel()
 {
     fBS2HkScaleSC_HUDAmmoCountModel = 1.0f / fHk2BSScaleSC_HUDAmmoCountModel;
-    return 1.0f / fHk2BSScaleSC_HUDAmmoCountModel;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel
 

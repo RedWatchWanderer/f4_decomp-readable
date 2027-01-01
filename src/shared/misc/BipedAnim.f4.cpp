@@ -78,6 +78,7 @@
 #include "enums/BSVisit.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "enums/BIPED_PART.h"
 
 // @f4 0x1401bd700  shared/misc/BipedAnim.cpp:209
 namespace ns_BIPOBJECT_dtor {
@@ -5657,7 +5658,7 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
                     bPipboy = true;
             }
         }
-        int epart = bPipboy ? 18 : (bWeapon ? 20 : 0);
+        BIPED_PART epart = bPipboy ? P_SHIELD : (bWeapon ? P_WEAPON : P_OTHER);
 
         if (spactorRef)
         {

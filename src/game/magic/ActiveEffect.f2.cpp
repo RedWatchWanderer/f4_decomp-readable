@@ -643,12 +643,12 @@ public:
     uint32_t unk80;
     uint32_t unk84;
 
-    bool OnAdd();
+    void OnAdd();
 };
 
 // Evaluates whether the effect still applies to its source and records the result in the
 // effect's flag word.
-bool ActiveEffect::OnAdd()
+void ActiveEffect::OnAdd()
 {
     Unk038(0.0f, true);
 
@@ -679,8 +679,6 @@ bool ActiveEffect::OnAdd()
         unk84 |= 0x4000;
     else
         unk84 &= ~0x4000;
-
-    return bpermanent;
 }
 }   // namespace ns_ActiveEffect_OnAdd
 

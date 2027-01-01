@@ -71,7 +71,7 @@ public:
 void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arOutArray) const
 {
     uint64_t uiAll = 0;
-    for (uint32_t i = 0; i < 4; ++i)
+    for (int i = 0; i < 4; ++i)
         uiAll |= pEffectIconA[i];
     ActiveEffectIcon newIcon;
     for (uint32_t i = 0; i < 64; ++i)

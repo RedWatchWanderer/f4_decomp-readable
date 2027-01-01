@@ -312,7 +312,7 @@ struct IObjectHandlePolicy {
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38
 };
 
 struct Registry {
@@ -356,7 +356,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(BSTSmartPoi
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -585,7 +585,7 @@ struct ObjectTypeInfo {
 struct IVirtualMachine {
     virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
     virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void v8();
-    virtual bool Get(uint32_t i, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t i, ObjectTypeInfo** out);
 };
 extern uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, ObjectTypeInfo** in, uint32_t flag);
 
@@ -594,7 +594,7 @@ uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64
     uint64_t out;
     uint64_t tmp;
     uint64_t* pk;
-    if (src->Get(0, &ref)) {
+    if (src->GetScriptObjectType(0, &ref)) {
         pk = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&out, &ref, 0);
     } else {
         tmp = 0;
@@ -646,14 +646,14 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool GetComplexType(uint32_t index, BSTSmartPointer_BSScript_ObjectTypeInfo& type);
+    virtual bool GetScriptObjectType(uint32_t index, BSTSmartPointer_BSScript_ObjectTypeInfo& type);
 };
 
 // Builds the type information for the source's complex type, or the plain object type when it has none.
 TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* arVM)
 {
     BSTSmartPointer_BSScript_ObjectTypeInfo pobjType = {0};
-    TypeInfo result = arVM->GetComplexType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
+    TypeInfo result = arVM->GetScriptObjectType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
     ObjectTypeInfo* object = pobjType.pPtr;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
@@ -736,10 +736,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptInventoryObj, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
 }
 
 // @f4 0x142ad1d60  bsscript/bsscriptconstants.h:42
@@ -765,10 +765,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptInventoryObj, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj
 
@@ -781,10 +781,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptInventoryObj, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj
 
@@ -797,10 +797,10 @@ extern void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScript
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj, "");
-    return atexit_atonexit(&atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(&atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj
 

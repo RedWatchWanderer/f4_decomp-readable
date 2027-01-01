@@ -319,7 +319,7 @@ struct BSGameSound
 
 struct ID
 {
-    int32_t m0; // +0x0
+    unsigned int uiFile; // +0x0
     uint32_t uiExt; // +0x4
     int uiDir; // +0x8
 };
@@ -337,7 +337,7 @@ void* BSGameSound_ctor(BSGameSound* apArg1, ID* arFile)
     apArg1->vBeamEnd_x = NiPoint3_ZERO;
     (&apArg1->vBeamEnd_y)[0] = NiPoint3_ZERO_y;
     (&apArg1->vBeamEnd_z)[0] = NiPoint3_ZERO_z;
-    (&apArg1->File_uiFile)[0] = (&arFile->m0)[0];
+    (&apArg1->File_uiFile)[0] = (&arFile->uiFile)[0];
     (&apArg1->File_uiExt)[0] = (&arFile->uiExt)[0];
     (&apArg1->File_uiDir)[0] = (&arFile->uiDir)[0];
     (&apArg1->m58)[0] = 0;

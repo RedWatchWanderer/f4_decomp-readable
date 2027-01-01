@@ -447,13 +447,12 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_MemoryFileBuffer(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_MemoryFileBuffer(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -493,7 +492,6 @@ int BSTScatterTableBase_KillTable_MemoryFileBuffer(BSTScatterTableBase* self, vo
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_MemoryFileBuffer
 
@@ -1681,7 +1679,7 @@ void BSTScatterTableKernel_InitializeTable_BSResource(char* apThis, Entry20* apT
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

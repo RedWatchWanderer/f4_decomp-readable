@@ -47,9 +47,9 @@ void* Sky_GetInstance(void* object);
 void* Sky_SetWeatherExternal(void* resolved, void* value, bool a, bool b);
 
 // src: reasoned; Sky_SetWeatherExternal on what Sky_GetInstance resolves, with the value and both flags. Name unknown.
-void* GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
+void GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
 {
-    return Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
+    Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
 }
 }   // namespace ns_GameScript_mem_Weather_SetActive
 
@@ -61,26 +61,26 @@ struct Object;
 
 struct Object
 {
-    uint8_t pad0[0xa77];
-    unsigned char ma77; // +0xa77
+    char pad0[0xA6C];
+    unsigned char ucWeatherData[20]; // +0xA6C
 };
 
 
 int GameScript_mem_Weather_GetClassification(void* apVM, void* auiStackID, Object* apSelf)
 {
-    if ((apSelf->ma77 & 1) != 0)
+    if ((apSelf->ucWeatherData[11] & 1) != 0)
     {
         return 0;
     }
-    if ((apSelf->ma77 & 2) != 0)
+    if ((apSelf->ucWeatherData[11] & 2) != 0)
     {
         return 1;
     }
-    if ((apSelf->ma77 & 4) != 0)
+    if ((apSelf->ucWeatherData[11] & 4) != 0)
     {
         return 2;
     }
-    return ((apSelf->ma77 & 8) != 0 ? 3 : 0xffffffff);
+    return ((apSelf->ucWeatherData[11] & 8) != 0 ? 3 : 0xffffffff);
 }
 }   // namespace ns_GameScript_mem_Weather_GetClassification
 
@@ -827,10 +827,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -839,56 +839,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8
@@ -1081,7 +1081,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1100,7 +1100,7 @@ ScopeObject* BSScript_NativeFunction1_TESWeather_void_bool_ctor(ScopeObject* obj
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESWeather_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;

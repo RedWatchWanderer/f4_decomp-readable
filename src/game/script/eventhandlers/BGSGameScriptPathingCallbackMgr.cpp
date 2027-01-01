@@ -800,22 +800,17 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_LatentPathingCallback(vo
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry)
 	{
-		uint32_t uisize = uiSize;
-		if (uisize)
+		for (uint32_t uisize = uiSize; uisize-- != 0;)
 		{
-			do
+			if (pentry->pNext)
 			{
-				--uisize;
-				if (pentry->pNext)
-				{
-					aFunctor(pentry, &pentry->data);
-					IVirtualMachine* v = pentry->Value_spVM;
-					pentry->pNext = 0;
-					if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
-						delete v;
-				}
-				++pentry;
-			} while (uisize);
+				aFunctor(pentry, &pentry->data);
+				IVirtualMachine* v = pentry->Value_spVM;
+				pentry->pNext = 0;
+				if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
+					delete v;
+			}
+			++pentry;
 		}
 		if (abFreeMemory)
 		{
@@ -1439,7 +1434,7 @@ void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apT
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

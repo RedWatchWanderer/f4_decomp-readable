@@ -21,14 +21,14 @@ void DestroyINISetting_fAvoidanceDistanceRadiusMult_Pathfinding();  // src: symb
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fAvoidanceDistanceRadiusMultS()
+void init_fAvoidanceDistanceRadiusMultS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fAvoidanceDistanceRadiusMultS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fAvoidanceDistanceRadiusMult_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fAvoidanceDistanceRadiusMult_Pathfinding);
 }
 }   // namespace ns_init_fAvoidanceDistanceRadiusMultS
 
@@ -51,14 +51,14 @@ void DestroyINISetting_fPathEndIdlePickLocationDistanceMult_Pathfinding();  // s
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPathEndIdlePickLocationDistanceMultS()
+void init_fPathEndIdlePickLocationDistanceMultS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fPathEndIdlePickLocationDistanceMultS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fPathEndIdlePickLocationDistanceMult_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fPathEndIdlePickLocationDistanceMult_Pathfinding);
 }
 }   // namespace ns_init_fPathEndIdlePickLocationDistanceMultS
 

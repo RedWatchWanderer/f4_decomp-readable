@@ -370,7 +370,7 @@ struct Object
 };
 
 
-int hkxVertexBuffer_VertexData_clear(Object* apArg1)
+void hkxVertexBuffer_VertexData_clear(Object* apArg1)
 {
     apArg1->m_vectorData_m_size = 0;
     apArg1->m_floatData_m_size = 0;
@@ -380,7 +380,6 @@ int hkxVertexBuffer_VertexData_clear(Object* apArg1)
     apArg1->m50 = 0;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
-    return 0;
 }
 
 // @f4 0x141ab53d0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:28

@@ -1430,6 +1430,12 @@ void LoginFunctions_OnLoginFinished()
 }   // namespace ns_LoginFunctions_OnLoginFinished
 
 // @f4 0x1412a3040  game/interface/menus/MainMenu.cpp:475
+struct BSSystemUtility
+{
+    char pad0[0xA8];
+    void* pUserAuthNotificationCallback; // +0xA8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void LoginFunctions_ShowSpinnerText(const char* text);
@@ -1442,7 +1448,7 @@ extern "C" void LoginFunctions_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     LoginFunctions_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &LoginFunctions_SteamAuthLoginCallback;
+    ((BSSystemUtility*)obj)->pUserAuthNotificationCallback = &LoginFunctions_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }
@@ -1971,6 +1977,12 @@ namespace LoginFunctions
 
 // @f4 0x1412a4060  game/interface/menus/MainMenu.cpp:1050
 namespace ns_LoginFunctions_LoginCallback {
+struct BSSystemUtility
+{
+    char pad0[0xA8];
+    void* pUserAuthNotificationCallback; // +0xA8
+};
+
 extern "C" void* BSSystemUtility_QInstance();
 extern "C" void BSSystemUtility_AuthenticateUser(void* self);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* a, void* b, void* c, const char* name, void* d, void* e, uint8_t f);
@@ -1991,7 +2003,7 @@ extern "C" void LoginFunctions_LoginCallback(int aeResult)
         if (LoginFunctions_bLoginNeedsLink != 0) {
             LoginFunctions_bLoginNeedsLink = 0;
             void* p = BSSystemUtility_QInstance();
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = &LoginFunctions_SteamAuthLinkCallback;
+            ((BSSystemUtility*)p)->pUserAuthNotificationCallback = &LoginFunctions_SteamAuthLinkCallback;
             void* q = BSSystemUtility_QInstance();
             BSSystemUtility_AuthenticateUser(q);
         }
@@ -2007,7 +2019,7 @@ extern "C" void LoginFunctions_LoginCallback(int aeResult)
         LoginFunctions_bLoginNeedsLink = 0;
         LoginFunctions_bDoUnamePassLoginAfterEula = 1;
         void* p = BSSystemUtility_QInstance();
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xa8) = &LoginFunctions_SteamAuthLinkCallback;
+        ((BSSystemUtility*)p)->pUserAuthNotificationCallback = &LoginFunctions_SteamAuthLinkCallback;
         void* q = BSSystemUtility_QInstance();
         BSSystemUtility_AuthenticateUser(q);
         LoginFunctions_EnterEulaScreen();
@@ -2519,7 +2531,7 @@ struct SourceCallable {
 
 // The source the implementation object is built from.  src: reasoned name
 struct SourceBundle {
-    void* field00;          // 0x00
+    void* _Object_astrEmailAddress_pObjectInterface;          // 0x00
     SourceCallable callable;  // 0x08
 };
 
@@ -2553,7 +2565,7 @@ ImplObject* MakeImplObject(ImplObject* self, const SourceBundle* _Val)
     callable->field20 = _Val->callable.field18;
     uint32_t bits = _Val->callable.flags >> 6;
     if (bits & 1) {
-        void* value = _Val->field00;
+        void* value = _Val->_Object_astrEmailAddress_pObjectInterface;
         callable->slot = value;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(value, &callable->slot, callable->field18);
     }
@@ -2921,14 +2933,14 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
+void std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
     float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
-        return LoginFunctions_PopulateEULA(result2);
+        LoginFunctions_PopulateEULA(result2);
+        return;
     }
-    return result2;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_c917cf2a
 
@@ -3852,7 +3864,7 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int _Callee;
 	char pad0c[0x4];
 };
 extern void* std_Func_impl_vftable_lambda_a83b60c3[];
@@ -3869,7 +3881,7 @@ Object* std_Func_impl_Copy_lambda_a83b60c3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_a83b60c3;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee = apThis->_Callee;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a83b60c3
@@ -4207,14 +4219,14 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
+void std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
     float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
-        return LoginFunctions_PopulateEULA(result2);
+        LoginFunctions_PopulateEULA(result2);
+        return;
     }
-    return result2;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_c917cf2a
 
@@ -4414,7 +4426,7 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int _Callee;
 	char pad0c[0x4];
 };
 extern void* std_Func_impl_vftable_lambda_a83b60c3[];
@@ -4431,7 +4443,7 @@ Object* std_Func_impl_Move_lambda_a83b60c3(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_a83b60c3;
-	pObject->u8 = apThis->u8;
+	pObject->_Callee = apThis->_Callee;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a83b60c3
@@ -4978,10 +4990,10 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_te
 void atexit_MainMenu_LoadSaveListFinishedFS();
 int atexit_atonexit(void (*a_function)());
 
-int init_MainMenu_LoadSaveListFinishedFS()
+void init_MainMenu_LoadSaveListFinishedFS()
 {
     BSFixedString_ctor_char(&MainMenu_LoadSaveListFinishedFS, "LoadSaveListFinishedFS");
-    return atexit_atonexit(atexit_MainMenu_LoadSaveListFinishedFS);
+    atexit_atonexit(atexit_MainMenu_LoadSaveListFinishedFS);
 }
 }   // namespace ns_init_MainMenu_LoadSaveListFinishedFS
 
@@ -5125,10 +5137,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu {
 extern float fHk2BSScaleSC_MainMenu;
 extern float fBS2HkScaleSC_MainMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_MainMenu()
+void init_bhkConvert_fBS2HkScaleSC_MainMenu()
 {
     fBS2HkScaleSC_MainMenu = 1.0f / fHk2BSScaleSC_MainMenu;
-    return 1.0f / fHk2BSScaleSC_MainMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu
 
@@ -5173,14 +5184,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu();
 
-uint64_t init_g_MainMenuFactory()
+void init_g_MainMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MainMenu", (void*)&TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MainMenu", (void*)&TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_MainMenuFactory
 

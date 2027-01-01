@@ -402,7 +402,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>.
 // src: PC_PDB_2019 0x142aafee0
-int InitMovementTweenerAgentNodeFollowerCreator() {
+void InitMovementTweenerAgentNodeFollowerCreator() {
     {
         if ((S2_MovementTweenerAgentNodeFollower & 1) == 0) {
             S2_MovementTweenerAgentNodeFollower |= 1;
@@ -416,5 +416,5 @@ int InitMovementTweenerAgentNodeFollowerCreator() {
         autoRegisterMovementTweenerAgentNodeFollower = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementTweenerAgentNodeFollower));
         MovementAgent::RegisterSaveType(141, typeString_MovementTweenerAgentNodeFollower);
     }
-    return atexit(atexit_autoRegisterMovementTweenerAgentNodeFollower);
+    atexit(atexit_autoRegisterMovementTweenerAgentNodeFollower);
 }

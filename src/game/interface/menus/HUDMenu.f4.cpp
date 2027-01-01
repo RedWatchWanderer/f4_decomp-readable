@@ -1047,7 +1047,7 @@ public:
     uint8_t pad134[0x1cc];
     AIProcess* pCurrentProcess; // +0x300
     uint8_t pad308[0xaf0];
-    uint32_t m_df8; // +0xdf8
+    uint32_t CharGenHUDMode; // +0xdf8
     uint32_t m_dfc; // +0xdfc
 
     __forceinline AIProcess* GetProcess() const { return pCurrentProcess; }
@@ -1134,7 +1134,7 @@ void HUDMenu::InitializeHUD()
     if (pPlayer->m_dfc & 1)
         HUDModesA.Add(HUDMode::QInsideMemory());
 
-    const HUDModeType& charGenHUDMode = nsHUDModes::GetCharGenHUDMode(pPlayer->m_df8);
+    const HUDModeType& charGenHUDMode = nsHUDModes::GetCharGenHUDMode(pPlayer->CharGenHUDMode);
     if (charGenHUDMode != HUDMode::QInvalid())
         HUDModesA.Add(charGenHUDMode);
 

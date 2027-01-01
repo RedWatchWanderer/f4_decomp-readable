@@ -2041,7 +2041,7 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_
 // @f4 0x140014990  bscore/BSTArray.inl:1272
 void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apItem1, int* apItem2)
 {
-	int ctemp = *apItem1;
+	unsigned int ctemp = *apItem1;
 	*apItem1 = *apItem2;
 	*apItem2 = ctemp;
 }
@@ -2059,7 +2059,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2068,7 +2068,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle
 
@@ -2076,8 +2076,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a0700  bsresource/bsresourcestreamer.h:162
@@ -2086,9 +2086,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle
 
@@ -2098,9 +2098,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle
 
@@ -2110,9 +2110,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayI
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle
 
@@ -2122,9 +2122,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle
 
@@ -2417,7 +2417,7 @@ extern void* BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector();
 
-void* init_kProcedurePlayIdleParamTypes()
+void init_kProcedurePlayIdleParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1) == 0)
     {
@@ -2427,7 +2427,6 @@ void* init_kProcedurePlayIdleParamTypes()
     }
     kProcedurePlayIdleParamTypes_0_bRequired = 0;
     kProcedurePlayIdleParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
 }
 }   // namespace ns_init_kProcedurePlayIdleParamTypes
 
@@ -2470,7 +2469,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // Reference-counted object: virtual slots, then a 32-bit count.
 struct NiRefObject {
     virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2491,7 +2490,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         NiRefObject* object = cursor->object;
         if (object != 0) {
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
-                object->VirtualSlot1();
+                object->DeleteThis();
             }
         }
     }

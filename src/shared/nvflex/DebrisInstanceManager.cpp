@@ -109,7 +109,7 @@ struct NiNode {
     virtual void Unk_3E();
     virtual void Unk_3F();
     virtual void Unk_40();
-    virtual void Unk_41(int, __int64);
+    virtual void SetAt(int, __int64);
 };
 
 extern unsigned char NiRefObject_vftable[];
@@ -157,7 +157,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr2 = *(__int64*)(obj + 0x18);
     *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
     *(int*)(ptr2 + 0xbc) = 1065353216;
-    ((NiNode*)BSShaderManager_St)->Unk_41(10, *(__int64*)(obj + 0x18));
+    ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor

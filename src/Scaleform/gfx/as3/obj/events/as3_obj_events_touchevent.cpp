@@ -6349,7 +6349,7 @@ struct Outer {
 struct Target {
     const void* vtable;
     uint8_t unk08[0x20];
-    Outer* unk28;
+    Outer* pTraits;
     uint8_t unk30[0x10];
     Counted* unk40;
     void* unk48;
@@ -6364,7 +6364,7 @@ Target* Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_ctor(Target* ob
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits((LocalObject*)object);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_events_Event_vftable;
 
-    Outer* outer = object->unk28;
+    Outer* outer = object->pTraits;
     Mid* mid = outer->unk80;
     Object* buffer = mid->unk10;
     char* bytes = buffer->unk208;
@@ -7241,7 +7241,7 @@ struct Outer {
 struct Target {
     const void* vtable;
     uint8_t unk08[0x20];
-    Outer* unk28;
+    Outer* pTraits;
     uint8_t unk30[0x10];
     Counted* unk40;
     void* unk48;
@@ -7256,7 +7256,7 @@ Target* Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_ctor(Target* ob
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits((LocalObject*)object);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_events_Event_vftable;
 
-    Outer* outer = object->unk28;
+    Outer* outer = object->pTraits;
     Mid* mid = outer->unk80;
     Object* buffer = mid->unk10;
     char* bytes = buffer->unk208;
@@ -9199,7 +9199,7 @@ struct TouchEvent
     uint8_t pad8[0x20];
     Traits* m28;
     uint8_t pad30[0x10];
-    void* m40;
+    void* Type;
     void* m48;
     void* m50;
     int m58;
@@ -9262,7 +9262,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctor(TouchEvent* apArg1)
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_Event_vftable;
     unsigned char* hoist0 = &apArg1->m28->m80->m10->pStringManager->m40;
-    (&apArg1->m40)[0] = hoist0;
+    (&apArg1->Type)[0] = hoist0;
     ++((Object6*)hoist0)->m18;
     apArg1->m48 = 0;
     apArg1->m50 = 0;

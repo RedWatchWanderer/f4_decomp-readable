@@ -856,7 +856,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
 namespace ns_GetTimeUntilImpactFrameSec {
 struct NiRefObject {
     virtual void s0();
-    virtual unsigned char s1();
+    virtual unsigned char DeleteThis();
 };
 
 extern float real_7f7fffff;
@@ -922,7 +922,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
               t16 = (unsigned int)((unsigned int)(v1001) & (unsigned int)1023);
               if (t16 == (unsigned int)0) {
                   v1060 = (__int64)(*(__int64*)((char*)(v1057)));
-                  v1001 = (unsigned char)((NiRefObject*)(v1057))->s1();
+                  v1001 = (unsigned char)((NiRefObject*)(v1057))->DeleteThis();
               }
               if (v1006 != (float)((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
                 return ret_p2;

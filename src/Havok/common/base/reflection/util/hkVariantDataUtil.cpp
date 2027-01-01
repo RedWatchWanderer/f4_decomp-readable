@@ -1006,7 +1006,7 @@ class hkClass;
 struct Form {
     uint64_t unk00;
     uint64_t unk08;
-    int16_t unk10;
+    int16_t m_size;
 };
 
 void* hkClassMember_getClassMemberTypeProperties(int type);
@@ -1016,7 +1016,7 @@ int64_t hkVariantDataUtil_calcBasicElementSize(int type, void* klass)
 {
     if (type != 0x19) {
         Form* form = (Form*)hkClassMember_getClassMemberTypeProperties(type);
-        return form->unk10;
+        return form->m_size;
     }
     return hkClass_getObjectSize(klass);
 }

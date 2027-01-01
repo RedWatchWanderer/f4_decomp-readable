@@ -4215,7 +4215,7 @@ typedef bool (*QueuePredicate)(const QueueRecord* record, void* context);
 
 int32_t Find_QueuedAttachData(const PagedQueue* arObjectArena, void* arValue, QueuePredicate arFunctor)
 {
-    int32_t iretIndex = 0;
+    unsigned int iretIndex = 0;
     QueueIterator current = arObjectArena->Begin();
     const QueueIterator end = arObjectArena->End();
     for (; current != end; ++iretIndex, current.Advance())
@@ -5694,8 +5694,7 @@ void BSTScatterTableBase_dtor_BSTTuple_BSPointerHandle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle(entry, &entry->owner);
                 entry->data = 0;
@@ -5730,7 +5729,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
 };
 
@@ -5752,7 +5751,7 @@ void std_unique_ptr_dtor_QueuedNodeAttaches(Node** holder)
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((Member*)node->member);
         NiRefObject* o = node->spParentNode;
         if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-            o->Destroy();
+            o->DeleteThis();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);

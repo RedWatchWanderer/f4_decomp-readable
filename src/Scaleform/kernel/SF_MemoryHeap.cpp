@@ -117,7 +117,7 @@ void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
 
 void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x30) = ptr;
+    ((Scaleform::MemoryHeap*)self)->pAutoRelease = ptr;
 }
 
 // @f4 0x14210ea10  Scaleform/kernel/SF_MemoryHeap.cpp:127

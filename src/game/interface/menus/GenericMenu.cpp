@@ -190,10 +190,9 @@ namespace ns_GenericMenu_ShowGenericMenu {
 uint64_t GenericMenu_ShowGenericMenu_uint(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint64_t, uint64_t, uint8_t, uint8_t);
 
 
-uint64_t GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
+void GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
 {
-    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(apFileName, apAnimName, reinterpret_cast<uintptr_t>(""), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
-    return callResult1;
+    GenericMenu_ShowGenericMenu_uint(apFileName, apAnimName, reinterpret_cast<uintptr_t>(""), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
 }
 }   // namespace ns_GenericMenu_ShowGenericMenu
 

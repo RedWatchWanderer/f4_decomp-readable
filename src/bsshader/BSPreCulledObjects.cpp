@@ -2403,8 +2403,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiAVObject_BSTTuple(Visi
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3584,7 +3583,7 @@ void BSTScatterTableKernel_InitializeTable_BSTTuple_bool(BSTScatterTableKernel* 
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool
@@ -3605,7 +3604,7 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_bool(BSTScatterTableKernel
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_bool
@@ -4647,12 +4646,12 @@ extern BSTArrayHeapAllocator BSPreCulledObjects_PreCulledRainIDA; // the array's
 extern BSTArrayBase          BSPreCulledObjects_PreCulledRainIDA_iSize; // the array's size
 
 // Start-up initialiser: constructs the global array with room for 4096 elements and registers its destructor.
-int init_BSPreCulledObjects_PreCulledRainIDA()
+void init_BSPreCulledObjects_PreCulledRainIDA()
 {
     BSTArrayHeapAllocator_ctor(&BSPreCulledObjects_PreCulledRainIDA);
     BSTArrayBase_ctor(&BSPreCulledObjects_PreCulledRainIDA_iSize);
     BSTArrayBase_InitialReserve(&BSPreCulledObjects_PreCulledRainIDA_iSize, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&BSPreCulledObjects_PreCulledRainIDA), 0x1000, 4);
-    return atexit_atonexit(atexit_BSPreCulledObjects_PreCulledRainIDA);
+    atexit_atonexit(atexit_BSPreCulledObjects_PreCulledRainIDA);
 }
 }   // namespace ns_init_BSPreCulledObjects_PreCulledRainIDA
 

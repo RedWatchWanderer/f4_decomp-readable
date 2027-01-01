@@ -2647,7 +2647,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_sControlsRemapFile();                    // atexit destructor for the setting
 
 
-__int64 init_sControlsRemapFile()
+void init_sControlsRemapFile()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -2659,7 +2659,7 @@ __int64 init_sControlsRemapFile()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_sControlsRemapFile);
+    atexit_atonexit((__int64)atexit_sControlsRemapFile);
 }
 }   // namespace ns_init_sControlsRemapFile
 

@@ -383,7 +383,7 @@ struct LockFreePointerRing {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -393,7 +393,7 @@ void* PopPointer(LockFreePointerRing* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -5039,24 +5039,24 @@ struct StackPtr {
 
 struct IVirtualMachine {
     virtual void Pad00();
-    virtual void Pad01();
-    virtual void Pad02();
-    virtual void Pad03();
-    virtual void Pad04();
-    virtual void Pad05();
-    virtual void Pad06();
-    virtual void Pad07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Pad08();
     virtual void Pad09();
     virtual void Pad0A();
     virtual void Pad0B();
-    virtual void Pad0C();
-    virtual void Pad0D();
-    virtual void Pad0E();
-    virtual void Pad0F();
-    virtual void Pad10();
-    virtual void Pad11();
-    virtual bool GetStackByID(uint32_t auiStackID, StackPtr& arOut);
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual bool CalculateFullReloadList(uint32_t auiStackID, StackPtr& arOut);
 };
 
 namespace Internal {
@@ -5074,7 +5074,7 @@ bool VirtualMachine::StackExists(uint32_t auiStackID)
 {
     StackPtr ktemp;
     ktemp.pPtr = 0;
-    bool bResult = kVM.GetStackByID(auiStackID, ktemp);
+    bool bResult = kVM.CalculateFullReloadList(auiStackID, ktemp);
     ktemp.Release();
     return bResult;
 }

@@ -1155,13 +1155,13 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 {
     void* BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(const bool* flag);
-    void* BSFaceGenUtils_CopyBaseVertsToBackBuffer();
+    void BSFaceGenUtils_CopyBaseVertsToBackBuffer();
 };
 
-void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
+void BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 {
     bool doCopyToBackBuffer = true;
-    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
+    BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
 }
 
 // @f4 0x140689ba0  shared/facegen/BSFaceGenUtils.cpp:1947
@@ -1347,7 +1347,7 @@ extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* apNPC, BSFaceGe
             BSFixedString cname;
             BSFixedString_ctor_char(&cname, name);
             if (apFaceNode != nullptr) {
-                void* pobj = reinterpret_cast< ::BSFaceGenNiNode*>(apFaceNode)->GetObjectByName(cname);
+                NiAVObject* pobj = reinterpret_cast< ::BSFaceGenNiNode*>(apFaceNode)->GetObjectByName(cname);
                 if (pobj != nullptr) {
                     BSFaceGenUtils_PrepareHeadGeometry(apNPC, pobj, apHeadPart);
                     result = true;
@@ -2077,7 +2077,7 @@ struct BSFaceGenUtils_RemoveHeadPartFromNodeFunctor {
 extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* apActor, BGSHeadPart* apHeadPartToRemove)
 {
     void* pnpc = Actor_GetNPC(apActor);
-    void* pfacenode = reinterpret_cast< ::Actor*>(apActor)->GetFaceNodeSkinned();
+    BSFaceGenNiNode* pfacenode = reinterpret_cast< ::Actor*>(apActor)->GetFaceNodeSkinned();
     if (pnpc != nullptr && pfacenode != nullptr) {
         BSFaceGenUtils_RemoveHeadPartFromNodeFunctor processReplaceHeadPart;
         processReplaceHeadPart.pNPC = pnpc;
@@ -2766,7 +2766,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* target, CallArgs
 
 void BSFaceGenUtils_FindFace(TESObjectREFR* apRefObject, void* apFace, void* apHair, void* apHairline, void* apEyes)
 {
-    void* pfacenode = apRefObject->GetFaceNodeSkinned();
+    BSFaceGenNiNode* pfacenode = apRefObject->GetFaceNodeSkinned();
     CallArgs args;
     args.apFace = apFace;
     args.apHairline = apHairline;
@@ -3031,17 +3031,17 @@ struct Object
 	unsigned __int64 u0;
 	unsigned __int64 u8;
 	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 uimapIndex;
+	unsigned __int64 layerCount;
 };
 
 Object* BSFaceGenUtils_lambda_5f145208_ctor(Object* apThis, unsigned __int64 _ArFaceGenData, unsigned __int64 _LayerTexIDA, unsigned __int64 _TexIDA, unsigned __int64 _UimapIndex, unsigned __int64 _LayerCount)
 {
 	apThis->u0 = _ArFaceGenData;
 	apThis->u8 = _LayerTexIDA;
-	apThis->u18 = _UimapIndex;
+	apThis->uimapIndex = _UimapIndex;
 	apThis->u10 = _TexIDA;
-	apThis->u20 = _LayerCount;
+	apThis->layerCount = _LayerCount;
 	return apThis;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_5f145208_ctor
@@ -8946,10 +8946,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils {
 extern float fHk2BSScaleSC_BSFaceGenUtils;
 extern float fBS2HkScaleSC_BSFaceGenUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
+void init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
 {
     fBS2HkScaleSC_BSFaceGenUtils = 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
-    return 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils
 

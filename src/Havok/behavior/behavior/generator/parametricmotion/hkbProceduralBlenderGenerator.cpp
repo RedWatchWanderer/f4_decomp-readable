@@ -367,9 +367,9 @@ struct Inner78 {
 
 struct Inner20 {
     uint8_t unk00[0x30];
-    uint32_t field30;
+    int m_bones_m_size;
     uint8_t unk34[0x38 - 0x34];
-    void* field38;
+    void* m_referencePose_m_data;
 };
 
 struct Inner30 {
@@ -401,7 +401,7 @@ void hkbProceduralBlenderGenerator_generate(hkbProceduralBlenderGenerator* self,
     Inner30* i30 = (Inner30*)inner->field30;
     Inner00* i00 = (Inner00*)i30->field00;
     void* p = (uint8_t*)i00 + i00->field14;
-    hkbReferencePoseGeneratorUtils_generateInternal(p, i20->field38, i20->field30);
+    hkbReferencePoseGeneratorUtils_generateInternal(p, i20->m_referencePose_m_data, i20->m_bones_m_size);
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_generate
 

@@ -1251,7 +1251,7 @@ ListPayload* NiTPointerListBase_GetNext(void* unused, ListEntry** kPos)
 }   // namespace ns_NiTPointerListBase_GetNext
 
 // @f4 0x14285f1e0  bsshader/BSLight.h:462
-__m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
+void BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(self + 0x20));
     const __m128 value2 = _mm_load_ps(reinterpret_cast<const float*>(self + 0x30));
@@ -1261,7 +1261,6 @@ __m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x10), value2);
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x20), value3);
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x30), value4);
-    return value1;
 }
 
 // @f4 0x14285f210  bscore/BSTArray.inl:1478

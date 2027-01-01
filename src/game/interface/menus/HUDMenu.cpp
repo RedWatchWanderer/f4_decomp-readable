@@ -187,6 +187,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorR_uValue_str;
@@ -196,9 +197,7 @@ extern uint8_t iHUDColorB_uValue_str;
 // HUDMenuUtils_GetPlayerSetColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetPlayerSetColor() {
     Float3 result;
-    result.x = iHUDColorR_uValue_str * 0.003921569f;
-    result.y = iHUDColorG_uValue_str * 0.003921569f;
-    result.z = iHUDColorB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorR_uValue_str, iHUDColorG_uValue_str, iHUDColorB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetPlayerSetColor
@@ -299,6 +298,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorWarningR_uValue_str;
@@ -308,9 +308,7 @@ extern uint8_t iHUDColorWarningB_uValue_str;
 // HUDMenuUtils_GetHUDWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDWarningColor() {
     Float3 result;
-    result.x = iHUDColorWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorWarningR_uValue_str, iHUDColorWarningG_uValue_str, iHUDColorWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDWarningColor
@@ -321,6 +319,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorAltWarningR_uValue_str;
@@ -330,9 +329,7 @@ extern uint8_t iHUDColorAltWarningB_uValue_str;
 // HUDMenuUtils_GetHUDAltWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDAltWarningColor() {
     Float3 result;
-    result.x = iHUDColorAltWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorAltWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorAltWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorAltWarningR_uValue_str, iHUDColorAltWarningG_uValue_str, iHUDColorAltWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDAltWarningColor
@@ -12849,7 +12846,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12858,7 +12855,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMen
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu
 
@@ -13077,10 +13074,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMenu {
 extern float fHk2BSScaleSC_HUDMenu;
 extern float fBS2HkScaleSC_HUDMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDMenu()
+void init_bhkConvert_fBS2HkScaleSC_HUDMenu()
 {
     fBS2HkScaleSC_HUDMenu = 1.0f / fHk2BSScaleSC_HUDMenu;
-    return 1.0f / fHk2BSScaleSC_HUDMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMenu
 
@@ -13134,14 +13130,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu();
 
-uint64_t init_g_HUDMenuFactory()
+void init_g_HUDMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "HUDMenu", (void*)&TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "HUDMenu", (void*)&TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_HUDMenuFactory
 
@@ -13153,14 +13149,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu();
 
-uint64_t init_g_PowerArmorHUDMenuFactory()
+void init_g_PowerArmorHUDMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorHUDMenu", (void*)&TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorHUDMenu", (void*)&TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PowerArmorHUDMenuFactory
 

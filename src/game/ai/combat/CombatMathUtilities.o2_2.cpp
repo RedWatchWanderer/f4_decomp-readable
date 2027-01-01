@@ -1279,8 +1279,8 @@ uintptr_t BGSSaveGameBuffer_SaveDataEndian(void* context, void* payload, unsigne
                       unsigned int alignment, unsigned int flags);
 
 // src: REASONED forwards a payload after its header with fixed size and alignment.
-uintptr_t ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
-    return BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, static_cast<unsigned char*>(arShape) + 4, 24, 4, 0);
+void ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, static_cast<unsigned char*>(arShape) + 4, 24, 4, 0);
 }
 }   // namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_AABB
 
@@ -5045,8 +5045,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5054,7 +5054,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5148,8 +5148,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5157,7 +5157,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5250,8 +5250,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5259,7 +5259,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5352,8 +5352,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5361,7 +5361,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5454,8 +5454,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5463,7 +5463,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5556,8 +5556,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5565,7 +5565,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5658,8 +5658,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5667,7 +5667,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5760,8 +5760,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5769,7 +5769,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -5863,8 +5863,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -5872,7 +5872,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -6067,8 +6067,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -6076,7 +6076,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -6169,8 +6169,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -6178,7 +6178,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -6271,8 +6271,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -6280,7 +6280,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -10370,8 +10370,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -10379,7 +10379,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -10635,8 +10635,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -10644,7 +10644,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -10740,8 +10740,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -10749,7 +10749,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -10845,8 +10845,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -10854,7 +10854,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -10950,8 +10950,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -10959,7 +10959,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -11332,8 +11332,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -11341,7 +11341,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -11437,8 +11437,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -11446,7 +11446,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -11542,8 +11542,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -11551,7 +11551,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -11824,8 +11824,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -11833,7 +11833,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -11917,8 +11917,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -11926,7 +11926,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12011,8 +12011,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Box(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Box(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12020,7 +12020,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12104,8 +12104,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12113,7 +12113,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12197,8 +12197,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12206,7 +12206,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12290,8 +12290,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12299,7 +12299,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12383,8 +12383,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12392,7 +12392,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12476,8 +12476,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12485,7 +12485,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12570,8 +12570,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12579,7 +12579,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12663,8 +12663,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12672,7 +12672,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12849,8 +12849,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12858,7 +12858,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -12942,8 +12942,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -12951,7 +12951,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13035,8 +13035,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13044,7 +13044,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13212,8 +13212,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13221,7 +13221,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13308,8 +13308,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13317,7 +13317,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13405,8 +13405,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13414,7 +13414,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13501,8 +13501,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13510,7 +13510,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13597,8 +13597,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13606,7 +13606,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13693,8 +13693,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13702,7 +13702,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13789,8 +13789,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_2(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_2(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13798,7 +13798,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -13982,8 +13982,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -13991,7 +13991,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -14174,8 +14174,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14183,7 +14183,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -14366,8 +14366,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14375,7 +14375,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -14462,8 +14462,8 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere(CombatMathUtilities_SweptShape* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14471,7 +14471,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f0c = arShape1->inner.f0c;
         float f10 = arShape1->inner.f10;
@@ -14634,8 +14634,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14643,7 +14643,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -14724,8 +14724,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_4(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_4(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14733,7 +14733,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -14815,8 +14815,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14824,7 +14824,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -14905,8 +14905,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -14914,7 +14914,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -14995,8 +14995,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15004,7 +15004,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -15216,8 +15216,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15225,7 +15225,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -15397,8 +15397,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15406,7 +15406,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -15487,8 +15487,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15496,7 +15496,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -15577,8 +15577,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15586,7 +15586,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -15757,8 +15757,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_AABB* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -15766,7 +15766,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17370,8 +17370,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17379,7 +17379,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17466,8 +17466,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17475,7 +17475,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17563,8 +17563,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17572,7 +17572,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17659,8 +17659,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_4(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_4(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17668,7 +17668,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17755,8 +17755,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17764,7 +17764,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17851,8 +17851,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17860,7 +17860,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -17947,8 +17947,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -17956,7 +17956,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18043,8 +18043,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18052,7 +18052,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18139,8 +18139,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18148,7 +18148,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18236,8 +18236,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18245,7 +18245,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18428,8 +18428,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18437,7 +18437,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18524,8 +18524,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18533,7 +18533,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18620,8 +18620,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18629,7 +18629,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18800,8 +18800,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18809,7 +18809,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18899,8 +18899,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -18908,7 +18908,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -18999,8 +18999,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19008,7 +19008,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19098,8 +19098,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19107,7 +19107,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19197,8 +19197,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_4(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_4(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19206,7 +19206,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19296,8 +19296,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19305,7 +19305,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19395,8 +19395,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19404,7 +19404,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19494,8 +19494,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19503,7 +19503,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19693,8 +19693,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19702,7 +19702,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -19990,8 +19990,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -19999,7 +19999,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20230,8 +20230,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20239,7 +20239,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20323,8 +20323,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20332,7 +20332,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20417,8 +20417,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20426,7 +20426,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20510,8 +20510,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20519,7 +20519,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20603,8 +20603,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20612,7 +20612,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20696,8 +20696,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_4(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_4(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20705,7 +20705,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20789,8 +20789,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20798,7 +20798,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20882,8 +20882,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20891,7 +20891,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -20975,8 +20975,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -20984,7 +20984,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -21162,8 +21162,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21171,7 +21171,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -21255,8 +21255,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21264,7 +21264,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -21441,8 +21441,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_HalfSpace_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_HalfSpace_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21450,7 +21450,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
@@ -21590,8 +21590,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const Inner* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_4(const Shape* a, const Shape* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const Inner* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_4(const Shape* a, const Shape* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21599,7 +21599,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const Shape* arShape1, const Shape* arShape2) {
+float DispatchRelativeShapeQuery(const Shape* arShape1, const Shape* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;
@@ -21664,8 +21664,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21673,7 +21673,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -21791,8 +21791,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21800,7 +21800,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -21865,8 +21865,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21874,7 +21874,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -21939,8 +21939,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -21948,7 +21948,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -22013,8 +22013,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_4(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_4(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22022,7 +22022,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -22087,8 +22087,8 @@ struct Query {
     Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_5(Query* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22096,7 +22096,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         Vec3 v082 = arShape1->inner.v08;
         Vec3 diff;
@@ -22161,8 +22161,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22170,7 +22170,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;
@@ -22310,8 +22310,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22319,7 +22319,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;
@@ -22384,8 +22384,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5(const ShapeA* a, const ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22393,7 +22393,7 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
+float DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;
@@ -22458,8 +22458,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const _14099c030_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5(const _14099c030_ShapeA* a, const _14099c030_ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const _14099c030_InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5(const _14099c030_ShapeA* a, const _14099c030_ShapeB* b);
 
 inline bool IsPairFlagSet_14099c030(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22467,7 +22467,7 @@ inline bool IsPairFlagSet_14099c030(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c030(const _14099c030_ShapeA* arShape1, const _14099c030_ShapeB* arShape2) {
+float DispatchRelativeShapeQuery_14099c030(const _14099c030_ShapeA* arShape1, const _14099c030_ShapeB* arShape2) {
     if (IsPairFlagSet_14099c030(arShape1->flags) && IsPairFlagSet_14099c030(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;
@@ -22532,8 +22532,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const _14099c0e0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere_2(const _14099c0e0_ShapeA* a, const _14099c0e0_ShapeB* b);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const _14099c0e0_InnerB* bInner);
+extern "C" float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere_2(const _14099c0e0_ShapeA* a, const _14099c0e0_ShapeB* b);
 
 inline bool IsPairFlagSet_14099c0e0(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -22541,7 +22541,7 @@ inline bool IsPairFlagSet_14099c0e0(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery_14099c0e0(const _14099c0e0_ShapeA* arShape1, const _14099c0e0_ShapeB* arShape2) {
+float DispatchRelativeShapeQuery_14099c0e0(const _14099c0e0_ShapeA* arShape1, const _14099c0e0_ShapeB* arShape2) {
     if (IsPairFlagSet_14099c0e0(arShape1->flags) && IsPairFlagSet_14099c0e0(arShape2->flags)) {
         NiPoint3 v082 = arShape1->inner.v08;
         NiPoint3 diff;

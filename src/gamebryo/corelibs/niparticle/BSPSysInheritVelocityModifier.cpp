@@ -30,9 +30,9 @@ struct BSPSysInheritVelocityModifier
 struct Arg1
 {
 	char pad00[0x54];
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int fChanceToInherit;
+	unsigned int fVelocityMultiplier;
+	unsigned int fVelocityVariation;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -40,10 +40,10 @@ void NiPSysModifier_CopyMembers();
 void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
-	apDest->u54 = u54;
-	apDest->u58 = u58;
+	apDest->fChanceToInherit = u54;
+	apDest->fVelocityMultiplier = u58;
 	unsigned int u5c2 = fVelocityVariation;
-	apDest->u5c = u5c2;
+	apDest->fVelocityVariation = u5c2;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
 
@@ -51,14 +51,13 @@ void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apDest)
 uint64_t NiPSysModifier_LoadBinary();
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t BSPSysInheritVelocityModifier_LoadBinary(uint64_t self, NiStream* arStream)
+void BSPSysInheritVelocityModifier_LoadBinary(uint64_t self, NiStream* arStream)
 {
     NiPSysModifier_LoadBinary();
     NiStream_ReadLinkID(arStream);
     arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x54), 4);
     arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x58), 4);
-    const uint64_t callResult5 = arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x5c), 4);
-    return callResult5;
+    arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x5c), 4);
 }
 
 // @f4 0x141c5c850  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:157
@@ -111,15 +110,14 @@ public:
     virtual void SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t BSPSysInheritVelocityModifier_SaveBinary(BSPSysInheritVelocityModifier* self, NiStream* arStream)
+void BSPSysInheritVelocityModifier_SaveBinary(BSPSysInheritVelocityModifier* self, NiStream* arStream)
 {
     NiPSysModifier_SaveBinary();
     NiAVObject* value3 = self->pEmitter;
     reinterpret_cast<DispatchInterface_24*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x54, 4);
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x58, 4);
-    const uint64_t callResult5 = arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x5c, 4);
-    return callResult5;
+    arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x5c, 4);
 }
 
 // @f4 0x141c5caa0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:24

@@ -17982,7 +17982,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
     ppack->ePROCEDURE_TYPE = 10;
     PackageTarget_SetTargType(ppack->pPackTarg, PTT_REFERENCE);
     PackageTarget_SetTargReference(ppack->pPackTarg, apTarget);
-    int idistance = iAISocialDistanceToTriggerEvent_uValue_str;
+    unsigned int idistance = iAISocialDistanceToTriggerEvent_uValue_str;
     if (!ActorMover_IsPathing(Actor_GetCurrentActorMover(this))) {
       DetectionState *state = 0;
       if (apTarget && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {
@@ -18871,7 +18871,7 @@ void PackageTarget_dtor(uint8_t *);
 
 int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 
-uint8_t PlayerCharacter_ModPickPocketWarning(uint64_t);
+void PlayerCharacter_ModPickPocketWarning(uint64_t);
 inline bool bit_21(uint32_t f) { return (f >> 21) & 1; }
 
 class MemoryContextScope {
@@ -22075,7 +22075,7 @@ struct ProcessTransitionState {
     bool suppressProcessUpdates;
 };
 
-extern bool RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
+extern void RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);  // Effective package, including the interrupt package.
 extern ActiveEffectList* AIProcess_GetActiveEffectList(AIProcess* process);
 extern float Calendar_GetHour(const Calendar* calendar);
@@ -22675,7 +22675,7 @@ namespace AIProcessUtils {
 bool LockDoorsatLocation(TESObjectREFR* reference, __int64 context);
 }
 
-bool RemoveSayToTopicInfoExtraData(ExtraDataList* list);
+void RemoveSayToTopicInfoExtraData(ExtraDataList* list);
 bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
 bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned int* handle);
@@ -31501,7 +31501,7 @@ BGSMovementType* Actor::GetMovementType() const
     if (!found || (preturnMoveType = BGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
     {
         BGSMovementType::LocalBaseMoveType ebaseType = GetCurrentMovementType();
-        LocalTESRace* prace = (*(LocalActorVtbl* const*)this)->GetVisualsRace(this);
+        TESRace* prace = (*(LocalActorVtbl* const*)this)->GetVisualsRace(this);
         if (!prace || (preturnMoveType = prace->GetBaseMovementType(ebaseType)) == 0)
             BGSMovementType::GetDefaultMovementType(ebaseType);
     }

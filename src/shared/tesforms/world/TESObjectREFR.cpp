@@ -1053,8 +1053,8 @@ namespace ns_TESObjectREFR_BelongsInGroup {
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -1088,7 +1088,7 @@ struct TESObjectREFR
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -1607,7 +1607,7 @@ struct Info { uint8_t unk00[0x51]; bool bVoiceDone; };
 struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
-    Info* psayextra = (Info*)GetSayToTopicInfoExtraData(self->spExtraList);
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(self->spExtraList);
     bool bdone = false;
     if (psayextra) bdone = !psayextra->bVoiceDone;
     return bdone;
@@ -2218,7 +2218,7 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pform == nullptr) {
         return;
     }
-    void* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
+    TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
     if (pref == nullptr) {
         return;
     }
@@ -2315,7 +2315,7 @@ struct ActorState {
     virtual void unk108() {}
     virtual void unk110() {}
     virtual void unk118() {}
-    virtual uint32_t unk120() { return 0; }
+    virtual uint32_t DoGetSitSleepState() { return 0; }
 };
 
 class TESObjectREFR {
@@ -2551,7 +2551,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
             bool bhasVoice = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer, 0, 0, 0);
             actor->m_uFlags |= 0x80;
             actor->hDialogueItemTarget = hPlayer;
-            if (actor->subobject.unk120() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
+            if (actor->subobject.DoGetSitSleepState() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
             {
                 Actor_EndInterruptPackage(actor, false);
                 AIProcess_CreateFollownoEscort(actor->pCurrentProcess, actor, true, false);
@@ -4339,12 +4339,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetDangerous();
+    bool TESObjectREFR_GetDangerous();
 };
 
-void TESObjectREFR::TESObjectREFR_GetDangerous()
+bool TESObjectREFR::TESObjectREFR_GetDangerous()
 {
-    data_pObjectReference->GetDangerous();
+    return data_pObjectReference->GetDangerous();
 }
 }   // namespace ns_TESObjectREFR_GetDangerous
 
@@ -5985,7 +5985,7 @@ struct Object12
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m_uiRefCount; // +0x8
 };
 
@@ -6124,7 +6124,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 result12 = _InterlockedExchangeAdd((long*)&sub3->m_uiRefCount, -1);
                 if (((result12 - 1) & 0x3ff) == 0)
                 {
-                    result13 = sub3->vf1();
+                    result13 = sub3->DeleteThis();
                 }
                 value33 = value30;
             }
@@ -7511,13 +7511,13 @@ struct NiRefObject;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -8621,7 +8621,7 @@ extern "C" void BSUtilities_GetObjectByName(void* self, void* name, uint8_t flag
 
 extern "C" void TESObjectREFR_GetLookAtNode(void* self)
 {
-    void* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
+    NiAVObject* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
     if (p3d != nullptr) {
         BSUtilities_GetObjectByName(p3d, &FixedStrings_strLookAtNode, 1, 1);
     }
@@ -9701,7 +9701,7 @@ extern "C" void BGSScene_SetCurrentActionComplete(void* self, void* obj, uint32_
 
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(TESObjectREFR* self, uint32_t aeType)
 {
-    void* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
+    BGSScene* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
     if (pscene != nullptr) {
         BGSScene_SetCurrentActionComplete(pscene, self, aeType);
     }
@@ -11455,7 +11455,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
+    if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
@@ -11690,8 +11690,8 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -11931,7 +11931,7 @@ void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
 void ExtraDataList_SetAmmoCount(ExtraDataList* extra, int32_t count);
-bool RemoveCountExtraData(ExtraDataList* extra);
+void RemoveCountExtraData(ExtraDataList* extra);
 void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* extra, ExtraDataList* source);
 bool ExtraDataList_GetExtraFlag(ExtraDataList* extra, uint32_t type);
 void ExtraDataList_SetExtraFlag(ExtraDataList* extra, uint32_t type, bool value);
@@ -11996,7 +11996,7 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (apObject == pPlayer->pCommandTarget)
         PlayerCharacter_SetCurrentCommandTarget(pPlayer, false);
 
-    int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
+    unsigned int iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
     if (iammocount)
     {
         ExtraDataList_SetAmmoCount(apObject->spExtraList, 0);
@@ -12286,13 +12286,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -13670,13 +13670,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -14866,7 +14866,7 @@ struct TESObjectREFR
     virtual void unk05();
     virtual void unk06();
     virtual void unk07();
-    virtual void unk08();
+    virtual void ClearData();
     virtual void unk09();
     virtual void unk0A();
     virtual void unk0B();
@@ -15117,13 +15117,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -15489,8 +15489,8 @@ struct ExtraDataList
 struct TESObjectREFR
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
     virtual float GetBaseActorValue(const void* avInfo) const = 0;
     uint8_t unk08_pad[0xa0];
     ExtraDataList* extraList;
@@ -18424,12 +18424,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetRandomAnim();
+    bool TESObjectREFR_GetRandomAnim();
 };
 
-void TESObjectREFR::TESObjectREFR_GetRandomAnim()
+bool TESObjectREFR::TESObjectREFR_GetRandomAnim()
 {
-    data_pObjectReference->GetRandomAnim();
+    return data_pObjectReference->GetRandomAnim();
 }
 }   // namespace ns_TESObjectREFR_GetRandomAnim
 
@@ -20971,13 +20971,13 @@ struct LOADED_REF_DATA
 struct NiControllerSequence
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void IsMultiBoundNode();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -21091,13 +21091,13 @@ struct TESObjectREFR;
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void InitializeData();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -22074,8 +22074,8 @@ namespace ns_TESObjectREFR_SetAltered {
 struct TESObjectCELL
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -22109,7 +22109,7 @@ struct TESObjectCELL
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -22120,8 +22120,8 @@ struct TESObjectCELL
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -22155,7 +22155,7 @@ struct TESObjectREFR
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual void unk120();
+    virtual void GetOnLocalMap();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -23806,6 +23806,7 @@ public:
     uint16_t sCellFlags;          // 40 (bit 0: interior)
     uint8_t unknown042[0x86];
     TESWorldSpace* worldSpace;   // C8
+    TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? 0 : worldSpace; }
 };
 
 // src: RTTI (PlayerCharacter); currentLocation after CommonLibF4 PlayerCharacter.h
@@ -24042,7 +24043,7 @@ BGSLocation* TESObjectREFR::GetCurrentLocation() const
         return TESObjectCELL_GetLocation(pParentCell);
     }
     TESObjectCELL* cell = GetSaveParentCell();
-    if (cell && !(cell->sCellFlags & 1) && cell->worldSpace) {
+    if (cell && cell->GetWorldSpace()) {
         return TESWorldSpace_GetLocationForWorldCoord(cell->worldSpace, data.Location);
     }
     return ExtraDataList_GetLocation(spExtraList);
@@ -25860,7 +25861,7 @@ uint32_t BGSWaterCollisionManager_ProcessBody(hknpBodyId id, void* world, float 
 
 // src: reasoned name (TESObjectREFR virtual slot 193; tests the id against the parent cell's world)
 bool TESObjectREFR_ProcessInWater(TESObjectREFR* ref, hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime) {
-    void* pphysicsWorld;
+    hknpBSWorld* pphysicsWorld;
     if (ref->pParentCell)
         pphysicsWorld = TESObjectCELL_GetbhkWorld(ref->pParentCell)->spWorldNP;
     else
@@ -26017,8 +26018,8 @@ struct TESObjectREFR {
 
 struct IStaticAvoidNodeManager {
     virtual void unk00();
-    virtual void unk08(BSPathingLocation* event, float value, int flag);
-    virtual void unk10(BSPathingLocation* event, float value, int flag);
+    virtual void AddAvoidNode(BSPathingLocation* event, float value, int flag);
+    virtual void RemoveAvoidNode(BSPathingLocation* event, float value, int flag);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -26037,13 +26038,13 @@ void TESObjectREFR::AttachStaticAvoidNode(bool aAttach, float aRadius)
         BSPathingLocation pathingLoc;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &pathingLoc, this);
         BSPathingLocation_ResolveNavMeshLocation(&pathingLoc);
-        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->unk08(&pathingLoc, aRadius, 1);
+        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->AddAvoidNode(&pathingLoc, aRadius, 1);
         BSPathingLocation_dtor(&pathingLoc);
     } else {
         BSPathingLocation pathingLoc;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &pathingLoc, this);
         BSPathingLocation_ResolveNavMeshLocation(&pathingLoc);
-        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->unk10(&pathingLoc, aRadius, 1);
+        BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->RemoveAvoidNode(&pathingLoc, aRadius, 1);
         BSPathingLocation_dtor(&pathingLoc);
     }
 }
@@ -26441,6 +26442,12 @@ extern "C" void TESObjectREFR_HasKeywordHelper(TESObjectREFR* self, void* apKeyw
 // @f4 0x140412240  shared/tesforms/world/TESObjectREFR.cpp:15620
 namespace ns_TESObjectREFR_FreeLoadedData {
 // src: PC_PDB_2019 0x140412240 (declaration types; members are read and written at byte offsets)
+struct LOADED_REF_DATA
+{
+    char pad0[0x8];
+    uint64_t m_spData3D; // +0x8
+};
+
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -26458,7 +26465,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
     uint8_t* sayToExtra;
     t0 = *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData;
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
+        t1 = ((LOADED_REF_DATA*)t0)->m_spData3D;
         if ((t1 != (uint64_t)0)) {
             ((NiRefObject *)t1)->DecRefCount();
         }

@@ -3300,11 +3300,9 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
         arr.ResizeNoConstruct(arr.pHeap, newSize);
         if (newSize > oldSize) {
             Ptr<GFx::ASStringNode>* p = arr.Data + oldSize;
-            size_t count = newSize - oldSize;
-            while (count) {
+            for (size_t count = newSize - oldSize; count; --count) {
                 new (p) Ptr<GFx::ASStringNode>();
                 ++p;
-                --count;
             }
         }
         if (val)

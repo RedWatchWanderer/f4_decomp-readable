@@ -18,11 +18,11 @@ struct __declspec(align(32)) ParamBuffer
 void hkQuaterniond_setAxisAngle_double(ParamBuffer* params);
 void* hkRotationd_set(void* arg, ParamBuffer* params);
 
-void* hkRotationd_setAxisAngle_double(void* arg)
+void hkRotationd_setAxisAngle_double(void* arg)
 {
     ParamBuffer q;
     hkQuaterniond_setAxisAngle_double(&q);
-    return hkRotationd_set(arg, &q);
+    hkRotationd_set(arg, &q);
 }
 }   // namespace ns_hkRotationd_setAxisAngle_double
 

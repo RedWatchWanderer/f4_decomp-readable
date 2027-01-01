@@ -297,7 +297,7 @@ void ConstraintGroups::init(hknpWorld* world, const ConstraintStates& states, in
     reserve(world->m_spaceSplitter->getNumLinks());
 
     int currLinkIdx = -1;
-    int currLinkCost = 0;
+    unsigned int currLinkCost = 0;
     int currLinkFirstIndex = firstIndex;
 
     for (int i = firstIndex; i <= lastIndex; ++i)

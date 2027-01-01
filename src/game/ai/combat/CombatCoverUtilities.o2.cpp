@@ -2485,7 +2485,7 @@ struct BSPathingStreamRead
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual uint8_t unknown060(uint32_t* outValue);
+    virtual uint8_t DoReadNumericID(uint32_t* outValue);
 };
 
 struct BSNavmeshInfoMap
@@ -2500,7 +2500,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
     uint32_t infoID = 0;
-    uint8_t bret = object->unknown060(&infoID);
+    uint8_t bret = object->DoReadNumericID(&infoID);
     if (infoID != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);
@@ -2529,7 +2529,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -2563,7 +2563,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -2600,7 +2600,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -2625,7 +2625,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -3427,9 +3427,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
+void CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities
 
@@ -3439,9 +3439,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3451,9 +3451,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3463,9 +3463,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3983,7 +3983,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write {
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -3994,7 +3994,7 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void WriteID(uint32_t id);
+    virtual void DoWriteNumericID(uint32_t id);
 };
 
 
@@ -4005,7 +4005,7 @@ bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* arStr
     uint32_t id = 0;
     if (object)
         id = object->NavMeshID;
-    arStream->WriteID(id);
+    arStream->DoWriteNumericID(id);
     arStream->WriteUInt16(arVal->usTriangle);
     arStream->WriteUInt32(arVal->iEdgeIndex);
     return true;
@@ -4054,7 +4054,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4063,7 +4063,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities
 
@@ -4309,10 +4309,10 @@ void atexit_registerCombatCoverLocation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverLocation()
+void init_registerCombatCoverLocation()
 {
     AutoRegisterCombatObject_CombatCoverLocation_ctor(&registerCombatCoverLocation);
-    return atexit_atonexit(atexit_registerCombatCoverLocation);
+    atexit_atonexit(atexit_registerCombatCoverLocation);
 }
 }   // namespace ns_init_registerCombatCoverLocation
 
@@ -4325,10 +4325,10 @@ void atexit_registerCombatCoverSearch();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearch()
+void init_registerCombatCoverSearch()
 {
     AutoRegisterCombatObject_CombatCoverSearch_ctor(&registerCombatCoverSearch);
-    return atexit_atonexit(atexit_registerCombatCoverSearch);
+    atexit_atonexit(atexit_registerCombatCoverSearch);
 }
 }   // namespace ns_init_registerCombatCoverSearch
 
@@ -4341,10 +4341,10 @@ void atexit_registerCombatCoverSearchDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchDebugData()
+void init_registerCombatCoverSearchDebugData()
 {
     AutoRegisterCombatObject_CombatCoverSearchDebugData_ctor(&registerCombatCoverSearchDebugData);
-    return atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
+    atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
 }
 }   // namespace ns_init_registerCombatCoverSearchDebugData
 
@@ -4357,10 +4357,10 @@ void atexit_registerCombatCoverSearchResult();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchResult()
+void init_registerCombatCoverSearchResult()
 {
     AutoRegisterCombatObject_CombatCoverSearchResult_ctor(&registerCombatCoverSearchResult);
-    return atexit_atonexit(atexit_registerCombatCoverSearchResult);
+    atexit_atonexit(atexit_registerCombatCoverSearchResult);
 }
 }   // namespace ns_init_registerCombatCoverSearchResult
 
@@ -4373,10 +4373,10 @@ void atexit_registerCombatEnterCoverPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatEnterCoverPathController()
+void init_registerCombatEnterCoverPathController()
 {
     AutoRegisterCombatObject_CombatEnterCoverPathController_ctor(&registerCombatEnterCoverPathController);
-    return atexit_atonexit(atexit_registerCombatEnterCoverPathController);
+    atexit_atonexit(atexit_registerCombatEnterCoverPathController);
 }
 }   // namespace ns_init_registerCombatEnterCoverPathController
 
@@ -4389,10 +4389,10 @@ void atexit_registerCombatMantlePathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMantlePathController()
+void init_registerCombatMantlePathController()
 {
     AutoRegisterCombatObject_CombatMantlePathController_ctor(&registerCombatMantlePathController);
-    return atexit_atonexit(atexit_registerCombatMantlePathController);
+    atexit_atonexit(atexit_registerCombatMantlePathController);
 }
 }   // namespace ns_init_registerCombatMantlePathController
 

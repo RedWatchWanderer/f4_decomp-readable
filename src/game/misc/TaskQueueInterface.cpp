@@ -7287,7 +7287,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* v4();
+    virtual Node* IsNode();
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, void** visitor)
@@ -7298,7 +7298,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, 
         if (casted) {
             BSClothExtraData_ScaleSkinBones(casted, *visitor);
         }
-        Node* node = apAVObject->v4();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.esize;
             for (uint32_t i = 0; i < count && result != 1; ++i) {
@@ -7734,28 +7734,23 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->uiSize;
-        if (count != 0)
+        for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            do
+            if (pTable->m8 != zero)
             {
-                --count;
-                if (pTable->m8 != zero)
+                BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
+                NiRefObject* value = pTable->m0;
+                pTable->m8 = zero;
+                if (value != nullptr)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
-                        if (refCount == 0)
-                        {
-                            value->DeleteThis();
-                        }
+                        value->DeleteThis();
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            }
+            pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8501,7 +8496,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tas
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8510,7 +8505,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQu
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
@@ -8760,10 +8755,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface {
 extern float fHk2BSScaleSC_TaskQueueInterface;
 extern float fBS2HkScaleSC_TaskQueueInterface;
 
-float init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
+void init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
 {
     fBS2HkScaleSC_TaskQueueInterface = 1.0f / fHk2BSScaleSC_TaskQueueInterface;
-    return 1.0f / fHk2BSScaleSC_TaskQueueInterface;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface
 

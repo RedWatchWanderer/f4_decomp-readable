@@ -82,7 +82,7 @@ void hknpHybridBroadPhaseUtils::addBody(Tree *tree, hknpBodyId idx,
     volume.m_min[0] = volume.m_min[1] = volume.m_min[2] = 0xffff;
     volume.m_max[0] = volume.m_max[1] = volume.m_max[2] = 0;
     volume.m_key = volume.m_key1 = 0;
-    int thisLeafIdx = tree->allocateLeafDataIdx();
+    unsigned int thisLeafIdx = tree->allocateLeafDataIdx();
     rootNode->m_leafData.m_leafArrayIdx = thisLeafIdx;
     rootNode->m_leafData.m_leafFlg = 0x7fffffff;
     tree->m_leafDatas[thisLeafIdx].m_numAabbs = 0;

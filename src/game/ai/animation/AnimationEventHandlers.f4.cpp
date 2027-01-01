@@ -2520,7 +2520,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
             }
             {
                 NiAVObject* pobj=pref->methods->get3D(pref);
-                int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
+                unsigned int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
                 if (pobj) {
                     TESBoundObject* base=pref->Base();
                     arActor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),pobj,base);

@@ -48,7 +48,7 @@ public:
     virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
-uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
+void PathIdleData_Write(uint64_t self, uint64_t arStream)
 {
     MovementCorrection_Write((self + 4));
     IdleResultMovementData_Write(self + 0xa0, arStream);
@@ -57,7 +57,7 @@ uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
     reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(value7));
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
-    return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(value10));
+    reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(value10));
 }
 
 // @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
@@ -253,7 +253,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
   bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
-  (*reinterpret_cast<const StoredCallback1*>((*arStream + 0x50)))((uint64_t)(arStream), (uint64_t)(bhasIdleData));
+  reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(bhasIdleData);
 
   if (bhasIdleData) {
 
@@ -261,7 +261,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
   }
 
-  (*reinterpret_cast<const StoredCallback3*>((*arStream + 0x20)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState));
+  reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState);
 
   return;
 
@@ -308,7 +308,7 @@ struct BSPathingStreamRead
     virtual void unk48();
     virtual void unk50(bool* needed);
     virtual void unk58();
-    virtual void unk60(void* data);
+    virtual void DoReadNumericID(void* data);
 };
 
 void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
@@ -328,7 +328,7 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
             target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->unk60(&target->spIdleData->IdleData_IdleFormID);
+        source->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
     source->unk20(&value);

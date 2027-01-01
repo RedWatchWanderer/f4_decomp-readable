@@ -19,7 +19,7 @@ struct hknpCollisionDispatcher
 {
     int m_keyframeCacheCreationMask; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* m_dispatchTable; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
     void* m20; // +0x20
@@ -72,7 +72,7 @@ hknpCollisionDispatcher* hknpCollisionDispatcher_ctor(hknpCollisionDispatcher* a
         cur = (Object2*)((uint8_t*)cur + 0x28);
         cur2 = cur2 - 1;
     } while ((cur2) != 0);
-    apArg1->m8 = nullCacheCreator;
+    apArg1->m_dispatchTable = nullCacheCreator;
     apArg1->m10 = nullCacheCreator;
     apArg1->m30 = nullCacheCreator;
     apArg1->m18 = nullCacheCreator;

@@ -531,7 +531,7 @@ void BSSimpleList_char_dtor_FileFinder(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x141b4fe40  bscore/BSTArray.inl:155

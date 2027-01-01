@@ -301,7 +301,7 @@ void NiPSysData::LoadBinary(NiStream &kStream)
     }
     m_pkParticleInfo = new NiParticleInfo[m_usVertices];
     if (kStream.m_uiNifFileVersion >= 0x14000002) {
-        bool bHasRotationSpeeds;
+        unsigned char bHasRotationSpeeds;
         kStream.m_pkIstr->Read(&bHasRotationSpeeds, sizeof(bHasRotationSpeeds));
         if (bHasRotationSpeeds)
             m_pfRotationSpeeds = static_cast<float*>(NiMalloc_uint64(m_usVertices * sizeof(float)));

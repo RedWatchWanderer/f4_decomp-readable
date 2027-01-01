@@ -76,6 +76,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -87,7 +93,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint64_t size)
 {
     NiBinaryStream* w = stream->m_pkOstr;
-    w->m_uiAbsoluteCurrentPos += w->DoWrite(buffer, size);
+    w->Write(buffer, size);
 }
 
 static inline void WriteByte(NiStream* stream, uint8_t value)
@@ -553,7 +559,7 @@ void CreateNS_NiMorphData_Create(void)
 namespace ns_NiMorphData_MorphTarget_vector_deleting_dtor {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -625,7 +631,7 @@ __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
                     t13 = (int)_InterlockedDecrement((long*)(t11));
                     if (t13 == (int)0) {
                         v1048 = (__int64)(*(__int64*)((char*)(v1047)));
-                        ((NiRefObject*)(v1047))->s1();
+                        ((NiRefObject*)(v1047))->DeleteThis();
                     }
                 }
                 v1062 = (__int64)(v1014);

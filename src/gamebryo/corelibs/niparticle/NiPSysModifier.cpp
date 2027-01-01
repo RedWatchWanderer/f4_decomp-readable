@@ -67,6 +67,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -80,7 +86,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -108,7 +114,7 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 		NiStream_LoadFixedString(&kStream, &self->m_kName);
 	StreamRead(&kStream, &self->m_uiOrder, 4);
 	NiStream_ReadLinkID(&kStream);
-	char bActive;
+	unsigned char bActive;
 	StreamRead(&kStream, &bActive, 1);
 	self->m_bActive = bActive != 0;
 }

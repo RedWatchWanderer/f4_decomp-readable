@@ -307,7 +307,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -349,7 +349,7 @@ extern "C" void BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(BSTA
 
 static inline uint64_t ReadBytes(NiBinaryStream* stream, void* buffer, uint32_t size)
 {
-    uint64_t result = stream->Read(buffer, size);
+    uint64_t result = stream->DoRead(buffer, size);
     stream->m_uiAbsoluteCurrentPos += result;
     return result;
 }
@@ -370,7 +370,7 @@ void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream,
         {
             ReadBytes(stream, &OptimalDirectionAndSpeedA.pBuffer[ui].First, 4);
             NiBinaryStream* stream2 = stream;
-            uint64_t result = stream2->Read(&OptimalDirectionAndSpeedA.pBuffer[ui].Second, 4);
+            uint64_t result = stream2->DoRead(&OptimalDirectionAndSpeedA.pBuffer[ui].Second, 4);
             stream2->m_uiAbsoluteCurrentPos += result;
         }
     }
@@ -548,7 +548,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* data, uint32_t size);
+    virtual size_t DoRead(void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -573,7 +573,7 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, u
 {
     SaveLoadBinaryHelpers_LoadContourArray(&arStream, auiStreamVersionC, &contours);
     if (auiStreamVersionC >= 2) {
-        arStream.m_uiAbsoluteCurrentPos += arStream.Read(&bDirectionCollection, sizeof(bDirectionCollection));
+        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(&bDirectionCollection, sizeof(bDirectionCollection));
     }
 }
 }   // namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl
@@ -2556,7 +2556,7 @@ void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 
 // @f4 0x1416f2800  bssystem/bstcreatefactory.h:110

@@ -1722,7 +1722,6 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     unsigned int v1115;
     __int64 v1116;
     __int64 processAgentResult;
-    unsigned int i;
     __int64 v1131;
     __int64 v1132;
     __int64 v1133;
@@ -1821,25 +1820,21 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     *(unsigned char*)&v_lh0 = (unsigned char)((unsigned char)(v1012));
     processAgentResult = (__int64)MovementPathManagerArbiter_ProcessAgentResult((__int64)(v1116), (int)((int)(v1115)), (__int64)(v1114));
     if ((unsigned char)(v_lh0) != (unsigned char)(v1012)) {
-        i = (unsigned int)((unsigned int)(v1012));
-        if ((unsigned int)*(int*)((char*)(v1013) + 56) > i) {
-            do {
-                v1131 = (unsigned int)(i);
-                v1132 = (__int64)(v1131 << (unsigned char)6);
-                v1133 = (__int64)(v1132 + (__int64)*(__int64*)((char*)((__int64)&lframe) + 24));
-                if ((int)*(int*)((char*)(v1133)) == (int)4) {
-                    t30 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1133) + 50) & (unsigned char)2);
-                    if (t30 <= (unsigned char)0) {
-                        v1134 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS));
-                        v1135 = (float)(*(float*)((char*)(v1133) + 56));
-                        v1136 = (__int64)(v1133 + (__int64)8);
-                        v1137 = (__int64)(*(__int64*)((char*)(v1134)));
-                        v1138 = (unsigned int)((unsigned int)0);
-                        ((IStaticAvoidNodeManager*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
-                    }
+        for (unsigned int i = (unsigned int)((unsigned int)(v1012)); i < (unsigned int)*(int*)((char*)(v1013) + 56); i = (unsigned int)(i + (unsigned int)1)) {
+            v1131 = (unsigned int)(i);
+            v1132 = (__int64)(v1131 << (unsigned char)6);
+            v1133 = (__int64)(v1132 + (__int64)*(__int64*)((char*)((__int64)&lframe) + 24));
+            if ((int)*(int*)((char*)(v1133)) == (int)4) {
+                t30 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1133) + 50) & (unsigned char)2);
+                if (t30 <= (unsigned char)0) {
+                    v1134 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS));
+                    v1135 = (float)(*(float*)((char*)(v1133) + 56));
+                    v1136 = (__int64)(v1133 + (__int64)8);
+                    v1137 = (__int64)(*(__int64*)((char*)(v1134)));
+                    v1138 = (unsigned int)((unsigned int)0);
+                    ((IStaticAvoidNodeManager*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
                 }
-                i = (unsigned int)(i + (unsigned int)1);
-            } while (i < (unsigned int)*(int*)((char*)(v1013) + 56));
+            }
         }
     }
     LocalL:;

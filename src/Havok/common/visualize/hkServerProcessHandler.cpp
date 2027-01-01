@@ -95,11 +95,10 @@ struct Object2
 
 extern unsigned char cmds[];
 
-void* hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg1, Object* commands, Object2* numCommands)
+void hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = cmds;
     numCommands->m0 = 2;
-    return cmds;
 }
 }   // namespace ns_hkServerProcessHandler_getConsumableCommands
 

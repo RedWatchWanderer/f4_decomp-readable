@@ -345,13 +345,13 @@ struct BSThreadStages {
 struct BSThreadStagesManager {
     void* unk00;               // 00
     BSThreadStages** pElements;  // 08
-    int Signal(unsigned int group, unsigned int index) const;
+    void Signal(unsigned int group, unsigned int index) const;
 };
 
 // src: Windows import (SetEvent); signals event j of group i. Name unknown.
-int BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage) const
+void BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage) const
 {
-    return SetEvent(pElements[auiThread]->pElements[auiStage]);
+    SetEvent(pElements[auiThread]->pElements[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_Signal
 
@@ -532,12 +532,8 @@ struct Container {
 
 extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*aFunc)(void*))
 {
-    uint32_t I = 0;
-    if (self->uiNumElements > 0) {
-        do {
-            aFunc(&self->pElements[I]);
-            ++I;
-        } while (I < self->uiNumElements);
+    for (uint32_t I = 0; I < self->uiNumElements; ++I) {
+        aFunc(&self->pElements[I]);
     }
 }
 
@@ -759,13 +755,9 @@ struct BSThreadStages {
 
 extern "C" void BSThreadStages_dtor(BSThreadStages* self)
 {
-    uint32_t i = 0;
-    if (self->uiNumElements > 0) {
-        do {
-            void* handle = self->pElements[i];
-            reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(handle);
-            ++i;
-        } while (i < self->uiNumElements);
+    for (uint32_t i = 0; i < self->uiNumElements; ++i) {
+        void* handle = self->pElements[i];
+        reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(handle);
     }
     void** block = self->pElements;
     if (block != nullptr) {

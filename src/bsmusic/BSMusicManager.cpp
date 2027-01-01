@@ -25,9 +25,9 @@ namespace ns_BSMusicEvent_ProcessEvent {
 extern unsigned char MESource[];
 void* BSTEventSource_BSMusicEvent_Notify(void*, void*);
 
-void* BSMusicEvent_ProcessEvent(char* arEvt)
+void BSMusicEvent_ProcessEvent(char* arEvt)
 {
-    return BSTEventSource_BSMusicEvent_Notify(MESource, arEvt);
+    BSTEventSource_BSMusicEvent_Notify(MESource, arEvt);
 }
 }   // namespace ns_BSMusicEvent_ProcessEvent
 
@@ -1350,9 +1350,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MESink is statically initialised with the `anonymous namespace'::MusicEventSink vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::MusicEventSink object.
-int RegisterExitDestructor_MusicEventSink()
+void RegisterExitDestructor_MusicEventSink()
 {
-    return atexit_atonexit(atexit_MESink);
+    atexit_atonexit(atexit_MESink);
 }
 }   // namespace ns_init_MESink
 

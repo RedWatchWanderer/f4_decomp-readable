@@ -1241,7 +1241,7 @@ public:
     uint32_t Flags;     // 0x00
     void* Bonus;        // 0x08
     void* value_VNumber;       // 0x10
-    void* value_VS__2;        // 0x18
+    void* value_2;        // 0x18
 };
 
 extern char Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;   // target type info for the conversion
@@ -3637,7 +3637,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object, void* output, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object, void* output, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
@@ -3649,7 +3649,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 
 // @f4 0x142405870  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:79

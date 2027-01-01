@@ -133,7 +133,7 @@ public:
 uint64_t AITimeStamp_LoadGame(uint64_t, uint64_t);
 uint64_t BGSWorldLocation_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
@@ -142,19 +142,18 @@ uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuff
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
-            return callResult4;
+            return;
         }
         const uint64_t callResult5 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-        return callResult5;
+        return;
     }
     const uint64_t callResult3 = BGSWorldLocation_LoadGame(self + 0x8, apLoadGameBuffer);
     const uint64_t callResult4 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult5) < 8) {
-        return callResult5;
+        return;
     }
-    const uint64_t callResult6 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-    return callResult6;
+    AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 }   // namespace ns_CombatUnreachableTarget_LoadGame
 
@@ -1922,7 +1921,7 @@ class Actor;
 struct Result
 {
     uint8_t  pad000[0x24];
-    uint32_t field24;   // +0x24
+    uint32_t fTimeStamp;   // +0x24
 };
 
 // Looks the value up.  src: reasoned name
@@ -1939,7 +1938,7 @@ float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
     if (punreachableTarget != NULL)
     {
         union { uint32_t u; float f; } v;
-        v.u = punreachableTarget->field24;
+        v.u = punreachableTarget->fTimeStamp;
         return AITimer_fTimer - v.f;
     }
     return -FLT_MAX;
@@ -2883,15 +2882,15 @@ struct SearchContainer
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t isize = container->count;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = startIndex;
 
     while (i < isize) {
-        if (iretIndex != -1)
+        if (iretIndex != 0xFFFFFFFF)
             break;
         uint32_t key = target->key;
         if (container->items[i]->unk10() == key)
-            iretIndex = (int)i;
+            iretIndex = i;
         ++i;
     }
     return iretIndex;

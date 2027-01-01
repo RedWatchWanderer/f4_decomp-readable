@@ -1320,10 +1320,7 @@ void CombatBehaviorSurround::Enter()
     const float fdistanceMax = advanceRanges.fMinRange + foptimalRange + fCombatSurroundDistanceMax.uValue.f;
     const float fdistance = (fdistanceMax + minDistance) * 0.5f;
 
-    if (!CombatController_CheckMovement_BGSWorldLocation(pcombatController, target->GetWorldLocation(), fdistance))
-        goto checkPath;
-
-    {
+    if (CombatController_CheckMovement_BGSWorldLocation(pcombatController, target->GetWorldLocation(), fdistance)) {
         const float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(attacker, target);
         if (fsquaredDistance > fdistanceMax * fdistanceMax) {
             spPath = CombatPathUtilities::CreatePath(attacker, target, fdistance, CombatPath::SPEED_RUN);
@@ -1345,8 +1342,6 @@ void CombatBehaviorSurround::Enter()
             spPath->Start();
         }
     }
-
-checkPath:
     if (!spPath) {
         CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
         thread->SetFailed(true);

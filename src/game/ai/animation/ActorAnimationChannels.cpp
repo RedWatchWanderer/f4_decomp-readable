@@ -990,7 +990,7 @@ struct ActorSpeedSmoothedChannel_Actor_float { char pad00[0x20]; float fScale; }
 
 float TESObjectREFR_GetScale(uint64_t);
 
-float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
+void ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
@@ -998,7 +998,6 @@ float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Acto
     if (!(callResult121 >= value171)) {
         self->fScale = 1.0f;
     }
-    return callResult121;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset
 
@@ -1085,7 +1084,7 @@ struct PlayerFirstSpeedSmoothedChannel_Actor_float { char pad00[0x20]; float fSc
 
 float TESObjectREFR_GetScale(uint64_t);
 
-float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
+void PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
@@ -1093,7 +1092,6 @@ float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothed
     if (!(callResult121 >= value171)) {
         self->fScale = 1.0f;
     }
-    return callResult121;
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset
 
@@ -2061,7 +2059,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2070,7 +2068,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorA
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels
 

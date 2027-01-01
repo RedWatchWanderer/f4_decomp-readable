@@ -517,7 +517,7 @@ struct VatsMenuObj
     uint8_t pad1471[0xf];
     unsigned char m1480; // +0x1480
     uint8_t pad1481[0x7];
-    float m1488; // +0x1488
+    float FourLeafInstance_pFunctionsA_iAllocSize; // +0x1488
     uint8_t pad148c[0x90];
     unsigned char m151c; // +0x151c
 };
@@ -558,7 +558,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
     if (result7->pData == UserEvents_QLook_LookStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apEvent->fXValue, apEvent->fYValue);
-        apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);
+        apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->FourLeafInstance_pFunctionsA_iAllocSize);
         apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
     }
 }
@@ -1079,6 +1079,12 @@ int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading
 
 // @f4 0x140be37c0  game/interface/menus/VATSMenu.cpp:865
 namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints {
+struct NiAVObject
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 float BSRandom_Float0To1();
 
 struct NiPointer_TESObjectREFR {
@@ -1131,7 +1137,7 @@ VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointer_TESObjectREFR co
     spAimObj.m_pObject = aim;
     aim = arTargetPart.spPartObj.m_pObject;
     if (aim != nullptr) {
-        _InterlockedIncrement((long*)((uint8_t*)aim + 0x8));
+        _InterlockedIncrement(&((NiAVObject*)aim)->m_uiRefCount);
     }
     spAimObj.m_pObject = aim;
 

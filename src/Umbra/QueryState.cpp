@@ -261,40 +261,36 @@ private:
 // src: PDB 1.10.155
 int QueryState::findTomeByClusterPortal(int a1) {
     KeyOff key;
-    if (a1 < 0)
-        goto invalid;
+    if (a1 >= 0) {
+        Block* block = m_block;
+        if (a1 < (int)block->GetEnd()) {
+            if (!m_tome || !m_tome->m_portalCount)
+                return 0;
 
-    Block* block = m_block;
-    if (a1 >= (int)block->GetEnd())
-        goto invalid;
+            if (a1 >= m_cacheFirst && a1 - m_cacheFirst < m_cacheCount)
+                return m_cachedTome;
 
-    if (!m_tome || !m_tome->m_portalCount)
-        return 0;
-
-    if (a1 >= m_cacheFirst && a1 - m_cacheFirst < m_cacheCount)
-        return m_cachedTome;
-
-    key = loadKey(block);
-    int result;
-    {
-        int low = 0;
-        ActiveGuard guard(&m_counters);
-        const int* keys = 0;
-        if (key.v)
-            keys = (const int*)((const char*)block + key.v);
-        int high = (m_tome ? m_tome->m_portalCount : 0) - 1;
-        while (high - low > 0) {
-            int mid = (low + 1 + high) / 2;
-            if (a1 >= keys[mid])
-                low = mid;
-            else
-                high = mid - 1;
+            key = loadKey(block);
+            int result;
+            {
+                int low = 0;
+                ActiveGuard guard(&m_counters);
+                const int* keys = 0;
+                if (key.v)
+                    keys = (const int*)((const char*)block + key.v);
+                int high = (m_tome ? m_tome->m_portalCount : 0) - 1;
+                while (high - low > 0) {
+                    int mid = (low + 1 + high) / 2;
+                    if (a1 >= keys[mid])
+                        low = mid;
+                    else
+                        high = mid - 1;
+                }
+                result = low;
+            }
+            return result;
         }
-        result = low;
     }
-    return result;
-
-invalid:
     return -1;
 }
 

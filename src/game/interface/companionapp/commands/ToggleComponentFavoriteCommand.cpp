@@ -308,7 +308,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tog
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -317,7 +317,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Toggle
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand
 
@@ -411,10 +411,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand {
 extern float fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float fBS2HkScaleSC_ToggleComponentFavoriteCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand()
+void init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand()
 {
     fBS2HkScaleSC_ToggleComponentFavoriteCommand = 1.0f / fHk2BSScaleSC_ToggleComponentFavoriteCommand;
-    return 1.0f / fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand
 

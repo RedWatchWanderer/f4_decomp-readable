@@ -270,13 +270,12 @@ extern void* hknpMaterial_Members_8_m_enum;
 extern void* hknpMaterial_Members_9_m_enum;
 extern void* hknpMaterial_Members_13_m_enum;
 
-void* init_hknpMaterial_Members()
+void init_hknpMaterial_Members()
 {
     hknpMaterial_Members_3_m_enum = hknpMaterialTriggerTypeEnum;
     hknpMaterial_Members_8_m_enum = hknpMaterialCombinePolicyEnum;
     hknpMaterial_Members_9_m_enum = hknpMaterialCombinePolicyEnum;
     hknpMaterial_Members_13_m_enum = hknpMaterialMassChangerCategoryEnum;
-    return hknpMaterialMassChangerCategoryEnum;
 }
 
 // @f4 0x142ae7450  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:125

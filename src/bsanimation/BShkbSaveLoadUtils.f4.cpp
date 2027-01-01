@@ -1175,7 +1175,7 @@ public:
 bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* context, hkbNode* item)
 {
     uint32_t enodeType = item->m_type;
-    void* pgraph = context->m_behavior;
+    hkbBehaviorGraph* pgraph = context->m_behavior;
     if (enodeType == 0x4b) {
         BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);

@@ -471,7 +471,7 @@ bool Main_StartUp()
     BSSystemUtility_QInstance();
     BSGameDataSystemUtility_QInstance()->FindAndRegisterDLC(bAutoloadDLC_uValue_str);
     BSResource_SetAllowRuntimeStreamCreation(bInvalidateOlderFiles_uValue_str);
-    int uimaxThreads = iMaxJobThreads_uValue_str;
+    unsigned int uimaxThreads = iMaxJobThreads_uValue_str;
     TESModelDB_InitSDM();
     BSStaticTriShapeDB_InitSDM();
     BSFaceGenDB_InitSDM();
@@ -2251,7 +2251,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk139();
-    virtual void* Unk140();     // 140
+    virtual void* Get3D();     // 140
 
     uint8_t pad08[0xb8 - 0x08];
     TESObjectCELL* pData;     // b8
@@ -2306,7 +2306,7 @@ void LocalMain::Main_UpdateComplexCount()
     while (true && iter != RefArray::iterator(ComplexWatchRefsA, ComplexWatchRefsA.uiSize))
     {
         TESObjectREFR* pRef = iter->m_pObject;
-        if (pRef && (pRef->Unk140() || iter->m_pObject->ucFlag == 1) && iter->m_pObject->pData)
+        if (pRef && (pRef->Get3D() || iter->m_pObject->ucFlag == 1) && iter->m_pObject->pData)
         {
             if (iter->m_pObject->pData->cCellState == 8)
                 ++Main_iSceneIsComplex;

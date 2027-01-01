@@ -358,7 +358,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
         bool bframeReady = BinkWait(pBink) == 0;
         if (bframeReady) {
-            int32_t droppedFrames = Decompress_frame(pBink, pTextureSet, true);
+            unsigned int droppedFrames = Decompress_frame(pBink, pTextureSet, true);
             if (droppedFrames)
                 uiNumFramesSkipped += droppedFrames;
             BinkNextFrame(pBink);

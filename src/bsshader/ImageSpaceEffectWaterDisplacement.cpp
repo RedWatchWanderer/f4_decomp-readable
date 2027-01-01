@@ -292,13 +292,12 @@ extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_g;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_b;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_a;
 
-int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
+void init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
 {
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne = NiColorA_BLACK;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_g = NiColorA_BLACK_g;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_b = NiColorA_BLACK_b;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 
 // @f4 0x142b4e440  bsshader/ImageSpaceEffectWaterDisplacement.cpp:49
@@ -311,13 +310,12 @@ extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_g;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_b;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_a;
 
-int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
+void init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
 {
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo = NiColorA_BLACK;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_g = NiColorA_BLACK_g;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_b = NiColorA_BLACK_b;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 
 // @f4 0x142b4e480  bsshader/ImageSpaceEffectWaterDisplacement.cpp:40

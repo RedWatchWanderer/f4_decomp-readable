@@ -1237,7 +1237,7 @@ struct VATS
 // Takes the candidate reference when none is held yet and its field at +0xe0 is the expected one.
 void VATS::VATS_InitVATSActor(TESObjectREFR* apActor)
 {
-    if (!spStranger.m_pObject && apActor && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apActor) + 0xe0) == VATSMysteriousStranger_pForm)
+    if (!spStranger.m_pObject && apActor && ((Actor*)apActor)->data.pObjectReference == VATSMysteriousStranger_pForm)
         spStranger.NiPointer_Actor_operator_assign_BGSProcedureRange(apActor);
 }
 }   // namespace ns_VATS_InitVATSActor
@@ -5235,7 +5235,7 @@ struct SegmentedDwordArray {
 int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     uint32_t* end = array->Normalize(array->writeCursor);
     uint32_t* current = it.current;
@@ -7704,10 +7704,10 @@ struct VATSCameraContext {
 
     // Clears the VATS camera state, releases its buffers and forwards to the base reset.
     // src: reasoned name from the "UIVATSCameraOut" message sent here.
-    VATSCameraContext* Clear();
+    void Clear();
 };
 
-VATSCameraContext* VATSCameraContext::Clear() {
+void VATSCameraContext::Clear() {
     if (bPlayCameraZoomSounds) {
         bPlayCameraZoomSounds = false;
         UIUtils_PlayMenuSound_char("UIVATSCameraOut");
@@ -7724,7 +7724,7 @@ VATSCameraContext* VATSCameraContext::Clear() {
         spPreviousCommand = nullptr;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(block);
     }
-    return VATSCameraContext_ClearContext(this);
+    VATSCameraContext_ClearContext(this);
 }
 }   // namespace ns_VATSCameraContext_ResetPlayback
 
@@ -7968,7 +7968,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7977,7 +7977,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS()
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS
 

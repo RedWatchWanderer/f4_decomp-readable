@@ -991,17 +991,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1048,17 +1044,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* conta
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1116,13 +1108,12 @@ struct PersistentStringInfo {
     void* FilePath;
 };
 
-int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable* self, void* aFunctor, bool abFreeMemory)
 {
     HouseRefEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -1160,7 +1151,6 @@ int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer
 
@@ -1861,8 +1851,7 @@ void BSTScatterTableBase_dtor_PersistentStringInfo(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -1930,8 +1919,7 @@ void BSTScatterTableBase_dtor_StringFileInfo(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2471,7 +2459,7 @@ void BSTScatterTableKernel_ConstructEntry_StringFileInfo(ChainTarget* apEntry, v
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo
 
@@ -2816,7 +2804,7 @@ struct SortedArray {
 
 // Binary search; index of key or -1.
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
-    uint32_t iindex = 0xffffffff;
+    int iindex = -1;
     if (uiNumEntries) {
         uint32_t low = 0;
         uint32_t uihigh = uiNumEntries;
@@ -2830,7 +2818,7 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == 0xffffffff);
+        } while (low < uihigh && iindex == -1);
     }
     return iindex;
 }
@@ -2984,9 +2972,9 @@ void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Writes a form ID tag in front of a text.  src: STRING "<ID="
-int PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID, const char* apStringText)
+void PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID, const char* apStringText)
 {
-    return FormatTextBuffer(apBuf, auiBufSize, "%s%08X%c%s", "<ID=", auiID, '>', apStringText);
+    FormatTextBuffer(apBuf, auiBufSize, "%s%08X%c%s", "<ID=", auiID, '>', apStringText);
 }
 
 // @f4 0x1401b7540  bscore/BSTScatterTable.h:916
@@ -3471,8 +3459,8 @@ namespace ns_init_DLInfoMap {
 extern uint8_t atexit_DLInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_DLInfoMap(void) {
-    return atexit_atonexit(&atexit_DLInfoMap);
+void init_DLInfoMap(void) {
+    atexit_atonexit(&atexit_DLInfoMap);
 }
 }   // namespace ns_init_DLInfoMap
 
@@ -3485,10 +3473,10 @@ void atexit_ErrorStringC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "LOOKUP FAILED!" string and schedules its release.  src: STRING "LOOKUP FAILED!"
-int init_ErrorStringC()
+void init_ErrorStringC()
 {
     BSFixedStringCS_ctor_char(&ErrorStringC, "LOOKUP FAILED!");
-    return atexit_atonexit(atexit_ErrorStringC);
+    atexit_atonexit(atexit_ErrorStringC);
 }
 }   // namespace ns_init_ErrorStringC
 
@@ -3497,8 +3485,8 @@ namespace ns_init_ILInfoMap {
 extern uint8_t atexit_ILInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_ILInfoMap(void) {
-    return atexit_atonexit(&atexit_ILInfoMap);
+void init_ILInfoMap(void) {
+    atexit_atonexit(&atexit_ILInfoMap);
 }
 }   // namespace ns_init_ILInfoMap
 
@@ -3507,8 +3495,8 @@ namespace ns_init_PLInfoMap {
 extern uint8_t atexit_PLInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_PLInfoMap(void) {
-    return atexit_atonexit(&atexit_PLInfoMap);
+void init_PLInfoMap(void) {
+    atexit_atonexit(&atexit_PLInfoMap);
 }
 }   // namespace ns_init_PLInfoMap
 

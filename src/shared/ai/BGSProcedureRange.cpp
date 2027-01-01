@@ -2650,8 +2650,8 @@ extern void BSTArray_Add_BGSProcedureRangeExecState(void*, void*);
 void AddUnique_BGSProcedureRangeExecState(void* arArray, void* arValue)
 {
     uint64_t tmp;
-    int uielementIndex = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
-    if (uielementIndex == -1) {
+    unsigned int uielementIndex = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
+    if (uielementIndex == 0xFFFFFFFF) {
         BSTArray_Add_BGSProcedureRangeExecState(arArray, arValue);
     }
 }
@@ -5603,7 +5603,7 @@ void BSSimpleList_Setting_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_Setting_dtor
 
@@ -8829,11 +8829,10 @@ struct IMovementState {
 };
 
 
-void IMovementState_GetMovementSpeed(__int64 self)
+float IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
-    return;
+    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 
@@ -11057,7 +11056,7 @@ void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool abFreeMemory
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}

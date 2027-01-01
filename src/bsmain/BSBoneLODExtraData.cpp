@@ -37,6 +37,12 @@ struct NiBinaryStream
     virtual uint64_t DoWrite(BSBoneLODTuple* result, int count);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(BSBoneLODTuple* apBuffer, int auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -50,8 +56,7 @@ void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 void BSBoneLODTuple_SaveBinary(BSBoneLODTuple* result, NiStream& arStream)
 {
     NiBinaryStream* accumulator = arStream.m_pkOstr;
-    uint64_t added = accumulator->DoWrite(result, 4);
-    accumulator->m_uiAbsoluteCurrentPos += added;
+    accumulator->Write(result, 4);
     NiStream_SaveFixedString(&arStream, result->BoneName);
 }
 }   // namespace ns_BSBoneLODTuple_SaveBinary
@@ -873,7 +878,7 @@ struct BSBoneLODTuple
 
 struct Object3
 {
-    int m0; // +0x0
+    unsigned int uiDistance; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
 };
@@ -901,7 +906,7 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
         if (((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4)) != 0)
         {
             Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4));
-            sub->m0 = aValue->uiDistance;
+            sub->uiDistance = aValue->uiDistance;
             BSFixedString_ctor_2(&sub->m8, &aValue->BoneName, sub);
         }
     }

@@ -4061,13 +4061,12 @@ public:
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
+void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
     bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
     reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
-    const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
-    return callResult3;
+    bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
 
 // @f4 0x140fd0c70  game/ai/combat/Projectile.cpp:668
@@ -8308,7 +8307,7 @@ struct EnchantmentItem
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void InitializeDataComponent();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -8430,7 +8429,7 @@ struct Actor
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void InitializeDataComponent();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -8552,14 +8551,14 @@ struct Actor
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
-    virtual MagicCaster* vf124(int);
+    virtual MagicCaster* GetMagicCaster(int);
 };
 
 struct MagicCaster
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(void*, int, void*, float, unsigned char, float, __int64);
+    virtual void* CastSpellImmediate(void*, int, void*, float, unsigned char, float, __int64);
 };
 
 
@@ -8573,8 +8572,8 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* a
             int result2 = apEnch->GetDelivery();
             if (result2 == 1)
             {
-                MagicCaster* result3 = apArg1->ptargetActor->m0->vf124(3);
-                result3->vf2(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
+                MagicCaster* result3 = apArg1->ptargetActor->m0->GetMagicCaster(3);
+                result3->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
             }
         }
     }
@@ -12736,7 +12735,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12745,7 +12744,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile
 
@@ -13245,7 +13244,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13259,7 +13258,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13286,7 +13285,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13300,7 +13299,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13327,7 +13326,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13341,7 +13340,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13368,7 +13367,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13382,7 +13381,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }

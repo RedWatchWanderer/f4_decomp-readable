@@ -569,9 +569,9 @@ namespace ns_AttachReference_RegisterSink {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_RegisterSink(void*, void*);
 
-void* AttachReference_RegisterSink(char* apSink)
+void AttachReference_RegisterSink(char* apSink)
 {
-    return BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
+    BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
 }
 }   // namespace ns_AttachReference_RegisterSink
 
@@ -591,9 +591,9 @@ namespace ns_AttachReference_SendEvent {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_Notify(void*, void*);
 
-void* AttachReference_SendEvent(char* arEvt)
+void AttachReference_SendEvent(char* arEvt)
 {
-    return BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
+    BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
 }
 }   // namespace ns_AttachReference_SendEvent
 
@@ -1081,7 +1081,7 @@ extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, uns
 // src: reasoned name
 void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 {
-    void* pproc = self.pCurrentProcess;
+    AIProcess* pproc = self.pCurrentProcess;
     if (pproc == NULL)
         return;
 
@@ -3006,7 +3006,7 @@ BGSBodyPartData* Actor::GetBodyPartData() const
     void* g = BGSBodyPartData_pPlayerBodyPartData;
     void* pretVal = nullptr;
     if (g && (const void*)this == TESObjectREFR_pPlayerRefr) pretVal = g;
-    void* prace = ((Actor *)this)->GetVisualsRace();
+    TESRace* prace = ((Actor *)this)->GetVisualsRace();
     if (pretVal == nullptr) {
         pretVal = nullptr;
         if (prace != nullptr) pretVal = TESRace_GetBodyPartData(prace);
@@ -3407,7 +3407,7 @@ struct BSShaderProperty
     virtual void* unk178();
     virtual void* unk180();
     virtual void* unk188();
-    virtual void* unk190(float amount);
+    virtual void* SetMaterialAlpha(float amount);
 };
 
 void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
@@ -3419,7 +3419,7 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         {
             BSShaderProperty* pnlp = *(BSShaderProperty**)((uint8_t*)node + 0x138);
             if (pnlp != nullptr)
-                pnlp->unk190(afAlpha);
+                pnlp->SetMaterialAlpha(afAlpha);
         }
     }
 
@@ -3870,7 +3870,7 @@ void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
+void Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
     struct Local20 {
         float f0;
@@ -3891,7 +3891,6 @@ float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value8;
     float result9 = TESObjectREFR_GetScale(self);
     arOutTransform->m_fScale = result9;
-    return result9;
 }
 
 // @f4 0x140d70650  game/ai/Actor.cpp:20112
@@ -4756,7 +4755,7 @@ TESTopicInfo * Actor::GetForceGreetTopic()
         if (v2 != (uint8_t *)0x0) {
             v7 = v2;
         }
-        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v7 + 0x10)))(v7), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
+        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
             home_8 = false;
             v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer), *(bool *)(&home_8))));
             if (v4 != (uint8_t *)0x0) {
@@ -5325,7 +5324,7 @@ extern "C" void Actor_ClearWaterEffects(Actor* self)
 {
     void* rax = self->pLoadedData;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x10);
+        rax = ((LOADED_REF_DATA*)rax)->pCurrentWaterType;
         if (rax != nullptr) {
             goto label34;
         }
@@ -7347,7 +7346,7 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool abIntimidate)
     self->uiFlags &= 0xFFFFFBFFU;
     if (abIntimidate != 0) {
         int32_t edx = AIProcess_iCurrentGameYear;
-        int32_t iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayIntimidated_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -7396,7 +7395,7 @@ extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool abBribe)
     if (abBribe) {
         self->uiFlags |= 0x400;
         int edx = AIProcess_iCurrentGameYear;
-        int iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayBribed_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -8329,7 +8328,7 @@ void Actor::UpdateCombatData()
         {
             return;
         }
-        void* pcombatController = pCombatController;
+        CombatController* pcombatController = pCombatController;
         hCurrentCombatTarget = pCombatController->hTarget;
         if (CombatController_IsSearching(pcombatController) != 0)
         {
@@ -10145,7 +10144,7 @@ void* TESWorldSpace_GetLocationForWorldCoord(void* p, void* slot);
 
 // Stores the argument, then, when it is non-null, resolves it through one of two
 // helpers chosen by the tag byte at offset 0x1a, and keeps the result at offset 0x2f8.
-void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
+void Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
 {
     uint8_t* obj = (uint8_t*)self;
     *(void**)(obj + 0x2f0) = apSpace;
@@ -10159,7 +10158,6 @@ void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
         }
         *(void**)(obj + 0x2f8) = result;
     }
-    return result;
 }
 }   // namespace ns_Actor_SetEditorLocationForm
 
@@ -10739,7 +10737,7 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
 {
     bool retValue = false;
-    void* pCurrentCell = self->pParentCell;
+    TESObjectCELL* pCurrentCell = self->pParentCell;
     if (pCurrentCell != nullptr) {
         retValue = TESObjectCELL_PlayerFollowersCantWarpHere(pCurrentCell);
     }
@@ -11526,7 +11524,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1084 = (__int64)(v1022);
             v1085 = (__int64)(v1006);
             ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
-            uistartID = (unsigned int)(*(int*)((char*)(v1005) + 20));
+            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
             v1100 = (unsigned int)((unsigned int)0);
             v1101 = (unsigned int)((unsigned int)0);
             v1102 = (__int64)(v1006);
@@ -12915,6 +12913,7 @@ struct TESObjectCELL
     uint8_t  flags40; // 0x40, bit 0: detached
     uint8_t  unk41[0x87];
     void*    pWorldSpace;   // 0xC8
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
@@ -12954,7 +12953,7 @@ void Actor::Actor_CheckForCellChange()
         }
         if (!TESObjectCELL_IsPointInCellExterior(pcurrentcell, &point))
         {
-            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, (pcurrentcell->flags40 & 1) ? NULL : pcurrentcell->pWorldSpace);
+            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, pcurrentcell->GetWorldSpace());
         }
     }
 }
@@ -13414,11 +13413,11 @@ struct Actor {
 extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
 {
     bool bhasGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->unk48);
-    uint8_t bgraphDriven;
+    bool bgraphDriven;
     if (!bhasGraphManager && self->eModelState == MODEL_STATE_LOADED) {
-        bgraphDriven = 0;
+        bgraphDriven = false;
     } else {
-        bgraphDriven = 1;
+        bgraphDriven = true;
     }
     BGSSaveLoadGame* g = pSaveLoadGame;
     if (g != nullptr) {
@@ -13427,17 +13426,17 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
         if (bit != 0) {
             void* p = self->pCurrentProcess;
             if (p != nullptr) {
-                uint8_t bunused = 0;
+                bool bunused = false;
                 AIProcess_GetLastGraphMotionVariables(p, &bunused, &bgraphDriven);
             }
         }
     }
-    uint8_t bwantAnimationSynced = 0;
+    bool bwantAnimationSynced = false;
     if (bhasGraphManager) {
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
     }
-    if (bgraphDriven != 0 || bwantAnimationSynced != 0) {
+    if (bgraphDriven || bwantAnimationSynced) {
         return true;
     }
     return false;
@@ -14147,14 +14146,14 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 	{
 	if (((unsigned char)(pe02->u70 >> 5) & 1))
 	{
-	unsigned int icrimegold;
-	icrimegold = (unsigned int)aiCrimegold;
+	int icrimegold;
+	icrimegold = aiCrimegold;
 	if (apTarget)
 	{
 	float u1002 = ExtraDataList_GetFavorCost(apTarget->spExtraList);
 	icrimegold = (unsigned int)aiCrimegold + (int)(u1002);
 	}
-	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, (int)icrimegold < 1 ? 1 : icrimegold);
+	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, icrimegold < 1 ? 1 : icrimegold);
 	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
 	}
 	}
@@ -18027,7 +18026,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
     uint8_t loc[40];
 
     home_10 = apTarget;
-    v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
+    v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
     if (v2 == '\0') {
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);
@@ -18106,7 +18105,7 @@ void BipedAnim_Revert(ControlState* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
-BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
+void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
     ControlState* previous = active.pPtr;
@@ -18115,7 +18114,7 @@ BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPoint
         BipedAnim_Revert(previous);
         DeferredDeleter_Add_BipedAnim(&active);
     }
-    return BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
 }
 }   // namespace ns_Actor_SetBiped
 
@@ -20351,7 +20350,7 @@ static inline bool IsRagdollState(unsigned int state)
 
 unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 {
-    unsigned char bgraphWantsRagdoll = 0;
+    bool bgraphWantsRagdoll = false;
     unsigned int actorFlags = ((fields::Actor *)actor)->m_uFlags_Flags;
     __int64 self = actor;
     unsigned int lethalValue = actorFlags >> 0x1f;
@@ -20372,7 +20371,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
+        if (graphResult != 0 && bgraphWantsRagdoll) return 1;
         return 0;
     }
     return 1;
@@ -21766,7 +21765,7 @@ struct Actor {
     uint32_t iLastSeenTime;
     float fArmorRating;
     float fArmorBaseFactorSum;
-    void* ResetArmorRating();
+    void ResetArmorRating();
 };
 
 struct ItemModel {
@@ -21797,12 +21796,12 @@ struct ItemModel {
 ItemModel* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
 void* ActorValueStorage_RemoveBaseActorValue(void* target, void* value);
 
-void* Actor::ResetArmorRating()
+void Actor::ResetArmorRating()
 {
     fArmorRating = -1.0f;
     fArmorBaseFactorSum = -1.0f;
     ItemModel* model = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
+    ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
 }
 }   // namespace ns_Actor_ResetArmorRating
 
@@ -22497,7 +22496,7 @@ extern "C" void BGSScene_EvaluateOutsideActorAction(void* self, void* obj, uint3
 extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
 {
     if (flag) {
-        void* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
+        BGSScene* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
         if (pscene != nullptr) {
             BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_COMBAT, 0);
         }
@@ -29558,15 +29557,13 @@ void Actor_ClearCachedFactionFightReaction_bool(void* arg, bool flag);
 
 void Actor::RemoveEnemyFlagFromAllFactions()
 {
-    BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList);
-    while (pcrimelist != 0) {
+    for (BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList); pcrimelist != 0; pcrimelist = pcrimelist->m_pkNext) {
         Crime* pcrime = pcrimelist->m_item;
         if (pcrime == 0)
             break;
         void* p = pcrime->pCrimeFaction;
         if (p != 0)
             TESFaction_SetPCAnEnemy(p, 0, 0);
-        pcrimelist = pcrimelist->m_pkNext;
     }
     uint32_t flags = uiFlags;
     if (((uint8_t)(flags >> 11) & 1) != 0)

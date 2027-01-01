@@ -23,7 +23,7 @@ public:
     static void memCpy16(void* dst, const void* src, int numQuads) {
         __m128* d = static_cast<__m128*>(dst);
         const __m128* s = static_cast<const __m128*>(src);
-        while (numQuads--) {
+        for (; numQuads != 0; --numQuads) {
             *d++ = *s++;
         }
     }
@@ -105,7 +105,7 @@ public:
     static void memCpy16(void* dst, const void* src, int numQuads) {
         __m128* d = static_cast<__m128*>(dst);
         const __m128* s = static_cast<const __m128*>(src);
-        while (numQuads--) {
+        for (; numQuads != 0; --numQuads) {
             *d++ = *s++;
         }
     }

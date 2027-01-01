@@ -291,7 +291,7 @@ extern char IMovementSelectIdle_TypeString;
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -476,7 +476,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
 namespace ns_MovementHandlerAgentStandard_LoadGame {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float&);
     virtual bool ReadDouble(double&);
     virtual bool ReadInt(int&);
@@ -495,7 +495,7 @@ public:
     virtual void Slot16();
     virtual void GetType();
     virtual void GetStaticDataVersionNumber();
-    virtual unsigned int GetVersion() const;
+    virtual unsigned int GetDynamicDataVersionNumber() const;
 };
 
 
@@ -562,7 +562,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
     currentState = static_cast<State>(state);
 
     ReadPoint(arStream, lastRequestedVelocity);
-    if (arStream.GetVersion() >= 9)
+    if (arStream.GetDynamicDataVersionNumber() >= 9)
         arStream.ReadBool(useRequestedMovement);
     else
         useRequestedMovement = false;
@@ -1458,14 +1458,14 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-int init_bAttemptMovementTransitionAnimationsS()
+void init_bAttemptMovementTransitionAnimationsS()
 {
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bAttemptMovementTransitionAnimationsS);
     context.Leave();
-    return atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
+    atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
 }
 }   // namespace ns_init_bAttemptMovementTransitionAnimationsS
 
@@ -1515,7 +1515,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_bTweenToFullRotationSpeedS();                    // atexit destructor for the setting
 
 
-__int64 init_bTweenToFullRotationSpeedS()
+void init_bTweenToFullRotationSpeedS()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -1527,7 +1527,7 @@ __int64 init_bTweenToFullRotationSpeedS()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
+    atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
 }
 }   // namespace ns_init_bTweenToFullRotationSpeedS
 

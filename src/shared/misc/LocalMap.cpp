@@ -394,7 +394,7 @@ void LocalMapCamera::SetZRotation(float afRot)
 namespace ns_LocalMapCamera_SetExtents {
 extern float fMapLocalHeight_G_uValue_str;
 
-uint32_t LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
+void LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arMaxExtent);
     *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = value1;
@@ -411,7 +411,6 @@ uint32_t LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, u
     const float value13 = fMapLocalHeight_G_uValue_str;
     const float value14 = self->MaxExtent.z;
     self->MaxExtent.z = (value13 + value14);
-    return value11;
 }
 }   // namespace ns_LocalMapCamera_SetExtents
 
@@ -2945,7 +2944,7 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -2986,7 +2985,7 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 }   // namespace ns_TESCameraState_SaveGame
 
 // @f4 0x1401e0e20  bsshader/shaders/BSEffectShaderProperty.h:213
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
+void BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
     BSShaderMaterial* value1 = self->pMaterial;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aBaseColor);
@@ -2997,7 +2996,6 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* sel
     BSShaderMaterial* value7 = self->pMaterial;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + 0x50) = value8;
-    return value8;
 }
 
 // @f4 0x1401e0e40  gamebryo/corelibs/nimain/NiCullingProcess.h:116
@@ -3568,7 +3566,7 @@ extern float BackgroundColor;
 extern float BackgroundColor_g;
 extern float BackgroundColor_b;
 
-float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const float value1 = 2.2f;
     const float value2 = 0.5f;
@@ -3576,7 +3574,6 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
     BackgroundColor = powf;
     BackgroundColor_g = powf;
     BackgroundColor_b = powf;
-    return powf;
 }
 }   // namespace ns_init_BackgroundColor
 
@@ -3616,10 +3613,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap {
 extern float fHk2BSScaleSC_LocalMap;
 extern float fBS2HkScaleSC_LocalMap;
 
-float init_bhkConvert_fBS2HkScaleSC_LocalMap()
+void init_bhkConvert_fBS2HkScaleSC_LocalMap()
 {
     fBS2HkScaleSC_LocalMap = 1.0f / fHk2BSScaleSC_LocalMap;
-    return 1.0f / fHk2BSScaleSC_LocalMap;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap
 

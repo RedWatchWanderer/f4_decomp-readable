@@ -689,13 +689,9 @@ extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRea
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
     fn(self, &isize);
     BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x34;
-            MovementErrorFrame_Read(item, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x34;
+        MovementErrorFrame_Read(item, self);
     }
     return true;
 }

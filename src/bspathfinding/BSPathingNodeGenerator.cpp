@@ -1622,7 +1622,7 @@ struct BSFastNavmeshEdgeLocation
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pNavMesh; // +0x0
     unsigned short m8; // +0x8
     uint8_t pada[0x6];
     int iEdgeIndex; // +0x10
@@ -1652,7 +1652,7 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
     if (bres != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);
-        sub->m0 = aValue->pNavMesh;
+        sub->pNavMesh = aValue->pNavMesh;
         sub->m8 = aValue->usTriangle;
         sub->iEdgeIndex = aValue->iEdgeIndex;
         sub->m18 = aValue->Location_x;

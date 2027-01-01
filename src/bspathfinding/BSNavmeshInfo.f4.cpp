@@ -30,7 +30,7 @@ public:
   virtual void v8();
   virtual void v9();
   virtual void WriteBool(bool abValue);
-  virtual void WriteNavmeshID(uint32_t auiID);
+  virtual void DoWriteNumericID(uint32_t auiID);
 };
 
 class BSIntrusiveRefCountedObject {
@@ -194,7 +194,7 @@ public:
 };
 
 void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
-  arStream.WriteNavmeshID(NavMeshID);
+  arStream.DoWriteNumericID(NavMeshID);
   arStream.Write(uiFlags);
   arStream.WriteFloat(ApproxLocation.x);
   arStream.WriteFloat(ApproxLocation.y);
@@ -209,7 +209,7 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
     uint32_t uiCount = towrite.GetSize();
     arStream.Write(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-      arStream.WriteNavmeshID(towrite[i]);
+      arStream.DoWriteNumericID(towrite[i]);
   }
   towrite.Clear(false);
 
@@ -220,7 +220,7 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
     uint32_t uiCount = towrite.GetSize();
     arStream.Write(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-      arStream.WriteNavmeshID(towrite[i]);
+      arStream.DoWriteNumericID(towrite[i]);
   }
 
   BSScrapArray<BSTSmartPointer<BSPathingDoor> > connectedDoorsA(usConnectedDoorCount, usConnectedDoorCount);

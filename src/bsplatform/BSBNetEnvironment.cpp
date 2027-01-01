@@ -307,10 +307,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iBethesdaEntitlementsProductId()
+void init_iBethesdaEntitlementsProductId()
 {
     reinterpret_cast<SettingInit &>(iBethesdaEntitlementsProductId).SettingInit::SettingInit();
-    return atexit(atexit_iBethesdaEntitlementsProductId);
+    atexit(atexit_iBethesdaEntitlementsProductId);
 }
 }   // namespace ns_init_iBethesdaEntitlementsProductId
 
@@ -344,10 +344,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iBethesdaLoggingProductId()
+void init_iBethesdaLoggingProductId()
 {
     reinterpret_cast<SettingInit &>(iBethesdaLoggingProductId).SettingInit::SettingInit();
-    return atexit(atexit_iBethesdaLoggingProductId);
+    atexit(atexit_iBethesdaLoggingProductId);
 }
 }   // namespace ns_init_iBethesdaLoggingProductId
 
@@ -381,10 +381,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iBethesdaMotdProductId()
+void init_iBethesdaMotdProductId()
 {
     reinterpret_cast<SettingInit &>(iBethesdaMotdProductId).SettingInit::SettingInit();
-    return atexit(atexit_iBethesdaMotdProductId);
+    atexit(atexit_iBethesdaMotdProductId);
 }
 }   // namespace ns_init_iBethesdaMotdProductId
 
@@ -418,10 +418,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iEnableEventLogging()
+void init_iEnableEventLogging()
 {
     reinterpret_cast<SettingInit &>(iEnableEventLogging).SettingInit::SettingInit();
-    return atexit(atexit_iEnableEventLogging);
+    atexit(atexit_iEnableEventLogging);
 }
 }   // namespace ns_init_iEnableEventLogging
 
@@ -455,10 +455,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iEnableLogging()
+void init_iEnableLogging()
 {
     reinterpret_cast<SettingInit &>(iEnableLogging).SettingInit::SettingInit();
-    return atexit(atexit_iEnableLogging);
+    atexit(atexit_iEnableLogging);
 }
 }   // namespace ns_init_iEnableLogging
 
@@ -492,10 +492,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iIsLiveEventLogging()
+void init_iIsLiveEventLogging()
 {
     reinterpret_cast<SettingInit &>(iIsLiveEventLogging).SettingInit::SettingInit();
-    return atexit(atexit_iIsLiveEventLogging);
+    atexit(atexit_iIsLiveEventLogging);
 }
 }   // namespace ns_init_iIsLiveEventLogging
 
@@ -529,10 +529,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iMinHttpResonseStatusToLog()
+void init_iMinHttpResonseStatusToLog()
 {
     reinterpret_cast<SettingInit &>(iMinHttpResonseStatusToLog).SettingInit::SettingInit();
-    return atexit(atexit_iMinHttpResonseStatusToLog);
+    atexit(atexit_iMinHttpResonseStatusToLog);
 }
 }   // namespace ns_init_iMinHttpResonseStatusToLog
 
@@ -566,10 +566,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sAccountsURL()
+void init_sAccountsURL()
 {
     reinterpret_cast<SettingInit &>(sAccountsURL).SettingInit::SettingInit();
-    return atexit(atexit_sAccountsURL);
+    atexit(atexit_sAccountsURL);
 }
 }   // namespace ns_init_sAccountsURL
 
@@ -603,10 +603,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sBethesdaBeamKey()
+void init_sBethesdaBeamKey()
 {
     reinterpret_cast<SettingInit &>(sBethesdaBeamKey).SettingInit::SettingInit();
-    return atexit(atexit_sBethesdaBeamKey);
+    atexit(atexit_sBethesdaBeamKey);
 }
 }   // namespace ns_init_sBethesdaBeamKey
 
@@ -640,10 +640,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sBethesdaLoggingKey()
+void init_sBethesdaLoggingKey()
 {
     reinterpret_cast<SettingInit &>(sBethesdaLoggingKey).SettingInit::SettingInit();
-    return atexit(atexit_sBethesdaLoggingKey);
+    atexit(atexit_sBethesdaLoggingKey);
 }
 }   // namespace ns_init_sBethesdaLoggingKey
 
@@ -677,10 +677,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sBethesdaOAuthId()
+void init_sBethesdaOAuthId()
 {
     reinterpret_cast<SettingInit &>(sBethesdaOAuthId).SettingInit::SettingInit();
-    return atexit(atexit_sBethesdaOAuthId);
+    atexit(atexit_sBethesdaOAuthId);
 }
 }   // namespace ns_init_sBethesdaOAuthId
 
@@ -714,10 +714,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sModsURL()
+void init_sModsURL()
 {
     reinterpret_cast<SettingInit &>(sModsURL).SettingInit::SettingInit();
-    return atexit(atexit_sModsURL);
+    atexit(atexit_sModsURL);
 }
 }   // namespace ns_init_sModsURL
 

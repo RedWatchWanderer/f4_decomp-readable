@@ -2219,7 +2219,7 @@ inline BSPathManager& GetPathManager()
 // A stream the pathing objects read themselves from.  src: PC_PDB_2019 (class key); the two read slots' names are reasoned
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void unresolved_08();
     virtual void unresolved_10();
     virtual void unresolved_18();
@@ -2232,20 +2232,20 @@ public:
     virtual void unresolved_50();
     virtual void unresolved_58();
     virtual void unresolved_60();
-    virtual void ReadPathingRequest(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest);
-    virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution);
+    virtual void DoReadPathingRequest(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest);
+    virtual void DoReadPathingSolution(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution);
 
     // Q14: the reads go through the base class, so the calls stay virtual as in the game (a call on the local stream
     // object would be bound directly).
     // Reads a request from any stream.
     static void Read(BSPathingStreamRead& arStream, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
     {
-        arStream.ReadPathingRequest(aspRequest);
+        arStream.DoReadPathingRequest(aspRequest);
     }
     // Reads a solution from any stream.
     static void Read(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution)
     {
-        arStream.ReadPathingSolution(aspSolution);
+        arStream.DoReadPathingSolution(aspSolution);
     }
 };
 

@@ -519,7 +519,7 @@ class BGSTerminal;
 // Stand-in for the object that owns the stored slot at offset 0x188.
 struct PipboyManager {
     void* unused;
-    void* PlayPipboyOpenTerminalAnim(BGSTerminal* arg);
+    void PlayPipboyOpenTerminalAnim(BGSTerminal* arg);
 };
 
 // Helpers bound by address in the shared symbol map.
@@ -527,10 +527,10 @@ void* InterfaceStrings_QTerminalMenu(PipboyManager* owner, void* arg);
 void* PipboyManager_PlayPipboyOpenAnim(PipboyManager* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
-void* PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
+void PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
     *(void* *)&((fields::PipboyManager *)this)->pTerminalToLoad = apTerminalRef;
     void* value = InterfaceStrings_QTerminalMenu(this, apTerminalRef);
-    return PipboyManager_PlayPipboyOpenAnim(this, value);
+    PipboyManager_PlayPipboyOpenAnim(this, value);
 }
 }   // namespace ns_PipboyManager_PlayPipboyOpenTerminalAnim
 
@@ -4226,7 +4226,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4235,7 +4235,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager
 

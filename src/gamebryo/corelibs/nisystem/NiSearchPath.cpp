@@ -15,9 +15,8 @@ struct NiSearchPath
 {
 	void** pVtable;
 	volatile unsigned int m_uiNextPath;
-	volatile unsigned char uc;
-	char pad0d[0x103];
-	volatile unsigned char u110;
+	char m_acFilePath[260]; // +0xC
+	char m_acReferencePath[260]; // +0x110
 };
 extern void* NiSearchPath_vftable[];
 
@@ -25,8 +24,8 @@ NiSearchPath* NiSearchPath_ctor(NiSearchPath* apThis)
 {
 	apThis->m_uiNextPath = 0;
 	apThis->pVtable = NiSearchPath_vftable;
-	apThis->uc = 0;
-	apThis->u110 = 0;
+	apThis->m_acFilePath[0] = 0;
+	apThis->m_acReferencePath[0] = 0;
 	return apThis;
 }
 }   // namespace ns_NiSearchPath_ctor

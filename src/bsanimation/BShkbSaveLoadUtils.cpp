@@ -557,7 +557,7 @@ int CreateIntervalSaveInformationHelper(void* handler, hkbStateMachine* object, 
 
 int CreateIntervalSaveInformation(hkbBehaviorGraph* arLocalBehavior, hkbStateMachine* arStateMachine, void* arIntervalDataA)
 {
-    int uireturnVal = 0;
+    unsigned int uireturnVal = 0;
     if (arLocalBehavior->m_data && arLocalBehavior->m_data->m_stringData)
     {
         void* pstringData = arLocalBehavior->m_data->m_stringData;
@@ -1194,8 +1194,8 @@ void restoreStateMachineTransitions(
         changed = true;
     }
 
-    int currentIndex = GetManualSelectorIndexFromIndexAndName(arManualSelector, (int)arManualSelectorData->CurrentGeneratorIndex, arManualSelectorData);
-    if ((hkUint32)currentIndex <= (hkUint32)arManualSelector->m_generators.getSize()) {
+    unsigned int currentIndex = GetManualSelectorIndexFromIndexAndName(arManualSelector, (int)arManualSelectorData->CurrentGeneratorIndex, arManualSelectorData);
+    if (currentIndex <= (hkUint32)arManualSelector->m_generators.getSize()) {
         changed = (arManualSelector->m_currentGeneratorIndex != (hkInt16)currentIndex) || changed;
         arManualSelector->m_currentGeneratorIndex = (hkInt16)currentIndex;
         if (!arManualSelector->m_selectedIndexCanChangeAfterActivate) {
@@ -1205,7 +1205,7 @@ void restoreStateMachineTransitions(
 
     for (hkUint32 ui = arManualSelectorData->ActiveTransitionInfoArrayIndex; arManualSelector->m_generatorChangedTransitionEffect && arContext.getBehavior() && ui < uiloopToLessThan; ++ui) {
         const BShkbUtils_SavedActiveTransitionInfo& rtransInfo = arSavedTransitionA->pBuffer[ui];
-        int toIndex = GetManualSelectorIndexFromIndexAndName(arManualSelector, rtransInfo.iToStateID, &rtransInfo.m_toStateInfo);
+        unsigned int toIndex = GetManualSelectorIndexFromIndexAndName(arManualSelector, rtransInfo.iToStateID, &rtransInfo.m_toStateInfo);
         int fromIndex = (rtransInfo.sFromStateIndex >= 0)
             ? GetManualSelectorIndexFromIndexAndName(arManualSelector, rtransInfo.sFromStateIndex, &rtransInfo.m_fromStateInfo)
             : (int)rtransInfo.sFromStateIndex;
@@ -1219,7 +1219,7 @@ void restoreStateMachineTransitions(
             pfromGenerator = 0;
         }
 
-        hkbGenerator* toGen = ((hkUint32)toIndex < (hkUint32)arManualSelector->m_generators.getSize()) ? arManualSelector->m_generators[toIndex] : 0;
+        hkbGenerator* toGen = (toIndex < (hkUint32)arManualSelector->m_generators.getSize()) ? arManualSelector->m_generators[toIndex] : 0;
         if (pfromGenerator && toGen) {
             hkbTransitionEffect* ptransition = arManualSelector->m_generatorChangedTransitionEffect->cloneNode(arContext.getBehavior());
             ptransition->m_fromGenerator = pfromGenerator;
@@ -1362,7 +1362,7 @@ extern "C" void GetIdentifierForStateIndex(void* self, void* ptr, uint32_t value
 
 extern "C" void GetIdentifierForStateID(void* arRootGenerator, void* arStateMachine, uint32_t aStateID, void* arIdentifier)
 {
-    uint32_t stateIndex = hkbStateMachine_getStateIndex(arStateMachine, aStateID);
+    int stateIndex = hkbStateMachine_getStateIndex(arStateMachine, aStateID);
     GetIdentifierForStateIndex(arRootGenerator, arStateMachine, stateIndex, arIdentifier);
 }
 }   // namespace ns_GetIdentifierForStateID
@@ -2380,8 +2380,8 @@ struct Object {
     unsigned int unk5c;
     unsigned int unk60;
     unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
+    unsigned int Second_fDuration;
+    unsigned int Second_fTime;
     void BSFixedString_ctor_2(Object*);
     Object* BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils(Object*);
 };
@@ -2411,8 +2411,8 @@ Object* Object::BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_
     unk5c = arOtherPair->unk5c;
     unk60 = arOtherPair->unk60;
     unk64 = arOtherPair->unk64;
-    unk68 = arOtherPair->unk68;
-    unk6c = arOtherPair->unk6c;
+    Second_fDuration = arOtherPair->Second_fDuration;
+    Second_fTime = arOtherPair->Second_fTime;
     return this;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils
@@ -4230,7 +4230,7 @@ extern "C" void hkbClipGenerator_computeBeginAndEndLocalTime(void*, float, void*
 
 void hkbClipGenerator::resetInternalStateAfterLoad()
 {
-    uint8_t btemp;
+    bool btemp;
     int32_t iloops;
     float ftemp;
     if (0 != m_animationControl)
@@ -4240,7 +4240,7 @@ void hkbClipGenerator::resetInternalStateAfterLoad()
         m_ignoreStartTime = 1;
         ftemp = 0.0f;
         iloops = 0;
-        btemp = 0;
+        btemp = false;
         hkbClipGenerator_computeBeginAndEndLocalTime(this, 0.0f, &ftemp, &ftemp, &ftemp, &iloops, &btemp);
         m_atEnd = btemp;
     }

@@ -5947,7 +5947,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    void* pobj3D;
+    NiAVObject* pobj3D;
     float famount[4];
     void* pObject = apRefObject;
 
@@ -6981,14 +6981,14 @@ struct IVirtualMachine {
     virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void unkb0(); virtual void unkb8();
     virtual void CreateStruct(); virtual void unkc8(); virtual void unkd0(); virtual void BindNativeMethod();
     virtual void unke0(); virtual void unke8();
-    virtual void ForEachObject(void* apObj, void* apFunctor); // +0xf0 (slot 30)
+    virtual void ForEachBoundObject(void* apObj, void* apFunctor); // +0xf0 (slot 30)
     virtual void FindBoundObject();
     virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
     virtual void GetPropertyValue(); virtual void unk128(); virtual void unk130(); virtual void HandleImplementsEvent();
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
     virtual void DispatchStaticCall(); virtual void unk168(); virtual void unk170(); virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy& GetValueObject(); // +0x198 (slot 51)
+    virtual IObjectHandlePolicy& GetObjectHandlePolicy(); // +0x198 (slot 51)
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -7086,7 +7086,7 @@ bool Script::SetPapyrusQuestVariable(const SCRIPT_PARAMETER* apParameters,
     {
         BSTSmartPointer<IVirtualMachine> spVM;
         spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
-        void* pSelected = spVM->GetValueObject().GetHandleForObject(static_cast<ENUM_FORM_ID>(pquest->cFormType), pquest);
+        void* pSelected = spVM->GetObjectHandlePolicy().GetHandleForObject(static_cast<ENUM_FORM_ID>(pquest->cFormType), pquest);
 
         SetPapyrusVarFunctor kfunctor(spVM, pvarvalueA);
         char* pVar = strstr(pvarnameA, "_var");
@@ -7096,7 +7096,7 @@ bool Script::SetPapyrusQuestVariable(const SCRIPT_PARAMETER* apParameters,
 
         std_function_BSContainer_ForEachResult_BSScript_Object holder;
         BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(&holder, &kfunctor);
-        spVM->ForEachObject(pSelected, &holder);
+        spVM->ForEachBoundObject(pSelected, &holder);
         if (holder._Impl)
             holder._Impl->DeleteThis(holder._Impl != reinterpret_cast<FunctorForwarder*>(&holder));
     }
@@ -7365,7 +7365,9 @@ struct NiControllerSequence {
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
-    uint8_t pad00[0x50];                     // 00
+    uint8_t pad00[0x10];
+    uint16_t m_uFlags; // +0x10
+    uint8_t pad00_1[0x3E];
     NiControllerSequence** m_kSequenceArray_m_pBase;   // 50
     uint16_t m_kSequenceArray_m_usMaxSize;                          // 58
     uint16_t m_kSequenceArray_m_usSize;                          // 5A
@@ -7453,7 +7455,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                         }
                         NiControllerSequence_Activate(explosion, 0, false, 1.0f, 0.0f, NULL, false);
                         *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(explosion) + 0x6C) = 0xFF7FFFFF;  // -FLT_MAX
-                        *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(manager) + 0x10) |= 8;
+                        manager->m_uFlags |= 8;
                     }
                 }
             }
@@ -7778,10 +7780,10 @@ bool Cmd_SaveGame_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                           uint32_t& auiOffset)
 {
     char pfilename[512];
-    uint32_t iflag1 = 0;
-    uint32_t iflag2 = 0;
-    uint32_t iflag3 = 0;
-    uint32_t iflag4 = 0;
+    int iflag1 = 0;
+    int iflag2 = 0;
+    int iflag3 = 0;
+    int iflag4 = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfilename, &iflag1,
                        &iflag2, &iflag3, &iflag4)) {
         return false;
@@ -7837,10 +7839,10 @@ bool Cmd_LoadGame_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                           uint32_t& auiOffset)
 {
     char pfilename[512];
-    uint32_t iflag1 = 0;
-    uint32_t iflag2 = 0;
-    uint32_t iflag3 = 0;
-    uint32_t iflag4 = 0;
+    int iflag1 = 0;
+    int iflag2 = 0;
+    int iflag3 = 0;
+    int iflag4 = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfilename, &iflag1,
                        &iflag2, &iflag3, &iflag4)) {
         return false;
@@ -8756,15 +8758,7 @@ struct SCRIPT_PARAMETER;
 
 // The cinematic part of the active image-space settings; three of its values are set here.
 struct ImageSpaceCinematic {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
+    float fHDRDataA[9]; // +0x0
     float value24;
     float value28;
     float value2C;
@@ -8804,15 +8798,15 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         return false;
     }
     ImageSpaceCinematic* settings = ImageSpaceManager_pInstance->GetConsoleBaseData();
-    settings->unk10 = ftargetLUMmin;
-    settings->unk14 = ftargetLUMmax;
-    settings->unk08 = fbrightpassThresh;
-    settings->unk0C = fbrightpassOffset;
-    settings->unk00 = feyeAdapt;
-    settings->unk04 = fblurRadius;
-    settings->unk18 = fsunlightScale;
-    settings->unk1C = fskyScale;
-    settings->unk20 = feyeAdaptStr;
+    settings->fHDRDataA[4] = ftargetLUMmin;
+    settings->fHDRDataA[5] = ftargetLUMmax;
+    settings->fHDRDataA[2] = fbrightpassThresh;
+    settings->fHDRDataA[3] = fbrightpassOffset;
+    settings->fHDRDataA[0] = feyeAdapt;
+    settings->fHDRDataA[1] = fblurRadius;
+    settings->fHDRDataA[6] = fsunlightScale;
+    settings->fHDRDataA[7] = fskyScale;
+    settings->fHDRDataA[8] = feyeAdaptStr;
     return true;
 }
 }   // namespace ns_Script_SetHDRParamFunction
@@ -8927,17 +8921,17 @@ extern ControlMap* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 bool Script_ForceEnablePlayerControls(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
     ObjectReference* apContainer, Script* apScript, ScriptState* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t imovement = 1;
-    uint32_t iactivate = 1;
-    uint32_t ifighting = 1;
-    uint32_t ipov = 1;
-    uint32_t ilooking = 1;
-    uint32_t isneaking = 1;
-    uint32_t imenu = 1;
-    uint32_t ijournal = 1;
-    uint32_t ivats = 1;
-    uint32_t ifavorites = 1;
-    uint32_t irunning = 1;
+    int imovement = 1;
+    int iactivate = 1;
+    int ifighting = 1;
+    int ipov = 1;
+    int ilooking = 1;
+    int isneaking = 1;
+    int imenu = 1;
+    int ijournal = 1;
+    int ivats = 1;
+    int ifavorites = 1;
+    int irunning = 1;
 
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
         &imovement, &ifighting, &ipov, &ilooking, &isneaking, &imenu,
@@ -10099,7 +10093,7 @@ bool Script_RunCellTest(const ScriptParameter* apParameters, const uint8_t* apCo
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t ioptions = 0;
+    int ioptions = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                         &ioptions))
         return false;
@@ -12626,7 +12620,7 @@ bool Cmd_SetFormKnown_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                               uint32_t& auiOffset)
 {
     char pformString[512] = "";
-    int32_t uiknown = 0;
+    unsigned int uiknown = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pformString, &uiknown)) {
         uint32_t uiformID = 0;
         sscanf_s(pformString, "%u", &uiformID);
@@ -13677,7 +13671,7 @@ bool Cmd_SetAngryWithPlayer_Execute(const SCRIPT_PARAMETER* apParameters, const 
                                     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t iflag = 0;
+    int iflag = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflag)) {
         return false;
     }
@@ -15030,7 +15024,7 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESForm* ploc = NULL;
-    TESForm* pkey = NULL;
+    BGSKeyword* pkey = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploc,
                        &pkey)) {
         return false;
@@ -15202,7 +15196,7 @@ bool Script::ResetContainer(const SCRIPT_PARAMETER *apParameters, const char *ap
                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
   ResetContainerFunctor resetfunc;
-  int iall = 0;
+  unsigned int iall = 0;
   if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                        apScriptLocals, &iall))
     return false;
@@ -15621,7 +15615,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     uint8_t *self;
     uint8_t *v3;
     uint8_t *this_00;
-    uint32_t iregionIndex;
+    int iregionIndex;
 
     if (apRefObject != (uint8_t *)0x0) {
         iregionIndex = 0x7fffffff;
@@ -16287,7 +16281,7 @@ char __fastcall Script_FireAssertFunction(
             assertText,
             ialsoCrash)) {
         if (ialsoCrash[0] != 0) {
-            int* puint = 0;
+            unsigned int* puint = 0;
             *puint = 0;
         }
         return 1;
@@ -16750,7 +16744,7 @@ bool Cmd_SendDialogueEvent_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* ptarget = NULL;
+    Actor* ptarget = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptarget) &&
         apRefObject && AsActor(apRefObject)) {
         void* actordialogueevent[3];

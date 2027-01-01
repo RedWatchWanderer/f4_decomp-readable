@@ -503,7 +503,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Par
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -512,7 +512,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Paraly
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect);
 }
 
 // @f4 0x142a97810  bsmain/bspointerhandlemanager.h:614
@@ -608,10 +608,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ParalysisEffect {
 extern float fHk2BSScaleSC_ParalysisEffect;
 extern float fBS2HkScaleSC_ParalysisEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ParalysisEffect()
+void init_bhkConvert_fBS2HkScaleSC_ParalysisEffect()
 {
     fBS2HkScaleSC_ParalysisEffect = 1.0f / fHk2BSScaleSC_ParalysisEffect;
-    return 1.0f / fHk2BSScaleSC_ParalysisEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ParalysisEffect
 

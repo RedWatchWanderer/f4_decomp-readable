@@ -146,7 +146,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t unk0A;
@@ -185,7 +185,7 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(hkArray_hkRefPt
                 newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
             } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
             if ((uint16_t)newValue == 0) {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         slot = 0;
@@ -207,7 +207,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t unk0A;
@@ -246,7 +246,7 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(hkArray_hkRefP
                 newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
             } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
             if ((uint16_t)newValue == 0) {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         slot = 0;
@@ -666,7 +666,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t unk0A;
@@ -705,7 +705,7 @@ void hkArray_clearAndDeallocate_hclClothData(hkArray_hkRefPtr_hclClothData* arra
                 newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
             } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
             if ((uint16_t)newValue == 0) {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         slot = 0;
@@ -727,7 +727,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t unk0A;
@@ -766,7 +766,7 @@ void hkArray_clearAndDeallocate_hclCollidable(hkArray_hkRefPtr_hclCollidable* ar
                 newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
             } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
             if ((uint16_t)newValue == 0) {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         slot = 0;

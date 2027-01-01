@@ -342,7 +342,7 @@ class NiRefObject
 {
 public:
 	virtual ~NiRefObject();
-	virtual void Destroy();
+	virtual void DeleteThis();
 
 	unsigned int m_uiRefCount;
 };
@@ -392,7 +392,7 @@ BSTArray::~BSTArray()
 				if (pObj) {
 					NiRefObject* pRef = &pObj->referred;
 					if ((_InterlockedDecrement((long*)&pRef->m_uiRefCount) & 0x3ff) == 0) {
-						pRef->Destroy();
+						pRef->DeleteThis();
 					}
 				}
 				++iter;
@@ -514,7 +514,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -523,7 +523,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakE
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect
 
@@ -620,10 +620,9 @@ void init_cloakRegistrar()
 extern float fHk2BSScaleSC_CloakEffect;
 extern float fBS2HkScaleSC_CloakEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_CloakEffect()
+void init_bhkConvert_fBS2HkScaleSC_CloakEffect()
 {
     fBS2HkScaleSC_CloakEffect = 1.0f / fHk2BSScaleSC_CloakEffect;
-    return 1.0f / fHk2BSScaleSC_CloakEffect;
 }
 
 // @f4 0x142a94a60  bspathfinding/MovementDefines.h:247

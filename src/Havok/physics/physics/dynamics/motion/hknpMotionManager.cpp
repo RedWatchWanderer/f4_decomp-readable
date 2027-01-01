@@ -104,7 +104,7 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
 struct Bounds
 {
     uint64_t m_bodyManager;
-    uint64_t unk08;
+    uint64_t m_motions_m_data;
     uint32_t m_motions_m_size;
     uint32_t m_motions_m_capacityAndFlags;
     uint32_t unk18;
@@ -120,7 +120,7 @@ Bounds* hknpMotionManager_ctor(Bounds* bounds)
 {
     uint32_t zero = 0;
     bounds->m_motions_m_capacityAndFlags = 0x80000000;
-    memset(&bounds->unk08, zero, 12);
+    memset(&bounds->m_motions_m_data, zero, 12);
     bounds->m_firstFreeMotionId = 0x7fffffff;
     bounds->unk20 = 0x7fffffff;
     memset(&bounds->unk28, zero, 20);
@@ -1250,16 +1250,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hknpMotionId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_dtor
 

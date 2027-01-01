@@ -26,7 +26,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
+void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
@@ -41,16 +41,16 @@ uint64_t BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
             const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
             if (!(atomicValue661 != 0)) {
                 const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value331);
-                const uint64_t callResult751 = reinterpret_cast<DispatchInterface_4b*>(value331)->DeleteThis();
-                return callResult751;
+                reinterpret_cast<DispatchInterface_4b*>(value331)->DeleteThis();
+                return;
             } else {
-                return callResult281;
+                return;
             }
         } else {
-            return callResult281;
+            return;
         }
     } else {
-        return callResult281;
+        return;
     }
 }
 

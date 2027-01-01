@@ -180,7 +180,7 @@ bool BSScaleformManager::IsNameValid(const char* apName)
     const char* ptext = apName;
     if (ptext)
     {
-        int uinextChar = *ptext;
+        unsigned long uinextChar = *ptext;
         unsigned long c = DecodeNextChar(&ptext);
         bool done = false;
         if (c == 0 && uinextChar != 0)

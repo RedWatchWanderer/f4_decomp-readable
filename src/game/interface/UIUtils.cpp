@@ -1246,16 +1246,14 @@ int UIUtils_GetSPECIALIndex(const ActorValueInfo* apInfo)
 {
     int result = -1;
     void** array = pSPECIAL_ActorValues;
-    uint32_t i = 0;
-    do
+    for (uint32_t i = 0; i < 7; ++i)
     {
         if (result != -1)
             break;
         if (*array == apInfo)
             result = i;
-        ++i;
         ++array;
-    } while (i < 7);
+    }
     return result;
 }
 }   // namespace ns_UIUtils_GetSPECIALIndex
@@ -2323,6 +2321,24 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
 
 // @f4 0x1412c2a80  game/interface/UIUtils.cpp:799
 namespace ns_InitSpecialActorValuePointers_UIUtils {
+struct ActorValue
+{
+    char pad0[0x18];
+    ActorValueInfo* pAGILITY; // +0x18
+    char pad20[0x68];
+    ActorValueInfo* pCHARISMA; // +0x88
+    char pad90[0x30];
+    ActorValueInfo* pENDURANCE; // +0xC0
+    char padC8[0x38];
+    ActorValueInfo* pINTELLIGENCE; // +0x100
+    char pad108[0x38];
+    ActorValueInfo* pLUCK; // +0x140
+    char pad148[0x28];
+    ActorValueInfo* pPERCEPTION; // +0x170
+    char pad178[0xD0];
+    ActorValueInfo* pSTRENGTH; // +0x248
+};
+
 extern void* pSPECIAL_ActorValues;
 extern void* pSPECIAL_ActorValues_1;
 extern void* pSPECIAL_ActorValues_2;
@@ -2335,19 +2351,19 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 void InitSpecialActorValuePointers_UIUtils()
 {
     void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues = *(void**)((uint8_t*)ptr1 + 0x248);
+    pSPECIAL_ActorValues = ((ActorValue*)ptr1)->pSTRENGTH;
     void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    pSPECIAL_ActorValues_1 = ((ActorValue*)ptr2)->pPERCEPTION;
     void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    pSPECIAL_ActorValues_2 = ((ActorValue*)ptr3)->pENDURANCE;
     void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    pSPECIAL_ActorValues_3 = ((ActorValue*)ptr4)->pCHARISMA;
     void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    pSPECIAL_ActorValues_4 = ((ActorValue*)ptr5)->pINTELLIGENCE;
     void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    pSPECIAL_ActorValues_5 = ((ActorValue*)ptr6)->pAGILITY;
     void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+    pSPECIAL_ActorValues_6 = ((ActorValue*)ptr7)->pLUCK;
 }
 }   // namespace ns_InitSpecialActorValuePointers_UIUtils
 
@@ -3382,17 +3398,13 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* con
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedStringCS_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedStringCS_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -3567,15 +3579,15 @@ struct Object
 {
 	volatile unsigned char u0;
 	char pad01[0xf];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
+	volatile unsigned __int64 _Mysize;
+	volatile unsigned __int64 _Myres;
 };
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Object* apThis);
 
 Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_uint64(Object* apThis)
 {
-	apThis->u18 = 0xf;
-	apThis->u10 = 0;
+	apThis->_Myres = 0xf;
+	apThis->_Mysize = 0;
 	apThis->u0 = 0;
 	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(apThis);
 	return apThis;
@@ -3756,8 +3768,7 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_char(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -4384,7 +4395,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIU
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4393,7 +4404,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtil
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils
 
@@ -4556,10 +4567,10 @@ void atexit_StatusHandler_UIUtils();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_StatusHandler_UIUtils()
+void init_StatusHandler_UIUtils()
 {
     MainStatus_RegisterForStageEvents(&StatusHandler);
-    return atexit_atonexit(atexit_StatusHandler_UIUtils);
+    atexit_atonexit(atexit_StatusHandler_UIUtils);
 }
 }   // namespace ns_init_StatusHandler_UIUtils
 

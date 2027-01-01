@@ -974,10 +974,10 @@ void* BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData
                     void* arg7, void* arg8);
 
 // Forwards every argument, with a null sixth argument inserted.
-void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(BSFaceGenManager* target, TESNPC* apNPC, NiAVObject* ap3D, void* abUpdateBodyTint, bool abInitialize, void* apOnQueued, void* apOnFinish, void* apData,
+void BSFaceGenManager_QueueCustomizationTexturesForNPC_2(BSFaceGenManager* target, TESNPC* apNPC, NiAVObject* ap3D, void* abUpdateBodyTint, bool abInitialize, void* apOnQueued, void* apOnFinish, void* apData,
                     void* aspFaceGenData)
 {
-    return BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(target, apNPC, ap3D, abUpdateBodyTint, abInitialize, 0, apOnQueued, apOnFinish, apData, aspFaceGenData);
+    BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(target, apNPC, ap3D, abUpdateBodyTint, abInitialize, 0, apOnQueued, apOnFinish, apData, aspFaceGenData);
 }
 }   // namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC_2
 
@@ -1758,7 +1758,7 @@ void CreateHeadHelper(TESNPC* apNPC, NiPointer_BSFaceGenNiNode* arspFaceNode, vo
 
     bool bpreprocessed = BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
     TESNPC* object = TESNPC_GetRootFaceNPC(apNPC);
-    int32_t uialtSize = reinterpret_cast<int32_t (*)(TESNPC*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
+    unsigned int uialtSize = reinterpret_cast<int32_t (*)(TESNPC*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
 
     if (bpreprocessed)
     {
@@ -2428,7 +2428,7 @@ struct BSQueuedResourceCollection_BSFaceGenDB_TRI {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -2447,7 +2447,7 @@ BSQueuedResourceCollection_BSFaceGenDB_TRI* ConstructBSQueuedResourceCollection_
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSFaceGenDB
@@ -3871,7 +3871,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -3884,7 +3884,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -4353,10 +4353,9 @@ struct ObjectWithValues {
   uint64_t m_iStride;
 };
 
-uint64_t NiTConvertingStrideIterator_NiPoint3_Next(ObjectWithValues *object) {
+void NiTConvertingStrideIterator_NiPoint3_Next(ObjectWithValues *object) {
   uint64_t value = object->m_iStride;
   object->m_pvCurrentPosition += value;
-  return value;
 }
 
 // @f4 0x14067e1d0  bscore/bstlocklessqueue.h:289
@@ -4374,7 +4373,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -4384,7 +4383,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -4781,7 +4780,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSF
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4790,7 +4789,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFace
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager
 
@@ -4798,8 +4797,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFace
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSFaceGenManager(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSFaceGenManager(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a53300  bsresource/bsresourcestreamer.h:162
@@ -4807,8 +4806,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFac
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager
 
@@ -4817,8 +4816,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager
 
@@ -4827,8 +4826,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFace
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager
 
@@ -4837,8 +4836,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenMa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager
 
@@ -4847,8 +4846,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecom
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager
 
@@ -4856,8 +4855,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager);
 }
 
 // @f4 0x142a53360  bsresource/bsresourcestreamer.h:162
@@ -4865,8 +4864,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager
 
@@ -4875,8 +4874,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManag
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager
 
@@ -5153,8 +5152,8 @@ namespace ns_init_UpdateLock_BSFaceGenManager {
 extern uint8_t atexit_UpdateLock;
 void* atexit_atonexit(void*);
 
-void* init_UpdateLock_BSFaceGenManager(void) {
-    return atexit_atonexit(&atexit_UpdateLock);
+void init_UpdateLock_BSFaceGenManager(void) {
+    atexit_atonexit(&atexit_UpdateLock);
 }
 }   // namespace ns_init_UpdateLock_BSFaceGenManager
 
@@ -5163,10 +5162,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenManager {
 extern float fHk2BSScaleSC_BSFaceGenManager;
 extern float fBS2HkScaleSC_BSFaceGenManager;
 
-float init_bhkConvert_fBS2HkScaleSC_BSFaceGenManager()
+void init_bhkConvert_fBS2HkScaleSC_BSFaceGenManager()
 {
     fBS2HkScaleSC_BSFaceGenManager = 1.0f / fHk2BSScaleSC_BSFaceGenManager;
-    return 1.0f / fHk2BSScaleSC_BSFaceGenManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenManager
 

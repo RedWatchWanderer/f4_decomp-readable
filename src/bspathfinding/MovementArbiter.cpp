@@ -743,7 +743,7 @@ void BSTScatterTableBase_Rehash_uchar_6(BSTScatterTableBase* table)
     }
     if (oldData && oldCapacity)
     {
-        int32_t uioldsize = oldCapacity;
+        unsigned int uioldsize = oldCapacity;
         do
         {
             --uioldsize;

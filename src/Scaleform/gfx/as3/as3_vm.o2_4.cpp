@@ -3089,7 +3089,7 @@ struct Image;
 struct Object
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -3099,7 +3099,7 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -3114,7 +3114,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetMatrix(Object* apArg1)
 {
-    apArg1->m28->vf14();
+    apArg1->pImage->vf14();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMatrix
 
@@ -3418,7 +3418,7 @@ struct ImageBase
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void vf6();
     virtual unsigned int GetMipmapCount();
 };
@@ -4925,6 +4925,7 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
     using Scaleform::GFx::AS3::Abc::ReadU30;
     using Scaleform::GFx::AS3::Abc::ReadS24;
 
+    unsigned __int64 result;
     if (bcp < CodeEnd)
     {
         const SwitchOpInfo* table = Scaleform_GFx_AS3_Abc_Code_opcode_info;
@@ -4962,7 +4963,8 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
                             ReadS24(pCode, bcp);
                         } while (--cases);
                     }
-                    return start;
+                    result = start;
+                    goto done;   // out of the switch and the loop
                 }
 
                 case 36:
@@ -4989,9 +4991,12 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
                 }
             }
         }
-        return 0;
+        result = 0;
     }
-    return 0;
+    else
+        result = 0;
+done:
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetNextSwitchStmt
 
@@ -5531,7 +5536,7 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits {
 struct Object
 {
     uint8_t unk00[0xc8];
-    void* unkC8;
+    void* ITraits;
 };
 
 Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg);
@@ -5540,7 +5545,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
 {
     Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm);
     if (obj != 0)
-        return obj->unkC8;
+        return obj->ITraits;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits
@@ -6127,7 +6132,7 @@ struct Object2;
 struct Traits
 {
     uint8_t pad0[0xc8];
-    Object2* mc8; // +0xc8
+    Object2* ITraits; // +0xc8
 };
 
 struct Object2
@@ -6143,7 +6148,7 @@ struct Object2
 
 void* Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName(Traits* apArg1, void* apArg2)
 {
-    apArg1->mc8->vf5(apArg2);
+    apArg1->ITraits->vf5(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName
@@ -6597,7 +6602,7 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void GetRect(void*);
 };
 
@@ -6629,7 +6634,7 @@ struct AvmBitmap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Has3D();
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
@@ -6676,13 +6681,13 @@ struct AvmBitmap
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void GetBounds(void*);
 };
 
 
 void* Scaleform_GFx_AS3_AvmBitmap_GetRectBounds(AvmBitmap* apArg1, void* apArg2)
 {
-    apArg1->vf61(apArg2);
+    apArg1->GetBounds(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmBitmap_GetRectBounds
@@ -9451,7 +9456,7 @@ struct Image;
 struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -9461,7 +9466,7 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -9483,7 +9488,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetTexture(ImageDelegate* apArg1)
 {
-    apArg1->m28->vf21();
+    apArg1->pImage->vf21();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetTexture
 
@@ -9879,7 +9884,7 @@ struct DisplayObjectBase
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Has3D();
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
@@ -10477,7 +10482,7 @@ struct Image;
 struct Object
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -10487,7 +10492,7 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -10511,7 +10516,7 @@ struct Image
 
 void Scaleform_Render_ImageDelegate_GetUVNormMatrix(Object* apArg1)
 {
-    apArg1->m28->vf23();
+    apArg1->pImage->vf23();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUVNormMatrix
 
@@ -10578,7 +10583,7 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void GetSize();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();

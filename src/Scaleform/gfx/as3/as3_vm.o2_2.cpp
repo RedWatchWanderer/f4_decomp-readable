@@ -17316,7 +17316,7 @@ struct HeapLimit
     MemoryContextImpl* MemContext; // +0x10
     uint8_t pad18[0x8];
     void* LastCollectionFootprint; // +0x20
-    void* Collect(MemoryHeap* apArg2);
+    void Collect(MemoryHeap* apArg2);
 };
 
 struct MemoryContextImpl
@@ -17367,7 +17367,7 @@ void Scaleform_GFx_AS3_ASRefCountCollector_ForceCollect(void*, int, int);
 void Scaleform_Render_Text_Allocator_FlushParagraphFormatCache(void*, unsigned char);
 void Scaleform_Render_Text_Allocator_FlushTextFormatCache(void*, unsigned char);
 
-void* HeapLimit::Collect(MemoryHeap* heap)
+void HeapLimit::Collect(MemoryHeap* heap)
 {
     if (MemContext->TextAllocator != 0)
     {
@@ -17388,7 +17388,6 @@ void* HeapLimit::Collect(MemoryHeap* heap)
     }
     void* result4 = heap->GetFootprint();
     LastCollectionFootprint = result4;
-    return result4;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect
 
@@ -17612,7 +17611,7 @@ struct Class
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Finalize_GC();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -18119,9 +18118,9 @@ void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All(void*, unsig
 // @f4 0x1420869b0  Scaleform/kernel/sf_allocator.h:291
 void* memcpy_2(void* dest, const void* src, uint64_t size);
 
-void* Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* src)
+void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* src)
 {
-    return memcpy_2(dest, src, count * 8);
+    memcpy_2(dest, src, count * 8);
 }
 
 // @f4 0x142086c80  Scaleform/render/Render_Context.h:966

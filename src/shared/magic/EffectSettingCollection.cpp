@@ -342,11 +342,9 @@ public:
 
 void EffectSettingCollection::ClearData()
 {
-    BSSimpleList<EffectSetting*>* it = this;
-    while (it && it->m_item)
+    for (BSSimpleList<EffectSetting*>* it = this; it && it->m_item; it = it->m_pkNext)
     {
         delete it->m_item;
-        it = it->m_pkNext;
     }
     while (m_pkNext)
     {
@@ -451,8 +449,8 @@ namespace ns_EffectSettingCollection_Reset {
 extern uint8_t EffectSettingCollection_Instance;
 void* EffectSettingCollection_ClearData(void*);
 
-void* EffectSettingCollection_Reset(void) {
-    return EffectSettingCollection_ClearData(&EffectSettingCollection_Instance);
+void EffectSettingCollection_Reset(void) {
+    EffectSettingCollection_ClearData(&EffectSettingCollection_Instance);
 }
 }   // namespace ns_EffectSettingCollection_Reset
 
@@ -832,9 +830,9 @@ void atexit_EffectSettingCollection_Instance();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_EffectSettingCollection_Instance()
+void init_EffectSettingCollection_Instance()
 {
-    return atexit_atonexit(atexit_EffectSettingCollection_Instance);
+    atexit_atonexit(atexit_EffectSettingCollection_Instance);
 }
 }   // namespace ns_init_EffectSettingCollection_Instance
 
@@ -843,9 +841,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection);
 }
 
 // @f4 0x1429a4170  bsresource/bsresourcestreamer.h:162
@@ -854,9 +852,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollect
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection
 
@@ -868,10 +866,10 @@ void EffectSettingCollection_Instance();
 int BSSimpleList_EffectSetting_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_EffectSettingCollection_Instance()
+void atexit_EffectSettingCollection_Instance()
 {
     EffectSettingCollection_ClearData(&EffectSettingCollection_Instance_address);
-    return BSSimpleList_EffectSetting_dtor(EffectSettingCollection_Instance);
+    BSSimpleList_EffectSetting_dtor(EffectSettingCollection_Instance);
 }
 
 // @f4 0x142b530f0

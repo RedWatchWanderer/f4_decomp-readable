@@ -884,19 +884,15 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
     owner->CopyMagicItemData(apCopy);
     MagicItem_RemoveAllEffects(owner);
 
-    uint32_t i = 0;
-    if (apCopy->count > 0) {
-        do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
-            if (item) {
-                void* element = apCopy->elements[i];
-                item = EffectItem_ctor(item, element);
-            }
-            MagicItem_AddEffect(owner, item);
-            ++i;
-        } while (i < apCopy->count);
+    for (uint32_t i = 0; i < apCopy->count; ++i) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        if (item) {
+            void* element = apCopy->elements[i];
+            item = EffectItem_ctor(item, element);
+        }
+        MagicItem_AddEffect(owner, item);
     }
 }
 }   // namespace ns_MagicItem_Copy
@@ -4729,11 +4725,11 @@ extern uint32_t TESModelDB_TESQueuedHandles_AddRequest(void *loader, void *model
                               const BSModelDB_DBTraits_ArgsType *options);
 
 // src: RTTI PreloadModelsVisitor; reasoned model preload request construction.
-uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
+void PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
   void *model = apWeapon ? static_cast<uint8_t *>(apWeapon) + 0x78 : 0;
   BSModelDB_DBTraits_ArgsType options(TES_GetLODMult(apWeapon));
   void **loader = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(visitor->pQueued);
-  return TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
+  TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
 }
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon
 

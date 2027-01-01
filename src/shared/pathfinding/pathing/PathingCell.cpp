@@ -145,19 +145,19 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void ReadFormID(uint32_t* id);                     // 5
+    virtual void DoRead(uint32_t* id);                     // 5
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void ReadFormIDOrNone(uint32_t* id, bool* none);  // 11
-    virtual void ReadRawID(uint32_t* id);                      // 12
+    virtual void DoReadNumericID(uint32_t* id);                      // 12
+    virtual void DoReadNumericID(uint32_t* id, bool* none);  // 11
     virtual void DoReadPathingRequest();
     virtual void DoReadPathingSolution();
     virtual void DoReadPlayIdleResult();
     virtual void Unk16();
-    virtual uint32_t GetTypeID();                              // 17
+    virtual uint32_t GetType();                              // 17
 };
 
 // The ids a pathing cell is keyed by.
@@ -189,23 +189,23 @@ void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 {
     bool bsavednonnull = false;
     uint32_t id;
-    stream.ReadFormIDOrNone(&id, &bsavednonnull);
+    stream.DoReadNumericID(&id, &bsavednonnull);
     ids->Info_WorldSpaceID = id;
     uint32_t cellID;
     if (!id && !bsavednonnull) {
-        stream.ReadRawID(&cellID);
+        stream.DoReadNumericID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
-        if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
+        if (stream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
             ids->Info_iCellKey = 0;
             return;
         }
         ids->Info_iCellKey = cellID;
         return;
     }
-    stream.ReadFormID(&cellID);
+    stream.DoRead(&cellID);
     ids->Info_iCellKey = cellID;
     const uint32_t masterType = PathingMasterFileReadType();
-    if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id)) {
+    if (stream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id)) {
         ids->Info_WorldSpaceID = 0;
     }
 }

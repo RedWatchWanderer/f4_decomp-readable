@@ -1542,8 +1542,7 @@ void BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper(entry, &entry->owner);
                 entry->data = 0;
@@ -2978,7 +2977,7 @@ void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3163,9 +3162,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdle
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton
 
@@ -3175,9 +3174,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleD
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton
 
@@ -3190,10 +3189,10 @@ void atexit_ArchetypeSymbolSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "(Archetype)" string and schedules its release.  src: STRING "(Archetype)"
-int init_ArchetypeSymbolSC()
+void init_ArchetypeSymbolSC()
 {
     BSFixedString_ctor_char(&ArchetypeSymbolSC, "(Archetype)");
-    return atexit_atonexit(atexit_ArchetypeSymbolSC);
+    atexit_atonexit(atexit_ArchetypeSymbolSC);
 }
 }   // namespace ns_init_ArchetypeSymbolSC
 
@@ -3206,10 +3205,10 @@ void atexit_DefaultArchetypeFacePrefixSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AnimFaceArchetype" string and schedules its release.  src: STRING "AnimFaceArchetype"
-int init_DefaultArchetypeFacePrefixSC()
+void init_DefaultArchetypeFacePrefixSC()
 {
     BSFixedString_ctor_char(&DefaultArchetypeFacePrefixSC, "AnimFaceArchetype");
-    return atexit_atonexit(atexit_DefaultArchetypeFacePrefixSC);
+    atexit_atonexit(atexit_DefaultArchetypeFacePrefixSC);
 }
 }   // namespace ns_init_DefaultArchetypeFacePrefixSC
 
@@ -3221,10 +3220,10 @@ void atexit_DefaultArchetypeFlavorPrefixSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AnimFlavor" string and schedules its release.  src: STRING "AnimFlavor"
-int init_DefaultArchetypeFlavorPrefixSC()
+void init_DefaultArchetypeFlavorPrefixSC()
 {
     BSFixedString_ctor_char(&DefaultArchetypeFlavorPrefixSC, "AnimFlavor");
-    return atexit_atonexit(atexit_DefaultArchetypeFlavorPrefixSC);
+    atexit_atonexit(atexit_DefaultArchetypeFlavorPrefixSC);
 }
 
 // @f4 0x1429a23d0  shared/animation/DynamicIdleDataSingleton.cpp:40
@@ -3236,10 +3235,10 @@ void atexit_DefaultArchetypeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Neutral" string and schedules its release.  src: STRING "Neutral"
-int init_DefaultArchetypeNameSC()
+void init_DefaultArchetypeNameSC()
 {
     BSFixedString_ctor_char(&DefaultArchetypeNameSC, "Neutral");
-    return atexit_atonexit(atexit_DefaultArchetypeNameSC);
+    atexit_atonexit(atexit_DefaultArchetypeNameSC);
 }
 }   // namespace ns_init_DefaultArchetypeNameSC
 
@@ -3252,10 +3251,10 @@ void atexit_DefaultArchetypePathDefaultSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "." string and schedules its release.  src: STRING "."
-int init_DefaultArchetypePathDefaultSC()
+void init_DefaultArchetypePathDefaultSC()
 {
     BSFixedString_ctor_char(&DefaultArchetypePathDefaultSC, ".");
-    return atexit_atonexit(atexit_DefaultArchetypePathDefaultSC);
+    atexit_atonexit(atexit_DefaultArchetypePathDefaultSC);
 }
 }   // namespace ns_init_DefaultArchetypePathDefaultSC
 
@@ -3268,10 +3267,10 @@ void atexit_DefaultArchetypePrefixSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AnimArchetype" string and schedules its release.  src: STRING "AnimArchetype"
-int init_DefaultArchetypePrefixSC()
+void init_DefaultArchetypePrefixSC()
 {
     BSFixedString_ctor_char(&DefaultArchetypePrefixSC, "AnimArchetype");
-    return atexit_atonexit(atexit_DefaultArchetypePrefixSC);
+    atexit_atonexit(atexit_DefaultArchetypePrefixSC);
 }
 }   // namespace ns_init_DefaultArchetypePrefixSC
 
@@ -3284,10 +3283,10 @@ void atexit_DefaultFlavorArchetypeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Normal" string and schedules its release.  src: STRING "Normal"
-int init_DefaultFlavorArchetypeNameSC()
+void init_DefaultFlavorArchetypeNameSC()
 {
     BSFixedString_ctor_char(&DefaultFlavorArchetypeNameSC, "Normal");
-    return atexit_atonexit(atexit_DefaultFlavorArchetypeNameSC);
+    atexit_atonexit(atexit_DefaultFlavorArchetypeNameSC);
 }
 }   // namespace ns_init_DefaultFlavorArchetypeNameSC
 
@@ -3309,10 +3308,10 @@ void atexit_FlavorArchetypeSymbolSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "(Flavor)" string and schedules its release.  src: STRING "(Flavor)"
-int init_FlavorArchetypeSymbolSC()
+void init_FlavorArchetypeSymbolSC()
 {
     BSFixedString_ctor_char(&FlavorArchetypeSymbolSC, "(Flavor)");
-    return atexit_atonexit(atexit_FlavorArchetypeSymbolSC);
+    atexit_atonexit(atexit_FlavorArchetypeSymbolSC);
 }
 }   // namespace ns_init_FlavorArchetypeSymbolSC
 
@@ -3325,10 +3324,10 @@ void atexit_SubgraphSymbolSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "(Subgraph)" string and schedules its release.  src: STRING "(Subgraph)"
-int init_SubgraphSymbolSC()
+void init_SubgraphSymbolSC()
 {
     BSFixedString_ctor_char(&SubgraphSymbolSC, "(Subgraph)");
-    return atexit_atonexit(atexit_SubgraphSymbolSC);
+    atexit_atonexit(atexit_SubgraphSymbolSC);
 }
 }   // namespace ns_init_SubgraphSymbolSC
 
@@ -3341,10 +3340,10 @@ void atexit_VersionStringSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Version" string and schedules its release.  src: STRING "Version"
-int init_VersionStringSC()
+void init_VersionStringSC()
 {
     BSFixedString_ctor_char(&VersionStringSC, "Version");
-    return atexit_atonexit(atexit_VersionStringSC);
+    atexit_atonexit(atexit_VersionStringSC);
 }
 }   // namespace ns_init_VersionStringSC
 

@@ -2191,9 +2191,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CatPrefApplier is statically initialised with the `anonymous namespace'::CategoryPrefSettingApplier vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::CategoryPrefSettingApplier object.
-int RegisterExitDestructor_CategoryPrefSettingApplier()
+void RegisterExitDestructor_CategoryPrefSettingApplier()
 {
-    return atexit_atonexit(atexit_CatPrefApplier);
+    atexit_atonexit(atexit_CatPrefApplier);
 }
 }   // namespace ns_init_CatPrefApplier
 
@@ -2203,9 +2203,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CellSpaceListener is statically initialised with the `anonymous namespace'::CellAcousticSpaceListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::CellAcousticSpaceListener object.
-int RegisterExitDestructor_CellAcousticSpaceListener()
+void RegisterExitDestructor_CellAcousticSpaceListener()
 {
-    return atexit_atonexit(atexit_CellSpaceListener);
+    atexit_atonexit(atexit_CellSpaceListener);
 }
 
 // @f4 0x142a997c0  game/audio/TESAudio.cpp:64
@@ -2328,9 +2328,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object InitialLoadListener is statically initialised with the `anonymous namespace'::TESAudioInitialLoadListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::TESAudioInitialLoadListener object.
-int RegisterExitDestructor_TESAudioInitialLoadListener()
+void RegisterExitDestructor_TESAudioInitialLoadListener()
 {
-    return atexit_atonexit(atexit_InitialLoadListener);
+    atexit_atonexit(atexit_InitialLoadListener);
 }
 }   // namespace ns_init_InitialLoadListener
 
@@ -2355,9 +2355,9 @@ void atexit_MenuModeHandler_MenuListener();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_MenuModeHandler_MenuListener()
+void init_MenuModeHandler_MenuListener()
 {
-    return atexit_atonexit(atexit_MenuModeHandler_MenuListener);
+    atexit_atonexit(atexit_MenuModeHandler_MenuListener);
 }
 }   // namespace ns_init_MenuModeHandler_MenuListener
 
@@ -2546,9 +2546,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object PlayerOPMMgr_TheHotloadRefresher is statically initialised with the `anonymous namespace'::PlayerOPMMgr::HotloadRefresher vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerOPMMgr::HotloadRefresher object.
-int RegisterExitDestructor_PlayerOPMMgr_HotloadRefresher()
+void RegisterExitDestructor_PlayerOPMMgr_HotloadRefresher()
 {
-    return atexit_atonexit(atexit_PlayerOPMMgr_TheHotloadRefresher);
+    atexit_atonexit(atexit_PlayerOPMMgr_TheHotloadRefresher);
 }
 }   // namespace ns_init_PlayerOPMMgr_TheHotloadRefresher
 
@@ -2618,10 +2618,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESAudio {
 extern float fHk2BSScaleSC_TESAudio;
 extern float fBS2HkScaleSC_TESAudio;
 
-float init_bhkConvert_fBS2HkScaleSC_TESAudio()
+void init_bhkConvert_fBS2HkScaleSC_TESAudio()
 {
     fBS2HkScaleSC_TESAudio = 1.0f / fHk2BSScaleSC_TESAudio;
-    return 1.0f / fHk2BSScaleSC_TESAudio;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESAudio
 
@@ -4175,11 +4174,10 @@ extern unsigned char BSTEventSink_BGSActorDeathEvent_vftable[];
 extern void* BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance_instance;
 extern void* instance_at_8_TESAudio;
 
-void* atexit_BSTSingletonImplicit_instance_BGSPlayerMusicChanger()
+void atexit_BSTSingletonImplicit_instance_BGSPlayerMusicChanger()
 {
     instance_at_8_TESAudio = BSTEventSink_BGSActorDeathEvent_vftable;
     BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance_instance = BSTEventSink_BGSActorCellEvent_vftable;
-    return BSTEventSink_BGSActorCellEvent_vftable;
 }
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_BGSPlayerMusicChanger
 

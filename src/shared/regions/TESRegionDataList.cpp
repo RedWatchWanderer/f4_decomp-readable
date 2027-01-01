@@ -387,7 +387,6 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
     void* result;
     Object2* result2;
     int value3;
-    TESRegionDataList* pcurrent;
     Object5* pdataCopy;
     unsigned char result4;
     unsigned char result5;
@@ -415,8 +414,7 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
         }
         value6 = (Object3*)value5;
     }
-    pcurrent = this;
-    while (pcurrent != 0)
+    for (TESRegionDataList* pcurrent = this; pcurrent != 0; pcurrent = (TESRegionDataList*)pcurrent->m_pkNext)
     {
         unsigned char value12;
         if (value6->m10 != 0)
@@ -436,7 +434,6 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
             value12 = result6;
         }
         L_b3: ;
-        pcurrent = (TESRegionDataList*)pcurrent->m_pkNext;
     }
     return value6;
 }
@@ -543,7 +540,7 @@ void BSSimpleList_TESRegionData_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESRegionData_dtor
 

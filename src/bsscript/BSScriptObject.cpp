@@ -130,20 +130,20 @@ class IObjectHandlePolicy
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle();
+    virtual void PersistHandle();
+    virtual void ReleaseHandle();
     virtual void ConvertHandleToString(uint64_t handle, BSFixedString& out);
 };
 
@@ -197,11 +197,11 @@ class IObjectHandlePolicy
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual unsigned __int64 EmptyHandle();      // slot 6 (0x30)
 };
 
@@ -350,10 +350,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 class IObjectHandlePolicy
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c();
+    virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle(); virtual void GetHandleForObject();
+    virtual void HasParent(); virtual void GetParentHandle(); virtual void GetHandleScriptsMovedFrom(); virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle();
     virtual void PersistHandle(void* arg);   // 0x68
 };
 
@@ -420,19 +420,19 @@ namespace BSScript
     {
     public:
         virtual void vf00();
-        virtual void vf01();
-        virtual void vf02();
-        virtual void vf03();
-        virtual void vf04();
-        virtual void vf05();
-        virtual void vf06();
-        virtual void vf07();
-        virtual void vf08();
-        virtual void vf09();
-        virtual void vf10();
-        virtual void vf11();
-        virtual void vf12();
-        virtual void vf13();
+        virtual void HandleIsType();
+        virtual void GetHandleType();
+        virtual void IsHandleLoaded();
+        virtual void IsHandleObjectAvailable();
+        virtual void ShouldAttemptToCleanHandle();
+        virtual void EmptyHandle();
+        virtual void GetHandleForObject();
+        virtual void HasParent();
+        virtual void GetParentHandle();
+        virtual void GetHandleScriptsMovedFrom();
+        virtual void GetSaveRemappedHandle();
+        virtual void GetObjectForHandle();
+        virtual void PersistHandle();
         virtual void ReleaseHandle(uint64_t auiHandle);
     };
 
@@ -496,10 +496,10 @@ unsigned int BSScript::Object::DecRef()
         }
         else
         {
-            long uiresult = uioldValue - 1;
+            unsigned int uiresult = uioldValue - 1;
             if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, uiresult, uioldValue) == uioldValue)
             {
-                return static_cast<unsigned int>(uiresult);
+                return uiresult;
             }
         }
     }
@@ -969,7 +969,7 @@ struct Walker {
 
 int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
-    int uirefsToRef = 0;
+    unsigned int uirefsToRef = 0;
     if ((self->enabled & 1) && auiRecursionLeft != 0) {
         if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->EmptyHandle()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);
@@ -1275,6 +1275,15 @@ bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* aObjToTest) 
 
 // @f4 0x1426edb30  bsscript/BSScriptObject.cpp:766
 namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
+namespace BSScript
+{
+    struct Object
+    {
+        char pad0[0x8];
+        void* pType; // +0x8
+    };
+}
+
 struct Arg1 {
     void* __this;
     uint32_t curVar;
@@ -1313,7 +1322,7 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     typedef void(*Fn)(void*, uint64_t, void*);
     ((Fn)((void**)vtbl)[0x78 / 8])(BSScript_Object_pHandlePolicy, handle, &name);
     const char* result3 = BSFixedString_QString(&name);
-    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)*(void**)((uint8_t*)object + 8) + 0x10));
+    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)((BSScript::Object*)object)->pType + 0x10));
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);

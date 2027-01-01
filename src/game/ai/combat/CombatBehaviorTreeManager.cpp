@@ -304,7 +304,7 @@ const CombatBehaviorTree* CombatBehaviorTreeManager::FindRoot(const BSFixedStrin
 struct UnkStruct {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pRoot;
 };
 
 extern "C" UnkStruct* CombatBehaviorTreeManager_FindRoot();
@@ -315,7 +315,7 @@ extern "C" uint64_t CombatBehaviorTreeManager_FindRootNode()
 
     if (ptree != nullptr)
     {
-        return ptree->unk10;
+        return ptree->pRoot;
     }
 
     return 0;
@@ -1475,7 +1475,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(ChainTarget*
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager
 
@@ -1954,7 +1954,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1963,7 +1963,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager);
 }
 
 // @f4 0x142abc200  bsmain/bspointerhandlemanager.h:614

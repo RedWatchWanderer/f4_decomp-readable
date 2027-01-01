@@ -173,13 +173,11 @@ void BSStringPool_KillSDM(void)
   uint64_t *value2;
   uint64_t *value3;
   uint64_t *destination4;
-  int64_t value5;
 
   destination4 = (uint64_t *)GetBucketTable_BSFixedString();
   destination1 = (char *)(destination4 + 0x10100);
   if (*destination1 != '\0') {
-    value5 = 0x10000;
-    do {
+    for (int64_t value5 = 0x10000; value5 != 0; --value5) {
       value3 = (uint64_t *)*destination4;
       while (value3 != (uint64_t *)0x0) {
         value2 = (uint64_t *)*value3;
@@ -191,8 +189,7 @@ void BSStringPool_KillSDM(void)
       }
       *destination4 = 0;
       destination4 = destination4 + 1;
-      value5 = value5 + -1;
-    } while (value5 != 0);
+    }
     *destination1 = '\0';
   }
   return;
@@ -738,8 +735,8 @@ struct StringEntry
     ChainedEntry* chained;    // 0x10
     char chars[1];                      // 0x18
 
-    bool IsChained() const { return (flags >> 14) & 1; }
-    const char* GetData() { return IsChained() ? ChainedEntry_GetData(chained) : chars; }
+    bool QLengthIsPtr() const { return (flags >> 14) & 1; }
+    const char* GetData() { return QLengthIsPtr() ? ChainedEntry_GetData(chained) : chars; }
 };
 
 // A BSFixedString held in a local; released by BSStringPool_Entry_Release.
@@ -766,7 +763,7 @@ LocalBSFixedString* BSFixedStringW_ctor_BSFixedStringWCS(LocalBSFixedString* sel
     if (string)
     {
         StringEntry* entry = (StringEntry*)string;
-        if (entry->IsChained())
+        if (entry->QLengthIsPtr())
             string = ChainedEntry_GetData(entry->chained);
         else
             string = entry->chars;
@@ -1213,7 +1210,7 @@ struct StringEntry
     StringEntry* target;
     char text[1];
 
-    bool IsIndirect() const
+    bool QLengthIsPtr() const
     {
         return (flags & 0x4000) ? true : false;
     }
@@ -1227,7 +1224,7 @@ struct BSFixedStringCS
 
     const char* Data() const
     {
-        return pData ? (pData->IsIndirect() ? BSStringPool_Entry_GetStringC(pData->target) : pData->text) : 0;
+        return pData ? (pData->QLengthIsPtr() ? BSStringPool_Entry_GetStringC(pData->target) : pData->text) : 0;
     }
 };
 
@@ -2053,7 +2050,7 @@ int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
     char c;
     int v2;
     uint32_t v3;
-    int uilen;
+    unsigned int uilen;
 
     c = *apString;
     v3 = 0;
@@ -3016,7 +3013,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 void BucketTable_AlignedLock_AcquireRead(AlignedLock* lock, BSSafeSleep* arSleeper) {
     AlignedLock* p = lock;
     long old = p->uiVal;
-    long uioldLockCount = old & 0x7FFFFFFF;
+    unsigned int uioldLockCount = old & 0x7FFFFFFF;
     old = _InterlockedCompareExchange(reinterpret_cast<long*>(p), uioldLockCount + 1, uioldLockCount);
     if (old == uioldLockCount)
         return;

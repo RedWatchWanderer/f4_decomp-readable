@@ -2472,19 +2472,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    bhkPhysicsSystem* r = pentry->Item;
-                    pentry->pNext = 0;
-                    if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
-                        r->Destroy();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                bhkPhysicsSystem* r = pentry->Item;
+                pentry->pNext = 0;
+                if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
+                    r->Destroy();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -3203,22 +3199,17 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem()
     Entry* e = pTable;
     if (e)
     {
-        uint32_t n = uiSize;
-        if (n)
+        for (uint32_t n = uiSize; n-- != 0;)
         {
-            do
+            if (e->object)
             {
-                --n;
-                if (e->object)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
-                    bhkPhysicsSystem* ref = e->ref;
-                    e->object = 0;
-                    if (ref && AtomicDecrement(&ref->refCount) == 0)
-                        ref->DeleteThis();
-                }
-                ++e;
-            } while (n);
+                BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
+                bhkPhysicsSystem* ref = e->ref;
+                e->object = 0;
+                if (ref && AtomicDecrement(&ref->refCount) == 0)
+                    ref->DeleteThis();
+            }
+            ++e;
         }
         Entry* memory = pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3255,16 +3246,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkBitFieldBase_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkBitFieldBase_dtor_hkBitFieldStorage
 
@@ -3298,7 +3289,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
-    virtual const hkClass* GetClassType() const;
+    virtual const hkClass* getClassType() const;
     virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
@@ -3341,7 +3332,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
-    virtual const hkClass* GetClassType() const;
+    virtual const hkClass* getClassType() const;
     virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
@@ -4812,7 +4803,7 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     }
     else
     {
-        const hkUint32 mask = startMask & endMask;
+        const int mask = startMask & endMask;
         if (mask)
             words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }
@@ -5024,10 +5015,10 @@ void atexit_ContactListenerDataA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ContactListenerDataA()
+void init_ContactListenerDataA()
 {
     BSTArrayBase_ctor(&ContactListenerDataA_iSize);
-    return atexit_atonexit(atexit_ContactListenerDataA);
+    atexit_atonexit(atexit_ContactListenerDataA);
 }
 }   // namespace ns_init_ContactListenerDataA
 

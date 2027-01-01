@@ -802,9 +802,9 @@ void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
     if (pArrow) {
       TaskQueueInterface_pInstance->QueueNodeAttach(static_cast<NiAVObject *>(pArrow->Clone()), pweapBone, true, false);
       if (this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
-        unsigned int icount = GetInventoryObjectCount(pammo);
+        int icount = GetInventoryObjectCount(pammo);
         if (icount != 1) {
-          if ((int)icount > iMaxArrowsInQuiver_uValue_str)
+          if (icount > iMaxArrowsInQuiver_uValue_str)
             return;
           BSStringT_char_1 arrowName;
           FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);
@@ -939,9 +939,9 @@ void Actor::DetachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
   if (pquiver && pammo) {
     NiAVObject *pArrow = pquiver->GetObjectByName(FixedStrings_strArrow0);
     if (pArrow && this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
-      unsigned int icount = GetInventoryObjectCount(pammo);
+      int icount = GetInventoryObjectCount(pammo);
       if (icount != 1) {
-        if ((int)icount > iMaxArrowsInQuiver_uValue_str)
+        if (icount > iMaxArrowsInQuiver_uValue_str)
           goto weapon;
         BSStringT_char_1 arrowName;
         FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);
@@ -6703,12 +6703,12 @@ extern void* NoLiveDismemberKeyword_pForm;
 void* ExtraDataList_GetInstanceData(void* p);
 
 uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
-    uint8_t bres = 1;
+    bool bres = true;
     void* pnoLiveDismemberKW = NoLiveDismemberKeyword_pForm;
     if (pnoLiveDismemberKW) {
         void* f = __this->spExtraList;
         void* r = ExtraDataList_GetInstanceData(f);
-        if (__this->iface.GetFormComponentType(pnoLiveDismemberKW, r)) bres = 0;
+        if (__this->iface.GetFormComponentType(pnoLiveDismemberKW, r)) bres = false;
     }
     return bres;
 }
@@ -11998,7 +11998,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12007,7 +12007,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat
 
@@ -12158,10 +12158,9 @@ void init_StartCombatSpinLock()
 extern float fHk2BSScaleSC_Actor_Combat;
 extern float fBS2HkScaleSC_Actor_Combat;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor_Combat()
+void init_bhkConvert_fBS2HkScaleSC_Actor_Combat()
 {
     fBS2HkScaleSC_Actor_Combat = 1.0f / fHk2BSScaleSC_Actor_Combat;
-    return 1.0f / fHk2BSScaleSC_Actor_Combat;
 }
 
 // @f4 0x142aa6eb0  bspathfinding/MovementDefines.h:247

@@ -91,7 +91,7 @@ struct BSWindModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int fStrength;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -100,7 +100,7 @@ void BSWindModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned int u302 = fStrength;
-	apDest->u30 = u302;
+	apDest->fStrength = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
 
@@ -113,8 +113,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -138,7 +144,7 @@ void BSWindModifier::BSWindModifier_LoadBinary(NiStream& arStream)
 {
     NiPSysModifier_LoadBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
+    s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_LoadBinary
 
@@ -170,8 +176,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -195,7 +207,7 @@ void BSWindModifier::BSWindModifier_SaveBinary(NiStream& arStream)
 {
     NiPSysModifier_SaveBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
+    s->Write(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_SaveBinary
 

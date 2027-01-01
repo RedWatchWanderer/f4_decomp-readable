@@ -1014,7 +1014,7 @@ extern unsigned char BGSHazard_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 
-uint64_t Hazard_InitItemImpl(uint64_t self)
+void Hazard_InitItemImpl(uint64_t self)
 {
     TESObjectREFR_InitItemImpl();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -1024,7 +1024,7 @@ uint64_t Hazard_InitItemImpl(uint64_t self)
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
     *reinterpret_cast<uint32_t*>(self + 0x128) = value6;
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_Hazard;
-    return Hazard_Manager_Add(value8, self);
+    Hazard_Manager_Add(value8, self);
 }
 }   // namespace ns_Hazard_InitItemImpl
 
@@ -2542,12 +2542,11 @@ float ProcessLists_GetSystemTimeClock(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fLastSpawnTime;
 
-float SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     const float systemTimeClock = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
     fLastSpawnTime = systemTimeClock;
-    return systemTimeClock;
 }
 }   // namespace ns_SetLastSpawnTime
 
@@ -3219,7 +3218,7 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPoi
 int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointerHandle_Hazard* ahHazard)
 {
     BSPointerHandleSmartPointer sphazard;
-    int eresult = 1;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
 
     sphazard.m_pObject = nullptr;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHazard, &sphazard);
@@ -3241,7 +3240,7 @@ int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointe
             if (!(distSquared >= threshold))
             {
                 visitor->bResult = true;
-                eresult = 0;
+                eresult = BSContainer::Stop;
             }
         }
 
@@ -3299,7 +3298,7 @@ struct NiRefObject {
         };
     };
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
 };
 
 struct PoolEntry {
@@ -3334,7 +3333,7 @@ void BSPointerHandle_Hazard::Release() {
             if (obj) {
                 arrayEntry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {
-                    obj->Destroy();
+                    obj->DeleteThis();
                 }
             }
             arrayEntry->valid = 0;
@@ -3384,7 +3383,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3393,7 +3392,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 

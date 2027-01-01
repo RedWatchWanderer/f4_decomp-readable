@@ -13,6 +13,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSRangeNode.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cbfcc0  bsmain/BSRangeNode.cpp:66
 namespace ns_BSRangeNode_CreateClone {
@@ -117,7 +118,7 @@ public:
 };
 uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
 
-uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
+void BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 {
     uint8_t cval;
     NiNode_LoadBinary();
@@ -135,8 +136,7 @@ uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
     const uint8_t value18 = cval;
-    const uint64_t callResult5 = BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
-    return callResult5;
+    BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
 }
 }   // namespace ns_BSRangeNode_LoadBinary
 
@@ -180,7 +180,7 @@ template <class T>
 inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
 {
     RangeNodeBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves

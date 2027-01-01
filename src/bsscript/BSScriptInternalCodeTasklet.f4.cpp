@@ -115,13 +115,13 @@ public:
 class IVirtualMachine {
 public:
   virtual void Slot0();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void SetLoader();
+  virtual void SetLinkedCallback();
+  virtual void Update();
+  virtual void UpdateTasklets();
+  virtual void SetOverstressed();
+  virtual void IsCompletelyFrozen();
+  virtual void RegisterObjectType();
   virtual bool GetScriptObjectType(const BSFixedString &,
                                  SmartPtr<ObjectTypeInfo> &);
 };

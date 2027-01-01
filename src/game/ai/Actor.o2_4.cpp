@@ -4512,7 +4512,7 @@ void ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* d
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel(BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel* object, uint8_t abAllowEventQueuesC)
 {
-    uint8_t val;
+    bool val;
     ActorCCOnStairsChannel_Actor_bool_operator_call(&object->rotObject, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     object->iValue = val;
 }
@@ -4533,7 +4533,7 @@ void ActorCCSuportChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* dat
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel(BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel* object, uint8_t abAllowEventQueuesC)
 {
-    uint8_t val;
+    bool val;
     ActorCCSuportChannel_Actor_bool_operator_call(&object->rotObject, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     object->iValue = val;
 }
@@ -6025,7 +6025,7 @@ void BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -6111,7 +6111,7 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_Actor(NodeQueue* queue, bool abFree
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -8282,8 +8282,8 @@ uint64_t BSResponse_handleEventHelper(uint64_t, uint64_t, uint64_t, uint64_t, ui
 
 uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t arHandlingObject, uint64_t arParameter)
 {
-    uint8_t bhandled;
-    bhandled = 0;
+    bool bhandled;
+    bhandled = false;
     const uint64_t callResult1 = BSResponse_handleEventHelper(self, arEventType, arHandlingObject, arParameter, reinterpret_cast<uintptr_t>(&bhandled));
     return callResult1;
 }
@@ -8317,7 +8317,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8326,7 +8326,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor(
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor
 

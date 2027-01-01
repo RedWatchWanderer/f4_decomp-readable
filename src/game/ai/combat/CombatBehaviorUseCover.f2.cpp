@@ -6053,13 +6053,13 @@ struct BSTSmartPointer_MovementControllerNPC
 struct NiRefObject
 {
     virtual void unk00() {}
-    virtual void release() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount;
 
     void decrement()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            release();
+            DeleteThis();
     }
 };
 

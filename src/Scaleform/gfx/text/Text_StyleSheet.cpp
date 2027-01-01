@@ -691,10 +691,10 @@ namespace ns_Scaleform_Render_Text_Style_ctor {
 struct Style
 {
 	char pad00[0x50];
-	unsigned __int64 u50;
-	unsigned int u58;
+	unsigned __int64 mParagraphFormat_pAllocator;
+	unsigned int mParagraphFormat_RefCount;
 	char pad5c[0x4];
-	unsigned __int64 u60;
+	unsigned __int64 mParagraphFormat_pTabStops;
 	unsigned __int64 u68;
 	unsigned int u70;
 };
@@ -703,11 +703,11 @@ void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
 Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
 {
 	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
-	apThis->u50 = 0;
-	apThis->u60 = 0;
+	apThis->mParagraphFormat_pAllocator = 0;
+	apThis->mParagraphFormat_pTabStops = 0;
 	apThis->u68 = 0;
 	apThis->u70 = 0;
-	apThis->u58 = 1;
+	apThis->mParagraphFormat_RefCount = 1;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Text_Style_ctor
@@ -918,7 +918,7 @@ extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, 
 // @f4 0x142454620  Scaleform/kernel/sf_hash.h:1300
 uint64_t Scaleform_HashSetBase_add_StyleKey(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t value)
+void Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t value)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -928,8 +928,7 @@ uint64_t Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint
     const uint64_t value1 = key->HashValue;
     localState1.value2 = value;
     localState1.value1 = reinterpret_cast<uint64_t>(key);
-    const uint64_t callResult1 = Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
-    return callResult1;
+    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
 }
 
 // @f4 0x142454650  Scaleform/gfx/text/Text_StyleSheet.cpp:1495

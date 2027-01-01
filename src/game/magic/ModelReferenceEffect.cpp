@@ -1453,7 +1453,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
         Actor* ptargetActor = ReferenceEffect_GetTargetActor();
         if (ptargetActor && ptargetActor == TESObjectREFR_pPlayerRefr)
         {
-            void* pfromNode = slot.spRoot;
+            NiNode* pfromNode = slot.spRoot;
             ModelReferenceEffect_DetachHitEffectArt();
             TargetItem* ptoNode = ptargetActor->GetCurrent3D()->IsNode();
             slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(ptoNode);
@@ -2254,7 +2254,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mod
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2263,7 +2263,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelR
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect
 
@@ -2570,11 +2570,10 @@ extern unsigned char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
 extern void* sDefaultMagicModelEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sDefaultMagicModelEffectFactory()
+void atexit_sDefaultMagicModelEffectFactory()
 {
     sDefaultMagicModelEffectFactory = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
     ITempEffectFactory_UnregisterFactory(9);
     sDefaultMagicModelEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sDefaultMagicModelEffectFactory

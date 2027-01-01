@@ -1980,13 +1980,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Slot07(void* value, unsigned int count);
+    virtual void* Seek(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
+void ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2277,7 +2277,7 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
   size_t current = spArchive->m_uiCurrentFilePos;
   __int64 ibufferStartPos = current - spArchive->m_uiBufferReadSize;
   if (ibufferStartPos <= (__int64)uiarchivePos && current > uiarchivePos) {
-    size_t ipos = uiarchivePos - ibufferStartPos;
+    __int64 ipos = uiarchivePos - ibufferStartPos;
     additional = spArchive->m_uiBufferReadSize - ipos;
     if (additional > auiByteCount)
       additional = auiByteCount;
@@ -2372,7 +2372,7 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
     if (file->source) {
         EnterCriticalSection(file->source->lock);
     }
-    int64_t uiarchivePos = ArchiveStreamPosition(file) + file->offset;
+    unsigned __int64 uiarchivePos = ArchiveStreamPosition(file) + file->offset;
     if (ArchiveStreamPosition(file->source) != uiarchivePos) {
         file->source->Seek(uiarchivePos, 0);
     }
@@ -2615,13 +2615,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Slot07(void* value, unsigned int count);
+    virtual void* Seek(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
+void CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Slot07(aiOffset, 1);
+    stream->Seek(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 
@@ -3182,7 +3182,7 @@ class NiRefObject
 {
 public:
 	virtual ~NiRefObject();
-	virtual void Destroy();
+	virtual void DeleteThis();
 
 	unsigned int m_uiRefCount;
 };
@@ -3222,7 +3222,7 @@ BSTArray<T, Allocator>::~BSTArray()
 					NiRefObject* pRef = &pObj->referred;
 					long lCount = _InterlockedDecrement((long*)&pRef->m_uiRefCount);
 					if (lCount == 0) {
-						pRef->Destroy();
+						pRef->DeleteThis();
 					}
 				}
 				++iter;
@@ -3292,11 +3292,11 @@ namespace ns_NiPointer_Archive_operator_assign_2 {
 struct NiRefObject
 {
     virtual void Unused();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     volatile long m_uiRefCount;     // 0x08
 
-    void Release() { if (_InterlockedDecrement(&m_uiRefCount) == 0) Destroy(); }
+    void Release() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
 struct Object

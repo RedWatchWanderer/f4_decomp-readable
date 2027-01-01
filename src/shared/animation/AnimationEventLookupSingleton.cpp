@@ -71,6 +71,12 @@ void* ImportantEventData_ctor_char(void* self)
 
 // @f4 0x14002ad40  shared/animation/AnimationEventLookupSingleton.cpp:97
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2 {
+struct ImportantEventData
+{
+    char pad0[0x20];
+    bool bMotionDriven; // +0x20
+};
+
 struct ImportantEventData;
 void BSFixedString_ctor_2(void*);
 void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(void*, void*);
@@ -79,7 +85,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(ImportantEventData
 {
     BSFixedString_ctor_2(dst);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton((char*)dst + 8, (char*)arCopy + 8);
-    *(char *)&((fields::ImportantEventData *)dst)->bMotionDriven = *(char*)((char*)arCopy + 0x20);
+    *(char *)&((fields::ImportantEventData *)dst)->bMotionDriven = ((ImportantEventData*)arCopy)->bMotionDriven;
     return dst;
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2
@@ -2022,8 +2028,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpec
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -2084,17 +2089,13 @@ void BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer(Self* s
 {
     Elem* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->cb) {
-                    BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(aFunctor, pentry, pentry->ptr);
-                    pentry->cb = nullptr;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->cb) {
+                BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(aFunctor, pentry, pentry->ptr);
+                pentry->cb = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             log_release(self->pTable);
@@ -2125,7 +2126,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupE
 Singleton* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_AnimationDataCleanupEvent_RegisterSink(void* object, void* context);
 
-void* BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
+void BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
     if (singleton == NULL)
@@ -2133,7 +2134,7 @@ void* BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
         singleton = BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = singleton;
     }
-    return BSTEventSource_AnimationDataCleanupEvent_RegisterSink(&singleton->unknown010, apSink);
+    BSTEventSource_AnimationDataCleanupEvent_RegisterSink(&singleton->unknown010, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent
 
@@ -2836,8 +2837,7 @@ void BSTScatterTableBase_dtor_BehaviorGraphSpecificData(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -4377,9 +4377,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton(
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
+void init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton
 

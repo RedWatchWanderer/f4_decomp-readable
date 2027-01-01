@@ -3120,7 +3120,7 @@ void CombatController::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const {
         ActorPtr resolved(ref);
         apSaveGameBuffer->SaveFormID(resolved.value, 0);
     }
-    int icombatGroupID = pCombatGroup->uiGroupID;
+    unsigned int icombatGroupID = pCombatGroup->uiGroupID;
     apSaveGameBuffer->SaveData(&icombatGroupID, 4);
     apSaveGameBuffer->SaveDataEndian(&eCurrentStance, 4, 4, 0);
     apSaveGameBuffer->SaveDataEndian(&eDesiredStance, 4, 4, 0);
@@ -3441,7 +3441,7 @@ public:
 
 // src: PC_PDB_2019 0x14089f5c0
 void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-  int icombatGroupID;
+  unsigned int icombatGroupID;
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hAttacker);
   hAttacker = apLoadGameBuffer->formData.GetActor()->GetActorHandle();
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, hTarget);

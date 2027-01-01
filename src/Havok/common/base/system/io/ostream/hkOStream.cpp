@@ -392,14 +392,14 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_writer; // +0x10
 };
 
 void writeString_hkOStream(void*);
 
 void* hkOstream_operator_shl_char_2(Object* apArg1)
 {
-    writeString_hkOStream(apArg1->m10);
+    writeString_hkOStream(apArg1->m_writer);
     return apArg1;
 }
 }   // namespace ns_hkOstream_operator_shl_char_2

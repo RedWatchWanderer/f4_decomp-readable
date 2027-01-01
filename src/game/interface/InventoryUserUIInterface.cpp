@@ -3887,7 +3887,7 @@ struct Object2 {
 };
 
 struct Source {
-    void* unk00;
+    void* TotalResistanceValues;
     Object2* entries;
 };
 
@@ -3905,7 +3905,7 @@ int InventoryUserUIInterface_lambda_18b00a79_operator_call(Source* source, BGSIn
     void* pitemStack = BGSInventoryItem_GetStackAt(arItem, value);
 
     float scale = 1.0f;
-    PipboyInventoryUtils_FillResistTypeInfo(arItem, pitemStack, source->unk00, scale);
+    PipboyInventoryUtils_FillResistTypeInfo(arItem, pitemStack, source->TotalResistanceValues, scale);
 
     for (uint32_t slotIdx = 0; slotIdx < 9; ++slotIdx) {
         if (PipboyInventoryUtils_MatchesSlot(arItem->pObject, slotIdx)) {
@@ -8183,7 +8183,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inv
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8192,7 +8192,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invent
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface
 
@@ -8409,7 +8409,7 @@ extern BGSDefaultObject* Resistances_8_pImmunityPerk;
 extern unsigned int Resistances_8_uiPosition;
 
 // dynamic initializer for the resistance table
-BGSDefaultObject* init_Resistances()
+void init_Resistances()
 {
 	ActorValueInfo* pDAMAGE_RESISTANCE;
 	ActorValueInfo* pELECTRICAL_RESISTANCE;
@@ -8465,8 +8465,6 @@ BGSDefaultObject* init_Resistances()
 	Resistances_8_uiPosition = 2;
 	Resistances_8_pResistance = pPOISON_RESISTANCE;
 	Resistances_8_pImmunityPerk = &PerkImmunePoison;
-
-	return &PerkImmunePoison;
 }
 }   // namespace ns_init_Resistances
 
@@ -8479,10 +8477,10 @@ void atexit_StatusHandler_InventoryUserUIInterface();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_StatusHandler_InventoryUserUIInterface()
+void init_StatusHandler_InventoryUserUIInterface()
 {
     MainStatus_RegisterForStageEvents(&StatusHandler);
-    return atexit_atonexit(atexit_StatusHandler_InventoryUserUIInterface);
+    atexit_atonexit(atexit_StatusHandler_InventoryUserUIInterface);
 }
 }   // namespace ns_init_StatusHandler_InventoryUserUIInterface
 

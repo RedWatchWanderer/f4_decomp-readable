@@ -34,6 +34,7 @@
 #include "types/MovementMessage.h"
 #include "types/IMovementControllerDataTracker.h"
 #include "types/MovementControllerNPC.h"
+#include "types/IMovementSelectIdle.h"
 
 // @f4 0x140f27f00  game/ai/movement/MovementControllerNPC.cpp:803
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -293,15 +294,15 @@ void MovementControllerNPC::SetAIDriven()
 
     MemoryContextScope ctx0(0x4c);
     if (self[0x1a1] != (uint8_t)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x130) + 0x28)))((self + 0x130));
+        reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x0;
         v4 = self + 0x128;
-        v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x20)))(v4));
+        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
         if (v2 != '\0') {
-            (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x10)))(v4);
+            reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 8)))(v4);
+        reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetAnimationDriven();
     }
     return;
 }
@@ -334,15 +335,15 @@ void MovementControllerNPC::SetControlsDriven()
 
     MemoryContextScope ctx0(0x4c);
     if (self[0x1a1] != (uint8_t)0x1) {
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x130) + 0x28)))((self + 0x130));
+        reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x1;
         v4 = self + 0x128;
-        v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x20)))(v4));
+        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
         if (v2 != '\0') {
-            (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 0x10)))(v4);
+            reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v4 + 8)))(v4);
+        reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetAnimationDriven();
     }
     return;
 }

@@ -176,14 +176,14 @@ inline uint64_t Outstanding(uint32_t pauses, uint32_t resumes)
 bool BSTaskThread::Pause()
 {
     BSSafeSleep sleeper; // Q14: declared before the first read
-    long long val = PauseResumeRequest.value;
+    unsigned __int64 val = PauseResumeRequest.value;
     uint32_t paused = (uint32_t)val + 1;
-    uint32_t resumes = (uint32_t)((uint64_t)val >> 32);
-    long long witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
+    uint32_t resumes = (uint32_t)(val >> 32);
+    unsigned __int64 witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
     while (witness != val) {
         val = witness;
         paused = (uint32_t)val + 1;
-        resumes = (uint32_t)((uint64_t)val >> 32);
+        resumes = (uint32_t)(val >> 32);
         sleeper.Wait();
         witness = PauseResumeRequest.CompareSwap((val & 0xffffffff00000000ULL) | paused, val);
     }
@@ -241,13 +241,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct BSTaskThread {
     char unk00[0x88];
     void* TaskEvent;  // 88
-    unsigned long WaitTask(unsigned int milliseconds) const;
+    void WaitTask(unsigned int milliseconds) const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
-unsigned long BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
+void BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 {
-    return WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
+    WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
 }
 }   // namespace ns_BSTaskThread_WaitTask
 
@@ -4618,12 +4618,12 @@ struct PointerArray {
     uint32_t growth;
     uint32_t count;
 
-    int BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
+    void BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
 };
 
-int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
+void PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    return BSTArrayBase_MoveItems(&count, entries, aiDestIndex, aiSrcIndex, aiCount, sizeof(*entries));
+    BSTArrayBase_MoveItems(&count, entries, aiDestIndex, aiSrcIndex, aiCount, sizeof(*entries));
 }
 
 // @f4 0x141ca6970  bscore/bstlocklessqueue.h:289
@@ -4641,7 +4641,7 @@ struct Queue
 
 void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
 {
-    long i = uiQueueStart;
+    unsigned int i = uiQueueStart;
     while (i != uiQueueEnd)
     {
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i)
@@ -4649,7 +4649,7 @@ void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
             void* pelement = QueueA[i & 0x1ff];
             QueueA[i & 0x1ff] = 0;
             _mm_mfence();
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             while (QueueA[uiQueueFetched & 0x1ff] == 0)
             {
                 if (uiQueueFetched == uiQueueStart)

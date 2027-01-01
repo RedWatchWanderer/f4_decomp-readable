@@ -296,7 +296,7 @@ public:
   virtual void IsConnected();
   virtual void Unk04();
   virtual void ClearInputState();
-  virtual void Open(BSVirtualKeyboardDevice_kbInfo &info);
+  virtual void Start(BSVirtualKeyboardDevice_kbInfo &info);
 };
 
 extern void MessageMenuManager_CreateOKMessage(MessageMenuManager *self, const char *apHeaderText,
@@ -429,7 +429,7 @@ void StartMenuBase::ModManager_Call(
       info.maxLen = 0x40;
       info.pfCbDone = ModManager_VirtualKeyboardDone;
       info.vOffset = 0x15e;
-      BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Open(info);
+      BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Start(info);
     }
     break;
   case 49:
@@ -559,10 +559,10 @@ namespace ns_StartMenuBase_UpdateModManager_RenderLock {
 void ModManager_ProcessPendingImageLoads();
 void* ModManager_CleanUpTextureData();
 
-void* StartMenuBase_UpdateModManager_RenderLock()
+void StartMenuBase_UpdateModManager_RenderLock()
 {
     ModManager_ProcessPendingImageLoads();
-    return ModManager_CleanUpTextureData();
+    ModManager_CleanUpTextureData();
 }
 }   // namespace ns_StartMenuBase_UpdateModManager_RenderLock
 
@@ -5715,6 +5715,12 @@ void ModManager_ShowDetailsPageError(const char* astrErrorText, int aErrorType, 
 
 // @f4 0x140b6f770  game/interface/menus/MainMenu_ModManager.cpp:1126
 namespace ns_ModManager_DoLinkedLogin {
+struct BSSystemUtility
+{
+    char pad0[0xA8];
+    void* pUserAuthNotificationCallback; // +0xA8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void ModManager_ShowSpinnerText(const char* text);
@@ -5727,7 +5733,7 @@ extern "C" void ModManager_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     ModManager_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &ModManager_SteamAuthLoginCallback;
+    ((BSSystemUtility*)obj)->pUserAuthNotificationCallback = &ModManager_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }
@@ -11016,7 +11022,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -11025,7 +11031,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMe
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager
 

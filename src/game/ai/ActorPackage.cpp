@@ -163,6 +163,18 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
 // @f4 0x140e218b0  game/ai/ActorPackage.cpp:74
 namespace ns_ActorPackage_NullOut {
 // src: PC_PDB_2019 0x140e218b0 (declaration types; members are read and written at byte offsets)
+struct PlayerCharacter
+{
+    char pad0[0x9F8];
+    uint64_t pClosestConversation; // +0x9F8
+};
+
+struct TESPackage
+{
+    char pad0[0xC4];
+    long uiRefCount; // +0xC4
+};
+
 
 extern uint64_t pPlayer;
 bool TESPackage_GetIsCreated(uint8_t*);
@@ -182,15 +194,15 @@ void ActorPackage_NullOut(uint8_t* self)
     if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0)) {
         t0 = pPlayer;
         if ((t0 != (uint64_t)0)) {
-            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8) = (uint64_t)0;
+            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == ((PlayerCharacter*)t0)->pClosestConversation)) {
+                ((PlayerCharacter*)t0)->pClosestConversation = (uint64_t)0;
             }
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
         t1 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0xc4));
+        interlockedDecrement = _InterlockedDecrement(&((TESPackage*)t1)->uiRefCount);
         if ((interlockedDecrement == 0)) {
             t3 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
             isCreated = TESPackage_GetIsCreated((uint8_t*)t3);
@@ -583,7 +595,7 @@ void ActorPackage_Revert(void)
 // @f4 0x140e223c0  game/ai/ActorPackage.cpp:194
 uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
-uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
+void ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
     TESPackage* value1 = self->pPackage;
     const uint32_t value2 = value1->PackData.iPackFlags;
@@ -592,7 +604,6 @@ uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
     self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value4));
     const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
     self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
-    return callResult1;
 }
 
 // @f4 0x140e223f0  game/ai/ActorPackage.cpp:204
@@ -835,7 +846,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -844,7 +855,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
 
@@ -955,10 +966,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage {
 extern float fHk2BSScaleSC_ActorPackage;
 extern float fBS2HkScaleSC_ActorPackage;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorPackage()
+void init_bhkConvert_fBS2HkScaleSC_ActorPackage()
 {
     fBS2HkScaleSC_ActorPackage = 1.0f / fHk2BSScaleSC_ActorPackage;
-    return 1.0f / fHk2BSScaleSC_ActorPackage;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage
 

@@ -812,16 +812,12 @@ void BSTScatterTableBase_KillTable_BGSCollisionLayer(BSTScatterTableBase* cont, 
 {
     BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pentry = cont->pTable;
     if (pentry) {
-        int uisize = cont->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (unsigned int uisize = cont->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* head = cont->pTable;
@@ -1017,8 +1013,7 @@ void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer(entry, &entry->owner);
                 entry->data = 0;

@@ -357,12 +357,12 @@ struct Consumer
     unsigned int m20; // +0x20
     uint8_t pad24[0x4];
     void* m28; // +0x28
-    int setToStartOfStream(void* apArg2, Stream* apArg3);
+    void setToStartOfStream(void* apArg2, Stream* apArg3);
 };
 
 void hkBlockStreamBase_Reader_setToStartOfStream(void*, void*, Stream*);
 
-int Consumer::setToStartOfStream(void* allocator, Stream* stream)
+void Consumer::setToStartOfStream(void* allocator, Stream* stream)
 {
     stream->m18 = 1;
     hkBlockStreamBase_Reader_setToStartOfStream(this, stream, stream);
@@ -370,7 +370,6 @@ int Consumer::setToStartOfStream(void* allocator, Stream* stream)
     uint32_t value = (&m14)[0];
     m28 = allocator;
     (&m20)[0] = value;
-    return value;
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToStartOfStream
 

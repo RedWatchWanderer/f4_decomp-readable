@@ -116,9 +116,8 @@ namespace ns_BSCuller_SetClipPlanes {
 void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
     // Byte distance from the advancing source pointer to the destination block.
     ptrdiff_t dstOffset = (char*)dst - (const char*)apPlanes;
-    size_t remaining = 6;
 
-    while (remaining--) {
+    for (size_t remaining = 6; remaining != 0; --remaining) {
         __m128 chunk = _mm_loadu_ps((const float*)apPlanes);
         ++apPlanes;
         *(__m128*)((char*)apPlanes + dstOffset - 16) = chunk;
@@ -2022,14 +2021,13 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 
 // @f4 0x141cce570  bsmain/BSCullingProcess.cpp:1992
 namespace ns_BSCullingProcess_PushCullMode {
-uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
+void BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
     const uint32_t value1 = self->iCTStackIndex;
     const uint32_t value2 = self->kCullMode;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
     self->iCTStackIndex = (self->iCTStackIndex + 1);
     self->kCullMode = static_cast<uint32_t>(aeType);
-    return value2;
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
 
@@ -2866,8 +2864,7 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTSc
     BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
     if (pentry)
     {
-        int uisize = self->uiSize;
-        while (uisize--)
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3278,8 +3275,7 @@ void BSTScatterTableBase_dtor_NiAVObject_bool(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(entry, &entry->owner);
                 entry->data = 0;
@@ -6394,7 +6390,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(
 // @f4 0x141cd3300  bsmain/BSCullingProcess.cpp:1022
 namespace ns_CullingJob_BatchCull_WaitBatch {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
-struct NiRefObject { virtual void unused0(); virtual void Release(); uint32_t refCount; uint32_t pad0; };
+struct NiRefObject { virtual void unused0(); virtual void DeleteThis(); uint32_t refCount; uint32_t pad0; };
 struct QueueEntry { NiRefObject* object; char payload[0x60]; };
 struct QueueBlock { char header[0x18]; QueueEntry entries[1]; };
 struct BatchCull {
@@ -6425,7 +6421,7 @@ void BatchCull::WaitBatch()
                     if (object) {
                         long left = _InterlockedDecrement((long*)&object->refCount);
                         if (left == 0)
-                            object->Release();
+                            object->DeleteThis();
                     }
                     entry = (QueueEntry*)((char*)entry + 0x68);
                 } while (--remaining);

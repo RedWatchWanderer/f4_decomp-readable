@@ -1625,25 +1625,20 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 void CombatMathUtilities_Shutdown()
 {
-    uint32_t i = 0;
-    if (i < uiShapeTypeCounter)
+    for (uint32_t i = 0; i < uiShapeTypeCounter; ++i)
     {
-        do
+        void* value = ((void**)CombatMathUtilities_pCheckIntersectionFunctionArray)[i];
+        if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = ((void**)CombatMathUtilities_pCheckIntersectionFunctionArray)[i];
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
-            void* value2 = ((void**)CombatMathUtilities_pCalculateDistanceFunctionArray)[i];
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-            ++i;
-        } while (i < uiShapeTypeCounter);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        void* value2 = ((void**)CombatMathUtilities_pCalculateDistanceFunctionArray)[i];
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
     }
     void* value3 = CombatMathUtilities_pCheckIntersectionFunctionArray;
     if (MemoryManager_Instance_uiinitFence != 2)

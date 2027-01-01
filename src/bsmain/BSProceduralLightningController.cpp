@@ -1407,13 +1407,12 @@ void BSProceduralLightningController::UpdateProcessParams(float afScaledTime)
 namespace ns_BSProceduralLightningController_SendGeomEvent {
 uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
-uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t self)
+void BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
     uint64_t geomEvent;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
     geomEvent = value1;
-    const uint64_t callResult1 = BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
-    return callResult1;
+    BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
 

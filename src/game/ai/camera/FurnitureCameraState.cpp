@@ -998,10 +998,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float fBS2HkScaleSC_FurnitureCameraState;
 
-float init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState()
+void init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState()
 {
     fBS2HkScaleSC_FurnitureCameraState = 1.0f / fHk2BSScaleSC_FurnitureCameraState;
-    return 1.0f / fHk2BSScaleSC_FurnitureCameraState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState
 

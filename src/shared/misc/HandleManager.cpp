@@ -165,7 +165,7 @@ extern "C" void BSReadWriteLock_UnlockWrite(void*);
 
 struct NiRefObject {
     virtual void Unused();
-    virtual void Delete();
+    virtual void DeleteThis();
     volatile long m_refCount;
 };
 
@@ -201,7 +201,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
                 entry.m_pObject = 0;
                 long now = _InterlockedDecrement(&pObject2->m_refCount);
                 if ((now & 0x3ff) == 0)
-                    pObject2->Delete();
+                    pObject2->DeleteThis();
             }
 
             unsigned int next = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail;
@@ -248,8 +248,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock
 
@@ -258,8 +258,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Handl
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager
 
@@ -268,8 +268,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Handle
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager
 

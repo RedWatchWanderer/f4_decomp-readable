@@ -9519,7 +9519,7 @@ struct ExtraDataList {
 struct TESFullName {
     virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void GetFullNameLength();
-    virtual void* vfn40();
+    virtual void* GetFullName();
 };
 
 struct Sub18 {
@@ -9568,7 +9568,7 @@ bool LocalFn(TESObjectREFR* self, void* arstrResultString) {
         pextra = BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_ACTIVATE_TEXT);
     }
     if (pextra && pextra->sub18) {
-        void* r = pextra->sub18->sub20.vfn40();
+        void* r = pextra->sub18->sub20.GetFullName();
         void* s = TESObjectREFR_GetDisplayFullName(self);
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", s, r);
         return true;

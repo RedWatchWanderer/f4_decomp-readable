@@ -691,7 +691,7 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
                     pdecal->pDecal->usLightIndex = 1;
                 }
             }
-            BSFadeNode* pparent = BSFadeNode::FindParentFadeNode(pdecal->GetGeometry());
+            NiAVObject* pparent = BSFadeNode::FindParentFadeNode(pdecal->GetGeometry());
             if (pparent) {
                 pparent->IncRefCount();
                 pparent->m_uFlags &= ~0x40000000ull;

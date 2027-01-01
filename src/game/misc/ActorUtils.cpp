@@ -1405,7 +1405,7 @@ struct Match
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 extern "C" ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(const ExtraDataList* list);
-extern "C" bool ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
+extern "C" void ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
 extern "C" void* Actor_GetBodyPartData(Actor* owner);
 extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint8_t limb);
 
@@ -3798,7 +3798,7 @@ InitObject* BSTHashMapBase_ctor_BGSDamageType(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSDamageType;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3902,7 +3902,7 @@ InitObject* BSTScrapHashMap_BGSDamageType_int_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSDamageType;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4029,16 +4029,12 @@ void BSTScatterTableBase_dtor_BGSDamageType(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSDamageType(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BGSDamageType(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -5243,7 +5239,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5252,7 +5248,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorU
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
@@ -5348,10 +5344,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils()
 extern float fHk2BSScaleSC_ActorUtils;
 extern float fBS2HkScaleSC_ActorUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorUtils()
+void init_bhkConvert_fBS2HkScaleSC_ActorUtils()
 {
     fBS2HkScaleSC_ActorUtils = 1.0f / fHk2BSScaleSC_ActorUtils;
-    return 1.0f / fHk2BSScaleSC_ActorUtils;
 }
 
 // @f4 0x142a9ae80  bspathfinding/MovementDefines.h:247

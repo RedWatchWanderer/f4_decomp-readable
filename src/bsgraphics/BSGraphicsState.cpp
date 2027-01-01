@@ -293,12 +293,11 @@ void BSGraphics_State_CacheCameraData(State* self,uint64_t apCamera,bool aAddJit
 // @f4 0x141d216c0  bsgraphics/BSGraphicsState.cpp:249
 uint64_t BSTArray_ForEach_CameraStateData(uint64_t, uint64_t);
 
-uint64_t BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
+void BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = self;
-    const uint64_t callResult1 = BSTArray_ForEach_CameraStateData((self + 0x140), reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    BSTArray_ForEach_CameraStateData((self + 0x140), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x141d218d0  bsgraphics/BSGraphicsState.cpp:510
@@ -1459,10 +1458,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_bAsyncResourceCopies()
+void init_BSGraphics_bAsyncResourceCopies()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_bAsyncResourceCopies).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bAsyncResourceCopies);
+    atexit(atexit_BSGraphics_bAsyncResourceCopies);
 }
 }   // namespace ns_init_BSGraphics_bAsyncResourceCopies
 
@@ -1488,7 +1487,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_bBorderless()
+void init_BSGraphics_bBorderless()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1499,7 +1498,7 @@ int init_BSGraphics_bBorderless()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_bBorderless).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bBorderless);
+    atexit(atexit_BSGraphics_bBorderless);
 }
 }   // namespace ns_init_BSGraphics_bBorderless
 
@@ -1533,10 +1532,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_bEnableCameraCache()
+void init_BSGraphics_bEnableCameraCache()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_bEnableCameraCache).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bEnableCameraCache);
+    atexit(atexit_BSGraphics_bEnableCameraCache);
 }
 }   // namespace ns_init_BSGraphics_bEnableCameraCache
 
@@ -1562,7 +1561,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_bFullScreen()
+void init_BSGraphics_bFullScreen()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1573,7 +1572,7 @@ int init_BSGraphics_bFullScreen()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_bFullScreen).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bFullScreen);
+    atexit(atexit_BSGraphics_bFullScreen);
 }
 }   // namespace ns_init_BSGraphics_bFullScreen
 
@@ -1599,7 +1598,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_bMaximizeWindow()
+void init_BSGraphics_bMaximizeWindow()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1610,7 +1609,7 @@ int init_BSGraphics_bMaximizeWindow()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_bMaximizeWindow).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bMaximizeWindow);
+    atexit(atexit_BSGraphics_bMaximizeWindow);
 }
 }   // namespace ns_init_BSGraphics_bMaximizeWindow
 
@@ -1636,7 +1635,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_bTopMostWindow()
+void init_BSGraphics_bTopMostWindow()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1647,7 +1646,7 @@ int init_BSGraphics_bTopMostWindow()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_bTopMostWindow).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bTopMostWindow);
+    atexit(atexit_BSGraphics_bTopMostWindow);
 }
 }   // namespace ns_init_BSGraphics_bTopMostWindow
 
@@ -1660,10 +1659,10 @@ void atexit_BSGraphics_gState();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSGraphics_gState()
+void init_BSGraphics_gState()
 {
     BSGraphics_State_ctor(&BSGraphics_gState);
-    return atexit_atonexit(atexit_BSGraphics_gState);
+    atexit_atonexit(atexit_BSGraphics_gState);
 }
 }   // namespace ns_init_BSGraphics_gState
 
@@ -1689,7 +1688,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_iINIScreenHeight()
+void init_BSGraphics_iINIScreenHeight()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1700,7 +1699,7 @@ int init_BSGraphics_iINIScreenHeight()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_iINIScreenHeight).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iINIScreenHeight);
+    atexit(atexit_BSGraphics_iINIScreenHeight);
 }
 }   // namespace ns_init_BSGraphics_iINIScreenHeight
 
@@ -1734,10 +1733,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_iINIScreenPosX()
+void init_BSGraphics_iINIScreenPosX()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_iINIScreenPosX).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iINIScreenPosX);
+    atexit(atexit_BSGraphics_iINIScreenPosX);
 }
 }   // namespace ns_init_BSGraphics_iINIScreenPosX
 
@@ -1771,10 +1770,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_iINIScreenPosY()
+void init_BSGraphics_iINIScreenPosY()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_iINIScreenPosY).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iINIScreenPosY);
+    atexit(atexit_BSGraphics_iINIScreenPosY);
 }
 }   // namespace ns_init_BSGraphics_iINIScreenPosY
 
@@ -1800,7 +1799,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_iINIScreenWidth()
+void init_BSGraphics_iINIScreenWidth()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1811,7 +1810,7 @@ int init_BSGraphics_iINIScreenWidth()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_iINIScreenWidth).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iINIScreenWidth);
+    atexit(atexit_BSGraphics_iINIScreenWidth);
 }
 }   // namespace ns_init_BSGraphics_iINIScreenWidth
 
@@ -1837,7 +1836,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_iPresentInterval()
+void init_BSGraphics_iPresentInterval()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1848,7 +1847,7 @@ int init_BSGraphics_iPresentInterval()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_iPresentInterval).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iPresentInterval);
+    atexit(atexit_BSGraphics_iPresentInterval);
 }
 }   // namespace ns_init_BSGraphics_iPresentInterval
 

@@ -10,7 +10,7 @@ struct InitObject
     uint32_t unk08;          // 0x08
     uint32_t unk0c;          // 0x0c
     uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
+    uint32_t uiLastFree;          // 0x14
     void* vtable;            // 0x18
     DatabaseHandles handles; // 0x20
 };

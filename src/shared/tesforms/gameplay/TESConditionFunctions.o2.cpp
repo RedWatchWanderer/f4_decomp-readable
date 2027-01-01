@@ -1810,7 +1810,7 @@ class NiRefObject
 {
 public:
 	virtual ~NiRefObject();
-	virtual void Destroy();
+	virtual void DeleteThis();
 
 	unsigned int m_uiRefCount;
 };
@@ -1871,7 +1871,7 @@ BSTArray<T, Allocator>::~BSTArray()
 				if (pSetting) {
 					long lCount = _InterlockedDecrement((long*)&pSetting->m_uiRefCount);
 					if (lCount == 0) {
-						pSetting->Destroy();
+						pSetting->DeleteThis();
 					}
 				}
 				TESForm* pForm = pItem->pForm;
@@ -2795,7 +2795,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;         // 0x08
 };
 
@@ -2810,7 +2810,7 @@ struct EquippedItem
     {
         NiRefObject* b = spData;
         if (b && _InterlockedDecrement(&b->m_uiRefCount) == 0)
-            b->Destroy();
+            b->DeleteThis();
         TBO_InstanceData* a = Item_spInstanceData;
         if (a && _InterlockedDecrement(&a->uiRefCount) == 0)
             a->Delete(1);

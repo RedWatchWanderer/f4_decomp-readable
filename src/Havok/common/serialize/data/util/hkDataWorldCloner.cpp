@@ -282,7 +282,7 @@ struct TypeInfo {
 struct Type {
     int32_t code;
     uint8_t unk04[4];
-    TypeInfo* unk08;
+    TypeInfo* m_parent;
 };
 
 struct Context;
@@ -322,7 +322,7 @@ void hkDataWorldCloner_copySimpleValue_hkDataObject_Value(hkDataWorldCloner* clo
         break;
     }
     case 9: {
-        if (type->unk08->value == 3) {
+        if (type->m_parent->value == 3) {
             uint32_t kind = hkTypeManager_Type_getTupleSize((Node*)type);
             void* member = src->m_impl->vtable->unk70(src->m_impl, src->m_handle, static_cast<int>(kind));
             uint32_t kind2 = hkTypeManager_Type_getTupleSize((Node*)type);

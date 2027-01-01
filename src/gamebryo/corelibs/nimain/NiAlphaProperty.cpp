@@ -144,6 +144,12 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);  // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
@@ -157,7 +163,7 @@ template <class T>
 inline void LoadBinaryValue(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 void NiProperty_LoadBinary(NiAlphaProperty* property, NiStream& stream);  // NiProperty::LoadBinary
@@ -341,6 +347,12 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
 // @f4 0x141bab2f0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:210
 // src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
 
+struct NiAlphaProperty
+{
+    char pad0[0x8];
+    unsigned int m_uiRefCount; // +0x8
+};
+
 extern uint64_t NiAlphaProperty_ms_spDefault;
 extern uint8_t NiAlphaProperty_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -382,7 +394,7 @@ void NiAlphaProperty_SDMInit()
         }
         NiAlphaProperty_ms_spDefault = (uint64_t)v2;
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            interlockedDecrement = _InterlockedDecrement(&((NiAlphaProperty*)t1)->m_uiRefCount);
             if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
                 return;
@@ -440,11 +452,17 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->Read(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty
 
@@ -508,8 +526,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -524,7 +548,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
 
@@ -537,8 +561,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
@@ -553,7 +583,7 @@ struct NiStream {
 void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
     NiBinaryStream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
+    s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
 
@@ -567,8 +597,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
@@ -583,7 +619,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->Write(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream
 
@@ -597,8 +633,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
@@ -613,7 +655,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
+    s->Write(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty
 

@@ -1009,7 +1009,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QTogglePOV_local_static_guard;
@@ -1046,7 +1046,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
         {
             Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
             Object2* result8 = apArg2->QUserEvent();
-            if (result8->m0 != result7->m0)
+            if (result8->m0 != result7->pData)
             {
                 goto tail_p2;
             }
@@ -1281,7 +1281,7 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x60);
@@ -1297,7 +1297,7 @@ uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, self + 0xc8);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
 }
 
 // @f4 0x141252a90  game/ai/camera/ThirdPersonState.cpp:1273
@@ -2051,10 +2051,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState()
 extern float fHk2BSScaleSC_ThirdPersonState;
 extern float fBS2HkScaleSC_ThirdPersonState;
 
-float init_bhkConvert_fBS2HkScaleSC_ThirdPersonState()
+void init_bhkConvert_fBS2HkScaleSC_ThirdPersonState()
 {
     fBS2HkScaleSC_ThirdPersonState = 1.0f / fHk2BSScaleSC_ThirdPersonState;
-    return 1.0f / fHk2BSScaleSC_ThirdPersonState;
 }
 
 // @f4 0x142ac55c0  bspathfinding/MovementDefines.h:247

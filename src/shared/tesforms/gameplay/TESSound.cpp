@@ -666,6 +666,12 @@ bool TESSound_SetFormEditorID(char* rcx, char* rdx)
 
 // @f4 0x140559e20  shared/tesforms/gameplay/TESSound.cpp:141
 namespace ns_TESSound_Clone3D {
+struct NiAVObject
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -705,7 +711,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
     __int64 ptr = arsp3d.m_pObject;
     if (ptr != 0) {
         arsp3d.m_pObject = 0;
-        long count0 = _InterlockedDecrement((long*)((unsigned char*)ptr + 8));
+        long count0 = _InterlockedDecrement(&((NiAVObject*)ptr)->m_uiRefCount);
         if (count0 == 0) {
             *(__int64*)ptr;
             ((NiRefObject*)ptr)->DeleteThis();

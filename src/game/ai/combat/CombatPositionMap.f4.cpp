@@ -1607,14 +1607,15 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
     {
         CombatPositionMap::POSITION position;
         unsigned int requestFlags;
-        if (ppath->GetRequest() == nullptr)
-            goto primary;
-        requestFlags = ppath->GetRequest()->Flags.Flags;
-        if (((unsigned char)(requestFlags >> 21) & 1) == 0)
-            goto primary;
-        position = CombatPositionMap::SECONDARY;
-        goto havePosition;
-    primary:
+        if (ppath->GetRequest() != nullptr)
+        {
+            requestFlags = ppath->GetRequest()->Flags.Flags;
+            if (((unsigned char)(requestFlags >> 21) & 1) != 0)
+            {
+                position = CombatPositionMap::SECONDARY;
+                goto havePosition;
+            }
+        }
         position = CombatPositionMap::PRIMARY;
     havePosition:
         BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(arEvent.pAttacker, destination.Location, position);

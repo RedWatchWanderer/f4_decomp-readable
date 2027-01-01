@@ -1640,10 +1640,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -1652,56 +1652,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8
@@ -1914,7 +1914,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -1933,7 +1933,7 @@ ScopeObject* BSScript_NativeFunction1_TESQuest_void_bool_ctor(ScopeObject* objec
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_TESQuest_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
@@ -4138,10 +4138,9 @@ uint64_t* BSScript_TypeTraits_BGSBaseAlias_QTypeInfo_BGSTESQuestBindings_2(uint6
 namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings {
 uint64_t GameScript_QuestCallbackMgr_WaitForQuestStartImpl(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint64_t);
 
-uint64_t GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t self, uint64_t auiQuestFormID, uint64_t auiStageToSet, uint64_t auiStackID, uint64_t apVM)
+void GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t self, uint64_t auiQuestFormID, uint64_t auiStageToSet, uint64_t auiStackID, uint64_t apVM)
 {
-    const uint64_t callResult1 = GameScript_QuestCallbackMgr_WaitForQuestStartImpl(self, auiQuestFormID, 1, static_cast<uint32_t>(auiStageToSet), static_cast<uint32_t>(auiStackID), apVM);
-    return callResult1;
+    GameScript_QuestCallbackMgr_WaitForQuestStartImpl(self, auiQuestFormID, 1, static_cast<uint32_t>(auiStageToSet), static_cast<uint32_t>(auiStackID), apVM);
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings
 
@@ -4150,9 +4149,9 @@ namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2
 void* GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* a, void* b, void* c, void* d, unsigned int e, void* f);
 
 // src: reasoned; forwards to GameScript_QuestCallbackMgr_WaitForQuestStartImpl with two null arguments in between. Name unknown.
-void* GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2(void* a, void* auiQuestFormID, unsigned int auiStackID, void* apVM)
+void GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2(void* a, void* auiQuestFormID, unsigned int auiStackID, void* apVM)
 {
-    return GameScript_QuestCallbackMgr_WaitForQuestStartImpl(a, auiQuestFormID, 0, 0, auiStackID, apVM);
+    GameScript_QuestCallbackMgr_WaitForQuestStartImpl(a, auiQuestFormID, 0, 0, auiStackID, apVM);
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2
 
@@ -4283,10 +4282,10 @@ void BSFixedString_ctor_char(void* fixedString, const char* stateName);
 int atexit_atonexit(void (*destructor)());
 void atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings();
 
-int init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings()
 {
     BSFixedString_ctor_char(sStateVarNameC_BGSTESQuestBindings, "::State");
-    return atexit_atonexit(&atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings);
+    atexit_atonexit(&atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings
 

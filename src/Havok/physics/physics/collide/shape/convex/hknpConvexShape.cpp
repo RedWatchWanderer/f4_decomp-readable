@@ -741,30 +741,29 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     }
 
     hknpCollisionFilter* dispatcher = *(hknpCollisionFilter**)&query;
-    if (!dispatcher) goto appendHit;
+    if (dispatcher)
+    {
+        shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
+        shapeFilterInputA.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
+        shapeFilterInputA.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
+        shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
+        shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
+        shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
+        shapeFilterInputA.m_shapeKey = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
+        shapeFilterInputA.m_shape = 0;
 
-    shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
-    shapeFilterInputA.m_collisionFilterInfo = *(const hkUint32*)((const char*)&query + 0xc);
-    shapeFilterInputA.m_userData = *(const hkUint64*)((const char*)&query + 0x10);
-    shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
-    shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
-    shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
-    shapeFilterInputA.m_shapeKey = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
-    shapeFilterInputA.m_shape = 0;
+        shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
+        shapeFilterInputB.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        shapeFilterInputB.m_userData = targetShapeFilterData.m_userData;
+        shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
+        shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
+        shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
+        shapeFilterInputB.m_shapeKey = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
+        shapeFilterInputB.m_shape = this;
 
-    shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
-    shapeFilterInputB.m_collisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
-    shapeFilterInputB.m_userData = targetShapeFilterData.m_userData;
-    shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
-    shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
-    shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
-    shapeFilterInputB.m_shapeKey = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
-    shapeFilterInputB.m_shape = this;
-
-    if (!dispatcher->isCollisionEnabled(5, true, shapeFilterInputA, shapeFilterInputB))
-        return;
-
-appendHit:
+        if (!dispatcher->isCollisionEnabled(5, true, shapeFilterInputA, shapeFilterInputB))
+            return;
+    }
     hkUint32 key = targetShapeInfo.m_key;
     hits->pushBack(key);
 }

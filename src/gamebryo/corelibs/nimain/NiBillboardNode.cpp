@@ -468,7 +468,7 @@ struct Stream
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	reinterpret_cast<NiBinaryStream*>(is)->Read(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 
 // @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
@@ -533,6 +533,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -544,8 +550,7 @@ struct NiStream
 void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStream, uint64_t value)
 {
     NiBinaryStream* subObject = kStream->m_pkIstr;
-    uint64_t result = subObject->DoRead(value, 2);
-    subObject->m_uiAbsoluteCurrentPos += result;
+    subObject->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode
 

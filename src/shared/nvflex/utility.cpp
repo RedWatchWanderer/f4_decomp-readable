@@ -953,19 +953,14 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
     Element* element = owner->pTable;
     if (element)
     {
-        uint32_t count = owner->uiSize;
-        if (count)
+        for (uint32_t count = owner->uiSize; count-- != 0;)
         {
-            do
+            if (element->ptr10)
             {
-                --count;
-                if (element->ptr10)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
-                    element->ptr10 = nullptr;
-                }
-                element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
-            } while (count);
+                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
+                element->ptr10 = nullptr;
+            }
+            element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
         }
 
         Element* base = owner->pTable;
@@ -2085,16 +2080,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate
 

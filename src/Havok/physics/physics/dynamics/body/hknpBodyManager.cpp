@@ -2896,14 +2896,14 @@ template hkResult hkArray<hknpBodyId, hkContainerHeapAllocator>::reserve(int);
 // @f4 0x1416e6520  Havok/common/base/container/pointermap/hkMap.cxx:316
 void* hkMapBase_resizeTable_ushort(void* a1, int* out, void* a2, int cap);
 
-void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
+void hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
 {
     int n = numElements * 2;
     int cap = 8;
     while (cap < n)
         cap *= 2;
     int out;
-    return hkMapBase_resizeTable_ushort(self, &out, alloc, cap);
+    hkMapBase_resizeTable_ushort(self, &out, alloc, cap);
 }
 
 // @f4 0x1416e6550  Havok/common/base/container/pointermap/hkMap.cxx:328

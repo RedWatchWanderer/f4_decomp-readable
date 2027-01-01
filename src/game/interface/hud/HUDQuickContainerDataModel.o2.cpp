@@ -840,9 +840,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate
 
@@ -4277,7 +4277,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4286,7 +4286,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQui
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainerDataModel
 
@@ -4418,10 +4418,10 @@ void atexit_craft_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$CRAFT" string and schedules its release.  src: STRING "$CRAFT"
-int init_craft_SC()
+void init_craft_SC()
 {
     BSFixedStringCS_ctor_char(&craft_SC, "$CRAFT");
-    return atexit_atonexit(atexit_craft_SC);
+    atexit_atonexit(atexit_craft_SC);
 }
 }   // namespace ns_init_craft_SC
 
@@ -4434,10 +4434,10 @@ void atexit_enter_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$ENTER" string and schedules its release.  src: STRING "$ENTER"
-int init_enter_SC()
+void init_enter_SC()
 {
     BSFixedStringCS_ctor_char(&enter_SC, "$ENTER");
-    return atexit_atonexit(atexit_enter_SC);
+    atexit_atonexit(atexit_enter_SC);
 }
 }   // namespace ns_init_enter_SC
 
@@ -4495,10 +4495,10 @@ void atexit_steal_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$STEAL" string and schedules its release.  src: STRING "$STEAL"
-int init_steal_SC()
+void init_steal_SC()
 {
     BSFixedStringCS_ctor_char(&steal_SC, "$STEAL");
-    return atexit_atonexit(atexit_steal_SC);
+    atexit_atonexit(atexit_steal_SC);
 }
 }   // namespace ns_init_steal_SC
 
@@ -4511,10 +4511,10 @@ void atexit_take_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$TAKE" string and schedules its release.  src: STRING "$TAKE"
-int init_take_SC()
+void init_take_SC()
 {
     BSFixedStringCS_ctor_char(&take_SC, "$TAKE");
-    return atexit_atonexit(atexit_take_SC);
+    atexit_atonexit(atexit_take_SC);
 }
 }   // namespace ns_init_take_SC
 
@@ -4527,10 +4527,10 @@ void atexit_talk_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$TALK" string and schedules its release.  src: STRING "$TALK"
-int init_talk_SC()
+void init_talk_SC()
 {
     BSFixedStringCS_ctor_char(&talk_SC, "$TALK");
-    return atexit_atonexit(atexit_talk_SC);
+    atexit_atonexit(atexit_talk_SC);
 }
 }   // namespace ns_init_talk_SC
 
@@ -4575,10 +4575,10 @@ void atexit_workshop_SC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$WORKSHOP" string and schedules its release.  src: STRING "$WORKSHOP"
-int init_workshop_SC()
+void init_workshop_SC()
 {
     BSFixedStringCS_ctor_char(&workshop_SC, "$WORKSHOP");
-    return atexit_atonexit(atexit_workshop_SC);
+    atexit_atonexit(atexit_workshop_SC);
 }
 }   // namespace ns_init_workshop_SC
 

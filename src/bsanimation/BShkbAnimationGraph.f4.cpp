@@ -2506,7 +2506,7 @@ class IAnimationStreamRead
 {
 public:
     virtual ~IAnimationStreamRead();
-    virtual unsigned char ReadByte();
+    virtual unsigned char DoGetVersion();
     virtual void ReadHandle(SubgraphIdentifier&);
     virtual bool ReadTransform(void*);
     virtual void ReadUnknown20();
@@ -3660,7 +3660,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             BSFixedString readTwMName;
             arReadFrom.ReadString(readTwMName);
             hkQsTransform currentTransform;
-            if (arReadFrom.ReadByte() >= 0x2a)
+            if (arReadFrom.DoGetVersion() >= 0x2a)
                 arReadFrom.ReadTransform(&currentTransform);
             else
                 currentTransform.setIdentity();
@@ -3813,7 +3813,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             hkVector4 vecRead;
             arReadFrom.ReadVector(&vecRead);
             memcpy_s(&loadedDirectAtModifierData.SourceBoneDirWS, sizeof(SavedHavokVectorData), &vecRead, sizeof(SavedHavokVectorData));
-            if (arReadFrom.ReadByte() >= 0x2b)
+            if (arReadFrom.DoGetVersion() >= 0x2b)
                 arReadFrom.ReadFlag(loadedDirectAtModifierData.SnapToTarget);
             unsigned uiCRC1 = HashKey(readDAMName);
             SavedDirectAtModifierData oldDAM;
@@ -3827,7 +3827,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 13. layerGeneratorData
     unsigned numLayerGeneratorInfos = 0;
-    if (arReadFrom.ReadByte() >= 0x27)
+    if (arReadFrom.DoGetVersion() >= 0x27)
         arReadFrom.ReadCount(numLayerGeneratorInfos);
     TableHolderT<BSTScatterTableBase_dtor_SavedLayerGeneratorData> layerGeneratorData;
     BSTDefaultScrapScatterTable_ctor_SavedLayerGeneratorData(&layerGeneratorData.t);
@@ -3848,7 +3848,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 14. layerDataA
     unsigned numLayerInfos = 0;
-    if (arReadFrom.ReadByte() >= 0x27)
+    if (arReadFrom.DoGetVersion() >= 0x27)
         arReadFrom.ReadCount(numLayerInfos);
     LoadedRecords<SavedLayerData> layerDataA(numLayerInfos);
     for (unsigned ui = 0; ui < numLayerInfos; ++ui)
@@ -3919,7 +3919,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         loadData.rLayerData = &layerDataA;
         loadData.rLimbCycleData = &limbCycleDataA;
         loadData.rManualSelectorData = &manualSelectorGeneratorDataA;
-        unsigned char bLastChar = arReadFrom.ReadByte();
+        unsigned char bLastChar = arReadFrom.DoGetVersion();
         BShkbUtils::RestoreSaveInformation(CharacterInstance, loadData,
             *reinterpret_cast<const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable>*>(GetEventMap()), bLastChar);
         hkbPhysicsInterface* physics = pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface.val() : nullptr;
@@ -5048,11 +5048,11 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     } else {
                         if (table.capacity - table.freeCount > 0) {
                             if (!pragdollSystem->HasObject(hkbnpRagdollSkeletonRemapDataClass_sInstance)) {
-                                auto *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
+                                hkbnpRagdollSkeletonRemapData *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
                                 pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(premapData);
                                 hkReferencedObject_removeReference(premapData);
                             }
-                            auto *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
+                            hkaSkeletonMapper *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
                             pnewRagdollToAnimMap->m_mapping.m_skeletonA = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewRagdollToAnimMap->m_mapping.m_simpleMappings)
                                 table.Remap(mapping.m_boneA);
@@ -5062,7 +5062,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                             }
                             arCharacterInstance.m_setup->m_ragdollToAnimationSkeletonMapper
                                 .setAndDontIncrementRefCount(pnewRagdollToAnimMap);
-                            auto *pnewAnimToRagdollMap = new hkaSkeletonMapper(
+                            hkaSkeletonMapper *pnewAnimToRagdollMap = new hkaSkeletonMapper(
                                 arCharacterInstance.m_setup->m_animationToRagdollSkeletonMapper->m_mapping);
                             pnewAnimToRagdollMap->m_mapping.m_skeletonB = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewAnimToRagdollMap->m_mapping.m_simpleMappings)
@@ -5075,7 +5075,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                                 .setAndDontIncrementRefCount(pnewAnimToRagdollMap);
                         }
                         if (!pragdollSystem->HasObject(hkbnpRagdollScaledSkeletonClass_sInstance)) {
-                            auto *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
+                            hkbnpRagdollScaledSkeleton *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
                             pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(pscaledRagdollData);
                             pscaledRagdollData->removeReference();
                             const hkaSkeleton *pragdollSkel = pragdollSystem->GetSkeleton();
@@ -5104,7 +5104,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                         current->setRigidBodyDisabled(bodyId, (body.m_collisionFilterInfo & 0x4000) != 0);
                     }
                     MarkRagdoll mark = {pragdollSystem};
-                    unsigned i = 0;
+                    int i = 0;
                     int result = 0;
                     NiAVObject *object = &arRoot;
                     if (object) {

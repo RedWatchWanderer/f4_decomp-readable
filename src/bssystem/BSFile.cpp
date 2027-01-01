@@ -263,8 +263,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
   unsigned error = 0;
   size_t cached = 0, dirty = 0;
   size_t aligned = (bytes + 0xffff) & 0xffff0000U;
-  size_t remain = aligned < limit ? aligned : limit;
-  while (remain && !error) {
+  for (size_t remain = aligned < limit ? aligned : limit; remain && !error; remain -= 65536) {
     FilePageLock lock(cache->Prot);
     size_t key = (pageBase | page) + 1;
     FilePageIndex *index = &cache->index;
@@ -293,7 +292,6 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
     ++page;
-    remain -= 65536;
   }
 }
 }   // namespace ns_BSFile_PageCache_PrefetchAt
@@ -2068,17 +2066,16 @@ struct Object
 
 unsigned __int64 BSBTreeFile_PageInfoTable_ReleaseInfo(Object*, void*, unsigned __int64);
 
-unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
+void BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
 {
 	Local8 kLocal8;
 	unsigned __int64 v0 = apThis->pInfoA + ((((arpPage->u0 - apThis->pMemory) >> 0x10) * 3) * 8);
 	kLocal8.u0 = v0;
-	unsigned __int64 releaseInfo = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
+	BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
 	if (!kLocal8.u0)
 	{
 	arpPage->u0 = 0;
 	}
-	return releaseInfo;
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_Release
 

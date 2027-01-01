@@ -670,9 +670,8 @@ extern unsigned char hkSingletonRegisterhkReferencedObjectLock[];
 extern void* hkSingletonRegisterhkReferencedObjectLock_m_next;
 extern void* hkSingletonInitList;
 
-void* init_hkSingletonRegisterhkReferencedObjectLock()
+void init_hkSingletonRegisterhkReferencedObjectLock()
 {
     hkSingletonRegisterhkReferencedObjectLock_m_next = hkSingletonInitList;
     hkSingletonInitList = hkSingletonRegisterhkReferencedObjectLock;
-    return hkSingletonRegisterhkReferencedObjectLock;
 }

@@ -416,7 +416,7 @@ struct GlyphQueue
     void* m10;
     int NumBandsInTexture;
     uint8_t pad1c[0x4];
-    void* m20;
+    void* Slots_FirstPage;
     void* Slots_LastPage;
     int Slots_NumElementsInPage;
     uint8_t pad34[0x4];
@@ -430,10 +430,10 @@ struct GlyphQueue
     uint8_t pad61[0x67];
     unsigned char mc8;
     uint8_t padc9[0x27];
-    void* mf0;
+    void* Bands_Data;
     void* Bands_Size;
     void* Bands_Capacity;
-    void* m108;
+    void* GlyphHTable;
     int NumUsedBands;
     uint8_t pad114[0x4];
     unsigned char m118;
@@ -492,11 +492,11 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     apArg1->NumBandsInTexture = 0;
-    (&apArg1->m20)[0] = 0;
+    (&apArg1->Slots_FirstPage)[0] = 0;
     apArg1->Slots_LastPage = 0;
     apArg1->Slots_NumElementsInPage = 0x7f;
     apArg1->Slots_FirstEmptySlot = 0;
-    Object3* sub = (Object3*)&apArg1->m20;
+    Object3* sub = (Object3*)&apArg1->Slots_FirstPage;
     sub->m20 = sub;
     Object3* sub2 = (Object3*)&apArg1->m48;
     sub2->m0 = &apArg1->m48;
@@ -515,10 +515,10 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     sub5->m10 = 0x7f;
     sub5->m18 = 0;
     sub5->m20 = sub5;
-    (&apArg1->mf0)[0] = 0;
+    (&apArg1->Bands_Data)[0] = 0;
     (&apArg1->Bands_Size)[0] = 0;
     (&apArg1->Bands_Capacity)[0] = 0;
-    (&apArg1->m108)[0] = 0;
+    (&apArg1->GlyphHTable)[0] = 0;
     apArg1->NumUsedBands = 0;
     Object7* sub6 = (Object7*)&apArg1->m118;
     sub6->m0 = 0;
@@ -2626,7 +2626,7 @@ void Scaleform_Render_GlyphQueue_PrintMemStats()
 namespace ns_Scaleform_List2_PushBack {
 struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used here
 
-uint64_t Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
+void Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
     layout::Render_GlyphSlot* value1 = self->Root.pPrevInBand;
     p->pNextInBand = reinterpret_cast<layout::Render_GlyphSlot*>(self);
@@ -2634,7 +2634,6 @@ uint64_t Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlo
     layout::Render_GlyphSlot* value4 = self->Root.pPrevInBand;
     value4->pNextInBand = p;
     self->Root.pPrevInBand = p;
-    return reinterpret_cast<uint64_t>(value4);
 }
 }   // namespace ns_Scaleform_List2_PushBack
 
@@ -2682,7 +2681,7 @@ void Scaleform_List_PushBack_TextNotifier(ListNode* node, ListNode* p)
 namespace ns_Scaleform_List2_PushFront {
 struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used here
 
-uint64_t Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* p)
+void Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
     layout::Render_GlyphSlot* value1 = self->Root.pNextActive;
     p->pPrevActive = reinterpret_cast<layout::Render_GlyphSlot*>(self);
@@ -2690,12 +2689,11 @@ uint64_t Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSl
     layout::Render_GlyphSlot* value4 = self->Root.pNextActive;
     value4->pPrevActive = p;
     self->Root.pNextActive = p;
-    return reinterpret_cast<uint64_t>(value4);
 }
 }   // namespace ns_Scaleform_List2_PushFront
 
 // @f4 0x142474910  Scaleform/kernel/sf_list.h:162
-uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
+void Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(p) = self;
@@ -2703,7 +2701,6 @@ uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value4) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
-    return value4;
 }
 
 // @f4 0x142474930  Scaleform/kernel/sf_hash.h:1307

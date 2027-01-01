@@ -569,7 +569,7 @@ public:
     virtual bool HasParent(uint64_t childHandle) const = 0;
     virtual uint64_t GetParentHandle(uint64_t childHandle) const = 0;
     virtual uint64_t GetHandleScriptsMovedFrom(uint64_t newHandle) const = 0;
-    virtual uint64_t GetSaveLoadHandle(uint64_t handle) const = 0;
+    virtual uint64_t GetSaveRemappedHandle(uint64_t handle) const = 0;
     virtual TESForm* GetObjectForHandle(uint32_t type, uint64_t handle) const = 0;
 };
 }
@@ -1200,20 +1200,20 @@ struct GameScript_Internal_LOSDetectionEventData
 struct IObjectHandlePolicy
 {
     virtual void unused00() = 0;
-    virtual void unused01() = 0;
-    virtual void unused02() = 0;
-    virtual void unused03() = 0;
-    virtual void unused04() = 0;
-    virtual void unused05() = 0;
-    virtual void unused06() = 0;
-    virtual void unused07() = 0;
-    virtual void unused08() = 0;
-    virtual void unused09() = 0;
-    virtual void unused10() = 0;
-    virtual void unused11() = 0;
-    virtual void unused12() = 0;
-    virtual void unused13() = 0;
-    virtual void unused14() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
+    virtual void GetHandleForObject() = 0;
+    virtual void HasParent() = 0;
+    virtual void GetParentHandle() = 0;
+    virtual void GetHandleScriptsMovedFrom() = 0;
+    virtual void GetSaveRemappedHandle() = 0;
+    virtual void GetObjectForHandle() = 0;
+    virtual void PersistHandle() = 0;
+    virtual void ReleaseHandle() = 0;
     virtual void ConvertHandleToString(void* value, BSFixedString* text) = 0;
 };
 
@@ -4017,7 +4017,7 @@ void BGSGameScriptLOSEventHandler_lambda_30da130d_operator_call(void* owner, Str
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -4027,7 +4027,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptLOSEventHandler_lambda_30da130d_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg
 
@@ -4165,7 +4165,7 @@ struct CachedErrorMessageImpl {
 };
 
 // Builds the cached "missing object" message on first use and copies it to the caller.
-BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& arMessage)
 {
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if (!(flags & 1)) {
@@ -4180,7 +4180,7 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetError
         FormatTextBuffer(text, sizeof(text), "Object with save ID 0x%016I64X is missing, discarding LOS event registration", saveId);
         self->message.BSFixedString_operator_shl(text);
     }
-    return arMessage.BSFixedString_operator_assign(self->message);
+    arMessage.BSFixedString_operator_assign(self->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg
 
@@ -5050,7 +5050,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5059,7 +5059,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler
 

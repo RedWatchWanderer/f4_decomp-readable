@@ -1002,20 +1002,20 @@ void hkbBehaviorGraph::computeUniqueNodeIds(void* nextIdInOut)
         return;
 
     ValueBuffer rootwardTransitionDatas;
-    rootwardTransitionDatas.data = 0;
-    rootwardTransitionDatas.unk08 = 0;
-    rootwardTransitionDatas.count = static_cast<int32_t>(0x80000000u);
+    rootwardTransitionDatas.m_data = 0;
+    rootwardTransitionDatas.m_size = 0;
+    rootwardTransitionDatas.m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     hkbBehaviorGraph_computeUniqueNodeIdsInternal(this, nextIdInOut, &rootwardTransitionDatas);
 
-    int32_t count = rootwardTransitionDatas.count;
-    rootwardTransitionDatas.unk08 = 0;
+    int32_t count = rootwardTransitionDatas.m_capacityAndFlags;
+    rootwardTransitionDatas.m_size = 0;
     if (count < 0)
         return;
 
     uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
     hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-    allocator->bufFree(rootwardTransitionDatas.data, bytes);
+    allocator->bufFree(rootwardTransitionDatas.m_data, bytes);
 }
 }   // namespace ns_hkbBehaviorGraph_computeUniqueNodeIds
 

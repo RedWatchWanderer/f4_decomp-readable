@@ -20,7 +20,7 @@ public:
     virtual void WriteBool(bool value);
     virtual void v09();
     virtual void v0a();
-    virtual void EndBlock(uint32_t flags);
+    virtual void DoWriteNumericID(uint32_t flags);
 };
 
 class BSPathingLockData {
@@ -59,7 +59,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     } else {
         arStream.WriteUInt32(0);
     }
-    arStream.EndBlock(0);
+    arStream.DoWriteNumericID(0);
 }
 
 // @f4 0x1425621c0  bspathfinding/BSPathingActorAttributes.cpp:51
@@ -116,7 +116,7 @@ public:
     virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 
-uint64_t BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
+void BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
@@ -126,6 +126,5 @@ uint64_t BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_4d*>(arStream)->DoRead(self + 0x1c);
     BSTPathingFactoryManager_Read_BSPathingLockData(arStream, self + 0x10);
     outputValue1 = 0;
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_6f*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult7;
+    reinterpret_cast<DispatchInterface_6f*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
 }

@@ -1011,20 +1011,15 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
     unsigned int z = 0;
     if (e != (BSTScatterTableEntry*)z)
     {
-        unsigned int count = rhs.table.uiSize;
-        if (count != 0)
+        for (unsigned int count = rhs.table.uiSize; count-- != 0;)
         {
-            do
+            if (e->pNext != (BSTScatterTableEntry*)z)
             {
-                --count;
-                if (e->pNext != (BSTScatterTableEntry*)z)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
-                    e->pNext = (BSTScatterTableEntry*)z;
-                    e->Item = (HkRefObj*)z;
-                }
-                e = e + 1;
-            } while (count != 0);
+                BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->Item, &e->Item);
+                e->pNext = (BSTScatterTableEntry*)z;
+                e->Item = (HkRefObj*)z;
+            }
+            e = e + 1;
         }
     }
     else
@@ -1509,25 +1504,20 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = (uint32_t)apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m8 != zero)
             {
-                --uisize;
-                if (pentry->m8 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, pentry);
+                (&pentry->m8)[0] = zero;
+                void* value = pentry->m0;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                    (&pentry->m8)[0] = zero;
-                    void* value = pentry->m0;
-                    if (value != nullptr)
-                    {
-                        HkRemoveReference(value);
-                    }
-                    pentry->m0 = zero;
+                    HkRemoveReference(value);
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x10);
-            } while (uisize != 0);
+                pentry->m0 = zero;
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x10);
         }
         if (abFreeMemory != 0)
         {
@@ -2549,7 +2539,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t a
 // @f4 0x141da9c40  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2565,13 +2555,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -2976,9 +2966,18 @@ int bhkWorld_QNumClothUpdateSteps(void)
 // @f4 0x141daa460  bshavok/BSClothUtils.h:201
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
+namespace BSClothUtils
+{
+    struct BSTransformSet
+    {
+        char pad0[0x30];
+        void* spSkeleton; // +0x30
+    };
+}
+
 void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x30);
+    return ((BSClothUtils::BSTransformSet*)self)->spSkeleton;
 }
 
 // @f4 0x141daa470  bscore/BSTScatterTable.h:163

@@ -383,14 +383,14 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     }
     MuzzleFlash_Position3D(this, apParentRef, 1);
     spAVObject->SetAppCulled((bEnabled == 0));
-    unsigned char badjust1stPerson;
+    bool badjust1stPerson;
     if (apParentRef != 0 && apParentRef == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
     {
-        badjust1stPerson = 1;
+        badjust1stPerson = true;
     }
     else
     {
-        badjust1stPerson = 0;
+        badjust1stPerson = false;
     }
     if (bEnabled != 0)
     {
@@ -437,7 +437,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
 }   // namespace ns_MuzzleFlash_Update
 
 // @f4 0x140fc7920  game/ai/combat/MuzzleFlash.cpp:268
-__m128 MuzzleFlash_Enable(MuzzleFlash* self)
+void MuzzleFlash_Enable(MuzzleFlash* self)
 {
     const float value1 = self->fEnableTimer;
     if (!(!(_mm_cvtss_f32(_mm_setzero_ps()) >= value1))) {
@@ -446,9 +446,10 @@ __m128 MuzzleFlash_Enable(MuzzleFlash* self)
         self->bUpdateLight = true;
         const uint32_t value5 = *reinterpret_cast<uint32_t*>(&value2->Data.fMuzzleFlashDuration);
         *reinterpret_cast<uint32_t*>(&self->fDurationTimer) = value5;
-        return _mm_setzero_ps();
+        _mm_setzero_ps();
+        return;
     }
-    return _mm_setzero_ps();
+    _mm_setzero_ps();
 }
 
 // @f4 0x140fc7950  game/ai/combat/MuzzleFlash.cpp:308
@@ -813,7 +814,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Muz
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -822,7 +823,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Muzzle
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash
 

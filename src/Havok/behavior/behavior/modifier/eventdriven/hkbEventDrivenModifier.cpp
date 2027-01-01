@@ -72,10 +72,9 @@ struct hkbEventDrivenModifier
 };
 
 
-int hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
+void hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
 {
     apArg1->m_isActive = apArg1->m_activeByDefault;
-    return apArg1->m_activeByDefault;
 }
 }   // namespace ns_hkbEventDrivenModifier_activate
 

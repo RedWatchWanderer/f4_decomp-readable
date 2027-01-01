@@ -100,10 +100,9 @@ struct hkbInternal_hks_Method_DebugInfo
 };
 
 
-void* hkbInternal_hks_Method_fixLineInfoPointer(hkbInternal_hks_Method_DebugInfo* d)
+void hkbInternal_hks_Method_fixLineInfoPointer(hkbInternal_hks_Method_DebugInfo* d)
 {
     d->lineInfo_data = &d->m48;
-    return &d->m48;
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLineInfoPointer
 
@@ -1823,7 +1822,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Action {
 struct Node
 {
     uint8_t unk00[0x600];
-    Node* unk600;
+    Node* m_buffer;
     uint8_t unk608[0x18];
     Node* unk620;
     uint8_t unk628[8];
@@ -1846,7 +1845,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk620;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk600;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2064,7 +2063,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState 
 struct Node
 {
     uint8_t unk00[0x440];
-    Node* unk440;
+    Node* m_buffer;
     uint8_t unk448[0x18];
     Node* unk460;
     uint8_t unk468[8];
@@ -2086,7 +2085,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk460;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk440;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2188,7 +2187,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry {
 struct Node
 {
     uint8_t unk00[0x560];
-    void* unk560;
+    void* m_buffer;
     uint8_t unk568[0x18];
     Node* unk580;
     uint8_t unk588[8];
@@ -2210,7 +2209,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk580;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk560;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2228,7 +2227,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGeneratio
 struct Node
 {
     uint8_t unk00[0x7840];
-    Node* unk7840;
+    Node* m_buffer;
     uint8_t unk7848[0x18];
     Node* unk7860;
     uint8_t unk7868[8];
@@ -2250,7 +2249,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->unk7860;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk7840;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2546,7 +2545,7 @@ struct Object
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_structIndex_v; // +0x20
 };
 
 struct Object2
@@ -2559,7 +2558,7 @@ struct Object2
 Object2* hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex(Object* apArg1, Object2* apArg2)
 {
     apArg2->m0 = apArg1->m18;
-    apArg2->v = apArg1->m20;
+    apArg2->v = apArg1->m_structIndex_v;
     return apArg2;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex
@@ -3979,11 +3978,10 @@ struct HksObject
 };
 
 
-bool hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
+void hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
 {
     ret->t = 1;
     ret->m8 = (b != 0);
-    return (b != 0);
 }
 }   // namespace ns_hkbInternal_hks_obj_newboolean
 
@@ -4173,18 +4171,17 @@ struct HksObject
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
 
-void* hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
+void hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
-    value->m8 = obj->v;
+    value->v = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hks_obj_push
 
@@ -4427,18 +4424,17 @@ struct HksObject
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
 
-void* hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
+void hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
 {
     Object3* value = s->m_apistack_top;
     s->m_apistack_top->m0 = obj->m0;
-    value->m8 = obj->v;
+    value->v = obj->v;
     s->m_apistack_top = (Object3*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_hks_obj_push
 
@@ -5026,6 +5022,17 @@ void hksi_lua_getglobal(lua_State* s, const char* k)
 
 // @f4 0x141a517d0  Havok/script/vm/virtualmachine/lua_impl.inl:1191
 namespace ns_hkbInternal_hksi_lua_getmetatable {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject {
     uint64_t a;
     uint64_t v;
@@ -5070,8 +5077,8 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
         uint8_t* slot = s->m_apistack_base;
         uint8_t* up = *(uint8_t**)(slot - 8);
         uint64_t value = *(uint64_t*)(up + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
         int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
@@ -6439,13 +6446,12 @@ struct hkbInternal_HksObject
 };
 
 
-void* hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
+void hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
 {
     hkbInternal_HksObject* value = s->m_apistack_top;
     s->m_apistack_top->t = 1;
     value->m8 = (b != 0);
     s->m_apistack_top = (hkbInternal_HksObject*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushboolean
 
@@ -6856,6 +6862,17 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
 
 // @f4 0x141a52f40  Havok/script/vm/virtualmachine/lua_impl.inl:1275
 namespace ns_hkbInternal_hksi_lua_rawget {
+namespace hkbInternal
+{
+    struct lua_State
+    {
+        char pad0[0x80];
+        uint32_t m_cEnv_t; // +0x80
+        char pad84[0x4];
+        uint64_t m_cEnv_v; // +0x88
+    };
+}
+
 struct HksObject
 {
     uint32_t value;
@@ -6904,8 +6921,8 @@ void hksi_lua_rawget(lua_State* s, int index)
         HksObject* source = s->m_apistack_base;
         void* prior = *(void**)((uint8_t*)source - 8);
         uint64_t value = *(uint64_t*)((uint8_t*)prior + 0x18);
-        *(uint32_t*)((uint8_t*)s + 0x80) = 5;
-        *(uint64_t*)((uint8_t*)s + 0x88) = value;
+        ((hkbInternal::lua_State*)s)->m_cEnv_t = 5;
+        ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         entry = (const HksObject*)((uint8_t*)s + 0x80);
     }
     else
@@ -11639,13 +11656,12 @@ struct hkbInternal_HksObject
 };
 
 
-void* hkbInternal_lua_pushboolean(lua_State* s, int b)
+void hkbInternal_lua_pushboolean(lua_State* s, int b)
 {
     hkbInternal_HksObject* value = s->m_apistack_top;
     s->m_apistack_top->t = 1;
     value->m8 = (b != 0);
     s->m_apistack_top = (hkbInternal_HksObject*)&value->m10;
-    return &value->m10;
 }
 }   // namespace ns_hkbInternal_lua_pushboolean
 
@@ -19202,7 +19218,7 @@ struct Preprocessor
 void hkbInternal_hks_Preprocessor_Action_initStringString(Action* data, uint32_t code, void* source, void* arg2, void* arg3);
 uint32_t hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* context, Action data);
 
-uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg2)
+void hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* context, void* arg1, void* arg2)
 {
     Action t;
     t.m_token_m_id = 0x400024;
@@ -19214,7 +19230,6 @@ uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* co
         CompilerParseAcceptor* target = context->m_nextAcceptor;
         status = target->vtable->unk438(target, arg1, arg2);
     }
-    return status;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped
 

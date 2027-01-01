@@ -1217,10 +1217,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData {
 extern float fHk2BSScaleSC_BSFaceGenAnimationData;
 extern float fBS2HkScaleSC_BSFaceGenAnimationData;
 
-float init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData()
+void init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData()
 {
     fBS2HkScaleSC_BSFaceGenAnimationData = 1.0f / fHk2BSScaleSC_BSFaceGenAnimationData;
-    return 1.0f / fHk2BSScaleSC_BSFaceGenAnimationData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData
 

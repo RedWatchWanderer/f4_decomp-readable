@@ -1877,12 +1877,10 @@ namespace Scaleform
                         Value argv[8];
 
                         ASVM& machine = static_cast<ASVM&>(GetVM());
-                        DisplayObject* object = pDispObj;
 
-                        while (object)
+                        for (DisplayObject* object = pDispObj; object; object = object->GetParent())
                         {
                             cform.Append(object->GetCxform());
-                            object = object->GetParent();
                         }
 
                         argv[0].SetNumber(cform.M[0][0]);

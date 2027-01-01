@@ -197,17 +197,17 @@ struct ArgumentFunction {
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
-    virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
-    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E();
-    virtual void Unk1F(); virtual void Unk20(); virtual void Unk21();
+    virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets(); virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
+    virtual void Unk0B(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+    virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes(); virtual void Unk16(); virtual void Unk17(); virtual void CreateStruct(); virtual void Unk19();
+    virtual void Unk1A(); virtual void BindNativeMethod(); virtual void Unk1C(); virtual void Unk1D(); virtual void ForEachBoundObject();
+    virtual void FindBoundObject(); virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects();
     virtual bool CastObject(const BSTSmartPointer<Object>& object, const BSTSmartPointer<ObjectTypeInfo>& type,
                             BSTSmartPointer<Object>& castedObject);   // 0x110
-    virtual void Unk23(); virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27();
-    virtual void Unk28(); virtual void Unk29(); virtual void Unk2A(); virtual void Unk2B(); virtual void Unk2C();
+    virtual void SetPropertyValue(); virtual void GetPropertyValue(); virtual void Unk25(); virtual void Unk26(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
     virtual bool DispatchMethodCall(const BSTSmartPointer<Object>& object, const BSFixedString& functionName,
                                     const ArgumentFunction& arguments,
                                     BSTSmartPointer<IStackCallbackFunctor>& callback);   // 0x168

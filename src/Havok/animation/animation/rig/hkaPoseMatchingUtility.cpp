@@ -113,7 +113,7 @@ void hkaPoseMatchingUtility::computeOrientation(const hkQsTransformf* poseModelS
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack {
 struct CandidatePoseInfo
 {
-    __m128 unk00;
+    __m128 m_reference;
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack
@@ -123,7 +123,7 @@ template void hkArrayBase<ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInf
 namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
 struct CandidatePoseInfo
 {
-    __m128 unk00;
+    __m128 m_reference;
     __m128 unk10;
 };
 }   // namespace ns_hkArray_pushBack_hkaPoseMatchingUtility

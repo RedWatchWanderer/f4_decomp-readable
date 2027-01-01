@@ -55,7 +55,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
+void BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     NiObject_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -70,16 +70,16 @@ uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arClon
             const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
             if (!(atomicValue721 != 0)) {
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value451);
-                const uint64_t callResult811 = reinterpret_cast<NiRefObject*>(value451)->DeleteThis();
-                return callResult811;
+                reinterpret_cast<NiRefObject*>(value451)->DeleteThis();
+                return;
             } else {
-                return callResult391;
+                return;
             }
         } else {
-            return callResult391;
+            return;
         }
     } else {
-        return callResult391;
+        return;
     }
 }
 }   // namespace ns_BSMultiBound_CopyMembers
@@ -187,7 +187,7 @@ struct Arg1
 	char pad00[0x10];
 	unsigned int u10;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 spShape;
 };
 
 struct BSMultiBound
@@ -203,7 +203,7 @@ void NiObject_IsEqual();
 unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apObject)
 {
 	NiObject_IsEqual();
-	if (apThis->spShape == apObject->u18)
+	if (apThis->spShape == apObject->spShape)
 	{
 	unsigned int u102 = apObject->u10;
 	if (apThis->uiBoundFrameCount == u102)

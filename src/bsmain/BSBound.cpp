@@ -25,23 +25,23 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int Center_x;
+	unsigned int Center_y;
+	unsigned int Center_z;
+	unsigned int Extents_x;
+	unsigned int Extents_y;
 	unsigned int u2c;
 };
 
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int Center_x;
+	unsigned int Center_y;
+	unsigned int Center_z;
+	unsigned int Extents_x;
+	unsigned int Extents_y;
+	unsigned int Extents_z;
 };
 
 void NiExtraData_CopyMembers();
@@ -49,13 +49,13 @@ void NiExtraData_CopyMembers();
 void BSBound_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	pDest->u18 = apThis->u18;
-	pDest->u1c = apThis->u1c;
-	pDest->u20 = apThis->u20;
-	pDest->u24 = apThis->u24;
-	pDest->u28 = apThis->u28;
+	pDest->Center_x = apThis->Center_x;
+	pDest->Center_y = apThis->Center_y;
+	pDest->Center_z = apThis->Center_z;
+	pDest->Extents_x = apThis->Extents_x;
+	pDest->Extents_y = apThis->Extents_y;
 	unsigned int u2c2 = apThis->u2c;
-	pDest->u2c = u2c2;
+	pDest->Extents_z = u2c2;
 }
 
 // @f4 0x141cd7740  bsmain/BSBound.cpp:63
@@ -116,11 +116,11 @@ bool BSBound_RegisterStreamables()
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
-uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
+void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 {
     NiExtraData_SaveBinary();
     NiPoint3_SaveBinary(self + 0x18, arStream);
-    return NiPoint3_SaveBinary(self + 0x24, arStream);
+    NiPoint3_SaveBinary(self + 0x24, arStream);
 }
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127

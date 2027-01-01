@@ -343,7 +343,7 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 {
     char string[256];
     _vsnprintf(string, sizeof(string), apFormatString, aArgs);
-    uint32_t iret = DebugText_Print(text, string, (float)text->iXLocation[aeLocation], (float)text->iHeight[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
+    int iret = DebugText_Print(text, string, (float)text->iXLocation[aeLocation], (float)text->iHeight[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
     text->iHeight[aeLocation] += text->iFontHeight;
     return iret;
 }
@@ -1181,7 +1181,7 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
     } else {
         self->m_pkTail = nullptr;
     }
-    void* element = reinterpret_cast<void*>(pkNode->m_element);
+    DebugTextData* element = reinterpret_cast<DebugTextData*>(pkNode->m_element);
     pkNode->m_element = 0;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

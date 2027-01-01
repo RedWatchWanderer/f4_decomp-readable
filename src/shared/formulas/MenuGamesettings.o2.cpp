@@ -78,7 +78,7 @@ struct TESForm
 struct CompareStruct
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
@@ -86,7 +86,7 @@ extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
     CompareStruct* comp = (CompareStruct*)StimpakObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == arForm->iFormID)
+        if (comp->iFormID == arForm->iFormID)
         {
             return true;
         }
@@ -108,7 +108,7 @@ struct TESForm
 struct CompareStruct
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
@@ -116,7 +116,7 @@ extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
     CompareStruct* comp = (CompareStruct*)RepairKitObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == arForm->iFormID)
+        if (comp->iFormID == arForm->iFormID)
         {
             return true;
         }
@@ -201,10 +201,10 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
 void atexit_DLC_HolotapeGame1_DO();
 int atexit_atonexit(void (*cleanup)());
 
-int init_DLC_HolotapeGame1_DO()
+void init_DLC_HolotapeGame1_DO()
 {
     BGSDefaultObject_ctor(&DLC_HolotapeGame1_DO, "DLC_HolotapeGame1_DO", 0x32, "Future Use Holotape Game");
-    return atexit_atonexit(atexit_DLC_HolotapeGame1_DO);
+    atexit_atonexit(atexit_DLC_HolotapeGame1_DO);
 }
 }   // namespace ns_init_DLC_HolotapeGame1_DO
 
@@ -355,10 +355,10 @@ extern void atexit_HardcoreIconColorKeywordYellow_DO();
 void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key, uint8_t formType, const char* description);
 int atexit_atonexit(void (*cleanup)());
 
-int init_HardcoreIconColorKeywordYellow_DO()
+void init_HardcoreIconColorKeywordYellow_DO()
 {
     BGSDefaultObject_ctor(&HardcoreIconColorKeywordYellow_DO, "HardcoreIconColorKeywordYellow_DO", 4, "Keyword that marks the active effect icon on the hud should be yellow.");
-    return atexit_atonexit(atexit_HardcoreIconColorKeywordYellow_DO);
+    atexit_atonexit(atexit_HardcoreIconColorKeywordYellow_DO);
 }
 }   // namespace ns_init_HardcoreIconColorKeywordYellow_DO
 
@@ -856,10 +856,10 @@ __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
 void atexit_KeywordCryoMine_DO(void); // src: PDB 1.10.155 (dynamic atexit destructor for KeywordCryoMine_DO)
 
 // dynamic initializer for 'KeywordCryoMine_DO'  // src: PDB 1.10.155
-__int64 init_KeywordCryoMine_DO()
+void init_KeywordCryoMine_DO()
 {
     BGSDefaultObject_ctor(&KeywordCryoMine_DO, "KeywordCryoMine_DO", 4, "This keyword is used to identify any cryo mine weapons.");
-    return atexit_atonexit((__int64)atexit_KeywordCryoMine_DO);
+    atexit_atonexit((__int64)atexit_KeywordCryoMine_DO);
 }
 }   // namespace ns_init_KeywordCryoMine_DO
 
@@ -1003,10 +1003,10 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
 void atexit_KeywordLaserMusket_DO();
 int atexit_atonexit(void (*cleanup)());
 
-int init_KeywordLaserMusket_DO()
+void init_KeywordLaserMusket_DO()
 {
     BGSDefaultObject_ctor(&KeywordLaserMusket_DO, "KeywordLaserMusket_DO", 4, "This keyword is used to identify any laser musket weapons.");
-    return atexit_atonexit(atexit_KeywordLaserMusket_DO);
+    atexit_atonexit(atexit_KeywordLaserMusket_DO);
 }
 }   // namespace ns_init_KeywordLaserMusket_DO
 
@@ -1417,10 +1417,10 @@ __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
 void atexit_PerkImmuneFire(void);            // src: PDB 1.10.155 (dynamic atexit destructor for 'PerkImmuneFire')
 
 // dynamic initializer for 'PerkImmuneFire'  // src: PDB 1.10.155
-__int64 init_PerkImmuneFire()
+void init_PerkImmuneFire()
 {
     BGSDefaultObject_ctor(&PerkImmuneFire, "PerkImmuneFire_DO", 0x5f, "Perk indicating an actor is immune to fire.");
-    return atexit_atonexit((__int64)atexit_PerkImmuneFire);
+    atexit_atonexit((__int64)atexit_PerkImmuneFire);
 }
 }   // namespace ns_init_PerkImmuneFire
 
@@ -2221,11 +2221,11 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
 void atexit_WorkshopRatingMissingWater_DO();
 int atexit_atonexit(void (*cleanup)());
 
-int init_WorkshopRatingMissingWater_DO()
+void init_WorkshopRatingMissingWater_DO()
 {
     BGSDefaultObject_ctor(&WorkshopRatingMissingWater_DO, "WorkshopRatingMissingWater_DO", 0x62,
                   "Workshop Missing Water av");
-    return atexit_atonexit(atexit_WorkshopRatingMissingWater_DO);
+    atexit_atonexit(atexit_WorkshopRatingMissingWater_DO);
 }
 }   // namespace ns_init_WorkshopRatingMissingWater_DO
 

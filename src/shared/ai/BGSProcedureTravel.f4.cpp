@@ -780,7 +780,7 @@ public:
     virtual float GetRefDistanceSqFrom(TESObjectREFR*) const;
     virtual bool IsRefAt(TESObjectREFR*) const;
     virtual float GetOrientation() const;
-    virtual const NiPoint3& UnknownVirtual38() const;
+    virtual const NiPoint3& GetLocationCoord() const;
     virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
@@ -968,7 +968,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
         {
             AutoMemContext kContext(static_cast<MEM_CONTEXT>(0x4a), false, 0, 0);
             spRequest = new PathingRequest;
-            ractor->BuildRequest(spRequest, pDestination->UnknownVirtual38(), pDestination->GetParentCell(),
+            ractor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(),
                 pDestination->GetWorldSpace(), fradius, 0, false);
             PathingRequest* pRequest = spRequest.pPtr;
             bool bSoftRadius = GetUseSoftRadius();

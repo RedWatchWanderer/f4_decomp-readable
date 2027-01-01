@@ -47,7 +47,7 @@ struct NiRefObject {
 
 void BSShaderProperty_CopyMembers();
 
-int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
+void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 {
     __int64 ptr2;
     __int64 ptr3;
@@ -77,7 +77,6 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
     *(int *)&((fields::BSSkyShaderProperty *)pDest)->fBlendValue = (unsigned int)*(int *)&((fields::BSSkyShaderProperty *)obj)->fBlendValue;
     unsigned int result = ((fields::BSSkyShaderProperty *)obj)->SkyObjectType;
     ((fields::BSSkyShaderProperty *)pDest)->SkyObjectType = result;
-    return result;
 }
 }   // namespace ns_BSSkyShaderProperty_CopyMembers
 
@@ -90,6 +89,12 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
@@ -103,7 +108,7 @@ template <class T>
 inline void SkyShaderLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 // src: reasoned layout from this function: the load-time scratch data (built by BSShaderMaterial_ctor, destroyed by
@@ -173,9 +178,15 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* data, uint32_t size);
+    virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
+    size_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -201,7 +212,7 @@ void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
     BSShaderProperty_SaveBinary(this, &kStream);
     NiStream_SaveCString(&kStream, BSFixedString_QString(&TextureFilename));
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&SkyObjectType, sizeof(SkyObjectType));
+    output->Write(&SkyObjectType, sizeof(SkyObjectType));
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 

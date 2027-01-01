@@ -2073,7 +2073,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loa
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2082,7 +2082,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loadin
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu
 
@@ -2232,10 +2232,9 @@ void init_LoadingMenuZoomTargetName()
 extern float fHk2BSScaleSC_LoadingMenu;
 extern float fBS2HkScaleSC_LoadingMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
+void init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
 {
     fBS2HkScaleSC_LoadingMenu = 1.0f / fHk2BSScaleSC_LoadingMenu;
-    return 1.0f / fHk2BSScaleSC_LoadingMenu;
 }
 
 // @f4 0x142accb70  bspathfinding/MovementDefines.h:247
@@ -2278,14 +2277,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu();
 
-uint64_t init_g_LoadingMenuFactory()
+void init_g_LoadingMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
 }
 
 // @f4 0x142acccd0  game/interface/menus/LoadingMenu.cpp:139
@@ -2298,10 +2297,10 @@ extern void atexit_nsLoadingMenu_strBackPCKey();
 FixedString* BSFixedStringCS_ctor(FixedString* destination);
 int atexit_atonexit(void (*cleanup)());
 
-int init_nsLoadingMenu_strBackPCKey()
+void init_nsLoadingMenu_strBackPCKey()
 {
     BSFixedStringCS_ctor(&nsLoadingMenu_strBackPCKey);
-    return atexit_atonexit(atexit_nsLoadingMenu_strBackPCKey);
+    atexit_atonexit(atexit_nsLoadingMenu_strBackPCKey);
 }
 }   // namespace ns_init_nsLoadingMenu_strBackPCKey
 

@@ -545,14 +545,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0x1ff];
             QueueA[i & 0x1ff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0x1ff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -1048,7 +1048,7 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -1242,11 +1242,11 @@ struct Task
     uint8_t bShutdown;
 };
 
-uint32_t PathManagerServer_Shutdown(Task* task)
+void PathManagerServer_Shutdown(Task* task)
 {
     task->bShutdown = 1;
     SetEvent(task->HaveWork);
-    return WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
+    WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
 }
 
 // @f4 0x1424ac420  bssystem/BSTMessageQueue.h:279

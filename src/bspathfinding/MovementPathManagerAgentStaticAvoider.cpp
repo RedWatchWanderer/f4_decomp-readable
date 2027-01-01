@@ -595,7 +595,7 @@ public:
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void DoWriteNumericID();
-    virtual void WriteHandle(const void* handle);
+    virtual void DoWritePathingRequest(const void* handle);
 };
 
 // src: RTTI (.?AVMovementPathManagerAgentStaticAvoider@@); fields from this function
@@ -618,7 +618,7 @@ void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStat
 {
     MovementErrorTracker_Write(agent->unk40, arStream);
     BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->unk78);
-    arStream->WriteHandle(agent->unkB0);
+    arStream->DoWritePathingRequest(agent->unkB0);
     arStream->WriteFloat(agent->fErrorDistanceThreshold);
     arStream->WriteFloat(agent->fErrorTimeThreshold);
     arStream->WriteUInt32(agent->eState);
@@ -644,7 +644,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void ReadHandle(void* handle);
+    virtual void DoReadPathingRequest(void* handle);
 };
 
 // src: RTTI (.?AVMovementPathManagerAgentStaticAvoider@@); fields from this function
@@ -668,7 +668,7 @@ void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStat
 {
     MovementErrorTracker_Read(agent->unk40, &arStream);
     BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->unk78);
-    arStream.ReadHandle(agent->unkB0);
+    arStream.DoReadPathingRequest(agent->unkB0);
     arStream.ReadFloat(&agent->fErrorDistanceThreshold);
     arStream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;

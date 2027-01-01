@@ -1268,21 +1268,29 @@ namespace ns_BSPlatform_BSCreationClubManager_OnGetVccsCatalogItemEntitlementLis
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-typedef BSTArray<unsigned, BSTArrayHeapAllocator> ItemIds;
-class EntitlementIds : public ItemIds {
+// src: PC_PDB_2019
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
 public:
-  ~EntitlementIds() {
-    if (data) {
-      Deallocate();
+  ~BSTArray() { Clear(); }
+  unsigned Add(const T &arItem) {
+    unsigned iindex = AddUninitialized();
+    new (static_cast<T *>(this->QBuffer()) + iindex) T(arItem);
+    return iindex;
+  }
+
+private:
+  void Clear() {
+    if (this->QBuffer()) {
+      this->Deallocate();
       size = 0;
     }
   }
-  void Add(const unsigned &item) {
-    unsigned index =
-        AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), capacity, sizeof(unsigned));
-    new (static_cast<unsigned *>(data) + index) unsigned(item);
+  unsigned AddUninitialized() {
+    return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
   }
 };
+typedef BSTArray<unsigned> ItemIds;
 namespace bnet {
 enum BNetError : __int64 {};
 class HttpResponseInfo;
@@ -1372,14 +1380,14 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
     if (BSAsyncRequest<EntitlementCallback> *request =
             dynamic_cast<BSAsyncRequest<EntitlementCallback> *>(prequestBase)) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
-      EntitlementIds entitlementIdList;
+      ItemIds entitlementIdList;
       if (eresult == BNET_SUCCESS && aupResult.pObject) {
         const bnet::VCCS::Catalog::Item &item = *aupResult.pObject;
         const size_t count = item.entitlements.size;
         const bnet::VCCS::Catalog::Entitlement *begin = item.entitlements.begin();
         for (const bnet::VCCS::Catalog::Entitlement *it = begin; it != begin + count; ++it) {
           if (!it->type) {
-            unsigned entitlementId = atoi(it->identifier.c_str());
+            int entitlementId = atoi(it->identifier.c_str());
             if (entitlementId)
               entitlementIdList.Add(entitlementId);
           }
@@ -1856,124 +1864,6 @@ Holder* BSCreationClubManager_lambda_0fb5607c_ctor(Holder* dst, Holder* _ACallba
 }
 
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_ctor
-
-// @f4 0x1425ca490  bsplatform/BSCreationClubManager.cpp:1628
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSCreationClubManager_lambda_0fb5607c_operator_call {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-namespace BSPlatform {
-    class BSCreation {
-    public:
-        ~BSCreation();
-
-        uint8_t unk00[2];
-        uint8_t bIsBundle;
-        uint8_t unk03[0x105];
-    };
-}
-
-struct BSTArrayConstIterator_BSPlatform_BSCreation {
-    const BSPlatform::BSCreation* pCurrent;
-    BSTArrayConstIterator_BSPlatform_BSCreation() {}
-};
-
-struct LocalIter {
-    const BSPlatform::BSCreation* p;
-    LocalIter(const BSTArrayConstIterator_BSPlatform_BSCreation& it) : p(it.pCurrent) {}
-    bool operator!=(const BSTArrayConstIterator_BSPlatform_BSCreation* o) const { bool r = (p != o->pCurrent); return r; }
-    LocalIter& operator++() { ++p; return *this; }
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-private:
-    template <class U>
-    void ConstructItems(uint32_t firstIndex, uint32_t count, const U& source);
-
-public:
-    BSTArrayConstIterator_BSPlatform_BSCreation BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2() const;
-    BSTArrayConstIterator_BSPlatform_BSCreation* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(BSTArrayConstIterator_BSPlatform_BSCreation* out) const;
-
-    BSTArrayConstIterator_BSPlatform_BSCreation begin() const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2(); }
-    BSTArrayConstIterator_BSPlatform_BSCreation* end(BSTArrayConstIterator_BSPlatform_BSCreation* out) const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(out); }
-
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(Allocator::data);
-        if (items)
-        {
-            uint32_t count = BSTArrayBase::size;
-            for (uint32_t i = 0; i < count; ++i)
-            {
-                items[i].~T();
-            }
-            Allocator::Deallocate();
-            BSTArrayBase::size = 0;
-        }
-    }
-
-    void PushBack(const T& item)
-    {
-        uint32_t idx = BSTArrayBase::AddUninitialized(
-            BSTArrayAllocatorFunctor<Allocator>(this), Allocator::capacity, sizeof(T));
-        if (idx != 0xFFFFFFFFu)
-        {
-            ConstructItems<const T&>(idx, 1, item);
-        }
-    }
-};
-
-struct CallbackImpl {
-    virtual void _Copy() = 0;
-    virtual void _Move() = 0;
-    virtual void DoCall(uint32_t&& aeResult, void*&& apData, const BSTArray<BSPlatform::BSCreation>& arCreations) = 0;
-};
-
-struct LambdaCapture {
-    uint64_t storage00;
-    uint64_t storage08;
-    uint64_t storage10;
-    CallbackImpl* aCallback__Impl;
-    void* auiOriginalRequestId;
-
-    void BSCreationClubManager_lambda_0fb5607c_operator_call(uint32_t aeResult, uint32_t auiRequestId, const BSTArray<BSPlatform::BSCreation>& arCreations) const;
-};
-
-void LambdaCapture::BSCreationClubManager_lambda_0fb5607c_operator_call(
-    uint32_t aeResult,
-    uint32_t,
-    const BSTArray<BSPlatform::BSCreation>& arCreations) const
-{
-    BSTArray<BSPlatform::BSCreation> creations;
-
-    if (aeResult == ::BSPlatform::BNET_SUCCESS)
-    {
-        BSTArrayConstIterator_BSPlatform_BSCreation startIt = arCreations.begin();
-        BSTArrayConstIterator_BSPlatform_BSCreation endBuf;
-        if (LocalIter(startIt) != arCreations.end(&endBuf))
-        {
-            LocalIter it(startIt);
-            do
-            {
-                if (it.p->bIsBundle == 0)
-                {
-                    creations.PushBack(*it.p);
-                }
-                ++it;
-            } while (it != arCreations.end(&endBuf));
-        }
-    }
-
-    if (aCallback__Impl)
-    {
-        void* userData = auiOriginalRequestId;
-        uint32_t res = aeResult;
-        aCallback__Impl->DoCall(static_cast<uint32_t&&>(res), static_cast<void*&&>(userData), creations);
-    }
-}
-}   // namespace ns_BSCreationClubManager_lambda_0fb5607c_operator_call
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1425ca730  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager {
@@ -7122,152 +7012,6 @@ void std_Func_class_Do_alloc_lambda_0334f482(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_0334f482
 
-// @f4 0x1425ceec0  VC/functional:516
-namespace ns_std_Func_class_Do_alloc_lambda_0fb5607c {
-namespace BSPlatform
-{
-    enum BNetResult
-    {
-    };
-
-    class BSCreation;
-}
-
-class BSTArrayHeapAllocator;
-
-template <class T, class A>
-class BSTArray;
-
-typedef BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> BSCreationArray;
-
-// std::_Func_base<void, BNetResult, uint64_t, const BSTArray<BSCreation>&>
-class __declspec(novtable) CreationListFunctionImplBase
-{
-public:
-    virtual CreationListFunctionImplBase* _Copy(void* apWhere);
-    virtual CreationListFunctionImplBase* _Move(void* apWhere);
-    virtual void _Do_call(BSPlatform::BNetResult aeResult, uint64_t auiRequestID, const BSCreationArray& arCreations);
-    virtual const void* _Target_type() const;
-    virtual void _Delete_this(bool abDeallocate);
-
-protected:
-    CreationListFunctionImplBase(const void* const* apVftable) { *(const void* const**)this = apVftable; }
-};
-
-// std::_Func_class<void, BNetResult, uint64_t, const BSTArray<BSCreation>&>: storage of the callback
-class CreationListCallbackBase
-{
-public:
-    CreationListCallbackBase() {}
-    ~CreationListCallbackBase() { _Tidy(); }
-
-    bool _Local() const { return _Impl == (const void*)&_Space; }
-    void _Tidy()
-    {
-        if (_Impl != 0)
-        {
-            _Impl->_Delete_this(!_Local());
-            _Impl = 0;
-        }
-    }
-
-    union
-    {
-        void* _Pfnalign;
-        char _Alias[24];
-    } _Space;
-    CreationListFunctionImplBase* _Impl;
-};
-
-// std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation>&)>: the callback the lambda captures
-class CreationListCallback : public CreationListCallbackBase
-{
-public:
-    CreationListCallback(const CreationListCallback& arRight)
-    {
-        _Reset(arRight);
-    }
-
-    void _Reset(const CreationListCallback& arRight)
-    {
-        if (arRight._Impl == 0)
-            _Impl = 0;
-        else if (arRight._Local())
-            _Impl = arRight._Impl->_Copy(&_Space);
-        else
-            _Impl = arRight._Impl->_Copy(0);
-    }
-};
-
-// the lambda: captures the caller's callback and a value by copy
-struct CreationListLambda
-{
-    CreationListCallback fCallback;
-    uint64_t uiValue;
-};
-
-// vftable of the _Func_impl holding the lambda
-extern const void* const std_Func_impl_vftable_lambda_0fb5607c[];
-
-class CreationListLambdaImpl;
-
-// std::allocator<_Func_class<...>>: the game's operator new
-template <class T>
-struct CreationListAllocator
-{
-    CreationListAllocator() {}
-    template <class U>
-    CreationListAllocator(const CreationListAllocator<U>&)
-    {
-    }
-
-    T* allocate(size_t auiCount)
-    {
-        void* pMemory = MemoryManager::Instance().Allocate(auiCount * sizeof(T), 0, false);
-        if (pMemory == 0)
-            std::_Xbad_alloc();
-        return (T*)pMemory;
-    }
-};
-
-// the _Func_impl holding the lambda
-class __declspec(novtable) CreationListLambdaImpl : public CreationListFunctionImplBase
-{
-public:
-    CreationListLambdaImpl(CreationListLambda&& arLambda, const CreationListAllocator<CreationListLambdaImpl>& arAllocator)
-        : CreationListFunctionImplBase(std_Func_impl_vftable_lambda_0fb5607c), kLambda(arLambda), kAllocator(arAllocator)
-    {
-    }
-
-    CreationListLambda kLambda;
-    CreationListAllocator<CreationListLambdaImpl> kAllocator;
-};
-
-// std::_Func_class<void, BNetResult, uint64_t, const BSTArray<BSCreation>&>
-class std__Func_class
-{
-public:
-    void std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<std__Func_class> _Ax);
-
-    union
-    {
-        void* _Pfnalign;
-        char _Alias[24];
-    } _Space;
-    CreationListFunctionImplBase* _Impl;
-};
-
-// _Do_alloc: stores a copy of the lambda on the heap
-void std__Func_class::std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<std__Func_class> _Ax)
-{
-    CreationListLambdaImpl* _Vptr = 0;
-    CreationListAllocator<CreationListLambdaImpl> _Al = _Ax;
-    _Vptr = _Al.allocate(1);
-    ::new (_Vptr) CreationListLambdaImpl(std::forward<CreationListLambda>(_Val), _Al);
-    _Impl = _Vptr;
-}
-}   // namespace ns_std_Func_class_Do_alloc_lambda_0fb5607c
-
 // @f4 0x1425cef90  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_19d063ef {
 // Shared engine heap manager and its one-time setup guard.
@@ -7488,97 +7232,6 @@ void std_Func_class_Do_alloc_lambda_e3889e3f(CallbackOwner* owner, const Callbac
     owner->impl = impl;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_e3889e3f
-
-// @f4 0x1425cf4b0  VC/functional:516
-namespace ns_std_Func_class_Do_alloc_lambda_f0b55f18 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-
-namespace BSPlatform {
-enum BNetResult;
-}
-
-typedef std::function<void(BSPlatform::BNetResult, unsigned __int64, const BSTArray<unsigned int, BSTArrayHeapAllocator>&)>
-    EntitlementCallback;
-
-// What the stored callable captures: its owner and the caller's completion callback.
-struct EntitlementCapture
-{
-    void* owner;
-    EntitlementCallback completion;
-};
-
-extern const void* std_Func_impl_vftable_lambda_f0b55f18[];
-
-// Allocates raw storage from the game heap, as the standard allocator does for one object.
-template <class T>
-struct HeapAllocator
-{
-    T* allocate(size_t count)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(T), 0, false);
-        if (!memory)
-            std::_Xbad_alloc();
-        return static_cast<T*>(memory);
-    }
-};
-
-// The dispatch table every stored callable starts with.
-struct CallbackBase
-{
-    CallbackBase() : dispatch(std_Func_impl_vftable_lambda_f0b55f18) {}
-
-    const void* dispatch;
-};
-
-// Holds the callable object itself.
-template <class Callable>
-struct CallableObject
-{
-    template <class Other>
-    CallableObject(Other&& value) : object(std::forward<Other>(value)) {}
-
-    Callable object;
-};
-
-// Heap-stored implementation of the callable.
-template <class Callable, class Allocator>
-struct CallbackImplementation : CallbackBase
-{
-    CallbackImplementation(Callable&& value, const Allocator& allocatorValue)
-        : callee(std::forward<Callable>(value)), allocator(allocatorValue)
-    {
-    }
-
-    CallableObject<Callable> callee;
-    Allocator allocator;
-};
-
-struct std__Func_class
-{
-    void Set(CallbackBase* value) { _Impl = value; }
-
-    unsigned char _Space[24];
-    CallbackBase* _Impl;
-};
-
-typedef CallbackImplementation<EntitlementCapture, HeapAllocator<std__Func_class> > EntitlementImplementation;
-
-void std_Func_class_Do_alloc_lambda_f0b55f18(std__Func_class* callback, EntitlementCapture&& _Val, HeapAllocator<std__Func_class> _Ax)
-{
-    HeapAllocator<EntitlementImplementation> implementationAllocator;
-    void* _Vptr = implementationAllocator.allocate(1);
-    EntitlementImplementation* implementation =
-        ::new (_Vptr) EntitlementImplementation(std::forward<EntitlementCapture>(_Val), _Ax);
-    callback->Set(implementation);
-}
-}   // namespace ns_std_Func_class_Do_alloc_lambda_f0b55f18
 
 // @f4 0x1425cf570  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_fe01bf3e {
@@ -10261,108 +9914,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_int(void* apArg1, int apArg
     return apArg1;
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_int
-
-// @f4 0x1425d46f0
-namespace ns_bnet_Callback_scalar_deleting_dtor_Balance {
-// src: PC_PDB_2019 0x1425d46f0
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool flag);
-
-// src: modding community (bnet callback layout)
-struct Callback {
-    void* vtable;
-    uint8_t pad[0x10];
-    void* result;
-    void* m_data_m_deleter;
-};
-
-extern "C" uint8_t bnet_Callback_vftable_Balance[];
-extern "C" uint8_t bnet_BaseCallback_vftable[];
-
-Callback* Destroy(Callback* self, uint32_t doDelete) try {
-        self->vtable = bnet_Callback_vftable_Balance;
-        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
-        if (dtor) dtor(self->result);
-        self->result = 0;
-        self->vtable = bnet_BaseCallback_vftable;
-        if (doDelete & 1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
-        }
-    return self;
-} catch (...) { self->result = 0; throw; }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_Balance
-
-// @f4 0x1425d4780
-namespace ns_bnet_Callback_scalar_deleting_dtor_Catalog {
-// src: PC_PDB_2019 0x1425d4780
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool flag);
-
-// src: modding community (bnet callback layout)
-struct Callback {
-    void* vtable;
-    uint8_t pad[0x10];
-    void* result;
-    void* m_data_m_deleter;
-};
-
-extern "C" uint8_t bnet_Callback_vftable_Catalog[];
-extern "C" uint8_t bnet_BaseCallback_vftable[];
-
-Callback* bnet_Callback_scalar_deleting_dtor_Catalog(Callback* self, uint32_t doDelete) try {
-        self->vtable = bnet_Callback_vftable_Catalog;
-        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
-        if (dtor) dtor(self->result);
-        self->result = 0;
-        self->vtable = bnet_BaseCallback_vftable;
-        if (doDelete & 1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
-        }
-    return self;
-} catch (...) { self->result = 0; throw; }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_Catalog
-
-// @f4 0x1425d4810
-namespace ns_bnet_Callback_scalar_deleting_dtor_PurchaseResult {
-// src: PC_PDB_2019 0x1425d4810
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool flag);
-
-// src: modding community (bnet callback layout)
-struct Callback {
-    void* vtable;
-    uint8_t pad[0x10];
-    void* result;
-    void* m_data_m_deleter;
-};
-
-extern "C" uint8_t bnet_Callback_vftable_PurchaseResult[];
-extern "C" uint8_t bnet_BaseCallback_vftable[];
-
-Callback* bnet_Callback_scalar_deleting_dtor_Wallet(Callback* self, uint32_t doDelete) try {
-        self->vtable = bnet_Callback_vftable_PurchaseResult;
-        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
-        if (dtor) dtor(self->result);
-        self->result = 0;
-        self->vtable = bnet_BaseCallback_vftable;
-        if (doDelete & 1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
-        }
-    return self;
-} catch (...) { self->result = 0; throw; }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_PurchaseResult
 
 // @f4 0x1425d48a0
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSCreationClubManager {

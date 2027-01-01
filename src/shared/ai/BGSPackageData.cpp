@@ -410,10 +410,10 @@ class BSString;
 int FormatBSString(BSString* str, const char* format, ...);
 
 // src: reasoned name (forwards a float field to the string formatter with a fixed format)
-int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* arBuf)
+void BGSPackageDataFloat_GetDataAsString(void* obj, BSString* arBuf)
 {
     float value = *(float*)((char*)obj + 0x10);
-    return FormatBSString(arBuf, "%f", (double)value);
+    FormatBSString(arBuf, "%f", (double)value);
 }
 }   // namespace ns_BGSPackageDataFloat_GetDescription
 
@@ -484,15 +484,15 @@ int FormatBSString(BSString* out, const char* format, ...); // src: the import's
 // Reasoned: formats the value at 0x10 into a string.
 struct BGSPackageDataInt
 {
-    int BGSPackageDataInt_GetDescription(BSString* out) const;
+    void BGSPackageDataInt_GetDescription(BSString* out) const;
 
     uint8_t  unk00[0x10];
     uint32_t Data; // 0x10
 };
 
-int BGSPackageDataInt::BGSPackageDataInt_GetDescription(BSString* arBuf) const
+void BGSPackageDataInt::BGSPackageDataInt_GetDescription(BSString* arBuf) const
 {
-    return FormatBSString(arBuf, "%d", Data);
+    FormatBSString(arBuf, "%d", Data);
 }
 }   // namespace ns_BGSPackageDataInt_GetDescription
 
@@ -1244,7 +1244,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
   self[1] = (uint64_t)IPackageData_vftable;
@@ -5131,7 +5131,7 @@ void BSTScatterTableKernel_ConstructEntry_IPackageData(ChainTarget* apEntry, voi
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData
 
@@ -5277,7 +5277,7 @@ struct BGSPackageDataPointerTemplate
 struct Object2
 {
     uint8_t pad0[0x10];
-    PackageLocation* m10; // +0x10
+    PackageLocation* NameAndFlags; // +0x10
 };
 
 struct PackageLocation
@@ -5306,10 +5306,10 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
         if (psourcePtr != 0)
         {
             void* value4 = psourcePtr;
-            if (apArg1->m10 != 0)
+            if (apArg1->NameAndFlags != 0)
             {
                 void* value2 = psourcePtr;
-                apArg1->m10->vf0(0 + 1);
+                apArg1->NameAndFlags->vf0(0 + 1);
                 value4 = value2;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -5323,7 +5323,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
                 void* result5 = PackageLocation_ctor(result4);
                 value8 = result5;
             }
-            apArg1->m10 = (PackageLocation*)value8;
+            apArg1->NameAndFlags = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);
             value10 = value8;
             psourcePtr = value4;
@@ -5928,7 +5928,7 @@ void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void**
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -6766,7 +6766,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6775,7 +6775,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPac
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
@@ -6783,8 +6783,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPac
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a560e0  bsresource/bsresourcestreamer.h:162
@@ -6792,8 +6792,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData
 
@@ -6802,8 +6802,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData
 
@@ -6812,8 +6812,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPac
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData
 
@@ -6821,8 +6821,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageDat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData);
 }
 
 // @f4 0x142a56120  bsresource/bsresourcestreamer.h:162
@@ -6830,8 +6830,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPacka
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData
 
@@ -6840,8 +6840,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData
 

@@ -265,7 +265,7 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& akViewPoint)
 // @f4 0x141cca3b0  bsmain/BSOcclusionPlane.cpp:241
 uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
 
-uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, uint64_t akViewPoint, NiFrustumPlanes* akPlanes)
+void BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, uint64_t akViewPoint, NiFrustumPlanes* akPlanes)
 {
     BSOcclusionPlane_UpdateFrustumPlanes();
     const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->kCachedPlanes.m_akCullingPlanes[0].m_kNormal.x);
@@ -324,7 +324,6 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* sel
     akPlanes->m_Pad[0] = value54;
     const uint32_t value56 = self->kCachedPlanes.m_Pad[1];
     akPlanes->m_Pad[1] = value56;
-    return value56;
 }
 
 // @f4 0x141cca4c0  bsmain/BSOcclusionPlane.cpp:252
@@ -481,18 +480,15 @@ bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumP
 struct BSOcclusionPlane_GetJoinedPlaneType_Struct
 {
     uint8_t unk000[0x110];
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t pLinkedPlanes[4]; // +0x110
 };
 
 extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoinedPlaneType_Struct* self)
 {
-    if (self->unk110 != 0 || self->unk120 != 0) {
+    if (self->pLinkedPlanes[0] != 0 || self->pLinkedPlanes[2] != 0) {
         return BSOcclusionPlane::BSOP_LINKTYPE_CHILD;
     }
-    if (self->unk118 != 0 || self->unk128 != 0) {
+    if (self->pLinkedPlanes[1] != 0 || self->pLinkedPlanes[3] != 0) {
         return BSOcclusionPlane::BSOP_LINKTYPE_PARENT;
     }
     return BSOcclusionPlane::BSOP_LINKTYPE_NONE;

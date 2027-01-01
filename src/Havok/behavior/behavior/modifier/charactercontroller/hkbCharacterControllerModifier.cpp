@@ -167,7 +167,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x85];
-    unsigned char m85; // +0x85
+    unsigned char m_isTouchingGround; // +0x85
 };
 
 unsigned char hkbCharacterControllerDriver_isSupported(void*, Object*);
@@ -176,7 +176,7 @@ void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
 {
     if (apArg2->m0->m50 != 0)
     {
-        apArg1->m85 = hkbCharacterControllerDriver_isSupported(apArg2->m0->m50, apArg2);
+        apArg1->m_isTouchingGround = hkbCharacterControllerDriver_isSupported(apArg2->m0->m50, apArg2);
     }
 }
 

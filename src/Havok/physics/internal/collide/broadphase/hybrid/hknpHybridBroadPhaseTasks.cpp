@@ -186,25 +186,21 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
   value2 = (int64_t *)(self + 0x30);
-  value3 = 8;
-  do {
+  for (value3 = 8; value3 != 0; --value3) {
     value1 = (uint64_t *)*value2;
     if (value1 != (uint64_t *)0x0) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
     }
     value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
+  }
   value2 = (int64_t *)(self + 0x70);
-  value3 = 0x10;
-  do {
+  for (value3 = 0x10; value3 != 0; --value3) {
     value1 = (uint64_t *)*value2;
     if (value1 != (uint64_t *)0x0) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
     }
     value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
+  }
   return;
 }
 
@@ -977,16 +973,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor
 
@@ -1266,15 +1262,15 @@ public:
 
 void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkTask_clearAndDeallocate
 
@@ -1302,15 +1298,15 @@ public:
 
 void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_TreeState_clearAndDeallocate
 

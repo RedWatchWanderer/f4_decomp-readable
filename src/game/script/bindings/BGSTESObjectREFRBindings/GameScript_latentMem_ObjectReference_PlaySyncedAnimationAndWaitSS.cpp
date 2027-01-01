@@ -57,22 +57,22 @@ public:
 
     virtual ~IVirtualMachine();
     // Slots 1 to 48 are not used here.
-    virtual void UnknownVirtual01(); virtual void UnknownVirtual02(); virtual void UnknownVirtual03(); virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05(); virtual void UnknownVirtual06(); virtual void UnknownVirtual07(); virtual void UnknownVirtual08();
-    virtual void UnknownVirtual09(); virtual void UnknownVirtual10(); virtual void UnknownVirtual11(); virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13(); virtual void UnknownVirtual14(); virtual void UnknownVirtual15(); virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17(); virtual void UnknownVirtual18(); virtual void UnknownVirtual19(); virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21(); virtual void UnknownVirtual22(); virtual void UnknownVirtual23(); virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25(); virtual void UnknownVirtual26(); virtual void UnknownVirtual27(); virtual void UnknownVirtual28();
-    virtual void UnknownVirtual29(); virtual void UnknownVirtual30(); virtual void UnknownVirtual31(); virtual void UnknownVirtual32();
-    virtual void UnknownVirtual33(); virtual void UnknownVirtual34(); virtual void UnknownVirtual35(); virtual void UnknownVirtual36();
-    virtual void UnknownVirtual37(); virtual void UnknownVirtual38(); virtual void UnknownVirtual39(); virtual void UnknownVirtual40();
-    virtual void UnknownVirtual41(); virtual void UnknownVirtual42(); virtual void UnknownVirtual43(); virtual void UnknownVirtual44();
-    virtual void UnknownVirtual45(); virtual void UnknownVirtual46(); virtual void UnknownVirtual47(); virtual void UnknownVirtual48();
+    virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
+    virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void UnknownVirtual08();
+    virtual void UnknownVirtual09(); virtual void UnknownVirtual10(); virtual void UnknownVirtual11(); virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType();
+    virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes(); virtual void UnknownVirtual22(); virtual void UnknownVirtual23(); virtual void CreateStruct();
+    virtual void UnknownVirtual25(); virtual void UnknownVirtual26(); virtual void BindNativeMethod(); virtual void UnknownVirtual28();
+    virtual void UnknownVirtual29(); virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue();
+    virtual void UnknownVirtual37(); virtual void UnknownVirtual38(); virtual void HandleImplementsEvent(); virtual void AddEventRelay();
+    virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
+    virtual void UnknownVirtual45(); virtual void UnknownVirtual46(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent(unsigned int auiStackID, const Variable& arValue);   // slot 49 (+0x188)
-    virtual void UnknownVirtual50(); virtual void UnknownVirtual51(); virtual void UnknownVirtual52(); virtual void UnknownVirtual53();
-    virtual void UnknownVirtual54(); virtual void UnknownVirtual55(); virtual void UnknownVirtual56(); virtual void UnknownVirtual57();
-    virtual void UnknownVirtual58(); virtual void UnknownVirtual59();
+    virtual void GetErrorLogger(); virtual void UnknownVirtual51(); virtual void UnknownVirtual52(); virtual void UnknownVirtual53();
+    virtual void UnknownVirtual54(); virtual void GetSavePatcherInterface(); virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
     virtual void PostCachedErrorToLogger(const ICachedErrorMessage&, unsigned int, ErrorLogger::Severity) const;   // slot 60 (+0x1e0)
 };
 }

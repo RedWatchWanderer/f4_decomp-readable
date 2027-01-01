@@ -273,8 +273,7 @@ int NiNode_ForEachChild_lambda_e306b361(layout::NiNode* self, lambda_e306b361* a
 {
     lambda_e306b361* functor = aFunctor;
     layout::NiNode* node = self;
-    uint32_t uicurChild = 0;
-    while (HasMoreChildren(uicurChild, node->m_kChildren.m_usSize))
+    for (uint32_t uicurChild = 0; HasMoreChildren(uicurChild, node->m_kChildren.m_usSize); ++uicurChild)
     {
         layout::NiPointer_NiAVObject* children = node->m_kChildren.m_pBase;
         uint64_t pchild = reinterpret_cast<uint64_t*>(children)[uicurChild];
@@ -284,7 +283,6 @@ int NiNode_ForEachChild_lambda_e306b361(layout::NiNode* self, lambda_e306b361* a
             DebrisInstanceManager* target = holder->m_instanceManager.m_pObject;
             NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)pchild);
         }
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }

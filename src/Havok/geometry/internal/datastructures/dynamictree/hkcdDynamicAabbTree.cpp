@@ -3037,7 +3037,7 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::processLeaf(
 namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree {
 struct RaycastCollector {
     virtual void unk00() = 0;
-    virtual uint32_t unk08(uint32_t arg, void* source, __m128* w) = 0;
+    virtual uint32_t processLeaf(uint32_t arg, void* source, __m128* w) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage {
@@ -3069,7 +3069,7 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree(hkcdTreeQueries_
     RaycastCollector* holder = inner->m_collector;
     __m128 w = _mm_shuffle_ps(vec, vec, 0xff);
     uint32_t value = sub->value;
-    uint32_t result = holder->unk08(value, leaf, &w);
+    uint32_t result = holder->processLeaf(value, leaf, &w);
     inner->m_hasHit |= result;
     __m128 reloaded = outer->m_ray_m_direction;
     __m128 temp = _mm_unpackhi_ps(reloaded, w);
@@ -6836,15 +6836,15 @@ public:
 
 void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage
 
@@ -7482,7 +7482,7 @@ struct hkcdDynamicTree_Tree_NodeContext;
 
 struct RaycastCollector {
     virtual void unk00();
-    virtual uint32_t unk08(uint32_t value, hkcdDynamicTree_Tree_NodeContext* source, __m128* output);
+    virtual uint32_t processLeaf(uint32_t value, hkcdDynamicTree_Tree_NodeContext* source, __m128* output);
 };
 
 struct WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage {
@@ -7505,7 +7505,7 @@ struct hkcdRay {
     __m128 m_direction;
 };
 
-uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage* state, hkcdDynamicTree_Tree_NodeContext* leaf, hkcdRay* ray)
+void WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage* state, hkcdDynamicTree_Tree_NodeContext* leaf, hkcdRay* ray)
 {
     __m128 original = ray->m_direction;
     __m128 broadcast = _mm_shuffle_ps(original, original, 0xff);
@@ -7513,15 +7513,13 @@ uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(Wr
     _mm_store_ps(reinterpret_cast<float*>(&hitFraction), broadcast);
 
     RaycastCollector* object = state->m_collector;
-    uint32_t didHit = object->unk08(leaf->m_node->value, leaf, &hitFraction);
+    uint32_t didHit = object->processLeaf(leaf->m_node->value, leaf, &hitFraction);
     state->m_hasHit |= didHit;
 
     __m128 current = ray->m_direction;
     __m128 unpacked = _mm_unpackhi_ps(current, hitFraction);
     current = _mm_shuffle_ps(current, unpacked, 0xc4);
     ray->m_direction = current;
-
-    return didHit;
 }
 }   // namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkcdDynamicAabbTree
 

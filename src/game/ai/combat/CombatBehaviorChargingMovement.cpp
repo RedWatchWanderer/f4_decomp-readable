@@ -299,7 +299,7 @@ class NiRefObject
 {
 public:
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -331,7 +331,7 @@ static void Process(Target* self, void* arg)
     {
         NiRefObject* r = &obj->inner;
         if ((_InterlockedDecrement(&r->refCount) & 0x3ff) == 0)
-            r->Destroy();
+            r->DeleteThis();
     }
 }
 
@@ -2407,12 +2407,12 @@ class BGSLoadFormBuffer;
 class NiRefObject {
 public:
     virtual void Unknown();
-    virtual void Destroy();
+    virtual void DeleteThis();
     void DecRefCount()
     {
         uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -10645,7 +10645,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -10665,7 +10665,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -12161,7 +12161,7 @@ struct Object5
 
 struct AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 {
-    void* m0;
+    void* rHeap;
     void* NodeData_pNavMesh;
 };
 
@@ -12203,7 +12203,7 @@ int AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHe
     }
     else
     {
-        Object7* combatBehaviorChargingMovement = BSTObjectArena_Allocate_CombatBehaviorChargingMovement(arpRetNode->m0, arpRetNode->NodeData_pNavMesh);
+        Object7* combatBehaviorChargingMovement = BSTObjectArena_Allocate_CombatBehaviorChargingMovement(arpRetNode->rHeap, arpRetNode->NodeData_pNavMesh);
         (&apArg5->m0)[0] = (Object3*)combatBehaviorChargingMovement;
         combatBehaviorChargingMovement->m48 = afCost;
         apArg5->m0->m0 = arHelper;
@@ -13154,7 +13154,7 @@ namespace ns_CombatObjectT_LoadPointer_CombatMovementRequest {
 struct NiRefObject
 {
     virtual void retain() = 0;
-    virtual void dispose() = 0;
+    virtual void DeleteThis() = 0;
 
     volatile long m_uiRefCount;
 };
@@ -13177,7 +13177,7 @@ void CombatObjectT_LoadPointer_CombatMovementRequest(void* apLoadGameBuffer, NiR
         if (oldPtr)
         {
             if (_InterlockedDecrement(&oldPtr->m_uiRefCount) == 0)
-                oldPtr->dispose();
+                oldPtr->DeleteThis();
         }
     }
 }
@@ -19451,7 +19451,7 @@ struct CombatPathT
     uint32_t fHeight;
     uint32_t unkb4;
     uint64_t spRequest;
-    uint64_t unkc0;
+    uint64_t GoalData_pSearch;
     uint64_t GoalData_Goal_pNavMesh;
     uint64_t unkd0;
     uint64_t unkd8;
@@ -19482,7 +19482,7 @@ CombatPathT* CombatPathT_ctor_CombatBehaviorChargingMovement_10(CombatPathT* sta
     CombatCoveredPath_ctor(state);
 
     state->spRequest = 0;
-    (&state->unkc0)[0] = 0;
+    (&state->GoalData_pSearch)[0] = 0;
     state->GoalData_spTargetLocationSearch = 0;
     state->GoalData_spSearchData = 0;
     state->SearchData_pSearch = 0;

@@ -1099,7 +1099,7 @@ extern "C" void TESFile_StartGroup(TESFile* self, FORM* apNewGroupData)
     if (p == nullptr) {
         return;
     }
-    void* pgroup = self->m_grouplist_m_item;
+    FORM_GROUP* pgroup = self->m_grouplist_m_item;
     reinterpret_cast<NiFile*>(p)->Seek(reinterpret_cast<__int64>(nullptr), NiFile_ms_iSeekEnd);
     void* q = self->m_pFile;
     int32_t c = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(q) + 0x60);
@@ -1836,7 +1836,7 @@ protected:
 
 void TESFile::TESFile_TESRewindChunk()
 {
-    int32_t currentoffset = m_fileoffset + 0x18;
+    unsigned int currentoffset = m_fileoffset + 0x18;
     chunkHeader.type = 0;
     chunkHeader.size = 0;
     if (m_currentform_form == formEnumString_2_iFormString || !(flags & 0x40000))
@@ -2819,8 +2819,7 @@ TES_RETURN_CODE __fastcall TESFile_AddTESForm(TESFile *tesFile, TESForm *apForm,
     {
         unsigned int bufferSize = TESForm_iBufferSize;
         BSFile *file = tesFile->m_pFile;
-        size_t written = file->DoWrite(TESForm_pFormBuffer, bufferSize);
-        file->m_uiAbsoluteCurrentPos += written;
+        size_t written = reinterpret_cast<NiBinaryStream*>(file)->Write(TESForm_pFormBuffer, bufferSize);
         if (written < bufferSize)
         {
             _errno();
@@ -4219,8 +4218,7 @@ bool TESFile::ReadChunkHeader()
         }
     } else {
         BSFile* pFile = m_pFile;
-        unsigned long long uiRead = pFile->DoRead(&tempchunk, 6);
-        pFile->m_uiAbsoluteCurrentPos += uiRead;
+        unsigned long long uiRead = reinterpret_cast<NiBinaryStream*>(pFile)->Read(&tempchunk, 6);
         if (uiRead != 6)
             bRead = false;
     }
@@ -4353,8 +4351,7 @@ int TESFile::TESFile_EasyWrite(void* ptr, uint32_t count)
 {
     if (ptr) {
         BSFile* s = m_pFile;
-        uint64_t written = s->DoWrite(ptr, count);
-        s->m_uiAbsoluteCurrentPos += written;
+        uint64_t written = reinterpret_cast<NiBinaryStream*>(s)->Write(ptr, count);
         if (written < count) {
             _errno();
             m_lastError = TES_ERROR_WRITE_FAILURE;
@@ -5587,7 +5584,7 @@ void BSSimpleList_char_dtor_TESFile(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_char_dtor_TESFile
 
@@ -5657,7 +5654,7 @@ void BSSimpleList_FORM_GROUP_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 
 // @f4 0x140134820  bscore/BSTArray.inl:155
@@ -5697,8 +5694,7 @@ void BSTScatterTableBase_dtor_uint_TESFile(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_TESFile(entry, &entry->owner);
                 entry->data = 0;
@@ -7167,11 +7163,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Read(void* self) {
+unsigned __int64 NiBinaryStream_Read(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t read = vtable->func_0x28(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += read;
+    return read;
 }
 
 // @f4 0x140135ee0  bscore/MemoryManager.h:171
@@ -8318,11 +8315,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Write(void* self) {
+unsigned __int64 NiBinaryStream_Write(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t written = vtable->func_0x30(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += written;
+    return written;
 }
 }   // namespace ns_NiBinaryStream_Write
 
@@ -8348,8 +8346,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile
 
@@ -8358,8 +8356,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile
 
@@ -8368,8 +8366,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile
 
@@ -8378,8 +8376,8 @@ namespace ns_init_TESFile_TransientFormTypeMap {
 extern uint8_t atexit_TESFile_TransientFormTypeMap;
 void* atexit_atonexit(void*);
 
-void* init_TESFile_TransientFormTypeMap(void) {
-    return atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
+void init_TESFile_TransientFormTypeMap(void) {
+    atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
 }
 }   // namespace ns_init_TESFile_TransientFormTypeMap
 

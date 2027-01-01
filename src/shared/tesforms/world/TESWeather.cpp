@@ -75,14 +75,12 @@ void BSSimpleList_TESWeather_WeatherSound_RemoveAll(BSSimpleList<TESWeather::Wea
 // src: PC_PDB_2019 0x14048be80
 void TESWeather::WeatherSoundList::FlushList()
 {
-    BSSimpleList<WeatherSound*>* pCurrentNode = this;
-    while (pCurrentNode && pCurrentNode->m_item)
+    for (BSSimpleList<WeatherSound*>* pCurrentNode = this; pCurrentNode && pCurrentNode->m_item; pCurrentNode = pCurrentNode->m_pkNext)
     {
         WeatherSound* sound = pCurrentNode->m_item;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(sound, false);
-        pCurrentNode = pCurrentNode->m_pkNext;
     }
     while (m_pkNext)
     {
@@ -1418,7 +1416,7 @@ void BSSimpleList_TESWeather_WeatherSound_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_dtor
 

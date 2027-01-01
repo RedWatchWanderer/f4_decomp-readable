@@ -1499,10 +1499,10 @@ void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, vo
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
+void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
   BSFixedString_operator_assign((uint64_t)(arsName), (uint64_t)(*(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8));
-  return BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
+  BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -3053,17 +3053,13 @@ void BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator(BSTScatte
 {
     BSTScatterTableEntry_BSFixedString_unsigned_char* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3219,8 +3215,7 @@ private:
         EntryType* pEntry = pTable;
         if (pEntry)
         {
-            unsigned int uiCount = this->uiSize;
-            while (uiCount--)
+            for (unsigned int uiCount = this->uiSize; uiCount-- != 0;)
             {
                 if (pEntry->pNext)
                 {
@@ -3443,8 +3438,7 @@ void BSTScatterTableBase_KillTable_lambda_aa2e6866(BSTScatterTableBase<OuterTrai
     EntryType* pentry = arTable.pTable;
     if (pentry)
     {
-        unsigned int uisize = arTable.uiSize;
-        while (uisize--)
+        for (unsigned int uisize = arTable.uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3515,30 +3509,26 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;      // 0x20
 };
 
-int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(BSTScatterTableBase* table, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(BSTScatterTableBase* table, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry != 0) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    EntryObject* object = pentry->Value;
-                    if (object != 0) {
-                        BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
-                        BSTScatterTableBase_dtor_ByteCode(object->unk38);
-                        BSTScatterTableBase_dtor_ObjVariable(object->unk08);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                EntryObject* object = pentry->Value;
+                if (object != 0) {
+                    BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
+                    BSTScatterTableBase_dtor_ByteCode(object->unk38);
+                    BSTScatterTableBase_dtor_ObjVariable(object->unk08);
+                    if (MemoryManager_Instance_uiinitFence != 2) {
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
-                    pentry->pNext = 0;
-                    BSFixedString_dtor((RefSlot*)pentry);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->pNext = 0;
+                BSFixedString_dtor((RefSlot*)pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3550,7 +3540,6 @@ int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(B
     }
     table->uiFree = table->uiSize;
     table->uiLastFree = table->uiSize;
-    return table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer
 
@@ -4097,7 +4086,7 @@ InitObject* BSTHashMapBase_ctor_uint_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6403,7 +6392,7 @@ void BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6413,7 +6402,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg
 
@@ -6429,7 +6418,7 @@ void BSScriptUnlinkedTypes_lambda_2941130b_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6439,7 +6428,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_2941130b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg
 
@@ -6635,7 +6624,7 @@ void BSScriptUnlinkedTypes_lambda_642ffada_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6645,7 +6634,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_642ffada_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg
 
@@ -6704,7 +6693,7 @@ void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(void* owner, StringHand
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6714,7 +6703,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg
 

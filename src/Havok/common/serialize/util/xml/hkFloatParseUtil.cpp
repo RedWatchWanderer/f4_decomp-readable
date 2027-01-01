@@ -210,25 +210,24 @@ hkResult hkFloatParseUtil::parseFloat(const hkSubString& str, float& valueOut)
     for (; p < end; ++p)
     {
         if (*p == '#')
-            goto special;
+        {
+            int i = 0;
+            const char* const* text = s_textLut;
+            do
+            {
+                if ((str == *text))
+                {
+                    *(unsigned int*)&valueOut = hkFloatParseUtil_s_valuesLut[i];
+                    return HK_SUCCESS;
+                }
+                ++text;
+                ++i;
+            } while ((intptr_t)text < (intptr_t)"-1.#INF00");
+            return HK_FAILURE;
+        }
     }
     hkString::strNcpy(buffer, start, (int)(end - start));
     buffer[end - start] = 0;
     valueOut = hkString::atof(buffer);
     return HK_SUCCESS;
-
-special:
-    int i = 0;
-    const char* const* text = s_textLut;
-    do
-    {
-        if ((str == *text))
-        {
-            *(unsigned int*)&valueOut = hkFloatParseUtil_s_valuesLut[i];
-            return HK_SUCCESS;
-        }
-        ++text;
-        ++i;
-    } while ((intptr_t)text < (intptr_t)"-1.#INF00");
-    return HK_FAILURE;
 }

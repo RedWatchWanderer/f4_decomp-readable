@@ -61,7 +61,7 @@ struct hkbVariableBindingSet
     void* m_bindings_m_data;
     uint8_t pad18[0x8];
     int m_indexOfBindingToEnable;
-    unsigned char hkbVariableBindingSet_copyVariableToEnable(void* apArg2, hkbBindable* apArg3, hkbBehaviorGraph* apArg4);
+    void hkbVariableBindingSet_copyVariableToEnable(void* apArg2, hkbBindable* apArg3, hkbBehaviorGraph* apArg4);
 };
 
 struct hkbBehaviorGraph
@@ -79,7 +79,7 @@ struct hkbBindable
 
 void hkbVariableBindingSetUtils_copyVariablesToMembersInternal(void*, void*, unsigned char, void*, unsigned char);
 
-unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(void* syncVariableSetup, hkbBindable* bindable, hkbBehaviorGraph* rootBehavior)
+void hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(void* syncVariableSetup, hkbBindable* bindable, hkbBehaviorGraph* rootBehavior)
 {
     auto t1 = (uint8_t*)this->m_bindings_m_data;
     hkbVariableBindingSetUtils_copyVariablesToMembersInternal(syncVariableSetup, t1 + (__int64)this->m_indexOfBindingToEnable * 40, 1, bindable, 0);
@@ -93,10 +93,9 @@ unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(
     if ((&rootBehavior->m_updateActiveNodes)[0] == 0 && !value)
     {
         (&rootBehavior->m_updateActiveNodes)[0] = value;
-        return value;
+        return;
     }
     (&rootBehavior->m_updateActiveNodes)[0] = 1;
-    return value;
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariableToEnable
 

@@ -1014,7 +1014,7 @@ void ArrayStaticBuffPOD::PushBack(const QuadCoord& val) {
 // @f4 0x142397ac0  Scaleform/render/Render_HitTest.cpp:330
 uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(float, uint64_t);
 
-uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, float cy, float ax, float ay)
+void Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, float cy, float ax, float ay)
 {
     struct LocalHelperState1 {
         float value1;
@@ -1027,6 +1027,5 @@ uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, f
     localState1.value2 = cy;
     localState1.value3 = ax;
     localState1.value4 = ay;
-    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(ay, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(ay, reinterpret_cast<uintptr_t>(&localState1));
 }

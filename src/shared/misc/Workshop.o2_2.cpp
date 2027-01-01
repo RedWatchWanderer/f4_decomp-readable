@@ -413,6 +413,14 @@ void Workshop::RequestScrapCallback::OnAccept() {
 
 // @f4 0x140247f00  shared/misc/Workshop.cpp:11555
 namespace ns_Workshop_MainStatusHandler_ProcessEvent {
+struct ActorValue
+{
+    char pad0[0x358];
+    void* pRESOURCE_FOOD; // +0x358
+    char pad360[0x8];
+    void* pRESOURCE_SAFETY; // +0x368
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void Workshop_InitItemRecipeMaps();
 extern "C" void* Workshop_ppAssignmentCategoryActorValueFormsA_1;
@@ -422,9 +430,9 @@ extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* arE
 {
     if (*arEvt == 2) {
         void* a = BSTSingletonImplicit_ActorValue_QInstance();
-        Workshop_ppAssignmentCategoryActorValueFormsA_1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x358);
+        Workshop_ppAssignmentCategoryActorValueFormsA_1 = ((ActorValue*)a)->pRESOURCE_FOOD;
         void* b = BSTSingletonImplicit_ActorValue_QInstance();
-        Workshop_ppAssignmentCategoryActorValueFormsA_2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x368);
+        Workshop_ppAssignmentCategoryActorValueFormsA_2 = ((ActorValue*)b)->pRESOURCE_SAFETY;
         Workshop_InitItemRecipeMaps();
     }
     return Continue;
@@ -4382,7 +4390,7 @@ void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Wor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4417,7 +4425,7 @@ void BSTObjectArena_RemoveHeadPage_bhkNPCollisionObject_32(NodeQueue* queue, boo
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4950,9 +4958,9 @@ struct Object
 {
     uint8_t pad0[0x8];
     int m8;
-    int mc;
-    void* m10;
-    Object2* m18;
+    unsigned int uiAllocatedSize;
+    void* pRoot;
+    Object2* pAvailNodes;
 };
 
 struct Object2
@@ -5001,26 +5009,26 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
     int tmp4;
-    if (arKey->m10 == 0)
+    if (arKey->pRoot == 0)
     {
         Object3* value4;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value4 = (Object3*)value;
         }
         else
         {
             void* result = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value4 = (Object3*)result;
         }
         value4->m68 = 0;
-        arKey->m10 = value4;
+        arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->m10;
+    void* value5 = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
     tmp4 = 0;
@@ -5029,23 +5037,23 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
     if (tmp4 != 0)
     {
         Object4* value9;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value7 = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value9 = (Object4*)value7;
         }
         else
         {
             void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value9 = (Object4*)result3;
         }
         value9->m68 = 1;
         value9->m20 = value5;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
-        arKey->m10 = value9;
+        arKey->pRoot = value9;
     }
     arKey->m8 += tmp2.uiUniqueKey;
     return result2;
@@ -5691,8 +5699,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_arGenerator;
-	void* _Callee__Object_capacity;
+	void* arGenerator;
+	void* capacity;
 
 	FuncImpl* std_Func_impl_Copy_lambda_054c0f92(FuncImpl* dest);
 };
@@ -5710,8 +5718,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_054c0f92(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_054c0f92;
-	_Where->_Callee__Object_arGenerator = this->_Callee__Object_arGenerator;
-	_Where->_Callee__Object_capacity = this->_Callee__Object_capacity;
+	_Where->arGenerator = this->arGenerator;
+	_Where->capacity = this->capacity;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_054c0f92
@@ -5730,8 +5738,8 @@ struct ConnectionVisitor;
 struct ConnectionCallback
 {
     const void* vtable;
-    PowerGrid* _Callee__Object_arNode;
-    ConnectionVisitor* _Callee__Object_arOutArray;
+    PowerGrid* arNode;
+    ConnectionVisitor* arOutArray;
 };
 
 extern const void* const std_Func_impl_vftable_lambda_0fbe6c20[];
@@ -5755,8 +5763,8 @@ ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback*
         }
     }
     _Where->vtable = std_Func_impl_vftable_lambda_0fbe6c20;
-    _Where->_Callee__Object_arNode = source->_Callee__Object_arNode;
-    _Where->_Callee__Object_arOutArray = source->_Callee__Object_arOutArray;
+    _Where->arNode = source->arNode;
+    _Where->arOutArray = source->arOutArray;
     return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0fbe6c20
@@ -5774,9 +5782,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 arRefr;
+	unsigned __int64 pThis;
+	unsigned __int64 presult;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_1e2e2f32[];
@@ -5793,9 +5801,9 @@ Object* std_Func_impl_Copy_lambda_1e2e2f32(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_1e2e2f32;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->arRefr = apThis->arRefr;
+	pObject->pThis = apThis->pThis;
+	pObject->presult = apThis->presult;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_1e2e2f32
@@ -5941,8 +5949,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_arNode;
-	void* _Callee__Object___this;
+	void* arNode;
+	void* pThis;
 
 	FuncImpl* std_Func_impl_Copy_lambda_99b9e662(FuncImpl* dest);
 };
@@ -5960,8 +5968,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_99b9e662;
-	_Where->_Callee__Object_arNode = this->_Callee__Object_arNode;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->arNode = this->arNode;
+	_Where->pThis = this->pThis;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_99b9e662
@@ -6009,10 +6017,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 interruptsPowerFn;
+	unsigned __int64 nodeQueue;
+	unsigned __int64 processedNodeSet;
+	unsigned __int64 logicGatesA;
 	char pad28[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_ad2bacf6[];
@@ -6029,10 +6037,10 @@ Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_ad2bacf6;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
-	pObject->u20 = apThis->u20;
+	pObject->interruptsPowerFn = apThis->interruptsPowerFn;
+	pObject->nodeQueue = apThis->nodeQueue;
+	pObject->processedNodeSet = apThis->processedNodeSet;
+	pObject->logicGatesA = apThis->logicGatesA;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ad2bacf6
@@ -6053,8 +6061,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_gridReferencesA;
-	void* _Callee__Object_wiresA;
+	void* gridReferencesA;
+	void* wiresA;
 
 	FuncImpl* std_Func_impl_Copy_lambda_c29ad068(FuncImpl* dest);
 };
@@ -6072,8 +6080,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_c29ad068;
-	_Where->_Callee__Object_gridReferencesA = this->_Callee__Object_gridReferencesA;
-	_Where->_Callee__Object_wiresA = this->_Callee__Object_wiresA;
+	_Where->gridReferencesA = this->gridReferencesA;
+	_Where->wiresA = this->wiresA;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c29ad068
@@ -6785,8 +6793,8 @@ struct GridAdjacencyMapNode {
 
 struct FuncImplLambda {
     uint8_t pad0[8];
-    GridAdjacencyMapNode* _Callee__Object_arNode;
-    PowerUtils::PowerGrid** _Callee__Object___this;
+    GridAdjacencyMapNode* arNode;
+    PowerUtils::PowerGrid** pThis;
 };
 
 void PowerUtils_PowerGrid_AddEdgeToNode(PowerUtils::PowerGrid* grid, uint32_t a, uint32_t b, uint32_t c);
@@ -6794,11 +6802,11 @@ void PowerUtils_PowerGrid_AddEdgeToNode(PowerUtils::PowerGrid* grid, uint32_t a,
 // src: PC_PDB_2019 0x14024f630
 BSContainer::ForEachResult FuncImplLambda_Do_call(FuncImplLambda* obj, const PowerUtils::GridConnection& _V0)
 {
-    GridAdjacencyMapNode* callable = obj->_Callee__Object_arNode;
+    GridAdjacencyMapNode* callable = obj->arNode;
     uint32_t node = callable->uiFormID;
     uint32_t connector = _V0.uiConnector;
     uint32_t connection = _V0.uiConnection;
-    PowerUtils::PowerGrid* grid = *obj->_Callee__Object___this;
+    PowerUtils::PowerGrid* grid = *obj->pThis;
     if (node != connection)
     {
         PowerUtils_PowerGrid_AddEdgeToNode(grid, node, connection, connector);
@@ -6864,6 +6872,12 @@ void std_Func_impl_Do_call_lambda_c29ad068(Object* apArg1)
 
 // @f4 0x14024f6d0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_e0e04721 {
+struct ActorValue
+{
+    char pad0[0x408];
+    void* pLOGIC_OPERATION; // +0x408
+};
+
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -6875,7 +6889,7 @@ extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, layout::Pow
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
         float result = reinterpret_cast<float(*)(void*, void*)>(vtable[1])(
             reinterpret_cast<uint8_t*>(obj) + 0x58,
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x408));
+            ((ActorValue*)mgr)->pLOGIC_OPERATION);
         if (static_cast<int32_t>(result) != 0) {
             void* mgr2 = BSTSingletonImplicit_ActorValue_QInstance();
             uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
@@ -7208,8 +7222,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_arGenerator;
-	void* _Callee__Object_capacity;
+	void* arGenerator;
+	void* capacity;
 
 	FuncImpl* std_Func_impl_Move_lambda_054c0f92(FuncImpl* dest);
 };
@@ -7227,8 +7241,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_054c0f92;
-	_Where->_Callee__Object_arGenerator = this->_Callee__Object_arGenerator;
-	_Where->_Callee__Object_capacity = this->_Callee__Object_capacity;
+	_Where->arGenerator = this->arGenerator;
+	_Where->capacity = this->capacity;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_054c0f92
@@ -7249,8 +7263,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_arNode;
-	void* _Callee__Object_arOutArray;
+	void* arNode;
+	void* arOutArray;
 
 	FuncImpl* std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* dest);
 };
@@ -7268,8 +7282,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0fbe6c20;
-	_Where->_Callee__Object_arNode = this->_Callee__Object_arNode;
-	_Where->_Callee__Object_arOutArray = this->_Callee__Object_arOutArray;
+	_Where->arNode = this->arNode;
+	_Where->arOutArray = this->arOutArray;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0fbe6c20
@@ -7287,9 +7301,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 arRefr;
+	unsigned __int64 pThis;
+	unsigned __int64 presult;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_1e2e2f32[];
@@ -7306,9 +7320,9 @@ Object* std_Func_impl_Move_lambda_1e2e2f32(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_1e2e2f32;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->arRefr = apThis->arRefr;
+	pObject->pThis = apThis->pThis;
+	pObject->presult = apThis->presult;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_1e2e2f32
@@ -7356,9 +7370,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 bvalid;
+	unsigned __int64 pThis;
+	unsigned __int64 arNode;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_929d9fe2[];
@@ -7375,9 +7389,9 @@ Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_929d9fe2;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->bvalid = apThis->bvalid;
+	pObject->pThis = apThis->pThis;
+	pObject->arNode = apThis->arNode;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_929d9fe2
@@ -7428,8 +7442,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_arNode;
-	void* _Callee__Object___this;
+	void* arNode;
+	void* pThis;
 
 	FuncImpl* std_Func_impl_Move_lambda_99b9e662(FuncImpl* dest);
 };
@@ -7447,8 +7461,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_99b9e662;
-	_Where->_Callee__Object_arNode = this->_Callee__Object_arNode;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->arNode = this->arNode;
+	_Where->pThis = this->pThis;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_99b9e662
@@ -7496,10 +7510,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 interruptsPowerFn;
+	unsigned __int64 nodeQueue;
+	unsigned __int64 processedNodeSet;
+	unsigned __int64 logicGatesA;
 	char pad28[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_ad2bacf6[];
@@ -7516,10 +7530,10 @@ Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_ad2bacf6;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
-	pObject->u20 = apThis->u20;
+	pObject->interruptsPowerFn = apThis->interruptsPowerFn;
+	pObject->nodeQueue = apThis->nodeQueue;
+	pObject->processedNodeSet = apThis->processedNodeSet;
+	pObject->logicGatesA = apThis->logicGatesA;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ad2bacf6
@@ -7534,8 +7548,8 @@ struct GridAdjacencyMap;
 struct GridVisitor
 {
     const GridVisitorOperations* operations;
-    GridVisitorContext* _Callee__Object_gridReferencesA;
-    GridAdjacencyMap* _Callee__Object_wiresA;
+    GridVisitorContext* gridReferencesA;
+    GridAdjacencyMap* wiresA;
     std::allocator<GridVisitor> _Myal;
 };
 
@@ -7560,8 +7574,8 @@ GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridV
     }
 
     _Where->operations = &std_Func_impl_vftable_lambda_c29ad068;
-    _Where->_Callee__Object_gridReferencesA = source->_Callee__Object_gridReferencesA;
-    _Where->_Callee__Object_wiresA = source->_Callee__Object_wiresA;
+    _Where->gridReferencesA = source->gridReferencesA;
+    _Where->wiresA = source->wiresA;
     return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c29ad068
@@ -9849,9 +9863,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_arRefr;  // 08
-    uint64_t _Callee__Object___this;  // 10
-    uint64_t _Callee__Object_presult;  // 18
+    uint64_t arRefr;  // 08
+    uint64_t pThis;  // 10
+    uint64_t presult;  // 18
     uint64_t unk20;  // 20
 };
 
@@ -9937,9 +9951,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_bvalid;  // 08
-    uint64_t _Callee__Object___this;  // 10
-    uint64_t _Callee__Object_arNode;  // 18
+    uint64_t bvalid;  // 08
+    uint64_t pThis;  // 10
+    uint64_t arNode;  // 18
     uint64_t unk20;  // 20
 };
 
@@ -10109,10 +10123,10 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_interruptsPowerFn;  // 08
-    uint64_t _Callee__Object_nodeQueue;  // 10
-    uint64_t _Callee__Object_processedNodeSet;  // 18
-    uint64_t _Callee__Object_logicGatesA;  // 20
+    uint64_t interruptsPowerFn;  // 08
+    uint64_t nodeQueue;  // 10
+    uint64_t processedNodeSet;  // 18
+    uint64_t logicGatesA;  // 20
     uint64_t unk28;  // 28
 };
 
@@ -11592,8 +11606,8 @@ void hknpConvexPolytopeShape::init(int numVertices, int numFaces, int numIndices
 namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack {
 struct hkAabb
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_min;
+    __m128 m_max;
 };
 }   // namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack
 template void hkArray<ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack::hkAabb, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack::hkAabb&);

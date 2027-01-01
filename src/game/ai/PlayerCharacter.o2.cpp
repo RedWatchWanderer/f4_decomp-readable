@@ -977,22 +977,17 @@ void BSTScatterTableBase::KillTable(VatsEffectVisitor& aFunctor, bool abFreeMemo
     BSTScatterTableEntry* pentry = this->pTable;
     if (pentry != 0)
     {
-        unsigned int uisize = this->uiSize;
-        if (uisize != 0)
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
-                {
-                    aFunctor(BSPointerHandle(pentry->Key), pentry->Value);
-                    pentry->pNext = 0;
-                    VatsEffectTarget* pTarget = pentry->Value.pPtr;
-                    if (pTarget != 0)
-                        ReleaseTarget(pTarget);
-                }
-                ++pentry;
-            } while (uisize != 0);
+                aFunctor(BSPointerHandle(pentry->Key), pentry->Value);
+                pentry->pNext = 0;
+                VatsEffectTarget* pTarget = pentry->Value.pPtr;
+                if (pTarget != 0)
+                    ReleaseTarget(pTarget);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1995,9 +1990,9 @@ extern "C" void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }
@@ -4019,8 +4014,7 @@ void BSTScatterTableBase_dtor_QuestTargetArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_QuestTargetArray(entry, &entry->owner);
                 entry->data = 0;
@@ -4123,8 +4117,7 @@ void BSTScatterTableBase_dtor_FriendshipFactionsStruct(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct(entry, &entry->owner);
                 entry->data = 0;
@@ -4176,8 +4169,7 @@ void BSTScatterTableBase_dtor_StolenItemValueStruct(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct(entry, &entry->owner);
                 entry->data = 0;

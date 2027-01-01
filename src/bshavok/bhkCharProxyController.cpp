@@ -1776,12 +1776,12 @@ unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis
 	Type1_470* pcp = apThis->p470;
 	if (pcp)
 	{
-	unsigned char bshapeChange = apShape != pcp->u20;
+	bool bshapeChange = apShape != pcp->u20;
 	if ((bshapeChange))
 	{
 	hknpCharacterProxy_setShape(pcp);
 	}
-	return (unsigned char)bshapeChange;
+	return bshapeChange;
 	}
 	return 0;
 }
@@ -1796,14 +1796,14 @@ typedef uint64_t (*MemberCallback_5d)(uint64_t, uint64_t);
 uint64_t hknpBSCharacterProxy_clearOverlappingTriggers(uint64_t);
 typedef uint64_t (*MemberCallback_49)(uint64_t);
 
-uint64_t bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
+void bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
 {
     bhkCharacterController_GetShape();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x470);
     const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value261 + 0x200))(self);
     if (callResult391 == apNewWorld) {
-        return callResult391;
+        return;
     } else {
         if (!(callResult391 == 0)) {
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x470);
@@ -1816,8 +1816,8 @@ uint64_t bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
             (*reinterpret_cast<const MemberCallback_5d*>(value841 + 0x170))(self, apNewWorld);
         }
         *reinterpret_cast<uint32_t*>(value291 + 0x18) = 0;
-        const uint64_t callResult1131 = bhkCharacterProxy_SyncCharCollectorBodyId(self + 0x460);
-        return callResult1131;
+        bhkCharacterProxy_SyncCharCollectorBodyId(self + 0x460);
+        return;
     }
 }
 }   // namespace ns_bhkCharProxyController_SetWorldImpl
@@ -3469,10 +3469,10 @@ struct Object
 
 struct HandleBumpedCharacterCmd
 {
-    __m128 m0;
-    __m128 m10;
-    void* m20;
-    void* m28;
+    __m128 ContactPoint_m_position;
+    __m128 ContactPoint_m_separatingNormal;
+    void* pMyController;
+    void* pOtherController;
 };
 
 struct Object3
@@ -3506,10 +3506,10 @@ uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValu
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;
-            sub->m0 = apArg1->m0;
-            sub->m10 = apArg1->m10;
-            sub->m20 = apArg1->m20;
-            sub->m28 = apArg1->m28;
+            sub->m0 = apArg1->ContactPoint_m_position;
+            sub->m10 = apArg1->ContactPoint_m_separatingNormal;
+            sub->m20 = apArg1->pMyController;
+            sub->m28 = apArg1->pOtherController;
         }
     }
     return iindex;
@@ -5408,10 +5408,10 @@ void atexit_ProxyControllerA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ProxyControllerA()
+void init_ProxyControllerA()
 {
     BSTArrayBase_ctor(&ProxyControllerA_iSize);
-    return atexit_atonexit(atexit_ProxyControllerA);
+    atexit_atonexit(atexit_ProxyControllerA);
 }
 }   // namespace ns_init_ProxyControllerA
 

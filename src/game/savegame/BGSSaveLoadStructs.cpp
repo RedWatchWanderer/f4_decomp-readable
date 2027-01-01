@@ -59,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x140cff3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -817,8 +818,7 @@ void BGSSaveLoadStatsMap::WriteFile(const char* apString)
     if (stream == NULL)
         return;
     size_t length = strlen(apString);
-    uint64_t written = stream->DoWrite(apString, (uint32_t)length);
-    stream->m_uiAbsoluteCurrentPos += written;
+    reinterpret_cast<NiBinaryStream*>(stream)->Write(apString, (uint32_t)length);
 }
 }   // namespace ns_BGSSaveLoadStatsMap_WriteFile
 
@@ -1500,16 +1500,12 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_BGSFormChanges_BSTScatterTable
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = static_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(self->pTable);
     uint32_t result = 0;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    pentry->pNext = nullptr;
-                }
-                pentry = reinterpret_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
-            } while (uisize != 0);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                pentry->pNext = nullptr;
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -1795,7 +1791,7 @@ InitObject* BSTHashMapBase_ctor_BGSFormChanges(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1870,7 +1866,7 @@ InitObject* BSTScrapHashMap_unsigned_int_BGSFormChanges_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1958,7 +1954,7 @@ InitObject* BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_ctor(InitObject* self
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2088,7 +2084,7 @@ void BSSimpleList_MiscSaveStat_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_MiscSaveStat_dtor
 
@@ -2126,16 +2122,12 @@ void BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator(BSTSc
 {
     Object* entry = owner->pTable;
     if (entry != 0) {
-        uint32_t remaining = owner->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(entry, &entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(entry, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(owner->pThreadScrapHeap, owner->pTable);
         owner->uiSize = 0;
@@ -4011,7 +4003,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4020,7 +4012,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs
 
@@ -4129,10 +4121,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadStructs {
 extern float fHk2BSScaleSC_BGSSaveLoadStructs;
 extern float fBS2HkScaleSC_BGSSaveLoadStructs;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadStructs()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadStructs()
 {
     fBS2HkScaleSC_BGSSaveLoadStructs = 1.0f / fHk2BSScaleSC_BGSSaveLoadStructs;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadStructs;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadStructs
 

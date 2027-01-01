@@ -250,6 +250,18 @@ ComplexFill::ComplexFill(ComplexFill const& o)
 // @f4 0x142318bc0  Scaleform/gfx/GFx_ShapeSwf.cpp:1361
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf {
 // src: PC_PDB_2019 0x142318bc0 (declaration types; members are read and written at byte offsets)
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ConstShapeWithStyles
+        {
+            char pad0[0x18];
+            uint8_t Flags; // +0x18
+        };
+    }
+}
+
 
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t Scaleform_GFx_ShapeDataBase_vftable[];
@@ -271,7 +283,7 @@ uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uin
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(o + 0x10);
     t0 = *(uint8_t*)(o + 0x18);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    *(uint8_t*)(self + 0x18) = (uint8_t)t0;
+    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = (uint8_t)t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
     ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -1646,6 +1658,18 @@ void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
 
 // @f4 0x14231a9a0  Scaleform/gfx/GFx_ShapeSwf.cpp:1397
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ConstShapeWithStyles
+        {
+            char pad0[0x20];
+            uint64_t Styles; // +0x20
+        };
+    }
+}
+
 namespace Scaleform {
 namespace Render {
 struct StrokeStyleType {
@@ -1667,7 +1691,7 @@ Scaleform::Render::StrokeStyleType& Scaleform_GFx_ConstShapeWithStyles_GetStroke
   uint32_t count = *(const uint32_t*)((const char*)self + 0x28);
   return p = *(Scaleform::Render::StrokeStyleType*)((uint64_t)(idx - 1) * 0x28 +
                                                          (uint64_t)count * 0x10 +
-                                                         *(const uint64_t*)((const char*)self + 0x20));
+                                                         ((Scaleform::GFx::ConstShapeWithStyles*)self)->Styles);
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle
 
@@ -3996,13 +4020,11 @@ void Scaleform_ArrayBase_Resize_FillStyleType(Scaleform_ArrayBase* object, uint6
     if (newSize > oldCount)
     {
         FillStyleType* element = object->Data_Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
         {
             if (element)
                 element->unknown008 = 0;
             ++element;
-            --remaining;
         }
     }
 }
@@ -4032,8 +4054,7 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_259(Scaleform_ArrayBase* array, 
     if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->Data_Data + oldCount;
-    uint64_t remaining = newSize - oldCount;
-    while (remaining != 0)
+    for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
     {
         if (element)
         {
@@ -4041,7 +4062,6 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_259(Scaleform_ArrayBase* array, 
             element->pDashes = 0;
         }
         ++element;
-        --remaining;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259

@@ -534,7 +534,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
 extern unsigned char std_Func_impl_vftable_lambda_fc0b1edd[];
 
-uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
+void NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
 {
     struct LocalRecord1 {
         uint64_t value0;
@@ -544,8 +544,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
     LocalRecord1 localRecord1;
     localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_lambda_fc0b1edd);
     localRecord1.value18 = reinterpret_cast<uintptr_t>(&localRecord1);
-    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
-    return callResult311;
+    NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
 
@@ -2600,8 +2599,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_batch;
-	void* _Callee__Object___this;
+	void* batch;
+	void* pThis;
 
 	FuncImpl* std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* dest);
 };
@@ -2619,8 +2618,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
-	_Where->_Callee__Object_batch = this->_Callee__Object_batch;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->batch = this->batch;
+	_Where->pThis = this->pThis;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0f372fe2
@@ -2677,8 +2676,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object___this;
-	void* _Callee__Object_isVisible;
+	void* pThis;
+	void* isVisible;
 
 	FuncImpl* std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* dest);
 };
@@ -2696,8 +2695,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
-	_Where->_Callee__Object_isVisible = this->_Callee__Object_isVisible;
+	_Where->pThis = this->pThis;
+	_Where->isVisible = this->isVisible;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2f6d6b02
@@ -2715,9 +2714,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pThis;
+	unsigned __int64 auiRenderMode;
+	unsigned __int64 apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_8e243b3f[];
@@ -2734,9 +2733,9 @@ Object* std_Func_impl_Copy_lambda_8e243b3f(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->pThis = apThis->pThis;
+	pObject->auiRenderMode = apThis->auiRenderMode;
+	pObject->apAccumulator = apThis->apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_8e243b3f
@@ -2784,9 +2783,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pThis;
+	unsigned __int64 auiRenderMode;
+	unsigned __int64 apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
@@ -2803,9 +2802,9 @@ Object* std_Func_impl_Copy_lambda_cc5f5a55(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->pThis = apThis->pThis;
+	pObject->auiRenderMode = apThis->auiRenderMode;
+	pObject->apAccumulator = apThis->apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_cc5f5a55
@@ -3362,14 +3361,14 @@ inline void* GetGeometry(PassOwner* owner) {
 // The captures of the callback: the owner, the technique and the material.
 struct PassCallback {
     void* vtable;
-    PassOwner* _Callee__Object___this;
-    uint32_t* _Callee__Object_auiRenderMode;
-    void** _Callee__Object_apAccumulator;
+    PassOwner* pThis;
+    uint32_t* auiRenderMode;
+    void** apAccumulator;
 };
 
 // Runs the callback: asks the owner's renderer for the passes of its geometry.
 RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) {
-    return GetSource(callback->_Callee__Object___this)->GetPasses(GetGeometry(callback->_Callee__Object___this), *callback->_Callee__Object_auiRenderMode, *callback->_Callee__Object_apAccumulator);
+    return GetSource(callback->pThis)->GetPasses(GetGeometry(callback->pThis), *callback->auiRenderMode, *callback->apAccumulator);
 }
 
 // @f4 0x142839640  VC/functional:239
@@ -3704,8 +3703,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object_batch;
-	void* _Callee__Object___this;
+	void* batch;
+	void* pThis;
 
 	FuncImpl* std_Func_impl_Move_lambda_0f372fe2(FuncImpl* dest);
 };
@@ -3723,8 +3722,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0f372fe2(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
-	_Where->_Callee__Object_batch = this->_Callee__Object_batch;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->batch = this->batch;
+	_Where->pThis = this->pThis;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0f372fe2
@@ -3782,8 +3781,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* _Callee__Object___this;
-	void* _Callee__Object_isVisible;
+	void* pThis;
+	void* isVisible;
 
 	FuncImpl* std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* dest);
 };
@@ -3801,8 +3800,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
-	_Where->_Callee__Object___this = this->_Callee__Object___this;
-	_Where->_Callee__Object_isVisible = this->_Callee__Object_isVisible;
+	_Where->pThis = this->pThis;
+	_Where->isVisible = this->isVisible;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2f6d6b02
@@ -3820,9 +3819,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pThis;
+	unsigned __int64 auiRenderMode;
+	unsigned __int64 apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_8e243b3f[];
@@ -3839,9 +3838,9 @@ Object* std_Func_impl_Move_lambda_8e243b3f(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->pThis = apThis->pThis;
+	pObject->auiRenderMode = apThis->auiRenderMode;
+	pObject->apAccumulator = apThis->apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_8e243b3f
@@ -3889,9 +3888,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pThis;
+	unsigned __int64 auiRenderMode;
+	unsigned __int64 apAccumulator;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
@@ -3908,9 +3907,9 @@ Object* std_Func_impl_Move_lambda_cc5f5a55(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->pThis = apThis->pThis;
+	pObject->auiRenderMode = apThis->auiRenderMode;
+	pObject->apAccumulator = apThis->apAccumulator;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_cc5f5a55
@@ -4236,8 +4235,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_batch;  // 08
-    uint64_t _Callee__Object___this;  // 10
+    uint64_t batch;  // 08
+    uint64_t pThis;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -4310,8 +4309,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object___this;  // 08
-    uint64_t _Callee__Object_isVisible;  // 10
+    uint64_t pThis;  // 08
+    uint64_t isVisible;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -4353,9 +4352,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object___this;  // 08
-    uint64_t _Callee__Object_auiRenderMode;  // 10
-    uint64_t _Callee__Object_apAccumulator;  // 18
+    uint64_t pThis;  // 08
+    uint64_t auiRenderMode;  // 10
+    uint64_t apAccumulator;  // 18
     uint64_t unk20;  // 20
 };
 
@@ -4437,9 +4436,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object___this;  // 08
-    uint64_t _Callee__Object_auiRenderMode;  // 10
-    uint64_t _Callee__Object_apAccumulator;  // 18
+    uint64_t pThis;  // 08
+    uint64_t auiRenderMode;  // 10
+    uint64_t apAccumulator;  // 18
     uint64_t unk20;  // 20
 };
 

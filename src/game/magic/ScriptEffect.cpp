@@ -345,9 +345,9 @@ struct ScriptEffect {
 extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(self);
-    uint8_t bhasLocals = 0;
+    bool bhasLocals = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocals, 1, 1);
-    if (bhasLocals != 0) {
+    if (bhasLocals) {
         if (self->pEffectLocals == nullptr) {
             self->pEffectLocals = Script_CloneLocals(self->pScript);
         }
@@ -957,7 +957,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Scr
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -966,7 +966,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Script
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect
 
@@ -1050,10 +1050,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ScriptEffect {
 extern float fHk2BSScaleSC_ScriptEffect;
 extern float fBS2HkScaleSC_ScriptEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ScriptEffect()
+void init_bhkConvert_fBS2HkScaleSC_ScriptEffect()
 {
     fBS2HkScaleSC_ScriptEffect = 1.0f / fHk2BSScaleSC_ScriptEffect;
-    return 1.0f / fHk2BSScaleSC_ScriptEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ScriptEffect
 

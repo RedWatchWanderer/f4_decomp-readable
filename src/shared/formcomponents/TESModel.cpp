@@ -245,13 +245,12 @@ void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* apCopyFC)
 // @f4 0x14015ffd0  shared/formcomponents/TESModel.cpp:345
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
-uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
+void TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 {
     uint8_t outputValue1;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 1);
     const uint8_t value2 = outputValue1;
     *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    return static_cast<uint32_t>(value2);
 }
 
 // @f4 0x140160010  shared/formcomponents/TESModel.cpp:122
@@ -1250,8 +1249,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESMo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel
 
@@ -1260,8 +1259,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESMod
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel
 
@@ -1269,8 +1268,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel(void
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel);
 }
 
 // @f4 0x1429ac8a0  bsanimation/BSSubGraphDataTypes.h:71

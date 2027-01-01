@@ -2304,16 +2304,12 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTSetKeyValuePolicy(EntryTable* t
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -3112,16 +3108,12 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy(BSTScatterTableBas
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4218,7 +4210,7 @@ namespace ns_BSTArray_DestructItems_MultiCellVisibilityData {
 struct NiRefObject  // src: PDB 1.10.155
 {
     virtual void firstVirtual();
-    virtual void ReleaseRef();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;  // src: PDB 1.10.155
 };
 
@@ -4233,7 +4225,7 @@ void BSTArray_DestructItems_MultiCellVisibilityData(BSTArrayHeapAllocator* pArra
         {
             NiRefObject* pObject = *pUpdate;
             if (pObject != nullptr && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-                pObject->ReleaseRef();
+                pObject->DeleteThis();
             pUpdate += 2;
         } while (--remaining != 0);
     }
@@ -4546,21 +4538,17 @@ struct BackgroundQuery {
 extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(BackgroundQuery* self, void* arObjects)
 {
     uint32_t* bitVector = self->pBitMask;
-    int objectIndex = 0;
-    if (self->ObjectCount > 0) {
-        do {
-            int64_t word = (int64_t)objectIndex >> 5;
-            uint32_t mask = 1U << (objectIndex & 0x1f);
-            if (bitVector[word] & mask) {
-                int n = Umbra_IndexList_getSize(arObjects);
-                Umbra_IndexList_setSize(arObjects, n + 1);
-                int m = Umbra_IndexList_getSize(arObjects);
-                int64_t off = (int64_t)m * 4 - 4;
-                uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
-                *reinterpret_cast<int*>(arr + off) = objectIndex;
-            }
-            ++objectIndex;
-        } while (objectIndex < self->ObjectCount);
+    for (int objectIndex = 0; objectIndex < self->ObjectCount; ++objectIndex) {
+        int64_t word = (int64_t)objectIndex >> 5;
+        uint32_t mask = 1U << (objectIndex & 0x1f);
+        if (bitVector[word] & mask) {
+            int n = Umbra_IndexList_getSize(arObjects);
+            Umbra_IndexList_setSize(arObjects, n + 1);
+            int m = Umbra_IndexList_getSize(arObjects);
+            int64_t off = (int64_t)m * 4 - 4;
+            uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
+            *reinterpret_cast<int*>(arr + off) = objectIndex;
+        }
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_PopulateObjects
@@ -4581,7 +4569,7 @@ void Umbra_Visibility_setOutputBuffer(void* state, void* value);
 void Umbra_Visibility_setOutputObjectMask(void* state, void* value);
 int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* block, float a, float b, void* c, uint32_t d, int e, int f);
 
-int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
+void BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
 {
     uint8_t visibility[0x80];
     if (BSPrecomputedVisibility_DoorStateData_pDoors) {
@@ -4594,7 +4582,6 @@ int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
     float a = BSPrecomputedVisibility_bUseCameraZShift ? BSPrecomputedVisibility_fPreVisCameraZShift_uValue_str : BSPrecomputedVisibility_fUncertaintyDistance;
     int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
     *(int*)(self + 0x19210) = result;
-    return result;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query
 

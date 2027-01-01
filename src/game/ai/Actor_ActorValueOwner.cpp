@@ -884,7 +884,7 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 // @f4 0x140df7020  game/ai/Actor_ActorValueOwner.cpp:273
 uint64_t Actor_AlterActorValue_SetBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
+void Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -895,14 +895,13 @@ uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
     localState1.value3 = afValue;
     localState1.value2 = arInfo;
     localState1.value1 = (self + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
-    return callResult1;
+    Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
 }
 
 // @f4 0x140df7050  game/ai/Actor_ActorValueOwner.cpp:313
 uint64_t Actor_AlterActorValue_ModBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
+void Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -913,8 +912,7 @@ uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
     localState1.value3 = afDelta;
     localState1.value2 = arInfo;
     localState1.value1 = (self + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
-    return callResult1;
+    Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
 }
 
 // @f4 0x140df7110  game/ai/Actor_ActorValueOwner.cpp:492
@@ -1517,7 +1515,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *v4 = (MagicItem *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
+            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
             if (v4 != (MagicItem *)0x0) {
                 v4->busy = v4->busy + 1;
                 uint8_t **it = v4->begin();
@@ -1582,13 +1580,13 @@ struct Result0;
 struct Object
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 struct Result0
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pHEALTH;
 };
 
 Result0* BSTSingletonImplicit_ActorValue_QInstance();
@@ -1596,12 +1594,12 @@ void AIProcess_SetRegenDelay(unsigned __int64, unsigned __int64, float);
 
 void Actor_CombatHealthRegenMultModifiedCallback(Object* apActor, void*, void*, float afDelta)
 {
-	if (apActor->u300)
+	if (apActor->pCurrentProcess)
 	{
 	if (afDelta > 0.0f)
 	{
 	Result0* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	AIProcess_SetRegenDelay(apActor->u300, instance->ud8, 0.0f);
+	AIProcess_SetRegenDelay(apActor->pCurrentProcess, instance->pHEALTH, 0.0f);
 	}
 	}
 }
@@ -3185,25 +3183,20 @@ SetMovementState:
         ++ppKeyword;
     }
 
-    if (uiprevNumInjured < 2)
+    if (uiprevNumInjured < 2 && uicurrentNumInjured == 2)
     {
-        if (uicurrentNumInjured == 2)
+        if (apActor != TESObjectREFR_pPlayerRefr
+            && !Actor_IsKnockedOut(apActor)
+            && apActor->State.nLifeState != 7)
         {
-            if (apActor != TESObjectREFR_pPlayerRefr
-                && !Actor_IsKnockedOut(apActor)
-                && apActor->State.nLifeState != 7)
-            {
-                Actor_ClearPath(apActor);
-                apActor->State.uFlags &= 0xFEFFFFFF;
-                apActor->State.uFlags |= 0xE00000;
-            }
-            IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                          (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
-            goto UpdateAnimations;
+            Actor_ClearPath(apActor);
+            apActor->State.uFlags &= 0xFEFFFFFF;
+            apActor->State.uFlags |= 0xE00000;
         }
+        IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
+                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
     }
-
-    if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
+    else if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
@@ -3228,8 +3221,6 @@ SetMovementState:
         BSFixedString_dtor(&action.AnimEvent);
         ActionInput_dtor(&action);
     }
-
-UpdateAnimations:
     Actor_HandleDefaultAnimationsSwitch(apActor);
     Actor_HandleItemEquip(apActor, false);
     Actor_ForceUpdateCachedMovementType(apActor);
@@ -4893,8 +4884,7 @@ struct Actor {
 extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(Actor* self)
 {
     void** slot = self->slots;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* rbx = *slot;
         if (rbx != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x28);
@@ -4911,8 +4901,7 @@ extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(A
             }
         }
         ++slot;
-        --count;
-    } while (count != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor
 
@@ -5826,7 +5815,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5835,7 +5824,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner
 
@@ -5956,10 +5945,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner {
 extern float fHk2BSScaleSC_Actor_ActorValueOwner;
 extern float fBS2HkScaleSC_Actor_ActorValueOwner;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner()
+void init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner()
 {
     fBS2HkScaleSC_Actor_ActorValueOwner = 1.0f / fHk2BSScaleSC_Actor_ActorValueOwner;
-    return 1.0f / fHk2BSScaleSC_Actor_ActorValueOwner;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner
 

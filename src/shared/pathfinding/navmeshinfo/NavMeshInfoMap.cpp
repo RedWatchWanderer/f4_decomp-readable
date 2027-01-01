@@ -1761,8 +1761,7 @@ void BSTScatterTableBase_dtor_NavMeshInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NavMeshInfo(entry, &entry->owner);
                 entry->data = 0;
@@ -1814,8 +1813,7 @@ void BSTScatterTableBase_dtor_uint64_BSNavmeshInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo(entry, &entry->owner);
                 entry->data = 0;

@@ -543,7 +543,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QTogglePOV_local_static_guard;
@@ -571,7 +571,7 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
         {
             Object3* result5 = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
             Object2* result6 = apEvent->QUserEvent();
-            if (result6->m0 != result5->m0)
+            if (result6->m0 != result5->pData)
             {
                 return false;
             }
@@ -1541,7 +1541,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fir
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1550,7 +1550,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstP
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState
 
@@ -1694,10 +1694,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_FirstPersonState {
 extern float fHk2BSScaleSC_FirstPersonState;
 extern float fBS2HkScaleSC_FirstPersonState;
 
-float init_bhkConvert_fBS2HkScaleSC_FirstPersonState()
+void init_bhkConvert_fBS2HkScaleSC_FirstPersonState()
 {
     fBS2HkScaleSC_FirstPersonState = 1.0f / fHk2BSScaleSC_FirstPersonState;
-    return 1.0f / fHk2BSScaleSC_FirstPersonState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FirstPersonState
 

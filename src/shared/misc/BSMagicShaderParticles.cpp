@@ -2179,10 +2179,10 @@ void atexit_MSParticleRootName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Magic Shader Particles" string and schedules its release.  src: STRING "Magic Shader Particles"
-int init_MSParticleRootName()
+void init_MSParticleRootName()
 {
     BSFixedString_ctor_char(&MSParticleRootName, "Magic Shader Particles");
-    return atexit_atonexit(atexit_MSParticleRootName);
+    atexit_atonexit(atexit_MSParticleRootName);
 }
 }   // namespace ns_init_MSParticleRootName
 

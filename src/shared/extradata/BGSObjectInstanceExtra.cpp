@@ -4730,9 +4730,9 @@ struct TableEntry {
 
 struct Accum {
     int* total;         // 0x00
-    void* unk08;        // 0x08
-    void* unk10;        // 0x10
-    uint8_t* unk18;     // 0x18
+    void* arQueuedModel;        // 0x08
+    void* arArgs;        // 0x10
+    uint8_t* abForPlayer;     // 0x18
 };
 
 struct FormRecord {
@@ -4798,7 +4798,7 @@ scan:
         if (record != 0 && record->cFormType == 0x90)
         {
             Accum* acc = *context;
-            *acc->total += BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(record, acc->unk08, acc->unk10, *acc->unk18);
+            *acc->total += BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(record, acc->arQueuedModel, acc->arArgs, *acc->abForPlayer);
         }
     }
 }
@@ -5672,9 +5672,9 @@ struct TableEntry {
 
 struct Accum {
     int* total;         // 0x00
-    void* unk08;        // 0x08
-    void* unk10;        // 0x10
-    uint8_t* unk18;     // 0x18
+    void* arQueue;        // 0x08
+    void* arArgs;        // 0x10
+    uint8_t* aForPlayer;     // 0x18
 };
 
 struct FormRecord {
@@ -5740,7 +5740,7 @@ scan:
         if (record != 0 && record->cFormType == 0x90)
         {
             Accum* acc = *context;
-            *acc->total += BGSMod_Attachment_Mod_Queue_BGSMod_Object(record, acc->unk08, acc->unk10, *acc->unk18);
+            *acc->total += BGSMod_Attachment_Mod_Queue_BGSMod_Object(record, acc->arQueue, acc->arArgs, *acc->aForPlayer);
         }
     }
 }
@@ -5912,7 +5912,7 @@ struct FormRecord {
 
 struct Context {
     int* total;
-    void* unk08;
+    void* loadData;
 };
 
 struct TableOwner {
@@ -5976,7 +5976,7 @@ processEntries:
         Context* state = *context;
         uint8_t textIndex = entry->unk04;
         void* text = 0;
-        void* value = state->unk08;
+        void* value = state->loadData;
         if (textIndex != 0)
         {
             char buffer[8];
@@ -6197,16 +6197,12 @@ void BSTScatterTableBase_KillTable_BGSKeyword_BGSAttachParentArray(BSTScatterTab
 {
     BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -6868,14 +6864,14 @@ namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_uint {
 void BSTDataBuffer_1_BSDataBufferHeapAllocator_AllocateBuffer();
 
 struct Obj {
-    uint64_t f0;
-    uint32_t f8;
+    char* pBuffer;
+    uint32_t uiSize;
 };
 
 Obj* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_uint(Obj* self)
 {
-    self->f0 = 0;
-    self->f8 = 0;
+    self->pBuffer = 0;
+    self->uiSize = 0;
     BSTDataBuffer_1_BSDataBufferHeapAllocator_AllocateBuffer();
     return self;
 }
@@ -6933,7 +6929,7 @@ InitObject* BSTHashMapBase_ctor_BGSAttachParentArray(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BGSKeyword_BGSAttachParentArray;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7487,16 +7483,12 @@ void BSTScatterTableBase_dtor_BGSKeyword_BGSAttachParentArray(BSTScatterTableBas
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;

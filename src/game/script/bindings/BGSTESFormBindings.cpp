@@ -833,27 +833,23 @@ struct List {
     uint32_t* unk00;
     uint32_t unk08;
     uint8_t unk0c[4];
-    uint32_t unk10;
+    uint32_t iSize;
 };
 
 extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, lambda_29ca3d0a* arFunc)
 {
-    uint32_t i = 0;
-    if (self->ArrayOfForms_iSize > 0) {
-        do {
-            void** arr = self->ArrayOfForms_pBuffer;
-            Sub* pform = static_cast<Sub*>(arr[i]);
-            if (pform != nullptr && pform->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
-                if (r != nullptr) {
-                    *static_cast<void**>(r) = pform;
-                }
+    for (uint32_t i = 0; i < self->ArrayOfForms_iSize; ++i) {
+        void** arr = self->ArrayOfForms_pBuffer;
+        Sub* pform = static_cast<Sub*>(arr[i]);
+        if (pform != nullptr && pform->unk1a == 4) {
+            void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
+            if (r != nullptr) {
+                *static_cast<void**>(r) = pform;
             }
-            ++i;
-        } while (i < self->ArrayOfForms_iSize);
+        }
     }
     List* list = static_cast<List*>(self->pScriptAddedTempFormA);
-    if (list != nullptr && list->unk10 > 0) {
+    if (list != nullptr && list->iSize > 0) {
         uint32_t j = 0;
         do {
             List* l = static_cast<List*>(self->pScriptAddedTempFormA);
@@ -867,7 +863,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             }
             ++j;
             list = static_cast<List*>(self->pScriptAddedTempFormA);
-        } while (j < list->unk10);
+        } while (j < list->iSize);
     }
 }
 }   // namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a
@@ -1317,7 +1313,7 @@ uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockP
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -1333,13 +1329,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin
@@ -2385,7 +2381,7 @@ void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -2443,7 +2439,7 @@ void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* 
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2459,13 +2455,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin

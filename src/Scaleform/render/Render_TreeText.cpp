@@ -2039,7 +2039,7 @@ void Scaleform_Render_Text_DocView_SetText_char(void* target, uint8_t* data, voi
 Result* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText* object, uint32_t flags);
 Result* Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeText* object);
 
-Result* Scaleform_Render_TreeText_SetText_String(TreeText* object, String* str)
+void Scaleform_Render_TreeText_SetText_String(TreeText* object, String* str)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)object & ~(uintptr_t)0xfff);
     uint32_t index = (uint32_t)(((char*)object - (char*)page - 0x38) / 0x38);
@@ -2054,8 +2054,7 @@ Result* Scaleform_Render_TreeText_SetText_String(TreeText* object, String* str)
     Result* result = Scaleform_Render_ContextImpl_Entry_getWritableData(object, 0x400);
     result->unkA0 |= 1;
     if (object->unk28 == 0)
-        return Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(object);
-    return result;
+        { Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(object); return; }
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetText_String
 

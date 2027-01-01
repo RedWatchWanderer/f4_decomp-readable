@@ -3900,10 +3900,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiEditorNumSearchResults()
+void init_uiEditorNumSearchResults()
 {
     reinterpret_cast<SettingInit &>(uiEditorNumSearchResults).SettingInit::SettingInit();
-    return atexit(atexit_uiEditorNumSearchResults);
+    atexit(atexit_uiEditorNumSearchResults);
 }
 }   // namespace ns_init_uiEditorNumSearchResults
 

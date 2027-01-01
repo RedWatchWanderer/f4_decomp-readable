@@ -46,7 +46,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -61,7 +61,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0* q
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -91,7 +91,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -106,7 +106,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x3f] != nullptr)
             break;
@@ -171,12 +171,12 @@ struct PointerRing8 {
 
 // Takes the next pointer, or null when the ring is empty; then moves the release cursor past emptied slots.
 void* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(PointerRing8* ring) {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     while (i != ring->uiQueueEnd) {
         if (_InterlockedCompareExchange(&ring->uiQueueStart, i + 1, i) == i) {
             void* pelement = ring->QueueA[i & 7];
             ring->QueueA[i & 7] = 0;
-            long j = ring->uiQueueFetched;
+            unsigned int j = ring->uiQueueFetched;
             while (ring->QueueA[ring->uiQueueFetched & 7] == 0) {
                 if (ring->uiQueueFetched == ring->uiQueueStart) {
                     break;
@@ -240,14 +240,14 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -281,7 +281,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -296,7 +296,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -326,7 +326,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -341,7 +341,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -371,7 +371,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -386,7 +386,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -416,7 +416,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -431,7 +431,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -492,14 +492,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -533,7 +533,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -548,7 +548,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1f] != nullptr)
             break;
@@ -578,7 +578,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0 {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -593,7 +593,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0*
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x7f] != nullptr)
             break;
@@ -988,7 +988,7 @@ namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy {
 struct NiRefObject
 {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -1005,7 +1005,7 @@ static inline void DecRef(NiRefObject* object)
     {
         long remaining = _InterlockedDecrement(&object->m_uiRefCount);
         if (remaining == 0)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -3042,7 +3042,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Def
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3051,7 +3051,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Deferr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter
 
@@ -3172,10 +3172,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DeferredDeleter {
 extern float fHk2BSScaleSC_DeferredDeleter;
 extern float fBS2HkScaleSC_DeferredDeleter;
 
-float init_bhkConvert_fBS2HkScaleSC_DeferredDeleter()
+void init_bhkConvert_fBS2HkScaleSC_DeferredDeleter()
 {
     fBS2HkScaleSC_DeferredDeleter = 1.0f / fHk2BSScaleSC_DeferredDeleter;
-    return 1.0f / fHk2BSScaleSC_DeferredDeleter;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DeferredDeleter
 

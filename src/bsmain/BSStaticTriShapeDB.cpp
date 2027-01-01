@@ -3665,7 +3665,7 @@ struct BSQueuedResourceCollection_BSStaticTriShapeDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -3684,7 +3684,7 @@ BSQueuedResourceCollection_BSStaticTriShapeDB* ConstructBSQueuedResourceCollecti
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSStaticTriShapeDB
@@ -6216,6 +6216,7 @@ struct ID
     unsigned int uiFile;
     unsigned int uiExt;
     unsigned int uiDir;
+    bool operator==(const ID& arID) const { return (QFileAndExt() == arID.QFileAndExt()) & (uiDir == arID.uiDir); }
 };
 
 // Common part of every resource entry. // src: PDB 1.10.155
@@ -6238,10 +6239,7 @@ BSResource_Entry* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(v
     if (pentry == nullptr || (void*)pentry == BSResource_REntryCache_deadbeef_BSStaticTriShapeDB)
         return nullptr;
 
-    bool sameFile = pentry->NameID.QFileAndExt() ==
-                    id->QFileAndExt();
-    bool sameDir = pentry->NameID.uiDir == id->uiDir;
-    if ((sameFile & sameDir) == 0)
+    if (!(pentry->NameID == *id))
         return nullptr;
 
     _InterlockedIncrement(&pentry->Ctrl);
@@ -6261,7 +6259,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {
@@ -6496,7 +6494,7 @@ void BSTBTreePolicy_EntryAccum::BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1(
 // @f4 0x141c89100  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -6512,13 +6510,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_CpuBuffer(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -8355,10 +8353,10 @@ uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, ui
 void* BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(void* part, void** object);
 
 // src: reasoned; BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB on the +0x240600 part with the address of a copy of the object pointer. Name unknown.
-void* BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB(char* object)
+void BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB(char* object)
 {
     void* self = object;
-    return BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(object + 0x240600, &self);
+    BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(object + 0x240600, &self);
 }
 
 // @f4 0x141c8a8c0  bsresource/BSResourceEntryDB.h:1700

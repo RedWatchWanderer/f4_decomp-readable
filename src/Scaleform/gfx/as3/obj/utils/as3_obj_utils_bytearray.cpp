@@ -9148,7 +9148,7 @@ struct MemoryHeap {
     virtual void unk58();
     virtual void Free(void* object);
     virtual void unk68();
-    virtual void* unk70(void* owner, uint64_t size, uint32_t flags);
+    virtual void* AllocAutoHeap(void* owner, uint64_t size, uint32_t flags);
 };
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9162,7 +9162,7 @@ void ByteArray::compress()
         return;
 
     uint64_t zlen = (uint32_t)(((count * 3) >> 1) + 0x20);
-    void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk70(this, zlen, 0);
+    void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->AllocAutoHeap(this, zlen, 0);
 
     compress2_2(result, &zlen, buffer, count, 9);
 
@@ -11547,9 +11547,9 @@ struct Scaleform_GFx_AS3_Traits
 struct IntervalTimer
 {
     virtual void unk00() = 0;
-    virtual void unk08(void* arg) = 0;
+    virtual void Start(void* arg) = 0;
     virtual void unk10() = 0;
-    virtual bool unk18() = 0;
+    virtual bool IsActive() = 0;
 
     void* field08;
     void* field10;
@@ -11592,7 +11592,7 @@ void Timer::start()
     void* captured = pTraits->pVM->unk2d0->unk10;
 
     if (pCoreTimer != 0) {
-        if (pCoreTimer->unk18())
+        if (pCoreTimer->IsActive())
             return;
         CurrentCount = pCoreTimer->CurrentCount;
         if (pCoreTimer != 0)
@@ -11614,7 +11614,7 @@ void Timer::start()
         Scaleform_RefCountImpl_Release(pCoreTimer);
     pCoreTimer = replacement;
     Scaleform_GFx_MovieImpl_AddIntervalTimer(captured, replacement);
-    pCoreTimer->unk08(captured);
+    pCoreTimer->Start(captured);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_start
 
@@ -13738,7 +13738,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_7_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_8_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_9_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_0_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_1_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
@@ -13750,5 +13750,4 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_7_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_8_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
-    return Scaleform_GFx_AS3_NS_flash_proxy;
 }

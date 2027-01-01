@@ -586,6 +586,12 @@ void CombatBehaviorOrbit::CombatBehaviorOrbit_LoadGame(BGSLoadFormBuffer* apLoad
 
 // @f4 0x141150c10  game/ai/combat/CombatBehaviorFlight.cpp:630
 namespace ns_CombatBehaviorGroundAttack_SaveGame {
+struct CombatBehaviorGroundAttack
+{
+    char pad0[0x8];
+    void* spDisableActionController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorGroundAttack;
 void AITimer_SaveGame(void*, void*);
@@ -594,7 +600,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorGroundAttack_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorGroundAttack*)apArg1)->spDisableActionController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorGroundAttack_SaveGame
@@ -605,14 +611,14 @@ namespace ns_CombatBehaviorGroundAttack_LoadGame {
 class NiRefObject {
 public:
     virtual void Unk00() throw();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
 
     void AddReference() throw() { _InterlockedIncrement(&m_uiRefCount); }
     void RemoveReference() throw()
     {
         long count = _InterlockedDecrement(&m_uiRefCount);
         if (IsZero(count)) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -4488,7 +4494,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -4511,7 +4517,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -9594,7 +9600,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Exit(void* self
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit {
 struct NiRefObject {
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -9657,13 +9663,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, Com
     if (second) {
         uint32_t remaining = _InterlockedDecrement((long*)&second->m_uiRefCount);
         if (remaining == 0)
-            second->Destroy();
+            second->DeleteThis();
     }
     NiRefObject* first = e->first;
     if (first) {
         uint32_t remaining = _InterlockedDecrement((long*)&first->m_uiRefCount);
         if (remaining == 0)
-            first->Destroy();
+            first->DeleteThis();
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
     stack->Stack_uiSize -= 0x20;
@@ -12186,7 +12192,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12195,7 +12201,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlight
 
@@ -12396,10 +12402,10 @@ void atexit_registerDiveBombPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerDiveBombPathController()
+void init_registerDiveBombPathController()
 {
     AutoRegisterCombatObject_DiveBombPathController_ctor(&registerDiveBombPathController);
-    return atexit_atonexit(atexit_registerDiveBombPathController);
+    atexit_atonexit(atexit_registerDiveBombPathController);
 }
 }   // namespace ns_init_registerDiveBombPathController
 

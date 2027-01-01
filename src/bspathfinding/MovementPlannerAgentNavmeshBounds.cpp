@@ -498,7 +498,7 @@ public:
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
-    virtual void WriteHandle(const void* handle);
+    virtual void DoWritePathingSolution(const void* handle);
 };
 
 // src: RTTI (.?AVMovementPlannerAgentNavmeshBounds@@); fields from this function
@@ -523,7 +523,7 @@ void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBound
     arStream->WriteFloat(agent->fNormalizedDeceleration);
     arStream->WriteFloat(agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->unk058);
-    arStream->WriteHandle(agent->unk308);
+    arStream->DoWritePathingSolution(agent->unk308);
     arStream->WriteFloat(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
@@ -548,7 +548,7 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void DoReadPathingRequest();
-    virtual void ReadHandle(void* handle);
+    virtual void DoReadPathingSolution(void* handle);
 };
 
 // src: RTTI (.?AVMovementPlannerAgentNavmeshBounds@@); fields from this function
@@ -577,7 +577,7 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
     arStream.ReadFloat(&agent->fNormalizedDeceleration);
     arStream.ReadFloat(&agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->unk058);
-    arStream.ReadHandle(agent->unk308);
+    arStream.DoReadPathingSolution(agent->unk308);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }

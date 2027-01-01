@@ -988,13 +988,12 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 // @f4 0x14015ba20  shared/formcomponents/TESLeveledList.cpp:428
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
-uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
+void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
 {
     uint64_t outputValue1;
     outputValue1 = arFilter;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult1 = BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
-    return callResult1;
+    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
 }
 
 // @f4 0x14015c850  shared/formcomponents/TESLeveledList.cpp:282
@@ -1171,37 +1170,32 @@ extern "C" void TESLeveledList_SaveGame(TESLeveledList* src, BGSSaveFormBuffer* 
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = first;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    uint32_t i = 0;
-    if (src->ucScriptListCount > 0) {
-        do {
-            void** items = src->pScriptAddedListA;
-            Item* item = reinterpret_cast<Item*>(items[i]);
-            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
+    for (uint32_t i = 0; i < src->ucScriptListCount; ++i) {
+        void** items = src->pScriptAddedListA;
+        Item* item = reinterpret_cast<Item*>(items[i]);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u122 = item->u12;
-            if (idx2 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
-            apSaveGameBuffer->iBufferPosition = idx2;
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u122 = item->u12;
+        if (idx2 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
+        apSaveGameBuffer->iBufferPosition = idx2;
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u102 = item->u10;
-            if (idx3 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
-            apSaveGameBuffer->iBufferPosition = idx3;
-
-            ++i;
-        } while (i < src->ucScriptListCount);
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u102 = item->u10;
+        if (idx3 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
+        apSaveGameBuffer->iBufferPosition = idx3;
     }
 }
 }   // namespace ns_TESLeveledList_SaveGame
@@ -2525,8 +2519,7 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESLeveledList(entry, &entry->owner);
                 entry->data = 0;
@@ -3313,7 +3306,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3322,23 +3315,23 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLev
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
 }
 
 // @f4 0x1429ac1a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ac1b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
 }
 
 // @f4 0x1429ac1c0  bsresource/bsresourcestreamer.h:162
@@ -3346,8 +3339,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLev
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList
 
@@ -3355,8 +3348,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
 }
 
 // @f4 0x1429ac1e0  shared/formcomponents/TESLeveledList.cpp:51
@@ -3364,8 +3357,8 @@ namespace ns_init_AllSpecialChanceGlobalsMap {
 extern uint8_t atexit_AllSpecialChanceGlobalsMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSpecialChanceGlobalsMap(void) {
-    return atexit_atonexit(&atexit_AllSpecialChanceGlobalsMap);
+void init_AllSpecialChanceGlobalsMap(void) {
+    atexit_atonexit(&atexit_AllSpecialChanceGlobalsMap);
 }
 }   // namespace ns_init_AllSpecialChanceGlobalsMap
 

@@ -81,7 +81,7 @@ struct BSParentVelocityModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
+	unsigned int fDamping;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -90,7 +90,7 @@ void BSParentVelocityModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned int u382 = fDamping;
-	apDest->u38 = u382;
+	apDest->fDamping = u382;
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers
 
@@ -103,8 +103,14 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -128,7 +134,7 @@ void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& arS
 {
     NiPSysModifier_LoadBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
+    s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
 
@@ -160,8 +166,14 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -185,7 +197,7 @@ void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& arS
 {
     NiPSysModifier_SaveBinary(this, &arStream);
     NiBinaryStream* s = arStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
+    s->Write(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_SaveBinary
 

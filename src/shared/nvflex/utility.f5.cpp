@@ -434,7 +434,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
         hkVector4f hkv;
         unsigned int triVerts[4];
 
-        unsigned int numKeys = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
+        int numKeys = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
         // Q14: Initialize the counter after the first shape-key query.
         unsigned int convexNumber = 0;
         while (numKeys && shapeKey != -1)
@@ -1275,7 +1275,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
                 // The position and rotation buffers are distinct and do not overlap the conversion constant.
                 const float *__restrict unitScale = &fHk2BSScaleSC_utility;
                 unsigned previous = perimeter.size - 1;
-                for (unsigned i = 0; static_cast<int>(i) < static_cast<int>(perimeter.size) && i != previous; ++i)
+                for (int i = 0; i < static_cast<int>(perimeter.size) && i != previous; ++i)
                 {
                     unsigned index = objectInfo.ns + objectInfo.s0;
                     unsigned capsule = objectInfo.ng + objectInfo.g0;

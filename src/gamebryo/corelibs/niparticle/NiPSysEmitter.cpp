@@ -38,20 +38,20 @@ struct NiPSysEmitter
 struct Arg1
 {
 	char pad00[0x34];
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
+	unsigned int m_fSpeed;
+	unsigned int m_fSpeedVar;
+	unsigned int m_fDeclination;
+	unsigned int m_fDeclinationVar;
+	unsigned int m_fPlanarAngle;
+	unsigned int m_fPlanarAngleVar;
+	unsigned int m_kInitialColor_r;
+	unsigned int m_kInitialColor_g;
+	unsigned int m_kInitialColor_b;
+	unsigned int m_kInitialColor_a;
+	unsigned int m_fInitialRadius;
+	unsigned int m_fRadiusVar;
+	unsigned int m_fLifeSpan;
+	unsigned int m_fLifeSpanVar;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -59,21 +59,21 @@ void NiPSysModifier_CopyMembers();
 void NiPSysEmitter::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
-	pkDest->u50 = u50;
-	pkDest->u54 = u54;
-	pkDest->u58 = u58;
-	pkDest->u5c = u5c;
-	pkDest->u64 = u64;
-	pkDest->u68 = u68;
+	pkDest->m_fSpeed = u34;
+	pkDest->m_fSpeedVar = u38;
+	pkDest->m_fDeclination = u3c;
+	pkDest->m_fDeclinationVar = u40;
+	pkDest->m_fPlanarAngle = u44;
+	pkDest->m_fPlanarAngleVar = u48;
+	pkDest->m_kInitialColor_r = u4c;
+	pkDest->m_kInitialColor_g = u50;
+	pkDest->m_kInitialColor_b = u54;
+	pkDest->m_kInitialColor_a = u58;
+	pkDest->m_fInitialRadius = u5c;
+	pkDest->m_fLifeSpan = u64;
+	pkDest->m_fLifeSpanVar = u68;
 	unsigned int u602 = m_fRadiusVar;
-	pkDest->u60 = u602;
+	pkDest->m_fRadiusVar = u602;
 }
 }   // namespace ns_NiPSysEmitter_CopyMembers
 
@@ -92,6 +92,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -105,7 +111,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -170,7 +176,7 @@ void NiPSysEmitter_RegisterStreamables(void)
 uint64_t NiPSysModifier_SaveBinary();
 uint64_t NiColorA_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x34), 4);
@@ -183,8 +189,7 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t self, NiStream* kStream)
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x5c), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x60), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x64), 4);
-    const uint64_t callResult12 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x68), 4);
-    return callResult12;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x68), 4);
 }
 
 // @f4 0x141c630e0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:71

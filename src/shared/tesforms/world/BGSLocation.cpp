@@ -1318,7 +1318,7 @@ void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
     {
         if (TESForm_IsCreated(apRef, apRef) != 0)
         {
-            Object5* poldloc = (Object5*)ExtraDataList_GetLocation(*(void* *)&(apRef)->spExtraList_pPtr);
+            BGSLocation* poldloc = ExtraDataList_GetLocation(*(void* *)&(apRef)->spExtraList_pPtr);
             uint32_t value = (apRef)->iFormID;
             BSTArray<uint32_t>* arr = &NewUnloadedRefsA;
             tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2008,11 +2008,9 @@ void* BGSLocation_GetUnreportedCrimeFactionForRef(TESObjectREFR* apRef)
     void* pretfac = nullptr;
     if (apRef != nullptr)
     {
-        BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(apRef);
-        while (ploc != nullptr && pretfac == nullptr)
+        for (BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(apRef); ploc != nullptr && pretfac == nullptr; ploc = ploc->pParentLoc)
         {
             pretfac = ploc->pUnreportedCrimeFaction;
-            ploc = ploc->pParentLoc;
         }
     }
     return pretfac;
@@ -8479,8 +8477,7 @@ void BSTScatterTableBase_dtor_BSTArray_BSTTuple(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_BSTTuple(entry, &entry->owner);
                 entry->data = 0;
@@ -10760,7 +10757,7 @@ void BSTScatterTableKernel_InitializeTable_BSTArray_BSTTuple(BSTScatterTableKern
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

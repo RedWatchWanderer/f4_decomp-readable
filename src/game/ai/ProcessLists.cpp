@@ -836,7 +836,7 @@ void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor,
         IntArray* array = arrays[aWhichList];
 
         int found = -1;
-        for (uint32_t i = 0; i < array->base.size; ++i) {
+        for (int i = 0; i < array->base.size; ++i) {
             if (found != -1)
                 break;
             if (((int32_t*)array->allocator.data)[i] == static_cast<int32_t>(ahActor->iBits))
@@ -5457,7 +5457,7 @@ uint64_t ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(floa
 
 extern float real_7f7fffff;
 
-uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t arCenter, uint64_t afRadius, uint64_t arOutActor)
+void ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t arCenter, uint64_t afRadius, uint64_t arOutActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -5467,8 +5467,7 @@ uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t 
     const float value1 = real_7f7fffff;
     localState1.value1 = arOutActor;
     localState1.value2 = value1;
-    const uint64_t callResult1 = ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(value1, arCenter, afRadius, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(value1, arCenter, afRadius, reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x140f10a50  game/ai/ProcessLists.cpp:6358
@@ -6538,13 +6537,13 @@ uint64_t bhkUtilFunctions_UpdateBodyVelocities(uint64_t, uint32_t);
 
 extern uint64_t ProcessListJobs_RagdollVelUpdateDataA;
 
-uint64_t ProcessListJobs_RagdollVelocityUpdateJob(uint64_t apData)
+void ProcessListJobs_RagdollVelocityUpdateJob(uint64_t apData)
 {
     hknpBSWorld_DeferPhysicsCommands(1);
     const uint64_t value161 = ProcessListJobs_RagdollVelUpdateDataA;
     const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value161 + (static_cast<uint64_t>(static_cast<uint32_t>(apData)) * 8));
     bhkUtilFunctions_UpdateBodyVelocities(value251, 0);
-    return hknpBSWorld_DeferPhysicsCommands(static_cast<uint8_t>(0));
+    hknpBSWorld_DeferPhysicsCommands(static_cast<uint8_t>(0));
 }
 }   // namespace ns_ProcessListJobs_RagdollVelocityUpdateJob
 
@@ -11649,7 +11648,7 @@ void BSSimpleList_Actor_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_Actor_dtor
 
@@ -11675,7 +11674,7 @@ void BSSimpleList_MuzzleFlash_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_MuzzleFlash_dtor
 
@@ -13079,7 +13078,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
@@ -13088,7 +13087,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Ac
         }
     }
     QueueA[i & 0x7ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -13770,9 +13769,9 @@ namespace ns_BSTArray_DestructItems_ProcessListJobs {
 class NiRefObject {
 public:
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
-    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) Destroy(); }
+    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) DeleteThis(); }
 };
 
 struct Holder {
@@ -14028,7 +14027,7 @@ struct ListEntry {
 
 int BSSimpleList_Crime_ItemsInList(ListEntry* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -14089,21 +14088,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }
@@ -14373,7 +14372,7 @@ struct MFJobData { MuzzleFlash* pFlash; float fDeltaTime; bool bRemoved; };   //
 
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -14435,7 +14434,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
         t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
         if (t11 == (unsigned int)0) {
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->s1();
+            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
         }
     }
     return (__int64)(v1029);
@@ -15686,10 +15685,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists {
 extern float fHk2BSScaleSC_ProcessLists;
 extern float fBS2HkScaleSC_ProcessLists;
 
-float init_bhkConvert_fBS2HkScaleSC_ProcessLists()
+void init_bhkConvert_fBS2HkScaleSC_ProcessLists()
 {
     fBS2HkScaleSC_ProcessLists = 1.0f / fHk2BSScaleSC_ProcessLists;
-    return 1.0f / fHk2BSScaleSC_ProcessLists;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists
 
@@ -16202,11 +16200,10 @@ extern unsigned char IMovementFormIDManager_vftable[];
 extern void* processListMovementInterfaceSingleton;
 extern void* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-void* atexit_processListMovementInterfaceSingleton()
+void atexit_processListMovementInterfaceSingleton()
 {
     BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS = 0;
     processListMovementInterfaceSingleton = IMovementFormIDManager_vftable;
-    return IMovementFormIDManager_vftable;
 }
 }   // namespace ns_atexit_processListMovementInterfaceSingleton
 

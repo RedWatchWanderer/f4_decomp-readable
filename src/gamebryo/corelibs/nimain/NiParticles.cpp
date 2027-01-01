@@ -239,13 +239,13 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 
     if (data->m_BSStreamHeader_uiVersion >= 0x49) {
         Stream_141bb6ac0* stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeBegin, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sFarFadeBegin, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeEnd, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sFarFadeEnd, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeBegin, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sNearFadeBegin, 2);
         stream = data->m_pkIstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeEnd, 2);
+        reinterpret_cast<NiBinaryStream*>(stream)->Read(&object->sNearFadeEnd, 2);
     }
 
     if (data->m_BSStreamHeader_uiVersion >= 0x65)
@@ -797,7 +797,7 @@ void NiParticles_RecordParticleUpdate(int32_t auiUpdateCount)
 {
     if (auiUpdateCount)
     {
-        long uiPrevCount;
+        unsigned int uiPrevCount;
         do
         {
             uiPrevCount = NiParticles_uiParticlesUpdatedThisFrameS;
@@ -1029,14 +1029,13 @@ void NiAVObject::SetFlags(void* auiFlags) { m_uFlags = auiFlags; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420  gamebryo/corelibs/nimain/BSGeometry.h:104
-uint64_t BSGeometry_SetNeedsCustomRender(layout::BSGeometry* self, uint64_t abTF)
+void BSGeometry_SetNeedsCustomRender(layout::BSGeometry* self, uint64_t abTF)
 {
     if (!(static_cast<uint8_t>(abTF) == 0)) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000ULL);
-        return 0x400000000ULL;
+        return;
     }
     self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffffbffffffffULL);
-    return 0xfffffffbffffffffULL;
 }
 
 // @f4 0x142aef330  gamebryo/corelibs/nimain/NiParticles.cpp:23

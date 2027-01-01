@@ -1159,7 +1159,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00(); virtual void RegisterInterface(); virtual void v02();
-    virtual IMovementSelectIdle* v03(const void* key);
+    virtual IMovementSelectIdle* GetInterface(const void* key);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerStandard@@); fields from this function
@@ -1190,7 +1190,7 @@ void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* a
     int32_t state = agent->eState;
     if (state == 2 || state == 6) {
         if (agent->pRegisterInterface) {
-            IMovementSelectIdle* entry = agent->pRegisterInterface->v03(&IMovementSelectIdle_TypeString);
+            IMovementSelectIdle* entry = agent->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (entry) {
                 entry->FlushIdle();
             }
@@ -2593,13 +2593,13 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
     ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eState);
     ((BSPathingStreamWrite *)arStream)->DoWritePathingRequest((void *)(obj + 432));
     ((BSPathingStreamWrite *)arStream)->DoWritePathingSolution((void *)(obj + 440));
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fLastParameter);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->fLastParameter);
     __int64 ptr = obj + 56;
     __int64 ptr2 = ptr;
     if (ptr != 0) {
@@ -2607,18 +2607,18 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
         ((IMovementPlayIdleResult*)ptr)->SelectIdleResultIncRef();
     }
     ((BSPathingStreamWrite *)arStream)->DoWritePlayIdleResult((void *)((__int64)&ptr2));
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
     ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x50))(arStream, (int)(unsigned int)*(unsigned char *)&((fields::MovementAgentPathFollowerStandard *)obj)->bNextActionNormalized);
     ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)*(int *)&((fields::MovementAgentPathFollowerStandard *)obj)->uiNextNodeWithAction);
     ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eCannedTurnState);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_z);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_x);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_y);
-    ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_z);
     ((Callback4)*(__int64*)((char*)*(__int64*)arStream + 0x50))(arStream, (unsigned char)(*(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr != 0));
     __int64 value = *(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr;
     if (value != 0) {

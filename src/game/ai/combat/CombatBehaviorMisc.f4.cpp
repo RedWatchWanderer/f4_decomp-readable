@@ -4755,7 +4755,7 @@ public:
     virtual void Slot10();
     virtual void DoWriteNumericID();
     virtual void DoWritePathingRequest();
-    virtual void WriteSmartPointer(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 13
+    virtual void DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 13
 };
 
 class PathingStreamSaveGame : public BSPathingStreamWrite
@@ -4822,7 +4822,7 @@ void CombatPathT<CombatCoveredPath, FVLRequest, CombatPathDestinationNone>::Save
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> sppath;
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->GetPath(this, sppath);
         BSPathingStreamWrite& rStream = stream;
-        rStream.WriteSmartPointer(sppath);
+        rStream.DoWritePathingSolution(sppath);
     }
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation

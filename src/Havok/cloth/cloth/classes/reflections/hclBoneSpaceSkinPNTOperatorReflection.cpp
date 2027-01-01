@@ -123,9 +123,9 @@ void* hkClass_ctor(unsigned char* thisPtr, const char* className,
                     unsigned int flags, unsigned int version);
 
 // dynamic initializer for 'hclBoneSpaceSkinPNTOperatorClass'  // src: PDB 1.10.155
-void* init_hclBoneSpaceSkinPNTOperatorClass()
+void init_hclBoneSpaceSkinPNTOperatorClass()
 {
-    return hkClass_ctor(hclBoneSpaceSkinPNTOperatorClass, "hclBoneSpaceSkinPNTOperator", hclBoneSpaceSkinOperatorClass, 176,
+    hkClass_ctor(hclBoneSpaceSkinPNTOperatorClass, "hclBoneSpaceSkinPNTOperator", hclBoneSpaceSkinOperatorClass, 176,
                          nullptr, 0, nullptr, 0, hclBoneSpaceSkinPNTOperatorClass_Members, 2,
                          nullptr, nullptr, 0, 1u);
 }

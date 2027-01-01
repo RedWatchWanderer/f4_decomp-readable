@@ -591,7 +591,7 @@ public:
 
 uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
-    uint8_t bunused;
+    bool bunused;
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
@@ -601,7 +601,7 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
         *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
-    bunused = 0;
+    bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
         const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);

@@ -1017,10 +1017,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement {
 extern float fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 extern float fBS2HkScaleSC_CombatAIFormulas_CloseMovement;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement()
+void init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement()
 {
     fBS2HkScaleSC_CombatAIFormulas_CloseMovement = 1.0f / fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
-    return 1.0f / fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement
 

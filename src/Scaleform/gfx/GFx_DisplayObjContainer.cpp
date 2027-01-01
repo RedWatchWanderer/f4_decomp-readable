@@ -2929,7 +2929,7 @@ struct DisplayObjContainer {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
@@ -3093,7 +3093,7 @@ struct DisplayObjContainer
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
@@ -3155,7 +3155,7 @@ void Scaleform_GFx_InteractiveObject_DoMouseDrag(DisplayObjContainer* object, in
 void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventId* data);
 void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 
-void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
+void Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
 {
     if (object)
         ++object->RefCount;
@@ -3181,7 +3181,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
         }
     }
 
-    return Scaleform_RefCountNTSImpl_Release(object);
+    Scaleform_RefCountNTSImpl_Release(object);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent
 

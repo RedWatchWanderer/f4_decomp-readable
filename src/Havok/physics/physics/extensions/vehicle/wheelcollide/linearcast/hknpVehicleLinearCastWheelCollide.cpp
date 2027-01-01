@@ -145,15 +145,10 @@ extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_
 void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t self,uint64_t vehicle)
 {
   int wheelStates_m_size;
-  uint8_t index;
 
   wheelStates_m_size = ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_wheelStates_m_size;
-  index = 0;
-  if (0 < wheelStates_m_size) {
-    do {
-      hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), (uint64_t)(vehicle), (uint64_t)(index));
-      index = index + 1;
-    } while ((int)(uint32_t)index < wheelStates_m_size);
+  for (uint8_t index = 0; (int)(uint32_t)index < wheelStates_m_size; ++index) {
+    hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), (uint64_t)(vehicle), (uint64_t)(index));
   }
   return;
 }

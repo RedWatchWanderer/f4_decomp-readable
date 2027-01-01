@@ -65,11 +65,10 @@ struct Object2
 
 extern unsigned char inspectProcess_cmds[];
 
-void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* commands, Object2* numCommands)
+void hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = inspectProcess_cmds;
     numCommands->m0 = 5;
-    return inspectProcess_cmds;
 }
 }   // namespace ns_hkInspectProcess_getConsumableCommands
 
@@ -540,10 +539,10 @@ public:
     int removeTopLevelObject(void* obj);
 };
 
-int myTrackedObjectCallback(void* ptr, const hkClass& klass, hkBool wasAdded, unsigned __int64 tagId, hkInspectProcess* userCallbackHandle) {
+void myTrackedObjectCallback(void* ptr, const hkClass& klass, hkBool wasAdded, unsigned __int64 tagId, hkInspectProcess* userCallbackHandle) {
     if (wasAdded)
-        return userCallbackHandle->addTopLevelObject(ptr, klass, tagId);
-    return userCallbackHandle->removeTopLevelObject(ptr);
+        { userCallbackHandle->addTopLevelObject(ptr, klass, tagId); return; }
+    userCallbackHandle->removeTopLevelObject(ptr);
 }
 }   // namespace ns_myTrackedObjectCallback
 
@@ -842,7 +841,7 @@ public:
 
 int hkIArchive_read32u(hkIArchive* archive)
 {
-    int t;
+    unsigned int t;
     archive->readArrayGeneric(&t, 4, 1);
     return t;
 }

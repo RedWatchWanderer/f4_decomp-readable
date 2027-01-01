@@ -2491,7 +2491,7 @@ void TESObjectREFR_Events_UnregisterForHit(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendHit_NiPointer {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
@@ -2588,7 +2588,7 @@ void TESObjectREFR_Events_SendHit(layout::NiPointer_TESObjectREFR* ahTarget, lay
         t18 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
         if (t18 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
-            ((NiRefObject*)(v1084))->s1();
+            ((NiRefObject*)(v1084))->DeleteThis();
         }
     }
     v1102 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 224));
@@ -3216,7 +3216,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
 };
 
@@ -3248,7 +3248,7 @@ static void Release(TESObjectREFR* object)
     {
         NiRefObject* c = &object->counted;
         if (((_InterlockedExchangeAdd(&c->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            c->Destroy();
+            c->DeleteThis();
     }
 }
 
@@ -3350,7 +3350,7 @@ namespace ns_TESObjectREFR_Events_SendOpenCloseEvent {
 // src: modding community
 struct NiRefObject {
     virtual void unkVirtual();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;  // +0x08
 };
 
@@ -3392,13 +3392,13 @@ void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** apRef, TESObjectREF
         NiRefObject* rc = &h.pActiveRef->refCounted;
         long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1) - 1;
         if ((old & 0x3ff) == 0)
-            rc->Destroy();
+            rc->DeleteThis();
     }
     if (h.pRef) {
         NiRefObject* rc = &h.pRef->refCounted;
         long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1) - 1;
         if ((old & 0x3ff) == 0)
-            rc->Destroy();
+            rc->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendOpenCloseEvent
@@ -4486,7 +4486,7 @@ namespace ns_TESObjectREFR_Events_SendTopicInfo {
 struct NiRefObject
 {
     virtual void Slot0();
-    virtual void Release();          // slot 1
+    virtual void DeleteThis();          // slot 1
     volatile long m_uiRefCount;          // +0x08
 };
 
@@ -4549,7 +4549,7 @@ void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObje
     {
         NiRefObject* pRef = &params.hSpeakerRef->m_ref;
         if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
-            pRef->Release();
+            pRef->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectREFR_Events_SendTopicInfo

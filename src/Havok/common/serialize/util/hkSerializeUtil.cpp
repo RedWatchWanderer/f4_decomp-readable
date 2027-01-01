@@ -1198,11 +1198,9 @@ struct hkPackfileHeader;
 
 struct hkPackfileHeader
 {
-	unsigned int u0;
-	unsigned int u4;
+	int m_magic[2]; // +0x0
 	char pad08[0x20];
-	unsigned char u28;
-	char pad29[0xf];
+	char m_contentsVersion[16]; // +0x28
 	unsigned int m_flags;
 };
 
@@ -1211,9 +1209,9 @@ void hkString_memSet(hkPackfileHeader*, unsigned int, unsigned int);
 hkPackfileHeader* hkPackfileHeader_ctor(hkPackfileHeader* apThis, unsigned int auiArg1)
 {
 	hkString_memSet(apThis, (unsigned int)auiArg1 | 0xffffffff, 0x40);
-	apThis->u0 = 0x57e0e057;
-	apThis->u4 = 0x10c0c010;
-	apThis->u28 = 0;
+	apThis->m_magic[0] = 0x57e0e057;
+	apThis->m_magic[1] = 0x10c0c010;
+	apThis->m_contentsVersion[0] = 0;
 	apThis->m_flags = 0;
 	return apThis;
 }

@@ -493,10 +493,10 @@ struct XMLNode
     uint8_t pad8[0x20]; // +0x8
     Object2* m28; // +0x28
     uint8_t pad30[0x10]; // +0x30
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
-    void* m58; // +0x58
+    void* firstChild; // +0x40
+    void* lastChild; // +0x48
+    void* nextSibling; // +0x50
+    void* nodeName; // +0x58
     int m60; // +0x60
     uint8_t pad64[0x4]; // +0x64
     void* m68; // +0x68
@@ -541,11 +541,11 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* t, 
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, t, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable;
-    (&apArg1->m40)[0] = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m50)[0] = 0;
+    (&apArg1->firstChild)[0] = 0;
+    apArg1->lastChild = 0;
+    (&apArg1->nextSibling)[0] = 0;
     Object5* nameStr = (Object5*)((uint8_t*)apArg1->m28->m80->m10->m208 + 0x40);
-    apArg1->m58 = nameStr;
+    apArg1->nodeName = nameStr;
     ++((Object6*)nameStr)->m18;
     apArg1->m60 = 0;
     Object5* valueStr = (Object5*)((uint8_t*)apArg1->m28->m80->m10->m208 + 0x40);
@@ -1270,7 +1270,7 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void*,void*);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* target, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* target, void* result, void* t)
 {
     void* saved = result;
     void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
@@ -1287,7 +1287,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* targe
     {
         object = 0;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(saved, object);
+    Scaleform_GFx_AS3_Value_Pick_Object(saved, object);
 }
 
 // @f4 0x142418480  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:114
@@ -1295,10 +1295,10 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }

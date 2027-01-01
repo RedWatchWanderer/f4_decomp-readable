@@ -2235,7 +2235,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2248,7 +2248,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue
@@ -2304,7 +2304,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2 {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2317,7 +2317,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2
@@ -2352,7 +2352,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3 {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2365,7 +2365,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3
@@ -4357,10 +4357,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorValue {
 extern float fHk2BSScaleSC_ActorValue;
 extern float fBS2HkScaleSC_ActorValue;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorValue()
+void init_bhkConvert_fBS2HkScaleSC_ActorValue()
 {
     fBS2HkScaleSC_ActorValue = 1.0f / fHk2BSScaleSC_ActorValue;
-    return 1.0f / fHk2BSScaleSC_ActorValue;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorValue
 

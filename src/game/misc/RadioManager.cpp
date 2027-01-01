@@ -236,22 +236,17 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void BSReadWriteLock_LockForRead(__int64);
 __int64 BSReadWriteLock_UnlockRead(__int64);
 
-__int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
+void RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 {
-    unsigned int count;
     __int64 value;
     __int64 cursor = *(__int64*)(arStationsA + 0x28);
     if (cursor != 0) {
-        count = *(int*)(arStationsA + 0xc);
-        if (count != 0) {
-            do {
-                --count;
-                if (*(__int64*)(cursor + 8) != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
-                    *(__int64*)(cursor + 8) = 0;
-                }
-                cursor += 16;
-            } while (count != 0);
+        for (unsigned int count = *(int*)(arStationsA + 0xc); count-- != 0;) {
+            if (*(__int64*)(cursor + 8) != 0) {
+                BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
+                *(__int64*)(cursor + 8) = 0;
+            }
+            cursor += 16;
         }
         value = *(__int64*)(arStationsA + 0x28);
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -267,7 +262,7 @@ __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
     *(int*)(arStationsA + 0x14) = 0;
     BSReadWriteLock_LockForRead((__int64)RadioStateLock);
     BSTSetBase_CopyTo_float((__int64)DiscoveredFreqs, arStationsA);
-    return BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
+    BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
 }
 }   // namespace ns_RadioManager_EnumeratePlayerDiscoveredStations
 
@@ -1125,9 +1120,9 @@ namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink
 
@@ -1138,9 +1133,9 @@ namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink
 
@@ -1151,9 +1146,9 @@ namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink {
 extern unsigned char PipboyTransmitterDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
+void RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
 {
-    return BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
+    BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink
 
@@ -1172,9 +1167,9 @@ namespace ns_RadioManager_RegisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyRadioTuningSink
 
@@ -1185,9 +1180,9 @@ namespace ns_RadioManager_UnregisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyRadioTuningSink
 
@@ -2823,9 +2818,9 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
         void* f8;
     };
     Local20 out1;
-    uint8_t bsynced;
+    bool bsynced;
     out1.f0 = arNewRcvr;
-    bsynced = 0x0;
+    bsynced = false;
     out1.f8 = &bsynced;
     BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(TransmitterMap_at_8, &out1);
     uint8_t value2 = bsynced;
@@ -5916,7 +5911,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -5943,8 +5938,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5df70e84
 
@@ -6044,7 +6037,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6071,8 +6064,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfe156ac
 
@@ -6534,7 +6525,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6561,8 +6552,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d5b93287
 
@@ -7819,17 +7808,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo(Table* table, void 
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7876,17 +7861,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7933,17 +7914,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7990,17 +7967,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData(Table* table,
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -8087,7 +8060,7 @@ extern "C" void BSSoundHandle_Release(void*, unsigned char);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
 {
     __m128 lframe;
     __int64 v1007;
@@ -8164,7 +8137,6 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor
     v1105 = (unsigned int)(*(int*)((char*)(v1010) + 4));
     *(int*)((char*)(v1010) + 8) = (int)(v1105);
     *(int*)((char*)(v1010) + 12) = (int)(v1105);
-    return (int)((int)(v1105));
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_90003d2a
 
@@ -8328,7 +8300,7 @@ void StaticObjectCache_ReceiverData_64_Release(void* global, ReceiverData* objec
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* lockState);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
 {
     PoolEntry* entry = self->pTable;
     if (entry != nullptr)
@@ -8362,7 +8334,6 @@ int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFuncto
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4
 
@@ -10644,8 +10615,7 @@ void BSTScatterTableBase_dtor_uint_SceneChannel(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel(entry, &entry->owner);
                 entry->data = 0;
@@ -11887,7 +11857,7 @@ struct SceneChannel
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
+void BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_Handles(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -13208,7 +13178,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Handles(void*, void* apBlock)
 namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree {
 int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t offset = 0;
     uint32_t bit = 0;
     while (bit < 0x100)
@@ -13233,7 +13203,7 @@ int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
         }
         bit += 8;
         ++offset;
-        if (uipos == -1)
+        if (uipos == 0xFFFFFFFF)
             continue;
         break;
     }
@@ -13254,9 +13224,9 @@ struct SlotBitmap
 // Returns the index of the first clear bit in the 64-bit usage map, or -1 when all are set.
 int SlotBitmap::StaticObjectCache_ReceiverData_64_FindFirstFree() const
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     size_t index = 0;
-    for (uint32_t bit = 0; uipos == -1 && bit < 64; bit += 8, ++index)
+    for (uint32_t bit = 0; uipos == 0xFFFFFFFF && bit < 64; bit += 8, ++index)
     {
         uint8_t c = ObjectStatus[index];
         if (c != 0xFF)
@@ -13290,7 +13260,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13315,7 +13285,7 @@ int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_FindFirstFree
@@ -13329,7 +13299,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13354,7 +13324,7 @@ int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_FindFirstFree
@@ -13368,7 +13338,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13393,7 +13363,7 @@ int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree

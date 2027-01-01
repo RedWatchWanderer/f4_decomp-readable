@@ -138,17 +138,17 @@ struct Object;
 struct Object
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFlags;
 	char pad14[0x74];
-	unsigned __int64 u88;
+	unsigned __int64 pCurrentTopic;
 };
 
 void BGSSceneAction_Revert();
 
 void BGSSceneActionNPCResponseDialogue_Revert(Object* apThis)
 {
-	apThis->u10 = apThis->u10 & 0xffffbfff;
-	apThis->u88 = 0;
+	apThis->iFlags = apThis->iFlags & 0xffffbfff;
+	apThis->pCurrentTopic = 0;
 	BGSSceneAction_Revert();
 }
 

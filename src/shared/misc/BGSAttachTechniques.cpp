@@ -239,10 +239,10 @@ void BGSAttachTechniques_InitSDM()
 void BGSMultiTechniqueAttach_Shutdown();
 void* BSAttachTechniques_KillAll();
 
-void* BGSAttachTechniques_KillSDM()
+void BGSAttachTechniques_KillSDM()
 {
     BGSMultiTechniqueAttach_Shutdown();
-    return BSAttachTechniques_KillAll();
+    BSAttachTechniques_KillAll();
 }
 
 // @f4 0x140171550  shared/misc/BGSAttachTechniques.cpp:421
@@ -1113,21 +1113,17 @@ struct AttachTechniqueKeywordFinder {
 
 extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechniqueKeywordFinder* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
-            if (name != nullptr) {
-                if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
-                    arFunc->pResult = name;
-                    i = self->uiNumKeywords;
-                }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
+        if (name != nullptr) {
+            if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
+                arFunc->pResult = name;
+                i = self->uiNumKeywords;
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
-    void* pdef = self->GetDefaultKeyword();
+    BGSKeyword* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
         void** vtbl3 = *reinterpret_cast<void***>(pdef);
         void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);
@@ -4215,13 +4211,13 @@ void atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList();
 int atexit_atonexit(void (*callback)());
 
 // src: string sParticleArrayAttachExcludeList; registers the game setting and its exit handler.
-int RegisterSParticleArrayAttachExcludeList() {
+void RegisterSParticleArrayAttachExcludeList() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
+    atexit_atonexit(atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
 }
 }   // namespace ns_init_BGSParticleArrayAttach_sParticleArrayAttachExcludeList
 
@@ -4234,10 +4230,10 @@ void atexit_BGSAttachTechniquesUtil_AttachPrefix();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AtT" string and schedules its release.  src: STRING "AtT"
-int init_BGSAttachTechniquesUtil_AttachPrefix()
+void init_BGSAttachTechniquesUtil_AttachPrefix()
 {
     BSFixedString_ctor_char(&AttachPrefix, "AtT");
-    return atexit_atonexit(atexit_BGSAttachTechniquesUtil_AttachPrefix);
+    atexit_atonexit(atexit_BGSAttachTechniquesUtil_AttachPrefix);
 }
 }   // namespace ns_init_BGSAttachTechniquesUtil_AttachPrefix
 
@@ -4246,8 +4242,8 @@ namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques);
+void init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques);
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques
 
@@ -4292,10 +4288,10 @@ void atexit_BGSAttachTechniquesUtil_attachTag();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "AttachT" string and schedules its release.  src: STRING "AttachT"
-int init_BGSAttachTechniquesUtil_attachTag()
+void init_BGSAttachTechniquesUtil_attachTag()
 {
     BSFixedString_ctor_char(&attachTag, "AttachT");
-    return atexit_atonexit(atexit_BGSAttachTechniquesUtil_attachTag);
+    atexit_atonexit(atexit_BGSAttachTechniquesUtil_attachTag);
 }
 }   // namespace ns_init_BGSAttachTechniquesUtil_attachTag
 
@@ -4353,10 +4349,10 @@ void atexit_kBGSMultiTechniqueAttachTag();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "MultiTechnique" string and schedules its release.  src: STRING "MultiTechnique"
-int init_kBGSMultiTechniqueAttachTag()
+void init_kBGSMultiTechniqueAttachTag()
 {
     BSFixedString_ctor_char(&kBGSMultiTechniqueAttachTag, "MultiTechnique");
-    return atexit_atonexit(atexit_kBGSMultiTechniqueAttachTag);
+    atexit_atonexit(atexit_kBGSMultiTechniqueAttachTag);
 }
 }   // namespace ns_init_kBGSMultiTechniqueAttachTag
 
@@ -4556,10 +4552,10 @@ void BGSMultiTechniqueAttach_Instantiate_technique();
 int BSAttachTechniques_BSAttachTechnique_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_BGSMultiTechniqueAttach_Instantiate_technique()
+void atexit_BGSMultiTechniqueAttach_Instantiate_technique()
 {
     BSTScatterTableBase_dtor_NiAVObject_BSTArray(&technique_at_10);
-    return BSAttachTechniques_BSAttachTechnique_dtor(BGSMultiTechniqueAttach_Instantiate_technique);
+    BSAttachTechniques_BSAttachTechnique_dtor(BGSMultiTechniqueAttach_Instantiate_technique);
 }
 }   // namespace ns_atexit_BGSMultiTechniqueAttach_Instantiate_technique
 

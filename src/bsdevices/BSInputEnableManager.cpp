@@ -1337,7 +1337,7 @@ struct BSInputEnableLayer {
 // src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains. Name unknown.
 long BSInputEnableLayer::DecRef()
 {
-    long uinewValue = _InterlockedDecrement(&uiRefCount);
+    unsigned int uinewValue = _InterlockedDecrement(&uiRefCount);
     if (uinewValue == 1) {
         BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, uiLayerID);
     }
@@ -1565,8 +1565,7 @@ struct LocalBSFixedString {
 
 extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t abFlagsAreForceEnable, void* akConversionFunction, void* arsFlagsAsStrings)
 {
-    uint8_t uccurBit = 0;
-    do {
+    for (uint8_t uccurBit = 0; uccurBit < 0x20; ++uccurBit) {
         uint32_t uicurFlag = 1U << uccurBit;
         bool bconvertFlag;
         if (abFlagsAreForceEnable != 0) {
@@ -1585,8 +1584,7 @@ extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t
             }
             BSFixedString_dtor(&sflagName);
         }
-        ++uccurBit;
-    } while (uccurBit < 0x20);
+    }
 }
 }   // namespace ns_ConvertFlagsToStrings_lambda_20b52263
 

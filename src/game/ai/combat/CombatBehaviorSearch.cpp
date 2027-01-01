@@ -255,7 +255,7 @@ uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t AITimeStamp_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
@@ -273,7 +273,6 @@ uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGame
     const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value971) + value1001) = value731;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value761 + 4);
-    return value1001;
 }
 }   // namespace ns_CombatBehaviorContextSearch_SaveGame
 
@@ -2199,10 +2198,10 @@ namespace ns_CombatPathingGoalPolicySearchWander_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x8);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
 }
 }   // namespace ns_CombatPathingGoalPolicySearchWander_LoadGame
 
@@ -5238,7 +5237,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     volatile long refCount;
 };
@@ -5249,7 +5248,7 @@ struct Ptr
     {
         NiRefObject* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
     NiRefObject* object;
 };
@@ -9667,8 +9666,8 @@ struct Object
     int eState;
     uint8_t pad1cc[0x4u];
     CombatNavmeshSearch* pSearch;
-    void* m1d8;
-    void* m1e0;
+    void* spCoverSearch;
+    void* GoalLocation_pSearch;
     uint8_t pad1e8[0x28];
     unsigned char m210;
 };
@@ -9720,8 +9719,8 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
 {
     CombatNavmeshSearch_ctor(apArg1);
     apArg1->pSearch = 0;
-    apArg1->m1d8 = 0;
-    apArg1->m1e0 = 0;
+    apArg1->spCoverSearch = 0;
+    apArg1->GoalLocation_pSearch = 0;
     Object2* sub = (Object2*)&apArg1->m210;
     sub->m0 = 0;
     sub->m8 = 0;
@@ -9736,12 +9735,12 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
     {
         apArg1->eState = 2;
     }
-    void* value5 = apArg1->m1d8;
+    void* value5 = apArg1->spCoverSearch;
     (&apArg1->pSearch)[0] = (CombatNavmeshSearch *)(apArg1);
     CombatCoverSearch_SetRequest(value5, apArg1->spRequest);
     CombatNavmeshSearch* value7 = apArg1->pSearch;
-    (&apArg1->m1e0)[0] = apArg1;
-    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->m1e0, value7->spRequest);
+    (&apArg1->GoalLocation_pSearch)[0] = apArg1;
+    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->GoalLocation_pSearch, value7->spRequest);
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
     float result6;
     auto t1 = sub->m0->spRequest;
@@ -10248,18 +10247,18 @@ struct CombatCoverSearch
 
 struct Source
 {
-    uint64_t unk00;
+    uint64_t pSearch;
     CombatCoverSearch* ref;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
+    uint64_t GoalLocation_pSearch;
+    uint64_t GoalLocation_Goal_pNavMesh;
+    uint16_t GoalLocation_Goal_usTriangle;
     uint16_t unk22_pad;
     uint32_t unk24_pad;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t GoalLocation_Goal_Location_x;
+    uint32_t GoalLocation_Goal_Location_y;
+    uint32_t GoalLocation_Goal_Location_z;
     uint32_t unk34;
-    uint32_t unk38;
+    uint32_t fLOSDistance;
     uint32_t unk3c;
     uint32_t unk40;
 };
@@ -10294,7 +10293,7 @@ struct CombatPathRequestGeneric
 CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_2(CombatPathRequestGeneric* dest, const Source* arGoalPolicy, const CombatPathingSearchPolicyStandard* arSearchPolicy)
 {
     dest->spRequest = 0;
-    dest->GoalData_pSearch = arGoalPolicy->unk00;
+    dest->GoalData_pSearch = arGoalPolicy->pSearch;
     dest->GoalData_spCoverSearch = arGoalPolicy->ref;
 
     CombatCoverSearch* ref = arGoalPolicy->ref;
@@ -10302,13 +10301,13 @@ CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_2(C
         _InterlockedIncrement(&ref->m_uiRefCount);
     dest->GoalData_spCoverSearch = ref;
 
-    dest->GoalData_GoalLocation_pSearch = arGoalPolicy->unk10;
-    dest->GoalData_GoalLocation_Goal_pNavMesh = arGoalPolicy->unk18;
-    dest->GoalData_GoalLocation_Goal_usTriangle = arGoalPolicy->unk20;
-    dest->GoalData_GoalLocation_Goal_Location_x = arGoalPolicy->unk28;
-    dest->GoalData_GoalLocation_Goal_Location_y = arGoalPolicy->unk2c;
-    dest->GoalData_GoalLocation_Goal_Location_z = arGoalPolicy->unk30;
-    dest->GoalData_fLOSDistance = arGoalPolicy->unk38;
+    dest->GoalData_GoalLocation_pSearch = arGoalPolicy->GoalLocation_pSearch;
+    dest->GoalData_GoalLocation_Goal_pNavMesh = arGoalPolicy->GoalLocation_Goal_pNavMesh;
+    dest->GoalData_GoalLocation_Goal_usTriangle = arGoalPolicy->GoalLocation_Goal_usTriangle;
+    dest->GoalData_GoalLocation_Goal_Location_x = arGoalPolicy->GoalLocation_Goal_Location_x;
+    dest->GoalData_GoalLocation_Goal_Location_y = arGoalPolicy->GoalLocation_Goal_Location_y;
+    dest->GoalData_GoalLocation_Goal_Location_z = arGoalPolicy->GoalLocation_Goal_Location_z;
+    dest->GoalData_fLOSDistance = arGoalPolicy->fLOSDistance;
 
     dest->SearchData_pSearch = arSearchPolicy->pSearch;
     dest->SearchData_pRequest = arSearchPolicy->pRequest;
@@ -12794,12 +12793,18 @@ CombatBehaviorSearchInvestigateDoor* CombatBehaviorSearchInvestigateDoor_ctor(Co
 
 // @f4 0x1411a3910  game/ai/combat/CombatBehaviorSearch.h:185
 namespace ns_CombatBehaviorSearchInvestigateFromCover_ctor {
+struct CombatBehaviorSearchInvestigateFromCover
+{
+    char pad0[0x8];
+    uintptr_t spAimController; // +0x8
+};
+
 void CombatBehaviorIdle_ctor(void*);
 
 void* CombatBehaviorSearchInvestigateFromCover_ctor(void* apArg1)
 {
     CombatBehaviorIdle_ctor(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
+    ((CombatBehaviorSearchInvestigateFromCover*)apArg1)->spAimController = 0;
     return apArg1;
 }
 }   // namespace ns_CombatBehaviorSearchInvestigateFromCover_ctor
@@ -15214,18 +15219,18 @@ public:
 // not copied by this function).
 struct CopiedRecord
 {
-	uint64_t               unk00;     // 00
+	uint64_t               pSearch;     // 00
 	NiPointer<NiRefObject> m_object;  // 08
-	uint64_t               unk10;     // 10
-	uint64_t               unk18;     // 18
-	uint16_t               unk20;     // 20
+	uint64_t               GoalLocation_pSearch;     // 10
+	uint64_t               GoalLocation_Goal_pNavMesh;     // 18
+	uint16_t               GoalLocation_Goal_usTriangle;     // 20
 	uint16_t               unk22;     // 22 (not copied)
 	uint32_t               unk24;     // 24 (not copied)
-	uint32_t               unk28;     // 28
-	uint32_t               unk2C;     // 2C
-	uint32_t               unk30;     // 30
+	uint32_t               GoalLocation_Goal_Location_x;     // 28
+	uint32_t               GoalLocation_Goal_Location_y;     // 2C
+	uint32_t               GoalLocation_Goal_Location_z;     // 30
 	uint32_t               unk34;     // 34 (not copied)
-	uint32_t               unk38;     // 38
+	uint32_t               fLOSDistance;     // 38
 
 	CopiedRecord& CombatPathingGoalPolicyInvestigateLocation_operator_assign(const CopiedRecord& a_other);
 };
@@ -15234,7 +15239,7 @@ struct CopiedRecord
 // the new object, store it, drop the old one), and *this returned.
 CopiedRecord& CopiedRecord::CombatPathingGoalPolicyInvestigateLocation_operator_assign(const CopiedRecord& a_other)
 {
-	unk00 = a_other.unk00;
+	pSearch = a_other.pSearch;
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_other.m_object.m_object;
 	if (old != object) {
@@ -15246,13 +15251,13 @@ CopiedRecord& CopiedRecord::CombatPathingGoalPolicyInvestigateLocation_operator_
 			old->DecRefCount();
 		}
 	}
-	unk10 = a_other.unk10;
-	unk18 = a_other.unk18;
-	unk20 = a_other.unk20;
-	unk28 = a_other.unk28;
-	unk2C = a_other.unk2C;
-	unk30 = a_other.unk30;
-	unk38 = a_other.unk38;
+	GoalLocation_pSearch = a_other.GoalLocation_pSearch;
+	GoalLocation_Goal_pNavMesh = a_other.GoalLocation_Goal_pNavMesh;
+	GoalLocation_Goal_usTriangle = a_other.GoalLocation_Goal_usTriangle;
+	GoalLocation_Goal_Location_x = a_other.GoalLocation_Goal_Location_x;
+	GoalLocation_Goal_Location_y = a_other.GoalLocation_Goal_Location_y;
+	GoalLocation_Goal_Location_z = a_other.GoalLocation_Goal_Location_z;
+	fLOSDistance = a_other.fLOSDistance;
 	return *this;
 }
 }   // namespace ns_CombatPathingGoalPolicyInvestigateLocation_operator_assign

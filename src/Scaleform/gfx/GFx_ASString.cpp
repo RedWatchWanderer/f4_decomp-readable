@@ -1525,7 +1525,7 @@ struct ASStringNode
 struct Object3
 {
     uint8_t pad0[0x18];
-    int m18;
+    unsigned long RefCount;
 };
 
 void* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*, uint64_t, void*, uint64_t);
@@ -1535,7 +1535,7 @@ void ASString::Append(void* str, uint64_t len)
 {
     void* hoist0 = pNode->pManager;
     Object3* result = (Object3*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str, len));
-    ++result->m18;
+    ++result->RefCount;
     void* value2 = pNode;
     if (--pNode->RefCount == 0)
     {

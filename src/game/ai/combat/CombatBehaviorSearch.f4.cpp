@@ -4791,7 +4791,7 @@ struct BSTSmartPointer
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -4803,7 +4803,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void DoWriteNumericID();
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& req); // +0x60
+    virtual void DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& req); // +0x60
 };
 
 class PathingStreamSaveGame : public BSPathingStreamWrite
@@ -4817,7 +4817,7 @@ public:
 
 inline void SaveRequest(BSPathingStreamWrite& stream, BSPathingRequest* req)
 {
-    stream.WriteRequest(BSTSmartPointer<BSPathingRequest>(req));
+    stream.DoWritePathingRequest(BSTSmartPointer<BSPathingRequest>(req));
 }
 
 class CombatPathingGoalPolicySearchWander

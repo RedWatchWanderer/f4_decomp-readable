@@ -167,11 +167,9 @@ inline void NiAVObject::SetAppCulled(bool bAppCulled)
     {
         m_uFlags.SetBit(bAppCulled, APP_CULLED_MASK);
         m_uFlags.SetBit(true, NEEDS_UPDATE_MASK);
-        NiAVObject* pkParent = m_pkParent;
-        while (pkParent && !pkParent->m_uFlags.GetBitAt(29))
+        for (NiAVObject* pkParent = m_pkParent; pkParent && !pkParent->m_uFlags.GetBitAt(29); pkParent = pkParent->m_pkParent)
         {
             pkParent->m_uFlags.SetBit(true, NEEDS_UPDATE_MASK);
-            pkParent = pkParent->m_pkParent;
         }
     }
 }

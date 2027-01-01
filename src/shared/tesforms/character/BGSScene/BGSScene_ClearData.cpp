@@ -230,7 +230,7 @@ public:
     virtual bool Load(TESFile* apFile);
     virtual void InitItem(BGSScene* apScene);
     virtual void UnknownVirtual18(); // placeholder: not used here
-    virtual void UnknownVirtual20(); // resets the action's flags (and the timer's quest stage)
+    virtual void ClearData(); // resets the action's flags (and the timer's quest stage)
 };
 
 class TESQuest;
@@ -336,7 +336,7 @@ void BGSScene::ClearData()
     for (unsigned int i = 0; i < ActionsA.size; ++i)
     {
         if (bClearItems && ActionsA[i])
-            ActionsA[i]->UnknownVirtual20();
+            ActionsA[i]->ClearData();
         delete ActionsA[i];
     }
     ActionsA.Clear(true);

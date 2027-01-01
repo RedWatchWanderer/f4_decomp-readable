@@ -399,23 +399,22 @@ uint64_t AIProcess_SetSandboxLocation(AIProcess*, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
-uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, BGSProcedureCleanUpContext* arContext)
+void BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, BGSProcedureCleanUpContext* arContext)
 {
     Actor* value1 = arContext->rActor;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
-    const uint64_t callResult1 = BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
+    BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
     const uint64_t value4 = reinterpret_cast<uint64_t>(self->pProcedureExecState);
     if (value4 == 0) {
-        return callResult1;
+        return;
     }
     reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(reinterpret_cast<uint64_t>(arContext));
     Actor* value7 = arContext->rActor;
     AIProcess* pproc = value7->pCurrentProcess;
     if (pproc == 0) {
-        return reinterpret_cast<uint64_t>(value7);
+        return;
     }
-    const uint64_t callResult3 = AIProcess_SetSandboxLocation(pproc, 0);
-    return callResult3;
+    AIProcess_SetSandboxLocation(pproc, 0);
 }
 }   // namespace ns_BGSProcedureSandboxExecState_CleanUp
 
@@ -4180,7 +4179,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4189,7 +4188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox);
 }
 
 // @f4 0x142a5e970  bsmain/bspointerhandlemanager.h:614
@@ -4281,9 +4280,9 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSa
 extern "C" int atexit_atonexit(void* function);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox;
 
-int register_onexit_handler()  // src: reasoned name - onexit registration thunk
+void register_onexit_handler()  // src: reasoned name - onexit registration thunk
 {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox
 
@@ -4603,10 +4602,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedur
 InternedString* BSFixedString_ctor(InternedString* string);
 int atexit_atonexit(void (*cleanup)());
 
-int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox()
+void init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox
 
@@ -4619,10 +4618,10 @@ void BSFixedString_ctor(void* self);                        // BSFixedString::BS
 __int64 atexit_atonexit(__int64 callback);               // register an atexit callback
 void atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox();                                  // atexit destructor for TypeName  // src: PDB 1.10.155
 
-__int64 init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox()
+void init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox()
 {
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureWanderExecState);
-    return atexit_atonexit((__int64)atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox);
+    atexit_atonexit((__int64)atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox);
 }
 
 // @f4 0x142a5ed30  bscore/bscoremath.h:47
@@ -4661,10 +4660,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSandbox {
 extern float fHk2BSScaleSC_BGSProcedureSandbox;
 extern float fBS2HkScaleSC_BGSProcedureSandbox;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureSandbox()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureSandbox()
 {
     fBS2HkScaleSC_BGSProcedureSandbox = 1.0f / fHk2BSScaleSC_BGSProcedureSandbox;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureSandbox;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSandbox
 

@@ -16,7 +16,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_fAvoidNodeRadiusAddSC();                    // atexit destructor for the setting
 
 
-__int64 init_fAvoidNodeRadiusAddSC()
+void init_fAvoidNodeRadiusAddSC()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -28,5 +28,5 @@ __int64 init_fAvoidNodeRadiusAddSC()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_fAvoidNodeRadiusAddSC);
+    atexit_atonexit((__int64)atexit_fAvoidNodeRadiusAddSC);
 }

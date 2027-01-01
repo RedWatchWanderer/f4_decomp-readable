@@ -4185,16 +4185,12 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_BSTSetKeyValuePolicy(EntryTab
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -5049,16 +5045,12 @@ void BSTScatterTableBase_dtor_PipboyMapData(BSTScatterTableBase* container)
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_PipboyMapData(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_PipboyMapData(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9994,10 +9986,9 @@ namespace ns_init_DEG_15_PipboyMapData {
 extern float DEG_1_PipboyMapData;
 extern float DEG_15_PipboyMapData;
 
-float init_DEG_15_PipboyMapData()
+void init_DEG_15_PipboyMapData()
 {
     DEG_15_PipboyMapData = DEG_1_PipboyMapData * 15.0f;
-    return DEG_1_PipboyMapData * 15.0f;
 }
 }   // namespace ns_init_DEG_15_PipboyMapData
 
@@ -10026,10 +10017,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyMapData {
 extern float fHk2BSScaleSC_PipboyMapData;
 extern float fBS2HkScaleSC_PipboyMapData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyMapData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyMapData()
 {
     fBS2HkScaleSC_PipboyMapData = 1.0f / fHk2BSScaleSC_PipboyMapData;
-    return 1.0f / fHk2BSScaleSC_PipboyMapData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyMapData
 

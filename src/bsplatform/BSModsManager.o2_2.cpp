@@ -1824,7 +1824,7 @@ bool BSPlatform::BSModsManager::IsValidForCurrentPlatform(const bnet::UgcContent
     bool bValid = false;
     for (const bnet::Platform* it = arContent.kPlatforms.begin(), *itEnd = arContent.kPlatforms.end(); it != itEnd; ++it)
     {
-        const unsigned int platform = *it;
+        const bnet::Platform platform = *it;
         if (platform == bnet_GetCurrentPlatform())
         {
             bValid = true;

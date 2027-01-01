@@ -205,15 +205,11 @@ struct Cls {
 extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls* self)
 {
     uint32_t uicount = 0;
-    uint32_t i = 0;
-    if (self->Children_iSize > 0) {
-        do {
-            void* obj = self->Children_pBuffer[i];
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            typedef uint32_t (__fastcall *Fn)(void*);
-            uicount += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
-            ++i;
-        } while (i < self->Children_iSize);
+    for (uint32_t i = 0; i < self->Children_iSize; ++i) {
+        void* obj = self->Children_pBuffer[i];
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        typedef uint32_t (__fastcall *Fn)(void*);
+        uicount += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
     }
     return uicount;
 }

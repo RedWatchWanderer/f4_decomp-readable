@@ -522,7 +522,7 @@ struct NiNode
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void DetachChild(void*);
 };
 
 struct NiAVObject
@@ -549,7 +549,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     apArg1->m0 = TESWaterDisplacement_vftable;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->vf61(apArg1->spDisplacementGeometry);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->DetachChild(apArg1->spDisplacementGeometry);
     }
     if (apArg1->spDisplacementGeometry != 0)
     {
@@ -1395,7 +1395,7 @@ struct NiAVObject { // src: CommonLibF4 NiAVObject.h
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void IsTriShape();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -2659,17 +2659,13 @@ struct TESWaterSystem {
 
 extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
 {
-    uint32_t i = 0;
-    if (self->WaterDisplacements_iSize > 0) {
-        do {
-            void* pdisplacement = self->WaterDisplacements_pBuffer[i];
-            void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            typedef void (*Fn)(void*, uint8_t);
-            reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
-            reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
-            ++i;
-        } while (i < self->WaterDisplacements_iSize);
+    for (uint32_t i = 0; i < self->WaterDisplacements_iSize; ++i) {
+        void* pdisplacement = self->WaterDisplacements_pBuffer[i];
+        void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        typedef void (*Fn)(void*, uint8_t);
+        reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
+        reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
     }
 }
 }   // namespace ns_TESWaterSystem_HideAllDisplacementWater
@@ -4132,7 +4128,7 @@ class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
@@ -4142,7 +4138,7 @@ uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (!(pprop == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
-        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
@@ -8039,7 +8035,7 @@ void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*callback)());
 void atexit_TESWaterSystem_bAutoWaterSilhouetteReflections();
 
-int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
+void init_TESWaterSystem_bAutoWaterSilhouetteReflections()
 {
     int32_t* context = &etMemContextS;
     const int32_t previousContext = etMemContextS;
@@ -8047,7 +8043,7 @@ int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_bAutoWaterSilhouetteReflections);
     *context = previousContext;
-    return atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bAutoWaterSilhouetteReflections
 
@@ -8534,7 +8530,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void atexit_TESWaterSystem_bUseWaterReflections();
 int atexit_atonexit(void (*cleanup)());
 
-int init_TESWaterSystem_bUseWaterReflections()
+void init_TESWaterSystem_bUseWaterReflections()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -8543,7 +8539,7 @@ int init_TESWaterSystem_bUseWaterReflections()
     SettingT_INIPrefSettingCollection_pCollection->Add(&TESWaterSystem_bUseWaterReflections);
     *context = previous;
 
-    return atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bUseWaterReflections
 
@@ -8748,8 +8744,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWater()
 extern uint8_t NiAnimationSDMObject;
 void* NiAnimationSDM_ctor(void*);
 
-void* init_NiAnimationSDMObject(void) {
-    return NiAnimationSDM_ctor(&NiAnimationSDMObject);
+void init_NiAnimationSDMObject(void) {
+    NiAnimationSDM_ctor(&NiAnimationSDMObject);
 }
 
 // @f4 0x142a69470  bshavok/bhkconvert.h:58

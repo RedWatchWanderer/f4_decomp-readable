@@ -712,8 +712,7 @@ void BSTScatterTableBase_KillTable_IProcedure(BSTScatterTableBase* self, void (*
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pentry = self->pTable;
     if (pentry) {
-        int uisize = self->uiSize;
-        while (uisize--) {
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -1138,6 +1137,12 @@ EquippedItem* CopyStateAndRetain(EquippedItem* destination, const EquippedItem* 
 
 // @f4 0x140010970
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
+struct EquippedItemData
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 extern "C" void BGSObjectInstance_ctor(void*);
 
 struct EquippedWeapon {
@@ -1156,7 +1161,7 @@ EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, 
     self->spData = src.spData;
     void* p = src.spData;
     if (p)
-        _InterlockedIncrement((long*)((char*)p + 8));
+        _InterlockedIncrement(&((EquippedItemData*)p)->m_uiRefCount);
     self->spData = p;
     return self;
 }
@@ -1341,8 +1346,7 @@ inline void ScatterTable::Clear(EntryCallback callback, bool release)
     if (entries)
     {
         Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        for (uint32_t count = capacity; count-- != 0;)
         {
             if (entry->next)
             {
@@ -2357,7 +2361,7 @@ struct RefObj {
 
 long NiRefObject_DecRefCount(RefObj* self)
 {
-    long uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
+    unsigned int uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
     long r = uiresult - 1;
     if (r == 0) {
         typedef void (*Fn)(RefObj*);
@@ -3046,7 +3050,7 @@ void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* apTable)
 {
     if (!apTable)
         return;
-    int uisize = count;
+    unsigned int uisize = count;
     if (!uisize)
         return;
     Link* p = (Link*)((uint8_t*)apTable + 16);
@@ -3932,7 +3936,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3941,7 +3945,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack
 
@@ -3949,8 +3953,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a01f0  bsresource/bsresourcestreamer.h:162
@@ -3959,9 +3963,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack
 
@@ -3971,9 +3975,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack
 
@@ -3983,9 +3987,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadt
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack
 
@@ -3995,9 +3999,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrac
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack
 

@@ -1537,7 +1537,7 @@ public:
 // src: PC_PDB_2019 0x14000dc20
 void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add(BSResource::StreamRequest* apElement)
 {
-    long i = uiQueueEnd;
+    unsigned int i = uiQueueEnd;
     for (;;) {
         if (((uiQueueStart ^ (i + 1)) & 0x1fff) == 0) {
             Sleep(0);
@@ -1550,7 +1550,7 @@ void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add
         i = uiQueueEnd;
     }
     QueueA[i & 0x1fff] = apElement;
-    long j = uiQueueFetched;
+    unsigned int j = uiQueueFetched;
     while (QueueA[j & 0x1fff]) {
         if (uiQueueFetched == uiQueueEnd) {
             break;
@@ -1609,7 +1609,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* arena, HandleStateWor
 uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -1785,13 +1785,13 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(BSTLocklessQueue_PtrMultiProdCons* self)
 {
-    long i = self->uiQueueStart;
+    unsigned int i = self->uiQueueStart;
     while (i != self->uiQueueEnd) {
         if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i) {
-            void* pelement = self->QueueA[(uint32_t)i & 0x1fff];
-            self->QueueA[(uint32_t)i & 0x1fff] = nullptr;
+            void* pelement = self->QueueA[i & 0x1fff];
+            self->QueueA[i & 0x1fff] = nullptr;
 
-            long j = self->uiQueueFetched;
+            unsigned int j = self->uiQueueFetched;
             while (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
                 if (self->uiQueueFetched == self->uiQueueStart)
                     break;
@@ -2666,7 +2666,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2675,7 +2675,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDef
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper
 
@@ -2684,8 +2684,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper
 
@@ -2695,9 +2695,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferred
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper
 
@@ -2707,9 +2707,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredP
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper
 
@@ -2719,9 +2719,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelpe
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper
 
@@ -2840,7 +2840,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // Reference-counted object: virtual slots, then a 32-bit count.
 struct NiRefObject {
     virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2861,7 +2861,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         NiRefObject* object = cursor->object;
         if (object != 0) {
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
-                object->VirtualSlot1();
+                object->DeleteThis();
             }
         }
     }

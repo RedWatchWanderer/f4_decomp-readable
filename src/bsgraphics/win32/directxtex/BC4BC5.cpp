@@ -418,11 +418,11 @@ void DirectX_FloatToSNorm(float fVal, int8_t* piSNorm)
 
 void* DirectX_FindEndPointsBC4U(void* a_target, void* a_first, void* a_second);
 
-void* DirectX_FindEndPointsBC5U(void* theTexelsU, void* theTexelsV, void* endpointU_0, void* endpointU_1, void* endpointV_0,
+void DirectX_FindEndPointsBC5U(void* theTexelsU, void* theTexelsV, void* endpointU_0, void* endpointU_1, void* endpointV_0,
                     void* endpointV_1)
 {
     DirectX_FindEndPointsBC4U(theTexelsU, endpointU_0, endpointU_1);
-    return DirectX_FindEndPointsBC4U(theTexelsV, endpointV_0, endpointV_1);
+    DirectX_FindEndPointsBC4U(theTexelsV, endpointV_0, endpointV_1);
 }
 
 // @f4 0x141d5a7f0  bsgraphics/win32/directxtex/BC4BC5.cpp:307

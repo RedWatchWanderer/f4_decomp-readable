@@ -42,6 +42,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 #include "BSFixedString.h"
+class TESImageSpaceModifier;
 
 // @f4 0x1404f1270  shared/tesforms/gameplay/TESScriptFunctions.cpp:1948
 namespace ns_Script_DamageActorValueFunction {
@@ -1496,7 +1497,7 @@ public:
 bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned& auiOffset)
 {
     float fstrength = 1.0f;
-    void* pmod = 0;
+    TESImageSpaceModifier* pmod = 0;
     afReturnValue = 0.0f;
 
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmod, &fstrength))
@@ -2242,7 +2243,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
             pointArray[0] = kCenter;
             float ang = BSRandom::Float0To1() * DEG_45_TESScriptFunctions;
             NiPoint3* p = &pointArray[1];
-            for (int i = 0; i < 8; ++i) {
+            for (unsigned int i = 0; i < 8; ++i) {
                 NiPoint3* cur = p++;
                 NiPoint3 dir;
                 dir.x = cosf(ang);
@@ -2260,7 +2261,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                     BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&calcobjA), 0x10, 0x58);
                 static_cast<TESBoundObject*>(apObject)->leveledList.CalculateCurrentFormList(
                     icalclevel, (unsigned short)aiCount, calcobjA, DEFAULT, true, 0, 0);
-                for (unsigned int index = 0; index < calcobjA.size; ++index) {
+                for (int index = 0; index < calcobjA.size; ++index) {
                     if (calcobjA[index].object && calcobjA[index].count > 0) {
                         do {
                             NEW_REFR_DATA refData(kCenter, kRot, calcobjA[index].object,

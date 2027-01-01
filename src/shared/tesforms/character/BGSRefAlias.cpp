@@ -2564,8 +2564,7 @@ void HeapHashMap::BSTScatterTableBase_KillTable_BGSBaseAlias_uint(void (*aFuncto
     if (entries)
     {
         MapEntry* pentry = entries;
-        uint32_t uisize = capacity;
-        while (uisize--)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
             if (pentry->next)
             {
@@ -3957,8 +3956,7 @@ void BSTScatterTableBase_dtor_BGSBaseAlias_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSBaseAlias_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -4010,8 +4008,7 @@ void BSTScatterTableBase_dtor_BGSBaseAlias_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSBaseAlias_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -4064,8 +4061,7 @@ void BSTScatterTableBase_dtor_SpellItem(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SpellItem(entry, &entry->owner);
                 entry->data = 0;
@@ -4118,8 +4114,7 @@ void BSTScatterTableBase_dtor_BGSRefAlias_TESFaction(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESFaction(entry, &entry->owner);
                 entry->data = 0;
@@ -4193,16 +4188,10 @@ void BSTScatterTableBase_dtor_TESPackage(ResourceTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
-            {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            }
-            while (remaining);
+            entry->Clear();
+            ++entry;
         }
 
         BSTScatterTableEntry* storage = table->entries;
@@ -4251,8 +4240,7 @@ void BSTScatterTableBase_dtor_BGSRefAlias_BGSKeyword(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_BGSKeyword(entry, &entry->owner);
                 entry->data = 0;
@@ -4306,8 +4294,7 @@ void BSTScatterTableBase_dtor_BGSRefAlias_BGSKeywordForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_BGSKeywordForm(entry, &entry->owner);
                 entry->data = 0;
@@ -4376,8 +4363,7 @@ void PointerRegistry::BSTScatterTableBase_dtor_BGSMessage()
     BSTScatterTableEntry_BGSRefAlias_ptr_BGSMessage_ptr* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining--)
+        for (uint32_t remaining = capacity; remaining-- != 0;)
         {
             if (entry->pNext)
             {
@@ -4429,8 +4415,7 @@ void BSTScatterTableBase_dtor_BGSOverridePackCollection(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSOverridePackCollection(entry, &entry->owner);
                 entry->data = 0;
@@ -4484,8 +4469,7 @@ void BSTScatterTableBase_dtor_BGSVoiceType(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSVoiceType(entry, &entry->owner);
                 entry->data = 0;
@@ -4539,8 +4523,7 @@ void BSTScatterTableBase_dtor_BGSRefAlias_TESContainer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESContainer(entry, &entry->owner);
                 entry->data = 0;
@@ -4593,8 +4576,7 @@ void BSTScatterTableBase_dtor_BGSRefAlias_TESLevItem(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem(entry, &entry->owner);
                 entry->data = 0;

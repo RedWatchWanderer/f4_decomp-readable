@@ -684,7 +684,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sou
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -693,7 +693,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect
 
@@ -771,10 +771,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect {
 extern float fHk2BSScaleSC_SoulTrapEffect;
 extern float fBS2HkScaleSC_SoulTrapEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect()
+void init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect()
 {
     fBS2HkScaleSC_SoulTrapEffect = 1.0f / fHk2BSScaleSC_SoulTrapEffect;
-    return 1.0f / fHk2BSScaleSC_SoulTrapEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect
 

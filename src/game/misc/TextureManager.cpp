@@ -3667,7 +3667,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tex
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3676,7 +3676,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Textur
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
 
@@ -3694,9 +3694,9 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Textu
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager
 
@@ -3810,9 +3810,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CellWatcher is statically initialised with the `anonymous namespace'::CellDetachWatcher vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::CellDetachWatcher object.
-int RegisterExitDestructor_CellDetachWatcher()
+void RegisterExitDestructor_CellDetachWatcher()
 {
-    return atexit_atonexit(atexit_CellWatcher);
+    atexit_atonexit(atexit_CellWatcher);
 }
 }   // namespace ns_init_CellWatcher
 
@@ -3902,9 +3902,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects0 is statically initialised with the ProcessObjectsDetached vtable)
 // Registers the exit-time destructor of that ProcessObjectsDetached object.
-int RegisterExitDestructor_ProcessObjectsDetached()
+void RegisterExitDestructor_ProcessObjectsDetached()
 {
-    return atexit_atonexit(atexit_UDObjects0);
+    atexit_atonexit(atexit_UDObjects0);
 }
 }   // namespace ns_init_UDObjects0
 
@@ -3915,9 +3915,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects1 is statically initialised with the ProcessObjects1 vtable)
 // Registers the exit-time destructor of that ProcessObjects1 object.
-int RegisterExitDestructor_ProcessObjects1()
+void RegisterExitDestructor_ProcessObjects1()
 {
-    return atexit_atonexit(atexit_UDObjects1);
+    atexit_atonexit(atexit_UDObjects1);
 }
 }   // namespace ns_init_UDObjects1
 
@@ -3928,9 +3928,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects2 is statically initialised with the ProcessObjects2 vtable)
 // Registers the exit-time destructor of that ProcessObjects2 object.
-int RegisterExitDestructor_ProcessObjects2()
+void RegisterExitDestructor_ProcessObjects2()
 {
-    return atexit_atonexit(atexit_UDObjects2);
+    atexit_atonexit(atexit_UDObjects2);
 }
 }   // namespace ns_init_UDObjects2
 
@@ -3941,9 +3941,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects3 is statically initialised with the ProcessObjects3 vtable)
 // Registers the exit-time destructor of that ProcessObjects3 object.
-int RegisterExitDestructor_ProcessObjects3()
+void RegisterExitDestructor_ProcessObjects3()
 {
-    return atexit_atonexit(atexit_UDObjects3);
+    atexit_atonexit(atexit_UDObjects3);
 }
 }   // namespace ns_init_UDObjects3
 
@@ -3954,9 +3954,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects4 is statically initialised with the ProcessObjects4 vtable)
 // Registers the exit-time destructor of that ProcessObjects4 object.
-int RegisterExitDestructor_ProcessObjects4()
+void RegisterExitDestructor_ProcessObjects4()
 {
-    return atexit_atonexit(atexit_UDObjects4);
+    atexit_atonexit(atexit_UDObjects4);
 }
 }   // namespace ns_init_UDObjects4
 
@@ -3967,9 +3967,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsDecals is statically initialised with the ProcessObjectsDecals vtable)
 // Registers the exit-time destructor of that ProcessObjectsDecals object.
-int RegisterExitDestructor_ProcessObjectsDecals()
+void RegisterExitDestructor_ProcessObjectsDecals()
 {
-    return atexit_atonexit(atexit_UDObjectsDecals);
+    atexit_atonexit(atexit_UDObjectsDecals);
 }
 }   // namespace ns_init_UDObjectsDecals
 
@@ -3980,9 +3980,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsGrass is statically initialised with the ProcessObjectsGrass vtable)
 // Registers the exit-time destructor of that ProcessObjectsGrass object.
-int RegisterExitDestructor_ProcessObjectsGrass()
+void RegisterExitDestructor_ProcessObjectsGrass()
 {
-    return atexit_atonexit(atexit_UDObjectsGrass);
+    atexit_atonexit(atexit_UDObjectsGrass);
 }
 }   // namespace ns_init_UDObjectsGrass
 
@@ -3993,9 +3993,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsLOD is statically initialised with the ProcessObjectsLOD vtable)
 // Registers the exit-time destructor of that ProcessObjectsLOD object.
-int RegisterExitDestructor_ProcessObjectsLOD()
+void RegisterExitDestructor_ProcessObjectsLOD()
 {
-    return atexit_atonexit(atexit_UDObjectsLOD);
+    atexit_atonexit(atexit_UDObjectsLOD);
 }
 }   // namespace ns_init_UDObjectsLOD
 
@@ -4052,10 +4052,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager {
 extern float fHk2BSScaleSC_TextureManager;
 extern float fBS2HkScaleSC_TextureManager;
 
-float init_bhkConvert_fBS2HkScaleSC_TextureManager()
+void init_bhkConvert_fBS2HkScaleSC_TextureManager()
 {
     fBS2HkScaleSC_TextureManager = 1.0f / fHk2BSScaleSC_TextureManager;
-    return 1.0f / fHk2BSScaleSC_TextureManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager
 
@@ -4400,11 +4399,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects0;
 extern void* UDObjects0_at_8;
 
-void* atexit_UDObjects0()
+void atexit_UDObjects0()
 {
     UDObjects0 = ProcessObjects_vftable;
     UDObjects0_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects0
 
@@ -4417,11 +4415,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects1;
 extern void* UDObjects1_at_8;
 
-void* atexit_UDObjects1()
+void atexit_UDObjects1()
 {
     UDObjects1 = ProcessObjects_vftable;
     UDObjects1_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects1
 
@@ -4434,11 +4431,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects2;
 extern void* UDObjects2_at_8;
 
-void* atexit_UDObjects2()
+void atexit_UDObjects2()
 {
     UDObjects2 = ProcessObjects_vftable;
     UDObjects2_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects2
 
@@ -4451,11 +4447,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects3;
 extern void* UDObjects3_at_8;
 
-void* atexit_UDObjects3()
+void atexit_UDObjects3()
 {
     UDObjects3 = ProcessObjects_vftable;
     UDObjects3_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects3
 
@@ -4468,11 +4463,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects4;
 extern void* UDObjects4_at_8;
 
-void* atexit_UDObjects4()
+void atexit_UDObjects4()
 {
     UDObjects4 = ProcessObjects_vftable;
     UDObjects4_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects4
 
@@ -4485,11 +4479,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsDecals;
 extern void* UDObjectsDecals_at_8;
 
-void* atexit_UDObjectsDecals()
+void atexit_UDObjectsDecals()
 {
     UDObjectsDecals = ProcessObjects_vftable;
     UDObjectsDecals_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsDecals
 
@@ -4502,11 +4495,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsGrass;
 extern void* UDObjectsGrass_at_8;
 
-void* atexit_UDObjectsGrass()
+void atexit_UDObjectsGrass()
 {
     UDObjectsGrass = ProcessObjects_vftable;
     UDObjectsGrass_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsGrass
 
@@ -4519,11 +4511,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsLOD;
 extern void* UDObjectsLOD_at_8;
 
-void* atexit_UDObjectsLOD()
+void atexit_UDObjectsLOD()
 {
     UDObjectsLOD = ProcessObjects_vftable;
     UDObjectsLOD_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsLOD
 

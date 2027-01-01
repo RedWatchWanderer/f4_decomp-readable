@@ -145,16 +145,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_Writer_MemberWriteFlags_dtor
 
@@ -484,15 +484,15 @@ public:
 
 void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkBinaryTagfileWriter
 
@@ -961,12 +961,10 @@ Dummy* hkMapBase::findKey(hkDataObject_Handle key) const
     int mod = m_hashMod;
     if (mod > 0) {
         unsigned __int64 h = (unsigned __int64)key.p0 >> 4;
-        unsigned int idx = (unsigned int)(h * 0x9e3779b1ULL) & (unsigned int)mod;
-        while (m_elem[idx].key.p0 != (void*)-1) {
+        for (unsigned int idx = (unsigned int)(h * 0x9e3779b1ULL) & (unsigned int)mod; m_elem[idx].key.p0 != (void*)-1; idx = (idx + 1) & (unsigned int)mod) {
             Pair* elem = &m_elem[idx];
             if (elem->key.p0 == key.p0 && elem->key.p1 == key.p1)
                 return (Dummy*)(unsigned __int64)idx;
-            idx = (idx + 1) & (unsigned int)mod;
         }
     }
     return (Dummy*)(__int64)(mod + 1);

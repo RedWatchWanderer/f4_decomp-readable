@@ -44,7 +44,7 @@
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
 struct NiRefObject {
     virtual void vslot_0();
-    virtual void vslot_1();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -72,7 +72,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(BSTArray_NiPointe
                     NiRefObject* ref = &contained->ref;
                     uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
-                        ref->vslot_1();
+                        ref->DeleteThis();
                     }
                 }
             }

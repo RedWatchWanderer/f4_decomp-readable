@@ -104,15 +104,14 @@ uint64_t NiAVObject_LoadBinary();
 uint64_t NiBound_LoadBinary(uint64_t, NiStream*);
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
+void BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiAVObject_LoadBinary();
     NiBound_LoadBinary(self + 0x120, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    const uint64_t callResult6 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x150), 8);
-    return callResult6;
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x150), 8);
 }
 
 // @f4 0x141bb09f0  gamebryo/corelibs/nimain/BSGeometry.cpp:364
@@ -416,7 +415,7 @@ public:
     virtual void SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
+void BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
@@ -426,8 +425,7 @@ uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value10));
-    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x150, 8);
-    return callResult6;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x150, 8);
 }
 
 // @f4 0x141bb0bb0  gamebryo/corelibs/nimain/BSGeometry.cpp:430
@@ -1408,6 +1406,16 @@ void* BSGeometry_GetVertexDesc(Obj* self)
 // @f4 0x141bb1640  gamebryo/corelibs/nimain/BSGeometry.cpp:43
 namespace ns_BSGeometry_ctor_uint64 {
 // src: PC_PDB_2019 0x141bb1640 (declaration types; members are read and written at byte offsets)
+struct BSGeometry
+{
+    char pad0[0x140];
+    uint64_t spSkinInstance; // +0x140
+    uint64_t pRendererData; // +0x148
+    uint64_t uiVertexDesc; // +0x150
+    char pad158[0x1];
+    bool Registered; // +0x159
+};
+
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -1433,10 +1441,10 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
     *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x12c) = 0;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
     ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x140) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x148) = apRendererData;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x150) = auiVertexDesc;
-    ((uint8_t*)((uint8_t*)(uint8_t*)self + 0x159))[0] = (uint8_t)0x0;
+    ((BSGeometry*)self)->spSkinInstance = (uint64_t)0;
+    ((BSGeometry*)self)->pRendererData = apRendererData;
+    ((BSGeometry*)self)->uiVertexDesc = auiVertexDesc;
+    (&((BSGeometry*)self)->Registered)[0] = (uint8_t)0x0;
     t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
     if ((t0 != (uint64_t)0)) {
         ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
@@ -1511,7 +1519,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t bytes);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -1844,19 +1852,18 @@ void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
     if (abSetFlag) {
         object->ulFlags |= uimask;
     } else {
-        *(uint64_t*)((char*)object + 0x30) &= ~uimask;
+        object->ulFlags &= ~uimask;
     }
 }
 
 // @f4 0x141bb1960  gamebryo/corelibs/nimain/NiAVObject.inl:199
-uint64_t NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
+void NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
 {
     if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000000ULL);
-        return 0x400000000000ULL;
+        return;
     }
     self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xffffbfffffffffffULL);
-    return 0xffffbfffffffffffULL;
 }
 
 // @f4 0x141bb1990  gamebryo/corelibs/nimain/BSGeometry.h:97

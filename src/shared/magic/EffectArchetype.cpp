@@ -358,59 +358,91 @@ uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
 
 // @f4 0x14006c8a0  shared/ai/ActorValue.h:193
 namespace ns_ActorValue_QAGGRESSION {
+struct ActorValue
+{
+    char pad0[0x10];
+    void* pAGGRESSION; // +0x10
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QAGGRESSION()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x10);
+    return ((ActorValue*)resources)->pAGGRESSION;
 }
 }   // namespace ns_ActorValue_QAGGRESSION
 
 // @f4 0x14006c8c0  shared/ai/ActorValue.h:210
+struct ActorValue
+{
+    char pad0[0x98];
+    void* pCONFIDENCE; // +0x98
+    char padA0[0x280];
+    void* pPARALYSIS; // +0x320
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QCONFIDENCE()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x98);
+    return ((ActorValue*)resources)->pCONFIDENCE;
 }
 
 // @f4 0x14006c8e0  shared/ai/ActorValue.h:218
 namespace ns_ActorValue_QHEALTH {
+struct ActorValue
+{
+    char pad0[0xD8];
+    void* pHEALTH; // +0xD8
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QHEALTH()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0xd8);
+    return ((ActorValue*)resources)->pHEALTH;
 }
 }   // namespace ns_ActorValue_QHEALTH
 
 // @f4 0x14006c900  shared/ai/ActorValue.h:224
 namespace ns_ActorValue_QINVISIBILITY {
+struct ActorValue
+{
+    char pad0[0x108];
+    void* pINVISIBILITY; // +0x108
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QINVISIBILITY()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x108);
+    return ((ActorValue*)resources)->pINVISIBILITY;
 }
 }   // namespace ns_ActorValue_QINVISIBILITY
 
 // @f4 0x14006c920  shared/ai/ActorValue.h:236
 namespace ns_ActorValue_QNIGHT_EYE_BONUS {
+struct ActorValue
+{
+    char pad0[0x168];
+    void* pNIGHT_EYE_BONUS; // +0x168
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QNIGHT_EYE_BONUS()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x168);
+    return ((ActorValue*)resources)->pNIGHT_EYE_BONUS;
 }
 }   // namespace ns_ActorValue_QNIGHT_EYE_BONUS
 
@@ -421,18 +453,24 @@ extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QPARALYSIS()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x320);
+    return ((ActorValue*)resources)->pPARALYSIS;
 }
 
 // @f4 0x14006c970  shared/ai/ActorValue.h:274
 namespace ns_ActorValue_QWEAPON_SPEED_MULT {
+struct ActorValue
+{
+    char pad0[0x290];
+    void* pWEAPON_SPEED_MULT; // +0x290
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QWEAPON_SPEED_MULT()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x290);
+    return ((ActorValue*)resources)->pWEAPON_SPEED_MULT;
 }
 }   // namespace ns_ActorValue_QWEAPON_SPEED_MULT
 

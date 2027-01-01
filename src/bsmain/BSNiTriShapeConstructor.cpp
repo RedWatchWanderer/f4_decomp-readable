@@ -197,11 +197,9 @@ void BSNiTriShapeConstructor::AddTriangles(BSScrapArray<NiPoint3> const& arVerte
         arIndicesArray.size() + uiIndicesCount > 0x2fffd)
         Flush();
 
-    unsigned int j = 0;
-    while (j < arIndicesArray.size()) {
+    for (unsigned int j = 0; j < arIndicesArray.size(); ++j) {
         unsigned short idx = arIndicesArray[j] + uiVertexCount;
         pIndicesArray[uiIndicesCount++] = idx;
-        ++j;
     }
 
     unsigned int i = 0;

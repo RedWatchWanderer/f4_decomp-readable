@@ -649,11 +649,11 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 namespace ns_CombatBehaviorEvadeThreat_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long count;
   void release() {
     if (!(_InterlockedDecrement(&count) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {
@@ -894,7 +894,7 @@ public:
     virtual void Slot09();
     virtual void Slot10();
     virtual void DoWriteNumericID();
-    virtual void WriteSmartPointer(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 12
+    virtual void DoWritePathingRequest(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 12
 };
 
 class PathingStreamSaveGame : public BSPathingStreamWrite
@@ -934,7 +934,7 @@ void CombatBehaviorAvoidThreat::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) co
     {
         PathingStreamSaveGame stream(apSaveGameBuffer);
         BSPathingStreamWrite& rStream = stream;
-        rStream.WriteSmartPointer(spPath);
+        rStream.DoWritePathingRequest(spPath);
     }
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
     WaitTimer.SaveGame(apSaveGameBuffer);

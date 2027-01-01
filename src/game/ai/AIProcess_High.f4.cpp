@@ -4466,7 +4466,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
             }
             else
             {
-                int icommand = GetCommandType();
+                unsigned int icommand = GetCommandType();
                 NiPointer<TESObjectREFR> spref2 = GetRefSmartPointer(AIProcess_GetTarget());
                 apActor->DoCommand(spref2);
                 if (!GetCommandPackage())

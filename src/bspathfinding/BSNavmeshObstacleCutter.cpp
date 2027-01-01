@@ -2579,7 +2579,7 @@ extern "C" bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_us
     } else {
         uihash = aKey->iEdgeIndex + aKey->usTriangle * 4;
     }
-    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
     while (iresult == 0) {
         BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(self);
         iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(self, self->pTable, uihash, aKey, aValue, arPreviousValue);
