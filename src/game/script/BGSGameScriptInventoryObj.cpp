@@ -10,6 +10,8 @@
 #include "shared/HandlePolicy.h"
 #include "shared/FixedString.h"
 #include "TESForm.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1412c64a0  game/script/BGSGameScriptInventoryObj.cpp:20
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
@@ -30,23 +32,25 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj
 
 // @f4 0x1412c64c0  game/script/BGSGameScriptInventoryObj.cpp:29
 namespace ns_GameScript_FormOrInventoryObj_ctor_uint64 {
+struct FormOrInventoryObj { TESForm* pFormOrContainer; unsigned short usUniqueID; };   // the members used here
+
 uint64_t GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GameVM;
 
-uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t self, uint64_t ahObj)
+FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj* self, uint64_t ahObj)
 {
     uint64_t outputValue1;
-    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
+    self->pFormOrContainer = 0;
+    self->usUniqueID = 0;
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GameVM;
     outputValue1 = static_cast<uint64_t>(0);
-    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x8, self);
+    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uint64_t>(&self->usUniqueID), reinterpret_cast<uint64_t>(self));
     const uint64_t value6 = outputValue1;
     if (value6 == 0) {
         return self;
     }
-    *reinterpret_cast<uint64_t*>(self) = value6;
+    self->pFormOrContainer = reinterpret_cast<TESForm*>(value6);
     return self;
 }
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
@@ -258,10 +262,10 @@ extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* item, uint32_t key);
 
 // Visitor: registers a present item under its key; always returns false.
-bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key, void* const* aHandle)
+bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key, const layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *aHandle, *key);
+    if (aHandle->pEntry)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, aHandle->pEntry, *key);
     return false;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call
@@ -271,10 +275,10 @@ namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call

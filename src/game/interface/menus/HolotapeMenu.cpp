@@ -32,16 +32,31 @@
 #include "enums/BSContainer.h"
 #include "enums/TESAudio.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/ExtraDataList.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/NiPointer_TESObjectREFR.h"
+#include "layout/Ptr_Movie.h"
 
 // @f4 0x140b81d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_3917b636_operator_call
@@ -870,31 +885,38 @@ int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x140b837c0  game/interface/menus/HolotapeMenu.cpp:263
 namespace ns_HolotapeMenu_lambda_ea6bc415_operator_call {
-void ExtraDataList_GetUniqueID(char*, char*, char*);
-char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(char*, char*);
+struct lambda_ea6bc415   // the members used here
+{
+    unsigned short* ustapeuniqueID;   // 0x00
+    unsigned int* uitapebaseID;   // 0x08
+    layout::NiPointer_TESObjectREFR* sptaperef;   // 0x10
+};
+
+void ExtraDataList_GetUniqueID(ExtraDataList*, char*, char*);
+char* ExtraDataList_GetOriginalReference(ExtraDataList*, uint64_t*);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(char*, layout::NiPointer_TESObjectREFR*);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(char* self, char* arItem)
+uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(lambda_ea6bc415* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
     char* value1 = pPlayer_2;
     char* value2 = *reinterpret_cast<char**>((value1 + 0xA40));
-    char* value3 = *reinterpret_cast<char**>(arItem);
-    if (value3 == value2) {
-        char* value4 = *reinterpret_cast<char**>((arItem + 0x8));
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        char* value6 = *reinterpret_cast<char**>(self);
-        char* value7 = *reinterpret_cast<char**>((value4 + 0x18));
+    TESBoundObject* value3 = arItem->pObject;
+    if (reinterpret_cast<char*>(value3) == value2) {
+        layout::BGSInventoryItem_Stack* value4 = arItem->spStackData.pPtr;
+        char* value5 = reinterpret_cast<char*>(self->uitapebaseID);
+        char* value6 = reinterpret_cast<char*>(self->ustapeuniqueID);
+        ExtraDataList* value7 = value4->spExtra.pPtr;
         ExtraDataList_GetUniqueID(value7, value6, value5);
-        char* value9 = *reinterpret_cast<char**>((arItem + 0x8));
-        char* value10 = *reinterpret_cast<char**>((value9 + 0x18));
+        layout::BGSInventoryItem_Stack* value9 = arItem->spStackData.pPtr;
+        ExtraDataList* value10 = value9->spExtra.pPtr;
         char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-        char* value12 = *reinterpret_cast<char**>((self + 0x10));
+        layout::NiPointer_TESObjectREFR* value12 = self->sptaperef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result11, value12);
     }
-    char* value15 = *reinterpret_cast<char**>(self);
+    char* value15 = reinterpret_cast<char*>(self->ustapeuniqueID);
     uint16_t value16 = *reinterpret_cast<uint16_t*>(value15);
     bool value17 = value16 == 0;
     return value17;
@@ -906,10 +928,10 @@ namespace ns_HolotapeMenu_lambda_c18c960f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_c18c960f_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_c18c960f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_c18c960f_operator_call
@@ -919,10 +941,10 @@ namespace ns_HolotapeMenu_lambda_024f705e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_024f705e_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_024f705e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_024f705e_operator_call
@@ -932,10 +954,10 @@ namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_0a2d529a_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_0a2d529a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call
@@ -945,10 +967,10 @@ namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_b00bfedc_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_b00bfedc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call
@@ -958,10 +980,10 @@ namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HolotapeMenu_lambda_f4c58d94_operator_call(unsigned int* apValue, void** aHandle)
+bool HolotapeMenu_lambda_f4c58d94_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call
@@ -1706,21 +1728,23 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
 
 // @f4 0x140b843a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor {
+struct BSTArray_HolotapeSaveData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveData* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1729,9 +1753,9 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -2156,19 +2180,21 @@ uint32_t HolotapeSaveDataArray::AddUninitialized()
 
 // @f4 0x140b84860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear {
+struct BSTArray_HolotapeSaveData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSaveData* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -2179,7 +2205,7 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *self,char ab
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -2266,20 +2292,22 @@ extern "C" void PipboyHolotapeMenu_ProcessCancel(PipboyHolotapeMenu* self)
 
 // @f4 0x140b84ac0  game/interface/menus/HolotapeMenu.cpp:587
 namespace ns_TerminalHolotapeMenu_ProcessCancel {
+struct TerminalHolotapeMenu { char pad00[0x40]; layout::Ptr_Movie pUIMovie; };   // the members used here
+
 char* InterfaceStrings_QTerminalHolotapeMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 void UIUtils_PlayMenuSound_char(const char*);
-void TerminalMenuUtils_StopHolotapeMovie(char*);
+void TerminalMenuUtils_StopHolotapeMovie(layout::Movie*);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TerminalHolotapeMenu_ProcessCancel(char* self)
+void TerminalHolotapeMenu_ProcessCancel(TerminalHolotapeMenu* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     char* result2 = InterfaceStrings_QTerminalHolotapeMenu();
     UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
     UIUtils_PlayMenuSound_char("UITerminalHolotapeProgramQuit");
-    char* value5 = *reinterpret_cast<char**>((self + 0x40));
+    layout::Movie* value5 = self->pUIMovie.pObject;
     TerminalMenuUtils_StopHolotapeMovie(value5);
 }
 }   // namespace ns_TerminalHolotapeMenu_ProcessCancel

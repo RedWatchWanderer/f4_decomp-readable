@@ -14,6 +14,10 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1412bdac0  bsmain/BSQueuedResourceCollection.h:216
 extern "C" {
@@ -256,10 +260,10 @@ namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_b064fc8d_operator_call(unsigned int* apValue, void** aHandle)
+bool UISaveLoadStaticData_lambda_b064fc8d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call
@@ -277,9 +281,9 @@ struct ResHandle
 };
 
 // Reschedules a texture-streaming entry for the loaded handle.  // src: PDB 1.10.155
-bool UISaveLoadStaticData_lambda_b8284df8_operator_call(const ResHandle* aHandle, void** aEntries)
+bool UISaveLoadStaticData_lambda_b8284df8_operator_call(const ResHandle* aHandle, layout::BSResource_RHandleType_Entry_NiTexture* aEntries)
 {
-	void* entry = *aEntries;
+	void* entry = aEntries->pEntry;
 	if (entry != nullptr)
 		BSResource_Streamer_RescheduleEntry_NiTexture((__int64)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200), (__int64)entry,
 			(int)(unsigned __int64)aHandle->pEntry);
@@ -328,10 +332,10 @@ namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_3b2bfefd_operator_call(unsigned int* apValue, void** aHandle)
+bool UISaveLoadStaticData_lambda_3b2bfefd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call
@@ -341,10 +345,10 @@ namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadStaticData_lambda_12964331_operator_call(unsigned int* apValue, void** aHandle)
+bool UISaveLoadStaticData_lambda_12964331_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call

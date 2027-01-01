@@ -39,6 +39,11 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSResource_ID.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTBTreePolicy_Value_DataList.h"
+#include "layout/BSTSmartPointer_Stream.h"
 
 // @f4 0x141c81450  bsmain/BSStaticTriShapeDB.cpp:49
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -1372,9 +1377,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSStaticTriShapeDB_lambda_4336fd2a_operator_call(HandleOwner* owner, void** aHandle)
+bool BSStaticTriShapeDB_lambda_4336fd2a_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -3386,6 +3391,8 @@ uint32_t QueuedResourceList::DrainPending() {
 
 // @f4 0x141c85dc0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a {
+struct lambda_4336fd2a { int aeNewPriority; };   // the members used here
+
 // addr: 0x141c9e280
 // src: reasoned name
 
@@ -3405,7 +3412,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(Group* self, uint32_t* aFunctor)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(Group* self, lambda_4336fd2a* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -3421,7 +3428,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, item2, *aFunctor);
+                    BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -3749,19 +3756,21 @@ PoolOwner::PoolOwner()
 
 // @f4 0x141c86340  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BSSHA1 {
+struct Node;
+
 uint64_t BSTObjectArenaHeapAlloc_Allocate(uint64_t, uint32_t);
 
-uint64_t BSTBTreePolicy_ctor_BSSHA1(uint64_t self)
+uint64_t BSTBTreePolicy_ctor_BSSHA1(layout::BSTBTreePolicy_Value_DataList* self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0x14;
-    const uint64_t callResult1 = BSTObjectArenaHeapAlloc_Allocate(self, 0x400);
+    self->uiActiveEntry = 0;
+    self->pRoot = nullptr;
+    self->pAvailNodes = nullptr;
+    self->uiAllocatedSize = 0x14;
+    const uint64_t callResult1 = BSTObjectArenaHeapAlloc_Allocate(reinterpret_cast<uint64_t>(self), 0x400);
     *reinterpret_cast<uint32_t*>(callResult1 + 0x3c8) = 0;
     *reinterpret_cast<uint64_t*>(callResult1 + 0x320) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
-    return self;
+    self->pRoot = reinterpret_cast<Node*>(callResult1);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSSHA1
 
@@ -4441,11 +4450,14 @@ Entry* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Entry* self, ID* aNameID, 
 
 // @f4 0x141c86f40  bsmain/BSStaticTriShapeDB.cpp:215
 namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_2 {
+struct Entry { layout::BSResource_ID NameID; char pad0c[0x4]; layout::BSTSmartPointer_Stream Stream; };   // the members used here
+
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+Entry* InitializeFields0And8And10(Entry* fields) {
+    fields->NameID.uiFile = 0;
+    fields->NameID.uiExt = 0;
+    fields->NameID.uiDir = 0;
+    fields->Stream.pPtr = nullptr;
     return fields;
 }
 }   // namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_2
@@ -4490,15 +4502,19 @@ Handle* BSQueuedResourceCollection_HandleEntry_ctor_BSStaticTriShapeDB_2(Handle*
 
 // @f4 0x141c86fd0  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_CpuBuffer {
+class Entry_CpuBuffer;
+struct RHandleType { Entry_CpuBuffer* pEntry; };   // the members used here
+struct HandleEntry { RHandleType Handle; BSFixedString Name; unsigned int NextBusy; };   // the members used here
+
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_CpuBuffer(void** apThis, void** amHandle, void* amName)
+void** BSQueuedResourceCollection_HandleEntry_ctor_CpuBuffer(HandleEntry* apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *amHandle;
+	apThis->Handle.pEntry = reinterpret_cast<Entry_CpuBuffer*>(*amHandle);
 	*amHandle = 0;
-	BSFixedString_ctor_3(apThis + 1, amName);
-	*reinterpret_cast<int*>(apThis + 2) = -1;
-	return apThis;
+	BSFixedString_ctor_3(&apThis->Name, amName);
+	apThis->NextBusy = -1;
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_CpuBuffer
 
@@ -6353,7 +6369,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lock, uint32_t* arSleeper)
+void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lock, BSSafeSleep* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -6368,10 +6384,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lo
         }
         if (prev < 0)
         {
-            uint32_t n = *arSleeper;
+            uint32_t n = arSleeper->uiCounter;
             if (n < 10000)
             {
-                *arSleeper = n + 1;
+                arSleeper->uiCounter = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }
@@ -7143,18 +7159,20 @@ bool BSBTreeFile_BPTree_CursorBalancedInsert_BSStaticTriShapeDB(IndexBuilder* bu
 
 // @f4 0x141c89930  bssystem/BSTBTreeFile.h:859
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_BSStaticTriShapeDB {
+struct Cursor { char pad00[0x30]; unsigned int uiPosA[3]; unsigned int uiDepth; };   // the members used here
+
 void BSStaticTriShapeDB_Index_Entry_operator_assign(void* ctx, void* elem);
 
-bool BSBTreeFile_BPTree_CursorGetAt_BSStaticTriShapeDB(const unsigned int* owner, unsigned char* arCursor, void* arEntry)
+bool BSBTreeFile_BPTree_CursorGetAt_BSStaticTriShapeDB(const unsigned int* owner, Cursor* arCursor, void* arEntry)
 {
     bool found = false;
     unsigned char* slab;
     unsigned int idx;
     unsigned int count = owner[0x1c / 4];
-    if (*(unsigned int*)(arCursor + 0x3c) == count) {
+    if (arCursor->uiDepth == count) {
         size_t last = count - 1;
-        slab = *(unsigned char**)(arCursor + last * 16);
-        idx = *(unsigned int*)(arCursor + 0x30 + last * 4);
+        slab = *(unsigned char**)(reinterpret_cast<unsigned char*>(arCursor) + last * 16);
+        idx = *(unsigned int*)(reinterpret_cast<unsigned char*>(&arCursor->uiPosA) + last * 4);
         found = idx < (*(unsigned int*)(slab + 0xffc) & 0x7fffffffu);
     }
     if (found) {
@@ -7936,13 +7954,15 @@ void BSStaticTriShapeDB_CsgStream_DoClose()
 
 // @f4 0x141c8a230  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_02472ac0(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_02472ac0(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB
 
@@ -8189,16 +8209,20 @@ BSResource::ErrorCode CsgStream::DoPrefetchAt(unsigned __int64 aBytes, unsigned 
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoPrefetchAt
 
 // @f4 0x141c8a3c0  bsmain/BSStaticTriShapeDB.cpp:603
-uint64_t BSStaticTriShapeDB_CsgStream_DoReadAt(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_BSStaticTriShapeDB_CsgStream_DoRead {
+struct CsgStream { char pad00[0x98]; unsigned __int64 CurrentOffset; };   // the members used here
 
-uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, uint64_t aBytes, uint64_t arRead)
+uint64_t BSStaticTriShapeDB_CsgStream_DoReadAt(CsgStream*, uint64_t, uint64_t, uint64_t, uint64_t);
+
+uint64_t BSStaticTriShapeDB_CsgStream_DoRead(CsgStream* self, uint64_t apBuffer, uint64_t aBytes, uint64_t arRead)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t value1 = self->CurrentOffset;
     const uint64_t callResult1 = BSStaticTriShapeDB_CsgStream_DoReadAt(self, apBuffer, aBytes, value1, arRead);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arRead);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = (*reinterpret_cast<const uint64_t*>(self + 0x98) + value3);
+    self->CurrentOffset = (self->CurrentOffset + value3);
     return callResult1;
 }
+}   // namespace ns_BSStaticTriShapeDB_CsgStream_DoRead
 
 // @f4 0x141c8a400  bsmain/BSStaticTriShapeDB.cpp:525
 namespace ns_BSStaticTriShapeDB_CsgStream_DoReadAt {
@@ -8549,13 +8573,15 @@ void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_FlushReleases(Owner* owner)
 
 // @f4 0x141c8a970  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSStaticTriShapeDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_02472ac0(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BSStaticTriShapeDB(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSStaticTriShapeDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_02472ac0(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSStaticTriShapeDB
 
@@ -10903,7 +10929,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSStaticTriShapeDB(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSStaticTriShapeDB(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -10911,8 +10937,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSStaticTriShapeDB(LockVa
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

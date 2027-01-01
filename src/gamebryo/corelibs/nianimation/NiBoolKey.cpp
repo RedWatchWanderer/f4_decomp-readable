@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "types/NiBoolKey.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c4cf30  gamebryo/corelibs/nianimation/NiBoolKey.cpp:23
 
@@ -123,17 +125,17 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-void NiBoolKey_LoadBinary(uint64_t self, uint64_t stream)
+void NiBoolKey_LoadBinary(NiBoolKey* self, NiStream* stream)
 {
     uint8_t bBool;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(reinterpret_cast<uint64_t>(self), 4);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* value5 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4a*>(value5)->Invoke(reinterpret_cast<uintptr_t>(&bBool), 1);
-    *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
+    value5->m_uiAbsoluteCurrentPos = (value5->m_uiAbsoluteCurrentPos + callResult2);
     const uint8_t value9 = bBool;
-    *reinterpret_cast<uint8_t*>(self + 0x4) = static_cast<uint8_t>(value9 != 0);
+    self->m_bBool = static_cast<uint8_t>(value9 != 0);
     return;
 }
 

@@ -66,6 +66,8 @@
 #include "types/BSBoneLODTuple.h"
 #include "hkbContext.h"
 #include "shared/hkPseudoRandomGenerator.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTBTreePolicy_hkbNode.h"
 
 // @f4 0x141702da0  bsanimation/BShkbUtils.cpp:258
 namespace ns_BShkbUtils_LoadBehaviorProject {
@@ -2750,9 +2752,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BShkbUtils_lambda_dedab063_operator_call(HandleOwner* owner, void** aHandle)
+bool BShkbUtils_lambda_dedab063_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3186,13 +3188,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BShkbUtils {
 void BSFixedString_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BShkbUtils(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BShkbUtils(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -4555,13 +4557,15 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 
 // @f4 0x14170b2b0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_int_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; int Value; };   // the members used here
+
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
 // src: REASONED retains the source name and initializes the accompanying fields.
-uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* aKey, const uint32_t* aValue) {
+uint8_t* InitializeRetainedNameAndMetadataAt8(BSTScatterTableDefaultKVStorage_BSFixedString* fields, const uintptr_t* aKey, const uint32_t* aValue) {
     BSFixedString_ctor_2(fields, aKey);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
-    return fields;
+    fields->Value = *aValue;
+    return reinterpret_cast<uint8_t*>(fields);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_int_ctor
 
@@ -4580,19 +4584,21 @@ uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const vo
 
 // @f4 0x14170b390  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSFixedString(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString
@@ -4632,13 +4638,15 @@ BlockTree* BSTScrapSet_hkbNode_ctor_BShkbUtils(BlockTree* tree)
 
 // @f4 0x14170b460  bscore/bsttuple.h:31
 namespace ns_BSTTuple_BSFixedString_int_ctor_BShkbUtils {
+struct BSTTuple_BSFixedString { char pad00[0x8]; int Second; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*);
 
-void* BSTTuple_BSFixedString_int_ctor_BShkbUtils(void* apArg1, void* arOtherPair)
+void* BSTTuple_BSFixedString_int_ctor_BShkbUtils(BSTTuple_BSFixedString* apArg1, BSTTuple_BSFixedString* arOtherPair)
 {
     BSFixedString_ctor_2(apArg1, arOtherPair);
-    int32_t value = *(int32_t*)((uint8_t*)arOtherPair + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = arOtherPair->Second;
+    apArg1->Second = value;
     return apArg1;
 }
 }   // namespace ns_BSTTuple_BSFixedString_int_ctor_BShkbUtils
@@ -6329,18 +6337,20 @@ extern "C" uint32_t BSTObjectArena_Add_BSFixedString_int(Cls* self, Cls_arg* arE
 
 // @f4 0x14170d240  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add {
+struct BSTObjectArena_LoadedBehavior { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 uint64_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
 uint64_t LoadedBehavior_ctor_BSLoadedBehavior_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(uint64_t self, uint64_t arElem)
+uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_LoadedBehavior* self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value2 = self->Size;
         return (value2 - 1);
     }
     LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arElem);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value3 = self->Size;
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
@@ -6373,18 +6383,20 @@ int RecordPool::BSTObjectArena_Add_StateMachineActivated(const StateMachineActiv
 
 // @f4 0x14170d2d0  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_Add_AnimationGraphData {
+struct BSTObjectArena_WeightedClipData { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 uint64_t BSTObjectArena_Reserve_AnimationGraphData();
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_AnimationGraphData(uint64_t self, uint64_t amValue)
+uint32_t BSTObjectArena_Add_AnimationGraphData(BSTObjectArena_WeightedClipData* self, uint64_t amValue)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_AnimationGraphData();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value2 = self->Size;
         return (value2 - 1);
     }
     AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, amValue);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value3 = self->Size;
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_AnimationGraphData
@@ -7296,17 +7308,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSFixedString_operator_assign(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableScrapAllocator_8(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableScrapAllocator_8(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -7463,17 +7475,18 @@ void BSTBTreePolicy_MoveToNode_hkbNode(BTreeNode* apDestNode, unsigned int auiDe
 
 // @f4 0x14170e320  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_hkbNode {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_hkbNode(void* pool)
+void* BSTBTreePolicy_NewNode_hkbNode(layout::BSTBTreePolicy_hkbNode* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;

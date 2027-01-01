@@ -21,6 +21,7 @@
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142841790  bsshader/BSMultiIndexTriShapeUtils.cpp:373
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -253,9 +254,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSMultiIndexTriShapeUtils_lambda_f81ffd9b_operator_call(HandleOwner* owner, void** aHandle)
+bool BSMultiIndexTriShapeUtils_lambda_f81ffd9b_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

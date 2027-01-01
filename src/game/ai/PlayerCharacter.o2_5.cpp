@@ -87,6 +87,21 @@
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
 #include "types/hknpCharacterState.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/ContainerObject.h"
+#include "layout/PlayerCharacter.h"
 
 // @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -2308,16 +2323,18 @@ uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self,
 
 // @f4 0x140ec2180  game/ai/PlayerCharacter.cpp:16818
 namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_dtor {
+struct ScopedInventoryChangeMessageContext { bool SuppressMessages; bool SuppressAudio; };   // the members used here
+
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
 
-void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(uint64_t self)
+void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+    const uint8_t value1 = self->SuppressAudio;
     if (!(value1 == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self);
+    const uint8_t value361 = self->SuppressMessages;
     if (!(value361 == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
@@ -4703,6 +4720,8 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 
 // @f4 0x140ec4f10  game/ai/PlayerCharacter.cpp:2382
 namespace ns_PlayerCharacter_lambda_247a5d98_operator_call {
+struct lambda_247a5d98 { BGSKeyword** premoveKeyword; layout::PlayerCharacter* __this; };   // the members used here
+
 // src: PC_PDB_2019 0x140ec4f10 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pPlayer_2;
@@ -4716,32 +4735,32 @@ struct Acc48_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-uint32_t PlayerCharacter_lambda_247a5d98_operator_call(uint8_t* self, uint8_t* arspEffect)
+uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    uint64_t t0;
-    uint64_t t1;
+    layout::PlayerCharacter* t0;
+    ExtraDataList* t1;
     uint8_t* instanceData;
     uint64_t t3;
     uint64_t t4;
     uint64_t t5;
     uint64_t r6;
-    uint64_t t7;
+    ActiveEffect* t7;
     uint64_t t8;
     uint8_t* effectSetting;
-        v0 = (*(uint64_t*)(arspEffect) != (uint64_t)0) ? ((const Acc48_uint64_t*)(*(uint64_t*)(arspEffect)))->Get() : (uint64_t)0;
+        v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc48_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
-        t0 = *(uint64_t*)(self + 0x8);
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x100);
+        t0 = self->__this;
+        t1 = t0->spExtraList.pPtr;
         instanceData = ExtraDataList_GetInstanceData((uint8_t*)t1);
-        t3 = *(uint64_t*)(self);
+        t3 = reinterpret_cast<uint64_t>(self->premoveKeyword);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x80));
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
         if (((uint8_t)r6 != (uint8_t)0x0)) {
-            t7 = *(uint64_t*)(arspEffect);
+            t7 = arspEffect->pPtr;
             t8 = pPlayer_2;
             effectSetting = ActiveEffect_QEffectSetting((uint8_t*)t7);
             MagicTarget_Dispel_EffectSetting((uint8_t*)(t8 + (uint64_t)0x110), effectSetting, 0);
@@ -5709,8 +5728,8 @@ struct Holder {
     void* field8;
 };
 
-int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, void** arItem) {
-    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, *arItem)) {
+int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, BGSInventoryItem* arItem) {
+    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arItem->pObject)) {
         void* value = self->field8;
         void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->field0);
         if (p)
@@ -6267,9 +6286,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, void** handle)
+bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -6282,10 +6301,10 @@ namespace ns_PlayerCharacter_lambda_c8a37555_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_c8a37555_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayerCharacter_lambda_c8a37555_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_c8a37555_operator_call
@@ -6295,10 +6314,10 @@ namespace ns_PlayerCharacter_lambda_9e2a24c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_9e2a24c8_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayerCharacter_lambda_9e2a24c8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_9e2a24c8_operator_call
@@ -6308,10 +6327,10 @@ namespace ns_PlayerCharacter_lambda_7726eda2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_7726eda2_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayerCharacter_lambda_7726eda2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_7726eda2_operator_call
@@ -6321,10 +6340,10 @@ namespace ns_PlayerCharacter_lambda_e440df91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_e440df91_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayerCharacter_lambda_e440df91_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_e440df91_operator_call
@@ -6596,28 +6615,32 @@ uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* funct
 }   // namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call
 
 // @f4 0x140ec9210  shared/tesforms/world/TESObjectREFR.h:1042
-uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
+namespace ns_PlayerCharacter_lambda_1a84d0e7_operator_call {
+struct lambda_6dd04e6c { int* evalidFormType; unsigned int* uiammoCount; };   // the members used here
+struct lambda_1a84d0e7 { layout::BGSInventoryItem* ritem; const lambda_6dd04e6c* arFunctor; };   // the members used here
 
-uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t apContObj)
+uint64_t BGSInventoryItem_SumStackCounts(layout::BGSInventoryItem*);
+
+uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, layout::ContainerObject* apContObj)
 {
     if (!(apContObj == 0)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apContObj + 0x8);
-        const uint32_t value181 = *reinterpret_cast<const uint32_t*>(apContObj);
-        *reinterpret_cast<uint64_t*>(value111) = value141;
-        const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value111 + 0x8);
+        layout::BGSInventoryItem* value111 = self->ritem;
+        TESBoundObject* value141 = apContObj->pObj;
+        const uint32_t value181 = apContObj->i_count;
+        value111->pObject = value141;
+        layout::BGSInventoryItem_Stack* value241 = value111->spStackData.pPtr;
         if (!(value241 == 0)) {
-            *reinterpret_cast<uint32_t*>(value241 + 0x20) = (value181 < 1) ? 1 : value181;
+            value241->uiCount = (value181 < 1) ? 1 : value181;
         }
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value541);
+        layout::BGSInventoryItem* value541 = self->ritem;
+        const lambda_6dd04e6c* value571 = self->arFunctor;
+        TESBoundObject* value611 = value541->pObject;
         if (!(value611 == 0)) {
-            const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value571);
-            const uint8_t value721 = *reinterpret_cast<const uint8_t*>(value611 + 0x1a);
+            const uint64_t value691 = reinterpret_cast<uint64_t>(value571->evalidFormType);
+            const uint8_t value721 = value611->cFormType;
             const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value691);
             if (!(static_cast<uint32_t>(value721) != value771)) {
-                const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value571 + 0x8);
+                const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
                 *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
             }
@@ -6625,6 +6648,7 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t a
     }
     return 1;
 }
+}   // namespace ns_PlayerCharacter_lambda_1a84d0e7_operator_call
 
 // @f4 0x140ec9310  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_PlayerCharacter_lambda_e15454ee_operator_call {

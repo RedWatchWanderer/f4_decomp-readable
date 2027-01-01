@@ -8,6 +8,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSTSmartPointer_IVirtualMachine.h"
 
 // @f4 0x1412c7880  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:33
 namespace ns_GameScript_mem_InstanceNamingRules_MergeWith {
@@ -77,9 +78,9 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* apVM, uint32_t auiStackI
 // @f4 0x1412c7920  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:49
 // src: STRING "InstanceNamingRules" (the script object type name it passes); reasoned name. It forwards the type id 0x93 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
+void GameScript_BindBGSInstanceNamingRulesTypeToScript(layout::BSTSmartPointer_IVirtualMachine* owner)
 {
-    void* vm = *owner;
+    void* vm = owner->pPtr;
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x93, "InstanceNamingRules");
 }

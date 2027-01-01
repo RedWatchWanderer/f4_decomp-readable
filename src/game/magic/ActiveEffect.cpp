@@ -48,16 +48,27 @@
 #include "types/EffectSetting.h"
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
+#include "shared/ReferenceEffectController.h"
+#include "types/ReferenceEffect.h"
+#include "types/TESBoundObject.h"
+#include "layout/ActiveEffect.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ActiveEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_3917b636_operator_call
@@ -608,14 +619,14 @@ float ActiveEffect::GetMagnitude() const {
 // @f4 0x140c4ed30  game/magic/ActiveEffect.cpp:232
 namespace ns_ActiveEffect_SetEnchantmentSource {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, bool abWornEnchantment)
+void ActiveEffect_SetEnchantmentSource(ActiveEffect* self, char* apSource, bool abWornEnchantment)
 {
-    *reinterpret_cast<char**>((self + 0x60)) = apSource;
+    self->pSource = reinterpret_cast<TESBoundObject*>(apSource);
     if (abWornEnchantment != 0) {
-        *reinterpret_cast<uint32_t*>((self + 0x84)) |= 0x100;
+        self->uiFlags |= 0x100;
         return;
     }
-    *reinterpret_cast<uint32_t*>((self + 0x84)) &= 0xFFFFFEFF;
+    self->uiFlags &= 0xFFFFFEFF;
 }
 }   // namespace ns_ActiveEffect_SetEnchantmentSource
 
@@ -1462,9 +1473,9 @@ struct RefCounted {
     RefCountBase base;
 };
 
-extern "C" bool ActiveEffect_IsCaster(void* self, void* other)
+extern "C" bool ActiveEffect_IsCaster(layout::ActiveEffect* self, void* other)
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
+    uint32_t id = self->hCaster.iBits;
     void* result = nullptr;
     uint32_t key = id;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &result);
@@ -1790,16 +1801,16 @@ void ActiveEffect_StopHitEffects();
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_ClearTarget(char* self)
+void ActiveEffect_ClearTarget(ActiveEffect* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     uint8_t value2 = *((value1 + 0x100D));
     if (value2 == 0) {
         ActiveEffect_StopHitEffects();
-        char* value4 = *reinterpret_cast<char**>((self + 0x58));
+        MagicTarget* value4 = self->pTarget;
         if (value4 != 0) {
             reinterpret_cast<ActiveEffect*>(self)->ClearTargetImpl();
-            *reinterpret_cast<char**>((self + 0x58)) = 0;
+            self->pTarget = nullptr;
         }
     }
 }
@@ -2064,9 +2075,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ActiveEffect_lambda_7bad845e_operator_call(HandleOwner* owner, void** aHandle)
+bool ActiveEffect_lambda_7bad845e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2080,10 +2091,10 @@ namespace ns_ActiveEffect_lambda_e66890e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_e66890e6_operator_call(unsigned int* apValue, void** aHandle)
+bool ActiveEffect_lambda_e66890e6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_e66890e6_operator_call
@@ -2093,10 +2104,10 @@ namespace ns_ActiveEffect_lambda_1501d0e5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, void** aHandle)
+bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActiveEffect_lambda_1501d0e5_operator_call
@@ -2792,14 +2803,16 @@ char* CollectUsedUniqueIDsFunctor_ctor(char* self)
 
 // @f4 0x140c519a0
 namespace ns_ActiveEffectReplaceTagsFunc_dtor {
+struct ActiveEffectReplaceTagsFunc { layout::BSStringT_char_DynamicMemoryManagementPol cBuffer; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ActiveEffectReplaceTagsFunc_dtor(void* apArg1)
+void ActiveEffectReplaceTagsFunc_dtor(ActiveEffectReplaceTagsFunc* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2807,7 +2820,7 @@ void ActiveEffectReplaceTagsFunc_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->cBuffer.pString = nullptr;
     }
 }
 }   // namespace ns_ActiveEffectReplaceTagsFunc_dtor
@@ -3162,10 +3175,10 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** ars
 
 // @f4 0x140c51df0  game/magic/ActiveEffect.cpp:1022
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arHitEffect)
+uint32_t StopHitEffectsVisitor_operator_call(void* arg0, ReferenceEffect* arHitEffect)
 {
-    *((arHitEffect + 0x40)) = 0x1;
-    *reinterpret_cast<char**>((arHitEffect + 0x30)) = 0;
+    arHitEffect->bFinished = true;
+    arHitEffect->pController = nullptr;
     return BSContainer::Continue;
 }
 

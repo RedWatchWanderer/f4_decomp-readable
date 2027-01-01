@@ -8,16 +8,19 @@
 #include <xmmintrin.h>
 #include "types/BSRenderPass.h"
 #include "enums/BSGraphics.h"
+#include "types/ImageSpaceData.h"
+#include "types/ImageSpaceManager.h"
+#include "types/ImageSpaceModData.h"
 
 // @f4 0x1427dac90  bsshader/ImageSpaceManager.cpp:1457
 extern char PushedData[];
 
 // Copies the shared settings at 0x146722150 into the object, flagging it when the value at +0x10c is positive.
-void ImageSpaceManager_RestoreEOFData(char* object)
+void ImageSpaceManager_RestoreEOFData(ImageSpaceManager* object)
 {
-    memcpy_s(object + 0x80, 0xb0, PushedData, 0xb0);
-    if (*reinterpret_cast<float*>(object + 0x10c) > 0.0f) {
-        object[0x1b6] = 1;
+    memcpy_s(reinterpret_cast<char*>(&object->kCurrentEOFData), 0xb0, PushedData, 0xb0);
+    if (object->kCurrentEOFData.kModData.fDataA[13] > 0.0f) {
+        object->UseBokehDepthOfField = true;
     }
 }
 
@@ -82,7 +85,7 @@ struct Camera
 extern "C" Camera *BSShaderManager_spCamera;
 
 // src: reasoned (distance from the camera position, written out)
-float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorldBound, float *aParams)
+float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorldBound, NiPoint2* aParams)
 {
     NiBound p = aWorldBound;
     NiBound c = BSShaderManager_spCamera->pos;
@@ -95,8 +98,8 @@ float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorl
     sum += dx * dx;
     sum += dz * dz;
 
-    *aParams = sqrtf(sum);
-    return *aParams;
+    aParams->x = sqrtf(sum);
+    return aParams->x;
 }
 }   // namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound
 

@@ -30,6 +30,8 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 #include "Scaleform_GFx_Value.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTOptional_HUDNotificationDisplayData.h"
 
 // @f4 0x140a83b30  game/interface/hud/HUDQuestNotifications.cpp:33
 uint64_t nsHUDModes_QQuestUpdateModesA();
@@ -209,12 +211,12 @@ bool SetResourcePriority::HUDQuestNotifications_lambda_4fa3d27f_operator_call(Re
 // @f4 0x140a84b20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuestNotifications_lambda_7516fdc5_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuestNotifications_lambda_7516fdc5_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDQuestNotifications_lambda_7516fdc5_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1780,16 +1782,18 @@ void BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_dtor(RegisteredObject* self)
 
 // @f4 0x140a86530
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent {
+struct BSTEventValueData { layout::BSTOptional_HUDNotificationDisplayData OptionalValue; };   // the members used here
+
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent(char* self)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent(BSTEventValueData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->OptionalValue.hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->OptionalValue.hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent

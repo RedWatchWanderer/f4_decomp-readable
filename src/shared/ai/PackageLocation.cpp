@@ -31,16 +31,21 @@
 #include "enums/PACKAGE_OBJECT_TYPE.h"
 #include "enums/PACK_INTERRUPT_LOCATION.h"
 #include "enums/PACK_LOC_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool PackageLocation_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -402,9 +407,9 @@ void* PackageLocation::GetLocObject() { return eLocType == PLT_OBJECT ? pObject 
 
 // @f4 0x1407267d0  shared/ai/PackageLocation.cpp:1068
 // Returns the stored index when the record is of kind 0xA, otherwise -1.
-int PackageLocation_GetLocInterruptData(void* apRecord)
+int PackageLocation_GetLocInterruptData(PackageLocation* apRecord)
 {
-    if (*((unsigned char*)apRecord + 8) == 0xA)
+    if (static_cast<unsigned char>(apRecord->eLocType) == 0xA)
         return *((int*)((char*)apRecord + 0x18));
     return PIL_NONE;
 }
@@ -2089,12 +2094,12 @@ int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* apAlias)
 // @f4 0x140728ab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_9cef43e3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2103,12 +2108,12 @@ bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x140728b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_b3fac105_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageLocation_lambda_b3fac105_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool PackageLocation_lambda_b3fac105_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

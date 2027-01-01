@@ -17,6 +17,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/RefPtr.h"
+#include "layout/TES.h"
 
 // @f4 0x1400f70a0  shared/fileio/TES.cpp:3263
 namespace ns_TES_PurgeBufferedCells {
@@ -58,12 +59,11 @@ void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
 }
 
 // src: reasoned name
-void RemoveEntriesMatchingSource(void* owner, const void* source)
+void RemoveEntriesMatchingSource(layout::TES* owner, const void* source)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     for (uint32_t i = 0; i < count; ++i) {
-        void** entries = *reinterpret_cast<void***>(
-            static_cast<uint8_t*>(owner) + 0x68);
+        void** entries = reinterpret_cast<void**>(owner->pExteriorBuffer);
         uint8_t* entry = static_cast<uint8_t*>(entries[i]);
         if (entry) {
             const void* entrySource = (entry[0x40] & 1)

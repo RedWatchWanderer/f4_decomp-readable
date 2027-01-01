@@ -23,6 +23,12 @@
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/TBO_InstanceData.h"
+#include "shared/CombatBehaviorStack.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
 
 // @f4 0x1411d7140  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -76,9 +82,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorUsePotion_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorUsePotion_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -564,10 +570,10 @@ namespace ns_CombatBehaviorUsePotion_lambda_1069aeac_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorUsePotion_lambda_1069aeac_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorUsePotion_lambda_1069aeac_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_1069aeac_operator_call
@@ -607,10 +613,10 @@ namespace ns_CombatBehaviorUsePotion_lambda_853ffc55_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorUsePotion_lambda_853ffc55_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorUsePotion_lambda_853ffc55_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_853ffc55_operator_call
@@ -1572,13 +1578,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Exit {
 class CombatBehaviorTreeNodeObjectBase
 {
 public:
-    virtual void Exit(void* node);
+    virtual void Exit(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::Exit(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::Exit(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Exit
 
@@ -1673,10 +1679,10 @@ namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextU
 extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint32_t flags);
 
-extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion(void* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* obj = reinterpret_cast<uint8_t*>(apThread);
-    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<uint64_t*>(obj)) + *reinterpret_cast<uint32_t*>(obj + 0x120);
+    CombatBehaviorThread* obj = apThread;
+    uint8_t* base = reinterpret_cast<uint8_t*>(obj->Stack.pBuffer) + obj->uiStackPosition;
     CombatBehaviorContextMagic_SaveGame(base, apSaveGameBuffer);
     void* field = *reinterpret_cast<void**>(base + 0x20);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, field, 0);
@@ -1713,9 +1719,9 @@ void CreateContextNode_UsePotion_SyncThreadSlot() { CombatBehaviorController_pCu
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8d20  game/ai/combat/CombatBehaviorTreeNode.inl:319
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x20) == 1;
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const CombatBehaviorTreeNode* object) {
+  const CombatBehaviorTreeNode* bytes = object;
+  return bytes->uiChildCount == 1;
 }
 
 // @f4 0x1411d8d30  game/ai/combat/CombatBehaviorTreeNode.h:89

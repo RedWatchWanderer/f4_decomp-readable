@@ -91,6 +91,11 @@
 #include "shared/IOTask.h"
 #include "types/RefrInteraction.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "types/ExtraInvestedGold.h"
+#include "types/ExtraObjectBreakable.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/BSTSmartPointer_BSInputEnableLayer.h"
+#include "layout/BSTSmartPointer_SoundData.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -1087,10 +1092,10 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-void ExtraInvestedGold_SaveGame(uint32_t* src, BGSSaveFormBuffer* apSaveGameBuffer)
+void ExtraInvestedGold_SaveGame(ExtraInvestedGold* src, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t pos = apSaveGameBuffer->iBufferPosition;
-    uint32_t v = src[6];
+    uint32_t v = src->Amount;
     uint32_t n = pos + 4;
     if (n > apSaveGameBuffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, n);
@@ -1411,7 +1416,9 @@ int KeywordComparator(Item* apTestKeyword, Item** arStoredKeyword)
 
 // @f4 0x1400c9a00  shared/extradata/ExtraDataObjects.cpp:6042
 namespace ns_ExtraDataObjects_lambda_16ee2c42_ctor {
-void* ExtraDataObjects_lambda_16ee2c42_ctor(void** self, void* _ApSaveGameBuffer) { *self = _ApSaveGameBuffer; return self; }
+struct lambda_16ee2c42 { BGSSaveFormBuffer** apSaveGameBuffer; };   // the members used here
+
+void* ExtraDataObjects_lambda_16ee2c42_ctor(lambda_16ee2c42* self, void* _ApSaveGameBuffer) { self->apSaveGameBuffer = reinterpret_cast<BGSSaveFormBuffer**>(_ApSaveGameBuffer); return self; }
 }   // namespace ns_ExtraDataObjects_lambda_16ee2c42_ctor
 
 // @f4 0x1400c9a10  shared/extradata/ExtraDataObjects.cpp:6042
@@ -1604,7 +1611,9 @@ uint32_t WeightVisitor::ExtraDataObjects_lambda_6cca8e7b_operator_call(const Eff
 
 // @f4 0x1400c9cf0  shared/extradata/ExtraDataObjects.cpp:6287
 namespace ns_ExtraDataObjects_lambda_fc3a8d3d_ctor {
-void* ExtraDataObjects_lambda_fc3a8d3d_ctor(void** self, void* _This) { *self = _This; return self; }
+struct lambda_fc3a8d3d { ExtraObjectBreakable* __this; };   // the members used here
+
+void* ExtraDataObjects_lambda_fc3a8d3d_ctor(lambda_fc3a8d3d* self, void* _This) { self->__this = reinterpret_cast<ExtraObjectBreakable*>(_This); return self; }
 }   // namespace ns_ExtraDataObjects_lambda_fc3a8d3d_ctor
 
 // @f4 0x1400c9d00  shared/extradata/ExtraDataObjects.cpp:6284
@@ -1797,6 +1806,8 @@ uint32_t ExtraDataObjects_lambda_3072b2c4_operator_call(CallbackContext* context
 
 // @f4 0x1400ca540  shared/extradata/ExtraDataObjects.cpp:6553
 namespace ns_ExtraDataObjects_lambda_3072b2c4_helper_func_cdecl {
+struct ActiveFX { BSMagicShaderParticles* pBreakableParticles; };   // the members used here
+
 extern "C" {
 void BSMagicShaderParticles_Remove(void* object);
 void BSMagicShaderParticles_dtor(void* object);
@@ -1808,11 +1819,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 }
 
 // src: reasoned name from object cleanup and manager release
-int ReleaseManagedObject(void** activeFX)
+int ReleaseManagedObject(ActiveFX* activeFX)
 {
-    BSMagicShaderParticles_Remove(*activeFX);
+    BSMagicShaderParticles_Remove(activeFX->pBreakableParticles);
 
-    void* object = *activeFX;
+    void* object = activeFX->pBreakableParticles;
     if (object) {
         BSMagicShaderParticles_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4076,14 +4087,16 @@ uint32_t Find_ExtraGuardedRefData_GuardInfo_ArrayEqualFunctor(char* arArray, Gua
 
 // @f4 0x1400cdd90  bscore/bstarrayalg.h:220
 namespace ns_Find_ExtraGuardedRefData_GuardInfo_BSTArray {
+struct BSTArray_GuardInfo { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 struct GuardInfo { uint32_t a; char p[4]; void* b; uint8_t c; char q[7]; };
-uint32_t Find_ExtraGuardedRefData_GuardInfo_BSTArray(char* arArray, GuardInfo* arValue)
+uint32_t Find_ExtraGuardedRefData_GuardInfo_BSTArray(BSTArray_GuardInfo* arArray, GuardInfo* arValue)
 {
-    uint32_t size = *(uint32_t*)(arArray + 0x10);
+    uint32_t size = arArray->iSize;
     uint32_t idx = 0xffffffff;
     for (uint32_t i = 0; i < size; ++i) {
         if (idx != 0xffffffff) break;
-        GuardInfo* e = &((GuardInfo*)(*(void**)arArray))[i];
+        GuardInfo* e = &((GuardInfo*)(arArray->pBuffer))[i];
         if (e->a == arValue->a && e->b == arValue->b && e->c == arValue->c) idx = i;
     }
     return idx;
@@ -8156,12 +8169,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_ExtraAnimSounds(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_ExtraAnimSounds(TargetObject* object, void* aKey, layout::BSTSmartPointer_SoundData* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ExtraAnimSounds
@@ -8253,14 +8266,16 @@ void* BSTSmallArray_SubgraphIdentifier_2_ctor(S* self)
 
 // @f4 0x1400d20a0  bscore/bsttuple.h:31
 namespace ns_BSTTuple_BSFixedString_TESForm_ctor_ExtraDataObjects {
+struct BSTTuple_BSFixedString { char pad00[0x8]; TESForm* Second; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*);
 
 struct S { char pad[8]; void* p8; };
 
-void* BSTTuple_BSFixedString_TESForm_ctor_ExtraDataObjects(S* self, void* arOtherPair)
+void* BSTTuple_BSFixedString_TESForm_ctor_ExtraDataObjects(S* self, BSTTuple_BSFixedString* arOtherPair)
 {
     BSFixedString_ctor_2(self, arOtherPair);
-    self->p8 = *(void**)((char*)arOtherPair + 8);
+    self->p8 = arOtherPair->Second;
     return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_TESForm_ctor_ExtraDataObjects
@@ -8602,18 +8617,20 @@ void SubgraphIdentifierArrayScrap::BSScrapArray_SubgraphIdentifier_dtor()
 
 // @f4 0x1400d2960
 namespace ns_BSScrapArray_BSStaticStringT_260_dtor {
+struct BSScrapArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSScrapArray_BSStaticStringT_260_dtor(int64_t self)
+void BSScrapArray_BSStaticStringT_260_dtor(BSScrapArray* self)
 {
   int64_t *value1;
   uint64_t value2;
 
-  if (*(int64_t *)(self + 8) != 0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value1 = (int64_t *)(*(int64_t *)(self + 8) + 0x108);
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      value1 = (int64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x108);
+      value2 = (uint64_t)self->iSize;
       do {
         if (*value1 != 0) {
           *value1 = 0;
@@ -8623,9 +8640,9 @@ void BSScrapArray_BSStaticStringT_260_dtor(int64_t self)
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x18));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
   return;
 }
 }   // namespace ns_BSScrapArray_BSStaticStringT_260_dtor
@@ -9786,14 +9803,16 @@ void BSSpline_dtor(BSSpline* self)
 
 // @f4 0x1400d3a00
 namespace ns_BaseNameParserFunc_dtor {
+struct BaseNameParserFunc { layout::BSStringT_char_DynamicMemoryManagementPol ReturnText; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BaseNameParserFunc_dtor(void* apArg1)
+void BaseNameParserFunc_dtor(BaseNameParserFunc* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->ReturnText.pString;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9801,7 +9820,7 @@ void BaseNameParserFunc_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->ReturnText.pString = nullptr;
     }
 }
 }   // namespace ns_BaseNameParserFunc_dtor
@@ -10337,16 +10356,16 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 // src: reasoned name from the reference count update and zero-count cleanup.
-void** AssignIntrusiveReference(void** reference, void* apRhs)
+void** AssignIntrusiveReference(layout::BSTSmartPointer_BSInputEnableLayer* reference, void* apRhs)
 {
-    void* ptmp = *reference;
+    void* ptmp = reference->pPtr;
     if (apRhs != ptmp) {
         if (apRhs) {
             _InterlockedIncrement(reinterpret_cast<long*>(
                 static_cast<unsigned char*>(apRhs) + 4));
         }
 
-        *reference = apRhs;
+        reference->pPtr = reinterpret_cast<BSInputEnableLayer*>(apRhs);
         if (ptmp && BSInputEnableLayer_DecRef(ptmp) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10355,7 +10374,7 @@ void** AssignIntrusiveReference(void** reference, void* apRhs)
         }
     }
 
-    return reference;
+    return reinterpret_cast<void**>(reference);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSInputEnableLayer_ExtraDataObjects
 

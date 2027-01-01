@@ -29,16 +29,22 @@
 #include "shared/Form.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "enums/BSContainer.h"
+#include "types/bhkCharacterController.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140f62670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorAnimationChannels_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call
@@ -823,13 +829,13 @@ void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* ar
 
 // @f4 0x140f63350  game/ai/animation/ActorAnimationChannels.cpp:406
 namespace ns_ActorCCSuportChannel_Actor_bool_operator_call {
-uint64_t Actor_GetCharController(uint64_t);
+bhkCharacterController* Actor_GetCharController(uint64_t);
 
 uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
-    const uint64_t pcon = Actor_GetCharController(arActorC);
+    bhkCharacterController* pcon = Actor_GetCharController(arActorC);
     if (!(pcon == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pcon + 0x300);
+        const uint32_t value2 = pcon->iFlags;
         *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
         return arbSupported;
     }
@@ -980,15 +986,17 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63750  game/ai/animation/ActorAnimationChannels.cpp:522
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset {
+struct ActorSpeedSmoothedChannel_Actor { char pad00[0x20]; float fScale; };   // the members used here
+
 float TESObjectREFR_GetScale(uint64_t);
 
-float ActorSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t arActorC)
+float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
-    *reinterpret_cast<float*>(self + 0x20) = callResult121;
+    self->fScale = callResult121;
     if (!(callResult121 >= value171)) {
-        *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
+        self->fScale = 1.0f;
     }
     return callResult121;
 }
@@ -1073,15 +1081,17 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63830  game/ai/animation/ActorAnimationChannels.cpp:547
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset {
+struct PlayerFirstSpeedSmoothedChannel_Actor { char pad00[0x20]; float fScale; };   // the members used here
+
 float TESObjectREFR_GetScale(uint64_t);
 
-float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t arActorC)
+float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
-    *reinterpret_cast<float*>(self + 0x20) = callResult121;
+    self->fScale = callResult121;
     if (!(callResult121 >= value171)) {
-        *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
+        self->fScale = 1.0f;
     }
     return callResult121;
 }
@@ -1579,10 +1589,10 @@ namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_d2ad92b6_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorAnimationChannels_lambda_d2ad92b6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call
@@ -1592,10 +1602,10 @@ namespace ns_ActorAnimationChannels_lambda_73380843_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorAnimationChannels_lambda_73380843_operator_call

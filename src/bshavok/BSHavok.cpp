@@ -18,6 +18,7 @@
 #include "shared/HashTable.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "layout/BSTTuple_bhkThreadMemoryRouter.h"
 
 // @f4 0x141dbacf0  bshavok/bshavok.cpp:110
 namespace ns_BSHavok_InitSDM {
@@ -854,27 +855,29 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the target: the common part with BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8, unless both are
 // the same object; returns the target.
-char* BSTTuple_operator_assign(char* target, const char* source)
+layout::BSTTuple_bhkThreadMemoryRouter* BSTTuple_operator_assign(layout::BSTTuple_bhkThreadMemoryRouter* target, const layout::BSTTuple_bhkThreadMemoryRouter* source)
 {
     if (source != target) {
         BSTSmartPointer_operator_assign_BSHavok(target, source);
-        *reinterpret_cast<uint32_t*>(target + 8) = *reinterpret_cast<const uint32_t*>(source + 8);
+        target->Second = source->Second;
     }
     return target;
 }
 
 // @f4 0x141dbbd30  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread {
+struct AlwaysMatchExtractValueFunctor { layout::BSTTuple_bhkThreadMemoryRouter* pValueStore; };   // the members used here
+
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the object the holder points to (BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8), unless it is
 // that object; answers true.
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread(char** holder, void* unused, const char* arValue)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread(AlwaysMatchExtractValueFunctor* holder, void* unused, const layout::BSTTuple_bhkThreadMemoryRouter* arValue)
 {
-    char* target = *holder;
+    layout::BSTTuple_bhkThreadMemoryRouter* target = holder->pValueStore;
     if (arValue != target) {
         BSTSmartPointer_operator_assign_BSHavok(target, arValue);
-        *reinterpret_cast<uint32_t*>(target + 8) = *reinterpret_cast<const uint32_t*>(arValue + 8);
+        target->Second = arValue->Second;
     }
     return true;
 }
@@ -1498,12 +1501,12 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the object's member at +0x8 (BSTSmartPointer_operator_assign_BSHavok plus its 32-bit value at +0x8), unless it is that
 // member already.
-void BSTScatterTableDefaultKVStorage_SetValue_BSThread(char* object, const char* aValue)
+void BSTScatterTableDefaultKVStorage_SetValue_BSThread(char* object, const layout::BSTTuple_bhkThreadMemoryRouter* aValue)
 {
     char* member = object + 8;
-    if (aValue != member) {
+    if (reinterpret_cast<const char*>(aValue) != member) {
         BSTSmartPointer_operator_assign_BSHavok(member, aValue);
-        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(aValue + 8);
+        *reinterpret_cast<uint32_t*>(member + 8) = aValue->Second;
     }
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSThread
@@ -1514,12 +1517,12 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Copies the source into the object's member at +0x8 (BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8), unless it is that
 // member already.
-void BSTScatterTableEntry_SetValue_BSThread(char* object, const char* aValue)
+void BSTScatterTableEntry_SetValue_BSThread(char* object, const layout::BSTTuple_bhkThreadMemoryRouter* aValue)
 {
     char* member = object + 8;
-    if (aValue != member) {
+    if (reinterpret_cast<const char*>(aValue) != member) {
         BSTSmartPointer_operator_assign_BSHavok(member, aValue);
-        *reinterpret_cast<uint32_t*>(member + 8) = *reinterpret_cast<const uint32_t*>(aValue + 8);
+        *reinterpret_cast<uint32_t*>(member + 8) = aValue->Second;
     }
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSThread

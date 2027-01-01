@@ -10,6 +10,8 @@
 #include "shared/Member8_Object.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1401e10c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -36,16 +38,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MiscStats_lambda_3763db3e_operator_call(void **item);
+    bool MiscStats_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::MiscStats_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::MiscStats_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -154,14 +156,14 @@ extern uint8_t bMiscStatsInitialized;
 extern Object* MiscStatsA;
 extern uint32_t MiscStatsA_iSize;
 
-void TESObjectREFR_Events_SendTrackedStatsEvent(uint64_t* key, int counter);
+void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString* key, int counter);
 
-int MiscStatManager_Increment(uint64_t* astrID, bool abShouldSendStatUpdateEvent)
+int MiscStatManager_Increment(BSFixedString* astrID, bool abShouldSendStatUpdateEvent)
 {
     int result = -1;
     if (bMiscStatsInitialized != 0) {
         for (uint32_t index = 0; index < MiscStatsA_iSize; ++index) {
-            if (MiscStatsA[index].key == *astrID) {
+            if (MiscStatsA[index].key == reinterpret_cast<uint64_t>(astrID->pData)) {
                 ++MiscStatsA[index].counter;
                 result = MiscStatsA[index].counter;
                 index = MiscStatsA_iSize;
@@ -681,21 +683,23 @@ MiscStat* MiscStat::MiscStat_ctor_MiscStats_2()
 
 // @f4 0x1401e1c30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -704,9 +708,9 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -883,19 +887,21 @@ uint32_t Anonymous_namespace_MiscStatArray::AddUninitialized()
 
 // @f4 0x1401e1ec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -906,7 +912,7 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemo
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }

@@ -25,6 +25,10 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "enums/BSScript_BoundScript_DiffType.h"
+#include "layout/BSTBTreePolicy_BSFixedString_BSFixedString.h"
+#include "layout/BSTBTreePolicy_EntryAccum.h"
+#include "layout/BSTScatterTableEntry_BSFixedString_SimpleValue.h"
+#include "layout/BoundScript_SimpleValue.h"
 
 // @f4 0x1426fd2f0  bsscript/BSScriptBoundScript.cpp:120
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -1929,10 +1933,10 @@ void* BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript_2(void* apThis)
 namespace ns_BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet {
 void BSFixedString_ctor(void*);
 
-void* BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet(void* apArg1)
+void* BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet(layout::BSTBTreePolicy_EntryAccum* apArg1)
 {
     BSFixedString_ctor(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
+    apArg1->pNode = nullptr;
     return apArg1;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet
@@ -2237,12 +2241,14 @@ void* BSTScrapSet_Entry_operator_assign_BSFixedString(void* apThis)
 
 // @f4 0x142700d10  bscore/bstbtree.h:144
 namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet {
+struct Node;
+
 void BSFixedString_operator_assign(void*);
-void* BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet(void* apArg1, void* arRhs)
+void* BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet(layout::BSTBTreePolicy_EntryAccum* apArg1, layout::BSTBTreePolicy_EntryAccum* arRhs)
 {
     BSFixedString_operator_assign(apArg1);
-    void* value = *(void**)((uintptr_t)arRhs + 8);
-    *(void**)((uintptr_t)apArg1 + 8) = value;
+    void* value = arRhs->pNode;
+    apArg1->pNode = reinterpret_cast<Node*>(value);
     return apArg1;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet
@@ -2739,22 +2745,24 @@ template void Policy::ClearImpl(bool abFreeMemory);
 
 // @f4 0x142701490  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet(layout::BSTBTreePolicy_BSFixedString_BSFixedString* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_BSFixedString_BSFixedString* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet
@@ -2799,52 +2807,56 @@ void BSTArray<BSScript::BoundScript::PropertySetting, BSScrapArrayAllocator>::De
 
 // @f4 0x142701550  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_BoundScript {
+struct ConstIterator { layout::BSTScatterTableEntry_BSFixedString_SimpleValue* pCurr; };   // the members used here
+
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-void BSTHashMapBase_GetAt_BoundScript(uint64_t self, uint64_t aWhere, uint64_t aKey, uint64_t aValue)
+void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aWhere);
+    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
     if (value1 == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aWhere);
-    if ((value3 + 8) == aValue) {
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
+    if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
     }
     BSScript_BoundScript_SimpleValue_DestructValue(aValue);
     if (aValue == 0) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (value3 + 8));
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
     return;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
 
 // @f4 0x1427015a0  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue {
+struct ConstIterator { layout::BSTScatterTableEntry_BSFixedString_SimpleValue* pCurr; };   // the members used here
+
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, uint64_t aWhere, uint64_t aKey, uint64_t aValue)
+void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aWhere);
+    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
     if (value1 == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aWhere);
-    if ((value3 + 8) == aValue) {
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
+    if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
     }
     BSScript_BoundScript_SimpleValue_DestructValue(aValue);
     if (aValue == 0) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (value3 + 8));
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
     return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
@@ -2886,17 +2898,18 @@ void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, 
 
 // @f4 0x1427016b0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet(void* pool)
+void* BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet(layout::BSTBTreePolicy_BSFixedString_BSFixedString* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
@@ -3009,7 +3022,7 @@ void BlockMap::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* arKey, v
 // @f4 0x1427018e0  bscore/bstbtree.h:188
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,int64_t arAccum)
+void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,layout::BSTBTreePolicy_EntryAccum* arAccum)
 
 {
   int64_t value1;
@@ -3018,7 +3031,7 @@ void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uin
   if (value1 != 0) {
     BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(arAccum));
   }
-  *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = *(uint64_t *)(arAccum + 8);
+  *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = reinterpret_cast<uint64_t>(arAccum->pNode);
   return;
 }
 

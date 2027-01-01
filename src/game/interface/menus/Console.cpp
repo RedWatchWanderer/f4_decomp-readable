@@ -43,16 +43,27 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/NiFile.h"
+#include "types/ConsoleCommand.h"
+#include "types/Script.h"
+#include "types/TESQuest.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/ButtonEvent.h"
 
 // @f4 0x14125a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Console_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Console_lambda_3917b636_operator_call
@@ -166,7 +177,7 @@ struct AllocationContextScope
     }
 };
 
-void Console_SetTargetREFR(const uint32_t* commandId)
+void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandId)
 {
     AllocationContextScope scope;
     const bool initialized = Console_bCreated;
@@ -184,7 +195,7 @@ void Console_SetTargetREFR(const uint32_t* commandId)
     ConsoleMessage* storage = static_cast<ConsoleMessage*>(AllocateMessage(sizeof(ConsoleMessage)));
     ConsoleMessage* command = storage ? storage->Initialize() : 0;
     command->action = 1;
-    const uint32_t id = *commandId;
+    const uint32_t id = commandId->iBits;
     ConsoleMessage* message = command;
     command->commandId = id;
     MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -490,11 +501,13 @@ uint32_t FindMacro_Console(const char* apMacro)
 
 // @f4 0x14125d8e0  game/interface/menus/Console.cpp:281
 namespace ns_Console_lambda_bdaf523c_operator_call {
+struct ConsoleMacro { layout::BSStringT_char_DynamicMemoryManagementPol Macro; };   // the members used here
+
 // Default comparison name when the record does not supply one.
 
-bool Console_lambda_bdaf523c_operator_call(void* owner, const char** arMacro, const char* apMacro)
+bool Console_lambda_bdaf523c_operator_call(void* owner, const ConsoleMacro* arMacro, const char* apMacro)
 {
-    const char* actual = *arMacro ? *arMacro : "";
+    const char* actual = arMacro->Macro.pString ? arMacro->Macro.pString : "";
     return _stricmp(actual, apMacro) == 0;
 }
 }   // namespace ns_Console_lambda_bdaf523c_operator_call
@@ -1362,10 +1375,10 @@ namespace ns_Console_lambda_3a4036d5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, void** aHandle)
+bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Console_lambda_3a4036d5_operator_call
@@ -1375,10 +1388,10 @@ namespace ns_Console_lambda_ae3901e2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** aHandle)
+bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Console_lambda_ae3901e2_operator_call
@@ -2859,16 +2872,16 @@ void Script_ctor(char*);
 extern char* Console_pScopeQuest;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ConsoleCommand_ctor(char* self)
+ConsoleCommand* ConsoleCommand_ctor(ConsoleCommand* self)
 {
-    Script_ctor(self);
-    Script_ctor((self + 0x80));
-    TESForm_SetTemporary(self);
-    TESForm_SetTemporary((self + 0x80));
+    Script_ctor(reinterpret_cast<char*>(self));
+    Script_ctor((reinterpret_cast<char*>(&self->ForEachCommand)));
+    TESForm_SetTemporary(reinterpret_cast<char*>(self));
+    TESForm_SetTemporary((reinterpret_cast<char*>(&self->ForEachCommand)));
     char* v5 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((self + 0x58)) = v5;
+    self->Command.pParentQuest = reinterpret_cast<TESQuest*>(v5);
     char* v6 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((self + 0xD8)) = v6;
+    self->ForEachCommand.pParentQuest = reinterpret_cast<TESQuest*>(v6);
     return self;
 }
 }   // namespace ns_ConsoleCommand_ctor
@@ -2932,21 +2945,23 @@ ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* apMacro, const char* a
 
 // @f4 0x141261690  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor {
+struct BSTArray_ConsoleCommand { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void Script_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(BSTArray_ConsoleCommand* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         Script_dtor((uint64_t)(value1 + 0x80));
         Script_dtor((uint64_t)(value1));
@@ -2955,9 +2970,9 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -2965,21 +2980,23 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x141261710  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void ConsoleHotkey_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         ConsoleHotkey_dtor((uint64_t)(value1));
         value1 = value1 + 0x30;
@@ -2987,9 +3004,9 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -2997,21 +3014,23 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x141261780  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void ConsoleMacro_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         ConsoleMacro_dtor((uint64_t)(value1));
         value1 = value1 + 0x30;
@@ -3019,9 +3038,9 @@ void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -3050,62 +3069,68 @@ void ConsoleCommand::ConsoleCommand_dtor()
 
 // @f4 0x141261860
 namespace ns_ConsoleHotkey_dtor {
+struct BSStringT_char { char* pString; char pad08[0x8]; };   // the members used here
+struct ConsoleHotkey { BSStringT_char Hotkey; BSStringT_char Command; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleHotkey_dtor(char* self)
+void ConsoleHotkey_dtor(ConsoleHotkey* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    char* value1 = self->Command.pString;
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((self + 0x10)) = 0;
+        self->Command.pString = nullptr;
     }
-    char* value5 = *reinterpret_cast<char**>(self);
+    char* value5 = self->Hotkey.pString;
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>(self) = 0;
+        self->Hotkey.pString = nullptr;
     }
 }
 }   // namespace ns_ConsoleHotkey_dtor
 
 // @f4 0x141261930
 namespace ns_ConsoleMacro_dtor {
+struct BSStringT_char { char* pString; char pad08[0x8]; };   // the members used here
+struct ConsoleMacro { BSStringT_char Macro; BSStringT_char Text; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleMacro_dtor(char* self)
+void ConsoleMacro_dtor(ConsoleMacro* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    char* value1 = self->Text.pString;
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((self + 0x10)) = 0;
+        self->Text.pString = nullptr;
     }
-    char* value5 = *reinterpret_cast<char**>(self);
+    char* value5 = self->Macro.pString;
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>(self) = 0;
+        self->Macro.pString = nullptr;
     }
 }
 }   // namespace ns_ConsoleMacro_dtor
@@ -3741,11 +3766,11 @@ ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** i
 
 // @f4 0x141262540  bsdevices/BSInputEvent.h:142
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ButtonEvent_GetBSButtonCode(char* self)
+uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t value1 = self->eDevice;
     uint32_t value2 = value1 == 2 ? 0x10000 : 0;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value3 = self->iIDCode;
     uint32_t value4 = value2 | value3;
     return value4;
 }

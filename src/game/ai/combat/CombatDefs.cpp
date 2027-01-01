@@ -19,6 +19,8 @@
 #include "shared/RegistryKey.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "shared/CombatRange.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatFlagsT_short.h"
 
 // @f4 0x1408aa9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDefs_lambda_3917b636_operator_call {
@@ -308,10 +310,10 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
+extern "C" void CombatFlagsT_short_SaveGame(layout::CombatFlagsT_short* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 2;
-    uint16_t v = *value;
+    uint16_t v = value->Flags;
     if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
@@ -333,10 +335,10 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
+extern "C" void CombatFlagsT_int_SaveGame(layout::CombatFlagsT_int* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t val = *value;
+    uint32_t val = value->Flags;
     if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }

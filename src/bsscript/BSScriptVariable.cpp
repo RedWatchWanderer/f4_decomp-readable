@@ -18,6 +18,7 @@
 #include "shared/StringHandle.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSTBTreePolicy_unsigned_int64_unsigned_int64.h"
 
 // @f4 0x1426eee40  bsscript/BSScriptVariable.cpp:47
 namespace ns_BSScript_Variable_SetToNone {
@@ -834,12 +835,14 @@ extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable
 
 // @f4 0x1426f1350  bsscript/BSScriptVariable.cpp:458
 namespace ns_BSScriptVariable_lambda_312354d4_operator_call {
+struct lambda_312354d4 { unsigned __int64* uiobjHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* arsError)
+void BSScriptVariable_lambda_312354d4_operator_call(lambda_312354d4* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiobjHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Array handle 0x%016I64X is missing from the array table - variable value will be cleared", v2);
@@ -849,12 +852,14 @@ void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* arsError
 
 // @f4 0x1426f13b0  bsscript/BSScriptVariable.cpp:499
 namespace ns_BSScriptVariable_lambda_37f85511_operator_call {
+struct lambda_37f85511 { unsigned __int64* uiobjHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* arsError)
+void BSScriptVariable_lambda_37f85511_operator_call(lambda_37f85511* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiobjHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Object handle 0x%016I64X is missing from the object table - variable value will be cleared", v2);
@@ -864,12 +869,14 @@ void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* arsError
 
 // @f4 0x1426f1410  bsscript/BSScriptVariable.cpp:529
 namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call {
+struct lambda_659ba9f0 { unsigned __int64* uistructHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptVariable_lambda_659ba9f0_operator_call(void* apArg1, void* arsError)
+void BSScriptVariable_lambda_659ba9f0_operator_call(lambda_659ba9f0* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uistructHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Struct handle 0x%016I64X is missing from the struct table - variable value will be cleared", v2);
@@ -2003,17 +2010,19 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor(void** apTh
 
 // @f4 0x1426f2050  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_ctor {
+struct CachedErrorMessageImpl { char pad00[0x8]; const void* Functor; BSFixedString sCachedValue; };   // the members used here
+
 extern void* BSScript_Internal_CachedErrorMessageImpl_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
 
-void** BSScript_Internal_CachedErrorMessageImpl_ctor(void** apThis, void* aFunctor)
+void** BSScript_Internal_CachedErrorMessageImpl_ctor(CachedErrorMessageImpl* apThis, void* aFunctor)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
-	apThis[1] = aFunctor;
-	*apThis = BSScript_Internal_CachedErrorMessageImpl_vftable;
-	BSFixedString_ctor(apThis + 2);
-	return apThis;
+	apThis->Functor = reinterpret_cast<const void*>(aFunctor);
+	*reinterpret_cast<void**>(apThis) = BSScript_Internal_CachedErrorMessageImpl_vftable;
+	BSFixedString_ctor(&apThis->sCachedValue);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_ctor
 
@@ -2604,24 +2613,28 @@ void PooledSearchTree::Clear(bool abFreeMemory) {
 }   // namespace ns_BSTBTreePolicy_ClearImpl_uint64_BSTScrapSet
 
 // @f4 0x1426f2890  bscore/bstbtree.h:1122
+namespace ns_BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(layout::BSTBTreePolicy_unsigned_int64_unsigned_int64* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_unsigned_int64_unsigned_int64* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
+}   // namespace ns_BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet
 
 // @f4 0x1426f28d0  bsscript/BSScriptTypeInfo.h:137
 namespace ns_BSScript_TypeInfo_GetArrayRawType {
@@ -2919,17 +2932,18 @@ void BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(uint64_t* apDestNode, uint32_t
 
 // @f4 0x1426f2e10  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_uint64_BSTScrapSet {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_uint64_BSTScrapSet(void* pool)
+void* BSTBTreePolicy_NewNode_uint64_BSTScrapSet(layout::BSTBTreePolicy_unsigned_int64_unsigned_int64* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;

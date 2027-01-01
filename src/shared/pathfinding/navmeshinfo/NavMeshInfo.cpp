@@ -14,6 +14,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/RefObject.h"
 #include "types/ScrapHeap.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x14074c1b0  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:33
 void BSNavmeshInfo_ctor(void* apThis);
@@ -88,12 +90,12 @@ void NavMeshInfo_SetAltered()
 // @f4 0x14074d070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshInfo_lambda_019986e9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -101,12 +103,12 @@ bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* aHandle)
 
 // @f4 0x14074d0f0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshInfo_lambda_050480f9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool NavMeshInfo_lambda_050480f9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

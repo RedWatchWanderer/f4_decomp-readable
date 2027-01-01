@@ -10,6 +10,7 @@
 #include "types/NiAlphaProperty.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSRenderPass.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142885410  bsshader/shaders/BSEffectShader.cpp:84
 namespace ns_BSEffectShader_ctor {
@@ -734,10 +735,10 @@ namespace ns_BSEffectShader_lambda_438ac3e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, void** aHandle)
+bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSEffectShader_lambda_438ac3e3_operator_call

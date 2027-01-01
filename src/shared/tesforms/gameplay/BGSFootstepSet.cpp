@@ -13,6 +13,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BGSFootstepSet.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -22,11 +23,11 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern unsigned char BGSFootstepSet_vftable[];
 
-uint64_t BGSFootstepSet_ctor(uint64_t self)
+BGSFootstepSet* BGSFootstepSet_ctor(BGSFootstepSet* self)
 {
     TESForm_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSFootstepSet_vftable);
-    uint64_t loopValue1 = self + 0x20;
+    uint64_t loopValue1 = reinterpret_cast<uint64_t>(self) + 0x20;
     uint32_t loopValue2 = 4;
     do {
         BSTArrayHeapAllocator_ctor(loopValue1);
@@ -34,7 +35,7 @@ uint64_t BGSFootstepSet_ctor(uint64_t self)
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x73;
+    self->cFormType = 0x73;
     return self;
 }
 }   // namespace ns_BGSFootstepSet_ctor

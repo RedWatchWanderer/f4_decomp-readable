@@ -20,31 +20,44 @@
 #include "shared/TableEntry.h"
 #include "shared/HashTable.h"
 #include "shared/FixedString.h"
+#include "BSFixedString.h"
+#include "layout/BSScript_MergedBoundScript.h"
+#include "layout/BSTScatterTableEntry_BSFixedString_SimpleValue.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BoundScript.h"
+#include "layout/BSTSmartPointer_BoundScript.h"
+#include "layout/BoundScript_SimpleValue.h"
 
 // @f4 0x1426ea270  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
+struct BSTScatterTableEntry_BSFixedString   // the members used here
+{
+    char pad00[0x8];
+    layout::BSScript_MergedBoundScript Value;   // 0x08
+    BSTScatterTableEntry_BSFixedString* pNext;   // 0x18
+};
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 struct InterlockedWord4At0 {
     volatile long value;
 };
 
-void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
+void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(BSTScatterTableEntry_BSFixedString* apEntry, uint64_t apNext, uint64_t aKey, layout::BSScript_MergedBoundScript* aValue)
 {
     if (!(apEntry == 0)) {
-        BSFixedString_ctor_2(apEntry, aKey);
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(aValue);
-        *reinterpret_cast<uint64_t*>(apEntry + 0x8) = value371;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(aValue);
+        BSFixedString_ctor_2(reinterpret_cast<uint64_t>(apEntry), aKey);
+        layout::BSScript_BoundScript* value371 = aValue->pkChildScript.pPtr;
+        apEntry->Value.pkChildScript.pPtr = value371;
+        layout::BSScript_BoundScript* value441 = aValue->pkChildScript.pPtr;
         if (!(value441 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value441)->value);
         }
-        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
-        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = value551;
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
+        layout::BSScript_BoundScript* value551 = aValue->pkParentScript.pPtr;
+        apEntry->Value.pkParentScript.pPtr = value551;
+        layout::BSScript_BoundScript* value631 = aValue->pkParentScript.pPtr;
         if (!(value631 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value631)->value);
         }
-        *reinterpret_cast<uint64_t*>(apEntry + 0x18) = apNext;
+        apEntry->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString*>(apNext);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript
@@ -54,13 +67,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_SimpleValue {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* self, void* arg);
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_SimpleValue(void* apEntry, void* apNext, void* aKey, void* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_SimpleValue(layout::BSTScatterTableEntry_BSFixedString_SimpleValue* apEntry, void* apNext, void* aKey, void* aValue)
 {
     if (apEntry == nullptr)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(apEntry) + 8, aValue);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEntry) + 0x20) = apNext;
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&apEntry->Value, aValue);
+    apEntry->pNext = reinterpret_cast<layout::BSTScatterTableEntry_BSFixedString_SimpleValue*>(apNext);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SimpleValue
 
@@ -213,17 +226,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTScatterTableScrapAllocator(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTScatterTableScrapAllocator(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -485,8 +498,8 @@ void* BSTSmartPointer_GetPtr_BSScript(const Holder* holder)
 }
 
 // @f4 0x1426ea7f0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy(layout::BSTScatterTableKernel_BSFixedString_BoundScript* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -497,8 +510,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy(v
 }
 
 // @f4 0x1426ea810  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy_2(layout::BSTScatterTableKernel_BSFixedString_BoundScript* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -579,9 +592,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 
 // @f4 0x1426ea8b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BoundScript_BSTSmartPointerIntrusiveRefCount(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BoundScript_BSTSmartPointerIntrusiveRefCount(layout::BSTScatterTableKernel_BSFixedString_BoundScript* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1426ea8c0  bscore/BSTScatterTable.h:213
@@ -879,9 +892,11 @@ int CalculatePropertySizeFunctor::QSize() { return uiSize; }
 
 // @f4 0x1426eab90  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BoundScript_BSTScatterTableScrapAllocator {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BoundScript_BSTScatterTableScrapAllocator
 
@@ -903,9 +918,11 @@ uint32_t Object::BSTScatterTableBase_QSizeImpl_MergedBoundScript() const
 
 // @f4 0x1426eabb0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_SimpleValue {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_SimpleValue
 

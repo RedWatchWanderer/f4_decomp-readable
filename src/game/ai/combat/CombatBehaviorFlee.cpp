@@ -78,6 +78,18 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "shared/CombatBehaviorStack.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
+#include "layout/CombatPathingGoalPolicyFindCover.h"
+#include "layout/CombatPathingSearchPolicyStandard.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_CombatCoverSearch.h"
 
 // @f4 0x14113a520  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -106,27 +118,29 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlee_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorFlee_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14113a580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlee_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorFlee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* CombatBehaviorFlee_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_CombatBehaviorFlee_lambda_3917b636_ctor
 
@@ -141,9 +155,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorFlee_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorFlee_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1085,10 +1099,10 @@ namespace ns_CombatBehaviorFlee_lambda_f1b48bff_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlee_lambda_f1b48bff_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlee_lambda_f1b48bff_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlee_lambda_f1b48bff_operator_call
@@ -1098,10 +1112,10 @@ namespace ns_CombatBehaviorFlee_lambda_a9282b97_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlee_lambda_a9282b97_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlee_lambda_a9282b97_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlee_lambda_a9282b97_operator_call
@@ -1222,10 +1236,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x14113f150
-int CombatBehaviorFlee_lambda_97e47f21_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorFlee_lambda_97e47f21_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -1294,10 +1308,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x14113f220
-int CombatBehaviorFlee_lambda_1ade0da6_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorFlee_lambda_1ade0da6_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
@@ -1546,14 +1560,14 @@ struct Result {
     uint32_t unk0c;
 };
 
-extern "C" Result* CombatBehaviorStack_Allocate_CombatBehaviorEnableBlackboardFlag(void* self, Result* out)
+extern "C" Result* CombatBehaviorStack_Allocate_CombatBehaviorEnableBlackboardFlag(layout::CombatBehaviorStack* self, Result* out)
 {
-    uint32_t newSize = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xC) + 8;
+    uint32_t newSize = self->uiSize + 8;
     CombatBehaviorStack_CheckBuffer(self, newSize);
-    uint32_t oldSize = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xC);
+    uint32_t oldSize = self->uiSize;
     out->ptr = self;
     out->unk08 = oldSize;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xC) = newSize;
+    self->uiSize = newSize;
     return out;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorEnableBlackboardFlag
@@ -4005,10 +4019,10 @@ extern "C" {
     void CombatBehaviorFollowPath_dtor(void* param);
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorMoveToReference(void* self) {
+void CombatBehaviorStack_Deallocate_CombatBehaviorMoveToReference(CombatBehaviorStack* self) {
     uint32_t* field_ptr = (uint32_t*)((uint8_t*)self + 0xC);
     uint32_t val = *field_ptr;
-    void* base_ptr = *(void**)self;
+    void* base_ptr = self->pBuffer;
     void* target_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)(val - 8));
     CombatBehaviorFollowPath_dtor(target_ptr);
     *field_ptr -= 8;
@@ -4020,10 +4034,10 @@ extern "C" {
     void CombatBehaviorTrackTarget_dtor(void* param);
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorTrackTarget(void* self) {
+void CombatBehaviorStack_Deallocate_CombatBehaviorTrackTarget(CombatBehaviorStack* self) {
     uint32_t* field_ptr = (uint32_t*)((uint8_t*)self + 0xC);
     uint32_t val = *field_ptr;
-    void* base_ptr = *(void**)self;
+    void* base_ptr = self->pBuffer;
     void* target_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)(val - 8));
     CombatBehaviorTrackTarget_dtor(target_ptr);
     *field_ptr -= 8;
@@ -6868,6 +6882,20 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
 
 // @f4 0x141143da0  game/ai/combat/CombatPath.h:256
 namespace ns_CombatPathT_ctor_CombatBehaviorFlee {
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyFindCover GoalData;   // 0x08
+    layout::CombatPathingSearchPolicyStandard SearchData;   // 0x18
+};
+struct CombatPathT   // the members used here
+{
+    char pad00[0xd0];
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0xd0
+    layout::CombatPathingGoalPolicyFindCover GoalData;   // 0xd8
+    layout::CombatPathingSearchPolicyStandard SearchData;   // 0xe8
+};
+
 uint64_t CombatSharedPathT_CombatCoveredPath_ctor_Actor(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -6876,32 +6904,32 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover[];
 
-uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(uint64_t self, uint64_t apActor, uint64_t arRequest, uint64_t arDestination, uint64_t aParameters)
+uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPathT* self, uint64_t apActor, CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover* arRequest, uint64_t arDestination, uint64_t aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arRequest);
-    *reinterpret_cast<uint64_t*>(self + 0xd0) = value261;
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arRequest);
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(reinterpret_cast<uint64_t>(self), apActor, aParameters);
+    CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
+    self->spRequest.pPtr = value261;
+    CombatPathingRequest* value361 = arRequest->spRequest.pPtr;
     if (!(value361 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value);
     }
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arRequest + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0xd8) = value481;
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0xe0) = value591;
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
+    CombatNavmeshSearch* value481 = arRequest->GoalData.pSearch;
+    self->GoalData.pSearch = value481;
+    CombatCoverSearch* value591 = arRequest->GoalData.spCoverSearch.m_pObject;
+    self->GoalData.spCoverSearch.m_pObject = value591;
+    CombatCoverSearch* value701 = arRequest->GoalData.spCoverSearch.m_pObject;
     if (!(value701 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0xe0) = value701;
-    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arRequest + 0x18);
-    *reinterpret_cast<uint64_t*>(self + 0xe8) = value901;
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRequest + 0x20);
-    *reinterpret_cast<uint64_t*>(self + 0xf0) = value1011;
-    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(arRequest + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0xf8) = value1121;
+    self->GoalData.spCoverSearch.m_pObject = value701;
+    CombatNavmeshSearch* value901 = arRequest->SearchData.pSearch;
+    self->SearchData.pSearch = value901;
+    CombatPathingRequest* value1011 = arRequest->SearchData.pRequest;
+    self->SearchData.pRequest = value1011;
+    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xf8) = value1121;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorFlee
 
@@ -7207,6 +7235,20 @@ template CombatPathT<CombatSharedPathT<CombatPath>,
 
 // @f4 0x141144140  game/ai/combat/CombatPath.h:256
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee {
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyFindCover GoalData;   // 0x08
+    layout::CombatPathingSearchPolicyStandard SearchData;   // 0x18
+};
+struct CombatPathT_CombatCoveredPath   // the members used here
+{
+    char pad00[0x78];
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x78
+    layout::CombatPathingGoalPolicyFindCover GoalData;   // 0x80
+    layout::CombatPathingSearchPolicyStandard SearchData;   // 0x90
+};
+
 uint64_t CombatCoveredPath_ctor_Actor(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -7215,32 +7257,32 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover[];
 
-uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(uint64_t self, uint64_t apActor, uint64_t arRequest, uint64_t arDestination, uint64_t aParameters)
+uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(CombatPathT_CombatCoveredPath* self, uint64_t apActor, CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover* arRequest, uint64_t arDestination, uint64_t aParameters)
 {
-    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arRequest);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = value261;
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arRequest);
+    CombatCoveredPath_ctor_Actor(reinterpret_cast<uint64_t>(self), apActor, aParameters);
+    CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
+    self->spRequest.pPtr = value261;
+    CombatPathingRequest* value331 = arRequest->spRequest.pPtr;
     if (!(value331 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value);
     }
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arRequest + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x80) = value451;
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x88) = value561;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
+    CombatNavmeshSearch* value451 = arRequest->GoalData.pSearch;
+    self->GoalData.pSearch = value451;
+    CombatCoverSearch* value561 = arRequest->GoalData.spCoverSearch.m_pObject;
+    self->GoalData.spCoverSearch.m_pObject = value561;
+    CombatCoverSearch* value671 = arRequest->GoalData.spCoverSearch.m_pObject;
     if (!(value671 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x88) = value671;
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(arRequest + 0x18);
-    *reinterpret_cast<uint64_t*>(self + 0x90) = value871;
-    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arRequest + 0x20);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = value981;
-    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arRequest + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0xa0) = value1091;
+    self->GoalData.spCoverSearch.m_pObject = value671;
+    CombatNavmeshSearch* value871 = arRequest->SearchData.pSearch;
+    self->SearchData.pSearch = value871;
+    CombatPathingRequest* value981 = arRequest->SearchData.pRequest;
+    self->SearchData.pRequest = value981;
+    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xa0) = value1091;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee
 
@@ -14391,17 +14433,17 @@ public:
     virtual void slot00();
     virtual void slot01();
     virtual void slot02();
-    virtual void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_Exit(void* node);
+    virtual void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_Exit(layout::CombatBehaviorThread* node);
 };
 
 // Virtual function slot 3 (RTTI): subtracts 4 from the signed value at
 // +0x0C of the node it is given.
 // src: RTTI
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPanic>::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_Exit(void* apThread)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPanic>::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_Exit(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_Exit
 

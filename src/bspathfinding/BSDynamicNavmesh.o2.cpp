@@ -1150,19 +1150,21 @@ Entry* BSTScatterTableBase_ctor_ushort_BSTScatterTableDefaultKVStorage_BSTScatte
 
 // @f4 0x1424e3270  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_ushort {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_ushort(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_ushort(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ushort

@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "layout/Render_Cxform.h"
 
 // @f4 0x1421ad990  Scaleform/render/Render_CxForm.cpp:25
 namespace ns_Scaleform_Render_Cxform_ctor {
@@ -43,11 +44,11 @@ Scaleform::Render::Cxform::Cxform()
 }   // namespace ns_Scaleform_Render_Cxform_ctor
 
 // @f4 0x1421ad9c0  Scaleform/render/Render_CxForm.cpp:136
-uint8_t Scaleform_Render_Cxform_operator_eq(float *argument1,float *argument2)
+uint8_t Scaleform_Render_Cxform_operator_eq(layout::Render_Cxform* argument1,layout::Render_Cxform* argument2)
 {
-  if (((((*argument1 == *argument2) && (argument1[1] == argument2[1])) && (argument1[2] == argument2[2])) &&
-      ((argument1[3] == argument2[3] && (argument1[4] == argument2[4])))) &&
-     ((argument1[5] == argument2[5] && ((argument1[6] == argument2[6] && (argument1[7] == argument2[7])))))) {
+  if (((((argument1->M[0][0] == argument2->M[0][0]) && (argument1->M[0][1] == argument2->M[0][1])) && (argument1->M[0][2] == argument2->M[0][2])) &&
+      ((argument1->M[0][3] == argument2->M[0][3] && (argument1->M[1][0] == argument2->M[1][0])))) &&
+     ((argument1->M[1][1] == argument2->M[1][1] && ((argument1->M[1][2] == argument2->M[1][2] && (argument1->M[1][3] == argument2->M[1][3])))))) {
     return 1;
   }
   return 0;
@@ -272,11 +273,11 @@ int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 
 // @f4 0x1421adbd0  Scaleform/render/Render_CxForm.cpp:130
 
-uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
+uint8_t Scaleform_Render_Cxform_IsIdentity(layout::Render_Cxform* self)
 {
-  if (((((*self == 1.0f) && (self[1] == 1.0f)) &&
-       (self[2] == 1.0f)) && ((self[3] == 1.0f && (self[4] == 0.0)))) &&
-     ((self[5] == 0.0 && ((self[6] == 0.0 && (self[7] == 0.0)))))) {
+  if (((((self->M[0][0] == 1.0f) && (self->M[0][1] == 1.0f)) &&
+       (self->M[0][2] == 1.0f)) && ((self->M[0][3] == 1.0f && (self->M[1][0] == 0.0)))) &&
+     ((self->M[1][1] == 0.0 && ((self->M[1][2] == 0.0 && (self->M[1][3] == 0.0)))))) {
     return 1;
   }
   return 0;
@@ -455,16 +456,16 @@ void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, cons
 }
 
 // @f4 0x1421adda0  Scaleform/render/Render_CxForm.cpp:59
-void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
+void Scaleform_Render_Cxform_SetToAppend_NonOpt(layout::Render_Cxform* self,layout::Render_Cxform* c0,layout::Render_Cxform* c1)
 {
-  self[4] = c0[4] * *c1 + c1[4];
-  self[5] = c0[5] * c1[1] + c1[5];
-  self[6] = c0[6] * c1[2] + c1[6];
-  self[7] = c0[7] * c1[3] + c1[7];
-  *self = *c0 * *c1;
-  self[1] = c0[1] * c1[1];
-  self[2] = c0[2] * c1[2];
-  self[3] = c0[3] * c1[3];
+  self->M[1][0] = c0->M[1][0] * c1->M[0][0] + c1->M[1][0];
+  self->M[1][1] = c0->M[1][1] * c1->M[0][1] + c1->M[1][1];
+  self->M[1][2] = c0->M[1][2] * c1->M[0][2] + c1->M[1][2];
+  self->M[1][3] = c0->M[1][3] * c1->M[0][3] + c1->M[1][3];
+  self->M[0][0] = c0->M[0][0] * c1->M[0][0];
+  self->M[0][1] = c0->M[0][1] * c1->M[0][1];
+  self->M[0][2] = c0->M[0][2] * c1->M[0][2];
+  self->M[0][3] = c0->M[0][3] * c1->M[0][3];
   return;
 }
 

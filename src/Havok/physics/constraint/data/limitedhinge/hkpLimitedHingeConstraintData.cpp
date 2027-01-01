@@ -15,6 +15,7 @@
 #include "fields/hkpLimitedHingeConstraintData.h"
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkp2dAngConstraintAtom.h"
+#include "layout/hkEnum_AtomType.h"
 
 // @f4 0x14192a690  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -620,10 +621,10 @@ void hkpLimitedHingeConstraintData_getRuntimeInfo(const hkpLimitedHingeConstrain
 
 // @f4 0x14192af40  Havok/common/base/types/hkBaseTypes.h:753
 // Writes a 16-bit value through the given pointer and returns the pointer.
-uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData(uint16_t* dst, uint16_t value)
+uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData(layout::hkEnum_AtomType* dst, uint16_t value)
 {
-    *dst = value;
-    return dst;
+    dst->m_storage = value;
+    return reinterpret_cast<uint16_t*>(dst);
 }
 
 // @f4 0x14192af50  Havok/common/base/types/hkBaseTypes.h:749

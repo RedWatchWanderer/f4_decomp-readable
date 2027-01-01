@@ -57,16 +57,21 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
 #include "enums/INITIAL_DATA_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140cdb8f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGame_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadGame_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call
@@ -1221,22 +1226,22 @@ void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 // @f4 0x140cdd1c0  game/savegame/BGSSaveLoadGame.cpp:1740
 uint64_t BGSSaveLoadReferencesMap_Clear(uint64_t);
 uint64_t BGSSaveLoadGlobalData_RevertGlobalData(uint8_t);
-uint64_t BGSSaveLoadGame_RevertCurrentChanges(uint64_t, uint32_t, uint32_t);
-uint64_t BGSSaveLoadGame_PerformQueuedInitPackageLocations(uint64_t);
+uint64_t BGSSaveLoadGame_RevertCurrentChanges(BGSSaveLoadGame*, uint32_t, uint32_t);
+uint64_t BGSSaveLoadGame_PerformQueuedInitPackageLocations(BGSSaveLoadGame*);
 uint64_t Calendar_SetRawDaysPassed(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Calendar;
 
-uint64_t BGSSaveLoadGame_RevertAllChanges(uint64_t self)
+uint64_t BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x360) = (*reinterpret_cast<const uint32_t*>(self + 0x360) | 2);
-    BGSSaveLoadReferencesMap_Clear((self + 0xe0));
+    self->iGlobalFlags = (self->iGlobalFlags | 2);
+    BGSSaveLoadReferencesMap_Clear((reinterpret_cast<uint64_t>(&self->ReferencesMap)));
     BGSSaveLoadGlobalData_RevertGlobalData(1);
     BGSSaveLoadGame_RevertCurrentChanges(self, 0, 0);
     BGSSaveLoadGame_PerformQueuedInitPackageLocations(self);
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_Calendar;
     const uint64_t callResult5 = Calendar_SetRawDaysPassed(value6);
-    *reinterpret_cast<uint32_t*>(self + 0x360) = (*reinterpret_cast<const uint32_t*>(self + 0x360) & 0xfffffffdu);
+    self->iGlobalFlags = (self->iGlobalFlags & 0xfffffffdu);
     return callResult5;
 }
 
@@ -2438,9 +2443,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2453,10 +2458,10 @@ bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, void** aH
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGame_lambda_5e861b37_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadGame_lambda_5e861b37_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -4432,6 +4437,17 @@ void Tree::BSTBTreePolicy_dtor_int64() {
 
 // @f4 0x140ce25a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4447,10 +4463,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -4459,19 +4475,23 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(u
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor
 
 // @f4 0x140ce2690  game/savegame/BGSSaveLoadStructs.h:149
 namespace ns_BGSSaveLoadUtilities_ScrapBuffer_4096_dtor {
+struct ScrapBuffer { char pad00[0x1000]; char* pBuffer; };   // the members used here
+
 void MemoryManager_UpdateInitState(char*, uint32_t*);
 char* MemoryManager_GetThreadScrapHeap(char*);
 void ScrapHeap_Deallocate(char*, char*);
@@ -4479,16 +4499,16 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(char* self)
+void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(ScrapBuffer* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1000));
-    if (value1 != self) {
+    char* value1 = self->pBuffer;
+    if (value1 != reinterpret_cast<char*>(self)) {
         uint32_t value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         char* result4 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        char* value5 = *reinterpret_cast<char**>((self + 0x1000));
+        char* value5 = self->pBuffer;
         ScrapHeap_Deallocate(result4, value5);
     }
 }
@@ -4640,7 +4660,7 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" void BGSSaveLoadChangesMap_GetChangeFlags(void* self, uint32_t* out, uint32_t a);
 extern "C" int BGSSaveLoadInitialData_GetInitialDataType_TESForm(void* self, uint32_t a);
 extern "C" void Actor_InitPackageLocations(void* self, bool flag);
-extern "C" void* pSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 
 struct Cls {
     uint8_t unk00[0x14];
@@ -4657,9 +4677,9 @@ extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(voi
     if (ptr != nullptr) {
         Cls* obj = reinterpret_cast<Cls*>(ptr);
         if (obj->unk300 != nullptr) {
-            void* global = pSaveLoadGame;
+            BGSSaveLoadGame* global = pSaveLoadGame;
             uint32_t val;
-            BGSSaveLoadChangesMap_GetChangeFlags(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x350), &val, obj->unk14);
+            BGSSaveLoadChangesMap_GetChangeFlags(global->pChangesMap, &val, obj->unk14);
             if (BGSSaveLoadInitialData_GetInitialDataType_TESForm(obj, val) == INITIAL_DATA_NONE) {
                 Actor_InitPackageLocations(obj, true);
             }

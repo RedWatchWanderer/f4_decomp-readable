@@ -35,6 +35,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
 #include "shared/NiBinaryStream.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -1623,10 +1625,10 @@ namespace ns_BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call(unsigned int* apValue, void** aHandle)
+bool BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call
@@ -1636,10 +1638,10 @@ namespace ns_BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call(unsigned int* apValue, void** aHandle)
+bool BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call
@@ -3125,14 +3127,16 @@ RecordArray* BSTArray_ctor_GeomData(RecordArray* self)
 
 // @f4 0x142848d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_GeomData {
+struct BSTArray_GeomData { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_GeomData(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_GeomData(BSTArray_GeomData* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -3391,15 +3395,17 @@ Position* PagedBuffer::BSTObjectArena_Begin_Builder(Position* result) const
 
 // @f4 0x142849550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GeomData {
+struct BSTArray_GeomData { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_BSPackedCombinedGeomDataExtra(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_BSPackedCombinedGeomDataExtra(BSTArray_GeomData* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }

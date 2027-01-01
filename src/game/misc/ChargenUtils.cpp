@@ -74,16 +74,26 @@
 #include "types/TESNPC.h"
 #include "enums/BGSCharacterTint.h"
 #include "enums/BGSCharacterTint_EntryType.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BGSChargenUtils.h"
+#include "layout/BGSChargenUtils_UndoData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_BSTArray_Entry.h"
+#include "layout/BSTArray_Group.h"
 
 // @f4 0x140caaed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChargenUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ChargenUtils_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ChargenUtils_lambda_3917b636_operator_call
@@ -1445,16 +1455,18 @@ void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t auiIndex)
 
 // @f4 0x140cad8d0  game/misc/ChargenUtils.cpp:423
 namespace ns_BGSChargenUtils_GetHeadPartTypeFromFacialRegion {
-char* TESRace_GetFacialBoneRegion_uint(char*);
+struct FacialBoneRegion { char pad00[0x3c]; int eAssociatedHeadPartType; };   // the members used here
+
+FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSChargenUtils_GetHeadPartTypeFromFacialRegion(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x1B8));
-    char* result3 = TESRace_GetFacialBoneRegion_uint(value2);
+    FacialBoneRegion* result3 = TESRace_GetFacialBoneRegion_uint(value2);
     if (result3 != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((result3 + 0x3C));
+        uint32_t value4 = result3->eAssociatedHeadPartType;
         return value4;
     }
     return BGSHeadPart::HeadPartCount;
@@ -1816,17 +1828,19 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
 
 // @f4 0x140cadd70  game/misc/ChargenUtils.cpp:535
 namespace ns_BGSChargenUtils_GetFacialBoneRegionID {
+struct FacialBoneRegion { char pad00[0x88]; unsigned int uiID; };   // the members used here
+
 extern "C" uint32_t TESActorBase_GetSex(void* self);
-extern "C" void* TESRace_GetFacialBoneRegionByIndex(void* self, uint32_t a, uint32_t b);
+extern "C" FacialBoneRegion* TESRace_GetFacialBoneRegionByIndex(void* self, uint32_t a, uint32_t b);
 
 extern "C" int BGSChargenUtils_GetFacialBoneRegionID(const BGSChargenUtils* self, uint32_t auiIndex)
 {
     void* p = self->pTargetNPC;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x1b8);
     uint32_t v = TESActorBase_GetSex(p);
-    void* pregion = TESRace_GetFacialBoneRegionByIndex(q, v, auiIndex);
+    FacialBoneRegion* pregion = TESRace_GetFacialBoneRegionByIndex(q, v, auiIndex);
     if (pregion != nullptr) {
-        return *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(pregion) + 0x88);
+        return pregion->uiID;
     }
     return -1;
 }
@@ -3829,14 +3843,14 @@ void BGSChargenUtils::RandomizeFacialBoneRegions()
 }   // namespace ns_BGSChargenUtils_RandomizeFacialBoneRegions
 
 // @f4 0x140caf6d0  game/misc/ChargenUtils.cpp:1123
-void TESNPC_ResetMorphSliderValues(char*);
+void TESNPC_ResetMorphSliderValues(TESNPC*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSChargenUtils_ResetFacialMorphSliders(char* self)
+void BGSChargenUtils_ResetFacialMorphSliders(BGSChargenUtils* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
+    TESNPC* value1 = self->pTargetNPC;
     TESNPC_ResetMorphSliderValues(value1);
-    *((self + 0x518)) = 0x1;
+    self->bNeedsFullUpdate = true;
 }
 
 // @f4 0x140caf700  game/misc/ChargenUtils.cpp:1131
@@ -4377,11 +4391,11 @@ void BGSChargenUtils::SetSkinToneValue(float afValue) // src: PC_PDB_2019 0x140c
 namespace ns_BGSChargenUtils_GetFacePartCustomizationGroupName {
 uint64_t BGSLocalizedString_QString(uint64_t);
 
-uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(uint64_t self, uint64_t auiGroupIndex)
+uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(layout::BGSChargenUtils* self, uint64_t auiGroupIndex)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x330);
+    const uint32_t value1 = self->FacePartCustomizationGroupsA.iSize;
     if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x320);
+        const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupsA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         return BGSLocalizedString_QString(value3);
     }
@@ -4390,11 +4404,11 @@ uint64_t BGSChargenUtils_GetFacePartCustomizationGroupName(uint64_t self, uint64
 }   // namespace ns_BGSChargenUtils_GetFacePartCustomizationGroupName
 
 // @f4 0x140cafbf0  game/misc/ChargenUtils.cpp:1299
-uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(uint64_t self, uint64_t auiGroupIndex)
+uint32_t BGSChargenUtils_GetFacePartCustomizationEntryCount(layout::BGSChargenUtils* self, uint64_t auiGroupIndex)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x348);
+    const uint32_t value1 = self->FacePartCustomizationGroupEntriesA.iSize;
     if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x338);
+        const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x10);
         return value4;
@@ -4442,11 +4456,11 @@ const char* BGSChargenUtils::GetFacePartCustomizationEntryName(uint32_t auiGroup
 }   // namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryName
 
 // @f4 0x140cafc60  game/misc/ChargenUtils.cpp:1329
-uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(uint64_t self, uint64_t auiGroupIndex, uint64_t auiEntryIndex)
+uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(layout::BGSChargenUtils* self, uint64_t auiGroupIndex, uint64_t auiEntryIndex)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x348);
+    const uint32_t value1 = self->FacePartCustomizationGroupEntriesA.iSize;
     if (!(static_cast<uint32_t>(auiGroupIndex) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x338);
+        const uint64_t value2 = reinterpret_cast<uint64_t>(self->FacePartCustomizationGroupEntriesA.pBuffer);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiGroupIndex)) * 8));
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x10);
         if (!(static_cast<uint32_t>(auiEntryIndex) >= value4)) {
@@ -6250,11 +6264,11 @@ void BGSChargenUtils::DoUpdate() {
 }   // namespace ns_BGSChargenUtils_DoUpdate
 
 // @f4 0x140cb0e20  game/misc/ChargenUtils.cpp:2482
-uint64_t Actor_Reset3D(uint64_t, uint32_t, uint32_t, uint8_t, uint32_t);
+uint64_t Actor_Reset3D(Actor*, uint32_t, uint32_t, uint8_t, uint32_t);
 
-uint64_t BGSChargenUtils_ForceFullUpdate(uint64_t self)
+uint64_t BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    Actor* value1 = self->rTargetActor;
     const uint64_t callResult1 = Actor_Reset3D(value1, 0, 0, 1, 0);
     return callResult1;
 }
@@ -6285,12 +6299,12 @@ void BGSChargenUtils_Undo(void* self)
 
 // @f4 0x140cb0ec0  game/misc/ChargenUtils.cpp:1775
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSChargenUtils_ClearSaveData(char* self)
+void BGSChargenUtils_ClearSaveData(layout::BGSChargenUtils* self)
 {
-    *reinterpret_cast<uint32_t*>((self + 0x400)) = 0x8;
-    *reinterpret_cast<uint32_t*>((self + 0x40C)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((self + 0x404)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((self + 0x408)) = 0x0;
+    self->kSaveData.eType = 0x8;
+    *reinterpret_cast<uint32_t*>((reinterpret_cast<char*>(self) + 0x40C)) = 0xFFFFFFFF;
+    self->kSaveData.uiTargetID = 0xFFFFFFFF;
+    self->kSaveData.fFeatureModifier = 0.0f;
 }
 
 // @f4 0x140cb0ef0  game/misc/ChargenUtils.cpp:1782
@@ -6322,10 +6336,10 @@ namespace ns_BGSChargenUtils_RevertCharacter {
 extern bool CopyNPCFaceDataToActor(void*, void*);
 
 // src: REASONED dispatches the two referenced objects before setting the observed flag.
-void DispatchAndSetFlagAt518(uint8_t* context) {
-    CopyNPCFaceDataToActor(*reinterpret_cast<void**>(context + 0x58),
-                  *reinterpret_cast<void**>(context + 0x68));
-    context[0x518] = 1;
+void DispatchAndSetFlagAt518(layout::BGSChargenUtils* context) {
+    CopyNPCFaceDataToActor(context->rTargetActor,
+                  context->pCacheNPC);
+    context->bNeedsFullUpdate = true;
 }
 }   // namespace ns_BGSChargenUtils_RevertCharacter
 
@@ -7429,13 +7443,15 @@ fail:
 
 // @f4 0x140cb24e0  game/misc/ChargenUtils.cpp:2448
 namespace ns_ChargenUtils_lambda_ff875f0b_operator_call {
+struct lambda_ff875f0b { BSFaceGenNiNode** phead; BGSChargenUtils* __this; };   // the members used here
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, void* c, void* d, float e);
 
-extern "C" int ChargenUtils_lambda_ff875f0b_operator_call(void* self, void* arName, float afDelta)
+extern "C" int ChargenUtils_lambda_ff875f0b_operator_call(lambda_ff875f0b* self, void* arName, float afDelta)
 {
-    void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
-    void* rdx = *reinterpret_cast<void**>(self);
+    void* r8 = self->__this;
+    void* rdx = self->phead;
     rdx = *reinterpret_cast<void**>(rdx);
     r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r8) + 0x60);
     BSFaceGenManager_ApplyCharGenMorphToHead(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, rdx, r8, arName, afDelta);
@@ -7497,9 +7513,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ChargenUtils_lambda_59ca4cf5_operator_call(HandleOwner* owner, void** aHandle)
+bool ChargenUtils_lambda_59ca4cf5_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -7513,10 +7529,10 @@ namespace ns_ChargenUtils_lambda_a5562af7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChargenUtils_lambda_a5562af7_operator_call(unsigned int* apValue, void** aHandle)
+bool ChargenUtils_lambda_a5562af7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ChargenUtils_lambda_a5562af7_operator_call
@@ -8627,20 +8643,20 @@ void ItemArray::ClearArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator
 
 // @f4 0x140cb3a30  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BGSCharacterTint {
-void BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(char*, uint64_t*);
+void BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(layout::BSTArray_BSTArray_Entry*, uint64_t*);
 void BSTArrayHeapAllocator_Deallocate(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ClearArray_BGSCharacterTint(char* arArray, uint8_t abFreeMemory)
+void ClearArray_BGSCharacterTint(layout::BSTArray_BSTArray_Entry* arArray, uint8_t abFreeMemory)
 {
     uint64_t deleter;
     BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(arArray, &deleter);
-    char* value2 = *reinterpret_cast<char**>(arArray);
+    char* value2 = reinterpret_cast<char*>(arArray->pBuffer);
     if (value2 != 0) {
         if (abFreeMemory != 0) {
-            BSTArrayHeapAllocator_Deallocate(arArray);
+            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<char*>(arArray));
         }
-        *reinterpret_cast<uint32_t*>((arArray + 0x10)) = 0;
+        arArray->iSize = 0;
     }
 }
 }   // namespace ns_ClearArray_BGSCharacterTint
@@ -11379,6 +11395,17 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Template_Group(Collection* object
 
 // @f4 0x140cb72b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSChargenUtils {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BGSChargenUtils(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -11387,11 +11414,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BGSChargenUtils(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSChargenUtils(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
@@ -11400,23 +11427,36 @@ void BSTScatterTableBase_dtor_BGSChargenUtils(uint8_t* self)
             }
             entries += 40;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSChargenUtils
 
 // @f4 0x140cb7370  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_LooksMenuEvent {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11432,10 +11472,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_LooksMenuEvent(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_LooksMenuEvent(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -11444,14 +11484,16 @@ void BSTScatterTableBase_dtor_LooksMenuEvent(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_LooksMenuEvent
 
@@ -11747,6 +11789,8 @@ void* BSTArray_scalar_deleting_dtor_Preset(void* apArg1, int apArg2)
 
 // @f4 0x140cb7c10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ChargenUtils {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11761,10 +11805,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ChargenUtils(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_ChargenUtils(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -12609,27 +12653,38 @@ void SlotPool::BSTObjectArena_ClearFront_NiTexture(bool abFreeMemory)
 }   // namespace ns_BSTObjectArena_ClearFront_NiTexture
 
 // @f4 0x140cb8910  bscore/BSTScatterTable.h:209
+namespace ns_BSTScatterTableKernel_ConstructEntry_BGSChargenUtils {
+struct AxisRemappingData { int AxisMap[6]; };   // the members used here
+struct BSTScatterTableEntry_unsigned_int   // the members used here
+{
+    unsigned int Key;   // 0x00
+    AxisRemappingData Value;   // 0x04
+    char pad1c[0x4];
+    BSTScatterTableEntry_unsigned_int* pNext;   // 0x20
+};
+
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(char* apEntry, char* apNext, char* aKey, char* aValue)
+void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(BSTScatterTableEntry_unsigned_int* apEntry, char* apNext, char* aKey, AxisRemappingData* aValue)
 {
     if (apEntry != 0) {
         uint32_t value1 = *reinterpret_cast<uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value1;
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(aValue);
-        *reinterpret_cast<uint32_t*>((apEntry + 0x4)) = value2;
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((aValue + 0x4));
-        *reinterpret_cast<uint32_t*>((apEntry + 0x8)) = value3;
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((aValue + 0x8));
-        *reinterpret_cast<uint32_t*>((apEntry + 0xC)) = value4;
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((aValue + 0xC));
-        *reinterpret_cast<uint32_t*>((apEntry + 0x10)) = value5;
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((aValue + 0x10));
-        *reinterpret_cast<uint32_t*>((apEntry + 0x14)) = value6;
-        uint32_t value7 = *reinterpret_cast<uint32_t*>((aValue + 0x14));
-        *reinterpret_cast<char**>((apEntry + 0x20)) = apNext;
-        *reinterpret_cast<uint32_t*>((apEntry + 0x18)) = value7;
+        apEntry->Key = value1;
+        uint32_t value2 = aValue->AxisMap[0];
+        apEntry->Value.AxisMap[0] = value2;
+        uint32_t value3 = aValue->AxisMap[1];
+        apEntry->Value.AxisMap[1] = value3;
+        uint32_t value4 = aValue->AxisMap[2];
+        apEntry->Value.AxisMap[2] = value4;
+        uint32_t value5 = aValue->AxisMap[3];
+        apEntry->Value.AxisMap[3] = value5;
+        uint32_t value6 = aValue->AxisMap[4];
+        apEntry->Value.AxisMap[4] = value6;
+        uint32_t value7 = aValue->AxisMap[5];
+        apEntry->pNext = reinterpret_cast<BSTScatterTableEntry_unsigned_int*>(apNext);
+        apEntry->Value.AxisMap[5] = value7;
     }
 }
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSChargenUtils
 
 // @f4 0x140cb8950  bscore/BSTScatterTable.h:209
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -13055,13 +13110,13 @@ struct HashTable {
     HashEntry* end;
 };
 
-HashEntry* BSTScatterTableKernel_GetAt_BSFixedString_float(HashTable* table, HashEntry* apTable, uint32_t aHashValue, void** aKey)
+HashEntry* BSTScatterTableKernel_GetAt_BSFixedString_float(HashTable* table, HashEntry* apTable, uint32_t aHashValue, BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *aKey;
+            void* wanted = aKey->pData;
             do {
                 if (*entry->key == wanted) {
                     found = entry;
@@ -16339,7 +16394,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -16347,8 +16402,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiTexture(LockVal* lockVa
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

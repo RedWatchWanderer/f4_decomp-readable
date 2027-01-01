@@ -11,6 +11,10 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 #include "shared/BSPathingSearchParameters.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1407924b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -37,16 +41,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PathingRequestFly_lambda_3763db3e_operator_call(void **item);
+    bool PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -295,12 +299,12 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
 // @f4 0x140792950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingRequestFly_lambda_09081b3f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -308,12 +312,12 @@ bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* aH
 
 // @f4 0x1407929d0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

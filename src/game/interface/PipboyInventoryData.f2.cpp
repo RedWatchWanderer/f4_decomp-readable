@@ -1046,8 +1046,10 @@ namespace
 
 // @f4 0x140c17f10  game/interface/PipboyInventoryData.cpp:849
 namespace ns_SetComparisonDifference_float {
+struct PipboyPrimitiveValue_float { char pad00[0x18]; float Value; };   // the members used here
+
 extern void* GetItemCardEntry(void* a, void* b);
-extern void* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(void* a, void* b);
+extern PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(void* a, void* b);
 extern void* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(void* a, void* b);
 extern int PipboyInventoryUtils_GetComparisonDiff(float a, float b);
 
@@ -1073,13 +1075,13 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
 
     void* pcompareEntry = GetItemCardEntry(apCompareObj, aValueID);
 
-    void* r = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pitemEntry, &PipboyInventoryData_ValueKeySC);
-    float itemVal = *(float*)((char*)r + 0x18);
+    PipboyPrimitiveValue_float* r = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pitemEntry, &PipboyInventoryData_ValueKeySC);
+    float itemVal = r->Value;
 
     float xmm6;
     if (pcompareEntry) {
-        void* s = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pcompareEntry, &PipboyInventoryData_ValueKeySC);
-        xmm6 = *(float*)((char*)s + 0x18);
+        PipboyPrimitiveValue_float* s = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pcompareEntry, &PipboyInventoryData_ValueKeySC);
+        xmm6 = s->Value;
     } else {
         xmm6 = 0.0f;
     }

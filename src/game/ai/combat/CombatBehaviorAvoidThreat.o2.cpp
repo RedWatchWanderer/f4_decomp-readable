@@ -279,11 +279,11 @@ extern float AITimer_fTimer;
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void CombatBehaviorThread_Ascend(uint64_t);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint64_t self,int64_t *apThread)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint64_t self,CombatBehaviorThread* apThread)
 {
 
-  if (*(float *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 0x14 + *apThread) <=
-      AITimer_fTimer - *(float *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 0x10 + *apThread)) {
+  if (*(float *)((uint64_t)apThread->uiStackPosition + 0x14 + reinterpret_cast<int64_t>(apThread->Stack.pBuffer)) <=
+      AITimer_fTimer - *(float *)((uint64_t)apThread->uiStackPosition + 0x10 + reinterpret_cast<int64_t>(apThread->Stack.pBuffer))) {
     CombatBehaviorThread_Ascend((uint64_t)(*(uint64_t *)
                    &CombatBehaviorController_pCurrentThread));
     return;
@@ -559,12 +559,12 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 // @f4 0x1410f1670  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x1410f1680  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x1410f1690  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector {

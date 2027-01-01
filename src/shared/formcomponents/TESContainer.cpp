@@ -45,6 +45,10 @@
 #include "types/TESObject.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ScrapHeap.h"
+#include "types/BGSProjectileData.h"
+#include "layout/BGSProjectile.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14014e1a0  bsmain/BSModelDB.h:365
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -73,27 +77,29 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESContainer_lambda_3763db3e_operator_call(void **item);
+    bool TESContainer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESContainer_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESContainer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14014e200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESContainer_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESContainer_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* TESContainer_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_TESContainer_lambda_3917b636_ctor
 
@@ -1188,8 +1194,8 @@ unsigned int TESContainer_GetFormComponentType(const TESContainer*)
 // @f4 0x14014f9f0  shared/tesforms/objects/BGSProjectile.h:262
 namespace ns_BGSProjectile_IsFlagSet {
 // src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtC0HasMaskBits(const uint32_t* fields, uint32_t aeFlag) {
-    return (fields[48] & aeFlag) != 0;
+bool DwordAtC0HasMaskBits(const layout::BGSProjectile* fields, uint32_t aeFlag) {
+    return (fields->Data.iFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSProjectile_IsFlagSet
 

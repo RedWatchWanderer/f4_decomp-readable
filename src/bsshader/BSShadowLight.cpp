@@ -14,6 +14,7 @@
 #include "types/BSLight.h"
 #include "types/NiAccumulator.h"
 #include "types/BSShadowLight.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428c9200  bsshader/BSShadowLight.cpp:60
 namespace ns_BSShadowLight_ctor {
@@ -497,33 +498,33 @@ void BSShadowLight::SetGodrayEmitter(bool abIsEmitter) { bIsGodrayEmitter = abIs
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
 // @f4 0x1428c9aa0  bsshader/BSShadowLight.cpp:301
-uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
+uint32_t BSShadowLight_QIsGodrayEmitter(const BSShadowLight* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x1dc);
+    return static_cast<unsigned char>(self->bIsGodrayEmitter);
 }
 
 // @f4 0x1428c9ab0  bsshader/BSShadowLight.cpp:306
-void BSShadowLight_SetGodrayIntensity(void* self, float afIntensity)
+void BSShadowLight_SetGodrayIntensity(BSShadowLight* self, float afIntensity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = afIntensity;
+    self->fGodrayIntensity = afIntensity;
 }
 
 // @f4 0x1428c9ac0  bsshader/BSShadowLight.cpp:311
-float BSShadowLight_QGodrayIntensity(const void* self)
+float BSShadowLight_QGodrayIntensity(const BSShadowLight* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e0);
+    return self->fGodrayIntensity;
 }
 
 // @f4 0x1428c9ad0  bsshader/BSShadowLight.cpp:316
-void BSShadowLight_SetGodrayNearClipDistance(void* self, float afNearClipDistance)
+void BSShadowLight_SetGodrayNearClipDistance(BSShadowLight* self, float afNearClipDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e4) = afNearClipDistance;
+    self->fGodrayNearClipDistance = afNearClipDistance;
 }
 
 // @f4 0x1428c9ae0  bsshader/BSShadowLight.cpp:321
-float BSShadowLight_QGodrayNearClipDistance(const void* self)
+float BSShadowLight_QGodrayNearClipDistance(const BSShadowLight* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e4);
+    return self->fGodrayNearClipDistance;
 }
 
 // @f4 0x1428c9af0  bsshader/BSShadowLight.cpp:326
@@ -561,10 +562,10 @@ namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** aHandle)
+bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call

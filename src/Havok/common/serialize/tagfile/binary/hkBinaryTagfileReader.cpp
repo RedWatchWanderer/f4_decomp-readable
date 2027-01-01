@@ -16,6 +16,7 @@
 #include "types/hkDataObject_Value.h"
 #include "types/hkDataArrayImpl.h"
 #include "types/hkDataObjectImpl.h"
+#include "types/hkDataArray.h"
 
 // @f4 0x1417e2b20  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:962
 namespace ns_hkBinaryTagfileReader_ctor {
@@ -1429,11 +1430,11 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x1417e5510  Havok/common/serialize/data/hkDataObject.inl:412
 namespace ns_hkDataArray_Value_asArray {
 
-int64_t * hkDataArray_Value_asArray(uint64_t *argument1,int64_t *argument2)
+int64_t * hkDataArray_Value_asArray(hkDataArray_Value* argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->asArray(*(uint32_t *)(argument1 + 1));
+  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->asArray(static_cast<uint32_t>(argument1->m_index));
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -1477,6 +1478,7 @@ void* hkDataArray::asStridedBasicArray(void* apArg2)
 
 // @f4 0x1417e5560  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:941
 namespace ns_Reader_ForwardReferences_assign {
+struct hkDataObject { hkDataObjectImpl* m_impl; };   // the members used here
 
 struct hkDataObject_Value {
     hkDataObjectImpl* m_impl;
@@ -1521,21 +1523,21 @@ struct ForwardReferences {
     hkDataObject_Value* m_objectRefs_m_data;
     uint32_t m_objectRefs_m_size;
     uint32_t m_objectRefs_m_capacityAndFlags;
-    void assign(void** arg);
+    void assign(hkDataObject* arg);
 };
 
-void ForwardReferences::assign(void** o)
+void ForwardReferences::assign(hkDataObject* o)
 {
     for (int i = 0; i < (int)m_arrayRefs_m_size; ++i) {
         hkDataArray_Value* entry = &m_arrayRefs_m_data[i];
         Object* object = (Object*)entry->m_impl;
-        object->vtable->unkb0(object, entry->m_index, *o);
+        object->vtable->unkb0(object, entry->m_index, o->m_impl);
     }
 
     for (int i = 0; i < (int)m_objectRefs_m_size; ++i) {
         hkDataObject_Value* entry = &m_objectRefs_m_data[i];
         Object* object = (Object*)entry->m_impl;
-        object->vtable->unkb8(object, entry->m_handle, *o);
+        object->vtable->unkb8(object, entry->m_handle, o->m_impl);
     }
 }
 }   // namespace ns_Reader_ForwardReferences_assign
@@ -2566,11 +2568,11 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 // @f4 0x1417e8160  Havok/common/serialize/data/hkDataObject.inl:486
 namespace ns_hkDataArray_swizzleObjectMember {
 
-int64_t * hkDataArray_swizzleObjectMember(uint64_t *argument1,int64_t *argument2,uint64_t name)
+int64_t * hkDataArray_swizzleObjectMember(hkDataArray* argument1,int64_t *argument2,uint64_t name)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->swizzleObjectMember((const char *)name);
+  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->swizzleObjectMember((const char *)name);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;

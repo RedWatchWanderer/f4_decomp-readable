@@ -18,6 +18,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSGeometry.h"
 #include "types/BSDistantObjectInstanceRenderer.h"
+#include "shared/BSShader.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x14282fb00  bsshader/BSDistantObjectInstanceRenderer.cpp:23
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -899,7 +901,7 @@ BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityB
 // @f4 0x142830a60  bsshader/BSDistantObjectInstanceRenderer.cpp:249
 namespace ns_BSDistantObjectInstanceRenderer_CreateRenderPass {
 extern "C" void* BSRenderPass_operator_new(uint32_t size);
-extern "C" void* BSRenderPass_ctor(void* ptr);
+extern "C" BSRenderPass* BSRenderPass_ctor(void* ptr);
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSDFPrePassShader_pInstance;
 
@@ -915,14 +917,14 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(BSDistantObject
         edi = 0x2000091a;
     }
     void* rax = BSRenderPass_operator_new(0x58);
-    void* rcx;
+    BSRenderPass* rcx;
     if (rax != nullptr) {
         rcx = BSRenderPass_ctor(rax);
     } else {
         rcx = nullptr;
     }
     self->pPass = rcx;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 8) = BSDFPrePassShader_pInstance;
+    rcx->pShader = reinterpret_cast<BSShader*>(BSDFPrePassShader_pInstance);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->pPass) + 0x48) = edi;
     *(reinterpret_cast<uint8_t*>(self->pPass) + 0x4c) = 0;
 }
@@ -939,9 +941,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* owner, void** aHandle)
+bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1250,13 +1252,15 @@ void BSDistantObjectInstanceRenderer_InstanceBlockArray::BSTArray_dtor_InstanceB
 
 // @f4 0x142830f50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_InstancedGeom {
+struct BSTArray_InstancedGeom { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 // src: PC_PDB_2019 0x142830f50 (declaration types; members are read and written at byte offsets)
 
 void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
 
-void BSTArray_dtor_InstancedGeom(uint8_t* self)
+void BSTArray_dtor_InstancedGeom(BSTArray_InstancedGeom* self)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1265,11 +1269,11 @@ void BSTArray_dtor_InstancedGeom(uint8_t* self)
     uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
-    t0 = *(uint64_t*)(self);
+    t0 = reinterpret_cast<uint64_t>(self->pBuffer);
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint32_t*)(self + 0x10) != 0)) {
+        if ((self->iSize != 0)) {
             v0 = (t0 + (uint64_t)0x10);
-            v1 = (uint64_t)*(uint32_t*)(self + 0x10);
+            v1 = (uint64_t)self->iSize;
             do {
                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0)) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)v0);
@@ -1291,14 +1295,14 @@ void BSTArray_dtor_InstancedGeom(uint8_t* self)
         } else {
             v2 = t0;
         }
-        BSTArrayHeapAllocator_Deallocate(self);
-        *(uint32_t*)(self + 0x10) = 0;
+        BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uint8_t*>(self));
+        self->iSize = 0;
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
     }
-    BSTArrayBase_dtor((self + 0x10));
-    BSTArrayHeapAllocator_dtor(self);
+    BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(self) + 0x10));
+    BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self));
 }
 }   // namespace ns_BSTArray_dtor_InstancedGeom
 

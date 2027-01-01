@@ -15,6 +15,8 @@
 #include "types/IUIMessageData.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140ba13b0  game/interface/menus/PlayBinkMenu.cpp:118
 namespace ns_PlayBinkMenu_dtor {
@@ -230,10 +232,10 @@ namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call
@@ -243,10 +245,10 @@ namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call

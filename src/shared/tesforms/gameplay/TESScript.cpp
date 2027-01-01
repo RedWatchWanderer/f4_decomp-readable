@@ -46,6 +46,9 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1404e05e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -72,16 +75,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESScript_lambda_3763db3e_operator_call(void **item);
+    bool TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESScript_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -170,13 +173,13 @@ extern void ScriptLocals_ClearVariableList(uint64_t);
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void ScriptLocals_dtor(int64_t self)
+void ScriptLocals_dtor(ScriptLocals* self)
 {
-  int64_t pScriptEffectData;
+  SCRIPT_EFFECT_DATA* pScriptEffectData;
 
   ScriptLocals_ClearActionList();
   ScriptLocals_ClearVariableList((uint64_t)(self));
-  pScriptEffectData = *(int64_t *)&((fields::ScriptLocals *)self)->m_pScriptEffectData;
+  pScriptEffectData = self->m_pScriptEffectData;
   if (pScriptEffectData == 0) {
     return;
   }
@@ -4661,14 +4664,16 @@ ConcreteFormFactory<Script, 22>::~ConcreteFormFactory()
 
 // @f4 0x1404e5e90
 namespace ns_SCRIPT_REFERENCED_OBJECT_dtor {
+struct SCRIPT_REFERENCED_OBJECT { layout::BSStringT_char_DynamicMemoryManagementPol cEditorID; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void SCRIPT_REFERENCED_OBJECT_dtor(void* apArg1)
+void SCRIPT_REFERENCED_OBJECT_dtor(SCRIPT_REFERENCED_OBJECT* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->cEditorID.pString;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4676,7 +4681,7 @@ void SCRIPT_REFERENCED_OBJECT_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->cEditorID.pString = nullptr;
     }
 }
 }   // namespace ns_SCRIPT_REFERENCED_OBJECT_dtor
@@ -4712,9 +4717,9 @@ namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScri
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t self, uint64_t arString)
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t self, layout::BSStringT_char_DynamicMemoryManagementPol* arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
     return self;
 }

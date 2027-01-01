@@ -21,6 +21,8 @@
 #include "types/BSFadeNode.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BSLeafAnimNode.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x140346230  shared/tesforms/objects/TESObjectSTAT.cpp:197
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -612,10 +614,10 @@ struct TESObjectSTAT {
     uint32_t data_fLeafFrequency;
 };
 
-extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequester, void** arsp3d)
+extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequester, layout::NiPointer_NiAVObject* arsp3d)
 {
     TESBoundObject_Clone3D_TESObject(self);
-    void* p = *arsp3d;
+    void* p = arsp3d->m_pObject;
     if (p != nullptr) {
         typedef void* (__fastcall *Fn30)(void*);
         void* pfn = reinterpret_cast<BSFadeNode*>(p)->IsFadeNode();
@@ -1025,15 +1027,15 @@ struct Obj {
 float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->m_value; }
 
 // @f4 0x140346f90  bsshader/BSLeafAnimNode.h:52
-void BSLeafAnimNode_SetFrequency(void* self, float afFrequency)
+void BSLeafAnimNode_SetFrequency(BSLeafAnimNode* self, float afFrequency)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c8) = afFrequency;
+    self->fLeafFrequency = afFrequency;
 }
 
 // @f4 0x140346fa0  bsshader/BSLeafAnimNode.h:48
-void BSLeafAnimNode_SetReferenceAmplitude(void* self, float afAmplitude)
+void BSLeafAnimNode_SetReferenceAmplitude(BSLeafAnimNode* self, float afAmplitude)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c4) = afAmplitude;
+    self->fLeafAmplitudeRefr = afAmplitude;
 }
 
 // @f4 0x1429c64a0  bsanimation/BSSubGraphDataTypes.h:71

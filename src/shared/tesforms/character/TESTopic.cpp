@@ -60,16 +60,20 @@
 #include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140618860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTopic_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESTopic_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1726,12 +1730,12 @@ int CompareForms(const TESTopic* apForm1, const TESTopic* apForm2)
 // @f4 0x14061c5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_054a0478_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTopic_lambda_054a0478_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESTopic_lambda_054a0478_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2618,6 +2622,8 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14061d960
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage {
+struct BSTScatterTableEntry_TESTopic { char pad00[0x10]; BSTScatterTableEntry_TESTopic* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2632,10 +2638,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

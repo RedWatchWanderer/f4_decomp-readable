@@ -31,6 +31,8 @@
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "layout/BSTArray_BSFixedString_BSScrapArrayAllocator.h"
+#include "layout/BSTScatterTableBase_unsigned_int_unsigned_int.h"
 
 // @f4 0x1400301a0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:108
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -2822,10 +2824,10 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(layout::BSTScatterTableBase_unsigned_int_unsigned_int* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
+    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
@@ -3553,16 +3555,18 @@ void BSTSmallArray_unsigned_int_2_dtor(void* self)
 
 // @f4 0x140035140
 namespace ns_BSTSmallArray_BGSKeyword_1_dtor {
+struct BSTSmallArray_BGSKeyword { char pad00[0x10]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArrayBase_dtor(void*);
 
-void BSTSmallArray_BGSKeyword_1_dtor(void* self)
+void BSTSmallArray_BGSKeyword_1_dtor(BSTSmallArray_BGSKeyword* self)
 {
     uint32_t f = *(uint32_t*)self;
     void* p = (f & 0x80000000) ? (char*)self + 8 : *(void**)((char*)self + 8);
     if (p) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x10) = 0;
+        self->iSize = 0;
     }
     BSTArrayBase_dtor((char*)self + 0x10);
 }
@@ -3818,20 +3822,23 @@ Object* BSTArrayIterator_RaceSubGraphData_operator_inc(Object* apThis)
 
 // @f4 0x1400354a0  bscore/BSTObjectArena.h:491
 namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32 {
-uint64_t BSTObjectArena_Iterator_operator_inc_BSFixedString_32(uint64_t self)
+struct Page { char pad00[0x100]; Page* pNext; };   // the members used here
+struct Iterator { BSFixedString* pCurrPos; Page* pCurrPage; };   // the members used here
+
+Iterator* BSTObjectArena_Iterator_operator_inc_BSFixedString_32(Iterator* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self) = (*reinterpret_cast<const uint64_t*>(self) + 8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 < (value1 + 0x100)) {
+    Page* value1 = self->pCurrPage;
+    self->pCurrPos = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint64_t>(self->pCurrPos) + 8);
+    BSFixedString* value3 = self->pCurrPos;
+    if (reinterpret_cast<uint64_t>(value3) < (reinterpret_cast<uint64_t>(value1) + 0x100)) {
         return self;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>((value1 + 0x100));
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+    Page* value4 = value1->pNext;
+    self->pCurrPage = value4;
     if (value4 == 0) {
         return self;
     }
-    *reinterpret_cast<uint64_t*>(self) = value4;
+    self->pCurrPos = reinterpret_cast<BSFixedString*>(value4);
     return self;
 }
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32
@@ -4052,14 +4059,14 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* self, const void* aValue) {
+uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(layout::BSTArray_BSFixedString_BSScrapArrayAllocator* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10), 8);
+    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(self) + 0x18, &functor, self->uiAllocSize, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* elem = *reinterpret_cast<char**>(static_cast<char*>(self) + 8) + static_cast<uint64_t>(idx) * 8;
+        char* elem = reinterpret_cast<char*>(self->pBuffer) + static_cast<uint64_t>(idx) * 8;
         if (elem) {
             BSFixedString_ctor_2(elem, aValue);
         }
@@ -4480,18 +4487,18 @@ void VisitObjectGroup(void *registry, uint32_t aAddedRaceFilterID,
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void* table, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const layout::BSTScatterTableBase_unsigned_int_unsigned_int* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
+    const layout::BSTScatterTableBase_unsigned_int_unsigned_int* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_unsigned_int* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -4499,7 +4506,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAnimationSubGraphDataSingleton(const void*
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -5082,12 +5089,12 @@ extern "C" {
     void BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(void* a, void* b, uint32_t c, void* d, void* e);
 }
 
-void BSTScatterTableBase_RemoveAtImpl_uint_BSTScatterTableHeapAllocator(char* self, uint32_t* p, void* v)
+void BSTScatterTableBase_RemoveAtImpl_uint_BSTScatterTableHeapAllocator(layout::BSTScatterTableBase_unsigned_int_unsigned_int* self, uint32_t* p, void* v)
 {
     uint32_t out;
     BSCRC32_GenerateCRC_2(&out, *p, 0);
     void* local = v;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(self, *(void**)(self + 0x20), out, p, &local);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(self, self->pTable, out, p, &local);
 }
 
 // @f4 0x140036800  bscore/BSTArray.inl:1121
@@ -5437,12 +5444,14 @@ void Owner::AddFirst(uint32_t aOwnerRaceC)
 
 // @f4 0x140036e70  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap {
+struct BSTArray_SubGraphData { void* pBuffer; };   // the members used here
+
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* c, uint32_t d);
 
-void BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap(void** pp, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap(BSTArray_SubGraphData* pp, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     char local[0x70];
-    char* base = (char*)pp[0];
+    char* base = (char*)pp->pBuffer;
     BSTArrayInternal_SwapElements(base + (uint64_t)aiIndex1 * 0x70, base + (uint64_t)aiIndex2 * 0x70, local, 0x70);
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_Swap

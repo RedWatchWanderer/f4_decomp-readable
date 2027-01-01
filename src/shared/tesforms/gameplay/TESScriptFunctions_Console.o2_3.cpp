@@ -25,6 +25,7 @@
 #include "types/CombatController.h"
 #include "types/UI.h"
 #include "enums/BSContainer.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1405516e0  bscore/BSTArray.inl:1286
 namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle {
@@ -126,11 +127,11 @@ void ToggleGlobalSetting()
 }
 
 // @f4 0x140551780  bsshader/ShadowSceneNode.h:422
-void ShadowSceneNode_ToggleWireframe(uint64_t self)
+void ShadowSceneNode_ToggleWireframe(ShadowSceneNode* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x226);
-    *reinterpret_cast<uint8_t*>(self + 0x227) = 0;
-    *reinterpret_cast<uint8_t*>(self + 0x226) = static_cast<uint8_t>(value1 == 0);
+    const uint8_t value1 = self->bWireframe;
+    self->bOpaqueWireframe = false;
+    self->bWireframe = static_cast<uint8_t>(value1 == 0);
 }
 
 // @f4 0x1405517a0  shared/sky/Atmosphere.h:63

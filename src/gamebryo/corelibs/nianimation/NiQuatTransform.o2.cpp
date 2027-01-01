@@ -7,10 +7,12 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/NiQuaternion.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c1c000  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:173
 uint64_t NiPoint3_LoadBinary();
-uint64_t NiQuaternion_LoadBinary(uint64_t, uint64_t);
+uint64_t NiQuaternion_LoadBinary(uint64_t, NiStream*);
 class DispatchInterface141c1c000_38 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -21,13 +23,13 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t NiQuatTransform_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_LoadBinary();
     NiQuaternion_LoadBinary(self + 0xc, kStream);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    layout::NiBinaryStream* value3 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->DoRead(self + 0x1c, 4);
-    *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult3);
+    value3->m_uiAbsoluteCurrentPos = (value3->m_uiAbsoluteCurrentPos + callResult3);
     return callResult3;
 }
 

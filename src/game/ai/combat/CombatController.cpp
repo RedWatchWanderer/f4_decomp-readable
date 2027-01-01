@@ -98,6 +98,12 @@
 #include "enums/BSContainer.h"
 #include "types/CombatObjectBase.h"
 #include "enums/COMBAT_STANCE.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatViewController.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_Actor.h"
 
 // @f4 0x14089c520  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -124,16 +130,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatController_lambda_3763db3e_operator_call(void **item);
+    bool CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatController_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1154,9 +1160,9 @@ struct Record {
 };
 
 // src: reasoned name. Returns the flag at +0x6d of the object at +0x48.
-bool CombatController_IsFleeing(void* const* holder)
+bool CombatController_IsFleeing(const CombatController* holder)
 {
-    return reinterpret_cast<const Record*>(holder[9])->flag;
+    return reinterpret_cast<const Record*>(holder->pCombatState)->flag;
 }
 
 // @f4 0x14089e270  game/ai/combat/CombatController.cpp:1015
@@ -3417,14 +3423,14 @@ bool DirectionQuery::PreferSecondDirection(const NiPoint3& arDirection1,
 // @f4 0x1408a22e0  game/ai/combat/CombatController.cpp:2081
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 
-void CombatController_CacheActorHandles(uint64_t self)
+void CombatController_CacheActorHandles(CombatController* self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x170);
+    const uint32_t value61 = self->uiCacheCount;
     if (!(value61 != 0)) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((self + 0x68), self + 0x178);
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self + 0x6c, self + 0x180);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((reinterpret_cast<uint64_t>(&self->hAttacker)), reinterpret_cast<uint64_t>(&self->spCachedAttacker));
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(reinterpret_cast<uint64_t>(&self->hTarget), reinterpret_cast<uint64_t>(&self->spCachedTarget));
     }
-    *reinterpret_cast<uint32_t*>(self + 0x170) = (*reinterpret_cast<const uint32_t*>(self + 0x170) + 1);
+    self->uiCacheCount = (self->uiCacheCount + 1);
 }
 
 // @f4 0x1408a2330  game/ai/combat/CombatController.cpp:2094
@@ -9834,16 +9840,16 @@ struct ScatterTableU64 {
 
 // src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
 // the key up; when it is there, copies its value out and returns true.
-bool BSTScatterTableBase_GetAtImpl_CombatController(ScatterTableU64* table, const uint64_t* aKey, void** aValue)
+bool BSTScatterTableBase_GetAtImpl_CombatController(ScatterTableU64* table, const BSFixedString* aKey, void** aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     ScatterEntryU64* found = 0;
     if (table->entries) {
         ScatterEntryU64* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -10065,8 +10071,8 @@ unsigned CombatTargetSelector_QActive(unsigned* values) {
 }
 
 // @f4 0x1408a9400  game/ai/combat/CombatViewController.h:59
-unsigned CombatViewController_QActive(unsigned* values) {
-    return values[11] & 1u;
+unsigned CombatViewController_QActive(layout::CombatViewController* values) {
+    return values->Flags.Flags & 1u;
 }
 
 // @f4 0x1408a9410  game/ai/combat/CombatController.h:173
@@ -10449,9 +10455,9 @@ uint32_t CombatEventT_CombatProjectileFiredEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatProjectileFiredEvent_QEventID
 
 // @f4 0x1408a9580  game/ai/combat/CombatViewController.h:44
-bool CombatViewController_QFlag(unsigned* flags, uint32_t aFlags)
+bool CombatViewController_QFlag(layout::CombatViewController* flags, uint32_t aFlags)
 {
-    return (flags[11] & aFlags) != 0;
+    return (flags->Flags.Flags & aFlags) != 0;
 }
 
 // @f4 0x1408a9590  game/ai/combat/CombatState.h:157

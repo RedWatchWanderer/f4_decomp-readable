@@ -380,17 +380,19 @@ bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocatio
 
 // @f4 0x14078fa80  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation {
+struct BSTArray_BSPathingLocation { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t* arVal)
+uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, BSTArray_BSPathingLocation* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 0x10);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
+            BSPathingLocation_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, dst);
             off += 0x30;
             --n;
         } while (n);
@@ -1497,17 +1499,19 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
 
 // @f4 0x140790c00  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingLocation {
+struct BSTArray_BSPathingLocation { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* arStream, uint8_t* arVal)
+uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* arStream, BSTArray_BSPathingLocation* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingLocation_Write(*reinterpret_cast<uint8_t**>(arVal) + off, arStream);
+            BSPathingLocation_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, arStream);
             off += 48;
             --n;
         } while (n);

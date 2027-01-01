@@ -41,6 +41,7 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/PassengerInteraction.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction.h"
 
 // @f4 0x1409c54e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -84,28 +85,32 @@ bool PassengerInteraction_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x1409c5580  game/ai/PassengerInteraction.cpp:39
 namespace ns_PassengerInteraction_ctor {
+struct PassengerInteraction { char pad00[0x20]; const BGSKeyword* pSeatKeyword; };   // the members used here
+
 extern const void* const PassengerInteraction_vftable[];
 extern uint8_t* RefrInteraction_ctor(uint8_t*);
 
 // src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializePassengerInteraction(uint8_t* fields) {
-    RefrInteraction_ctor(fields);
+PassengerInteraction* InitializePassengerInteraction(PassengerInteraction* fields) {
+    RefrInteraction_ctor(reinterpret_cast<uint8_t*>(fields));
     *reinterpret_cast<const void* const**>(fields) = PassengerInteraction_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
+    fields->pSeatKeyword = nullptr;
     return fields;
 }
 }   // namespace ns_PassengerInteraction_ctor
 
 // @f4 0x1409c55b0  game/ai/PassengerInteraction.cpp:47
 namespace ns_PassengerInteraction_ctor_Actor {
+struct PassengerInteraction { char pad00[0x20]; const BGSKeyword* pSeatKeyword; };   // the members used here
+
 extern const void* const PassengerInteraction_vftable[];
 extern uint8_t* RefrInteraction_ctor_Actor(uint8_t*, void* input, void* context);
 
 // src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializePassengerInteraction(uint8_t* fields, void* arRider, void* arTargetMount) {
-    RefrInteraction_ctor_Actor(fields, arRider, arTargetMount);
+PassengerInteraction* InitializePassengerInteraction(PassengerInteraction* fields, void* arRider, void* arTargetMount) {
+    RefrInteraction_ctor_Actor(reinterpret_cast<uint8_t*>(fields), arRider, arTargetMount);
     *reinterpret_cast<const void* const**>(fields) = PassengerInteraction_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
+    fields->pSeatKeyword = nullptr;
     return fields;
 }
 }   // namespace ns_PassengerInteraction_ctor_Actor
@@ -2782,12 +2787,12 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
 // @f4 0x1409c7810  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_RefrInteraction(layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -2797,15 +2802,15 @@ void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool 
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0xd8) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x1409c78a0  bscore/BSTScatterTable.h:438
@@ -2895,16 +2900,16 @@ extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_PassengerInteraction(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_RefrInteraction(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_PassengerInteraction(void* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
+extern "C" void BSTScatterTableBase_SetAtImpl_PassengerInteraction(layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t local;
     BSCRC32_GenerateCRC_2(&local, *aKey, 0);
     uint32_t r14d = local;
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+    void* rdx = self->pTable;
     if (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, aKey, aValue, arPreviousValue)) {
         do {
             BSTScatterTableBase_Rehash_RefrInteraction(self);
-            rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+            rdx = self->pTable;
         } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(self, rdx, r14d, aKey, aValue, arPreviousValue));
     }
 }
@@ -3506,17 +3511,17 @@ namespace ns_BSTScatterTableBase_Rehash_RefrInteraction {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_PassengerInteraction_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_RefrInteraction(void* self)
+void BSTScatterTableBase_Rehash_RefrInteraction(layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x8;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0xd8) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_INTERACT_METHOD*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -3533,7 +3538,7 @@ void BSTScatterTableBase_Rehash_RefrInteraction(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_PassengerInteraction_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_PassengerInteraction_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);

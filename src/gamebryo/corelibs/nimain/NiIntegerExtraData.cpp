@@ -11,6 +11,8 @@
 #include "MemoryManager.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141bb5460  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:24
 namespace ns_NiIntegerExtraData_CreateClone {
@@ -293,12 +295,12 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiExtraData_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb55e0_2c*>(value2)->Invoke(self + 0x18, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
     return callResult2;
 }
 

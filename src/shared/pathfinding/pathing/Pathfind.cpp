@@ -76,16 +76,25 @@
 #include "types/BSPathingAvoidNode.h"
 #include "types/IValidateGoalFunctor.h"
 #include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_BSPathingCell.h"
+#include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
+#include "layout/PathingRequestClosePoint.h"
+#include "layout/PathingRequestSafeStraightLine.h"
 
 // @f4 0x140767ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Pathfind_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool Pathfind_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -721,7 +730,7 @@ namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectREFR {
 class TESWorldSpace;
 uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);
 
-bool Pathing_GetPathingCell_NiPoint3_TESObjectCELL(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
+bool Pathing_GetPathingCell_NiPoint3_TESObjectCELL(uint8_t *, uint8_t *, TESObjectCELL*, uint8_t *, uint8_t *);
 uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint8_t *, uint8_t *, uint8_t *);
 
 inline void decref_12(int * v1, uint64_t * home_10)
@@ -731,13 +740,13 @@ inline void decref_12(int * v1, uint64_t * home_10)
     }
 }
 
-uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *arLocation, uint8_t *apRef)
+uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *arLocation, TESObjectREFR* apRef)
 {
     int *v1;
-    uint8_t *v2;
+    TESObjectCELL* v2;
     uint64_t *home_10;
 
-    v2 = *(uint8_t **)(apRef + 0xb8);
+    v2 = apRef->pParentCell;
     home_10 = (uint64_t *)0x0;
     Pathing_GetPathingCell_NiPoint3_TESObjectCELL(self,arLocation,v2,(((uint8_t *)(((TESObjectREFR *)(apRef))->GetWorldSpace()))), (uint8_t *)&home_10);
     BSPathingLocation_ctor_BSTSmartPointer(a1,arLocation, (uint8_t *)&home_10) ;
@@ -2222,9 +2231,9 @@ namespace ns_Pathing_GetCell {
 extern void* PathingCell_GetCell(void* reference);
 
 // src: REASONED resolves the referenced form when present.
-void* ResolveOptionalFormReferenceAt0(const void*, void* const* aspCell) {
-    if (aspCell[0]) {
-        return PathingCell_GetCell(aspCell[0]);
+void* ResolveOptionalFormReferenceAt0(const void*, const layout::BSTSmartPointer_BSPathingCell* aspCell) {
+    if (aspCell->pPtr) {
+        return PathingCell_GetCell(aspCell->pPtr);
     }
     return nullptr;
 }
@@ -2235,9 +2244,9 @@ namespace ns_Pathing_GetWorldSpace {
 extern void* PathingCell_GetWorldSpace(void* reference);
 
 // src: REASONED resolves the referenced form when present.
-void* ResolveOptionalTaggedFormReferenceAt0(const void*, void* const* aspCell) {
-    if (aspCell[0]) {
-        return PathingCell_GetWorldSpace(aspCell[0]);
+void* ResolveOptionalTaggedFormReferenceAt0(const void*, const layout::BSTSmartPointer_BSPathingCell* aspCell) {
+    if (aspCell->pPtr) {
+        return PathingCell_GetWorldSpace(aspCell->pPtr);
     }
     return nullptr;
 }
@@ -2760,12 +2769,12 @@ extern "C" void FindMatchingOrOldestCell(Cls* arCellArray, Key* arInfoToMatch, u
 // @f4 0x14076d190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_0d8004ac_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Pathfind_lambda_0d8004ac_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool Pathfind_lambda_0d8004ac_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2774,12 +2783,12 @@ bool Pathfind_lambda_0d8004ac_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x14076d210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_bdd412e9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Pathfind_lambda_bdd412e9_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool Pathfind_lambda_bdd412e9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6350,11 +6359,11 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void PathingRequestClosePoint_dtor(void* self)
+extern "C" void PathingRequestClosePoint_dtor(layout::PathingRequestClosePoint* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x148);
-    RefCounted* obj = *reinterpret_cast<RefCounted**>(p + 0x140);
+    layout::PathingRequestClosePoint* p = self;
+    BSPathingLocation_dtor(&p->MinDistLoc);
+    RefCounted* obj = reinterpret_cast<RefCounted*>(p->spValidGoalFunc.pPtr);
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             typedef void (*ReleaseFunc)(RefCounted*, int);
@@ -6376,11 +6385,11 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void PathingRequestSafeStraightLine_dtor(void* self)
+extern "C" void PathingRequestSafeStraightLine_dtor(layout::PathingRequestSafeStraightLine* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x148);
-    RefCounted* obj = *reinterpret_cast<RefCounted**>(p + 0x140);
+    layout::PathingRequestSafeStraightLine* p = self;
+    BSPathingLocation_dtor(&p->MinDistLoc);
+    RefCounted* obj = reinterpret_cast<RefCounted*>(p->spValidGoalFunc.pPtr);
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             typedef void (*ReleaseFunc)(RefCounted*, int);
@@ -6590,6 +6599,8 @@ uint32_t FetchConnectedNavmeshinfoFunctor::FetchConnectedNavmeshinfoFunctor_BSTA
 
 // @f4 0x1407737d0  shared/pathfinding/pathing/Pathfind.cpp:1600
 namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call {
+struct BSTSmartPointer_BSNavmesh { BSNavmesh* pPtr; };   // the members used here
+
 class BSScrapArrayAllocator
 {
 public:
@@ -6606,9 +6617,9 @@ public:
 
 void* BSNavmesh_QNavmeshInfo(void* value);
 
-int FetchNavmeshInfo_BSScrapArrayAllocator_operator_call(ScrapPtrArray** self, void** aspNavmesh)
+int FetchNavmeshInfo_BSScrapArrayAllocator_operator_call(ScrapPtrArray** self, BSTSmartPointer_BSNavmesh* aspNavmesh)
 {
-    void* value = BSNavmesh_QNavmeshInfo(*aspNavmesh);
+    void* value = BSNavmesh_QNavmeshInfo(aspNavmesh->pPtr);
     ScrapPtrArray* array = *self;
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);

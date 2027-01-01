@@ -191,6 +191,8 @@ void MovementMessageWarpToMultiple_FixupNumericID(MovementMessageWarpToMultiple*
 
 // @f4 0x142535f10  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_MovementMessageWarpToLocation {
+struct BSTArray_MovementMessageWarpToLocation { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -201,14 +203,14 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void* aP0, void* aP1) {
+uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(BSTArray_MovementMessageWarpToLocation* pThis, void* aP0, void* aP1) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 0x50);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 0x50);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != static_cast<uint32_t>(-1)) {
-        uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(iindex) * 0x50;
+        uint8_t* elem = reinterpret_cast<uint8_t*>(pThis->pBuffer) + static_cast<uint64_t>(iindex) * 0x50;
         if (elem) {
             MovementMessageWarpToLocation_ctor_BSPathingLocation(elem, aP0, aP1);
         }

@@ -146,6 +146,9 @@ uint32_t AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(FunctorArray* arArray, Sc
 
 // @f4 0x142514970
 namespace ns_BSScrapList_BSNavmeshInfo_dtor {
+class BSTListNode_BSNavmeshInfo;
+struct BSScrapList_BSNavmeshInfo { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
+
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -153,23 +156,26 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSScrapList_BSNavmeshInfo_dtor(void* self)
+extern "C" void BSScrapList_BSNavmeshInfo_dtor(BSScrapList_BSNavmeshInfo* self)
 {
     BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(self);
-    void* ptr = *reinterpret_cast<void**>(self);
+    void* ptr = self->pList;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         ScrapHeap_Deallocate(heap, ptr);
-        *reinterpret_cast<void**>(self) = nullptr;
+        self->pList = nullptr;
     }
 }
 }   // namespace ns_BSScrapList_BSNavmeshInfo_dtor
 
 // @f4 0x1425149d0  bscore/bstlist.inl:138
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor {
+class BSTListNode_BSNavmeshInfo;
+struct BSTList_BSNavmeshInfo { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
+
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -177,17 +183,17 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor(void* self)
+extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor(BSTList_BSNavmeshInfo* self)
 {
     BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(self);
-    void* ptr = *reinterpret_cast<void**>(self);
+    void* ptr = self->pList;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         ScrapHeap_Deallocate(heap, ptr);
-        *reinterpret_cast<void**>(self) = nullptr;
+        self->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor

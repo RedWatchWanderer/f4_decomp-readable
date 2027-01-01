@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include "types/BSSemaphoreBase.h"
+#include "types/BSTaskletGroupData.h"
 
 // @f4 0x141b6c670  bssystem/BSTaskletManager.cpp:225
 namespace ns_BSTaskletManagerCallback_ctor {
@@ -132,6 +133,9 @@ bool BSTaskletManager_CreateTaskGroup(Object* object, void** aResult)
 }
 
 // @f4 0x141b6c800  bssystem/BSTaskletManager.cpp:144
+namespace ns_BSTaskletManager_DestroyTaskGroup {
+struct BSTaskletGroup { BSTaskletGroupData* pData; };   // the members used here
+
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -156,26 +160,27 @@ public:
     virtual void WaitForCompletion(uint32_t) = 0;
 };
 
-void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t abPoll)
+void BSTaskletManager_DestroyTaskGroup(uint64_t self, BSTaskletGroup* aGroup, uint8_t abPoll)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(aGroup);
+    BSTaskletGroupData* value181 = aGroup->pData;
     if (!(value181 == 0)) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value181);
         reinterpret_cast<DispatchInterface_24*>(value181)->Cancel();
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(aGroup);
+        BSTaskletGroupData* value391 = aGroup->pData;
         if (!(value391 == 0)) {
-            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value391 + 0x8);
+            const uint8_t value471 = value391->bComplete;
             if (!(value471 != 0)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value391);
                 reinterpret_cast<DispatchInterface_3c*>(value391)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
         const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value661 = *reinterpret_cast<const uint64_t*>(aGroup);
-        reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(value661);
-        *reinterpret_cast<uint64_t*>(aGroup) = 0;
+        BSTaskletGroupData* value661 = aGroup->pData;
+        reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(reinterpret_cast<uint64_t>(value661));
+        aGroup->pData = nullptr;
     }
 }
+}   // namespace ns_BSTaskletManager_DestroyTaskGroup
 
 // @f4 0x141b6c870  bssystem/BSTaskletManager.cpp:181
 namespace ns_BSTaskletManager_RegisterOnStartupCallback {

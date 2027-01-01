@@ -37,16 +37,23 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
 #include "enums/UserEvents.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x140b37fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool LevelUpMenu_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1227,12 +1234,12 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 // @f4 0x140b3a7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_a330234b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1241,12 +1248,12 @@ bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140b3a850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_161bd323_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1255,12 +1262,12 @@ bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140b3a8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1348,14 +1355,14 @@ extern ListManager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 struct ValueVisitor
 {
-	bool LevelUpMenu_lambda_285d0edc_operator_call(void** a_object);
+	bool LevelUpMenu_lambda_285d0edc_operator_call(layout::BSResource_RHandleType_Entry_NiTexture* a_object);
 
 	uint32_t value;  // 00
 };
 
-bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** aHandle)
+bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	void* object = *aHandle;
+	void* object = aHandle->pEntry;
 	if (object)
 		BSTSingletonSDMBase_pinstanceS_BSTextureDB->list.BSResource_Streamer_RescheduleEntry_NiTexture(object, value);
 	return false;
@@ -1365,12 +1372,12 @@ bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** aHandle)
 // @f4 0x140b3a9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

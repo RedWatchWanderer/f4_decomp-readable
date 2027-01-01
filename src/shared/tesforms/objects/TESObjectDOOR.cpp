@@ -59,6 +59,14 @@
 #include "enums/BSVisit.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BSFixedStringCS.h"
+#include "layout/AutoLoadDoorRolloverData.h"
+#include "layout/BGSLocalizedString.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/TESObjectCELL.h"
 
 // @f4 0x14033ac40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -85,16 +93,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectDOOR_lambda_3763db3e_operator_call(void **item);
+    bool TESObjectDOOR_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESObjectDOOR_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESObjectDOOR_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1499,9 +1507,9 @@ extern uint32_t ExtraDataList_IncTransCellCount(void *data);
 extern void TES_PreloadInterior(void *manager, void *object);
 extern void *tes_2;
 // src: reasoned — sends objects without a data count to the current manager.
-void DispatchObjectWithoutData(void *arCell) {
+void DispatchObjectWithoutData(layout::TESObjectCELL* arCell) {
   void *data =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(arCell) + 0x48);
+      arCell->spExtraList.pPtr;
   if (!ExtraDataList_IncTransCellCount(data))
     TES_PreloadInterior(tes_2, arCell);
 }
@@ -2187,19 +2195,22 @@ int BipedLayerCheck::operator()(bhkNPCollisionObject* apColObj)
 
 // @f4 0x14033f9b0  shared/tesforms/objects/TESObjectDOOR.cpp:255
 namespace ns_TESObjectDOOR_lambda_2be1e6d6_operator_call {
+class TESObjectDOOR;
+struct lambda_2be1e6d6 { TESObjectDOOR* __this; unsigned int* uitempint; };   // the members used here
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(uint64_t self, uint64_t pform, uint64_t abRemove)
+uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(lambda_2be1e6d6* self, uint64_t pform, uint64_t abRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->uitempint);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pform);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    TESObjectDOOR* value3 = self->__this;
     *reinterpret_cast<uint32_t*>(value1) = value2;
     if (!(value2 == 0)) {
         if (!(value3 == 0)) {
-            const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(pform) | 0xffffffffu));
+            const uint64_t callResult1 = TESForm_GetFile(reinterpret_cast<uint64_t>(value3), (static_cast<uint32_t>(pform) | 0xffffffffu));
             TESForm_AddCompileIndex(value1, callResult1);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value1);
             const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
@@ -4353,13 +4364,13 @@ struct TargetObject {
     uint8_t unk_field_7;
 };
 
-TargetObject* BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR(TargetObject* self, uint32_t* arValue) {
+TargetObject* BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR(TargetObject* self, layout::AutoLoadDoorRolloverData* arValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *arValue;
+    uint32_t val = arValue->hAutoLoadDoor.iBits;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arValue + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, &arValue->DoorRolloverText.StringData);
 
     ((uint8_t*)self)[0x10] = 1;
 
@@ -4384,13 +4395,13 @@ struct TargetObject {
     uint8_t unk_field_7;
 };
 
-TargetObject* BSTValueEvent_AutoLoadDoorRolloverData_ctor(TargetObject* self, uint32_t* arEventValue) {
+TargetObject* BSTValueEvent_AutoLoadDoorRolloverData_ctor(TargetObject* self, layout::AutoLoadDoorRolloverData* arEventValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *arEventValue;
+    uint32_t val = arEventValue->hAutoLoadDoor.iBits;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arEventValue + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, &arEventValue->DoorRolloverText.StringData);
 
     ((uint8_t*)self)[0x10] = 1;
 
@@ -4427,10 +4438,10 @@ ConcreteFormFactory<TESObjectDOOR, 32>::ConcreteFormFactory(const char* name)
 namespace ns_AutoLoadDoorRolloverData_ctor_TESObjectDOOR {
 void BSFixedStringCS_ctor_2(void* apThis, void* apOther);
 
-char* AutoLoadDoorRolloverData_ctor_TESObjectDOOR(char* apThis, char* apOther)
+layout::AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_TESObjectDOOR(layout::AutoLoadDoorRolloverData* apThis, layout::AutoLoadDoorRolloverData* apOther)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(apOther);
-	BSFixedStringCS_ctor_2(apThis + 8, apOther + 8);
+	apThis->hAutoLoadDoor.iBits = apOther->hAutoLoadDoor.iBits;
+	BSFixedStringCS_ctor_2(&apThis->DoorRolloverText.StringData, &apOther->DoorRolloverText.StringData);
 	return apThis;
 }
 }   // namespace ns_AutoLoadDoorRolloverData_ctor_TESObjectDOOR
@@ -4449,9 +4460,9 @@ void BSFixedStringCS_ctor_2(void* container, void* other);
 
 // src: reasoned name (stores the incoming value, initialises the embedded
 // container and returns the record).
-AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoadDoorRolloverData* self, const int* ahAutoLoadDoor, void* arDoorRolloverText)
+AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoadDoorRolloverData* self, const layout::BSPointerHandle_TESObjectREFR* ahAutoLoadDoor, void* arDoorRolloverText)
 {
-    self->hAutoLoadDoor = *ahAutoLoadDoor;
+    self->hAutoLoadDoor = static_cast<int>(ahAutoLoadDoor->iBits);
     BSFixedStringCS_ctor_2((unsigned char*)self + 8, arDoorRolloverText);
     return self;
 }
@@ -4474,13 +4485,13 @@ struct AutoLoadDoorRolloverEvent {
     uint8_t unk_field_7;
 };
 
-AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEvent* self, uint32_t* arValue) {
+AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEvent* self, layout::AutoLoadDoorRolloverData* arValue) {
     ((uint8_t*)self)[0x10] = 0;
 
-    uint32_t val = *arValue;
+    uint32_t val = arValue->hAutoLoadDoor.iBits;
     self->unk_field_0 = val;
 
-    BSFixedStringCS_ctor_2((uint8_t*)self + 8, (uint8_t*)arValue + 8);
+    BSFixedStringCS_ctor_2((uint8_t*)self + 8, &arValue->DoorRolloverText.StringData);
 
     ((uint8_t*)self)[0x10] = 1;
 

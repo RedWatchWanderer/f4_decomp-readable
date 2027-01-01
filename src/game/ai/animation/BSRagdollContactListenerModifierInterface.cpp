@@ -49,6 +49,12 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTBTreePolicy_bhkPhysicsSystem.h"
+#include "layout/NiPointer_bhkPhysicsSystem.h"
+#include "layout/bhkNPCollisionObject.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x140f9bc80  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:205
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -814,16 +820,18 @@ void onManifoldEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEv
 
 // @f4 0x140f9c6e0  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:108
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call {
-uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
+struct lambda_0290a2ce { bool* systemContainsBody; layout::hknpBodyId ragdollBodyId; };   // the members used here
 
-bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(uint64_t self, uint64_t arspPhysicsSystem)
+uint64_t bhkPhysicsSystem_ContainsBodyId(bhkPhysicsSystem*, uint32_t);
+
+bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(lambda_0290a2ce* self, layout::NiPointer_bhkPhysicsSystem* arspPhysicsSystem)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arspPhysicsSystem);
+    const uint32_t value1 = self->ragdollBodyId.m_value;
+    bhkPhysicsSystem* value2 = arspPhysicsSystem->m_pObject;
     const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(self->systemContainsBody);
     *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->systemContainsBody);
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
     return value7 == static_cast<uint8_t>(0);
 }
@@ -1518,15 +1526,18 @@ unsigned int BSRagdollContactListenerModifierInterfac_lambda_ef047d21_operator_c
 
 // @f4 0x140f9cd70  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:308
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call {
+class BSTScrapSet_bhkPhysicsSystem;
+struct lambda_79390127 { BSTScrapSet_bhkPhysicsSystem* physicsSystemSet; };   // the members used here
+
 uint64_t BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(uint64_t, uint64_t, uint64_t);
 
-uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(uint64_t self, uint64_t apColObj)
+uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(lambda_79390127* self, layout::bhkNPCollisionObject* apColObj)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apColObj + 0x20);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = value1;
-    BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(value2, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
+    bhkPhysicsSystem* value1 = apColObj->spSystem.m_pObject;
+    BSTScrapSet_bhkPhysicsSystem* value2 = self->physicsSystemSet;
+    outputValue1 = reinterpret_cast<uint64_t>(value1);
+    BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(reinterpret_cast<uint64_t>(value2), reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     return BSVisit::Continue;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call
@@ -1750,10 +1761,10 @@ namespace ns_BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_c
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call(unsigned int* apValue, void** aHandle)
+bool BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call
@@ -1763,10 +1774,10 @@ namespace ns_BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_c
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call(unsigned int* apValue, void** aHandle)
+bool BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call
@@ -3922,22 +3933,24 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkPhysicsSystem(void*, void* apBlo
 
 // @f4 0x140f9f9d0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_bhkPhysicsSystem {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_bhkPhysicsSystem(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_bhkPhysicsSystem(layout::BSTBTreePolicy_bhkPhysicsSystem* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_bhkPhysicsSystem* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_bhkPhysicsSystem
@@ -4176,17 +4189,18 @@ void BSTBTreePolicy_MoveToNode_bhkPhysicsSystem(uint64_t* apDestNode, uint32_t a
 
 // @f4 0x140f9fe70  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_bhkPhysicsSystem {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_bhkPhysicsSystem(void* pool)
+void* BSTBTreePolicy_NewNode_bhkPhysicsSystem(layout::BSTBTreePolicy_bhkPhysicsSystem* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;

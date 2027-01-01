@@ -31,6 +31,10 @@
 #include "shared/IAIWorldLocation.h"
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1406e1a80  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -60,16 +64,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureGuard_lambda_3763db3e_operator_call(void **item);
+    bool BGSProcedureGuard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -77,23 +81,27 @@ bool HolderStub::BGSProcedureGuard_lambda_3763db3e_operator_call(void **arEntry)
 
 // @f4 0x1406e1ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureGuard_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureGuard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* BGSProcedureGuard_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_BGSProcedureGuard_lambda_3917b636_ctor
 
 // @f4 0x1406e1af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureGuard_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureGuard_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1891,12 +1899,12 @@ void DestroyNamedEntry() {
 // @f4 0x1406e2e30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureGuard_lambda_d71aeccb_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1905,12 +1913,12 @@ bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x1406e2eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureGuard_lambda_fc7fab7d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureGuard_lambda_fc7fab7d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSProcedureGuard_lambda_fc7fab7d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

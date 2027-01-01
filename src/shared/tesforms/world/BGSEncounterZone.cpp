@@ -18,6 +18,9 @@
 #include "types/BGSLocation.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BGSEncounterZone.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1403726a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -44,16 +47,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSEncounterZone_lambda_3763db3e_operator_call(void **item);
+    bool BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -506,14 +509,14 @@ void BGSEncounterZone::SetAttachTime(uint32_t aiVal)
 // @f4 0x140372d10  shared/tesforms/world/BGSEncounterZone.cpp:177
 uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
-bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
+bool BGSEncounterZone_ShouldCellRecalc(BGSEncounterZone* self, uint64_t apCell)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x40);
+    const uint32_t value1 = self->GameData.iResetTime;
     if (!(value1 != 0)) {
         return static_cast<bool>(0);
     }
     const uint64_t callResult1 = TESObjectCELL_GetDetachTime(apCell);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x40);
+    const uint32_t value3 = self->GameData.iResetTime;
     return static_cast<uint32_t>(callResult1) < value3;
 }
 
@@ -599,12 +602,12 @@ uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
 // @f4 0x140372df0  shared/tesforms/world/BGSEncounterZone.cpp:226
 extern "C" uint16_t BGSEncounterZone_GetCalcedZoneLevel(void* self);
 
-extern "C" void BGSEncounterZone_DetermineLevel(void* self)
+extern "C" void BGSEncounterZone_DetermineLevel(BGSEncounterZone* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint16_t*>(p + 0x44) == 0) {
+    BGSEncounterZone* p = self;
+    if (p->GameData.sZoneLevel == 0) {
         uint16_t value = BGSEncounterZone_GetCalcedZoneLevel(self);
-        *reinterpret_cast<uint16_t*>(p + 0x44) = value;
+        p->GameData.sZoneLevel = value;
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*Func)(void*, uint32_t);
         Func func = reinterpret_cast<Func>(vtable[0x68 / 8]);

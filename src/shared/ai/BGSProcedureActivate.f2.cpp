@@ -49,26 +49,26 @@ struct BSPathingSpline
     float SplineDelta_y;  // 0x34
     float SplineDelta_z;  // 0x38
     float fOneOverDeltaSqrXYLength;   // 0x3c
-    void Interpolate(float t, float* out) const;
+    void Interpolate(float t, NiPoint3* out) const;
 };
 
 // src: reasoned name — evaluates the curve at t and writes the point plus offset.
-void BSPathingSpline::Interpolate(float afParameter, float* arOutPoint) const
+void BSPathingSpline::Interpolate(float afParameter, NiPoint3* arOutPoint) const
 {
     float x = ((c3.x * afParameter + c2.x) * afParameter + c1.x) * afParameter;
     float y = ((c3.y * afParameter + c2.y) * afParameter + c1.y) * afParameter;
     float z = ((c3.z * afParameter + c2.z) * afParameter + c1.z) * afParameter;
 
-    arOutPoint[0] = x;
-    arOutPoint[1] = y;
-    arOutPoint[2] = z;
+    arOutPoint->x = x;
+    arOutPoint->y = y;
+    arOutPoint->z = z;
 
     if (fOneOverDeltaSqrXYLength != FLT_MAX)
-        arOutPoint[2] = (y * SplineDelta_y + x * SplineDelta_x) * SplineDelta_z * fOneOverDeltaSqrXYLength;
+        arOutPoint->z = (y * SplineDelta_y + x * SplineDelta_x) * SplineDelta_z * fOneOverDeltaSqrXYLength;
 
-    arOutPoint[0] = x + c0.x;
-    arOutPoint[1] = y + c0.y;
-    arOutPoint[2] = c0.z + arOutPoint[2];
+    arOutPoint->x = x + c0.x;
+    arOutPoint->y = y + c0.y;
+    arOutPoint->z = c0.z + arOutPoint->z;
 }
 
 // @f4 0x1406c8120  bspathfinding/BSPathingRequest.h:166

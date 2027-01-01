@@ -15,6 +15,7 @@
 #include "shared/PoolState.h"
 #include "MemoryManager.h"
 #include "types/BSLog.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141cf37d0  VC/time.inl:120
 extern void (*imp_localtime64_s)(void);
@@ -707,9 +708,9 @@ bool CreateFolderAndParents(const char *asPath)
 
 // @f4 0x141cf4c40  bsmain/BSLog.cpp:239
 namespace ns_WriteToFile {
-int BSSystemFile_DoWrite(__int64, __int64, __int64, __int64);
+int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 
-int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 pBuffer, int auiBufferLength)
+int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
     __int64 scurBufferPos;
     __int64 uiremainingSize;
@@ -724,8 +725,8 @@ int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 pBuffer, int auiBuffer
         again:
         if (bsuccess != 0) {
             doWrite = BSSystemFile_DoWrite(akFile, scurBufferPos, uiremainingSize, (__int64)&uibytesWritten);
-            *(int*)akFile &= -2147483647 - 1;
-            *(int*)akFile |= (int)doWrite;
+            akFile->uiFlags &= -2147483647 - 1;
+            akFile->uiFlags |= (int)doWrite;
             if (doWrite != 0) {
                 bsuccess = 0;
             } else {

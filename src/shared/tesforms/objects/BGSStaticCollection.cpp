@@ -60,6 +60,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSResource_ID.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -1216,11 +1217,11 @@ void BGSStaticCollection_ForEach(BGSStaticCollection* owner, EntryVisitor* aFunc
 namespace ns_BGSStaticCollection_GenerateNIFID {
 typedef __int64 (*Callback)(__int64);
 void BSsprintf_char_uint64(__int64, int, __int64, __int64);
-__int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
+layout::BSResource_ID* BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSModelDB_NameContext_ctor(__int64, __int64);
 void BSModelDB_NameContext_dtor(__int64);
 
-void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 arOutID, bool abMerged)
+void BGSStaticCollection_GenerateNIFID(__int64 obj, layout::BSResource_ID* arOutID, bool abMerged)
 {
     struct Locals {
         __int64 first;
@@ -1260,26 +1261,26 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 arOutID, bool abMerg
         __int64 item35;
         __int64 item36;
     } locals;
-    __int64 ptr2;
+    layout::BSResource_ID* ptr2;
     __int64 value2;
     __int64 ptr = *(__int64*)(obj + 0x68);
     __int64 value = obj + 104;
     if (abMerged != 0) {
         BSModelDB_NameContext_ctor((__int64)&locals.third, ((Callback)*(__int64*)(ptr + 0x38))(value));
         ptr2 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36);
-        *(int*)(arOutID + 8) = (unsigned int)*(int*)(ptr2 + 8);
-        value2 = ((__int64)(unsigned int)*(int*)(ptr2 + 4) << 32) | (unsigned int)*(int*)ptr2;
-        *(int*)arOutID = (unsigned int)value2;
-        *(int*)(arOutID + 4) = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
+        arOutID->uiDir = (unsigned int)ptr2->uiDir;
+        value2 = ((__int64)(unsigned int)ptr2->uiExt << 32) | (unsigned int)ptr2->uiFile;
+        arOutID->uiFile = (unsigned int)value2;
+        arOutID->uiExt = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
         BSModelDB_NameContext_dtor((__int64)&locals.third);
         return;
     }
     BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)"Meshes\\UCNL\\%s", ((Callback)*(__int64*)(ptr + 0x38))(value));
-    __int64 ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
-    *(int*)(arOutID + 8) = (unsigned int)*(int*)(ptr3 + 8);
-    __int64 value3 = ((__int64)(unsigned int)*(int*)(ptr3 + 4) << 32) | (unsigned int)*(int*)ptr3;
-    *(int*)arOutID = (unsigned int)value3;
-    *(int*)(arOutID + 4) = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
+    layout::BSResource_ID* ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
+    arOutID->uiDir = (unsigned int)ptr3->uiDir;
+    __int64 value3 = ((__int64)(unsigned int)ptr3->uiExt << 32) | (unsigned int)ptr3->uiFile;
+    arOutID->uiFile = (unsigned int)value3;
+    arOutID->uiExt = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
 }
 }   // namespace ns_BGSStaticCollection_GenerateNIFID
 
@@ -1650,30 +1651,33 @@ uint32_t ModelVisitor::BGSStaticCollection_lambda_6d69de54_operator_call(TESBoun
 
 // @f4 0x1402ffcc0  shared/tesforms/objects/BGSStaticCollection.cpp:705
 namespace ns_BGSStaticCollection_lambda_cbeb122f_operator_call {
+struct BSTArray_bhkNPCollisionObject { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct lambda_cbeb122f { int* aLayer; BSTArray_bhkNPCollisionObject* colA; };   // the members used here
+
 // src: PC_PDB_2019 0x1402ffcc0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 void bhkNPCollisionObject_GetCollisionFilterInfo(uint64_t, uint8_t*);
 
-uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(uint64_t self, uint64_t apCol)
+uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(lambda_cbeb122f* self, uint64_t apCol)
 {
     uint64_t l18[2];
     uint32_t colInfo;
-    uint64_t t0;
+    BSTArray_bhkNPCollisionObject* t0;
     uint32_t t1;
     uint32_t addUninitialized;
     if ((apCol != (uint64_t)0)) {
         bhkNPCollisionObject_GetCollisionFilterInfo(apCol, (uint8_t*)&colInfo);
-        if (((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
-            t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
-            t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
+        if (((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)self->aLayer))) {
+            t0 = self->colA;
+            t1 = t0->iAllocSize;
             *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            *(uint64_t*)((uint8_t*)l18 + 0x8) = t0;
-            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
+            *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t0);
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
             if ((addUninitialized != 0xffffffffu)) {
-                if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
+                if (((reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
                     return BSContainer::Continue;
                 } else {
                     return BSContainer::Continue;
@@ -3665,6 +3669,10 @@ extern "C" RootFacade* BGSStaticCollection_RootFacade_ctor(RootFacade* self)
 
 // @f4 0x1403020d0  bsmain/BSQueuedResourceCollection.h:310
 namespace ns_BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor {
+struct QueuedBGSStaticCollection { char pad00[0x30]; int iRefCount; };   // the members used here
+struct BSTSmartPointer { QueuedBGSStaticCollection* pPtr; };   // the members used here
+struct BSAutoQueuedResourceCollection { char pad00[0x8]; BSTSmartPointer spCollection; };   // the members used here
+
 class IOTask {
 public:
 
@@ -3674,16 +3682,16 @@ uint64_t QueuedFile_QueueMe(uint64_t);
 
 extern unsigned char BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable[];
 
-void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(uint64_t self)
+void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    QueuedBGSStaticCollection* value191 = self->spCollection.pPtr;
     if (!(value191 == 0)) {
-        QueuedFile_QueueMe(value191);
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    QueuedBGSStaticCollection* value331 = self->spCollection.pPtr;
     if (!(value331 == 0)) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
+        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
@@ -4180,23 +4188,27 @@ void ObjectStub::std_function_dtor_TESBoundObject()
 
 // @f4 0x140302b10
 namespace ns_BSMeshCombiner_dtor {
+struct BSTArray_DescEntry { void* pBuffer; char pad08[0x8]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct BSTArray { char pad00[0x18]; };   // the members used here
+struct BSMeshCombiner { BSTArray_DescEntry entries; BSTArray markers; };   // the members used here
+
 void BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor(uint64_t);
 void BSMeshCombiner_DescEntry_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSMeshCombiner_dtor(int64_t *self)
+void BSMeshCombiner_dtor(BSMeshCombiner* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
-  value1 = *self;
+  BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor((uint64_t)(&self->markers));
+  value1 = reinterpret_cast<int64_t>(self->entries.pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->entries.iSize != 0) {
+      value2 = (uint64_t)self->entries.iSize;
       do {
         BSMeshCombiner_DescEntry_dtor((uint64_t)(value1));
         value1 = value1 + 0x60;
@@ -4204,9 +4216,9 @@ void BSMeshCombiner_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->entries.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }

@@ -21,6 +21,8 @@
 #include "types/PatrolRefData.h"
 #include "types/PortalLinkedRefData.h"
 #include "types/RoomRefData.h"
+#include "types/CollisionData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -346,18 +348,22 @@ void SetFirstFlag(Record* record, bool abVal)
 }   // namespace ns_ExtraEnableStateParent_SetInverse
 
 // @f4 0x1400b5ec0  bscore/BSSimpleList.inl:62
+namespace ns_CopyNonzeroInteger {
+struct BSSimpleList { layout::BSPointerHandle_TESObjectREFR m_item; };   // the members used here
+
 // src: reasoned - copies the source integer only when it is nonzero.
-void CopyNonzeroInteger(unsigned int* destination, const unsigned int* item)
+void CopyNonzeroInteger(BSSimpleList* destination, const layout::BSPointerHandle_TESObjectREFR* item)
 {
-    if (*item != 0)
-        *destination = *item;
+    if (item->iBits != 0)
+        destination->m_item.iBits = item->iBits;
 }
+}   // namespace ns_CopyNonzeroInteger
 
 // @f4 0x1400b5ed0  shared/extradata/ExtraDataObjects.h:2390
 // Stores a 32-bit value through the destination pointer.
-void CollisionData_SetLayer(int* dst, int aeLayer)
+void CollisionData_SetLayer(CollisionData* dst, int aeLayer)
 {
-    *dst = aeLayer;
+    dst->eLayer = aeLayer;
 }
 
 // @f4 0x1400b5ee0  bscore/bstbtree.h:182
@@ -456,9 +462,9 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 struct ExtraReferenceHandles {
     void* f00; void* f08; void* f10;
     int hOriginalRef;
-    void SetOrigReference(int* ahRef);
+    void SetOrigReference(layout::BSPointerHandle_TESObjectREFR* ahRef);
 };
-void ExtraReferenceHandles::SetOrigReference(int* ahRef) { hOriginalRef = *ahRef; }
+void ExtraReferenceHandles::SetOrigReference(layout::BSPointerHandle_TESObjectREFR* ahRef) { hOriginalRef = ahRef->iBits; }
 
 // @f4 0x1400b5f80  shared/extradata/ExtraDataObjects.h:2236
 struct ExtraPatrolRefData {
@@ -554,9 +560,9 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 struct ExtraOriginalReference {
     void* f00; void* f08; void* f10;
     int hReference;
-    void SetReference(int* ahRef);
+    void SetReference(layout::BSPointerHandle_TESObjectREFR* ahRef);
 };
-void ExtraOriginalReference::SetReference(int* ahRef) { hReference = *ahRef; }
+void ExtraOriginalReference::SetReference(layout::BSPointerHandle_TESObjectREFR* ahRef) { hReference = ahRef->iBits; }
 
 // @f4 0x1400b6000  bscore/bstbtree.h:186
 void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
@@ -1246,9 +1252,9 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 struct ExtraHeadingTarget {
     void* f00; void* f08; void* f10;
     int hTarget;
-    void SetTarget(int* ahTarget);
+    void SetTarget(layout::BSPointerHandle_TESObjectREFR* ahTarget);
 };
-void ExtraHeadingTarget::SetTarget(int* ahTarget) { hTarget = *ahTarget; }
+void ExtraHeadingTarget::SetTarget(layout::BSPointerHandle_TESObjectREFR* ahTarget) { hTarget = ahTarget->iBits; }
 
 // @f4 0x1400b68f0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle {

@@ -786,19 +786,23 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
 }   // namespace ns_BSTaskJobber_GetJobListAvailable
 
 // @f4 0x141b61690  bssystem/BSTaskJobber.cpp:164
+namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap {
+struct BSTaskJobber { char pad00[0x3c]; unsigned int uiWhichJoblistAdding; };   // the members used here
+
 uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
-void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t self)
+void BSTaskJobber_SubmitCurrentJobListAndSwap(BSTaskJobber* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3c);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + (static_cast<uint64_t>(value1) * 4) + 0x40);
+    const uint32_t value1 = self->uiWhichJoblistAdding;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x40);
     if (value2 == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + (static_cast<uint64_t>(value1) * 8) + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 8) + 0x8);
     BSJobs_JobList_Submit(value3, 0, 0);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = (*reinterpret_cast<const uint32_t*>(self + 0x3c) ^ 1);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x3c);
-    *reinterpret_cast<uint32_t*>(self + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
+    self->uiWhichJoblistAdding = (self->uiWhichJoblistAdding ^ 1);
+    const uint32_t value6 = self->uiWhichJoblistAdding;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
     return;
 }
+}   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

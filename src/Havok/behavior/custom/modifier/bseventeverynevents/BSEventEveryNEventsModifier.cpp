@@ -142,6 +142,8 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
 
 // @f4 0x141f66a50  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:82
 namespace ns_BSEventEveryNEventsModifier_handleEvent {
+struct hkbEvent { int m_id; };   // the members used here
+
 struct hkbSymbolIdMap {
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual int getExternal(int id);     // 0x20
@@ -187,15 +189,15 @@ struct BSEventEveryNEventsModifier {
     int m_numberOfEventsSeen;                // 0x7c
     int8_t m_calculatedNumberOfEventsBeforeSend;            // 0x80
 
-    void BSEventEveryNEventsModifier_handleEvent(hkbContext* ctx, const int* event);
+    void BSEventEveryNEventsModifier_handleEvent(hkbContext* ctx, const hkbEvent* event);
 };
 
 void hkQueue_hkbEvent_enqueue(void* target, void* message);
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* self, hkbContext* ctx);
 
-void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbContext* arContext, const int* aEvent)
+void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbContext* arContext, const hkbEvent* aEvent)
 {
-    if (*aEvent != m_eventToCheckFor_m_id)
+    if (aEvent->m_id != m_eventToCheckFor_m_id)
         return;
     m_numberOfEventsSeen = (m_numberOfEventsSeen + 1) % m_calculatedNumberOfEventsBeforeSend;
     if (m_numberOfEventsSeen != 0)

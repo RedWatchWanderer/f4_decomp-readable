@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_BGSCollisionLayer.h"
 
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
@@ -1734,8 +1735,8 @@ unsigned int CollisionLayerFormFactory::ConcreteObjectFormFactory_BGSCollisionLa
 }
 
 // @f4 0x1404a8290  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1746,8 +1747,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rc
 }
 
 // @f4 0x1404a82b0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1759,9 +1760,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* 
 
 // @f4 0x1404a82d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1404a82e0  bscore/BSTArray.inl:1486

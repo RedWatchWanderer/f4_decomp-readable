@@ -28,6 +28,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingLOSGridMap.h"
 #include "enums/BSContainer.h"
+#include "types/BSPathingLOSGridCell.h"
 
 // @f4 0x14251b2f0  bspathfinding/BSPathingLOSGridMap.cpp:415
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -319,11 +320,11 @@ void BSPathingLOSGridMap_Clear(void* object);
 void BSPathingLOSGridMap_Initialize(void* object, void* member, float value);
 
 // Resets the 32-bit value at +0x38, runs BSPathingLOSGridMap_Clear, then BSPathingLOSGridMap_Initialize with the member at +0x40 and the float at +0x70.
-void BSPathingLOSGridMap_ClearSeen(char* object)
+void BSPathingLOSGridMap_ClearSeen(BSPathingLOSGridMap* object)
 {
-    *reinterpret_cast<uint32_t*>(object + 0x38) = 0;
+    object->fPercentSeen = 0.0f;
     BSPathingLOSGridMap_Clear(object);
-    BSPathingLOSGridMap_Initialize(object, object + 0x40, *reinterpret_cast<float*>(object + 0x70));
+    BSPathingLOSGridMap_Initialize(object, &object->Center, object->fRadius);
 }
 }   // namespace ns_BSPathingLOSGridMap_ClearSeen
 
@@ -644,22 +645,22 @@ extern "C" void BSPathingLOSGridMap_Write(BSPathingLOSGridMap* self, void* aStre
 // @f4 0x14251c150  bspathfinding/BSPathingLOSGridMap.cpp:250
 namespace ns_BSPathingLOSGrid_Setup_BSNavmeshInfo {
 uint64_t BSNavmeshInfo_GetNavMesh_BSTSmartPointer(uint64_t, uint64_t);
-uint64_t BSPathingLOSGrid_Setup_BSTSmartPointer(uint64_t, uint64_t);
+uint64_t BSPathingLOSGrid_Setup_BSTSmartPointer(BSPathingLOSGrid*, uint64_t);
 class BSNavmesh {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t self, uint64_t apNavMeshInfo)
+uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t apNavMeshInfo)
 {
     uint64_t outputValue1;
     uint64_t result;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = apNavMeshInfo;
+    self->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(apNavMeshInfo);
     outputValue1 = 0;
     const uint64_t callResult331 = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(apNavMeshInfo, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(static_cast<uint8_t>(callResult331) != 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+        self->pNavMeshInfo = nullptr;
         const uint64_t value651 = outputValue1;
         if (!(value651 == 0)) {
             const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
@@ -898,16 +899,18 @@ void Save(BSPathingLOSGrid* grid, BSPathingStreamWrite& aStream)
 
 // @f4 0x14251ca30  bspathfinding/BSPathingLOSGridMap.cpp:42
 namespace ns_BSPathingLOSGridCell_CopyTo {
+struct BSTArray_char { char pad00[0x18]; };   // the members used here
+
 void BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(const void* source, void* target);
 
 // Copies the object into the target: the part at +0x10 with BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator, the byte at +0x8, the pointer at +0x28 and
 // the 32-bit value at +0x30.
-void BSPathingLOSGridCell_CopyTo(const char* object, char* arCopy)
+void BSPathingLOSGridCell_CopyTo(const BSPathingLOSGridCell* object, BSPathingLOSGridCell* arCopy)
 {
-    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(object + 0x10, arCopy + 0x10);
-    arCopy[8] = object[8];
-    *reinterpret_cast<void**>(arCopy + 0x28) = *reinterpret_cast<void* const*>(object + 0x28);
-    *reinterpret_cast<uint32_t*>(arCopy + 0x30) = *reinterpret_cast<const uint32_t*>(object + 0x30);
+    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&object->SeenTriangleList, &arCopy->SeenTriangleList);
+    arCopy->bAllSeen = object->bAllSeen;
+    arCopy->pNavMeshInfo = object->pNavMeshInfo;
+    arCopy->iNavMeshGridCellIndex = object->iNavMeshGridCellIndex;
 }
 }   // namespace ns_BSPathingLOSGridCell_CopyTo
 

@@ -1160,40 +1160,50 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1418e7210  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_swap_ushort {
+struct hkHandle_unsigned_short;
+struct hkArray { hkHandle_unsigned_short* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_swap_ushort(hkArray* self,hkArray* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  hkHandle_unsigned_short* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_swap_ushort
 
 // @f4 0x1418e7240  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap {
+struct TaskInfo;
+struct hkArray_TaskInfo { TaskInfo* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(hkArray_TaskInfo* self,hkArray_TaskInfo* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  TaskInfo* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap
 
 // @f4 0x1418e7270  Havok/common/base/types/hkrefptr.inl:127
 // src: PC_PDB_2019 0x1418e7270  hkTask* hkRefPtr<hkTask>::val() const

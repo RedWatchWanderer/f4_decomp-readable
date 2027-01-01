@@ -27,6 +27,9 @@
 #include "types/NiProperty.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
+#include "layout/BSFlattenedBoneRef.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -745,14 +748,14 @@ void BSResource_Streamer_RescheduleEntry_NiTexture(void* handles, void* object, 
 struct LocalVisitor {
     uint32_t id;
 
-    bool BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* object);
+    bool BSParticleShaderEmitter_lambda_632482ae_operator_call(const layout::BSResource_RHandleType_Entry_NiTexture* object);
 };
 
-bool LocalVisitor::BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* aHandle)
+bool LocalVisitor::BSParticleShaderEmitter_lambda_632482ae_operator_call(const layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -1258,6 +1261,9 @@ void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bd10  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:223
+namespace ns_BSFlattenedBoneSmartRef_ClearRef {
+struct BSFlattenedBoneSmartRef { layout::BSFlattenedBoneRef BaseRef; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1273,18 +1279,18 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
+void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
 {
-    const uint64_t pobj = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t pobj = reinterpret_cast<uint64_t>(self->BaseRef.spBaseObj.m_pObject);
     if (!(pobj == 0)) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (!(atomicValue171 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
+        NiAVObject* value341 = self->BaseRef.spBaseObj.m_pObject;
         if (!(value341 == 0)) {
-            *reinterpret_cast<uint64_t*>(self) = 0;
+            self->BaseRef.spBaseObj.m_pObject = nullptr;
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
             if (!(atomicValue491 != 0)) {
                 const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
@@ -1293,6 +1299,7 @@ void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
         }
     }
 }
+}   // namespace ns_BSFlattenedBoneSmartRef_ClearRef
 
 // @f4 0x14284bdc0  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate {

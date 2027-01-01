@@ -26,16 +26,22 @@
 #include "types/TESObject.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSBinarySerializer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c3ada0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyPlayerInfoData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call
@@ -1786,10 +1792,10 @@ namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_5e6b698f_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyPlayerInfoData_lambda_5e6b698f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call
@@ -1799,10 +1805,10 @@ namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call
@@ -2618,9 +2624,9 @@ bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& arArray, BSTEventSink
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
-uint32_t BSBinarySerializer_Serialize_char(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_char(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 1);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 1);
     return 1;
 }
 

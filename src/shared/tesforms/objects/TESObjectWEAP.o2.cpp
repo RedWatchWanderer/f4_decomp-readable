@@ -25,6 +25,13 @@
 #include "types/BGSAnimationSubGraphDataSingleton.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/WEAPON_RUMBLE_PATTERN.h"
+#include "types/BGSProjectileData.h"
+#include "layout/BGSProjectile.h"
+#include "layout/BSPointerHandle_Projectile.h"
+#include "layout/BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED.h"
+#include "layout/TESObjectWEAP.h"
+#include "layout/TESObjectWEAP_Data.h"
+#include "layout/TESObjectWEAP_InstanceData.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -223,18 +230,18 @@ extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(Co
 namespace ns_BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
+    const layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -242,7 +249,7 @@ bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const u
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -391,9 +398,9 @@ BGSEquipSlot* BGSEquipType::TESObjectWEAP_GetEquipSlot(const void* apData) const
 }
 
 // @f4 0x1403597f0  shared/tesforms/objects/BGSProjectile.h:192
-float BGSProjectile_GetExplosionTimer(const void* self)
+float BGSProjectile_GetExplosionTimer(const layout::BGSProjectile* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe4);
+    return self->Data.fExplosionTimer;
 }
 
 // @f4 0x140359800  shared/tesforms/objects/TESObjectWEAP.h:711
@@ -677,24 +684,22 @@ OBJECT_TYPE GetTESObjectWEAPFactoryObjectType(const IFormFactory*)
 // @f4 0x140359960  shared/tesforms/objects/TESObjectWEAP.h:977
 extern const char* const weaponTypeString[];
 
-const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
+const char* TESObjectWEAP_GetObjectTypeName(const layout::TESObjectWEAP* weapon)
 {
-    const char* record = static_cast<const char*>(weapon);
-    const int8_t type = *(record + 0x2CF);
+    const layout::TESObjectWEAP* record = weapon;
+    const int8_t type = record->WeaponData.eType;
     return weaponTypeString[type];
 }
 
 // @f4 0x140359980  shared/tesforms/objects/TESObjectWEAP.h:599
 // src: reasoned — reads a nested pointer from instance data or the base object.
-void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
+void *GetNestedInstanceOrBasePointer(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
   if (instance) {
-    const void *data = *reinterpret_cast<void *const *>(
-        static_cast<const uint8_t *>(instance) + 0x98);
+    const void *data = instance->pRangedData;
     if (data)
       return *static_cast<void *const *>(data);
   }
-  const void *data = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(owner) + 0x230);
+  const void *data = owner->WeaponData.pRangedData;
   if (data)
     return *static_cast<void *const *>(data);
   return 0;
@@ -1179,8 +1184,8 @@ struct SmartPtr {
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
 // src: reasoned name
-bool __fastcall ResolveHandle(const uint32_t* handle, SmartPtr& out) {
-    uint32_t id = *handle;
+bool __fastcall ResolveHandle(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
+    uint32_t id = handle->iBits;
     if (id != 0) {
         uint32_t index = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;

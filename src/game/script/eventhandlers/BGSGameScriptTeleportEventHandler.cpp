@@ -366,6 +366,8 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
 
 // @f4 0x14146c330  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:100
 namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call {
+struct lambda_4a19ab8e { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -385,10 +387,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call(const lambda_4a19ab8e* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTeleport Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTeleport Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call

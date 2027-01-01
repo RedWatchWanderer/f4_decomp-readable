@@ -38,6 +38,8 @@
 #include "types/BSShaderManager.h"
 #include "types/BSShaderTextureSet.h"
 #include "enums/BSResource.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1427bd630  bsshader/BSShaderData.cpp:265
 namespace ns_BSShaderData_ctor {
@@ -4210,9 +4212,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderData_lambda_dd84045e_operator_call(HandleOwner* owner, void** aHandle)
+bool BSShaderData_lambda_dd84045e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -4226,10 +4228,10 @@ namespace ns_BSShaderData_lambda_46d5e3f6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, void** aHandle)
+bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderData_lambda_46d5e3f6_operator_call

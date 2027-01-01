@@ -17,16 +17,21 @@
 #include "fields/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorAccessors.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1410bef60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehavior_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehavior_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehavior_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehavior_lambda_3917b636_operator_call
@@ -245,13 +250,13 @@ bool CombatBehaviorNode_Validate(Self* self)
 // @f4 0x1410bf210  game/ai/combat/CombatBehavior.cpp:93
 // CombatBehaviorBranch_Validate: true if the dword at 0x20 of self equals 1.
 // src: reasoned â€” cmp immediate + sete bool test (Q4).
-bool CombatBehaviorBranch_Validate(void* self) { return *(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount == 1; }
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* self) { return self->uiChildCount == 1; }
 
 // @f4 0x1410bf220  game/ai/combat/CombatBehavior.cpp:105
 // src: reasoned - negated dword field test at 0x20
-bool CombatBehaviorAction_Validate(void* self)
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* self)
 {
-    return !(*(int *)&((fields::CombatBehaviorTreeNode *)self)->uiChildCount);
+    return !(static_cast<int>(self->uiChildCount));
 }
 
 // @f4 0x1410bf230  bsmain/BSQueuedResourceCollection.h:216
@@ -267,10 +272,10 @@ namespace ns_CombatBehavior_lambda_adf0a914_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehavior_lambda_adf0a914_operator_call
@@ -279,10 +284,10 @@ bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, void** 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

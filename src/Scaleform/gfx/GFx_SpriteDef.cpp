@@ -10,6 +10,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_GFx_CharacterDef.h"
+#include "layout/MovieImpl.h"
 
 // @f4 0x142314030  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -4693,13 +4694,13 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t color)
+uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint32_t*>(self + 0x2f80) = (*reinterpret_cast<const uint32_t*>(self + 0x2f80) | 0x20000);
+    self->Flags = (self->Flags | 0x20000);
     return callResult1;
 }
 

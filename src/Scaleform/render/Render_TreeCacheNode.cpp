@@ -17,6 +17,13 @@
 #include "shared/Part.h"
 #include "stddef.h"
 #include "enums/Scaleform_Render.h"
+#include "layout/Render_BundleEntry.h"
+#include "layout/Render_BundleEntryRange.h"
+#include "layout/Render_Matrix4x4_float.h"
+#include "layout/Render_SortKey.h"
+#include "layout/Render_StateBag.h"
+#include "layout/Render_TreeCacheNode.h"
+#include "layout/TreeNode_NodeData.h"
 
 // @f4 0x14235ee10
 void free_2();
@@ -168,12 +175,12 @@ public:
     virtual void AddRef(uint64_t) = 0;
 };
 
-uint64_t Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(uint64_t self, uint64_t src)
+layout::Render_SortKey* Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(layout::Render_SortKey* self, layout::Render_SortKey* src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    layout::Render_SortKeyInterface* value1 = src->pImpl;
+    self->pImpl = value1;
+    const uint64_t value3 = reinterpret_cast<uint64_t>(src->Data);
+    self->Data = reinterpret_cast<void*>(value3);
     reinterpret_cast<DispatchInterface_1a*>(value1)->AddRef(value3);
     return self;
 }
@@ -917,23 +924,23 @@ void Scaleform::Render::TreeCacheNode::CalcCxform(Scaleform::Render::Cxform& des
 // @f4 0x142360340  Scaleform/render/Render_TreeCacheNode.cpp:766
 void Scaleform_Render_Matrix2x4_float_Append(uint64_t, uint64_t);
 
-void Scaleform_Render_TreeCacheNode_CalcViewMatrix(int64_t self,uint32_t *pviewMatrix)
+void Scaleform_Render_TreeCacheNode_CalcViewMatrix(layout::Render_TreeCacheNode* self,uint32_t *pviewMatrix)
 
 {
 
-  int64_t value1;
+  layout::Render_TreeCacheNode* value1;
 
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 0x30);
+  value1 = self->pParent;
 
-  value2 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  value2 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
 
   value2 = *(uint64_t *)
 
            (*(int64_t *)(value2 + 0x28) + 0x28 +
 
-           ((int64_t)((*(uint64_t *)(self + 0x20) - value2) + -0x38) / 0x38 & 0xffffffffU) * 8)
+           ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value2) + -0x38) / 0x38 & 0xffffffffU) * 8)
 
           & 0xfffffffffffffffe;
 
@@ -953,15 +960,15 @@ void Scaleform_Render_TreeCacheNode_CalcViewMatrix(int64_t self,uint32_t *pviewM
 
   pviewMatrix[7] = *(uint32_t *)(value2 + 0x2c);
 
-  for (; value1 != 0; value1 = *(int64_t *)(value1 + 0x30)) {
+  for (; value1 != 0; value1 = value1->pParent) {
 
-    value2 = *(uint64_t *)(value1 + 0x20) & 0xfffffffffffff000;
+    value2 = reinterpret_cast<uint64_t>(value1->pNode) & 0xfffffffffffff000;
 
     Scaleform_Render_Matrix2x4_float_Append((uint64_t)(pviewMatrix),(uint64_t)((*(uint64_t *)
 
                             (*(int64_t *)(value2 + 0x28) + 0x28 +
 
-                            ((int64_t)((*(uint64_t *)(value1 + 0x20) - value2) + -0x38) / 0x38 &
+                            ((int64_t)((reinterpret_cast<uint64_t>(value1->pNode) - value2) + -0x38) / 0x38 &
 
                             0xffffffffU) * 8) & 0xfffffffffffffffe) + 0x10));
 
@@ -1138,9 +1145,9 @@ void* TreeCacheNode::Scaleform_Render_TreeCacheNode_GetHAL() const
 
 // @f4 0x142360df0  Scaleform/render/Render_Bundle.h:435
 // src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+uint64_t* CopyQword0To0And8To8(const layout::Render_BundleEntryRange* src, uint64_t* dest) {
+    dest[0] = reinterpret_cast<uint64_t>(src->pFirst);
+    dest[1] = reinterpret_cast<uint64_t>(src->pLast);
     return dest;
 }
 
@@ -2444,10 +2451,10 @@ public:
     virtual void HandleRemoveNode() = 0;
 };
 
-void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
+void Scaleform_Render_TreeCacheNode_HandleRemoveNode(layout::Render_TreeCacheNode* self)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
-    const uint64_t value81 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    self->pRoot = nullptr;
+    layout::Render_TreeCacheNode* value81 = self->pMask;
     if (!(value81 == 0)) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
         reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
@@ -2723,9 +2730,9 @@ bool Scaleform_Render_TreeCacheContainer_IsPatternChainValid(const void* self)
 }
 
 // @f4 0x142361e70  Scaleform/render/Render_Bundle.h:452
-bool Scaleform_Render_BundleEntryRange_IsValid(const void* self)
+bool Scaleform_Render_BundleEntryRange_IsValid(const layout::Render_BundleEntryRange* self)
 {
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x10) != 0x80000000u;
+    return self->Length != 0x80000000u;
 }
 
 // @f4 0x142361e80  Scaleform/render/render_containers.h:1101
@@ -2923,11 +2930,23 @@ void TreeCacheNode::RemoveFromParent()
 }   // namespace ns_Scaleform_Render_TreeCacheNode_RemoveFromParent
 
 // @f4 0x142362130  Scaleform/render/Render_TreeCacheNode.h:202
+namespace ns_Scaleform_Render_TransformArgs_SetViewProj {
+class ProjectionMatrix3DState;
+class ViewMatrix3DState;
+struct TransformArgs   // the members used here
+{
+    char pad00[0x40];
+    const ViewMatrix3DState* viewState;   // 0x40
+    const ProjectionMatrix3DState* projState;   // 0x48
+    layout::Render_Matrix4x4_float ViewProj;   // 0x50
+    bool bRecomputeViewProj;   // 0x90
+};
+
 // src: PC_PDB_2019 0x142362130 (declaration types; members are read and written at byte offsets)
 
 uint8_t* Scaleform_Render_StateBag_GetState(uint8_t*, int32_t);
 
-void Scaleform_Render_TransformArgs_SetViewProj(uint8_t* self, uint8_t* data, uint8_t* t)
+void Scaleform_Render_TransformArgs_SetViewProj(TransformArgs* self, layout::TreeNode_NodeData* data, TransformArgs* t)
 {
     uint8_t* v0;
     uint8_t* v1;
@@ -2935,66 +2954,67 @@ void Scaleform_Render_TransformArgs_SetViewProj(uint8_t* self, uint8_t* data, ui
     uint8_t* v3;
     uint8_t* v4;
     uint8_t* v5;
-    uint8_t* v6;
+    layout::TreeNode_NodeData* v6;
     uint8_t* state;
     uint8_t* state2;
     if (((uint64_t)t != (uint64_t)0)) {
-        *(uint64_t*)(self + 0x40) = *(uint64_t*)(t + 0x40);
-        *(uint64_t*)(self + 0x48) = *(uint64_t*)(t + 0x48);
-        *(uint8_t*)(self + 0x90) = (uint8_t)*(uint8_t*)(t + 0x90);
-        *(uint32_t*)(self + 0x50) = *(uint32_t*)(t + 0x50);
-        *(uint32_t*)(self + 0x54) = *(uint32_t*)(t + 0x54);
-        *(uint32_t*)(self + 0x58) = *(uint32_t*)(t + 0x58);
-        *(uint32_t*)(self + 0x5c) = *(uint32_t*)(t + 0x5c);
-        *(uint32_t*)(self + 0x60) = *(uint32_t*)(t + 0x60);
-        *(uint32_t*)(self + 0x64) = *(uint32_t*)(t + 0x64);
-        *(uint32_t*)(self + 0x68) = *(uint32_t*)(t + 0x68);
-        *(uint32_t*)(self + 0x6c) = *(uint32_t*)(t + 0x6c);
-        *(uint32_t*)(self + 0x70) = *(uint32_t*)(t + 0x70);
-        *(uint32_t*)(self + 0x74) = *(uint32_t*)(t + 0x74);
-        *(uint32_t*)(self + 0x78) = *(uint32_t*)(t + 0x78);
-        *(uint32_t*)(self + 0x7c) = *(uint32_t*)(t + 0x7c);
-        *(uint32_t*)(self + 0x80) = *(uint32_t*)(t + 0x80);
-        *(uint32_t*)(self + 0x84) = *(uint32_t*)(t + 0x84);
-        *(uint32_t*)(self + 0x88) = *(uint32_t*)(t + 0x88);
-        *(uint32_t*)(self + 0x8c) = *(uint32_t*)(t + 0x8c);
+        self->viewState = t->viewState;
+        self->projState = t->projState;
+        self->bRecomputeViewProj = (uint8_t)t->bRecomputeViewProj;
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[0][0]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[0][0]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[0][1]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[0][1]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[0][2]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[0][2]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[0][3]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[0][3]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[1][0]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[1][0]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[1][1]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[1][1]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[1][2]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[1][2]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[1][3]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[1][3]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[2][0]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[2][0]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[2][1]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[2][1]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[2][2]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[2][2]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[2][3]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[2][3]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][0]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][0]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][1]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][1]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][2]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][2]);
+        *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][3]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][3]);
     }
     if (((uint64_t)data != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)*(uint16_t*)(data + 0xa) >> (uint8_t)0xb) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            state = Scaleform_Render_StateBag_GetState((data + 0x40), (int32_t)(0 + 5));
+        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xb) & (uint8_t)0x1) != (uint8_t)0x0)) {
+            state = Scaleform_Render_StateBag_GetState((reinterpret_cast<uint8_t*>(&data->States)), (int32_t)(0 + 5));
             v0 = state;
             v1 = state;
         } else {
-            v0 = (uint8_t*)(uint16_t)((uint16_t)*(uint16_t*)(data + 0xa) >> (uint8_t)0xb);
+            v0 = (uint8_t*)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xb);
             v1 = 0;
         }
-        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)*(uint16_t*)(data + 0xa) >> (uint8_t)0xc) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            state2 = Scaleform_Render_StateBag_GetState((data + 0x40), Scaleform::Render::State_ProjectionMatrix3D);
+        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xc) & (uint8_t)0x1) != (uint8_t)0x0)) {
+            state2 = Scaleform_Render_StateBag_GetState((reinterpret_cast<uint8_t*>(&data->States)), Scaleform::Render::State_ProjectionMatrix3D);
             v2 = state2;
             v3 = state2;
         } else {
-            v2 = (uint8_t*)(uint16_t)((uint16_t)*(uint16_t*)(data + 0xa) >> (uint8_t)0xc);
+            v2 = (uint8_t*)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xc);
             v3 = 0;
         }
         if (((uint64_t)v1 != (uint64_t)0)) {
-            *(uint64_t*)(self + 0x40) = (uint64_t)v1;
-            *(uint8_t*)(self + 0x90) = (uint8_t)0x1;
+            self->viewState = reinterpret_cast<const ViewMatrix3DState*>(v1);
+            self->bRecomputeViewProj = true;
             v4 = v1;
         } else {
             v4 = 0;
         }
         if (((uint64_t)v3 != (uint64_t)0)) {
-            *(uint64_t*)(self + 0x48) = (uint64_t)v3;
-            *(uint8_t*)(self + 0x90) = (uint8_t)0x1;
+            self->projState = reinterpret_cast<const ProjectionMatrix3DState*>(v3);
+            self->bRecomputeViewProj = true;
             v5 = v3;
         } else {
             v5 = 0;
         }
         v6 = data;
     } else {
-        v6 = 0;
+        v6 = nullptr;
     }
 }
+}   // namespace ns_Scaleform_Render_TransformArgs_SetViewProj
 
 // @f4 0x1423622b0  Scaleform/render/Render_TreeCacheNode.cpp:580
 namespace ns_Scaleform_Render_SnapRectToPixels {
@@ -3555,55 +3575,55 @@ __int64 printf_2(__int64, __int64, __int64, int);
 __int64 printf_2(__int64, __int64, int);
 __int64 printf_2(__int64, int, __int64, int);
 
-void Scaleform_Render_VerifyPattern(__int64 obj)
+void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
 {
-    __int64 ptr2;
+    layout::Render_TreeCacheNode* ptr2;
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
     __int64 value2;
-    __int64 ptr6;
-    __int64 ptr = *(__int64*)obj;
-    __int64 value = *(__int64*)(obj + 8);
+    layout::Render_TreeCacheNode* ptr6;
+    layout::Render_BundleEntry* ptr = obj->pFirst;
+    layout::Render_BundleEntry* value = obj->pLast;
     unsigned int index = 0;
     if (ptr != 0) {
         do {
-            ptr2 = *(__int64*)(ptr + 0x38);
-            ptr3 = ptr;
-            if (*(__int64*)(ptr2 + 0x18) == 0) {
-                ptr4 = printf_2((__int64)"Null pRoot in %p - %p node\n", ptr, ptr2);
+            ptr2 = ptr->pSourceNode;
+            ptr3 = reinterpret_cast<__int64>(ptr);
+            if (ptr2->pRoot == 0) {
+                ptr4 = printf_2((__int64)"Null pRoot in %p - %p node\n", reinterpret_cast<__int64>(ptr), reinterpret_cast<__int64>(ptr2));
             }
-            ptr5 = ptr + 8;
+            ptr5 = reinterpret_cast<__int64>(ptr) + 8;
             value2 = 0;
             if (*(__int64*)ptr5 != value2) {
                 do {
                     ptr4 = *(__int64*)(ptr3 + 0x38);
                     if (*(__int64*)(ptr4 + 0x18) == 0) {
-                        ptr4 = printf_2((__int64)"Null pRoot in %p - %p node - at chain loop %d\n", ptr, *(__int64*)(ptr + 0x38), (int)(unsigned int)value2);
+                        ptr4 = printf_2((__int64)"Null pRoot in %p - %p node - at chain loop %d\n", reinterpret_cast<__int64>(ptr), reinterpret_cast<__int64>(ptr->pSourceNode), (int)(unsigned int)value2);
                     }
                     ptr3 = *(__int64*)ptr5;
                     value2 = (unsigned int)value2 + 1;
                     ptr5 = ptr3 + 8;
                 } while (*(__int64*)(ptr3 + 8) != 0);
             }
-            if (ptr != *(__int64*)(obj + 8)) {
-                if (*(__int64*)ptr == 0) {
-                    printf_2((__int64)"Frame %d: Null NextPattern after %p, count = %d\n", (int)(unsigned int)BundlePatternFrameId, ptr, (int)index);
-                    ptr6 = *(__int64*)(ptr2 + 0x30);
-                    ptr4 = printf_2((__int64)"SourceNode = %p, parent = %p\n", ptr2, ptr6);
+            if (ptr != obj->pLast) {
+                if (ptr->pNextPattern == 0) {
+                    printf_2((__int64)"Frame %d: Null NextPattern after %p, count = %d\n", (int)(unsigned int)BundlePatternFrameId, reinterpret_cast<__int64>(ptr), (int)index);
+                    ptr6 = ptr2->pParent;
+                    ptr4 = printf_2((__int64)"SourceNode = %p, parent = %p\n", reinterpret_cast<__int64>(ptr2), reinterpret_cast<__int64>(ptr6));
                     if (ptr6 != 0) {
                         do {
-                            ptr4 = printf_2((__int64)"%p Depth = %d\n", ptr6, (int)(unsigned int)*(unsigned short*)(ptr6 + 0x48));
-                            ptr6 = *(__int64*)(ptr6 + 0x30);
+                            ptr4 = printf_2((__int64)"%p Depth = %d\n", reinterpret_cast<__int64>(ptr6), (int)(unsigned int)ptr6->Depth);
+                            ptr6 = ptr6->pParent;
                         } while (ptr6 != 0);
                     }
                 }
             }
             if (ptr == value) {
-                value = 0;
-                ptr = 0;
+                value = nullptr;
+                ptr = nullptr;
             } else {
-                ptr = *(__int64*)ptr;
+                ptr = ptr->pNextPattern;
             }
             ++index;
         } while (ptr != 0);

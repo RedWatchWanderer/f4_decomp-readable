@@ -13,6 +13,10 @@
 #include "enums/OBJECT_TYPE.h"
 #include "enums/TESObjectTREE_etTreeType.h"
 #include "types/BSTreeManager.h"
+#include "shared/BGSLocalizedString.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/TESObjectTREE.h"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -39,16 +43,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectTREE_lambda_3763db3e_operator_call(void **item);
+    bool TESObjectTREE_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESObjectTREE_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESObjectTREE_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -66,32 +70,32 @@ extern unsigned char TESObjectTREE_vftable_BGSModelMaterialSwap[];
 extern unsigned char TESObjectTREE_vftable_TESFullName[];
 extern unsigned char TESObjectTREE_vftable_TESProduceForm[];
 
-uint64_t TESObjectTREE_ctor(uint64_t self)
+layout::TESObjectTREE* TESObjectTREE_ctor(layout::TESObjectTREE* self)
 {
     TESBoundObject_ctor();
-    BGSModelMaterialSwap_ctor(self + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(self + 0xb0);
-    TESProduceForm_ctor(self + 0xb8);
+    BGSModelMaterialSwap_ctor(reinterpret_cast<uint64_t>(self) + 0x68);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xa8) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(reinterpret_cast<uint64_t>(&self->strFullName));
+    TESProduceForm_ctor(reinterpret_cast<uint64_t>(self) + 0xb8);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>(self + 0x108) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x28;
-    *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESFullName);
-    *reinterpret_cast<uint32_t*>(self + 0xd8) = 0x3f800000;
-    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESProduceForm);
-    *reinterpret_cast<uint32_t*>(self + 0xdc) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xe0) = 0x3cf5c28f;
-    *reinterpret_cast<uint32_t*>(self + 0xe4) = 0x3f19999a;
-    *reinterpret_cast<uint32_t*>(self + 0xe8) = 0x3e4ccccd;
-    *reinterpret_cast<uint32_t*>(self + 0xec) = 0x3ecccccd;
-    *reinterpret_cast<uint32_t*>(self + 0xf0) = 0x3d99999a;
-    *reinterpret_cast<uint32_t*>(self + 0xf4) = 0x3ccccccd;
-    *reinterpret_cast<uint32_t*>(self + 0xf8) = 0x3d0f5c29;
-    *reinterpret_cast<uint32_t*>(self + 0xfc) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x100) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x104) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x110) = 2;
+    self->pBaseData = nullptr;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x68) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_BGSModelMaterialSwap);
+    self->cFormType = 0x28;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xa8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESFullName);
+    self->Data.fTrunkFlexibility = 1.0f;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESProduceForm);
+    self->Data.fBranchFlexibility = 1.0f;
+    self->Data.fTrunkAmplitude = 0.03f;
+    self->Data.fFrontAmplitude = 0.6f;
+    self->Data.fBackAmplitude = 0.2f;
+    self->Data.fSideAmplitude = 0.4f;
+    self->Data.fFrontFrequency = 0.075f;
+    self->Data.fBackFrequency = 0.025f;
+    self->Data.fSideFrequency = 0.035f;
+    self->Data.fLeafFlexibility = 1.0f;
+    self->Data.fLeafAmplitude = 1.0f;
+    self->Data.fLeafFrequency = 1.0f;
+    self->eType = 2;
     return self;
 }
 }   // namespace ns_TESObjectTREE_ctor
@@ -1178,10 +1182,10 @@ unsigned int TreeFormFactory::ConcreteObjectFormFactory_TESObjectTREE_40_10_3_Ge
 }
 
 // @f4 0x140347f40  shared/tesforms/objects/TESObjectTREE.h:49
-float TESObjectTREE_QBranchFlexibility(const void* record)
+float TESObjectTREE_QBranchFlexibility(const layout::TESObjectTREE* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0xdc);
+    const layout::TESObjectTREE* data = record;
+    return data->Data.fBranchFlexibility;
 }
 
 // @f4 0x140347f50  shared/tesforms/objects/TESObjectTREE.h:47

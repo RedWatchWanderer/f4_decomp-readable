@@ -1361,6 +1361,8 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
 
 // @f4 0x1405655a0  shared/tesforms/character/BGSEquipSlot.h:78
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6 {
+struct lambda_ca0843d6 { unsigned int* uicount; };   // the members used here
+
 enum ForEachResult
 {
     kStop = 0,
@@ -1385,7 +1387,7 @@ struct BGSEquipSlot
     SlotArray ParentSlotA;
     uint32_t uiFlags;
     ActorValueInfo* pConditionActorValue;
-    ForEachResult ForEachBaseSlot(void const* apFunctor) const;
+    ForEachResult ForEachBaseSlot(const lambda_ca0843d6* apFunctor) const;
 };
 
 struct Functor
@@ -1395,7 +1397,7 @@ struct Functor
 
 ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(BGSEquipSlot* apSlot, Functor* apFunctor, void const* apOuter);
 
-ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
+ForEachResult BGSEquipSlot::ForEachBaseSlot(const lambda_ca0843d6* arFunctor) const
 {
     Functor kFunctor = {};
     if (ParentSlotA.uiSize != 0)
@@ -1418,7 +1420,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
         }
         return eResult;
     }
-    uint32_t* pIndex = *(uint32_t**)arFunctor;
+    uint32_t* pIndex = reinterpret_cast<uint32_t*>(arFunctor->uicount);
     ++*pIndex;
     return kContinue;
 }

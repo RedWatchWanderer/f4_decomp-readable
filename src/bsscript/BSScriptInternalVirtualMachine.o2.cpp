@@ -23,6 +23,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/RefObject.h"
 #include "types/BSScript_Internal_IFuncCallQuery.h"
+#include "layout/BSTBTreePolicy_Object.h"
 
 // @f4 0x142766f90  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode {
@@ -383,17 +384,18 @@ void BSTBTreePolicy_MoveToNode_BSScript(uint64_t* destination, uint32_t destinat
 
 // @f4 0x142767ab0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSScript {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSScript(void* pool)
+void* BSTBTreePolicy_NewNode_BSScript(layout::BSTBTreePolicy_Object* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
@@ -1242,41 +1244,51 @@ int BSTSmallSharedArray_BSScript_Internal_AttachedScript_QSize(Owner* self) { re
 
 // @f4 0x142768560  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_Stack {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_Stack
 
 // @f4 0x142768570  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_uint {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_uint
 
 // @f4 0x142768580  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSScript_ObjectTypeInfo {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSScript_ObjectTypeInfo
 
 // @f4 0x142768590  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSScript_StructTypeInfo {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSScript_StructTypeInfo
 
 // @f4 0x1427685a0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_TargetList {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_TargetList
 

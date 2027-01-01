@@ -67,16 +67,25 @@
 #include "types/CombatMagicEffectData.h"
 #include "enums/BSContainer.h"
 #include "types/CombatInventoryItemMagic.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatInventoryItem.h"
+#include "layout/CombatInventoryItemSlot.h"
+#include "layout/CombatInventoryItemSlot_Slots.h"
 
 // @f4 0x14104d810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventoryItem_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventoryItem_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatInventoryItem_lambda_3917b636_operator_call
@@ -342,24 +351,24 @@ public:
     virtual uint64_t GetEquipType(uint32_t) = 0;
 };
 
-uint32_t CombatInventoryItem_Initialize(uint64_t self, uint64_t arSlot)
+uint32_t CombatInventoryItem_Initialize(layout::CombatInventoryItem* self, CombatInventoryItemSlot* arSlot)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arSlot);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arSlot + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value3;
+    const BGSEquipSlot* value1 = arSlot->pEquipSlot;
+    self->Slot.pEquipSlot = value1;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arSlot) + 0x8);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x30) = value3;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(self)->GetCategory();
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xfffffff0u);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | static_cast<uint32_t>(callResult1));
+    self->Flags.Flags = (self->Flags.Flags & 0xfffffff0u);
+    self->Flags.Flags = (self->Flags.Flags | static_cast<uint32_t>(callResult1));
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2e*>(self)->GetType();
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xffffff0fu);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult2) << 4));
+    self->Flags.Flags = (self->Flags.Flags & 0xffffff0fu);
+    self->Flags.Flags = (self->Flags.Flags | (static_cast<uint32_t>(callResult2) << 4));
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_49*>(self)->GetEquipType(0);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xfffff0ffu);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult3) << 8));
+    self->Flags.Flags = (self->Flags.Flags & 0xfffff0ffu);
+    self->Flags.Flags = (self->Flags.Flags | (static_cast<uint32_t>(callResult3) << 8));
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_67*>(self)->GetEquipType(1);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xffff0fffu);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult4) << 12));
+    self->Flags.Flags = (self->Flags.Flags & 0xffff0fffu);
+    self->Flags.Flags = (self->Flags.Flags | (static_cast<uint32_t>(callResult4) << 12));
     return (static_cast<uint32_t>(callResult4) << 12);
 }
 
@@ -4502,9 +4511,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatInventoryItem_lambda_22098a7e_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatInventoryItem_lambda_22098a7e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4518,10 +4527,10 @@ namespace ns_CombatInventoryItem_lambda_84462304_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventoryItem_lambda_84462304_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventoryItem_lambda_84462304_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatInventoryItem_lambda_84462304_operator_call
@@ -4531,10 +4540,10 @@ namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventoryItem_lambda_3a27307f_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventoryItem_lambda_3a27307f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call
@@ -5869,16 +5878,17 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char CombatInventoryItem_vftable[];
 
-uint64_t CombatInventoryItem_ctor_2(uint64_t self)
+layout::CombatInventoryItem* CombatInventoryItem_ctor_2(layout::CombatInventoryItem* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(CombatInventoryItem_vftable);
-    BGSObjectInstance_ctor_TESForm((self + 16), 0, 0);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(&self->Item)) - 0x10) = reinterpret_cast<uintptr_t>(CombatInventoryItem_vftable);
+    BGSObjectInstance_ctor_TESForm((reinterpret_cast<uint64_t>(&self->Item)), 0, 0);
+    self->Flags.Flags = 0;
+    self->Slot.pEquipSlot = nullptr;
+    self->Slot.Slot.usUsedSlots = 0;
+    self->Slot.Slot.usRequiredSlots = 0;
     return self;
 }
 }   // namespace ns_CombatInventoryItem_ctor_2

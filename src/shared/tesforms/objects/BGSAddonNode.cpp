@@ -29,6 +29,7 @@
 #include "BSSoundHandle.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x1402e11d0  shared/tesforms/objects/BGSAddonNode.cpp:37
 namespace ns_BGSAddonNode_ctor {
@@ -2251,6 +2252,8 @@ ConcreteFormFactory<BGSAddonNode, 97>* ConcreteObjectFormFactory_BGSAddonNode_97
 // @f4 0x1402e3ae0
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_AddonLoopingSoundEntry_scalar_deleting_dtor {
+struct AddonLoopingSoundEntry { char pad00[0x8]; layout::NiPointer_NiAVObject spRoot; };   // the members used here
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -2266,9 +2269,9 @@ public:
 };
 #endif
 
-uint8_t* AddonLoopingSoundEntry_scalar_deleting_dtor(uint8_t* object, unsigned int flags)
+void* AddonLoopingSoundEntry_scalar_deleting_dtor(AddonLoopingSoundEntry* object, unsigned int flags)
 {
-    NiRefObject* referenced = *reinterpret_cast<NiRefObject**>(object + 0x8);
+    NiRefObject* referenced = reinterpret_cast<NiRefObject*>(object->spRoot.m_pObject);
     if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
         referenced->DeleteThis();
     }

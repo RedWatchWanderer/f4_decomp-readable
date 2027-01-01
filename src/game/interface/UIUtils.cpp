@@ -45,6 +45,17 @@
 #include "MagicTarget.h"
 #include "enums/BSContainer.h"
 #include "types/BGSKeyword.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSInventoryItem.h"
+#include "types/MagicItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSFixedStringCS.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
 
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
@@ -313,13 +324,15 @@ void UIUtils_PlayMenuSound_PreESM(const char* apcSoundNameA, uint32_t aAttenuati
 
 // @f4 0x1412be590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIUtils_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool UIUtils_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_UIUtils_lambda_3917b636_operator_call
@@ -1602,46 +1615,50 @@ bool PlayerHasWeapons(void* apWorkbenchRef)
 }   // namespace ns_PlayerHasWeapons
 
 // @f4 0x1412c2240  game/interface/UIUtils.cpp:246
+namespace ns_UIUtils_lambda_d5ef2ffd_operator_call {
+struct lambda_d5ef2ffd { bool* bhasWeap; TESObjectREFR** apWorkbenchRef; };   // the members used here
+
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t, bool);
-uint64_t HasNullMods(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t HasNullMods(uint64_t, uint64_t, BGSInventoryItem*, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-bool UIUtils_lambda_d5ef2ffd_operator_call(uint64_t self, uint64_t arItem)
+bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
     bool result;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arItem);
-    const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value101 + 0x1a);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self);
+    TESBoundObject* value101 = arItem->pObject;
+    const uint8_t value191 = value101->cFormType;
+    const uint64_t value231 = reinterpret_cast<uint64_t>(self->bhasWeap);
     *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value331 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
     if (!(value361 == 0)) {
-        const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arItem);
-        const uint64_t callResult491 = TESForm_GetFormComponent_2(value411, 0x41505041, value191 == 0x2b);
+        TESBoundObject* value411 = arItem->pObject;
+        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
         if (!(callResult491 == 0)) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
                 const uint64_t value691 = pPlayer_2;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult851 = HasNullMods(value791, value691, arItem, callResult491);
-                const uint64_t value901 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value901 = reinterpret_cast<uint64_t>(self->bhasWeap);
                 *reinterpret_cast<uint8_t*>(value901) = static_cast<uint8_t>(callResult851);
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
                 *reinterpret_cast<uint8_t*>(value971) = 0;
             }
         } else {
-            const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
+            const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
             *reinterpret_cast<uint8_t*>(value971) = 0;
         }
     }
-    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1031 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
     result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
+}   // namespace ns_UIUtils_lambda_d5ef2ffd_operator_call
 
 // @f4 0x1412c22d0  game/interface/UIUtils.cpp:268
 namespace ns_ReferenceHasArmor {
@@ -2340,9 +2357,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool UIUtils_lambda_6a784c46_operator_call(HandleOwner* owner, void** aHandle)
+bool UIUtils_lambda_6a784c46_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2356,10 +2373,10 @@ namespace ns_UIUtils_lambda_5574676c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, void** aHandle)
+bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UIUtils_lambda_5574676c_operator_call
@@ -2368,10 +2385,10 @@ bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, void** aHandle
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -2380,10 +2397,10 @@ namespace ns_UIUtils_lambda_10caed8b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_10caed8b_operator_call(unsigned int* apValue, void** aHandle)
+bool UIUtils_lambda_10caed8b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UIUtils_lambda_10caed8b_operator_call
@@ -2393,10 +2410,10 @@ namespace ns_UIUtils_lambda_d7c043bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_d7c043bc_operator_call(unsigned int* apValue, void** aHandle)
+bool UIUtils_lambda_d7c043bc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UIUtils_lambda_d7c043bc_operator_call
@@ -3310,16 +3327,16 @@ struct HashTable {
     HashNode* endSentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils(HashTable* table, HashNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint8_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils(HashTable* table, HashNode* apTable, uint32_t auiHashValue, const layout::BSFixedStringCS* aKey, uint8_t* aValue)
 {
     HashNode* found = 0;
     if (apTable) {
         uint32_t index = auiHashValue & (table->bucketCount - 1);
         HashNode* node = apTable + index;
         if (node && node->next) {
-            uint64_t wanted = *aKey;
+            layout::BSStringPool_Entry* wanted = aKey->pData;
             do {
-                if (node->key == wanted) { found = node; break; }
+                if (node->key == reinterpret_cast<uint64_t>(wanted)) { found = node; break; }
                 node = node->next;
             } while (node && node != table->endSentinel);
         }
@@ -3786,6 +3803,8 @@ void RobotSelectionCallback_dtor(void** apThis)
 
 // @f4 0x1412c47d0  game/interface/UIUtils.cpp:1121
 namespace ns_UpdateHPGainFunctor_operator_call {
+struct UpdateHPGainFunctor { float fHPGain; };   // the members used here
+
 // src: PC_PDB_2019 0x1412c47d0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pPlayer_2;
@@ -3799,7 +3818,7 @@ struct Acc50_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* arspEffect)
+int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
     uint64_t v0;
     uint64_t v1;
@@ -3808,11 +3827,11 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* arspEffect)
     uint64_t t2;
     uint64_t t3;
     bool checkConditions;
-    uint64_t t5;
-    uint64_t t6;
+    ActiveEffect* t5;
+    MagicItem* t6;
     float t7;
     float effectHPGain;
-        v0 = (*(uint64_t*)(arspEffect) != (uint64_t)0) ? ((const Acc50_uint64_t*)(*(uint64_t*)(arspEffect)))->Get() : (uint64_t)0;
+        v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc50_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
             t0 = pPlayer_2;
@@ -3822,11 +3841,11 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* arspEffect)
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
                 if (((uint8_t)checkConditions != (uint8_t)0x0)) {
-                    t5 = *(uint64_t*)(arspEffect);
-                    t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x48);
-                    t7 = *(float*)((uint8_t*)(uint8_t*)t5 + 0x78);
+                    t5 = arspEffect->pPtr;
+                    t6 = t5->pSpell;
+                    t7 = t5->fElapsedSeconds;
                     effectHPGain = UIUtils_GetEffectHPGain((uint8_t*)t6, (uint8_t*)v0, t7);
-                    *(float*)(self) = (effectHPGain + *(float*)(self));
+                    self->fHPGain = (effectHPGain + self->fHPGain);
                 }
             }
         }

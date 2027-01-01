@@ -13,6 +13,13 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "enums/EffectArchetypes.h"
+#include "TESForm.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140c5f790  bsmain/BSModelDB.h:365
 namespace ns_ImmunityEffect_lambda_3763db3e_ctor {
@@ -42,16 +49,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ImmunityEffect_lambda_3763db3e_operator_call(void **item);
+    bool ImmunityEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -59,23 +66,27 @@ bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **arEntry)
 
 // @f4 0x140c5f7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* ImmunityEffect_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_ctor
 
 // @f4 0x140c5f800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImmunityEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ImmunityEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_operator_call
@@ -125,14 +136,14 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void*
 struct LocalVisitor {
     uint32_t id;
 
-    bool ImmunityEffect_lambda_6063a572_operator_call(void* const* object);
+    bool ImmunityEffect_lambda_6063a572_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* object);
 };
 
-bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(void* const* aHandle)
+bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -143,10 +154,10 @@ namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** aHandle)
+bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call
@@ -155,10 +166,10 @@ bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImmunityEffect_lambda_a18914ab_operator_call(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_a18914ab_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -268,7 +279,7 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 // @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
 void ValueModifierEffect_ctor();
-char* ActiveEffect_QEffectSetting(char*);
+layout::EffectSetting* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -276,12 +287,12 @@ char* ImmunityEffect_ctor(char* self)
 {
     ValueModifierEffect_ctor();
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
-    char* result2 = ActiveEffect_QEffectSetting(self);
-    char* value3 = *reinterpret_cast<char**>((result2 + 0x78));
+    layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
+    TESForm* value3 = result2->data.pAssociatedForm;
     if (value3 != 0) {
-        uint8_t value4 = *((value3 + 0x1A));
+        uint8_t value4 = value3->cFormType;
         if (value4 == 0xC) {
-            char* value5 = *reinterpret_cast<char**>((value3 + 0x20));
+            char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(value3) + 0x20));
             *reinterpret_cast<char**>((self + 0x98)) = value5;
         }
     }

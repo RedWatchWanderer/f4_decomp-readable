@@ -1,0 +1,14 @@
+// CombatPathingGoalPolicyLocation: the members that the source uses, at their places (src: PDB 1.10.155). Everything else is padding.
+#pragma once
+#include "f4_common.h"
+#include "layout/BSFastNavmeshTriLocation.h"
+
+class CombatNavmeshSearch;
+
+namespace layout {
+struct CombatPathingGoalPolicyLocation
+{
+    ::CombatNavmeshSearch* pSearch;   // 0x00
+    BSFastNavmeshTriLocation Goal;   // 0x08
+};   // 0x28
+}

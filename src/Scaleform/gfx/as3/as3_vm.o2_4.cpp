@@ -18,6 +18,9 @@
 #include "types/Scaleform_GFx_CharacterDef.h"
 #include "types/Scaleform_GFx_DisplayObjectBase.h"
 #include "types/Scaleform_Render_ImageBase.h"
+#include "layout/Abc_Multiname.h"
+#include "layout/DisplayObjectBase.h"
+#include "layout/Ptr_TreeNode.h"
 
 // @f4 0x1420a6ed0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
@@ -4074,9 +4077,9 @@ uint64_t Scaleform_GFx_AS3_Value_GetNamespace(Scaleform_ArrayDataBase_GetCapacit
 // @f4 0x1420a8ed0  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:276
 // Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceInd: reads a 32-bit value at the object's first field and
 // returns it.
-int Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceInd(int* self)
+int Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceInd(layout::Abc_Multiname* self)
 {
-    return *self;
+    return self->Ind;
 }
 
 // @f4 0x1420a8ee0  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:478
@@ -4146,9 +4149,9 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_GFx_AS3_Multiname_GetN
 // @f4 0x1420a8f00  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:283
 // Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInd: reads a 32-bit value at the object's first field and
 // returns it.
-int Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInd(int* self)
+int Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInd(layout::Abc_Multiname* self)
 {
-    return *self;
+    return self->Ind;
 }
 
 // @f4 0x1420a8f10  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:555
@@ -12169,12 +12172,12 @@ struct PoolEntry {
     unsigned short flags;
 };
 
-bool Scaleform_GFx_DisplayObjectBase_Has3D(char* self)
+bool Scaleform_GFx_DisplayObjectBase_Has3D(layout::DisplayObjectBase* self)
 {
-    char* p = *(char**)(self + 0x48);
+    layout::Render_TreeNode* p = self->pRenNode.pObject;
     if (p) {
         char* page = (char*)((unsigned long long)p & 0xfffffffffffff000ULL);
-        long long idx = (p - page - 0x38) / 0x38;
+        long long idx = (reinterpret_cast<char*>(p) - page - 0x38) / 0x38;
         char* table = *(char**)(page + 0x20);
         PoolEntry** slots = (PoolEntry**)(table + 0x28);
         PoolEntry* e = slots[(unsigned)idx];
@@ -13856,12 +13859,12 @@ struct PoolEntry {
     unsigned short flags;
 };
 
-bool Scaleform_GFx_DisplayObjectBase_Is3D(char* self)
+bool Scaleform_GFx_DisplayObjectBase_Is3D(layout::DisplayObjectBase* self)
 {
-    char* p = *(char**)(self + 0x48);
+    layout::Render_TreeNode* p = self->pRenNode.pObject;
     if (p) {
         char* page = (char*)((unsigned long long)p & 0xfffffffffffff000ULL);
-        long long idx = (p - page - 0x38) / 0x38;
+        long long idx = (reinterpret_cast<char*>(p) - page - 0x38) / 0x38;
         char* table = *(char**)(page + 0x20);
         PoolEntry** slots = (PoolEntry**)(table + 0x28);
         PoolEntry* e = slots[(unsigned)idx];

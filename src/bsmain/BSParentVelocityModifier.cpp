@@ -461,9 +461,9 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 // @f4 0x141cfc610  bsmain/BSParentVelocityModifier.h:60
 // movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
 
-void BSParentVelocityModifier_SetPercentage(void* self, float afDamping)
+void BSParentVelocityModifier_SetPercentage(BSParentVelocityModifier* self, float afDamping)
 {
-    ((fields::BSParentVelocityModifier *)self)->fDamping = afDamping;
+    self->fDamping = afDamping;
 }
 
 // @f4 0x142af58a0  bsmain/BSParentVelocityModifier.cpp:24

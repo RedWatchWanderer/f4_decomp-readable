@@ -23,6 +23,11 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/LANDING_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSListForm.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/EquippedItem.h"
 
 // @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -3794,21 +3799,23 @@ bool Cmd_IsPlayerListening_Eval(ConditionCheckParams& params, void* param1, void
 
 // @f4 0x1404daf60  shared/tesforms/gameplay/TESConditionFunctions.cpp:7301
 namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call {
+struct lambda_b0a38f99 { unsigned int* uislot; float* afReturnValue; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
-uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int64_t *arItem)
+uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(lambda_b0a38f99* self,BGSInventoryItem* arItem)
 {
   char value1;
   int64_t *value2;
 
-  if (*(char *)(*arItem + 0x1a) == '\x1d') {
-    value2 = (int64_t *)(*arItem + 0x1e0);
-    value1 = (char)(((Callback2R)(*(uint64_t *)(*value2 + 0x38)))((uint64_t)(value2), (uint64_t)(*(uint32_t *)*self)));
+  if (static_cast<char>(arItem->pObject->cFormType) == '\x1d') {
+    value2 = (int64_t *)(reinterpret_cast<int64_t>(arItem->pObject) + 0x1e0);
+    value1 = (char)(((Callback2R)(*(uint64_t *)(*value2 + 0x38)))((uint64_t)(value2), (uint64_t)(*(uint32_t *)self->uislot)));
     if (value1 != '\0') {
-      *(uint32_t *)self[1] = 0x3f800000;
+      *(uint32_t *)self->afReturnValue = 0x3f800000;
     }
   }
-  if (1.0f == *(float *)self[1]) {
+  if (1.0f == *(float *)self->afReturnValue) {
     return BSContainer::Stop;
   }
   return BSContainer::Continue;
@@ -3900,24 +3907,28 @@ int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 
 // @f4 0x1404dbb50  game/ai/AIProcess.h:1441
 namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call {
+struct lambda_4e813d3c { float* afReturnValue; BGSListForm** pformlist; };   // the members used here
+struct lambda_b1f4adc9 { const lambda_4e813d3c* arFunctor; };   // the members used here
+struct lambda_b85d3c7a { unsigned char* aeFormType; const lambda_b1f4adc9* arFunctor; };   // the members used here
+
 // src: PC_PDB_2019 0x1404dbb50 (declaration types; members are read and written at byte offsets)
 
 int32_t BGSListForm_GetItemIndex(uint8_t*, uint8_t*);
 
-uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint8_t* arEquippedItem)
+uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(lambda_b85d3c7a* self, layout::EquippedItem* arEquippedItem)
 {
     float v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t2;
+    TESForm* t0;
+    const lambda_b1f4adc9* t1;
+    const lambda_4e813d3c* t2;
     uint64_t t3;
     uint64_t t4;
     int32_t itemIndex;
-    t0 = *(uint64_t*)(arEquippedItem);
-    if ((*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0x1a) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)))) {
-        t1 = *(uint64_t*)(self + 0x8);
-        t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
-        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8);
+    t0 = arEquippedItem->Item.pObject;
+    if ((t0->cFormType == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)self->aeFormType))) {
+        t1 = self->arFunctor;
+        t2 = t1->arFunctor;
+        t3 = reinterpret_cast<uint64_t>(t2->pformlist);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         itemIndex = BGSListForm_GetItemIndex((uint8_t*)t4, (uint8_t*)t0);
         if (((int32_t)itemIndex >= 0)) {
@@ -3925,7 +3936,7 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint
         } else {
             v0 = 0.0f;
         }
-        *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2)) = v0;
+        *(float*)((uint8_t*)(uint8_t*)t2->afReturnValue) = v0;
         return (uint32_t)(v0 <= 0.0f);
     } else {
         return BSContainer::Continue;

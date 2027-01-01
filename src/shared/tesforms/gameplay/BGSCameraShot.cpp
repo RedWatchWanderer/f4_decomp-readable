@@ -23,6 +23,9 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "shared/TESCondition.h"
+#include "layout/BGSCameraShot.h"
+#include "layout/BGSCameraShot_CAMERA_SHOT_DATA.h"
 
 // @f4 0x1404a2b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -135,26 +138,31 @@ extern unsigned char BGSCameraShot_vftable_TESForm[];
 extern unsigned char BGSCameraShot_vftable_TESModel[];
 extern unsigned char BGSCameraShot_vftable_TESImageSpaceModifiableForm[];
 
-uint64_t BGSCameraShot_ctor(uint64_t self)
+layout::BGSCameraShot* BGSCameraShot_ctor(layout::BGSCameraShot* self)
 {
     TESForm_ctor();
-    TESModel_ctor(self + 0x20);
-    TESImageSpaceModifiableForm_ctor(self + 0x50);
+    TESModel_ctor(reinterpret_cast<uint64_t>(self) + 0x20);
+    TESImageSpaceModifiableForm_ctor(reinterpret_cast<uint64_t>(self) + 0x50);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
-    TESCondition_ctor(self + 0xa0);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x63;
-    *reinterpret_cast<uint32_t*>(self + 0x60) = 2;
-    *reinterpret_cast<uint64_t*>(self + 0x70) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x7c) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x84) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x8c) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x94) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x9c) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x64) = 2;
-    *reinterpret_cast<uint32_t*>(self + 0x78) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x6c) = 3;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
+    TESCondition_ctor(reinterpret_cast<uint64_t>(&self->Conditions));
+    self->cFormType = 0x63;
+    self->Data.eCameraAction = 2;
+    self->Data.fPlayerTimeMult = 0.0f;
+    self->Data.fTargetTimeMult = 0.0f;
+    self->Data.fMaxTime = 0.0f;
+    self->Data.fMinTime = 0.0f;
+    self->Data.fTargetPercentBetweenActors = 0.0f;
+    self->Data.fNearTargetDistance = 0.0f;
+    self->Data.fLocationSpring = 0.0f;
+    self->Data.fTargetSpring = 0.0f;
+    self->Data.fRotationOffsetX = 0.0f;
+    self->Data.fRotationOffsetY = 0.0f;
+    self->Data.fRotationOffsetZ = 0.0f;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x64) = 2;
+    self->Data.fGlobalTimeMult = 1.0f;
+    self->Data.iFlags = 3;
     return self;
 }
 }   // namespace ns_BGSCameraShot_ctor
@@ -529,14 +537,14 @@ uint64_t BSFixedString_QLength(uint64_t);
 
 extern uint64_t BGSCameraShot_rContext;
 
-bool BGSCameraShot_IsInitialized(uint64_t self)
+bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
 {
     bool result;
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    const uint32_t value41 = self->Data.eCameraAction;
     if (!(value41 != 3)) {
         result = static_cast<bool>(0);
     } else {
-        const uint64_t callResult211 = BSFixedString_QLength((self + 0x28));
+        const uint64_t callResult211 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&self->cModel)));
         if (!(static_cast<uint32_t>(callResult211) != 0)) {
             result = static_cast<bool>(1);
         } else {
@@ -1940,9 +1948,9 @@ unsigned char BGSCameraShot::GetStartAtTimeZero() const
 }
 
 // @f4 0x1404a62f0  shared/tesforms/gameplay/BGSCameraShot.h:203
-float BGSCameraShot_GetTargetPercentBetweenActors(const void* self)
+float BGSCameraShot_GetTargetPercentBetweenActors(const layout::BGSCameraShot* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x84);
+    return self->Data.fTargetPercentBetweenActors;
 }
 
 // @f4 0x1404a6300  bsmain/bsspring.h:50

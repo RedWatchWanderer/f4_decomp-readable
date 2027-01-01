@@ -560,17 +560,19 @@ void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* arVariable
 
 // @f4 0x141722190  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor {
+struct BSTArray_hkbVariableValue { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(void);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(BSTArray_hkbVariableValue* self)
 {
-  if (*self != 0) {
+  if (self->pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate();
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -578,20 +580,22 @@ void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x1417221d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor {
+struct BSTArray_AnimVariableCacheInfo { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(BSTArray_AnimVariableCacheInfo* self)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 0x10;
@@ -599,9 +603,9 @@ void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -812,18 +816,20 @@ void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* a
 
 // @f4 0x141722370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear {
+struct BSTArray_AnimVariableCacheInfo { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear(BSTArray_AnimVariableCacheInfo* self,char abFreeMemory)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 0x10;
@@ -833,7 +839,7 @@ void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear(int64_t *self,ch
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }

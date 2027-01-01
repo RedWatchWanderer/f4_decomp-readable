@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <math.h>
 #include <string.h>
+#include "layout/Render_ArrayPaged_StrokeVertex.h"
 
 // @f4 0x1423855f0  Scaleform/kernel/sf_alg.h:564
 namespace ns_Scaleform_Alg_LowerBound_ArrayUnsafe {
@@ -418,9 +419,9 @@ struct Entry12
 	int iC;
 };
 
-Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2(char* apThis, unsigned __int64 auiIndex)
+Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2(layout::Render_ArrayPaged_StrokeVertex* apThis, unsigned __int64 auiIndex)
 {
-	return &(*reinterpret_cast<Entry12***>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
+	return &reinterpret_cast<Entry12**>(apThis->Pages)[auiIndex >> 4][auiIndex & 0xf];
 }
 
 // @f4 0x142385e20  Scaleform/render/render_containers.h:230
@@ -2833,21 +2834,21 @@ void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* se
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSizeC0(layout::Render_ArrayPaged_StrokeVertex* fields, size_t index) {
+    if (index >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<layout::Render_StrokeVertex**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<layout::Render_StrokeVertex**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0xc0);
+    reinterpret_cast<void**>(fields->Pages)[index] = entry;
+    ++fields->NumPages;
 }
 
 // @f4 0x142388730  Scaleform/render/render_containers.h:250

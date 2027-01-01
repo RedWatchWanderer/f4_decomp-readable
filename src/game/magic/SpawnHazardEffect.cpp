@@ -27,16 +27,23 @@
 #include "types/EffectItem.h"
 #include "types/ActiveEffect.h"
 #include "enums/EffectArchetypes.h"
+#include "types/ActorCause.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_ActorCause.h"
 
 // @f4 0x140d57540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpawnHazardEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool SpawnHazardEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call
@@ -73,10 +80,10 @@ namespace ns_SpawnHazardEffect_lambda_fbdc0466_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpawnHazardEffect_lambda_fbdc0466_operator_call(unsigned int* apValue, void** aHandle)
+bool SpawnHazardEffect_lambda_fbdc0466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_SpawnHazardEffect_lambda_fbdc0466_operator_call
@@ -86,10 +93,10 @@ namespace ns_SpawnHazardEffect_lambda_2a064219_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpawnHazardEffect_lambda_2a064219_operator_call(unsigned int* apValue, void** aHandle)
+bool SpawnHazardEffect_lambda_2a064219_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_SpawnHazardEffect_lambda_2a064219_operator_call
@@ -98,10 +105,10 @@ bool SpawnHazardEffect_lambda_2a064219_operator_call(unsigned int* apValue, void
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SpawnHazardEffect_lambda_5dd25053_operator_call(unsigned int* apValue, void** appObject)
+bool SpawnHazardEffect_lambda_5dd25053_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -303,25 +310,29 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 }   // namespace ns_SpawnHazardEffect_ctor
 
 // @f4 0x140d57a50  game/magic/SpawnHazardEffect.cpp:72
-void ActorCause_DecRefCount(char*);
+namespace ns_SpawnHazardEffect_dtor {
+struct SpawnHazardEffect { char pad00[0x98]; layout::NiPointer_ActorCause spActorCause; };   // the members used here
+
+void ActorCause_DecRefCount(ActorCause*);
 void ActiveEffect_dtor(char*);
 extern char SpawnHazardEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SpawnHazardEffect_dtor(char* self)
+void SpawnHazardEffect_dtor(SpawnHazardEffect* self)
 {
     *reinterpret_cast<char**>(self) = SpawnHazardEffect_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x98));
+    ActorCause* value1 = self->spActorCause.m_pObject;
     if (value1 != 0) {
-        *reinterpret_cast<char**>((self + 0x98)) = 0;
+        self->spActorCause.m_pObject = 0;
         ActorCause_DecRefCount(value1);
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0x98));
+    ActorCause* value4 = self->spActorCause.m_pObject;
     if (value4 != 0) {
         ActorCause_DecRefCount(value4);
     }
-    ActiveEffect_dtor(self);
+    ActiveEffect_dtor(reinterpret_cast<char*>(self));
 }
+}   // namespace ns_SpawnHazardEffect_dtor
 
 // @f4 0x140d57aa0
 namespace ns_SpawnHazardEffect_scalar_deleting_dtor {

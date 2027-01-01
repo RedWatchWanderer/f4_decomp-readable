@@ -446,17 +446,19 @@ extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls
 
 // @f4 0x1412e9340  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:97
 namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call {
+struct lambda_b9860220 { unsigned __int64* objectID; const char** aEventType; };   // the members used here
+
 int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(uint8_t *, char *, uint64_t, uint64_t, ...);
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
-void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(uint64_t *self,uint8_t *arsError)
+void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(lambda_b9860220* self,uint8_t *arsError)
 {
     char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } serrorBuffer;
 
     serrorBuffer.f1 = (char *)0x0;
     serrorBuffer.f2 = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)*self,*(uint64_t *)self[1]);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)self->objectID,*(uint64_t *)self->aEventType);
     v1 = "";
     if (serrorBuffer.f1 != (char *)0x0) {
         v1 = serrorBuffer.f1;
@@ -1359,6 +1361,8 @@ uint32_t BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountArray::Ad
 
 // @f4 0x1412e9f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSScript_Object {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -1367,17 +1371,17 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSScript_Object_dtor(uint64_t);
 extern uint64_t BSScript_Object_DecRef(uint64_t);
 
-void BSTArray_Clear_BSScript_Object(int64_t *self,char abFreeMemory)
+void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
   uint64_t value3;
   int64_t *value4;
 
-  value4 = (int64_t *)*self;
+  value4 = (int64_t *)self->pBuffer;
   if (value4 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *value4;
         if ((value1 != 0) && (value2 = (int)BSScript_Object_DecRef((uint64_t)(value1)), value2 == 0)) {
@@ -1394,7 +1398,7 @@ void BSTArray_Clear_BSScript_Object(int64_t *self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -1558,16 +1562,18 @@ void BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 
 // @f4 0x1412ea230  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSScript_Object {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_BSScript_Object(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_BSScript_Object(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_RemoveFast_BSScript_Object(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_BSScript_Object(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x8);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSScript_Object

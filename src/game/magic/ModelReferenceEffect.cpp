@@ -48,16 +48,21 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 #include "types/RefAttachTechniqueInput.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c747f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ModelReferenceEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call
@@ -982,8 +987,8 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 
 // @f4 0x140c75ad0  game/magic/ModelReferenceEffect.cpp:688
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAtD0By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[52]) & 0x1;
+uint32_t MaskDwordAtD0By1(const ModelReferenceEffect* fields) {
+    return static_cast<uint32_t>(fields->uiFlags) & 0x1;
 }
 
 // @f4 0x140c75ae0  game/magic/ModelReferenceEffect.cpp:134
@@ -1878,25 +1883,25 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
 
 // @f4 0x140c76600  game/magic/ModelReferenceEffect.cpp:720
 uint8_t ModelReferenceEffect_AttachHitEffectArt();
-void ModelReferenceEffect_RestoreLoadedAnimationData(char*);
+void ModelReferenceEffect_RestoreLoadedAnimationData(ModelReferenceEffect*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ModelReferenceEffect_FinishArtReady(char* self)
+void ModelReferenceEffect_FinishArtReady(ModelReferenceEffect* self)
 {
     uint8_t result1 = ModelReferenceEffect_AttachHitEffectArt();
     if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x1;
+        self->uiFlags |= 0x1;
     } else {
-        *reinterpret_cast<uint32_t*>((self + 0xD0)) &= 0xFFFFFFFE;
+        self->uiFlags &= 0xFFFFFFFE;
     }
-    uint8_t value2 = *((self + 0xD0));
+    uint8_t value2 = *((reinterpret_cast<char*>(self) + 0xD0));
     if ((value2 & 1) == 0) {
         reinterpret_cast<ModelReferenceEffect*>(self)->UpdatePosition();
     }
     ModelReferenceEffect_RestoreLoadedAnimationData(self);
-    SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((self + 0x48));
-    *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x10;
+    SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((reinterpret_cast<char*>(self) + 0x48));
+    self->uiFlags |= 0x10;
 }
 
 // @f4 0x140c76670  bsmain/BSQueuedResourceCollection.h:216
@@ -1912,10 +1917,10 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* registry, void* object, uint32_t id);
 
 // Registers the object under the id with the manager's registry; always returns false.
-bool ModelReferenceEffect_lambda_4f218f1b_operator_call(const uint32_t* id, void** aHandle)
+bool ModelReferenceEffect_lambda_4f218f1b_operator_call(const uint32_t* id, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *aHandle, *id);
+    if (aHandle->pEntry)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, aHandle->pEntry, *id);
     return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_4f218f1b_operator_call
@@ -1925,10 +1930,10 @@ namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_a3e298d1_operator_call(unsigned int* apValue, void** aHandle)
+bool ModelReferenceEffect_lambda_a3e298d1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call
@@ -1938,10 +1943,10 @@ namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ModelReferenceEffect_lambda_7c4543fe_operator_call(unsigned int* apValue, void** aHandle)
+bool ModelReferenceEffect_lambda_7c4543fe_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call
@@ -2285,9 +2290,9 @@ void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 // @f4 0x140c76cb0  game/magic/ReferenceEffect.h:139
 namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
+bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
+    ReferenceEffectController* value1 = self->pController;
     if (value1 != 0) {
         return reinterpret_cast<ReferenceEffectController*>(value1)->GetClearWhenCellIsUnloaded();
     }
@@ -2297,9 +2302,9 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
 
 // @f4 0x140c76cd0  game/magic/ReferenceEffect.h:111
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
+bool ReferenceEffect_GetManagerHandlesSaveLoad(ReferenceEffect* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
+    ReferenceEffectController* value1 = self->pController;
     if (value1 != 0) {
         return reinterpret_cast<ReferenceEffectController*>(value1)->GetManagerHandlesSaveLoad();
     }
@@ -2328,8 +2333,8 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 
 // @f4 0x140c76d10  game/magic/ModelReferenceEffect.h:97
 // src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t aeFlag) {
-    return (fields[52] & aeFlag) != 0;
+bool DwordAtD0HasMaskBits(const ModelReferenceEffect* fields, uint32_t aeFlag) {
+    return (fields->uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x140c76d20  shared/misc/GlobalFunc.h:620

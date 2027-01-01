@@ -13,9 +13,20 @@
 #include "types/BSReloadShaderI.h"
 #include "types/BSImagespaceShader.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSGraphics_ShaderMacro.h"
+#include "layout/BSTArray_char.h"
 
 // @f4 0x1428c8290  bsshader/shaders/BSImagespaceShader.cpp:83
 namespace ns_BSImagespaceShader_dtor {
+struct BSImagespaceShader   // the members used here
+{
+    char pad00[0x1e0];
+    layout::BSTArray_char VertexConstantNamesA;   // 0x1e0
+    layout::BSTArray_char PixelConstantNamesA;   // 0x1f8
+    layout::BSTArray_char TextureNamesA;   // 0x210
+    layout::BSTArray_char VSTextureNamesA;   // 0x228
+};
+
 extern uint8_t BSImagespaceShader_vftable_NiRefObject[];
 extern uint8_t BSImagespaceShader_vftable_BSReloadShaderI[];
 extern uint8_t BSImagespaceShader_vftable[];
@@ -26,37 +37,37 @@ extern void BSShader_dtor(uint64_t);
 extern void BSShader_DeleteShaders(void);
 extern void ImageSpaceEffect_dtor(uint64_t);
 
-void BSImagespaceShader_dtor(uint64_t *self)
+void BSImagespaceShader_dtor(BSImagespaceShader* self)
 {
-  *self = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_NiRefObject);
-  self[2] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_BSReloadShaderI);
-  self[0x23] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable);
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_NiRefObject);
+  reinterpret_cast<uint64_t*>(self)[2] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_BSReloadShaderI);
+  reinterpret_cast<uint64_t*>(self)[0x23] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable);
   BSShader_DeleteShaders();
-  if (self[0x45] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x45));
-    *(uint32_t *)(self + 0x47) = 0;
+  if (self->VSTextureNamesA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->VSTextureNamesA));
+    self->VSTextureNamesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x47));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x45));
-  if (self[0x42] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x42));
-    *(uint32_t *)(self + 0x44) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x47));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->VSTextureNamesA));
+  if (self->TextureNamesA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->TextureNamesA));
+    self->TextureNamesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x44));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x42));
-  if (self[0x3f] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x3f));
-    *(uint32_t *)(self + 0x41) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x44));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->TextureNamesA));
+  if (self->PixelConstantNamesA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->PixelConstantNamesA));
+    self->PixelConstantNamesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x41));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x3f));
-  if (self[0x3c] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x3c));
-    *(uint32_t *)(self + 0x3e) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x41));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->PixelConstantNamesA));
+  if (self->VertexConstantNamesA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->VertexConstantNamesA));
+    self->VertexConstantNamesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x3e));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x3c));
-  ImageSpaceEffect_dtor((uint64_t)(self + 0x23));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x3e));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->VertexConstantNamesA));
+  ImageSpaceEffect_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x23));
   BSShader_dtor((uint64_t)(self));
   return;
 }
@@ -769,7 +780,7 @@ void BSImagespaceShader::Shutdown() {
 struct Obj {
     char m_pad[1];
 };
-void* BSImagespaceShader_GetImagespaceFXMacros(Obj* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShader_GetImagespaceFXMacros(Obj* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = 0; apMacros->Definition = 0; return apMacros; }
 
 // @f4 0x1428c9000  bsgraphics/win32/BSGraphicsRenderer.inl:1608
 namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader {

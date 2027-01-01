@@ -1,14 +1,16 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphere in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
+#include "types/NiSphere.h"
 
 // @f4 0x141c02630  gamebryo/corelibs/nicollision/NiSphere.cpp:22
-extern "C" bool NiSphere_operator_eq(const float* self, const float* kSphere)
+extern "C" bool NiSphere_operator_eq(const NiSphere* self, const NiSphere* kSphere)
 {
-    if (self[0] == kSphere[0] &&
-        self[1] == kSphere[1] &&
-        self[2] == kSphere[2] &&
-        self[3] == kSphere[3])
+    if (self->m_kCenter.x == kSphere->m_kCenter.x &&
+        self->m_kCenter.y == kSphere->m_kCenter.y &&
+        self->m_kCenter.z == kSphere->m_kCenter.z &&
+        self->m_fRadius == kSphere->m_fRadius)
     {
         return true;
     }

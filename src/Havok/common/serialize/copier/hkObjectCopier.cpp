@@ -49,15 +49,20 @@ void* hkObjectCopier_dtor(hkObjectCopier* apArg1)
 }   // namespace ns_hkObjectCopier_dtor
 
 // @f4 0x1419c91d0  Havok/common/serialize/copier/hkObjectCopier.cpp:290
-uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,int64_t src,int64_t dst)
+namespace ns_hkObjectCopier_areMembersCompatible {
+struct hkEnum_Type { unsigned char m_storage; };   // the members used here
+struct hkClassMember { char pad00[0x18]; hkEnum_Type m_type; hkEnum_Type m_subtype; };   // the members used here
+
+uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,hkClassMember* src,hkClassMember* dst)
 {
-  if ((*(char *)(src + 0x18) == *(char *)(dst + 0x18)) &&
-     ((*(char *)(src + 0x19) == *(char *)(dst + 0x19) ||
-      (*(char *)(src + 0x18) == '\x18')))) {
+  if ((static_cast<char>(src->m_type.m_storage) == static_cast<char>(dst->m_type.m_storage)) &&
+     ((static_cast<char>(src->m_subtype.m_storage) == static_cast<char>(dst->m_subtype.m_storage) ||
+      (static_cast<char>(src->m_type.m_storage) == '\x18')))) {
     return 1;
   }
   return 0;
 }
+}   // namespace ns_hkObjectCopier_areMembersCompatible
 
 // @f4 0x1419cb090  Havok/common/serialize/copier/hkObjectCopier.cpp:86
 

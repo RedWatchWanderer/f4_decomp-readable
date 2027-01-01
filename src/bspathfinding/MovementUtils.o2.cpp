@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "shared/Vector3.h"
 #include "NiPoint3A.h"
+#include "layout/Movement_MaxSpeeds.h"
 
 // @f4 0x1424e9ac0  bspathfinding/MovementUtils.cpp:56
 
@@ -30,17 +31,17 @@ float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
 // @f4 0x1424e9b50  bspathfinding/MovementUtils.cpp:72
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
 
-extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* aAngles, float* arOutDirection)
+extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const NiPoint3* aAngles, NiPoint3* arOutDirection)
 {
-    float x = aAngles[2];
-    float y = aAngles[0];
-    float z = aAngles[1];
+    float x = aAngles->z;
+    float y = aAngles->x;
+    float z = aAngles->y;
     uint8_t rot[0x30];
     MovementUtils_ComputeRotationFromEulerAngles(x, y, z, rot);
     float* result = reinterpret_cast<float*>(rot + 0x10);
-    arOutDirection[0] = result[0];
-    arOutDirection[1] = result[1];
-    arOutDirection[2] = result[2];
+    arOutDirection->x = result[0];
+    arOutDirection->y = result[1];
+    arOutDirection->z = result[2];
 }
 
 // @f4 0x1424e9ba0  bspathfinding/MovementUtils.cpp:86
@@ -61,9 +62,9 @@ void MovementUtils_ComputeEulerAnglesFromDirection(void* arDirection, float* arO
 
 // @f4 0x1424e9fa0  bspathfinding/MovementUtils.cpp:143
 // src: reasoned - atan2f(self[0], self[1])
-float MovementUtils_ComputeHeadingFromVector(float* aVector)
+float MovementUtils_ComputeHeadingFromVector(NiPoint3* aVector)
 {
-    return atan2f(aVector[0], aVector[1]);
+    return atan2f(aVector->x, aVector->y);
 }
 
 // @f4 0x1424ea160  bspathfinding/MovementUtils.cpp:198
@@ -81,33 +82,33 @@ void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* arSpeedVector
 
 // Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
 // the threshold real_40a00000.
-bool MovementUtils_CanStrafe(const float* arCurrentMaxSpeeds)
+bool MovementUtils_CanStrafe(const layout::Movement_MaxSpeeds* arCurrentMaxSpeeds)
 {
     float limit = 5.0f;
-    return (!(limit > arCurrentMaxSpeeds[1]) && !(limit > arCurrentMaxSpeeds[2])) || (!(limit > arCurrentMaxSpeeds[5]) && !(limit > arCurrentMaxSpeeds[6]));
+    return (!(limit > arCurrentMaxSpeeds->Speeds[0][1]) && !(limit > arCurrentMaxSpeeds->Speeds[0][2])) || (!(limit > arCurrentMaxSpeeds->Speeds[1][1]) && !(limit > arCurrentMaxSpeeds->Speeds[1][2]));
 }
 
 // @f4 0x1424eb130  bspathfinding/MovementUtils.cpp:608
-float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t abSprintingC)
+float MovementUtils_DenormalizeSpeed(float afSpeedC, layout::Movement_MaxSpeeds* arCurrentMaxSpeedsC, uint64_t abSprintingC)
 {
     if (!(static_cast<uint8_t>(abSprintingC) == 0)) {
         const float value51 = 1.99000001f;
         if (!(!(afSpeedC >= value51))) {
-            const float value141 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x2c);
+            const float value141 = arCurrentMaxSpeedsC->Speeds[2][3];
             return value141;
         } else {
             const float value201 = 1.0f;
             if (!(afSpeedC > value201)) {
-                const float value331 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                const float value331 = arCurrentMaxSpeedsC->Speeds[2][1];
                 return (afSpeedC * value331);
             } else {
                 const float value391 = 2.0f;
                 if (!(afSpeedC > value391)) {
-                    const float value601 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
-                    const float value651 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                    const float value601 = arCurrentMaxSpeedsC->Speeds[2][2];
+                    const float value651 = arCurrentMaxSpeedsC->Speeds[2][1];
                     return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
                 } else {
-                    const float value821 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                    const float value821 = arCurrentMaxSpeedsC->Speeds[2][2];
                     return ((afSpeedC - value201) * value821);
                 }
             }
@@ -115,16 +116,16 @@ float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeeds
     } else {
         const float value201 = 1.0f;
         if (!(afSpeedC > value201)) {
-            const float value331 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+            const float value331 = arCurrentMaxSpeedsC->Speeds[2][1];
             return (afSpeedC * value331);
         } else {
             const float value391 = 2.0f;
             if (!(afSpeedC > value391)) {
-                const float value601 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
-                const float value651 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                const float value601 = arCurrentMaxSpeedsC->Speeds[2][2];
+                const float value651 = arCurrentMaxSpeedsC->Speeds[2][1];
                 return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
             } else {
-                const float value821 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                const float value821 = arCurrentMaxSpeedsC->Speeds[2][2];
                 return ((afSpeedC - value201) * value821);
             }
         }
@@ -134,37 +135,37 @@ float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeeds
 // @f4 0x1424eb280  bspathfinding/MovementUtils.cpp:651
 namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
 
-void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t arOutMaxRotationSpeed)
+void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpeedC, layout::Movement_MaxSpeeds* arCurrentMaxSpeedsC, NiPoint3* arOutMaxRotationSpeed)
 {
     const float value1 = 1.0f;
     if (!(afNormalizedSpeedC > value1)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x44);
-        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x54);
-        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x64);
-        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x8) = value6;
+        const uint32_t value2 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[4][1]);
+        *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->x) = value2;
+        const uint32_t value4 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[5][1]);
+        *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->y) = value4;
+        const uint32_t value6 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[6][1]);
+        *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->z) = value6;
         return;
     }
     const float value2 = 2.0f;
     if (!(afNormalizedSpeedC > value2)) {
-        const float value3 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x44);
-        const float value4 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x48);
-        *reinterpret_cast<float*>(arOutMaxRotationSpeed) = (((afNormalizedSpeedC - value1) * value4) + ((value2 - afNormalizedSpeedC) * value3));
-        const float value6 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x58);
-        const float value7 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x54);
-        *reinterpret_cast<float*>(arOutMaxRotationSpeed + 0x4) = (((afNormalizedSpeedC - value1) * value6) + ((value2 - afNormalizedSpeedC) * value7));
-        const float value9 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x68);
-        const float value10 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x64);
-        *reinterpret_cast<float*>(arOutMaxRotationSpeed + 0x8) = (((afNormalizedSpeedC - value1) * value9) + ((value2 - afNormalizedSpeedC) * value10));
+        const float value3 = arCurrentMaxSpeedsC->Speeds[4][1];
+        const float value4 = arCurrentMaxSpeedsC->Speeds[4][2];
+        arOutMaxRotationSpeed->x = (((afNormalizedSpeedC - value1) * value4) + ((value2 - afNormalizedSpeedC) * value3));
+        const float value6 = arCurrentMaxSpeedsC->Speeds[5][2];
+        const float value7 = arCurrentMaxSpeedsC->Speeds[5][1];
+        arOutMaxRotationSpeed->y = (((afNormalizedSpeedC - value1) * value6) + ((value2 - afNormalizedSpeedC) * value7));
+        const float value9 = arCurrentMaxSpeedsC->Speeds[6][2];
+        const float value10 = arCurrentMaxSpeedsC->Speeds[6][1];
+        arOutMaxRotationSpeed->z = (((afNormalizedSpeedC - value1) * value9) + ((value2 - afNormalizedSpeedC) * value10));
         return;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x48);
-    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x58);
-    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x4) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x68);
-    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x8) = value7;
+    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[4][2]);
+    *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->x) = value3;
+    const uint32_t value5 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[5][2]);
+    *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->y) = value5;
+    const uint32_t value7 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[6][2]);
+    *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->z) = value7;
     return;
 }
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed

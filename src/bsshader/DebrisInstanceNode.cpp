@@ -14,6 +14,9 @@
 #include "types/NiUpdateData.h"
 #include "types/BSGeometry.h"
 #include "types/NiProperty.h"
+#include "shared/NiColorA.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/NiPointer_BSGeometry.h"
 
 // @f4 0x1428343c0  bsshader/DebrisInstanceNode.cpp:37
 namespace ns_NVFlex_DebrisInstanceNode_CreateClone {
@@ -335,6 +338,15 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
 
 // @f4 0x142834a70  bsshader/DebrisInstanceNode.cpp:217
 namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64 {
+struct DebrisData { char pad00[0x70]; NiColorA specular; NiColorA emissive; };   // the members used here
+struct DebrisInstanceNode   // the members used here
+{
+    char pad00[0x140];
+    unsigned __int64 m_key;   // 0x140
+    layout::NiPointer_BSGeometry m_geom;   // 0x148
+    DebrisData m_data;   // 0x150
+};
+
 extern uint8_t NVFlex_DebrisInstanceNode_vftable[];
 void BSNiNode_ctor();
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
@@ -344,23 +356,27 @@ void NVFlex_DebrisInstanceNode_CacheProperties(uint64_t);
 void NVFlex_DebrisInstanceNode_CachePreviousWorldTransform(uint64_t);
 void NVFlex_DebrisInstanceNode_CacheWorldTransform(uint64_t);
 
-uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *self,uint64_t key,int64_t geom)
+DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* self,uint64_t key,int64_t geom)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   BSNiNode_ctor();
-  self[0x28] = key;
-  *self = (uint64_t)NVFlex_DebrisInstanceNode_vftable;
-  self[0x29] = geom;
+  self->m_key = key;
+  *reinterpret_cast<uint64_t*>(self) = (uint64_t)NVFlex_DebrisInstanceNode_vftable;
+  self->m_geom.m_pObject = reinterpret_cast<BSGeometry*>(geom);
   if (geom != 0) {
         _InterlockedIncrement((long *)((int *)(geom + 8)));
   }
-  self[0x38] = 0;
-  self[0x39] = 0;
-  self[0x3a] = 0;
-  self[0x3b] = 0;
+  self->m_data.specular.r = 0.0f;
+  self->m_data.specular.g = 0.0f;
+  self->m_data.specular.b = 0.0f;
+  self->m_data.specular.a = 0.0f;
+  self->m_data.emissive.r = 0.0f;
+  self->m_data.emissive.g = 0.0f;
+  self->m_data.emissive.b = 0.0f;
+  self->m_data.emissive.a = 0.0f;
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
   NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
@@ -504,10 +520,10 @@ namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, void** aHandle)
+bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call

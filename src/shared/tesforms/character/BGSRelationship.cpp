@@ -27,16 +27,21 @@
 #include "shared/ScrapBuffer.h"
 #include "types/BGSAssociationType.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableKernel_unsigned_int64_BGSRelationship.h"
 
 // @f4 0x140588120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRelationship_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSRelationship_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSRelationship_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1203,12 +1208,12 @@ bool BGSRelationship_lambda_255561d0_operator_call(const uint32_t& key, void* co
 // @f4 0x140589320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRelationship_lambda_d6f5579a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1945,8 +1950,8 @@ uint64_t BGSRelationship_GetRelationshipKey(uint32_t auiNPCID1, uint32_t auiNPCI
 
 // @f4 0x140589fb0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1958,8 +1963,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
 
 // @f4 0x140589fd0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1972,9 +1977,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 // @f4 0x140589ff0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSRelationship(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSRelationship(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship
 

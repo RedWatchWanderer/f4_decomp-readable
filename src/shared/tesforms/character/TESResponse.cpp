@@ -42,16 +42,20 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include "types/BGSKeyword.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140611a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESResponse_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESResponse_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESResponse_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2722,12 +2726,12 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
 // @f4 0x140613d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESResponse_lambda_770fd491_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESResponse_lambda_770fd491_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESResponse_lambda_770fd491_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4447,6 +4451,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefau
 
 // @f4 0x140616250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath {
+struct BSTScatterTableEntry_TESResponse { char pad00[0x10]; BSTScatterTableEntry_TESResponse* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4461,10 +4467,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(BSTScatterTableEntry_TESResponse* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4472,6 +4478,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(void** self, uint3
 
 // @f4 0x1406162a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm {
+struct BSTScatterTableEntry_TESResponse { char pad00[0x10]; BSTScatterTableEntry_TESResponse* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4486,10 +4494,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm(BSTScatterTableEntry_TESResponse* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4497,6 +4505,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorFo
 
 // @f4 0x1406162f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm {
+struct BSTScatterTableEntry_TESResponse { char pad00[0x10]; BSTScatterTableEntry_TESResponse* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4511,10 +4521,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(BSTScatterTableEntry_TESResponse* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

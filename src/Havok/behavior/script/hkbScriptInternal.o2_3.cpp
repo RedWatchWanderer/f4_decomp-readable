@@ -14,6 +14,14 @@
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
 #include "enums/hkbInternal_hks_Preprocessor_ActionType.h"
+#include "layout/Method_Array_InternString.h"
+#include "layout/Method_Array_LocalInfo.h"
+#include "layout/Method_Array_unsigned_int.h"
+#include "layout/Method_DebugInfo.h"
+#include "layout/hkbInternal_HksObject.h"
+#include "layout/hks_CallStack.h"
+#include "layout/hks_StructProto.h"
+#include "layout/hks_StructSlot.h"
 
 // @f4 0x141a4ed60  Havok/script/vm/virtualmachine/hksstruct.h:256
 namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State {
@@ -59,21 +67,21 @@ const StructSlot* StructProto::findSlot(lua_State* s, Metamethod m) const
 
 // @f4 0x141a4edb0  Havok/script/vm/virtualmachine/hksstruct.h:243
 namespace ns_hkbInternal_hks_StructProto_findSlot_InternString {
-uint64_t * hkbInternal_hks_StructProto_findSlot_InternString(uint64_t *self,uint64_t name)
+uint64_t * hkbInternal_hks_StructProto_findSlot_InternString(layout::hks_StructProto* self,uint64_t name)
 {
   uint64_t index;
   uint64_t *value2;
 
   index = 0;
-  if (*self != 0) {
-    value2 = self + 4;
+  if (self->m_slotsSize != 0) {
+    value2 = reinterpret_cast<uint64_t*>(&self->m_slots);
     do {
       if (*value2 == name) {
-        return self + index * 3 + 4;
+        return reinterpret_cast<uint64_t*>(self) + index * 3 + 4;
       }
       index = index + 1;
       value2 = value2 + 3;
-    } while (index < *self);
+    } while (index < self->m_slotsSize);
   }
   return (uint64_t *)0x0;
 }
@@ -118,11 +126,10 @@ void hkbInternal_hks_Method_fixLocalInfoPointer(DebugInfo* d)
 }   // namespace ns_hkbInternal_hks_Method_fixLocalInfoPointer
 
 // @f4 0x141a4ee10  Havok/script/vm/virtualmachine/kernel/Method.h:133
-void hkbInternal_hks_Method_fixUpvalInfoPointer(int64_t d)
+void hkbInternal_hks_Method_fixUpvalInfoPointer(layout::Method_DebugInfo* d)
 {
-  *(uint64_t *)(d + 0x20) =
-       d + ((uint64_t)*(uint32_t *)(d + 8) + (uint64_t)*(uint32_t *)(d + 0x38) * 4 +
-                 0x12) * 4;
+  d->upvalInfo.data = reinterpret_cast<layout::hks_InternString**>(reinterpret_cast<int64_t>(d) + ((uint64_t)d->lineInfo.size + (uint64_t)d->localInfo.size * 4 +
+                 0x12) * 4);
   return;
 }
 
@@ -1510,9 +1517,9 @@ uint64_t InternString::getLength() const
 
 // @f4 0x141a4f920  Havok/script/vm/virtualmachine/kernel/CallStack.h:99
 namespace ns_hkbInternal_hks_CallStack_getLevel {
-int64_t hkbInternal_hks_CallStack_getLevel(int64_t *self)
+int64_t hkbInternal_hks_CallStack_getLevel(layout::hks_CallStack* self)
 {
-  return (self[2] - *self) / 0x18;
+  return (reinterpret_cast<int64_t>(self->m_current) - reinterpret_cast<int64_t>(self->m_records)) / 0x18;
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getLevel
 
@@ -3836,9 +3843,9 @@ int hkbInternal_hks_obj_iscfunction(const hkbInternal::HksObject* x)
 }   // namespace ns_hkbInternal_hks_obj_iscfunction
 
 // @f4 0x141a50fc0  Havok/script/vm/virtualmachine/HksObject.inl:65
-uint32_t hkbInternal_hks_obj_isfunction(const uint32_t* object)
+uint32_t hkbInternal_hks_obj_isfunction(const layout::hkbInternal_HksObject* object)
 {
-    uint32_t value = *object & 0xf;
+    uint32_t value = object->t & 0xf;
     return value - 9 <= 1;
 }
 
@@ -3877,9 +3884,9 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_obj_isnil
 
 // @f4 0x141a51000  Havok/script/vm/virtualmachine/HksObject.inl:72
-int hkbInternal_hks_obj_isstring(const uint32_t* object)
+int hkbInternal_hks_obj_isstring(const layout::hkbInternal_HksObject* object)
 {
-    uint32_t value = *object & 0xf;
+    uint32_t value = object->t & 0xf;
     return value - 3 <= 1;
 }
 

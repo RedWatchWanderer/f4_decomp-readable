@@ -2,9 +2,21 @@
 #include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
+#include "layout/BSPathingSolution.h"
+#include "layout/BSTArray_BSPathingNode_BSTArrayHeapAllocator.h"
+#include "layout/BSTSmartPointer_BSPathingSolution.h"
 
 // @f4 0x1409b9dd0  game/ai/combat/CombatTunnelPath.cpp:178
 namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent {
+struct CombatTunnelPathController   // the members used here
+{
+    char pad00[0x20];
+    layout::BSTSmartPointer_BSPathingSolution spPath;   // 0x20
+    char pad28[0x8];
+    AITimer TunnelTimer;   // 0x30
+    AITimer UpdateTimer;   // 0x38
+};
+
 struct MovementMessage {
     virtual void s0();
     virtual void s1();
@@ -17,21 +29,21 @@ extern float AITimer_fTimer;
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*, void*);
 unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 
-void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, __int64 arEvent)
+void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(CombatTunnelPathController* a0, __int64 arEvent)
 {
-    __int64 self = a0;
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((void*)(self + 0x20), (void*)(arEvent + 8));
-    __int64 spPath = *(__int64*)(self + 0x20);
+    CombatTunnelPathController* self = a0;
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((void*)(&self->spPath), (void*)(arEvent + 8));
+    layout::BSPathingSolution* spPath = self->spPath.pPtr;
     unsigned int index = 0;
     unsigned char found = 0;
-    if (*(unsigned int*)(spPath + 0xa0) > index) {
+    if (spPath->CurrentPathingNodes.iSize > index) {
         for (;;) {
             if (found) goto L_77;
-            __int64 array = *(__int64*)(spPath + 0x90);
+            __int64 array = reinterpret_cast<__int64>(spPath->CurrentPathingNodes.pBuffer);
             uint64_t offset = (uint64_t)index * 9;
             __int64 elem = *(__int64*)(array + offset * 8 + 0x30);
             if (elem != 0) {
-                int r = ((MovementMessage*)elem)->s2(spPath);
+                int r = ((MovementMessage*)elem)->s2(reinterpret_cast<__int64>(spPath));
                 unsigned int c = CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
                 if (r == c) {
                     found = 1;
@@ -40,9 +52,9 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, 
             }
             found = 0;
         advance:
-            spPath = *(__int64*)(self + 0x20);
+            spPath = self->spPath.pPtr;
             index++;
-            if (index < *(unsigned int*)(spPath + 0xa0)) continue;
+            if (index < spPath->CurrentPathingNodes.iSize) continue;
             break;
         }
     }
@@ -50,17 +62,17 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, 
 L_77:
     {
         float f = -FLT_MAX;
-        if (f < *(float*)(self + 0x3c)) goto end;
-        if (f < *(float*)(self + 0x34)) goto end;
+        if (f < self->UpdateTimer.fTargetTime) goto end;
+        if (f < self->TunnelTimer.fTargetTime) goto end;
         float v1 = fCombatPathingTunnelControllerUpdateTime_uValue_str;
         float v0 = AITimer_fTimer;
-        *(float*)(self + 0x38) = v0;
-        *(float*)(self + 0x3c) = v1;
+        self->UpdateTimer.fStartTime = v0;
+        self->UpdateTimer.fTargetTime = v1;
         goto end;
     }
 L_a7:
-    *(int*)(self + 0x38) = -8388609;
-    *(int*)(self + 0x3c) = -8388609;
+    *reinterpret_cast<int*>(&self->UpdateTimer.fStartTime) = -8388609;
+    *reinterpret_cast<int*>(&self->UpdateTimer.fTargetTime) = -8388609;
 end:
     ;
 }

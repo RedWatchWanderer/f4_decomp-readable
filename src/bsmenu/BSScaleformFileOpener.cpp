@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
@@ -2834,17 +2835,20 @@ void* ScaleformFile_MemoryFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142117110  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile {
+class Entry_FileData;
+struct StreamRequest { char pad00[0x38]; Entry_FileData* pEntry; };   // the members used here
+
 extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t self,int64_t apReq,int64_t arArgs)
+Entry_FileData* BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t self,StreamRequest* apReq,int64_t arArgs)
 {
-  uint64_t value1;
+  Entry_FileData* value1;
 
-  value1 = *(uint64_t *)(apReq + 0x38);
-  self = (((((apReq - self) + -0x80) >> 6) & 0xffffffffU) + 0x60) * 0x10 + self;
+  value1 = apReq->pEntry;
+  self = (((((reinterpret_cast<int64_t>(apReq) - self) + -0x80) >> 6) & 0xffffffffU) + 0x60) * 0x10 + self;
   BSFixedString_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
   BSFixedString_operator_assign((uint64_t)(arArgs + 8), (uint64_t)(self + 8));
-  *(uint64_t *)(apReq + 0x38) = 0;
+  apReq->pEntry = nullptr;
   return value1;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile
@@ -6449,13 +6453,18 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
 }
 
 // @f4 0x14211a450  bsresource/bsresourcestreamer.h:211
-void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
+namespace ns_BSResource_Streamer_TableRemove_ScaleformFile {
+struct StreamRequest { char pad00[0x30]; StreamRequest** ppTableSlot; };   // the members used here
+struct Streamer { char pad00[0x718]; StreamRequest* pTombstone; unsigned int TableActive; };   // the members used here
+
+void BSResource_Streamer_TableRemove_ScaleformFile(Streamer* self,StreamRequest* apReq)
 {
-  **(uint64_t **)(apReq + 0x30) = *(uint64_t *)(self + 0x718);
-  *(uint64_t *)(apReq + 0x30) = 0;
-  *(int *)(self + 0x720) = *(int *)(self + 0x720) + -1;
+  *reinterpret_cast<uint64_t*>(apReq->ppTableSlot) = reinterpret_cast<uint64_t>(self->pTombstone);
+  apReq->ppTableSlot = nullptr;
+  self->TableActive = self->TableActive + -1;
   return;
 }
+}   // namespace ns_BSResource_Streamer_TableRemove_ScaleformFile
 
 // @f4 0x14211a470  Scaleform/src/kernel/SF_File.h:429
 namespace ns_Scaleform_MemoryFile_Tell {
@@ -6483,7 +6492,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -6491,8 +6500,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lo
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

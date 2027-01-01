@@ -84,13 +84,13 @@ bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNorm
 // src: reasoned name (looks up the land color at a world position)
 
 
-extern "C" void* TES_GetGridCellCell(void* rcx, int edx, int r8d);
+extern "C" TESObjectCELL* TES_GetGridCellCell(void* rcx, int edx, int r8d);
 extern "C" void* TESObjectCELL_GetLand(void* rcx);
 extern "C" bool TESObjectLAND_GetLandColor_NiPoint3(void* rcx, void* rdx, void* r8);
 
-bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
+bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
 {
-    float x = acoord[0];
+    float x = acoord->x;
     float one = 1.0f;
     int xi = (int)x;
     float xf = (float)xi;
@@ -101,7 +101,7 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
     int cellX = (int)xf;
     cellX = cellX >> 12;
 
-    float y = acoord[1];
+    float y = acoord->y;
     int yi = (int)y;
     float yf = (float)yi;
     float yfrac = y - yf;
@@ -111,9 +111,9 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
     int cellY = (int)yf;
     cellY = cellY >> 12;
 
-    void* ptestcell = TES_GetGridCellCell(self, cellX, cellY);
+    TESObjectCELL* ptestcell = TES_GetGridCellCell(self, cellX, cellY);
     if (ptestcell != 0) {
-        int b = ((unsigned char*)ptestcell)[0x44];
+        int b = ptestcell->cCellState;
         if (b >= 3 && b <= 8) {
             void* obj = TESObjectCELL_GetLand(ptestcell);
             return TESObjectLAND_GetLandColor_NiPoint3(obj, acoord, acolor);
@@ -354,10 +354,10 @@ void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, 
 }
 
 // src: reasoned name
-void ProcessType41ObjectWithLowCount(void*, uint8_t* object)
+void ProcessType41ObjectWithLowCount(void*, TESObjectREFR* object)
 {
     if (object) {
-        uint8_t* typedObject = object[0x1a] == 0x41 ? object : 0;
+        uint8_t* typedObject = object->cFormType == 0x41 ? reinterpret_cast<uint8_t*>(object) : 0;
         if (typedObject && Actor_GetDesiredProcessLevel(typedObject) <= 1) {
             void* result;
             Actor_ChangeProcessLevel_bool(typedObject, &result, 0, 0);

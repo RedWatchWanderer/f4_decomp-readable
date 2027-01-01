@@ -830,16 +830,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = nd;
                     break;
                 }
@@ -1694,12 +1694,14 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_StringFileInfo(uint64_t apNext, co
 
 // @f4 0x1401b5cf0  shared/misc/BGSLocalizedString.h:207
 namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor {
+struct ScrapStringBuffer { char pad00[0x8]; unsigned __int64 Offset; };   // the members used here
+
 void MemoryManager_AutoScrapBuffer_ctor(void*);
 
-void* BGSLocalizedStrings_ScrapStringBuffer_ctor(void* apArg1)
+void* BGSLocalizedStrings_ScrapStringBuffer_ctor(ScrapStringBuffer* apArg1)
 {
     MemoryManager_AutoScrapBuffer_ctor(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
+    apArg1->Offset = 0;
     return apArg1;
 }
 }   // namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor
@@ -2734,16 +2736,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_PersistentStringInfo(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_PersistentStringInfo(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -2774,16 +2776,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_StringFileInfo(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_StringFileInfo(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

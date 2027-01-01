@@ -46,6 +46,12 @@
 #include "types/ScrapHeap.h"
 #include "types/Sky.h"
 #include "enums/BSContainer.h"
+#include "types/NiTexture.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/NiPointer_NiTexture.h"
+#include "layout/TES.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -1283,6 +1289,8 @@ void Sky_FillColorBlendColors(Sky* object, COLOR_BLEND* aColorBlend, TESWeather*
 
 // @f4 0x140653620  shared/sky/Sky.cpp:1541
 namespace ns_Sky_FillCloudColorBlendColors {
+struct COLOR_BLEND { unsigned int uiRGBVal[4]; float fBlend[4]; };   // the members used here
+
 class TESWeather;
 void Sky_FillCloudColorBlendColors(uint8_t *self,uint8_t *a1,float *a2,uint8_t *a3,uint8_t *a4, int a5,uint32_t *a6,uint32_t *a7);
 class TESWeather {
@@ -1293,45 +1301,45 @@ public:
     float GetCloudAlpha(unsigned int, TESWeather::ColorTime) const;
 };
 
-void Sky_FillCloudColorBlendColors(uint8_t *self,uint8_t *aColorBlend,float *afAlpha,uint8_t *apCurrentWeather,uint8_t *apLastWeather, int aiLayer,uint32_t *aeTime1,uint32_t *aeTime2)
+void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float *afAlpha,uint8_t *apCurrentWeather,uint8_t *apLastWeather, int aiLayer,uint32_t *aeTime1,uint32_t *aeTime2)
 {
     uint32_t v1;
     float v2;
 
     if (apCurrentWeather != (uint8_t *)0x0) {
         v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        *(uint32_t *)aColorBlend = v1;
+        aColorBlend->uiRGBVal[0] = v1;
         v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        *(uint32_t *)(aColorBlend + 4) = v1;
+        aColorBlend->uiRGBVal[1] = v1;
         v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        *afAlpha = v2 * *(float *)(aColorBlend + 0x10);
+        *afAlpha = v2 * aColorBlend->fBlend[0];
         v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        *afAlpha = v2 * *(float *)(aColorBlend + 0x14) + *afAlpha;
+        *afAlpha = v2 * aColorBlend->fBlend[1] + *afAlpha;
         if (apLastWeather != (uint8_t *)0x0) {
             v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            *(uint32_t *)(aColorBlend + 8) = v1;
+            aColorBlend->uiRGBVal[2] = v1;
             v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            *(uint32_t *)(aColorBlend + 0xc) = v1;
+            aColorBlend->uiRGBVal[3] = v1;
             v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            *afAlpha = v2 * *(float *)(aColorBlend + 0x18) + *afAlpha;
+            *afAlpha = v2 * aColorBlend->fBlend[2] + *afAlpha;
             v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            *afAlpha = v2 * *(float *)(aColorBlend + 0x1c) + *afAlpha;
-            if (*(int *)aColorBlend == 0) {
-                *(uint32_t *)aColorBlend = *(uint32_t *)(aColorBlend + 8);
+            *afAlpha = v2 * aColorBlend->fBlend[3] + *afAlpha;
+            if (aColorBlend->uiRGBVal[0] == 0) {
+                aColorBlend->uiRGBVal[0] = aColorBlend->uiRGBVal[2];
             }
-            if (*(int *)(aColorBlend + 4) == 0) {
-                *(uint32_t *)(aColorBlend + 4) = *(uint32_t *)(aColorBlend + 0xc);
+            if (aColorBlend->uiRGBVal[1] == 0) {
+                aColorBlend->uiRGBVal[1] = aColorBlend->uiRGBVal[3];
             }
-            if (*(int *)(aColorBlend + 8) == 0) {
-                *(uint32_t *)(aColorBlend + 8) = *(uint32_t *)aColorBlend;
+            if (aColorBlend->uiRGBVal[2] == 0) {
+                aColorBlend->uiRGBVal[2] = aColorBlend->uiRGBVal[0];
             }
-            if (*(int *)(aColorBlend + 0xc) == 0) {
-                *(uint32_t *)(aColorBlend + 0xc) = *(uint32_t *)(aColorBlend + 4);
+            if (aColorBlend->uiRGBVal[3] == 0) {
+                aColorBlend->uiRGBVal[3] = aColorBlend->uiRGBVal[1];
             }
         }
         else {
-            *(uint32_t *)(aColorBlend + 8) = 0;
-            *(uint32_t *)(aColorBlend + 0xc) = 0;
+            aColorBlend->uiRGBVal[2] = 0;
+            aColorBlend->uiRGBVal[3] = 0;
         }
     }
     return;
@@ -1790,15 +1798,15 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(LightingState* state, LightingT
 
 // @f4 0x140654160  shared/sky/Sky.cpp:4136
 namespace ns_Sky_GetRegionForWeather {
-uint64_t TESObjectCELL_GetSkyRegion(uint64_t);
+uint64_t TESObjectCELL_GetSkyRegion(TESObjectCELL*);
 
-extern uint64_t tes_2;
+extern layout::TES* tes_2;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 uint64_t Sky_GetRegionForWeather()
 {
-    const uint64_t value1 = tes_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
+    layout::TES* value1 = tes_2;
+    TESObjectCELL* value2 = value1->pInteriorCell;
     if (value2 == 0) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
@@ -3838,13 +3846,13 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
 class Sky
 {
 public:
-    void Sky_RemoveSkyStaticReference(const uint32_t* key);
+    void Sky_RemoveSkyStaticReference(const layout::BSPointerHandle_TESObjectREFR* key);
 
     char       unknown_00[0x468];
     EntryArray entries;             // 0x468
 };
 
-void Sky::Sky_RemoveSkyStaticReference(const uint32_t* ahRef)
+void Sky::Sky_RemoveSkyStaticReference(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     EntryArray* arr = &entries;
     uint32_t size = arr->size;
@@ -3857,7 +3865,7 @@ void Sky::Sky_RemoveSkyStaticReference(const uint32_t* ahRef)
         {
             if (found != (uint32_t)-1)
                 break;
-            if (*(uint32_t*)((uint8_t*)entries.data + off) == *ahRef)
+            if (*(uint32_t*)((uint8_t*)entries.data + off) == ahRef->iBits)
                 found = i;
             ++i;
             off += 8;
@@ -3936,12 +3944,12 @@ void Sky::UpdateSkyStaticReferences()
 // @f4 0x140656550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Sky_lambda_d5c65057_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Sky_lambda_d5c65057_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool Sky_lambda_d5c65057_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4230,7 +4238,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_Sky(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+bool BSTScatterTableKernel_GetAt_Sky(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, layout::BSPointerHandle_TESObjectREFR* aValue) {
     Entry* found = 0;
     if (apTable) {
         Entry* e = &apTable[auiHashValue & (t->cap - 1)];
@@ -4247,7 +4255,7 @@ bool BSTScatterTableKernel_GetAt_Sky(Table* t, Entry* apTable, uint32_t auiHashV
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        aValue->iBits = found->value;
     }
     return ok;
 }
@@ -4630,20 +4638,25 @@ RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, Re
 }
 
 // @f4 0x140657200  shared/sky/Sky.cpp:4196
-uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t apSkyStaticBase)
+namespace ns_SkyStaticFindFunctor_operator_call {
+struct SkyStaticFindFunctor { char pad00[0x8]; const TESBoundObject* rTargetObj; bool bFound; };   // the members used here
+struct TESObjectSTAT { char pad00[0x14]; unsigned int iFormID; };   // the members used here
+
+uint32_t SkyStaticFindFunctor_operator_call(SkyStaticFindFunctor* arg1, TESObjectSTAT* apSkyStaticBase)
 {
     if (!(apSkyStaticBase == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x14);
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSkyStaticBase + 0x14);
+        const TESBoundObject* value1 = arg1->rTargetObj;
+        const uint32_t value2 = value1->iFormID;
+        const uint32_t value3 = apSkyStaticBase->iFormID;
         if (!(value3 != value2)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
+            arg1->bFound = true;
             return BSContainer::Stop;
         }
         return BSContainer::Continue;
     }
     return BSContainer::Continue;
 }
+}   // namespace ns_SkyStaticFindFunctor_operator_call
 
 // @f4 0x140657220  gamebryo/corelibs/nimain/NiColor.inl:102
 struct Vector3 { float x,y,z; Vector3& NiColor_operator_add_assign(const Vector3& other); };
@@ -4718,13 +4731,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_NiTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
+    NiTexture* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4893,14 +4906,14 @@ struct MemoryContextScope {
 };
 
 // Allocate `size` bytes from the global heap under memory context 0x58, into `*block`.
-void BGSSaveLoadBuffer_AllocateBuffer(void** block, uint32_t auiSize)
+void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* block, uint32_t auiSize)
 {
     MemoryContextScope context(0x58);
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    *block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    block->pBuffer = reinterpret_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false));
 }
 }   // namespace ns_BGSSaveLoadBuffer_AllocateBuffer
 
@@ -5513,9 +5526,9 @@ unsigned char TempLoadGameBuffer_GetVersion(void* self)
 
 // @f4 0x140658550  shared/tesforms/world/TESClimate.h:116
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x84.
-uint8_t TESClimate_GetVolatilityIndex(void* object)
+uint8_t TESClimate_GetVolatilityIndex(TESClimate* object)
 {
-    return *(static_cast<char*>(object) + 0x84);
+    return object->ucData[4];
 }
 
 // @f4 0x140658560  shared/tesforms/world/TESClimate.h:121
@@ -5630,6 +5643,12 @@ extern "C" bool TESWeather_QAurora(void* self)
 
 // @f4 0x140658790  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ReferenceEffect_RemoveAll {
+struct BSSimpleList_ReferenceEffect   // the members used here
+{
+    ReferenceEffect* m_item;   // 0x00
+    BSSimpleList_ReferenceEffect* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5644,26 +5663,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_ReferenceEffect_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_ReferenceEffect* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_ReferenceEffect_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_ReferenceEffect_RemoveAll(reinterpret_cast<BSSimpleList_ReferenceEffect*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_ReferenceEffect*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_ReferenceEffect_RemoveAll
 

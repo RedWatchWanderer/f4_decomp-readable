@@ -49,6 +49,10 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/BSContainer.h"
 #include "enums/ProcessResult.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData.h"
+#include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc.h"
+#include "layout/hkMap_unsigned_int64.h"
 
 // @f4 0x1416f3220  bsanimation/BSBehaviorGraphSwapSingleton.cpp:230
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -1581,9 +1585,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call(HandleOwner* owner, void** aHandle)
+bool BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1681,17 +1685,19 @@ unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(Obj
 
 // @f4 0x1416f6eb0  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32 {
+struct BSTObjectArena_BShkbAnimationGraph { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 uint64_t BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
 
-uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(uint64_t self, uint64_t aP0)
+uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(BSTObjectArena_BShkbAnimationGraph* self, uint64_t aP0)
 {
     const uint64_t callResult1 = BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value2 = self->Size;
         return (value2 - 1);
     }
     *reinterpret_cast<uint64_t*>(callResult1) = aP0;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value3 = self->Size;
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32
@@ -2163,13 +2169,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton {
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -4624,14 +4630,14 @@ uint32_t BSTArray_Add_SymbolMapCollection(SymbolMapArray* thisPtr, const SymbolM
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton(void* apArg1, void* arElem)
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, arElem);
     if (result != 0)
     {
         *(int*)result = *(int*)arElem;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -5409,13 +5415,13 @@ void GlobalTransitionArena::Clear(bool abFreeMemory)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr
 
@@ -5889,17 +5895,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -5931,10 +5937,10 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 }   // namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416faf40  bscore/bstlocklessqueue.h:211
-uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t self)
+uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x500);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x400);
+    const uint32_t value1 = self->uiQueueEnd;
+    const uint32_t value2 = self->uiQueueStart;
     if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
         return ((value1 & 0x7f) - (value2 & 0x7f));
     }
@@ -7102,11 +7108,13 @@ Container* hkArrayBase_short_reserve(Table* table, Container* container, void* a
 
 // @f4 0x1416fc3a0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_int_reserveExactly {
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
+struct hkArrayBase_int { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
 
-uint64_t hkArrayBase_int_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t alloc, uint64_t n)
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint64_t, uint32_t);
+
+uint64_t hkArrayBase_int_reserveExactly(hkArrayBase_int* arg1, uint64_t arg2, uint64_t alloc, uint64_t n)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->m_capacityAndFlags;
     if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(n)))) {
         hkArrayUtil_reserve(arg2, alloc, arg1, n, 4);
         return arg2;
@@ -7582,9 +7590,11 @@ unsigned int hkbStateMachine::isInTransition() const
 
 // @f4 0x1416fc860  Havok/common/base/container/pointermap/hkpointermap.h:275
 namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid {
-uint64_t hkPointerMap_int_short_hkContainerHeapAllocator_isValid(uint64_t arg1, uint64_t arg2, uint64_t i)
+struct hkPointerMap_int { layout::hkMap_unsigned_int64 m_map; };   // the members used here
+
+uint64_t hkPointerMap_int_short_hkContainerHeapAllocator_isValid(hkPointerMap_int* arg1, uint64_t arg2, uint64_t i)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->m_map.m_hashMod;
     *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(i)) <= static_cast<int32_t>(value1));
     return arg2;
 }

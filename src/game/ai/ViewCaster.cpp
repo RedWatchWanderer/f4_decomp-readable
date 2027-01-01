@@ -4135,19 +4135,23 @@ void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateD
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValue
 
 // @f4 0x1409e4d80  bscore/BSTOptional.h:242
-void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
-    float* dst = (float*)self;
-    if (self[0xC]) {
-        dst[0] = val[0];
-        dst[1] = val[1];
-        dst[2] = val[2];
+namespace ns_BSTOptional_NiPoint3_SetValue {
+struct BSTOptional_NiPoint3 { char pad00[0xc]; bool hasValue; };   // the members used here
+
+void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* val) {
+    BSTOptional_NiPoint3* dst = self;
+    if (self->hasValue) {
+        reinterpret_cast<float*>(dst)[0] = val->x;
+        reinterpret_cast<float*>(dst)[1] = val->y;
+        reinterpret_cast<float*>(dst)[2] = val->z;
     } else {
-        dst[0] = val[0];
-        dst[1] = val[1];
-        dst[2] = val[2];
-        self[0xC] = 1;
+        reinterpret_cast<float*>(dst)[0] = val->x;
+        reinterpret_cast<float*>(dst)[1] = val->y;
+        reinterpret_cast<float*>(dst)[2] = val->z;
+        self->hasValue = true;
     }
 }
+}   // namespace ns_BSTOptional_NiPoint3_SetValue
 
 // @f4 0x1409e4da0  bscore/BSTOptional.h:258
 uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)

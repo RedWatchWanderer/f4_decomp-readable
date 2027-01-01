@@ -209,9 +209,9 @@ extern void* IMovementPlannerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
-void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlannerAgentNavmeshBounds* object, void* const* arStage)
+void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlannerAgentNavmeshBounds* object, const BSFixedString* arStage)
 {
-    void* key = *arStage;
+    void* key = arStage->pData;
     if (key == IMovementPathManagerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x20 : 0;
     }

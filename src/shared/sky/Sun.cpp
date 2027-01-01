@@ -7,6 +7,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/FixedString.h"
 #include "Setting.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -548,12 +549,12 @@ unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* s
 // @f4 0x14065bbc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Sun_lambda_0588c63f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Sun_lambda_0588c63f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool Sun_lambda_0588c63f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

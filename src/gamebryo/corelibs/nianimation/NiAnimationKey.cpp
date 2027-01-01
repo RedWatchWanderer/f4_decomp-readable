@@ -7,6 +7,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
+#include "layout/NiStream.h"
 
 // @f4 0x141c2bf80  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:65
 int NiAnimationKey_CreateFromStream()
@@ -28,9 +29,9 @@ struct AccumTarget {
     uint64_t total;
 };
 
-void NiAnimationKey_LoadBinary(uint64_t value, void* stream)
+void NiAnimationKey_LoadBinary(uint64_t value, layout::NiStream* stream)
 {
-    AccumTarget* target = *(AccumTarget**)((char*)stream + 0x398);
+    AccumTarget* target = reinterpret_cast<AccumTarget*>(stream->m_pkIstr);
     uint64_t delta = target->accum(value, 4);
     target->total += delta;
 }

@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "enums/BSPlatform_BSLegalDocument_DocumentType.h"
+#include "layout/std_unique_ptr_char_0.h"
 
 // @f4 0x14256c220  bsplatform/BSLegalDocument.cpp:36
 namespace ns_BSPlatform_BSLegalDocument_ctor {
@@ -592,17 +593,17 @@ void operator_delete_array(void* object);
 
 // Moves the object the source holder owns into the target holder: the source is cleared, and the target's old object
 // is released with operator_delete_array unless it is the same one. Returns the target.
-void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(void** target, void** source)
+void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(layout::std_unique_ptr_char_0* target, void** source)
 {
-    if (target != source) {
+    if (reinterpret_cast<void**>(target) != source) {
         void* moved = *source;
         *source = 0;
-        if (moved != *target) {
-            operator_delete_array(*target);
-            *target = moved;
+        if (moved != target->_Myptr) {
+            operator_delete_array(target->_Myptr);
+            target->_Myptr = reinterpret_cast<char*>(moved);
         }
     }
-    return target;
+    return reinterpret_cast<void**>(target);
 }
 
 // @f4 0x14256cbf0  VC/Memory:1540
@@ -621,11 +622,11 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t(void** hold
 void operator_delete_array(void* object);
 
 // Replaces the object the holder points to: releases the old one with operator_delete_array unless it is the same one.
-void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(void** holder, void* object)
+void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(layout::std_unique_ptr_char_0* holder, void* object)
 {
-    if (object != *holder) {
-        operator_delete_array(*holder);
-        *holder = object;
+    if (object != holder->_Myptr) {
+        operator_delete_array(holder->_Myptr);
+        holder->_Myptr = reinterpret_cast<char*>(object);
     }
 }
 

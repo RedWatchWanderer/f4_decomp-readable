@@ -41,16 +41,23 @@
 #include "types/GameMenuBase.h"
 #include "enums/BSGraphics.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1412965f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool LoadingMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_3917b636_operator_call
@@ -1174,10 +1181,10 @@ namespace ns_LoadingMenu_lambda_8039c3bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_8039c3bc_operator_call(unsigned int* apValue, void** aHandle)
+bool LoadingMenu_lambda_8039c3bc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_8039c3bc_operator_call
@@ -1187,10 +1194,10 @@ namespace ns_LoadingMenu_lambda_2ba19e67_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** aHandle)
+bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_2ba19e67_operator_call
@@ -1199,9 +1206,9 @@ bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** aHa
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_Streamer_RescheduleEntry_NiTexture(void*, void*, int);
 
-bool LoadingMenu_lambda_dcf53a69_operator_call(int* self, void** aHandle)
+bool LoadingMenu_lambda_dcf53a69_operator_call(int* self, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* v = *aHandle;
+    void* v = aHandle->pEntry;
     if (v) {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, v, *self);
     }
@@ -1213,10 +1220,10 @@ namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_45f6a9a2_operator_call(unsigned int* apValue, void** aHandle)
+bool LoadingMenu_lambda_45f6a9a2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call
@@ -1226,10 +1233,10 @@ namespace ns_LoadingMenu_lambda_e3efac60_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LoadingMenu_lambda_e3efac60_operator_call(unsigned int* apValue, void** aHandle)
+bool LoadingMenu_lambda_e3efac60_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LoadingMenu_lambda_e3efac60_operator_call
@@ -1913,6 +1920,17 @@ void TESLoadScreenPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14129b7c0  game/interface/menus/LoadingMenu.cpp:600
 namespace ns_CollectGoodLoadingScreensFunctor_operator_call {
+struct BSScrapArray_TESLoadScreen { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_TESLoadScreen { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct CollectGoodLoadingScreensFunctor   // the members used here
+{
+    char pad00[0x8];
+    unsigned int* rNumNonDefaultScreens;   // 0x08
+    BSScrapArray_TESLoadScreen* rArtScreensA;   // 0x10
+    BSTArray_TESLoadScreen* rValidScreensA;   // 0x18
+    unsigned int uiArtNonDefault;   // 0x20
+};
+
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char appMain[];
@@ -1920,21 +1938,21 @@ unsigned char TESLoadScreen_CanDisplay(__int64);
 unsigned char TESLoadScreen_IsDefaultLoadScreen(__int64);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
+int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunctor* a0, TESForm* apForm)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
+    TESForm* v1005;
+    CollectGoodLoadingScreensFunctor* v1006;
     unsigned int v1007;
     unsigned int v1008;
     unsigned char v1009;
-    __int64 v1010;
-    __int64 v1023;
+    TESForm* v1010;
+    TESForm* v1023;
     unsigned char defaultLoadScreen;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1039;
+    BSScrapArray_TESLoadScreen* v1039;
     __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
@@ -1945,7 +1963,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
     __int64 v1059;
     __int64 v1060;
     __int64 v1061;
-    __int64 v1062;
+    BSScrapArray_TESLoadScreen* v1062;
     __int64 v1063;
 
     unsigned int v1065;
@@ -1955,7 +1973,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
     __int64 v1081;
     __int64 v1082;
     __int64 v1083;
-    __int64 v1084;
+    BSTArray_TESLoadScreen* v1084;
     __int64 v1085;
     __int64 v1086;
     unsigned int v1087;
@@ -1970,62 +1988,62 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
     __int64 t22;
     __int64 t29;
     v1004 = (__int64)((__int64)(*(__int64*)appMain));
-    v1005 = (__int64)((__int64)(apForm));
-    v1006 = (__int64)((__int64)(a0));
+    v1005 = apForm;
+    v1006 = a0;
     if ((unsigned char)*(unsigned char*)((char*)(v1004) + 37) != (unsigned char)0) {
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(apForm)) + 16));
+        v1007 = (unsigned int)(static_cast<int>(apForm->iFormFlags));
         v1008 = (unsigned int)(v1007 >> (unsigned char)10);
         v1009 = (unsigned char)((unsigned char)(v1008) & (unsigned char)1);
     } else {
-        v1010 = (__int64)((__int64)(apForm));
+        v1010 = apForm;
         v1009 = (unsigned char)TESLoadScreen_CanDisplay((__int64)(v1010));
     }
     __int64 v1064;
     if (v1009 != (unsigned char)0) {
-        v1023 = (__int64)(v1005);
+        v1023 = v1005;
         defaultLoadScreen = (unsigned char)TESLoadScreen_IsDefaultLoadScreen((__int64)(v1023));
         if (defaultLoadScreen == (unsigned char)0) {
-            v1037 = (__int64)(*(__int64*)((char*)(v1006) + 8));
+            v1037 = (__int64)(v1006->rNumNonDefaultScreens);
             *(int*)((char*)(v1037)) += (int)1;
             v1038 = (__int64)(*(__int64*)((char*)(v1005) + 40));
             if (v1038 == (__int64)0) goto LocalL;
             if ((__int64)*(__int64*)((char*)(v1038)) == (__int64)0) goto LocalL;
-            v1039 = (__int64)(*(__int64*)((char*)(v1006) + 16));
+            v1039 = v1006->rArtScreensA;
             v1040 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
             v1041 = (__int64)((__int64)&lframe);
-            v1042 = (unsigned int)(*(int*)((char*)(v1039) + 16));
-            v1043 = (__int64)(v1039 + (__int64)24);
+            v1042 = (unsigned int)(static_cast<int>(v1039->uiAllocSize));
+            v1043 = (__int64)(reinterpret_cast<__int64>(v1039) + (__int64)24);
             v1044 = (unsigned int)((int)8);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1040);
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1039);
             addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1043), (__int64)(v1041), (int)((int)(v1042)), (int)((int)(v1044)));
             if (addUninitialized != (unsigned int)(-1)) {
                 v1058 = (unsigned int)(addUninitialized);
-                v1059 = (__int64)(*(__int64*)((char*)(v1039) + 8));
+                v1059 = (__int64)(v1039->pBuffer);
                 t13 = (__int64)(v1058 << (int)3);
                 v1060 = (__int64)(v1059 + t13);
                 if (v1060 != (__int64)0) {
                     *(__int64*)((char*)(v1060)) = (__int64)(v1005);
                 }
             }
-            *(int*)((char*)(v1006) + 32) += (int)1;
+            v1006->uiArtNonDefault += (int)1;
             goto LocalL;
         }
         v1061 = (__int64)(*(__int64*)((char*)(v1005) + 40));
         if (v1061 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1061)) != (__int64)0) {
-                v1062 = (__int64)(*(__int64*)((char*)(v1006) + 16));
+                v1062 = v1006->rArtScreensA;
                 v1063 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
                 v1064 = (__int64)((__int64)&lframe);
-                v1065 = (unsigned int)(*(int*)((char*)(v1062) + 16));
-                v1066 = (__int64)(v1062 + (__int64)24);
+                v1065 = (unsigned int)(static_cast<int>(v1062->uiAllocSize));
+                v1066 = (__int64)(reinterpret_cast<__int64>(v1062) + (__int64)24);
                 v1067 = (unsigned int)((int)8);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
                 *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1062);
                 addUninitialized2 = (int)BSTArrayBase_AddUninitialized((__int64)(v1066), (__int64)(v1064), (int)((int)(v1065)), (int)((int)(v1067)));
                 if (addUninitialized2 != (unsigned int)(-1)) {
                     v1081 = (unsigned int)(addUninitialized2);
-                    v1082 = (__int64)(*(__int64*)((char*)(v1062) + 8));
+                    v1082 = (__int64)(v1062->pBuffer);
                     t22 = (__int64)(v1081 << (int)3);
                     v1083 = (__int64)(v1082 + t22);
                     if (v1083 != (__int64)0) {
@@ -2035,18 +2053,18 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
             }
         }
         LocalL:;
-        v1084 = (__int64)(*(__int64*)((char*)(v1006) + 24));
+        v1084 = v1006->rValidScreensA;
         v1085 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         v1086 = (__int64)((__int64)&lframe);
-        v1087 = (unsigned int)(*(int*)((char*)(v1084) + 8));
-        v1088 = (__int64)(v1084 + (__int64)16);
+        v1087 = (unsigned int)(static_cast<int>(v1084->iAllocSize));
+        v1088 = (__int64)(reinterpret_cast<__int64>(v1084) + (__int64)16);
         v1089 = (unsigned int)((int)8);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1085);
         *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1084);
         addUninitialized3 = (int)BSTArrayBase_AddUninitialized((__int64)(v1088), (__int64)(v1086), (int)((int)(v1087)), (int)((int)(v1089)));
         if (addUninitialized3 != (unsigned int)(-1)) {
             v1104 = (unsigned int)(addUninitialized3);
-            v1105 = (__int64)(*(__int64*)((char*)(v1084)));
+            v1105 = (__int64)(v1084->pBuffer);
             t29 = (__int64)(v1104 << (int)3);
             v1106 = (__int64)(v1105 + t29);
             v1107 = (unsigned int)((int)1);

@@ -10,6 +10,10 @@
 #include <math.h>
 #include <new>
 #include "BSTArray.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSFixedString.h"
+#include "layout/BSFixedStringCS.h"
+#include "layout/BSFixedStringWCS.h"
 
 // @f4 0x141b41a60  bssystem/BSFixedString.cpp:888
 // Does nothing (an empty override or callback).
@@ -361,10 +365,10 @@ BSFixedString::BSFixedString(const BSFixedStringCS& aRhs)
 }   // namespace ns_BSFixedString_ctor_BSFixedStringCS
 
 // @f4 0x141b41e40  bssystem/BSFixedString.cpp:1002
-void* BSFixedString_ctor_3(void* rcx, void* aRhs)
+void* BSFixedString_ctor_3(layout::BSFixedString* rcx, void* aRhs)
 {
     void* temp = *static_cast<void**>(aRhs);
-    *static_cast<void**>(rcx) = temp;
+    rcx->pData = reinterpret_cast<layout::BSStringPool_Entry*>(temp);
     *static_cast<void**>(aRhs) = nullptr;
     return rcx;
 }
@@ -500,14 +504,14 @@ FixedString& FixedString::BSFixedString_operator_assign_BSFixedStringCS(const Fi
 }   // namespace ns_BSFixedString_operator_assign_BSFixedStringCS
 
 // @f4 0x141b41fc0  bssystem/BSFixedString.cpp:1057
-extern "C" void* BSFixedString_operator_assign_2(void* dest, void* aRhs)
+extern "C" void* BSFixedString_operator_assign_2(layout::BSFixedString* dest, void* aRhs)
 {
     void* src_val = *static_cast<void**>(aRhs);
-    void* dest_val = *static_cast<void**>(dest);
+    void* dest_val = dest->pData;
 
     if (src_val != dest_val)
     {
-        *static_cast<void**>(dest) = src_val;
+        dest->pData = reinterpret_cast<layout::BSStringPool_Entry*>(src_val);
         *static_cast<void**>(aRhs) = dest_val;
     }
 
@@ -1047,9 +1051,9 @@ BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& aRhs)
 }
 
 // @f4 0x141b427c0  bssystem/BSFixedString.cpp:1335
-extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* aRhs)
+extern "C" void* BSFixedStringCS_ctor_3(layout::BSFixedStringCS* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
@@ -1075,15 +1079,15 @@ void BSStringPool_Entry_Release(void** slot);
 
 // src: reasoned name — BSFixedString::operator=(const char*): replaces a string
 // handle with the interned form of text and releases the previous handle.
-void** AssignStringHandle(void** self, const char* apString)
+void** AssignStringHandle(layout::BSFixedStringCS* self, const char* apString)
 {
-    void* ptemp = *self;
+    void* ptemp = self->pData;
     if (apString)
-        GetEntry_char(self, apString, true);
+        GetEntry_char(reinterpret_cast<void**>(self), apString, true);
     else
-        *self = nullptr;
+        self->pData = nullptr;
     BSStringPool_Entry_Release(&ptemp);
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSFixedStringCS_operator_shl
 
@@ -1134,12 +1138,12 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
 // @f4 0x141b428c0  bssystem/BSFixedString.cpp:1378
 extern "C" void BSStringPool_Entry_Release(void* self);
 
-extern "C" void* BSFixedStringCS_operator_assign_2(void* self, void** other)
+extern "C" void* BSFixedStringCS_operator_assign_2(layout::BSFixedStringCS* self, void** other)
 {
     void* value = *other;
-    if (value != *reinterpret_cast<void**>(self)) {
+    if (value != self->pData) {
         BSStringPool_Entry_Release(self);
-        *reinterpret_cast<void**>(self) = *other;
+        self->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*other);
         *other = nullptr;
     }
     return self;
@@ -1421,9 +1425,9 @@ BSFixedStringWCS::BSFixedStringWCS(const BSFixedStringWCS& aRhs)
 }   // namespace ns_BSFixedStringWCS_ctor_2
 
 // @f4 0x141b42be0  bssystem/BSFixedString.cpp:1487
-extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* aRhs)
+extern "C" void* BSFixedStringWCS_ctor_3(layout::BSFixedStringWCS* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
@@ -1519,12 +1523,12 @@ LocalRefCountedNode** BSFixedStringWCS_operator_assign(LocalRefCountedNode** han
 namespace ns_BSFixedStringWCS_operator_assign_2 {
 extern "C" void BSStringPool_Entry_Release(void* self);
 
-extern "C" void* BSFixedStringWCS_operator_assign_2(void* self, void** aRhs)
+extern "C" void* BSFixedStringWCS_operator_assign_2(layout::BSFixedStringWCS* self, void** aRhs)
 {
     void* value = *aRhs;
-    if (value != *reinterpret_cast<void**>(self)) {
+    if (value != self->pData) {
         BSStringPool_Entry_Release(self);
-        *reinterpret_cast<void**>(self) = *aRhs;
+        self->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*aRhs);
         *aRhs = nullptr;
     }
     return self;
@@ -2479,7 +2483,7 @@ struct Job
 
 void BSStringPool_Entry_CreateAfter(void* first, void* second, void* third, uint32_t fourth, uint32_t fifth, bool sixth);
 
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361(long* state, uint32_t* arSleeper, const Job* arFunctor)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361(long* state, BSSafeSleep* arSleeper, const Job* arFunctor)
 {
     bool acquired = _InterlockedCompareExchange(state, static_cast<long>(0x80000000), 1) == 1;
     if (acquired)
@@ -2493,9 +2497,9 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361(long* state, 
     else
     {
         _InterlockedDecrement(state);
-        if (*arSleeper < 10000)
+        if (arSleeper->uiCounter < 10000)
         {
-            ++*arSleeper;
+            ++arSleeper->uiCounter;
             Sleep(0);
         }
         else
@@ -2572,7 +2576,7 @@ struct LockedJobArgs
 
 void BSStringPool_Entry_CreateIndirect(void* first, void* second, uint16_t count);
 
-bool TryRunLockedJob(volatile long* lock, uint32_t* arSleeper, const LockedJobArgs& arFunctor)
+bool TryRunLockedJob(volatile long* lock, BSSafeSleep* arSleeper, const LockedJobArgs& arFunctor)
 {
     bool acquired = _InterlockedCompareExchange(lock, (long)0x80000000, 1) == 1;
     if (acquired) {
@@ -2582,8 +2586,8 @@ bool TryRunLockedJob(volatile long* lock, uint32_t* arSleeper, const LockedJobAr
         _InterlockedExchange(lock, 0);
     } else {
         _InterlockedDecrement(lock);
-        if (*arSleeper < 10000) {
-            ++*arSleeper;
+        if (arSleeper->uiCounter < 10000) {
+            ++arSleeper->uiCounter;
             Sleep(0);
         } else {
             Sleep(1);
@@ -2614,7 +2618,7 @@ struct WorkDesc {
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t word, uint32_t dword14, uint32_t dword18, uint8_t byte1c);
 
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(AlignedLock* lock, uint32_t* arSleeper, WorkDesc* arFunctor)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(AlignedLock* lock, BSSafeSleep* arSleeper, WorkDesc* arFunctor)
 {
     bool acquired = _InterlockedCompareExchange(&lock->uiVal, (long)0x80000000, 1) == 1;
     if (acquired)
@@ -2628,9 +2632,9 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(AlignedLock* 
     else
     {
         _InterlockedDecrement(&lock->uiVal);
-        if (*arSleeper < 10000)
+        if (arSleeper->uiCounter < 10000)
         {
-            ++*arSleeper;
+            ++arSleeper->uiCounter;
             Sleep(0);
         }
         else
@@ -2712,7 +2716,7 @@ struct WorkDesc {
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t word, uint32_t dword14, uint32_t dword18, uint8_t byte1c);
 
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(AlignedLock* lock, uint32_t* arSleeper, WorkDesc* arFunctor)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(AlignedLock* lock, BSSafeSleep* arSleeper, WorkDesc* arFunctor)
 {
     bool acquired = _InterlockedCompareExchange(&lock->uiVal, (long)0x80000000, 1) == 1;
     if (acquired)
@@ -2726,9 +2730,9 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(AlignedLock* 
     else
     {
         _InterlockedDecrement(&lock->uiVal);
-        if (*arSleeper < 10000)
+        if (arSleeper->uiCounter < 10000)
         {
-            ++*arSleeper;
+            ++arSleeper->uiCounter;
             Sleep(0);
         }
         else
@@ -3003,30 +3007,32 @@ void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t 
 
 // @f4 0x141b45220  bssystem/BSFixedString.cpp:93
 namespace ns_BucketTable_AlignedLock_AcquireRead {
+struct AlignedLock { unsigned int uiVal; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // Acquires the lock word by atomically incrementing it while the busy bit is clear;
 // backs off with Sleep when the lock is held. src: modding community (BSSpinLock)
-void BucketTable_AlignedLock_AcquireRead(uint32_t* lock, uint32_t* arSleeper) {
-    long* p = (long*)lock;
-    long old = *p;
+void BucketTable_AlignedLock_AcquireRead(AlignedLock* lock, BSSafeSleep* arSleeper) {
+    AlignedLock* p = lock;
+    long old = p->uiVal;
     long uioldLockCount = old & 0x7FFFFFFF;
-    old = _InterlockedCompareExchange(p, uioldLockCount + 1, uioldLockCount);
+    old = _InterlockedCompareExchange(reinterpret_cast<long*>(p), uioldLockCount + 1, uioldLockCount);
     if (old == uioldLockCount)
         return;
     for (;;) {
         if (old < 0) {
-            uint32_t c = *arSleeper;
+            uint32_t c = arSleeper->uiCounter;
             if (c < 10000) {
-                *arSleeper = c + 1;
+                arSleeper->uiCounter = c + 1;
                 Sleep(0);
             } else {
                 Sleep(1);
             }
-            old = *p;
+            old = p->uiVal;
         }
         uioldLockCount = old & 0x7FFFFFFF;
-        old = _InterlockedCompareExchange(p, uioldLockCount + 1, uioldLockCount);
+        old = _InterlockedCompareExchange(reinterpret_cast<long*>(p), uioldLockCount + 1, uioldLockCount);
         if (old == uioldLockCount)
             break;
     }

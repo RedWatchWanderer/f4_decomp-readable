@@ -34,6 +34,9 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "fields/hknpCollisionQueryContext.h"
 #include "types/hknpCollisionQueryType.h"
+#include "layout/hkArray_Codec32.h"
+#include "layout/hkResult.h"
+#include "layout/hkcdDynamicTree_DynamicStorage.h"
 
 // @f4 0x141522210  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:117
 namespace ns_hknpDynamicCompoundShape_optimize {
@@ -25560,15 +25563,15 @@ int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNodeCapacity(const 
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNodeCapacity
 
 // @f4 0x14153d0b0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:144
-__int64 hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape(const __int64* value)
+layout::hkcdDynamicTree_Codec32* hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape(const layout::hkcdDynamicTree_DynamicStorage* value)
 {
-    return *value;
+    return value->m_nodes.m_data;
 }
 
 // @f4 0x14153d0c0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:143
-__int64 hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2(const __int64* value)
+layout::hkcdDynamicTree_Codec32* hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2(const layout::hkcdDynamicTree_DynamicStorage* value)
 {
-    return *value;
+    return value->m_nodes.m_data;
 }
 
 // @f4 0x14153d0d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:402
@@ -28027,7 +28030,7 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(Da
 // @f4 0x141541dc0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:201
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(uint64_t, uint64_t, uint64_t);
 
-uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(int64_t *self,int *res)
+uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDynamicTree_DynamicStorage* self,layout::hkResult* res)
 
 {
 
@@ -28039,13 +28042,13 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(int64_t *self,in
 
   uint8_t auStackX_8 [8];
 
-  if ((short)self[2] == 0) {
+  if ((short)reinterpret_cast<int64_t*>(self)[2] == 0) {
 
     codec = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
 
     value2 = *codec;
 
-    *res = value2;
+    res->m_enum = value2;
 
     if (value2 != 0) {
 
@@ -28057,13 +28060,13 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(int64_t *self,in
 
   else {
 
-    *res = 0;
+    res->m_enum = 0;
 
   }
 
-  value1 = *(uint16_t *)(self + 2);
+  value1 = self->m_firstFree;
 
-  *(uint16_t *)(self + 2) = *(uint16_t *)((uint64_t)value1 * 0x20 + *self);
+  self->m_firstFree = *(uint16_t *)((uint64_t)value1 * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
 
   return value1;
 

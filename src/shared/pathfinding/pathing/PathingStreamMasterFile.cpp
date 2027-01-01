@@ -454,15 +454,19 @@ int MasterFilePathingStreamGetSize_GetType()
 }
 
 // @f4 0x14077c7a0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:335
+namespace ns_MasterFilePathingStreamGetSize_DoWrite {
+struct MasterFilePathingStreamGetSize { char pad00[0x8]; unsigned int iSize; };   // the members used here
+
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
+uint8_t MasterFilePathingStreamGetSize_DoWrite(MasterFilePathingStreamGetSize* self, uint64_t arText)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) + 4);
+    self->iSize = (self->iSize + 4);
     const uint64_t callResult1 = BSFixedString_QLength(arText);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) + static_cast<uint32_t>(callResult1));
+    self->iSize = (self->iSize + static_cast<uint32_t>(callResult1));
     return 1;
 }
+}   // namespace ns_MasterFilePathingStreamGetSize_DoWrite
 
 // @f4 0x14077c7c0  shared/pathfinding/pathing/PathingStreamMasterFile.h:151
 extern int MasterFilePathingStreamGetSize_GetClassType_icrc;

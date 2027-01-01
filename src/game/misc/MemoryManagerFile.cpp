@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "shared/BSSystemFile.h"
+#include "types/MemoryManagerFile.h"
 
 // @f4 0x140d551c0  game/misc/MemoryManagerFile.cpp:23
 void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
@@ -46,12 +47,12 @@ void MemoryManagerFile_dtor(MemoryManagerFile* apThis)
 uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
+uint32_t MemoryManagerFile_Read(MemoryManagerFile* self, char* apData, char* aSize)
 {
     uint32_t uiread;
-    uint32_t result1 = BSSystemFile_DoRead((self + 0x8), apData, aSize, &uiread);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoRead((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiread);
+    self->File.uiFlags &= 0x80000000;
+    self->File.uiFlags |= result1;
     uint32_t value2 = uiread;
     return value2;
 }
@@ -60,12 +61,12 @@ uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
 uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
+uint32_t MemoryManagerFile_Write(MemoryManagerFile* self, char* apData, char* aSize)
 {
     uint32_t uiwritten;
-    uint32_t result1 = BSSystemFile_DoWrite((self + 0x8), apData, aSize, &uiwritten);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoWrite((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiwritten);
+    self->File.uiFlags &= 0x80000000;
+    self->File.uiFlags |= result1;
     uint32_t value2 = uiwritten;
     return value2;
 }
@@ -74,12 +75,12 @@ uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
 uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Size(char* self)
+uint32_t MemoryManagerFile_Size(MemoryManagerFile* self)
 {
     uint32_t uisize;
-    uint32_t result1 = BSSystemFile_DoGetSize((self + 0x8), &uisize);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoGetSize((reinterpret_cast<char*>(&self->File)), &uisize);
+    self->File.uiFlags &= 0x80000000;
+    self->File.uiFlags |= result1;
     uint32_t value2 = uisize;
     return value2;
 }

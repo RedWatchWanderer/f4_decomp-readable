@@ -17,6 +17,7 @@
 #include "fields/hknpSolverData.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkTaskGraph.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
 
 // @f4 0x1418f42f0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:74
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
@@ -2006,6 +2007,8 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418f62c0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -2022,12 +2025,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -2044,7 +2047,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData
 
@@ -2665,6 +2668,8 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418f6970  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -2681,12 +2686,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -2703,7 +2708,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, vo
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2
 

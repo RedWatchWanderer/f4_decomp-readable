@@ -25,6 +25,9 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ExtraDataList.h"
 #include "types/TESFullName.h"
+#include "types/BGSWorldLocation.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1400dfe30  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -51,16 +54,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TeleportData_lambda_3763db3e_operator_call(void **item);
+    bool TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TeleportData_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -559,16 +562,16 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 // @f4 0x1400e0160  shared/extradata/TeleportData.cpp:199
 uint64_t DoorTeleportData_GetTeleportSpace();
 
-uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOutTeleportWorld)
+uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, BGSWorldLocation* arOutTeleportWorld)
 {
     const uint64_t callResult1 = DoorTeleportData_GetTeleportSpace();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
-    *reinterpret_cast<uint64_t*>(arOutTeleportWorld + 0x10) = callResult1;
-    *reinterpret_cast<uint32_t*>(arOutTeleportWorld) = value2;
+    arOutTeleportWorld->pSpace = reinterpret_cast<TESForm*>(callResult1);
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.x) = value2;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    *reinterpret_cast<uint32_t*>(arOutTeleportWorld + 0x4) = value5;
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    *reinterpret_cast<uint32_t*>(arOutTeleportWorld + 0x8) = value7;
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = value7;
     return callResult1;
 }
 

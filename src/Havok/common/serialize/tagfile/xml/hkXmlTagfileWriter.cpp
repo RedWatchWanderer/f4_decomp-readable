@@ -554,25 +554,30 @@ template void hkArrayBase<hkDataClass_MemberInfo>::_setSize(hkMemoryAllocator& a
 }   // namespace ns_hkArrayBase_hkDataClass_MemberInfo_setSize
 
 // @f4 0x1417f2980  Havok/common/base/container/pointermap/hkMap.cxx:56
-void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(int64_t *self)
+namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear {
+struct Pair;
+struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(hkMapBase_hkDataObject_Handle* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x18;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear
 
 // @f4 0x1417f29b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_clearAndDeallocate {

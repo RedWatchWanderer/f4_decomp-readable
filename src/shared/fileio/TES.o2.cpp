@@ -19,6 +19,8 @@
 #include "shared/HandleRefObject.h"
 #include "types/bhkCharacterController.h"
 #include "types/BGSSaveLoadGame.h"
+#include "layout/NiNode.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
 
 // @f4 0x14010a5f0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized {
@@ -218,14 +220,14 @@ void DestroyGlobalHeapArray()
 }   // namespace ns_BGSDefaultObject_KillSDM
 
 // @f4 0x14010aa40  shared/tesforms/world/TESObjectCELL.h:1284
-extern "C" void* TESObjectCELL_Get3D();
+extern "C" layout::NiNode* TESObjectCELL_Get3D();
 
 extern "C" void* TESObjectCELL_MarkerNode()
 {
-    uint8_t* obj = static_cast<uint8_t*>(TESObjectCELL_Get3D());
-    if (obj != nullptr && static_cast<uint16_t>(1) < *reinterpret_cast<uint16_t*>(obj + 0x132)) {
-        uint8_t* arr = *reinterpret_cast<uint8_t**>(obj + 0x128);
-        return *reinterpret_cast<void**>(arr + 8);
+    layout::NiNode* obj = TESObjectCELL_Get3D();
+    if (obj != nullptr && static_cast<uint16_t>(1) < obj->m_kChildren.m_usSize) {
+        layout::NiPointer_NiAVObject* arr = obj->m_kChildren.m_pBase;
+        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arr) + 8);
     }
     return nullptr;
 }
@@ -2604,13 +2606,15 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData
 
 // @f4 0x14010d650  bsresource/bsresourcestreamer.h:55
 namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer {
-extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(uint64_t* rcx, uint32_t aPriority)
+struct StreamRequest { unsigned __int64 KeyHigh; };   // the members used here
+
+extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(StreamRequest* rcx, uint32_t aPriority)
 {
-    uint64_t* target = rcx;
+    StreamRequest* target = rcx;
     uint32_t low = aPriority;
     uint64_t high = static_cast<uint64_t>(low) << 32;
 
-    *target = (*target & 0xFFFFFFFF) | high;
+    target->KeyHigh = (target->KeyHigh & 0xFFFFFFFF) | high;
 }
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer
 

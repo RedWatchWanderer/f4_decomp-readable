@@ -29,6 +29,8 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/NiCollisionObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/NiTexture.h"
 
 // @f4 0x1428e0740  bsshader/BSShaderResourceManager.cpp:40
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
@@ -648,9 +650,9 @@ extern char BSGraphics_gRenderer;
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* target, void* source);
 
 // src: reasoned name (resolves a form from a reference; clears two out-params when the reference is null)
-void BSShaderResourceManager_ForwardRendererData(void* unused, void* apTexture, uint32_t* auiWidth, uint32_t* auiHeight)
+void BSShaderResourceManager_ForwardRendererData(void* unused, layout::NiTexture* apTexture, uint32_t* auiWidth, uint32_t* auiHeight)
 {
-    void* form = *(void**)((char*)apTexture + 0x38);
+    void* form = apTexture->pRendererTexture;
     if (form) {
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(&BSGraphics_gRenderer, form);
         return;
@@ -918,15 +920,15 @@ uint64_t BSGraphics_Renderer_FinishStreamingTextureUpgrade(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, uint64_t apTexture)
+void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, layout::NiTexture* apTexture)
 {
-    const uint64_t ptex = *reinterpret_cast<const uint64_t*>(apTexture + 0x38);
+    const uint64_t ptex = reinterpret_cast<uint64_t>(apTexture->pRendererTexture);
     if (ptex == 0) {
-        *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
+        apTexture->uiFlags = (apTexture->uiFlags & 0xffffffefu);
         return;
     }
     BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), ptex);
-    *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
+    apTexture->uiFlags = (apTexture->uiFlags & 0xffffffefu);
     return;
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade
@@ -1413,9 +1415,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, void** aHandle)
+bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

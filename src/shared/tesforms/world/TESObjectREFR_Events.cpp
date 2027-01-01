@@ -18,6 +18,9 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_TESObjectREFR.h"
 
 // @f4 0x140433f90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -44,16 +47,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectREFR_Events_lambda_3763db3e_operator_call(void **item);
+    bool TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -2509,16 +2512,16 @@ void HitData_dtor(__int64);
 void BSFixedString_ctor_2(__int64, __int64);
 void BSFixedString_dtor(__int64);
 
-void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, unsigned int auiSourceFormID, unsigned int auiProjectileFormID, __int64 arMaterial)
+void TESObjectREFR_Events_SendHit(layout::NiPointer_TESObjectREFR* ahTarget, layout::NiPointer_TESObjectREFR* ahCause, unsigned int auiSourceFormID, unsigned int auiProjectileFormID, __int64 arMaterial)
 {
     struct { __int64 q[33]; } lframe;
-    __int64 v1005;
+    layout::NiPointer_TESObjectREFR* v1005;
     __int64 v1006;
     unsigned int v1007;
     unsigned int v1008;
-    __int64 v1009;
-    __int64 v1023;
-    __int64 v1024;
+    layout::NiPointer_TESObjectREFR* v1009;
+    TESObjectREFR* v1023;
+    TESObjectREFR* v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 tESHitEvent;
@@ -2550,23 +2553,23 @@ void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, unsigned in
     __int64 t22;
     unsigned int t24;
     __int64 v_w_rsp;
-    v1005 = (__int64)((__int64)(ahTarget));
+    v1005 = ahTarget;
     v1006 = (__int64)((__int64)&lframe);
     v1007 = (unsigned int)((unsigned int)(auiProjectileFormID));
     v1008 = (unsigned int)((unsigned int)(auiSourceFormID));
-    v1009 = (__int64)((__int64)(ahCause));
+    v1009 = ahCause;
     HitData_ctor((__int64)(v1006));
-    v1023 = (__int64)(*(__int64*)((char*)(v1005)));
+    v1023 = v1005->m_pObject;
     *(__int64*)((char*)((__int64)&lframe) + 224) = (__int64)(v1023);
     if (v1023 != (__int64)0) {
-        t3 = (__int64)((__int64)&*(int*)((char*)(v1023) + 40));
+        t3 = (__int64)((__int64)&v1023->m_uiRefCount);
         t5 = (int)_InterlockedIncrement((long*)(t3));
     }
     *(__int64*)((char*)((__int64)&lframe) + 224) = (__int64)(v1023);
-    v1024 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1024 = v1009->m_pObject;
     *(__int64*)((char*)((__int64)&lframe) + 232) = (__int64)(v1024);
     if (v1024 != (__int64)0) {
-        t7 = (__int64)((__int64)&*(int*)((char*)(v1024) + 40));
+        t7 = (__int64)((__int64)&v1024->m_uiRefCount);
         t9 = (int)_InterlockedIncrement((long*)(t7));
     }
     v1025 = (__int64)((__int64)(arMaterial));
@@ -5450,7 +5453,7 @@ namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent {
 void* QSource_TESLimbCrippleEvent(void* a, bool b, void** c, bool d);
 void BSTEventSource_TESLimbCrippleEvent_Notify(void* obj, void* args);
 
-void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCrippledActor, bool d) {
+void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, layout::NiPointer_TESObjectREFR* ahCrippledActor, bool d) {
     struct {
         void* ref;
         void* a;
@@ -5458,7 +5461,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCripple
         bool d;
     } args;
 
-    void* first = *ahCrippledActor;
+    void* first = ahCrippledActor->m_pObject;
     args.ref = first;
     if (first) {
         _InterlockedIncrement((long*)((char*)first + 0x28));
@@ -5468,7 +5471,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCripple
     args.b = b;
     args.d = d;
 
-    void* obj = QSource_TESLimbCrippleEvent(a, b, ahCrippledActor, d);
+    void* obj = QSource_TESLimbCrippleEvent(a, b, reinterpret_cast<void**>(ahCrippledActor), d);
     BSTEventSource_TESLimbCrippleEvent_Notify(obj, &args);
 
     void* ref = args.ref;
@@ -5480,7 +5483,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCripple
         }
     }
 
-    void* held = *ahCrippledActor;
+    void* held = ahCrippledActor->m_pObject;
     if (held) {
         void* sub = (char*)held + 0x20;
         if ((_InterlockedDecrement((long*)((char*)sub + 8)) & 0x3ff) == 0) {

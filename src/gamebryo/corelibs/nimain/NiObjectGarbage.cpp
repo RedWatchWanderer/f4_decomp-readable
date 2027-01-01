@@ -564,25 +564,28 @@ void* NiPointer_NiRefObject_scalar_deleting_dtor(void** self, uint32_t flags) {
 
 // @f4 0x141ba6000  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+struct NiPointer_NiRefObject { NiRefObject* m_pObject; };   // the members used here
+
 uint64_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(uint64_t self, uint64_t arElem)
+uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena* self, NiPointer_NiRefObject* arElem)
 {
     const uint64_t callResult161 = BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (!(callResult161 == 0)) {
-        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arElem);
-        *reinterpret_cast<uint64_t*>(callResult161) = value261;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arElem);
+        NiRefObject* value261 = arElem->m_pObject;
+        *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value261);
+        NiRefObject* value321 = arElem->m_pObject;
         if (!(value321 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
         }
-        *reinterpret_cast<uint64_t*>(callResult161) = value321;
+        *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value321);
     }
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(self + 0x30);
+    const uint32_t value471 = self->Size;
     return (value471 - 1);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add

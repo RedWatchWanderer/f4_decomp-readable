@@ -574,17 +574,19 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_c
 
 // @f4 0x140822150  shared/animation/SimpleAnimationGraphManagerHolder.cpp:40
 namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor {
+struct SimpleAnimationGraphManagerLoadingTask { char pad00[0x34]; int eState; };   // the members used here
+
 extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
 extern "C" void IAnimationGraphManagerLoadingTask_CancelLoadingTask(void* self);
 extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self);
 
-extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
+extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraphManagerLoadingTask* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    int32_t state = *reinterpret_cast<int32_t*>(p + 0x34);
+    SimpleAnimationGraphManagerLoadingTask* p = self;
+    int32_t state = p->eState;
     *reinterpret_cast<void**>(p) = &SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
-    *reinterpret_cast<void**>(p + 0x60) = &SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x60) = &SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
     if (state < 4) {
         IAnimationGraphManagerLoadingTask_CancelLoadingTask(self);
     }

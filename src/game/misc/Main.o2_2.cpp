@@ -68,6 +68,7 @@
 #include "enums/Scaleform_Key.h"
 #include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
 #include "types/BSMsgDialogSystemUtility.h"
+#include "layout/BSEventFlag.h"
 
 // @f4 0x140d35930  game/misc/Main.cpp:3162
 namespace ns_WinMain {
@@ -516,6 +517,8 @@ extern "C" void Main_OnIdle_UpdateIOManager()
 
 // @f4 0x140d39850  game/misc/Main.cpp:4529
 namespace ns_Main_OnIdle_GeneralUpdate {
+struct Main { char pad00[0x2a]; bool bFreezeTime; char pad2b[0x1a5]; bool bInMenuMode; };   // the members used here
+
 void Calendar_Update(char*, float);
 void BGSImpactManager_CleanCollisionSoundHistory(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -525,11 +528,11 @@ extern char* appTimer_uiLastTime;
 extern float appTimer_fDelta;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Main_OnIdle_GeneralUpdate(char* self)
+void Main_OnIdle_GeneralUpdate(Main* self)
 {
-    uint8_t value1 = *((self + 0x1D0));
+    uint8_t value1 = self->bInMenuMode;
     if (value1 == 0) {
-        uint8_t value2 = *((self + 0x2A));
+        uint8_t value2 = self->bFreezeTime;
         if (value2 == 0) {
             char* value3 = Main_spWorldRoot;
             float value4 = appTimer_fDelta;
@@ -3595,13 +3598,16 @@ bool Main_lambda_238b8313_operator_call(HandleOwner* owner, void** aHandle)
 
 // @f4 0x140d42650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Main_lambda_27bec282_operator_call {
+class Entry_CpuBuffer;
+struct RHandleType { Entry_CpuBuffer* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_27bec282_operator_call(unsigned int* apValue, void** aHandle)
+bool Main_lambda_27bec282_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Main_lambda_27bec282_operator_call
@@ -3619,52 +3625,64 @@ bool Main_lambda_c2a5c3a4_operator_call(unsigned int* apValue, void** appObject)
 
 // @f4 0x140d42750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Main_lambda_f1fa02b4_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_f1fa02b4_operator_call(unsigned int* apValue, void** aHandle)
+bool Main_lambda_f1fa02b4_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Main_lambda_f1fa02b4_operator_call
 
 // @f4 0x140d427d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Main_lambda_15a9bc91_operator_call {
+class Entry_StorageType;
+struct RHandleType { Entry_StorageType* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_15a9bc91_operator_call(unsigned int* apValue, void** aHandle)
+bool Main_lambda_15a9bc91_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Main_lambda_15a9bc91_operator_call
 
 // @f4 0x140d42850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Main_lambda_7349a79b_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_7349a79b_operator_call(unsigned int* apValue, void** aHandle)
+bool Main_lambda_7349a79b_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Main_lambda_7349a79b_operator_call
 
 // @f4 0x140d428d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Main_lambda_da074075_operator_call {
+class Entry_BSShaderData;
+struct RHandleType { Entry_BSShaderData* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_da074075_operator_call(unsigned int* apValue, void** aHandle)
+bool Main_lambda_da074075_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Main_lambda_da074075_operator_call
@@ -6749,18 +6767,20 @@ extern "C" UISaveLoadManager* UISaveLoadManager_ctor(UISaveLoadManager* self)
 
 // @f4 0x140d45f30  game/misc/Main.cpp:1086
 namespace ns_VMInitThread_ctor {
+struct VMInitThread { char pad00[0x50]; layout::BSEventFlag WorkDoneEvent; };   // the members used here
+
 void BSThread_ctor();
 extern char VMInitThread_vftable[];
 extern void* imp_CreateEventA;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* VMInitThread_ctor(char* self)
+char* VMInitThread_ctor(VMInitThread* self)
 {
     BSThread_ctor();
     *reinterpret_cast<char**>(self) = VMInitThread_vftable;
     char* result2 = reinterpret_cast<char* (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(imp_CreateEventA)(0, 0, 0, 0);
-    *reinterpret_cast<char**>((self + 0x50)) = result2;
-    return self;
+    self->WorkDoneEvent.hEvent = result2;
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_VMInitThread_ctor
 
@@ -7888,16 +7908,19 @@ void BSTEventSource_UserEventEnabledEvent_dtor(Object* object) {
 
 // @f4 0x140d46ee0  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BGSImpactManager {
+class BSTListNode_CollisionSoundHistoryItem;
+struct BSTList_CollisionSoundHistoryItem { BSTListNode_CollisionSoundHistoryItem* pList; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_Clear_BGSImpactManager(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_dtor_BGSImpactManager(void* apArg1)
+void BSTList_dtor_BGSImpactManager(BSTList_CollisionSoundHistoryItem* apArg1)
 {
     BSTList_Clear_BGSImpactManager(apArg1);
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->pList;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7905,7 +7928,7 @@ void BSTList_dtor_BGSImpactManager(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_dtor_BGSImpactManager
@@ -8133,16 +8156,19 @@ void BSTScatterTableBase_dtor_RangeLeaderInfo(EntryTable* table)
 
 // @f4 0x140d47880
 namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor {
+struct BSTOptional_HUDSubtitleDisplayData { char pad00[0x10]; bool hasValue; char pad11[0x7]; };   // the members used here
+struct BSTValueEvent_HUDSubtitleDisplayData { BSTOptional_HUDSubtitleDisplayData OptionalValue; };   // the members used here
+
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEvent_HUDSubtitleDisplayData_dtor(char* self)
+void BSTValueEvent_HUDSubtitleDisplayData_dtor(BSTValueEvent_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->OptionalValue.hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->OptionalValue.hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor
@@ -8880,6 +8906,9 @@ void BSPackedTaskQueue::BSPackedTaskQueue_dtor()
 
 // @f4 0x140d480d0
 namespace ns_ConsoleLog_dtor {
+struct BSStringT_char { char* pString; char pad08[0x8]; };   // the members used here
+struct ConsoleLog { char pad00[0x8]; BSStringT_char Buffer; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8888,16 +8917,16 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleLog_dtor(char* self)
+void ConsoleLog_dtor(ConsoleLog* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = self->Buffer.pString;
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((self + 0x8)) = 0;
+        self->Buffer.pString = nullptr;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog = 0;
         return;
     }
@@ -8936,16 +8965,19 @@ void MovementControllerActiveSetDescription_Description_dtor(Description* obj)
 
 // @f4 0x140d481b0
 namespace ns_HUDSubtitleDisplayEvent_dtor {
+struct BSTOptional_HUDSubtitleDisplayData { char pad00[0x10]; bool hasValue; char pad11[0x7]; };   // the members used here
+struct HUDSubtitleDisplayEvent { BSTOptional_HUDSubtitleDisplayData OptionalValue; };   // the members used here
+
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDSubtitleDisplayEvent_dtor(char* self)
+void HUDSubtitleDisplayEvent_dtor(HUDSubtitleDisplayEvent* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->OptionalValue.hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->OptionalValue.hasValue = false;
     }
 }
 }   // namespace ns_HUDSubtitleDisplayEvent_dtor
@@ -12097,16 +12129,18 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::Add(const BSTPoint2IntBSTP
 
 // @f4 0x140d4ae10  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main {
+struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 void* BSTObjectArena_Reserve_BSPointerHandle_Actor(void*, void*);
 
-int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main(void* apArg1, void* amValue)
+int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main(BSTObjectArena* apArg1, void* amValue)
 {
     void* result = BSTObjectArena_Reserve_BSPointerHandle_Actor(apArg1, amValue);
     if (result != 0)
     {
         *(int*)result = *(int*)amValue;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }

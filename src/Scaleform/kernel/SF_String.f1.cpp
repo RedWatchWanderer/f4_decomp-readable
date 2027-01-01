@@ -1,6 +1,7 @@
 // Functions of Scaleform/kernel/SF_String in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "layout/StringBuffer.h"
 
 // @f4 0x142123f80  Scaleform/kernel/SF_String.cpp:249
 namespace ns_Scaleform_String_AppendChar {
@@ -169,7 +170,7 @@ extern uint64_t security_cookie;
 extern void Scaleform_UTF8Util_EncodeChar(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_AppendChar(int64_t *self,uint32_t ch)
+void Scaleform_StringBuffer_AppendChar(layout::StringBuffer* self,uint32_t ch)
 {
   int64_t value1;
   uint8_t buffer48 [32];
@@ -178,11 +179,11 @@ void Scaleform_StringBuffer_AppendChar(int64_t *self,uint32_t ch)
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
-  value1 = self[1];
+  value1 = self->Size;
   frame28 = 0;
   Scaleform_UTF8Util_EncodeChar((uint64_t)(buffer20), (uint64_t)(&frame28), (uint64_t)(ch));
   Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(frame28 + value1));
-  memcpy((void *)(*self + value1), (const void *)(buffer20), (size_t)(frame28));
+  memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + value1), (const void *)(buffer20), (size_t)(frame28));
   return;
 }
 

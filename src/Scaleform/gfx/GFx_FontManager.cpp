@@ -7,6 +7,8 @@
 #include "shared/TableType.h"
 #include "shared/ScaleformHeap.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/Ptr_Font.h"
+#include "layout/StringLH.h"
 
 // @f4 0x1422dd480  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
@@ -1314,6 +1316,19 @@ void* Scaleform_GFx_FontHandle_ctor_GFx_FontManager(FontHandle* apArg1, Object2*
 
 // @f4 0x1422de2a0  Scaleform/render/text/text_fontmanager.h:81
 namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager {
+class FontManagerBase;
+struct FontHandle   // the members used here
+{
+    char pad00[0x10];
+    FontManagerBase* pFontManager;   // 0x10
+    unsigned int OverridenFontFlags;   // 0x18
+    char pad1c[0x4];
+    layout::StringLH FontName;   // 0x20
+    float FontScaleFactor;   // 0x28
+    char pad2c[0x4];
+    layout::Ptr_Font pFont;   // 0x30
+};
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x1422de2a0 (declaration types; members are read and written at byte offsets)
@@ -1329,19 +1344,19 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(uint8_t* self, uint8_t* a1)
+uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(FontHandle* self, FontHandle* a1)
 {
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
-    *(uint64_t*)((self + 0x20) - 0x10) = *(uint64_t*)(a1 + 0x10);
-    *(uint32_t*)((self + 0x20) - 0x8) = *(uint32_t*)(a1 + 0x18);
-    Scaleform_StringLH_CopyConstructHelper((self + 0x20), (a1 + 0x20));
-    *(uint32_t*)(self + 0x28) = *(uint32_t*)(a1 + 0x28);
-    if ((*(uint64_t*)(a1 + 0x30) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_AddRef((uint8_t*)*(uint64_t*)(a1 + 0x30));
+    self->pFontManager = a1->pFontManager;
+    self->OverridenFontFlags = a1->OverridenFontFlags;
+    Scaleform_StringLH_CopyConstructHelper((reinterpret_cast<uint8_t*>(&self->FontName)), (reinterpret_cast<uint8_t*>(&a1->FontName)));
+    *reinterpret_cast<uint32_t*>(&self->FontScaleFactor) = *reinterpret_cast<uint32_t*>(&a1->FontScaleFactor);
+    if ((a1->pFont.pObject != (uint64_t)0)) {
+        Scaleform_RefCountImpl_AddRef((uint8_t*)a1->pFont.pObject);
     }
-    *(uint64_t*)(self + 0x30) = *(uint64_t*)(a1 + 0x30);
+    self->pFont.pObject = a1->pFont.pObject;
     return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager

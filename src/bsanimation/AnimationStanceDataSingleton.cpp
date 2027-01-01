@@ -35,6 +35,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/IAnimationStanceData.h"
 #include "types/AnimationStanceDataSingletonDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1416ab540  bsanimation/AnimationStanceDataSingleton.cpp:191
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -121,7 +122,7 @@ extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedString
 extern void FilePathUtilities_Join(const char*, const char*, FixedStringBuffer260*);
 extern void* BShkbHkxDB_QueuedHandles_AddRequest(void*, const char*, uint32_t, void*);
 
-void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* arIdentifierC, void* arQueuedHandles) {
+void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(SubgraphIdentifier* arIdentifierC, void* arQueuedHandles) {
     FixedStringBuffer260 identifierFilename;
     identifierFilename.m_o108 = nullptr;
     identifierFilename.m_o110 = 0;
@@ -130,7 +131,7 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* arIdenti
     filePath.m_o108 = nullptr;
     filePath.m_o110 = 0;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", *arIdentifierC);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     const char* s1 = identifierFilename.m_o108 ? identifierFilename.m_o108 : "";
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationStanceData", s1, &filePath);
     const char* s2 = filePath.m_o108 ? filePath.m_o108 : "";
@@ -143,10 +144,10 @@ namespace ns_AnimationStanceDataSingleton_lambda_b422edfd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationStanceDataSingleton_lambda_b422edfd_operator_call(unsigned int* apValue, void** aHandle)
+bool AnimationStanceDataSingleton_lambda_b422edfd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationStanceDataSingleton_lambda_b422edfd_operator_call
@@ -245,18 +246,18 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, ExtractFunctor* pred);
+    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const SubgraphIdentifier* key, ExtractFunctor* pred);
 };
 
 // src: PC_PDB_2019 0x1416ab7f0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, ExtractFunctor* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const SubgraphIdentifier* arKey, ExtractFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
         ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *arKey) {
+                if (cur->key == arKey->ulIdentifier) {
                     *arFunctor->outValue = cur->value;
                     ScatterEntry* next = cur->next;
                     removed = true;
@@ -302,13 +303,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, void** aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *aKey;
+            void* wanted = aKey->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -669,12 +670,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton(ScatterTable* table, const SubgraphIdentifier* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key->ulIdentifier, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(table, table->entries, keyHash, reinterpret_cast<const uint64_t*>(key), value, extra)) {
         BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(table);
     }
 }
@@ -2175,14 +2176,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_IAnimationStanceData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_IAnimationStanceData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->ulIdentifier) {
                     found = entry;
                     break;
                 }

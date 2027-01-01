@@ -12,6 +12,12 @@
 #include "shared/RefCounted.h"
 #include "shared/AllocInfo.h"
 #include "enums/Scaleform_Render.h"
+#include "layout/ASString.h"
+#include "layout/CharacterHandle.h"
+#include "layout/DisplayObject.h"
+#include "layout/DisplayObjectBase.h"
+#include "layout/Ptr_CharacterHandle.h"
+#include "layout/ResourceId.h"
 
 // @f4 0x1421e3860  Scaleform/kernel/SF_RefCount.h:438
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_TreeContainer {
@@ -227,14 +233,14 @@ struct DisplayObjectBase
     uint16_t unk6c;
 };
 
-DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* object, void* pasRoot, void* parent, const uint32_t* id)
+DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* object, void* pasRoot, void* parent, const layout::ResourceId* id)
 {
     object->type = 1;
     object->link = 0;
     object->owner = pasRoot;
     object->vtable = &Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
     object->handler = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
-    object->priority = *id;
+    object->priority = static_cast<uint32_t>(id->Id);
     (&object->index)[0] = 0xffffffffu;
     object->state = 0;
     object->context = parent;
@@ -6435,19 +6441,19 @@ void Scaleform_GFx_DisplayObjectBase_OnEventLoad(FlagsObject* object)
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_OnEventUnload(void);
 
-void Scaleform_GFx_DisplayObject_OnEventUnload(int64_t self)
+void Scaleform_GFx_DisplayObject_OnEventUnload(layout::DisplayObject* self)
 {
   uint8_t value1;
 
   Scaleform_GFx_DisplayObjectBase_OnEventUnload();
-  if (*(int64_t *)(self + 0x70) != 0) {
-    *(uint64_t *)(*(int64_t *)(self + 0x70) + 8) = 0;
+  if (self->pNameHandle.pObject != 0) {
+    self->pNameHandle.pObject->pCharacter = nullptr;
   }
-  value1 = *(uint8_t *)(self + 0x6d);
+  value1 = self->AvmObjOffset;
   if (value1 == 0) {
     return;
   }
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x50)))((uint64_t)(self + (uint64_t)value1 * 4));
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4) + 0x50)))((uint64_t)(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4));
   return;
 }
 
@@ -7331,7 +7337,7 @@ void Scaleform::GFx::DisplayObjectBase::SetAlpha(double alpha)
 extern void Scaleform_Render_TreeNode_SetBlendMode(uint64_t, uint32_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
-void Scaleform_GFx_DisplayObjectBase_SetBlendMode(int64_t self,int blend)
+void Scaleform_GFx_DisplayObjectBase_SetBlendMode(layout::DisplayObjectBase* self,int blend)
 {
   uint8_t value1;
   uint64_t renderNode;
@@ -7342,7 +7348,7 @@ void Scaleform_GFx_DisplayObjectBase_SetBlendMode(int64_t self,int blend)
   }
   renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
   Scaleform_Render_TreeNode_SetBlendMode((uint64_t)(renderNode), (uint32_t)(blend));
-  *(uint8_t *)(self + 0x6c) = value1;
+  self->BlendMode = value1;
   return;
 }
 
@@ -8117,41 +8123,47 @@ void DisplayObject::SetMaskOwner(void* pmaskOwner)
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMaskOwner
 
 // @f4 0x1421e9470  Scaleform/gfx/GFx_DisplayObject.cpp:209
+namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix3D {
+struct Matrix3x4_float { float M[3][4]; };   // the members used here
+struct IndirectTransformDataType { Matrix3x4_float OrigTransformMatrix; bool IsOrig3D; };   // the members used here
+struct DisplayObjectBase { char pad00[0x60]; IndirectTransformDataType* pIndXFormData; };   // the members used here
+
 extern void Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_TreeNode_SetMatrix3D(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective(uint64_t);
 
-void Scaleform_GFx_DisplayObjectBase_SetMatrix3D(int64_t self,uint32_t *m)
+void Scaleform_GFx_DisplayObjectBase_SetMatrix3D(DisplayObjectBase* self,uint32_t *m)
 {
-  uint32_t *value1;
+  IndirectTransformDataType* value1;
   uint64_t renderNode;
 
-  value1 = *(uint32_t **)(self + 0x60);
-  if (value1 == (uint32_t *)0x0) {
+  value1 = self->pIndXFormData;
+  if (value1 == 0) {
     renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
     Scaleform_Render_TreeNode_SetMatrix3D((uint64_t)(renderNode), (uint64_t)(m));
     Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective((uint64_t)(self));
     return;
   }
-  *value1 = *m;
-  value1[1] = m[1];
-  value1[2] = m[2];
-  value1[3] = m[3];
-  value1[4] = m[4];
-  value1[5] = m[5];
-  value1[6] = m[6];
-  value1[7] = m[7];
-  value1[8] = m[8];
-  value1[9] = m[9];
-  value1[10] = m[10];
-  value1[0xb] = m[0xb];
-  *(uint8_t *)(*(int64_t *)(self + 0x60) + 0x30) = 1;
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][0]) = *m;
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][1]) = m[1];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][2]) = m[2];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][3]) = m[3];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][0]) = m[4];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][1]) = m[5];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][2]) = m[6];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][3]) = m[7];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][0]) = m[8];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][1]) = m[9];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][2]) = m[10];
+  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][3]) = m[0xb];
+  self->pIndXFormData->IsOrig3D = true;
   renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
   Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(renderNode), (uint64_t)(1));
   Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective((uint64_t)(self));
   return;
 }
+}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix3D
 
 // @f4 0x1421e9780  Scaleform/gfx/GFx_DisplayObject.cpp:179
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix {
@@ -8708,30 +8720,30 @@ namespace Scaleform { namespace GFx
 
 // @f4 0x1421e99b0  Scaleform/gfx/GFx_DisplayObject.cpp:1729
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
-extern uint64_t Scaleform_GFx_DisplayObject_CreateCharacterHandle(uint64_t);
+extern layout::CharacterHandle* Scaleform_GFx_DisplayObject_CreateCharacterHandle(uint64_t);
 extern void Scaleform_GFx_DisplayObject_SetName(void);
 
-void Scaleform_GFx_DisplayObject_SetOriginalName(int64_t self,int64_t *name)
+void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,layout::ASString* name)
 {
   int *value1;
-  int64_t value2;
-  int64_t value3;
+  layout::ASStringNode* value2;
+  layout::CharacterHandle* value3;
 
   Scaleform_GFx_DisplayObject_SetName();
-  value3 = *(int64_t *)(self + 0x70);
+  value3 = self->pNameHandle.pObject;
   if ((value3 == 0) && (value3 = Scaleform_GFx_DisplayObject_CreateCharacterHandle((uint64_t)(self)), value3 == 0)) {
     return;
   }
-  value2 = *name;
-  value1 = (int *)(value2 + 0x18);
+  value2 = name->pNode;
+  value1 = (int *)(reinterpret_cast<int64_t>(value2) + 0x18);
   *value1 = *value1 + 1;
-  int64_t last = *(int64_t *)(value3 + 0x20);
-  value1 = (int *)(last + 0x18);
+  layout::ASStringNode* last = value3->OriginalName.pNode;
+  value1 = (int *)(reinterpret_cast<int64_t>(last) + 0x18);
   *value1 = *value1 + -1;
   if (*value1 == 0) {
     Scaleform_GFx_ASStringNode_ReleaseNode((void *)last);
   }
-  *(int64_t *)(value3 + 0x20) = value2;
+  value3->OriginalName.pNode = value2;
   return;
 }
 

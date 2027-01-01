@@ -9,6 +9,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/BSPathingSpace.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x14077ba80  shared/pathfinding/pathing/PathingSpace.cpp:21
 struct RC { unsigned int rc; RC() : rc(0) {} };
@@ -241,12 +242,12 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 // @f4 0x14077bca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingSpace_lambda_215df5de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingSpace_lambda_215df5de_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool PathingSpace_lambda_215df5de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

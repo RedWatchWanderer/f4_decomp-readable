@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdint.h>
+#include "layout/BSGraphics_ShaderMacro.h"
 
 // @f4 0x1428defc0  bsshader/BSFaceCustomizationShaderCommon.cpp:31
 
@@ -95,7 +96,7 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t auiIndex)
 struct Obj {
     char m_pad[1];
 };
-void* BSFaceCustomizationShaderMacros_Get(Obj* auiTechniqueID, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSFaceCustomizationShaderMacros_Get(Obj* auiTechniqueID, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = 0; apMacros->Definition = 0; return apMacros; }
 
 // @f4 0x1428df0f0  bsshader/BSFaceCustomizationShaderCommon.cpp:122
 // Returns the value it was given unchanged.

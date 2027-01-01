@@ -26,6 +26,11 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/FlashHitIndicator.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSFixedString.h"
+#include "types/FlashLocationText.h"
+#include "types/ManualCountdownTimer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140b346f0  game/interface/menus/HUDFlashObjects.cpp:39
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -175,16 +180,16 @@ uint64_t HUDComponentBase_EnableWidgetDisplay(uint64_t);
 
 extern uint32_t uLocationTextDisplayTime_uValue_str;
 
-uint32_t FlashLocationText_ShowLocationText(uint64_t self, uint64_t apLocationText)
+uint32_t FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLocationText)
 {
-    BSFixedString_operator_shl((self + 0x108));
-    BSGFxDisplayObject_SetText(self, apLocationText);
-    HUDComponentBase_EnableWidgetDisplay(self);
+    BSFixedString_operator_shl((reinterpret_cast<uint64_t>(&self->MostRecentLocationText)));
+    BSGFxDisplayObject_SetText(reinterpret_cast<uint64_t>(self), apLocationText);
+    HUDComponentBase_EnableWidgetDisplay(reinterpret_cast<uint64_t>(self));
     const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
-    *reinterpret_cast<uint8_t*>(self + 0x100) = 1;
+    self->LocationTextDisplayTimer.IsActive = true;
     const float value6 = 0.001f;
-    *reinterpret_cast<float*>(self + 0xf8) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
-    *reinterpret_cast<float*>(self + 0xfc) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     return value4;
 }
 
@@ -556,12 +561,12 @@ void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHi
 // @f4 0x140b35a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFlashObjects_lambda_66738b21_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDFlashObjects_lambda_66738b21_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDFlashObjects_lambda_66738b21_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -570,12 +575,12 @@ bool HUDFlashObjects_lambda_66738b21_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x140b35ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFlashObjects_lambda_2fc8638c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDFlashObjects_lambda_2fc8638c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDFlashObjects_lambda_2fc8638c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

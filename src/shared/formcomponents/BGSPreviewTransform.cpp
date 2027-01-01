@@ -37,15 +37,17 @@ void BGSPreviewTransform_ClearDataComponent()
 
 // @f4 0x140054a20  shared/formcomponents/BGSPreviewTransform.cpp:70
 namespace ns_BGSPreviewTransform_Load {
+struct BGSPreviewTransform { char pad00[0x8]; BGSTransform* pTransform; };   // the members used here
+
 class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 
-void BGSPreviewTransform_Load(char* self, TESFile* apFile)
+void BGSPreviewTransform_Load(BGSPreviewTransform* self, TESFile* apFile)
 {
     if (apFile) {
         uint32_t out = 0;
         TESFile_GetChunkData_uint(apFile, &out, 4);
-        *(uint64_t*)(self + 8) = out;
+        self->pTransform = reinterpret_cast<BGSTransform*>(out);
     }
 }
 }   // namespace ns_BGSPreviewTransform_Load

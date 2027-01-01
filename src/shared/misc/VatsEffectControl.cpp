@@ -43,6 +43,11 @@
 #include "enums/BSVisit.h"
 #include "types/BSShaderManager.h"
 #include "types/BSShaderProperty.h"
+#include "layout/BSTArray_unsigned_int.h"
+#include "layout/ImageSpaceManager.h"
+#include "layout/NiPointer_BSGeometrySegmentData.h"
+#include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
+#include "layout/VatsEffectTarget.h"
 
 // @f4 0x1401e7d70  shared/misc/VatsEffectControl.cpp:233
 namespace ns_VatsEffectTarget_ctor {
@@ -369,7 +374,7 @@ extern uint8_t VatsEffectControl_bEffectEnabled;
 extern uint8_t VatsEffectControl_bDebugModeEnabled;
 extern uint8_t VatsEffectControl_bDepthTestMask;
 extern uint32_t VatsEffectControl_Targets_iSize;
-extern void* ImageSpaceManager_pInstance;
+extern layout::ImageSpaceManager* ImageSpaceManager_pInstance;
 
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
@@ -380,8 +385,8 @@ void VatsEffectControl::Enable(bool abDebugMode, bool abDepthTestMask)
     VatsEffectControl_bDepthTestMask = abDepthTestMask;
 
     if (VatsEffectControl_Targets_iSize > 0) {
-        void* p = ImageSpaceManager_pInstance;
-        void* q = *(void**)((char*)p + 0x18);
+        layout::ImageSpaceManager* p = ImageSpaceManager_pInstance;
+        void* q = p->pEffectList.m_pBase;
         void* r = *(void**)((char*)q + 0x60);
         *(uint8_t*)((char*)r + 8) = 1;
     }
@@ -2024,24 +2029,31 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, BSG
 
 // @f4 0x1401ea630  shared/misc/VatsEffectControl.cpp:481
 namespace ns_VatsEffectControl_lambda_b31e7909_operator_call {
+struct GeometrySegmentState   // the members used here
+{
+    layout::NiPointer_BSGeometrySegmentData spGeometrySegment;   // 0x00
+    BSGeometrySegmentFlagData SavedSegmentState;   // 0x08
+};
+struct lambda_b31e7909 { layout::VatsEffectTarget* arTarget; unsigned int* uidrawCount; };   // the members used here
+
 extern void BSGeometrySegmentFlagData_ApplyTo(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_lambda_b31e7909_operator_call(int64_t *self,int64_t *arSegmentState)
+uint64_t VatsEffectControl_lambda_b31e7909_operator_call(lambda_b31e7909* self,GeometrySegmentState* arSegmentState)
 {
-  int64_t value1;
+  BSGeometrySegmentData* value1;
   int value2;
 
-  if (*(char *)(*self + 0xa0) != '\0') {
-    BSGeometrySegmentFlagData_ApplyTo((uint64_t)(arSegmentState + 1), (uint64_t)(*arSegmentState));
+  if (static_cast<char>(self->arTarget->bPartiallyLit) != '\0') {
+    BSGeometrySegmentFlagData_ApplyTo((uint64_t)(&arSegmentState->SavedSegmentState), (uint64_t)(arSegmentState->spGeometrySegment.m_pObject));
   }
-  value1 = *arSegmentState;
-  if ((*(char *)(value1 + 0x3d) != '\0') && (*(uint32_t *)(value1 + 0x34) > 0)) {
+  value1 = arSegmentState->spGeometrySegment.m_pObject;
+  if ((static_cast<char>(value1->bIgnoreSegments) != '\0') && (value1->uiTotalNumPrimitives > 0)) {
     value2 = 1;
   }
   else {
-    value2 = *(int *)(value1 + 0x28);
+    value2 = value1->uiNumDraws;
   }
-  *(int *)self[1] = *(int *)self[1] + value2;
+  *(int *)self->uidrawCount = *(int *)self->uidrawCount + value2;
   return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_b31e7909_operator_call
@@ -2521,7 +2533,7 @@ int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uin
 }   // namespace ns_Find_uint_ArrayEqualFunctor
 
 // @f4 0x1401eb410  bscore/bstarrayalg.h:220
-void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *arArray,int *arValue)
+void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsigned_int* arArray,int *arValue)
 
 {
 
@@ -2535,7 +2547,7 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *arArray,int *
 
   index = 0;
 
-  if (*(uint32_t *)(arArray + 2) != 0) {
+  if (arArray->iSize != 0) {
 
     index2 = 0;
 
@@ -2547,7 +2559,7 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *arArray,int *
 
       }
 
-      if (*(int *)(index2 + *arArray) == *arValue) {
+      if (*(int *)(index2 + reinterpret_cast<int64_t>(arArray->pBuffer)) == *arValue) {
 
         value1 = index;
 
@@ -2557,7 +2569,7 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *arArray,int *
 
       index2 = index2 + 4;
 
-    } while (index < *(uint32_t *)(arArray + 2));
+    } while (index < arArray->iSize);
 
   }
 
@@ -5129,18 +5141,18 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedString_QKey(void* self
 void* BSTScatterTableEntry_QKey_uint_BSFixedString(void* self) { return self; }
 
 // @f4 0x1401ed4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:291
-uint32_t BSGeometrySegmentData_QNumDraws(uint64_t self)
+uint32_t BSGeometrySegmentData_QNumDraws(BSGeometrySegmentData* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
+    const uint8_t value1 = self->bIgnoreSegments;
     if (value1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x28);
+        const uint32_t value2 = self->uiNumDraws;
         return value2;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x34);
+    const uint32_t value2 = self->uiTotalNumPrimitives;
     if (value2 > 0) {
         return 1;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x28);
+    const uint32_t value3 = self->uiNumDraws;
     return value3;
 }
 

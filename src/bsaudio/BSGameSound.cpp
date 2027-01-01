@@ -13,6 +13,7 @@
 #include "shared/RefObject.h"
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSISoundCategory.h"
+#include "types/BSGameSound.h"
 
 // @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
@@ -715,10 +716,10 @@ public:
     virtual void PauseImpl() = 0;
 };
 
-void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
+void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
 {
     if (static_cast<uint8_t>(abFromCategory) != 0) {
-        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x98);
+        const uint32_t value1 = self->uiStateFlags;
         if ((static_cast<uint8_t>((value1 >> 7)) & 1) == 0) {
             return;
         }
@@ -726,8 +727,8 @@ void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
         reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) | 0x80000);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x98);
+    self->uiStateFlags = (self->uiStateFlags | 0x80000);
+    const uint32_t value2 = self->uiStateFlags;
     if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
         return;
     }
@@ -771,15 +772,15 @@ public:
     virtual bool CategoryPaused() = 0;
 };
 
-void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
+void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
 {
     if (!(static_cast<uint8_t>(abFromCategory) != 0)) {
-        *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xfff7ffffu);
+        self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
-    const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x98);
+    const uint32_t value231 = self->uiStateFlags;
     if (!((static_cast<uint8_t>((value231 >> 9)) & 1) == 0)) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
+            const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
                 const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                 reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
@@ -793,7 +794,7 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
             }
         } else {
             if (!((static_cast<uint8_t>((value231 >> 0x13)) & 1) != 0)) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
+                const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();

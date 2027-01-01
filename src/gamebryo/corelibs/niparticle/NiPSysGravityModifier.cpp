@@ -34,6 +34,7 @@
 #include "types/NiParticles.h"
 #include "types/NiParticleSystem.h"
 #include "types/bhkNPCollisionObject.h"
+#include "layout/NiStream.h"
 
 // @f4 0x141c5eeb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:309
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -591,9 +592,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* value)
+void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(layout::NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

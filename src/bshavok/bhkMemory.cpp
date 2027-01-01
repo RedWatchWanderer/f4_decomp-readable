@@ -894,6 +894,8 @@ bool bhkMemorySystem_heapCanAllocTotal(const bhkMemorySystem*)
 
 // @f4 0x141dd6bd0  bshavok/bhkMemory.cpp:408
 namespace ns_bhkMemorySystem_garbageCollectThread {
+struct hkMemoryRouter { char pad00[0x70]; void* m_userData; };   // the members used here
+
 class bhkMemorySystem;
 
 struct hkThreadMemory {
@@ -914,9 +916,9 @@ struct hkThreadMemory {
 
 // src: RTTI (slot 12 of bhkMemorySystem's vtable); the function's name is not known. Forwards the call to the
 // thirteenth virtual function of the context's object at +0x70, when there is one.
-void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* arRouter)
+void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const hkMemoryRouter* arRouter)
 {
-    hkThreadMemory* puser = *reinterpret_cast<hkThreadMemory* const*>(arRouter + 0x70);
+    hkThreadMemory* puser = reinterpret_cast<hkThreadMemory*>(arRouter->m_userData);
     if (puser) {
         puser->Run();
     }

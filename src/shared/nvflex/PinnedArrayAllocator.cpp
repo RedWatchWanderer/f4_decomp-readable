@@ -124,20 +124,24 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Reallocate
 
 // @f4 0x14026ae90  shared/nvflex/PinnedArrayAllocator.cpp:105
+namespace ns_NVFlex_PinnedArrayAllocator_Deallocate {
+struct PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 uint64_t flexFree_2(uint64_t);
 
-uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
+uint32_t NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pBuffer);
     if (!(value1 == 0)) {
         flexFree_2(value1);
-        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+        self->pBuffer = 0;
+        self->uiAllocSize = 0;
         return 0;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->uiAllocSize = 0;
     return 0;
 }
+}   // namespace ns_NVFlex_PinnedArrayAllocator_Deallocate
 
 // @f4 0x14026aee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PinnedArrayAllocator_lambda_95e10740_operator_call {

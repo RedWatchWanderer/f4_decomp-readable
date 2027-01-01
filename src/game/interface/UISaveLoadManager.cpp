@@ -17,6 +17,7 @@
 #include "types/_SYSTEMTIME.h"
 #include "Scaleform_GFx_Value.h"
 #include "types/UISaveLoadManager.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -1130,10 +1131,10 @@ namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, void** aHandle)
+bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call

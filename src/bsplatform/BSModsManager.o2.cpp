@@ -8913,14 +8913,17 @@ void bnet_impl_FixedVector_clear_FixedString_16(Object* object)
 
 // @f4 0x142599950  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:287
 namespace ns_bnet_impl_FixedVector_clear_32_16 {
+class FixedString;
+struct FixedVector { FixedString* _Myfirst; FixedString* _Mylast; };   // the members used here
+
 void bnet_impl_FixedVector_ClearStaticBuffer_32_16();
 void std_vector_clear_FixedString_32(void* a1);
 
-void bnet_impl_FixedVector_clear_32_16(void* self)
+void bnet_impl_FixedVector_clear_32_16(FixedVector* self)
 {
-    void* ptr1 = *(void**)((char*)self + 8);
+    void* ptr1 = self->_Mylast;
     void* ptr2 = self;
-    if (*(void**)self == ptr1)
+    if (self->_Myfirst == ptr1)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_32_16();
         *(void**)((char*)ptr2 + 0x18) = nullptr;
@@ -8935,14 +8938,17 @@ void bnet_impl_FixedVector_clear_32_16(void* self)
 
 // @f4 0x142599990  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:287
 namespace ns_bnet_impl_FixedVector_clear_64_40 {
+class FixedString;
+struct FixedVector { FixedString* _Myfirst; FixedString* _Mylast; };   // the members used here
+
 void bnet_impl_FixedVector_ClearStaticBuffer_64_40();
 void std_vector_clear_FixedString_64(void* a1);
 
-void bnet_impl_FixedVector_clear_64_40(void* self)
+void bnet_impl_FixedVector_clear_64_40(FixedVector* self)
 {
-    void* ptr1 = *(void**)((char*)self + 8);
+    void* ptr1 = self->_Mylast;
     void* ptr2 = self;
-    if (*(void**)self == ptr1)
+    if (self->_Myfirst == ptr1)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_64_40();
         *(void**)((char*)ptr2 + 0x18) = nullptr;

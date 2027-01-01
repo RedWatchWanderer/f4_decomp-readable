@@ -33,6 +33,7 @@
 #include "types/BSPortal.h"
 #include "types/BSOcclusionShape.h"
 #include "enums/BSContainer.h"
+#include "layout/NiPointer_BSMultiBoundRoom.h"
 
 // @f4 0x141cbbd80  bsmain/BSPortalGraph.cpp:45
 namespace ns_BSPortalGraphEntry_dtor {
@@ -2419,13 +2420,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiBoundRoom* self, uint32_t flags) {
+    BSMultiBoundRoom* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

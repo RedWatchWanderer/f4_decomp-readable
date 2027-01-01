@@ -2443,6 +2443,9 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
 
 // @f4 0x14277ae60  bsscript/BSScriptInternalCodeTasklet.cpp:1776
 namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call {
+class Stack;
+struct CodeTasklet { char pad00[0x10]; Stack* pStack; };   // the members used here
+struct lambda_38168a79 { CodeTasklet* __this; int iarrayLength; };   // the members used here
 
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
 extern void BSScript_FormatError_Stack(void* stack, const char* msg, int severity, char* outBuf, unsigned int bufSize);
@@ -2452,13 +2455,13 @@ public:
     BSFixedString& operator=(const char* rhs);
 };
 
-void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* self, BSFixedString* arsError)
+void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(lambda_38168a79* self, BSFixedString* arsError)
 {
     char serror[1024];
     char serrorWithStack[1024];
 
-    FormatTextBuffer(serror, 0x400, "Array size of %d is too large, must be %u or smaller", *(int*)((char*)self + 8), 128);
-    BSScript_FormatError_Stack(*(void**)((char*)*(void**)self + 16), serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
+    FormatTextBuffer(serror, 0x400, "Array size of %d is too large, must be %u or smaller", self->iarrayLength, 128);
+    BSScript_FormatError_Stack(self->__this->pStack, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
     *arsError = serrorWithStack;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call

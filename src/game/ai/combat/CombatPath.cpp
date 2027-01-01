@@ -73,6 +73,16 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/MovementControllerNPC.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatPath.h"
+#include "layout/CombatPathRequestFlyingAttack.h"
+#include "layout/NiPointer_CombatPathController.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -117,13 +127,15 @@ unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned
 
 // @f4 0x1411d8db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPath_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPath_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPath_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatPath_lambda_3917b636_operator_call
@@ -2376,23 +2388,23 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+uint64_t CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject();
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x10);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x14, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1c, 4, 4);
-    AITimer_LoadGame(self + 0x28, apLoadGameBuffer);
-    AITimer_LoadGame(self + 0x20, apLoadGameBuffer);
-    CombatFlagsT_int_LoadGame(self + 0x38, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(&self->hActor));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint64_t>(self) + 0x14, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint64_t>(self) + 0x18, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint64_t>(self) + 0x1c, 4, 4);
+    AITimer_LoadGame(reinterpret_cast<uint64_t>(&self->WaitTimer), apLoadGameBuffer);
+    AITimer_LoadGame(reinterpret_cast<uint64_t>(&self->RetryTimer), apLoadGameBuffer);
+    CombatFlagsT_int_LoadGame(reinterpret_cast<uint64_t>(&self->Flags), apLoadGameBuffer);
     const uint64_t callResult1351 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1401 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value1401 == callResult1351)) {
+    CombatPathController* value1401 = self->spPathController.m_pObject;
+    if (!(reinterpret_cast<uint64_t>(value1401) == callResult1351)) {
         if (!(callResult1351 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1351)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x30) = callResult1351;
+        self->spPathController.m_pObject = reinterpret_cast<CombatPathController*>(callResult1351);
         if (!(value1401 == 0)) {
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
@@ -3826,11 +3838,11 @@ void CombatPathRequestHover::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_CombatPathRequestHover_LoadGame
 
 // @f4 0x1411dd2f0  game/ai/combat/CombatPath.cpp:1314
-void** CombatPathRequestFlyingAttack_ctor(void** apThis)
+void** CombatPathRequestFlyingAttack_ctor(layout::CombatPathRequestFlyingAttack* apThis)
 {
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
+	apThis->spRequest.pPtr = nullptr;
+	apThis->hTarget.iBits = 0;
+	return reinterpret_cast<void**>(apThis);
 }
 
 // @f4 0x1411dd310  game/ai/combat/CombatPath.cpp:1320
@@ -3842,10 +3854,10 @@ struct Slot {
 };
 
 // Clears the pointer and copies the value from the source.  src: reasoned name
-extern "C" Slot* CombatPathRequestFlyingAttack_ctor_BSPointerHandle(Slot* self, const uint32_t* ahTarget)
+extern "C" Slot* CombatPathRequestFlyingAttack_ctor_BSPointerHandle(Slot* self, const layout::BSPointerHandle_TESObjectREFR* ahTarget)
 {
     self->object = NULL;
-    self->value = *ahTarget;
+    self->value = ahTarget->iBits;
     return self;
 }
 
@@ -6696,10 +6708,10 @@ namespace ns_CombatPath_lambda_a03e4fea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPath_lambda_a03e4fea_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPath_lambda_a03e4fea_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPath_lambda_a03e4fea_operator_call
@@ -6709,10 +6721,10 @@ namespace ns_CombatPath_lambda_3d2f3ff2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPath_lambda_3d2f3ff2_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPath_lambda_3d2f3ff2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPath_lambda_3d2f3ff2_operator_call
@@ -7002,6 +7014,8 @@ bool RmScatterTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatPath(RmEntr
 
 // @f4 0x1411e0020  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_CombatPathingLocationWeightedGoal_BSPathingLocation {
+struct BSTArray_CombatPathingLocationWeightedGoal { void* pBuffer; };   // the members used here
+
 extern "C" void BSPathingLocation_ctor_2(void* self, void* src);
 extern "C" void BSPathingLocation_dtor(void* self);
 
@@ -7012,10 +7026,10 @@ struct Cls {
     float unk38;
 };
 
-extern "C" void BSTArray_ConstructItems_CombatPathingLocationWeightedGoal_BSPathingLocation(void* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, float aP1, float aP2)
+extern "C" void BSTArray_ConstructItems_CombatPathingLocationWeightedGoal_BSPathingLocation(BSTArray_CombatPathingLocationWeightedGoal* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, float aP1, float aP2)
 {
     Cls* rbx = reinterpret_cast<Cls*>(
-        reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + (static_cast<uint64_t>(aiStartIndex) << 6));
+        reinterpret_cast<uint8_t*>(self->pBuffer) + (static_cast<uint64_t>(aiStartIndex) << 6));
     if (aiCount != 0) {
         uint64_t edi = aiCount;
         do {

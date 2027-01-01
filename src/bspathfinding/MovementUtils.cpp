@@ -48,9 +48,9 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 
 // @f4 0x1424e9fc0  bspathfinding/MovementUtils.cpp:151
 // Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
-float MovementUtils_ComputePitchFromVector(const float* aVector)
+float MovementUtils_ComputePitchFromVector(const NiPoint3* aVector)
 {
-    return atan2f(aVector[2], sqrtf(aVector[0] * aVector[0] + aVector[1] * aVector[1]));
+    return atan2f(aVector->z, sqrtf(aVector->x * aVector->x + aVector->y * aVector->y));
 }
 
 // @f4 0x1424e9ff0  bspathfinding/MovementUtils.cpp:160

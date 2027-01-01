@@ -29,6 +29,7 @@
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
 #include "types/NiCollisionTraversals_IFindIntersections.h"
+#include "layout/BSTSmartPointer_IFindIntersections.h"
 
 // @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -65,9 +66,9 @@ extern "C" void* NiCollisionTraversals_gInstalledIntersectionTests;
 extern "C" uint32_t NiCollisionTraversals_gInstalledIntersectionTests_at_10;
 extern "C" void BSTArray_Add_NiCollisionTraversals(void* self, void* ptr);
 
-extern "C" void NiCollisionTraversals_InstallSpecializedIntersection(void* arPtr)
+extern "C" void NiCollisionTraversals_InstallSpecializedIntersection(layout::BSTSmartPointer_IFindIntersections* arPtr)
 {
-    void* r9 = *static_cast<void**>(arPtr);
+    void* r9 = arPtr->pPtr;
     if (r9 == nullptr) {
         return;
     }
@@ -105,8 +106,8 @@ extern void BSTArray_RemoveFast_NiCollisionTraversals(ReferencePointerArray *arr
                           uint32_t count);
 
 // src: reasoned removal of the first matching pointer from a global array.
-void RemoveRegisteredReference(void *const *arPtr) {
-  void *value = *arPtr;
+void RemoveRegisteredReference(const layout::BSTSmartPointer_IFindIntersections* arPtr) {
+  void *value = arPtr->pPtr;
   if (value) {
     uint32_t count = NiCollisionTraversals_gInstalledIntersectionTests.elements.size;
     uint32_t found = static_cast<uint32_t>(-1);
@@ -3923,17 +3924,17 @@ struct InstalledIntersectionTests {
     uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
     uint32_t pTestsA_iSize;
-    void RemoveIntersectionTest(void** value);
+    void RemoveIntersectionTest(layout::BSTSmartPointer_IFindIntersections* value);
 };
 
 void BSTArray_RemoveFast_NiCollisionTraversals(InstalledIntersectionTests* list, uint32_t index, int count);
 
-void InstalledIntersectionTests::RemoveIntersectionTest(void** arTest)
+void InstalledIntersectionTests::RemoveIntersectionTest(layout::BSTSmartPointer_IFindIntersections* arTest)
 {
     uint32_t count = pTestsA_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (pTestsA_pBuffer[i] == *arTest)
+        if (pTestsA_pBuffer[i] == arTest->pPtr)
             index = i;
     }
 

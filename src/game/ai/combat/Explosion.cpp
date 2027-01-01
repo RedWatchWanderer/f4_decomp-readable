@@ -70,16 +70,26 @@
 #include "NiAVObject.h"
 #include "enums/Explosion_Flags.h"
 #include "types/hknpCollisionQueryType.h"
+#include "layout/BSPointerHandle_Explosion.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ActorCause.h"
+#include "layout/Explosion.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x140fa9b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Explosion_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_3917b636_operator_call
@@ -396,7 +406,7 @@ void BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(unsign
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_Explosion(unsigned int* aHandle, Hazard* apHazard)
+bool operator_eq_Explosion(layout::BSPointerHandle_Explosion* aHandle, Hazard* apHazard)
 {
     unsigned int iBits;
 
@@ -405,9 +415,9 @@ bool operator_eq_Explosion(unsigned int* aHandle, Hazard* apHazard)
             iBits = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(&iBits, apHazard);
-        if (iBits == *aHandle)
+        if (iBits == aHandle->iBits)
             goto equal;
-    } else if (*aHandle == BSUntypedPointerHandle_21_5_hNull) {
+    } else if (aHandle->iBits == BSUntypedPointerHandle_21_5_hNull) {
         goto equal;
     }
     return false;
@@ -1198,7 +1208,7 @@ void Explosion::Update(float afDelta)
 // @f4 0x140fac5d0  game/ai/combat/Explosion.cpp:2473
 // Explosion_GetExplosionBase: qword field getter at far offset 0xe0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Explosion_GetExplosionBase(void* self) { return *(long long*)((char*)self + 0xe0); }
+long long Explosion_GetExplosionBase(layout::Explosion* self) { return reinterpret_cast<long long>(self->data.pObjectReference); }
 
 // @f4 0x140fac5e0  game/ai/combat/Explosion.cpp:2479
 namespace ns_Explosion_GetAllowPromoteToPersistent {
@@ -1674,7 +1684,7 @@ void* Explosion::GetOwnerActor()
 // @f4 0x140fad130  game/ai/combat/Explosion.cpp:2482
 // Explosion_GetActorCause: qword field getter at far offset 0x5a0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Explosion_GetActorCause(void* self) { return *(long long*)((char*)self + 0x5a0); }
+ActorCause* Explosion_GetActorCause(layout::Explosion* self) { return self->spActorCause.pPtr; }
 
 // @f4 0x140faf910  game/ai/combat/Explosion.cpp:1800
 namespace ns_Explosion_PushActor {
@@ -3919,15 +3929,17 @@ bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* arHandle)
 
 // @f4 0x140fb35a0  game/ai/combat/Explosion.cpp:1986
 namespace ns_Explosion_lambda_6e39fe28_operator_call {
+struct lambda_6e39fe28 { unsigned __int64* uisoundLifetimeInMS; };   // the members used here
+
 extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 
-extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* arHandle)
+extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(lambda_6e39fe28* self, void* arHandle)
 {
     uint64_t v = BSSoundHandle_GetDuration(arHandle);
-    uint64_t* p = static_cast<uint64_t*>(*self);
+    uint64_t* p = reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS);
     if (v > *p) {
         uint64_t duration = BSSoundHandle_GetDuration(arHandle);
-        *static_cast<uint64_t*>(*self) = duration;
+        *reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS) = duration;
     }
     return BSContainer::Continue;
 }
@@ -3961,9 +3973,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, void** aHandle)
+bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3977,10 +3989,10 @@ namespace ns_Explosion_lambda_36d8fdf2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, void** aHandle)
+bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_36d8fdf2_operator_call
@@ -3990,10 +4002,10 @@ namespace ns_Explosion_lambda_e42b8485_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, void** aHandle)
+bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Explosion_lambda_e42b8485_operator_call
@@ -4995,12 +5007,12 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint
 // @f4 0x140fb4780  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_Explosion {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const layout::BSPointerHandle_Explosion* arValue) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
         const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->iBits) {
             result = i;
         }
     }
@@ -6934,7 +6946,7 @@ struct BTree
     BTreeNode* root;
 };
 
-bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* arKey)
+bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const layout::hknpBodyId* arKey)
 {
     if (tree->root)
     {
@@ -6950,12 +6962,12 @@ bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* arK
                 do
                 {
                     uint32_t mid = (hi + lo) >> 1;
-                    if (*arKey <= node->keys[mid])
+                    if (arKey->m_value <= node->keys[mid])
                         hi = mid;
                     else
                         lo = mid + 1;
                 } while (lo < hi);
-                if (hi < count && node->keys[hi] == *arKey)
+                if (hi < count && node->keys[hi] == arKey->m_value)
                 {
                     found = true;
                     break;
@@ -6995,6 +7007,13 @@ unsigned __int64 Explosion_QWeaponSource(Object* apThis, unsigned __int64 auiArg
 
 // @f4 0x140fb65c0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll {
+class ExplosionTarget;
+struct BSSimpleList_ExplosionTarget   // the members used here
+{
+    ExplosionTarget* m_item;   // 0x00
+    BSSimpleList_ExplosionTarget* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7009,26 +7028,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(BSSimpleList_ExplosionTarget* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_ExplosionTarget* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_Explosion_ExplosionTarget_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_Explosion_ExplosionTarget_RemoveAll(reinterpret_cast<BSSimpleList_ExplosionTarget*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_ExplosionTarget*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll
 

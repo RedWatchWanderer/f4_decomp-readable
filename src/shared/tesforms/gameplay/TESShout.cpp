@@ -26,6 +26,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1405583c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -991,12 +992,12 @@ bool TESShout_lambda_8eecd80f_operator_call(const uint32_t& key, void* const& aH
 
 // @f4 0x140558f90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

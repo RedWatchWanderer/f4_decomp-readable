@@ -48,6 +48,10 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiTimeController.h"
 #include "types/NiPathController.h"
+#include "types/NiFloatKey.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiPointer_NiFloatData.h"
+#include "layout/NiPointer_NiPosData.h"
 
 // @f4 0x141c402a0  gamebryo/corelibs/nianimation/NiPathController.cpp:580
 namespace ns_NiPathController_CreateClone {
@@ -499,6 +503,17 @@ bool NiPathController::NiPathController_RegisterStreamables(NiStream& kStream)
 }   // namespace ns_NiPathController_RegisterStreamables
 
 // @f4 0x141c407e0  gamebryo/corelibs/nianimation/NiPathController.cpp:711
+namespace ns_NiPathController_SaveBinary {
+struct NiTFlags_unsigned_short { char pad00[0x2]; };   // the members used here
+struct NiPathController   // the members used here
+{
+    char pad00[0x48];
+    NiTFlags_unsigned_short m_uFlags;   // 0x48
+    char pad4a[0xe];
+    layout::NiPointer_NiPosData m_spPathData;   // 0x58
+    layout::NiPointer_NiFloatData m_spPctData;   // 0x60
+};
+
 uint64_t NiTimeController_SaveBinary();
 class DispatchInterface141c407e0_31 {
 public:
@@ -581,29 +596,30 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
 {
     NiTimeController_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c407e0_31*>(value2)->Invoke(self + 0x48, 2);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c407e0_52*>(value6)->Invoke(self + 0x84, 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c407e0_70*>(value10)->Invoke(self + 0x74, 4);
-    *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c407e0_8e*>(value14)->Invoke(self + 0x78, 4);
-    *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(self + 0x7c, 2);
-    *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
-    const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(value23);
-    const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c407e0_31*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c407e0_52*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x84, 4);
+    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
+    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c407e0_70*>(value10)->Invoke(reinterpret_cast<uint64_t>(self) + 0x74, 4);
+    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
+    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c407e0_8e*>(value14)->Invoke(reinterpret_cast<uint64_t>(self) + 0x78, 4);
+    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
+    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(reinterpret_cast<uint64_t>(self) + 0x7c, 2);
+    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
+    NiPosData* value23 = self->m_spPathData.m_pObject;
+    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
+    NiFloatData* value26 = self->m_spPctData.m_pObject;
+    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
 }
+}   // namespace ns_NiPathController_SaveBinary
 
 // @f4 0x141c40b60  gamebryo/corelibs/nianimation/NiPathController.cpp:49
 namespace ns_NiPathController_dtor {
@@ -1067,6 +1083,17 @@ void NiPathController::GetLoc(float fTime, unsigned int& uiI1, unsigned int& uiI
 
 // @f4 0x141c40fd0  gamebryo/corelibs/nianimation/NiPathController.cpp:84
 namespace ns_NiPathController_ReplacePctData {
+struct NiPathController   // the members used here
+{
+    char pad00[0x1c];
+    float m_fLoKeyTime;   // 0x1c
+    float m_fHiKeyTime;   // 0x20
+    char pad24[0x2c];
+    unsigned int m_uiLastPctIdx;   // 0x50
+    char pad54[0xc];
+    layout::NiPointer_NiFloatData m_spPctData;   // 0x60
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -1080,12 +1107,12 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void NiObject_ctor(__int64);
 void NiFloatData_ReplaceAnim(__int64, __int64, int, int);
 
-void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int uiNumKeys, int eType)
+void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, unsigned int uiNumKeys, int eType)
 {
     __int64 v1007;
     unsigned int v1008;
     unsigned int v1009;
-    __int64 v1010;
+    NiPathController* v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1013;
@@ -1097,12 +1124,12 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
     __int64 v1044;
     __int64 v1045;
     __int64 v1059;
-    __int64 v1060;
-    __int64 v1076;
+    NiFloatData* v1060;
+    NiFloatData* v1076;
     unsigned int v1077;
     unsigned int v1078;
     __int64 v1079;
-    __int64 v1093;
+    NiFloatData* v1093;
     unsigned char v1097;
     __int64 v1098;
     unsigned int v1099;
@@ -1116,9 +1143,9 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (unsigned int)((unsigned int)(eType));
     v1009 = (unsigned int)((unsigned int)(uiNumKeys));
-    v1010 = (__int64)((__int64)(self));
+    v1010 = self;
     v1011 = (__int64)((__int64)(pkKeys));
-    if ((__int64)*(__int64*)((char*)((__int64)(self)) + 96) == v1007) {
+    if ((__int64)self->m_spPctData.m_pObject == v1007) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
             v1012 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
             v1013 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
@@ -1142,15 +1169,15 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
         } else {
             v1044 = (__int64)(v1007);
         }
-        v1060 = (__int64)(*(__int64*)((char*)(v1010) + 96));
-        if (v1060 != v1044) {
+        v1060 = v1010->m_spPctData.m_pObject;
+        if (reinterpret_cast<__int64>(v1060) != v1044) {
             if (v1044 != (__int64)0) {
                 t13 = (__int64)((__int64)&*(int*)((char*)(v1044) + 8));
                 _InterlockedIncrement((long*)(t13));
             }
-            *(__int64*)((char*)(v1010) + 96) = (__int64)(v1044);
+            v1010->m_spPctData.m_pObject = reinterpret_cast<NiFloatData*>((__int64)(v1044));
             if (v1060 != (__int64)0) {
-                t17 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
+                t17 = (__int64)((__int64)&v1060->m_uiRefCount);
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == (int)0) {
                     (*(__int64*)((char*)(v1060)));
@@ -1159,28 +1186,28 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
             }
         }
     }
-    v1076 = (__int64)(*(__int64*)((char*)(v1010) + 96));
+    v1076 = v1010->m_spPctData.m_pObject;
     v1077 = (unsigned int)(v1008);
     v1078 = (unsigned int)(v1009);
     v1079 = (__int64)(v1011);
     NiFloatData_ReplaceAnim((__int64)(v1076), (__int64)(v1079), (int)((int)(v1078)), (int)((int)(v1077)));
-    v1093 = (__int64)(*(__int64*)((char*)(v1010) + 96));
-    *(int*)((char*)(v1010) + 80) = (int)((unsigned int)(v1007));
+    v1093 = v1010->m_spPctData.m_pObject;
+    v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
     if (v1093 != (__int64)0) {
-        v1007 = (unsigned int)(*(int*)((char*)(v1093) + 16));
-        v1097 = (unsigned int)(*(unsigned char*)((char*)(v1093) + 36));
-        v1098 = (__int64)(*(__int64*)((char*)(v1093) + 24));
+        v1007 = (unsigned int)(static_cast<int>(v1093->m_uiNumKeys));
+        v1097 = (unsigned int)(v1093->m_ucKeySize);
+        v1098 = (__int64)(v1093->m_pkKeys);
     } else {
         v1098 = (__int64)(v1007);
         v1097 = (unsigned char)((unsigned char)0);
     }
     v1099 = (unsigned int)(*(int*)((char*)(v1098)));
     v1100 = (unsigned int)((unsigned int)(v1007) + (unsigned int)(-1));
-    *(int*)((char*)(v1010) + 28) = (int)(v1099);
+    *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(v1099);
     v1101 = (unsigned int)((unsigned char)(v1097));
     v1102 = (unsigned int)(v1100 * v1101);
     v1103 = (unsigned int)(*(int*)((char*)(v1102) + v1098));
-    *(int*)((char*)(v1010) + 32) = (int)(v1103);
+    *reinterpret_cast<int*>(&v1010->m_fHiKeyTime) = (int)(v1103);
     return;
 }
 }   // namespace ns_NiPathController_ReplacePctData
@@ -1588,9 +1615,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathController_BankDir(char* apThis, void* value)
+void NiStreamLoadEnum_NiPathController_BankDir(NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

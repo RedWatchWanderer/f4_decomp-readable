@@ -302,9 +302,9 @@ void* BSAudioManager_QInstance();
 void BSAudioManager_SetReverbIndex(void* manager, uint32_t id, bool enable);
 
 // Passes the handle's id and the flag to the manager from BSAudioManager_QInstance, unless the id is invalid (-1).
-void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool aucDesiredReverb)
+void BSSoundHandle_SetReverbIndex(const BSSoundHandle* handle, bool aucDesiredReverb)
 {
-    uint32_t id = *handle;
+    uint32_t id = handle->iSoundID;
     if (id != 0xffffffff)
         BSAudioManager_SetReverbIndex(BSAudioManager_QInstance(), id, aucDesiredReverb);
 }
@@ -408,9 +408,9 @@ bool BSSoundHandle::SetFrequency(float afNewFrequency) const
 void* BSAudioManager_QInstance();
 void BSAudioManager_SetFrequencyVariance(void* manager, uint32_t id, bool flag);
 
-bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool aiFreqVariance)
+bool BSSoundHandle_SetFrequencyVariance(const BSSoundHandle* handle, bool aiFreqVariance)
 {
-    uint32_t id = *handle;
+    uint32_t id = handle->iSoundID;
     if (id != 0xffffffff)
     {
         BSAudioManager_SetFrequencyVariance(BSAudioManager_QInstance(), id, aiFreqVariance);

@@ -90,14 +90,18 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& aReferencePoint, const
 }
 
 // @f4 0x141d9a7a0  bshavok/bhkCharacterController.cpp:1716
+namespace ns_bhkCharacterController_SetRotationModifier {
+struct bhkCharacterController { char pad00[0x30c]; float fRotMod; float fRotModTime; };   // the members used here
+
 // Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
-void bhkCharacterController_SetRotationModifier(char* object, float afRotationMod, float afTime)
+void bhkCharacterController_SetRotationModifier(bhkCharacterController* object, float afRotationMod, float afTime)
 {
-    if (fabsf(afRotationMod) > fabsf(*reinterpret_cast<float*>(object + 0x30C))) {
-        *reinterpret_cast<float*>(object + 0x30C) = afRotationMod;
-        *reinterpret_cast<float*>(object + 0x310) = afTime;
+    if (fabsf(afRotationMod) > fabsf(object->fRotMod)) {
+        object->fRotMod = afRotationMod;
+        object->fRotModTime = afTime;
     }
 }
+}   // namespace ns_bhkCharacterController_SetRotationModifier
 
 // @f4 0x141d9a7e0  bshavok/bhkCharacterController.cpp:1730
 extern float real_3d4ccccd;

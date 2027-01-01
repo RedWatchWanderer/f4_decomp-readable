@@ -12,6 +12,9 @@
 #include "types/hkaSkeletonMapperUtils.h"
 #include "types/Match.h"
 #include "enums/BoneMapValidityResult.h"
+#include "layout/hkArray_Partition.h"
+#include "layout/hkArray_hkaBone.h"
+#include "layout/hkaSkeleton.h"
 
 // @f4 0x1419a47e0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:1191
 #pragma push_macro("g_vectorfConstants")
@@ -647,12 +650,15 @@ found:
 }   // namespace ns_updatePartitionMappingRangesAndGetIndex
 
 // @f4 0x1419a9980  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:140
+namespace ns_invalidBoneMapWarning {
+struct UserMapping { const char* m_boneIn; const char* m_boneOut; };   // the members used here
+
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_ctor(uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_dtor(uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
-void invalidBoneMapWarning(int argument1,uint64_t *argument2)
+void invalidBoneMapWarning(int argument1,UserMapping* argument2)
 {
   uint64_t value1;
   uint8_t buffer228 [32];
@@ -661,27 +667,27 @@ void invalidBoneMapWarning(int argument1,uint64_t *argument2)
   if (argument1 == 1) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
     hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
     value1 = 0x8f;
   }
   else if (argument1 == 2) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find partitions corresponding to the bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
     hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(")"));
     value1 = 0x93;
   }
   else {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("The bone mapping ("));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(*argument2));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneIn));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2[1]));
+    value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument2->m_boneOut));
     hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(") is incorrect as the partitions to which they belong conflicts with the partition map"));
     value1 = 0x97;
   }
@@ -689,20 +695,21 @@ void invalidBoneMapWarning(int argument1,uint64_t *argument2)
   hkErrStream_dtor((uint64_t)(buffer228));
   return;
 }
+}   // namespace ns_invalidBoneMapWarning
 
 // @f4 0x1419a9ae0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:156
-void getBoneRange(int argument1,int64_t argument2,int argument3,int *argument4,int *argument5)
+void getBoneRange(int argument1,layout::hkaSkeleton* argument2,int argument3,int *argument4,int *argument5)
 {
   int value1;
 
-  if ((argument3 == 0) || (*(int *)(argument2 + 0x80) == 0)) {
+  if ((argument3 == 0) || (argument2->m_partitions.m_size == 0)) {
     *argument4 = 0;
-    *argument5 = *(int *)(argument2 + 0x30);
+    *argument5 = argument2->m_bones.m_size;
     return;
   }
-  value1 = (int)*(short *)(*(int64_t *)(argument2 + 0x78) + 8 + (int64_t)argument1 * 0x10);
+  value1 = (int)*(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 8 + (int64_t)argument1 * 0x10);
   *argument4 = value1;
-  *argument5 = *(short *)(*(int64_t *)(argument2 + 0x78) + 10 + (int64_t)argument1 * 0x10) + value1;
+  *argument5 = *(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 10 + (int64_t)argument1 * 0x10) + value1;
   return;
 }
 

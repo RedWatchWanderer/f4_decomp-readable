@@ -8,6 +8,8 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/ManagedObject.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1412b5260  game/interface/menus/TutorialMenu.cpp:35
 namespace ns_TutorialMenu_ctor {
@@ -174,10 +176,10 @@ namespace ns_TutorialMenu_lambda_f9f26677_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, void** aHandle)
+bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TutorialMenu_lambda_f9f26677_operator_call
@@ -187,10 +189,10 @@ namespace ns_TutorialMenu_lambda_6777d0fd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** aHandle)
+bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TutorialMenu_lambda_6777d0fd_operator_call

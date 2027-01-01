@@ -51,16 +51,27 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/MapMarker.h"
 #include "types/TESFullName.h"
+#include "types/GridCell.h"
+#include "types/TESObjectCELL.h"
+#include "layout/BSBinarySerializer.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTTuple_BGSLocationRefType.h"
 
 // @f4 0x140c233f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMapData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyMapData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyMapData_lambda_3917b636_operator_call
@@ -2342,10 +2353,10 @@ namespace ns_PipboyMapData_lambda_5aa250a8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMapData_lambda_5aa250a8_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyMapData_lambda_5aa250a8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMapData_lambda_5aa250a8_operator_call
@@ -2357,9 +2368,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* destination, vo
 
 // PipboyMapData_lambda_d66dfcb6_operator_call: looks up a non-null handle and, when present, forwards it
 // together with the context identifier to the object at the fixed global slot.
-bool PipboyMapData_lambda_d66dfcb6_operator_call(uint32_t* identifier, void** aHandle)
+bool PipboyMapData_lambda_d66dfcb6_operator_call(uint32_t* identifier, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* handle = *aHandle;
+    void* handle = aHandle->pEntry;
     if (handle)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, handle, *identifier);
@@ -2373,10 +2384,10 @@ namespace ns_PipboyMapData_lambda_cb9c432b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMapData_lambda_cb9c432b_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyMapData_lambda_cb9c432b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyMapData_lambda_cb9c432b_operator_call
@@ -2514,13 +2525,13 @@ struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
     void* unk10;
 };
 
-extern "C" uint32_t PipboyMapData_lambda_1bc76ee0_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, void* arNewData)
+extern "C" uint32_t PipboyMapData_lambda_1bc76ee0_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, layout::BSTTuple_BGSLocationRefType* arNewData)
 {
-    uint64_t value = *reinterpret_cast<uint64_t*>(arNewData);
+    BGSLocationRefType* value = arNewData->First;
     uint8_t* dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint64_t*>(dst) = value;
+    *reinterpret_cast<uint64_t*>(dst) = reinterpret_cast<uint64_t>(value);
     dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arNewData) + 8);
+    *reinterpret_cast<uint32_t*>(dst + 8) = arNewData->Second;
     uint32_t result = PipboyMapData_lambda_ab494eda_operator_call(self->unk10, self->unk00);
     *self->unk08 = result;
     return *self->unk08;
@@ -2617,13 +2628,13 @@ struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
     void* unk10;
 };
 
-extern "C" uint32_t PipboyMapData_lambda_ed30ce91_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, void* arNewData)
+extern "C" uint32_t PipboyMapData_lambda_ed30ce91_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, layout::BSTTuple_BGSLocationRefType* arNewData)
 {
-    uint64_t value = *reinterpret_cast<uint64_t*>(arNewData);
+    BGSLocationRefType* value = arNewData->First;
     uint8_t* dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint64_t*>(dst) = value;
+    *reinterpret_cast<uint64_t*>(dst) = reinterpret_cast<uint64_t>(value);
     dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arNewData) + 8);
+    *reinterpret_cast<uint32_t*>(dst + 8) = arNewData->Second;
     uint32_t result = PipboyMapData_lambda_dce3c2e4_operator_call(self->unk10, self->unk00);
     *self->unk08 = result;
     return *self->unk08;
@@ -3328,7 +3339,10 @@ int BSTArray_ForEach_PipboyMapData(ItemArray* items, void* functor)
 
 // @f4 0x140c2a0d0  shared/misc/GridCell.h:91
 namespace ns_GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor {
-extern "C" void* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
+class BSScrapList;
+struct AddDoorFunctor { BSScrapList* rDoorList; };   // the members used here
+
+extern "C" GridCell* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
 extern "C" void TESObjectCELL_BuildLocalMapDoorList(void* self, void* a);
 
 struct GridCellArray {
@@ -3336,7 +3350,7 @@ struct GridCellArray {
     uint32_t iDimension;
 };
 
-extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(GridCellArray* self, void** arFunctor, void* apStartCell)
+extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(GridCellArray* self, AddDoorFunctor* arFunctor, void* apStartCell)
 {
     uint32_t eax = self->iDimension;
     uint32_t ebp = 0;
@@ -3345,16 +3359,16 @@ extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Gr
             uint32_t y = 0;
             if (eax != 0) {
                 do {
-                    void* rax = GridCellArray_Get(self, ebp, y);
-                    void* pcell = *static_cast<void**>(rax);
-                    if (pcell != nullptr && *(reinterpret_cast<uint8_t*>(pcell) + 0x44) == 8) {
+                    GridCell* rax = GridCellArray_Get(self, ebp, y);
+                    TESObjectCELL* pcell = rax->pCell;
+                    if (pcell != nullptr && pcell->cCellState == 8) {
                         if (apStartCell != nullptr) {
                             if (apStartCell != pcell) {
                                 goto next;
                             }
                             apStartCell = nullptr;
                         }
-                        TESObjectCELL_BuildLocalMapDoorList(pcell, *arFunctor);
+                        TESObjectCELL_BuildLocalMapDoorList(pcell, arFunctor->rDoorList);
                     }
                 next:
                     ++y;
@@ -3750,7 +3764,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_PipboyMapData(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_PipboyMapData(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -3760,7 +3774,7 @@ bool BSTScatterTableKernel_GetAt_PipboyMapData(TableHeader* table, TableEntry* a
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -4226,9 +4240,9 @@ namespace ns_BSBinarySerializer_Serialize_unsigned_char {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
-uint32_t BSBinarySerializer_Serialize_unsigned_char(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_unsigned_char(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 1);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 1);
     return 1;
 }
 }   // namespace ns_BSBinarySerializer_Serialize_unsigned_char
@@ -4481,14 +4495,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_PipboyMapData(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_PipboyMapData(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_PipboyMapData(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_PipboyMapData(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_PipboyMapData(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject(object);
@@ -4507,14 +4521,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_PipboyMapData_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_PipboyMapData_2(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_PipboyMapData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_PipboyMapData_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_PipboyMapData_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_PipboyMapData_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_PipboyMapData(object);
@@ -4987,6 +5001,9 @@ char* std_function_bool_cdecl_bool_bool_ctor(char* self, char* _Right)
 
 // @f4 0x140c2c810
 namespace ns_BSScrapList_NiPointer_TESObjectREFR_dtor {
+class BSTListNode;
+struct BSScrapList { BSTListNode* pList; };   // the members used here
+
 extern "C" void BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -4994,17 +5011,17 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSScrapList_NiPointer_TESObjectREFR_dtor(void* self)
+extern "C" void BSScrapList_NiPointer_TESObjectREFR_dtor(BSScrapList* self)
 {
     BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_Clear(self);
-    void* ptr = *reinterpret_cast<void**>(self);
+    void* ptr = self->pList;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         ScrapHeap_Deallocate(heap, ptr);
-        *reinterpret_cast<void**>(self) = nullptr;
+        self->pList = nullptr;
     }
 }
 }   // namespace ns_BSScrapList_NiPointer_TESObjectREFR_dtor
@@ -5942,6 +5959,8 @@ void ByteEventCallback::Dispatch(uint8_t first, uint8_t second) const
 
 // @f4 0x140c2d5e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy {
+struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5956,10 +5975,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -6608,6 +6627,9 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESObjectREFR_BSUnt
 
 // @f4 0x140c2e140  bscore/bstlist.inl:1077
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_DestroyList {
+class BSTListNode;
+struct BSTList { BSTListNode* pList; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* name);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
@@ -6615,15 +6637,15 @@ extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-extern "C" void BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_DestroyList(void** self)
+extern "C" void BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_DestroyList(BSTList* self)
 {
-    void* ptr = *self;
+    void* ptr = self->pList;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(scrapHeap, ptr);
-    *self = nullptr;
+    self->pList = nullptr;
 }
 }   // namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_DestroyList
 
@@ -6698,18 +6720,18 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_PipboyMapData_2(TableEntry* a
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSPointerHandle {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_uint_BSPointerHandle(const void* table, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_uint_BSPointerHandle(const layout::BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR* table, const uint32_t* aKey, layout::BSPointerHandle_TESObjectREFR* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
+    const layout::BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_BSPointerHandle_TESObjectREFR* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -6717,13 +6739,13 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSPointerHandle(const void* table, const
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
     bool ok = (found != nullptr);
     if (ok) {
-        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
+        aValue->iBits = *reinterpret_cast<const uint32_t*>(found + 0x4);
     }
     return ok;
 }
@@ -7275,7 +7297,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSPointerHandle_PipboyObject(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_QContainsKey_BSPointerHandle_PipboyObject(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -7283,7 +7305,7 @@ bool BSTScatterTableKernel_QContainsKey_BSPointerHandle_PipboyObject(HashTable* 
         entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -7317,16 +7339,16 @@ struct HashTable
     HashEntry* entries;   // 0x20
 };
 
-bool BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject(HashTable* table, const unsigned int* aKey)
+bool BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }

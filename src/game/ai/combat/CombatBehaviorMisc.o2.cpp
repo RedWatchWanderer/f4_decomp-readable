@@ -50,6 +50,16 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/CombatBehaviorStack.h"
+#include "types/CombatBehaviorThread.h"
+#include "layout/BSPathingSolution.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSTScatterTableKernel_BSPointerHandle_Actor_AITimeStamp.h"
+#include "layout/BSTSmartPointer_BSPathingSolution.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatNavmeshSearch.h"
+#include "layout/CombatPathBuilder.h"
+#include "layout/CombatPathingGoalPolicyReturnToCombatArea.h"
 
 // @f4 0x14117c390  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // src: RTTI (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlankDistant)
@@ -256,13 +266,13 @@ struct HashTable1581f0 {
     HashEntry1581f0* end;
 };
 
-HashEntry1581f0* BSTScatterTableKernel_GetAt_Actor_AITimeStamp(HashTable1581f0* table, HashEntry1581f0* buckets, uint32_t hash, uint32_t* key)
+HashEntry1581f0* BSTScatterTableKernel_GetAt_Actor_AITimeStamp(HashTable1581f0* table, HashEntry1581f0* buckets, uint32_t hash, layout::BSPointerHandle_Actor* key)
 {
     HashEntry1581f0* found = 0;
     if (buckets != 0) {
         HashEntry1581f0* entry = &buckets[(table->bucketCount - 1) & hash];
         if (entry != 0 && entry->next != 0) {
-            uint32_t wanted = *key;
+            uint32_t wanted = key->iBits;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -2526,9 +2536,9 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyReturnToCombatAr
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117fb30  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(layout::BSTScatterTableKernel_BSPointerHandle_Actor_AITimeStamp* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -2538,9 +2548,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPo
 }
 
 // @f4 0x14117fb50  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc_2(layout::BSTScatterTableKernel_BSPointerHandle_Actor_AITimeStamp* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -2551,9 +2561,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPo
 
 // @f4 0x14117fb70  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_AITimeStamp(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_AITimeStamp(layout::BSTScatterTableKernel_BSPointerHandle_Actor_AITimeStamp* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x14117ff00  game/ai/combat/CombatBehaviorMisc.cpp:738
@@ -5845,18 +5855,18 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCheckUnreachableTar
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation(void* apUnused, char* apThread, void* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120)));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation
 
 // @f4 0x141182000  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
+	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition));
 }
 
 // @f4 0x141182020  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -7518,18 +7528,18 @@ void CombatState_SetUnreachableTarget(CombatState* state, Actor* apTarget, const
 }   // namespace ns_CombatState_SetUnreachableTarget
 
 // @f4 0x141183c00  game/ai/combat/CombatBehaviorMisc.cpp:605
-uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, uint64_t);
+uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, CombatPathingRequest*);
 
-uint64_t CombatPathingGoalPolicyReturnToCombatArea_Setup(uint64_t self, uint64_t apSearch)
+uint64_t CombatPathingGoalPolicyReturnToCombatArea_Setup(layout::CombatPathingGoalPolicyReturnToCombatArea* self, layout::CombatNavmeshSearch* apSearch)
 {
-    *reinterpret_cast<uint64_t*>(self) = apSearch;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apSearch + 0x170);
-    CombatPathingGoalPolicyLocation_SetupGoal(self, value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x168);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
-    *reinterpret_cast<uint8_t*>(value6 + 0xad) = 1;
-    return value6;
+    self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
+    CombatPathingRequest* value2 = apSearch->spRequest.pPtr;
+    CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(self), value2);
+    layout::CombatNavmeshSearch* value4 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
+    layout::CombatPathBuilder* value5 = reinterpret_cast<layout::CombatPathBuilder*>(value4->pBuilder);
+    layout::BSPathingSolution* value6 = value5->spSolution.pPtr;
+    value6->bRequestGoalUnused = true;
+    return reinterpret_cast<uint64_t>(value6);
 }
 
 // @f4 0x141183c40  game/ai/combat/CombatPath.h:269

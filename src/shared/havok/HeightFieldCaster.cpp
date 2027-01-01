@@ -40,6 +40,10 @@
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTBTreePolicy_TESObjectREFR.h"
+#include "layout/BSTBTree_TESObjectREFR.h"
+#include "layout/BSTScrapSet_TESObjectREFR.h"
 
 // @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
@@ -1723,9 +1727,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool HeightFieldCaster_lambda_ac4f495c_operator_call(HandleOwner* owner, void** aHandle)
+bool HeightFieldCaster_lambda_ac4f495c_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3137,45 +3141,49 @@ template void hkDeallocateStack<hkcdVertex>(hkcdVertex* ptr, int n);
 
 // @f4 0x140064760  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet {
+struct Node;
+
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
+int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(layout::BSTBTree_TESObjectREFR* self)
 {
   int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(self + 0xc) = 6;
-  *(uint32_t *)(self + 8) = 0;
-  *(uint64_t *)(self + 0x10) = 0;
-  *(uint64_t *)(self + 0x18) = 0;
+  self->uiAllocatedSize = 6;
+  self->uiActiveEntry = 0;
+  self->pRoot = nullptr;
+  self->pAvailNodes = nullptr;
   allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
-  *(int64_t *)(self + 0x10) = allocate;
-  return self;
+  self->pRoot = reinterpret_cast<Node*>(allocate);
+  return reinterpret_cast<int64_t>(self);
 }
 }   // namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet
 
 // @f4 0x1400647b0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet {
+struct Node;
+
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
+int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(layout::BSTBTreePolicy_TESObjectREFR* self)
 {
   int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(self + 0xc) = 6;
-  *(uint32_t *)(self + 8) = 0;
-  *(uint64_t *)(self + 0x10) = 0;
-  *(uint64_t *)(self + 0x18) = 0;
+  self->uiAllocatedSize = 6;
+  self->uiActiveEntry = 0;
+  self->pRoot = nullptr;
+  self->pAvailNodes = nullptr;
   allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
-  *(int64_t *)(self + 0x10) = allocate;
-  return self;
+  self->pRoot = reinterpret_cast<Node*>(allocate);
+  return reinterpret_cast<int64_t>(self);
 }
 }   // namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet
 
@@ -3202,24 +3210,28 @@ int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 }   // namespace ns_BSTHashMapBase_ctor_HeightFieldCaster
 
 // @f4 0x140064940  bscore/bstscrapset.h:48
+namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster {
+struct Node;
+
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
+int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(layout::BSTScrapSet_TESObjectREFR* self)
 {
   int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(self + 0xc) = 6;
-  *(uint32_t *)(self + 8) = 0;
-  *(uint64_t *)(self + 0x10) = 0;
-  *(uint64_t *)(self + 0x18) = 0;
+  self->Map.uiAllocatedSize = 6;
+  self->Map.uiActiveEntry = 0;
+  self->Map.pRoot = nullptr;
+  self->Map.pAvailNodes = nullptr;
   allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
-  *(int64_t *)(self + 0x10) = allocate;
-  return self;
+  self->Map.pRoot = reinterpret_cast<Node*>(allocate);
+  return reinterpret_cast<int64_t>(self);
 }
+}   // namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster
 
 // @f4 0x140064d40  bshavok/bhkAutoWorldMark.h:45
 struct bhkAutoWorldMark;
@@ -4181,18 +4193,20 @@ void BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy(
 
 // @f4 0x140066680  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_TESObjectREFR_BSTScrapSet {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void*, void*);
-void BSTBTreePolicy_DeleteNode_TESObjectREFR(void* self, void* apNode, bool abFreeMemory) {
+void BSTBTreePolicy_DeleteNode_TESObjectREFR(layout::BSTBTreePolicy_TESObjectREFR* self, Node* apNode, bool abFreeMemory) {
 
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(self, apNode);
-        *(int*)((char*)self + 0xc) -= 6;
+        self->uiAllocatedSize -= 6;
         return;
     }
-    void* n = *(void**)((char*)self + 0x18);
-    *(unsigned int*)((char*)apNode + 0x68) = 0;
-    *(void**)((char*)apNode + 0x30) = n;
-    *(void**)((char*)self + 0x18) = apNode;
+    void* n = self->pAvailNodes;
+    apNode->uiUsedEntries = 0;
+    apNode->pNodes[0] = reinterpret_cast<Node*>(n);
+    self->pAvailNodes = apNode;
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_TESObjectREFR_BSTScrapSet
 
@@ -4798,9 +4812,9 @@ void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self) { BSTBTr
 // @f4 0x140066df0  bscore/bstbtree.h:347
 // addr: 0x140066df0
 // src: reasoned PC_PDB_2019 0x140066df0
-bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const uint8_t* self, const uint64_t* key)
+bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const layout::BSTBTreePolicy_TESObjectREFR* self, const uint64_t* key)
 {
-    const uint8_t* node = *(const uint8_t* const*)(self + 0x10);
+    const uint8_t* node = reinterpret_cast<uint8_t*>(self->pRoot);
     bool result = false;
     if (node) {
         bool found = false;

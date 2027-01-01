@@ -25,6 +25,8 @@
 #include "types/ExamineConfirmMenu.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140b14ba0  game/interface/menus/ExamineConfirmMenu.cpp:37
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -989,12 +991,12 @@ int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visit
 // @f4 0x140b16420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1002,12 +1004,12 @@ bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* a
 
 // @f4 0x140b164a0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ExamineConfirmMenu_lambda_c56ecb9e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool ExamineConfirmMenu_lambda_c56ecb9e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

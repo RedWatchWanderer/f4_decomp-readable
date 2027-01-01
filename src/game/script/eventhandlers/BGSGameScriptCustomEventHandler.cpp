@@ -35,6 +35,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x1413129c0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:479
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -483,12 +484,12 @@ struct CustomEventHandler {
     BSSpinLock lock;
     uint8_t unk20[8];
     uint8_t list28;
-    void UnregisterForAllCustomEvents(void** item);
+    void UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* item);
 };
 
-void CustomEventHandler::UnregisterForAllCustomEvents(void** item)
+void CustomEventHandler::UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* item)
 {
-    if (*item == 0)
+    if (item->pPtr == 0)
         return;
 
     BSSpinLock* lock = &this->lock;
@@ -2448,6 +2449,8 @@ int BGSGameScriptCustomEventHandler_lambda_0fad5b1f_operator_call(Lambda* self, 
 
 // @f4 0x141315cd0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:762
 namespace ns_BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call {
+struct lambda_56f6ce5b { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -2467,10 +2470,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call(const lambda_56f6ce5b* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sCustom Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sCustom Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call
@@ -3641,6 +3644,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_6a5e608e(Table* table, Functor const
 
 // @f4 0x141317230  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_28cbda7f {
+struct SetForEachShimFunctor { void* rFunctor; };   // the members used here
+
 struct Slot {
     void* key;
     void* next;
@@ -3682,7 +3687,7 @@ struct SlotIterator {
 extern int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_lambda_28cbda7f(SlotTable* table, void** aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_28cbda7f(SlotTable* table, SetForEachShimFunctor* aFunctor)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -3691,7 +3696,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_28cbda7f(SlotTable* table, void** aF
     }
     int result = 1;
     for (; iterator.current != end && result == 1; iterator.advance()) {
-        result = BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(*aFunctor, iterator.current);
+        result = BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(aFunctor->rFunctor, iterator.current);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_28cbda7f
@@ -3701,13 +3706,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_B
 void BSTSmartPointer_operator_assign_CustomEventRelay(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const layout::BSTSmartPointer_Object* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pPtr)) {
                     found = node;
                     break;
                 }
@@ -4762,11 +4767,11 @@ struct Result {
     CustomEventRelay* ptr8;
 };
 
-extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_CustomEventRelay(Result* self, void** aKey, CustomEventRelay** aValue)
+extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_CustomEventRelay(Result* self, layout::BSTSmartPointer_Object* aKey, CustomEventRelay** aValue)
 {
-    void* v = *aKey;
+    void* v = aKey->pPtr;
     self->ptr0 = v;
-    void* v2 = *aKey;
+    void* v2 = aKey->pPtr;
     if (v2 != nullptr) {
         BSScript_Object_IncRef(v2);
     }
@@ -4782,6 +4787,9 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_CustomEventRelay(Result*
 
 // @f4 0x1413184c0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_CustomEventTargets {
+class CustomEventTargets;
+struct BSTSmartPointer { CustomEventTargets* pPtr; };   // the members used here
+
 struct TargetObject
 {
     uint8_t unknown000[0x8];
@@ -4792,12 +4800,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_CustomEventTargets(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_CustomEventTargets(TargetObject* object, void* aKey, BSTSmartPointer* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_CustomEventTargets
@@ -4822,11 +4830,11 @@ struct Handle {
 void BSScript_Object_IncRef(void* object);
 
 // Copies a handle, acquiring a reference on the counted block.
-Handle* BSTScatterTableEntry_ctor_CustomEventRelay(Handle* self, void* apNext, void** aKey, CustomEventRelay** aValue)
+Handle* BSTScatterTableEntry_ctor_CustomEventRelay(Handle* self, void* apNext, layout::BSTSmartPointer_Object* aKey, CustomEventRelay** aValue)
 {
-    self->object = *aKey;
-    if (*aKey)
-        BSScript_Object_IncRef(*aKey);
+    self->object = aKey->pPtr;
+    if (aKey->pPtr)
+        BSScript_Object_IncRef(aKey->pPtr);
 
     self->refs = *aValue;
     if (*aValue)
@@ -5568,15 +5576,17 @@ SharedBlock** BSTSmartPointer_operator_assign_CustomEventTargets(SharedBlock** s
 
 // @f4 0x141319510
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CustomEventRelay {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventRelay(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventRelay(BSTScatterTableEntry* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
+    apArg1->pNext = nullptr;
     BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
@@ -6032,6 +6042,9 @@ void* BSTScatterTableHeapAllocator_Allocate_CustomEventTargets(ArrayAllocator*, 
 
 // @f4 0x141319c80  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CustomEventRelay {
+class CustomEventRelay;
+struct BSTSmartPointer_CustomEventRelay { CustomEventRelay* pPtr; };   // the members used here
+
 // Initializes a handle object that keeps two reference-counted resources alive.
 struct ResourceHandle {
     void* first;   // offset 0
@@ -6041,16 +6054,16 @@ struct ResourceHandle {
 
 extern "C" void BSScript_Object_IncRef(void* resource);
 
-void BSTScatterTableKernel_ConstructEntry_CustomEventRelay(ResourceHandle* apEntry, void* apNext, void** aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_CustomEventRelay(ResourceHandle* apEntry, void* apNext, layout::BSTSmartPointer_Object* aKey, BSTSmartPointer_CustomEventRelay* aValue)
 {
     if (!apEntry)
         return;
-    apEntry->first = *aKey;
-    if (*aKey)
-        BSScript_Object_IncRef(*aKey);
-    apEntry->second = *aValue;
-    if (*aValue)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->first = aKey->pPtr;
+    if (aKey->pPtr)
+        BSScript_Object_IncRef(aKey->pPtr);
+    apEntry->second = aValue->pPtr;
+    if (aValue->pPtr)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->third = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CustomEventRelay
@@ -6215,17 +6228,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_CustomEventRelay(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_CustomEventRelay(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_CustomEventRelay(HashTable* table, layout::BSTSmartPointer_Object* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pPtr), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pPtr)) {
                     found = entry;
                     break;
                 }
@@ -6256,17 +6269,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_CustomEventTargets(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_CustomEventTargets(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_CustomEventTargets(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

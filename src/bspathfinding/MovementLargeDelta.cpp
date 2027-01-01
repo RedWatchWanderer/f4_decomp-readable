@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include "enums/MovementLargeDelta.h"
 #include "enums/BSContainer.h"
+#include "layout/MovementLargeDelta_CurrentState.h"
+#include "layout/MovementLargeDelta_DesiredState.h"
+#include "layout/MovementLargeDelta_IdleSelectionData.h"
 
 // @f4 0x1424f3260  bspathfinding/MovementLargeDelta.cpp:94
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
@@ -41,13 +44,13 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead& arStream)
+extern "C" void MovementLargeDelta_CurrentState_LoadGame(layout::MovementLargeDelta_CurrentState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
     arStream.vtable->func20(&arStream, &value);
-    out[0] = value;
+    out->eFromSpeed = value;
     arStream.vtable->func20(&arStream, &value);
-    out[1] = value;
+    out->eFromDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
 
@@ -98,13 +101,13 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead& arStream)
+extern "C" void MovementLargeDelta_DesiredState_LoadGame(layout::MovementLargeDelta_DesiredState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
     arStream.vtable->func20(&arStream, &value);
-    out[0] = value;
+    out->eToSpeed = value;
     arStream.vtable->func20(&arStream, &value);
-    out[1] = value;
+    out->eToDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame
 
@@ -134,12 +137,12 @@ struct Stream {
 };
 
 // Writes the record's four 32-bit values to the stream (its fifth virtual function), one after the other.
-void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Stream* arStream)
+void MovementLargeDelta_IdleSelectionData_SaveGame(const layout::MovementLargeDelta_IdleSelectionData* record, Stream* arStream)
 {
-    arStream->DoWrite(record[0]);
-    arStream->DoWrite(record[1]);
-    arStream->DoWrite(record[2]);
-    arStream->DoWrite(record[3]);
+    arStream->DoWrite(static_cast<uint32_t>(record->FromState.eFromSpeed));
+    arStream->DoWrite(static_cast<uint32_t>(record->FromState.eFromDirection));
+    arStream->DoWrite(static_cast<uint32_t>(record->ToState.eToSpeed));
+    arStream->DoWrite(static_cast<uint32_t>(record->ToState.eToDirection));
 }
 
 // @f4 0x1424f33f0  bspathfinding/MovementLargeDelta.cpp:163
@@ -176,32 +179,32 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t arStream)
+uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_IdleSelectionData* self, uint64_t arStream)
 {
     uint32_t outputValue1;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self) = value3;
+    self->FromState.eFromSpeed = value3;
     reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
+    self->FromState.eFromDirection = value7;
     reinterpret_cast<DispatchInterface_44*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value11 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value11;
+    self->ToState.eToSpeed = value11;
     reinterpret_cast<DispatchInterface_59*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value15 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value15;
+    self->ToState.eToDirection = value15;
     return value15;
 }
 
 // @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299
-bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t auiID, uint32_t* arFromState)
+bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t auiID, layout::MovementLargeDelta_CurrentState* arFromState)
 {
     uint32_t group = auiID >> 16;
     bool valid = group < 3 && (auiID & 0xffff) < 4;
     if (valid) {
-        arFromState[0] = group;
-        arFromState[1] = auiID & 0xffff;
+        arFromState->eFromSpeed = group;
+        arFromState->eFromDirection = auiID & 0xffff;
     }
     return valid;
 }
@@ -209,12 +212,12 @@ bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t auiID, uint32_t* arFromS
 // @f4 0x1424f34c0  bspathfinding/MovementLargeDelta.cpp:314
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, uint32_t *arToState)
+uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, layout::MovementLargeDelta_DesiredState* arToState)
 {
     uint8_t valid = (auiID >> 0x10) < 3 && (auiID & 0xffff) < 7;
     if (valid) {
-        *arToState = auiID >> 0x10;
-        *(arToState + 1) = auiID & 0xffff;
+        arToState->eToSpeed = auiID >> 0x10;
+        arToState->eToDirection = auiID & 0xffff;
     }
     return valid;
 }

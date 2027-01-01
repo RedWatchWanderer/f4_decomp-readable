@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "havok_base.h"
 #include "types/hkKeyPair.h"
+#include "layout/hkPadSpu_int.h"
 
 // @f4 0x1419842a0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:368
 extern __m128i simdSignBit;
@@ -284,7 +285,7 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141984bb0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:236
-int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,int *numPairsSkipped)
+int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,layout::hkPadSpu_int* numPairsSkipped)
 {
   uint32_t *value1;
   int *value2;
@@ -303,7 +304,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
 
   numA = numA + -1;
   value2 = pairsOut + (int64_t)maxNumPairs * 2;
-  *numPairsSkipped = 0;
+  numPairsSkipped->m_storage = 0;
   value8 = pairsOut;
   if (0 < numA) {
     value9 = (int *)(pa + 0x18);
@@ -332,7 +333,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
                 value8 = value8 + 2;
               }
               else {
-                *numPairsSkipped = *numPairsSkipped + 1;
+                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
               }
             }
             if ((value13 == 0) && ((uint32_t)value11[-1] <= value3)) {
@@ -342,7 +343,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
                 value8 = value8 + 2;
               }
               else {
-                *numPairsSkipped = *numPairsSkipped + 1;
+                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
               }
             }
             if ((value12 == 0) && ((uint32_t)value11[7] <= value3)) {
@@ -352,7 +353,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
                 value8 = value8 + 2;
               }
               else {
-                *numPairsSkipped = *numPairsSkipped + 1;
+                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
               }
             }
             if ((value14 == 0) && ((uint32_t)value11[0xf] <= value3)) {
@@ -362,7 +363,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
                 value8 = value8 + 2;
               }
               else {
-                *numPairsSkipped = *numPairsSkipped + 1;
+                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
               }
             }
           }
@@ -527,40 +528,48 @@ void __cdecl hk1AxisSweep::sortAabbs(
 }
 
 // @f4 0x1419853e0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:40
+namespace ns_hk1AxisSweep_arrayAppendPair_1 {
+struct hkArray_hkKeyPair { hkKeyPair* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,int64_t *pairsOut)
+void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,hkArray_hkKeyPair* pairsOut)
 {
   uint32_t *value1;
 
-  if (*(uint32_t *)(pairsOut + 1) == (*(uint32_t *)((int64_t)pairsOut + 0xc) & 0x3fffffff)) {
+  if (static_cast<uint32_t>(pairsOut->m_size) == (static_cast<uint32_t>(pairsOut->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(*pairsOut + (int64_t)(int)pairsOut[1] * 8);
-  *(int *)(pairsOut + 1) = (int)pairsOut[1] + 1;
+  value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
+  pairsOut->m_size = (int)reinterpret_cast<int64_t*>(pairsOut)[1] + 1;
   *value1 = *(uint32_t *)(aabb1 + 0xc);
   value1[1] = *(uint32_t *)(aabb0 + 0xc);
   return;
 }
+}   // namespace ns_hk1AxisSweep_arrayAppendPair_1
 
 // @f4 0x141985450  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:40
+namespace ns_hk1AxisSweep_arrayAppendPair_0 {
+struct hkArray_hkKeyPair { hkKeyPair* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,int64_t *pairsOut)
+void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,hkArray_hkKeyPair* pairsOut)
 {
   uint32_t *value1;
 
-  if (*(uint32_t *)(pairsOut + 1) == (*(uint32_t *)((int64_t)pairsOut + 0xc) & 0x3fffffff)) {
+  if (static_cast<uint32_t>(pairsOut->m_size) == (static_cast<uint32_t>(pairsOut->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(*pairsOut + (int64_t)(int)pairsOut[1] * 8);
-  *(int *)(pairsOut + 1) = (int)pairsOut[1] + 1;
+  value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
+  pairsOut->m_size = (int)reinterpret_cast<int64_t*>(pairsOut)[1] + 1;
   *value1 = *(uint32_t *)(aabb0 + 0xc);
   value1[1] = *(uint32_t *)(aabb1 + 0xc);
   return;
 }
+}   // namespace ns_hk1AxisSweep_arrayAppendPair_0
 
 // @f4 0x1419854c0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:57
 namespace ns_hk1AxisSweep_arrayScanList_1 {

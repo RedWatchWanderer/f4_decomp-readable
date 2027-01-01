@@ -37,6 +37,12 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/LooksInputRepeatHandler.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/ButtonEvent.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140b3bab0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -63,16 +69,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool LooksMenu_lambda_3763db3e_operator_call(void **item);
+    bool LooksMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::LooksMenu_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::LooksMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -88,13 +94,15 @@ void* LooksMenu_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* a3,
 
 // @f4 0x140b3bb20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LooksMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool LooksMenu_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -450,27 +458,27 @@ extern "C" uint64_t UserEvents_QLTrigger();
 extern "C" uint64_t UserEvents_QRTrigger();
 extern "C" uint64_t BSFixedString_QEmptyString();
 
-extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, bool abVal)
+extern "C" void LooksInputRepeatHandler_SetFeatureMode(LooksInputRepeatHandler* self, bool abVal)
 {
-    if (self[0x44] == abVal) {
+    if (static_cast<uint8_t>(self->FeatureMode) == abVal) {
         return;
     }
-    self[0x44] = abVal;
+    self->FeatureMode = abVal;
     if (abVal != 0) {
         return;
     }
     uint64_t a = UserEvents_QLTrigger();
-    if (*(uint64_t*)(self + 0x28) != a) {
+    if (reinterpret_cast<uint64_t>(self->pLastEventA[0]) != a) {
         uint64_t b = UserEvents_QRTrigger();
-        if (*(uint64_t*)(self + 0x28) != b) {
+        if (reinterpret_cast<uint64_t>(self->pLastEventA[0]) != b) {
             goto skip;
         }
     }
-    *(uint64_t*)(self + 0x28) = BSFixedString_QEmptyString();
+    self->pLastEventA[0] = reinterpret_cast<BSFixedString*>(BSFixedString_QEmptyString());
 skip:
     uint64_t c = BSFixedString_QEmptyString();
-    self[0x41] = 0;
-    *(uint64_t*)(self + 0x30) = c;
+    self->ProcessInputEventA[1] = false;
+    self->pLastEventA[1] = reinterpret_cast<BSFixedString*>(c);
 }
 }   // namespace ns_LooksInputRepeatHandler_SetFeatureMode
 
@@ -1249,12 +1257,12 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
 // @f4 0x140b42fb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LooksMenu_lambda_0f156e64_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1263,12 +1271,12 @@ bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x140b43030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LooksMenu_lambda_d276795f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LooksMenu_lambda_d276795f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool LooksMenu_lambda_d276795f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2168,12 +2176,13 @@ void IDEvent_ctor(char*);
 extern char ButtonEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ButtonEvent_ctor_LooksMenu(char* self)
+layout::ButtonEvent* ButtonEvent_ctor_LooksMenu(layout::ButtonEvent* self)
 {
-    IDEvent_ctor(self);
+    IDEvent_ctor(reinterpret_cast<char*>(self));
     *reinterpret_cast<char**>(self) = ButtonEvent_vftable;
-    *reinterpret_cast<char**>((self + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
+    self->fValue = 0.0f;
+    self->fHeldDownSecs = 0.0f;
+    self->eEventType = 0;
     return self;
 }
 }   // namespace ns_ButtonEvent_ctor_LooksMenu

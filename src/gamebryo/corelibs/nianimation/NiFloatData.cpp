@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "shared/OwnedRef.h"
 #include "shared/VirtualObject.h"
+#include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
@@ -471,9 +473,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* value)
+void NiStreamLoadEnum_NiAnimationKey_KeyType(NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

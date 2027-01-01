@@ -6,20 +6,22 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "CHUNK_ID.h"
+#include "NiPoint3.h"
+#include "types/MultiBoundMarkerData.h"
 
 // @f4 0x1400ded90  shared/extradata/MultiBoundMarkerData.cpp:45
 extern float MultiBoundMarkerData_DefHalfExtents;
 extern float MultiBoundMarkerData_DefHalfExtents_y;
 extern float MultiBoundMarkerData_DefHalfExtents_z;
 
-uint64_t MultiBoundMarkerData_ctor(uint64_t self)
+MultiBoundMarkerData* MultiBoundMarkerData_ctor(MultiBoundMarkerData* self)
 {
     const float value1 = MultiBoundMarkerData_DefHalfExtents;
-    *reinterpret_cast<float*>(self) = value1;
+    self->HalfExtents.x = value1;
     const float value3 = MultiBoundMarkerData_DefHalfExtents_y;
-    *reinterpret_cast<float*>(self + 0x4) = value3;
+    self->HalfExtents.y = value3;
     const float value5 = MultiBoundMarkerData_DefHalfExtents_z;
-    *reinterpret_cast<float*>(self + 0x8) = value5;
+    self->HalfExtents.z = value5;
     return self;
 }
 

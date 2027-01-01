@@ -3145,15 +3145,17 @@ Cls* Cls::BSScrapArray_BSDynamicTriShape_ctor()
 
 // @f4 0x141db13b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor {
+struct BSTArray_BSDynamicTriShape { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(void** apThis)
+void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(BSTArray_BSDynamicTriShape* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor
 
@@ -5673,13 +5675,15 @@ void Array::hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint1
 
 // @f4 0x141db45a0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve {
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
+struct hkArray_unsigned_short { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
+
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 
-uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(uint64_t arg1, uint64_t arg2, uint64_t size)
+uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(hkArray_unsigned_short* arg1, uint64_t arg2, uint64_t size)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->m_capacityAndFlags;
     if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(size)))) {
         hkArrayUtil_reserve(arg2, reinterpret_cast<uintptr_t>(hkContainerTempAllocator_s_alloc), arg1, (static_cast<int32_t>(static_cast<uint32_t>(size)) < static_cast<int32_t>(((value1 & 0x3fffffff) + (value1 & 0x3fffffff)))) ? ((value1 & 0x3fffffff) + (value1 & 0x3fffffff)) : static_cast<uint32_t>(size), 2);
         return arg2;

@@ -56,6 +56,14 @@
 #include "enums/BSContainer.h"
 #include "enums/BSD3DResourceCreator_EscalationResourceId.h"
 #include "enums/BSSystemMonitor_TIMER.h"
+#include "layout/BSGraphics_Context.h"
+#include "layout/BSGraphics_DepthStencilTarget.h"
+#include "layout/BSGraphics_Renderer.h"
+#include "layout/BSGraphics_RendererData.h"
+#include "layout/BSGraphics_RendererShadowState.h"
+#include "layout/BSGraphics_RendererWindow.h"
+#include "layout/BSGraphics_Texture.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141d097b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4431
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -162,7 +170,7 @@ void WaitBufferUntilReady(Buffer const* apBuffer, ID3D11DeviceContext* apContext
 // @f4 0x141d098d0  bsgraphics/win32/BSGraphicsRenderer.cpp:4465
 namespace ns_BSGraphics_WaitStructuredBufferUntilReady {
 // The manager pointer and its per-object list operation.  src: reasoned name
-extern "C" uint8_t* BSGraphics_pData;
+extern "C" layout::BSGraphics_RendererData* BSGraphics_pData;
 extern "C" void BSD3DResourceCreator_EscalatePriorityForResource(void* pManager, void* pObject, uint32_t uiKind);
 
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* hHandle, uint32_t uiMilliseconds, int bAlertable);
@@ -180,7 +188,7 @@ struct StructuredBuffer
 void BSGraphics_WaitStructuredBufferUntilReady(StructuredBuffer* apBuffer, bool aShouldEscalateRequest)
 {
     if (aShouldEscalateRequest && apBuffer->m_uiCount > 0)
-        BSD3DResourceCreator_EscalatePriorityForResource(*(void**)(BSGraphics_pData + 8), apBuffer, BSD3DResourceCreator_EscalationResourceId::StructuredBuffer);
+        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->D3DResourceCreator, apBuffer, BSD3DResourceCreator_EscalationResourceId::StructuredBuffer);
     if (apBuffer != NULL && apBuffer->m_uiCount > 0)
         WaitForSingleObjectEx(apBuffer->m_pWaitTarget->hEvent, 0xFFFFFFFF, 0);
 }
@@ -576,37 +584,37 @@ extern uint64_t BSGraphics_pData;
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
 
-uint64_t BSGraphics_Renderer_ctor(uint64_t self)
+layout::BSGraphics_Renderer* BSGraphics_Renderer_ctor(layout::BSGraphics_Renderer* self)
 {
-    *reinterpret_cast<uint8_t*>(self) = 0;
-    BSGraphics_RendererData_ctor(self + 0x10);
-    BSGraphics_pData = self + 0x10;
+    self->bSkipNextPresent = false;
+    BSGraphics_RendererData_ctor(reinterpret_cast<uint64_t>(&self->Data));
+    BSGraphics_pData = reinterpret_cast<uint64_t>(&self->Data);
     const uint64_t value591 = BSGraphics_pCurContext;
     if (value591 != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x10) = (value591 + 0x1b70);
+        self->Data.pShadowState = reinterpret_cast<layout::BSGraphics_RendererShadowState*>(value591 + 0x1b70);
     } else {
         const uint64_t value681 = BSGraphics_pDefaultContext;
-        *reinterpret_cast<uint64_t*>(self + 0x10) = (value681 + 0x1b70);
+        self->Data.pShadowState = reinterpret_cast<layout::BSGraphics_RendererShadowState*>(value681 + 0x1b70);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x1d60) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1da0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1dc0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d68) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d88) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1da8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1dc8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d70) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d90) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1db0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1dd0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d98) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1db8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1dd8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1de0) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1de8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x1d58) = static_cast<uint64_t>(0);
+    self->Data.pDepthStencilTargetsA[0].pDSView[0] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepth[0] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyStencil[0] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepthStencil[0] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSView[1] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepth[1] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyStencil[1] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepthStencil[1] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSView[2] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepth[2] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyStencil[2] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepthStencil[2] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSView[3] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepth[3] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyStencil[3] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pDSViewReadOnlyDepthStencil[3] = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pSRViewDepth = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pSRViewStencil = nullptr;
+    self->Data.pDepthStencilTargetsA[0].pTexture = nullptr;
     return self;
 }
 }   // namespace ns_BSGraphics_Renderer_ctor
@@ -1182,15 +1190,15 @@ void Renderer::ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsign
 // name: caller strings iLocation X/Y:Display
 
 // src: reasoned name (stores a new cell/coordinate pair unless already set or unchanged)
-void SetPendingWindowLocation(void* self, uint32_t auiWidth, uint32_t auiHeight)
+void SetPendingWindowLocation(layout::BSGraphics_Renderer* self, uint32_t auiWidth, uint32_t auiHeight)
 {
-    if (*(uint8_t*)((char*)self + 0x40) != 0)
+    if (self->Data.bAppFullScreen != 0)
         return;
-    if (auiWidth == *(uint32_t*)((char*)self + 0x78) && auiHeight == *(uint32_t*)((char*)self + 0x7c))
+    if (auiWidth == static_cast<uint32_t>(self->Data.RenderWindowA[0].uiWindowWidth) && auiHeight == static_cast<uint32_t>(self->Data.RenderWindowA[0].uiWindowHeight))
         return;
-    *(uint8_t*)((char*)self + 0x44) = 1;
-    *(uint32_t*)((char*)self + 0x48) = auiWidth;
-    *(uint32_t*)((char*)self + 0x4c) = auiHeight;
+    self->Data.bRequestWindowSizeChange = true;
+    self->Data.uiNewWidth = auiWidth;
+    self->Data.uiNewHeight = auiHeight;
 }
 
 // @f4 0x141d0a990  bsgraphics/win32/BSGraphicsRenderer.cpp:2492
@@ -2706,7 +2714,7 @@ void BSGraphics::Renderer::RestorePreviousClearColor()
 // @f4 0x141d0b870  bsgraphics/win32/BSGraphicsRenderer.cpp:3015
 namespace ns_BSGraphics_Renderer_SetClearStencil {
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
-extern uint64_t BSGraphics_pDefaultContext;
+extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 
 void BSGraphics_Renderer_SetClearStencil(uint64_t self, uint64_t auiStencil)
 {
@@ -2714,8 +2722,8 @@ void BSGraphics_Renderer_SetClearStencil(uint64_t self, uint64_t auiStencil)
     if (!(value251 == 0)) {
         *reinterpret_cast<uint8_t*>(value251 + 0x2470) = static_cast<uint8_t>(auiStencil);
     } else {
-        const uint64_t value411 = BSGraphics_pDefaultContext;
-        *reinterpret_cast<uint8_t*>(value411 + 0x2470) = static_cast<uint8_t>(auiStencil);
+        layout::BSGraphics_Context* value411 = BSGraphics_pDefaultContext;
+        value411->ShadowState.ClearStencil = static_cast<uint8_t>(auiStencil);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetClearStencil
@@ -5813,14 +5821,14 @@ void BSGraphics_Renderer_DecRef_ByteBuffer(Object* owner, Object* apBuffer)
 // @f4 0x141d0db20  bsgraphics/win32/BSGraphicsRenderer.cpp:4688
 namespace ns_BSGraphics_Renderer_CreateBufferSR_ByteBuffer {
 extern "C" {
-    extern void* BSGraphics_pData;
+    extern layout::BSGraphics_RendererData* BSGraphics_pData;
 }
 
 extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void* rcx);
 
 void BSGraphics_Renderer_CreateBufferSR_ByteBuffer() {
-    void* base = BSGraphics_pData;
-    void* target = *(void**)((uint8_t*)base + 0x8);
+    layout::BSGraphics_RendererData* base = BSGraphics_pData;
+    void* target = base->D3DResourceCreator;
 
     BSD3DResourceCreator_AddSRVToCreate_Buffer(target);
 }
@@ -5860,14 +5868,14 @@ void BSGraphics_Renderer_ClearBufferUAVSRV_ByteBuffer(void* source, ByteBuffer* 
 // @f4 0x141d0db90  bsgraphics/win32/BSGraphicsRenderer.cpp:4592
 namespace ns_BSGraphics_Renderer_CreateBufferSR_VertexBuffer {
 extern "C" {
-    extern void* BSGraphics_pData;
+    extern layout::BSGraphics_RendererData* BSGraphics_pData;
 }
 
 extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void* rcx);
 
 void BSGraphics_Renderer_CreateBufferSR_VertexBuffer() {
-    void* base = BSGraphics_pData;
-    void* target = *(void**)((uint8_t*)base + 0x8);
+    layout::BSGraphics_RendererData* base = BSGraphics_pData;
+    void* target = base->D3DResourceCreator;
 
     BSD3DResourceCreator_AddSRVToCreate_Buffer(target);
 }
@@ -5876,14 +5884,14 @@ void BSGraphics_Renderer_CreateBufferSR_VertexBuffer() {
 // @f4 0x141d0dbb0  bsgraphics/win32/BSGraphicsRenderer.cpp:4601
 namespace ns_BSGraphics_Renderer_CreateBufferUAV_VertexBuffer {
 extern "C" {
-    extern void* BSGraphics_pData;
+    extern layout::BSGraphics_RendererData* BSGraphics_pData;
 }
 
 extern "C" void BSD3DResourceCreator_AddUAVToCreate_Buffer(void* rcx);
 
 void BSGraphics_Renderer_CreateBufferUAV_VertexBuffer() {
-    void* base = BSGraphics_pData;
-    void* target = *(void**)((uint8_t*)base + 0x8);
+    layout::BSGraphics_RendererData* base = BSGraphics_pData;
+    void* target = base->D3DResourceCreator;
 
     BSD3DResourceCreator_AddUAVToCreate_Buffer(target);
 }
@@ -5964,14 +5972,14 @@ void BSGraphics_Renderer_CreateBufferSR_IndexBuffer(void)
 // @f4 0x141d0dcc0  bsgraphics/win32/BSGraphicsRenderer.cpp:4714
 namespace ns_BSGraphics_Renderer_CreateBufferUAV_IndexBuffer {
 extern "C" {
-    extern void* BSGraphics_pData;
+    extern layout::BSGraphics_RendererData* BSGraphics_pData;
 }
 
 extern "C" void BSD3DResourceCreator_AddUAVToCreate_Buffer(void* rcx);
 
 void BSGraphics_Renderer_CreateBufferUAV_IndexBuffer() {
-    void* base = BSGraphics_pData;
-    void* target = *(void**)((uint8_t*)base + 0x8);
+    layout::BSGraphics_RendererData* base = BSGraphics_pData;
+    void* target = base->D3DResourceCreator;
 
     BSD3DResourceCreator_AddUAVToCreate_Buffer(target);
 }
@@ -6337,7 +6345,7 @@ uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*
 // @f4 0x141d0e040  bsgraphics/win32/BSGraphicsRenderer.cpp:4757
 uint64_t BSD3DResourceCreator_AddStructuredBufferToCreate(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t self, uint64_t auiElementSize, uint64_t auiElementCount, uint64_t abCreateUAV, uint64_t abCPUReadback, uint64_t apData, uint64_t abRawPlacementBuffer, uint64_t abDynamic)
+uint64_t BSGraphics_Renderer_CreateStructuredBuffer(layout::BSGraphics_Renderer* self, uint64_t auiElementSize, uint64_t auiElementCount, uint64_t abCreateUAV, uint64_t abCPUReadback, uint64_t apData, uint64_t abRawPlacementBuffer, uint64_t abDynamic)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -6349,7 +6357,7 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t self, uint64_t auiE
         uint8_t value7;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->Data.D3DResourceCreator);
     localState1.value4 = static_cast<uint32_t>(auiElementCount);
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
@@ -7641,6 +7649,8 @@ void Renderer::BSGraphics_Renderer_CreateTextureFromStream(BSResourceNiBinaryStr
 
 // @f4 0x141d0ec90  bsgraphics/win32/BSGraphicsRenderer.cpp:5037
 namespace ns_BSGraphics_Renderer_CreateStreamingTexture {
+struct ChunkReadDesc { unsigned int* puiUncompressedSizesA; };   // the members used here
+
 struct Texture
 {
     uint8_t pad0[0x18];
@@ -7664,23 +7674,23 @@ struct TextureStreamData
 
 struct Renderer
 {
-    Texture* BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, bool d, void** p, bool e);
+    Texture* BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, bool d, ChunkReadDesc* p, bool e);
 };
 
 bool BSGraphics_CreateStreamingDDSTexture(Src* src, Texture** out, uint8_t d, void** p, uint8_t e);
 void* BSTextureStreamer_TextureDescHeader_QChunkA(Src* src);
 TextureStreamData* BSGraphics_Renderer_CreateTextureStreamData(Renderer* self, void* a, void* b, uint32_t c, uint32_t d);
 
-Texture* Renderer::BSGraphics_Renderer_CreateStreamingTexture(Src* arInDesc, void* abIsDDX, bool abIsSRGB, void** arOutDesc, bool aAllowDegrade)
+Texture* Renderer::BSGraphics_Renderer_CreateStreamingTexture(Src* arInDesc, void* abIsDDX, bool abIsSRGB, ChunkReadDesc* arOutDesc, bool aAllowDegrade)
 {
     Texture* ptex = 0;
-    if (BSGraphics_CreateStreamingDDSTexture(arInDesc, &ptex, abIsSRGB, arOutDesc, aAllowDegrade))
+    if (BSGraphics_CreateStreamingDDSTexture(arInDesc, &ptex, abIsSRGB, reinterpret_cast<void**>(arOutDesc), aAllowDegrade))
     {
         if (ptex->flags & 1)
         {
             uint32_t b = arInDesc->b;
             uint32_t c = arInDesc->c;
-            TextureStreamData* made = BSGraphics_Renderer_CreateTextureStreamData(this, BSTextureStreamer_TextureDescHeader_QChunkA(arInDesc), *arOutDesc, c, b);
+            TextureStreamData* made = BSGraphics_Renderer_CreateTextureStreamData(this, BSTextureStreamer_TextureDescHeader_QChunkA(arInDesc), arOutDesc->puiUncompressedSizesA, c, b);
             ptex->link = made;
             made->word = ((uint8_t*)ptex)[0x3c];
         }
@@ -8311,13 +8321,13 @@ public:
 
 extern __declspec(thread) uint64_t BSGraphics_pContext;
 
-void BSGraphics_Renderer_UnmapTexture(uint64_t self, uint64_t apTexture)
+void BSGraphics_Renderer_UnmapTexture(uint64_t self, layout::BSGraphics_Texture* apTexture)
 {
     if (!(apTexture == 0)) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(apTexture + 0x8);
+        ID3D11Texture2D* value201 = apTexture->pTexture2D;
         const uint64_t value341 = BSGraphics_pContext;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value341);
-        reinterpret_cast<ID3D11DeviceContext*>(value341)->Invoke(value201, 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value341)->Invoke(reinterpret_cast<uint64_t>(value201), 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_UnmapTexture
@@ -8482,14 +8492,14 @@ void BSGraphics_Renderer_IncRef_Texture(void* owner, Texture* apTexture) {
 // @f4 0x141d0f4b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4156
 uint64_t BSD3DResourceCreator_AddTextureToRelease(uint64_t);
 
-void BSGraphics_Renderer_DecRef_Texture(uint64_t self, uint64_t apTexture)
+void BSGraphics_Renderer_DecRef_Texture(layout::BSGraphics_Renderer* self, uint64_t apTexture)
 {
     const uint32_t atomicValue1 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(apTexture + 0x34)->fetch_sub(1) - 1);
     if (atomicValue1 != 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    BSD3DResourceCreator_AddTextureToRelease(value2);
+    BSD3DResourceCreator* value2 = self->Data.D3DResourceCreator;
+    BSD3DResourceCreator_AddTextureToRelease(reinterpret_cast<uint64_t>(value2));
     return;
 }
 
@@ -8773,9 +8783,9 @@ void BSGraphics_Renderer_GetTextureTotalSize(void)
 // @f4 0x141d0f7f0  bsgraphics/win32/BSGraphicsRenderer.cpp:5261
 // movzx eax, byte ptr [rdx + 0x3c]. // src: reasoned name
 
-unsigned char BSGraphics_Renderer_GetTextureMinLOD(void* self, void* apTexture)
+unsigned char BSGraphics_Renderer_GetTextureMinLOD(void* self, layout::BSGraphics_Texture* apTexture)
 {
-    return *(unsigned char*)((char*)apTexture + 0x3c);
+    return apTexture->uiMinLOD;
 }
 
 // @f4 0x141d0fd70  bsgraphics/win32/BSGraphicsRenderer.cpp:5548
@@ -12872,11 +12882,15 @@ void* Renderer::GetScaleformDepthSurfaceType(unsigned int auiTarget) const
 }   // namespace ns_BSGraphics_Renderer_GetScaleformDepthSurfaceType
 
 // @f4 0x141d139f0  bsgraphics/win32/BSGraphicsRenderer.cpp:8341
+namespace ns_CopyQword58To0And60To8 {
+struct ScaleformRendererParameters { ID3D11Device* pD3DDevice; ID3D11DeviceContext* pDeviceContext; };   // the members used here
+
 // src: REASONED copies the observed fields in order.
-void CopyQword58To0And60To8(const uint64_t* src, uint64_t* aRendererParameters) {
-    aRendererParameters[0] = src[11];
-    aRendererParameters[1] = src[12];
+void CopyQword58To0And60To8(const layout::BSGraphics_Renderer* src, ScaleformRendererParameters* aRendererParameters) {
+    aRendererParameters->pD3DDevice = src->Data.pDevice;
+    aRendererParameters->pDeviceContext = src->Data.pContext;
 }
+}   // namespace ns_CopyQword58To0And60To8
 
 // @f4 0x141d13a10  bsgraphics/win32/BSGraphicsRenderer.cpp:9181
 namespace ns_BSGraphics_Renderer_ProcessCommandBuffer {
@@ -20473,9 +20487,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsRenderer_lambda_f8e04f7e_operator_call(HandleOwner* owner, void** aHandle)
+bool BSGraphicsRenderer_lambda_f8e04f7e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -21983,16 +21997,18 @@ _com_error* _com_error::com_error_scalar_deleting_dtor(uint32_t deletionFlags)
 
 // @f4 0x141d1e070  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSGraphics {
+struct BSTObjectArena_StructuredBuffer { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 void* BSTObjectArena_Reserve_BSGraphics(void*, void*);
 
-int BSTObjectArena_Add_BSGraphics(void* apArg1, void* arElem)
+int BSTObjectArena_Add_BSGraphics(BSTObjectArena_StructuredBuffer* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_Reserve_BSGraphics(apArg1, arElem);
     if (result != 0)
     {
         *(void**)result = *(void**)arElem;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x30);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -23163,13 +23179,13 @@ void BSGraphics_CheckCurrentThread()
 
 // @f4 0x141d1ebc0  bsgraphics/win32/bsgraphicsrenderer_win32.h:906
 // src: reasoned; keeps only bit 5 of the flags when the argument is true, else clears them. Name unknown.
-void BSGraphics_RendererShadowState_Clean(unsigned int* flags, bool abIsComputeShader)
+void BSGraphics_RendererShadowState_Clean(layout::BSGraphics_RendererShadowState* flags, bool abIsComputeShader)
 {
     if (abIsComputeShader) {
-        *flags &= 0x20;
+        flags->uiDirty &= 0x20;
         return;
     }
-    *flags = 0;
+    flags->uiDirty = 0;
 }
 
 // @f4 0x141d1ebd0  bscore/BSTObjectArena.h:367
@@ -24788,19 +24804,19 @@ template void ResourceCache<TriShapeDataAccess>::Init(unsigned int);
 
 // @f4 0x141d1ffd0  bsgraphics/win32/bsgraphicsrenderer_win32.h:791
 namespace ns_BSGraphics_RendererShadowState_Invalidate {
-void BSGraphics_RendererShadowState_Invalidate(uint64_t self)
+void BSGraphics_RendererShadowState_Invalidate(layout::BSGraphics_RendererShadowState* self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0xffffffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x14) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x20) = 0xffff;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0xff;
-    uint64_t loopValue1 = self + 0x2a0;
+    self->uiDirty = 0xffffffffu;
+    self->uiVSTextureDirty = 0xffff;
+    self->uiVSTextureStateDirty = 0xffff;
+    self->uiDSTextureDirty = 0xffff;
+    self->uiDSTextureStateDirty = 0xffff;
+    self->uiPSTextureDirty = 0xffff;
+    self->uiPSTextureStateDirty = 0xffff;
+    self->uiCSTextureDirty = 0xffff;
+    self->uiCSTextureStateDirty = 0xffff;
+    self->uiCSUAVDirty = 0xff;
+    uint64_t loopValue1 = reinterpret_cast<uint64_t>(&self->pDSTexture);
     uint64_t loopValue2 = static_cast<uint64_t>(16);
     for (;;) {
         *reinterpret_cast<uint64_t*>(loopValue1 - 0x140) = static_cast<uint64_t>(0);
@@ -24812,30 +24828,30 @@ void BSGraphics_RendererShadowState_Invalidate(uint64_t self)
         if (loopValue2 != 0) {
             continue;
         } else {
-            *reinterpret_cast<uint64_t*>(self + 0x5e0) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x5e8) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x5f0) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x5f8) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x600) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x608) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x610) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x618) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x620) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x638) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x650) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x668) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x628) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x640) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x658) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x670) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x630) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x648) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x660) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x678) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x688) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x690) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x698) = static_cast<uint64_t>(0);
-            *reinterpret_cast<uint64_t*>(self + 0x6a0) = static_cast<uint64_t>(0);
+            self->pCSUAV[0] = nullptr;
+            self->pCSUAV[1] = nullptr;
+            self->pCSUAV[2] = nullptr;
+            self->pCSUAV[3] = nullptr;
+            self->pCSUAV[4] = nullptr;
+            self->pCSUAV[5] = nullptr;
+            self->pCSUAV[6] = nullptr;
+            self->pCSUAV[7] = nullptr;
+            self->pVertexConstantBuffer[0] = nullptr;
+            self->pPixelConstantBuffer[0] = nullptr;
+            self->pDomainConstantBuffer[0] = nullptr;
+            self->pHullConstantBuffer[0] = nullptr;
+            self->pVertexConstantBuffer[1] = nullptr;
+            self->pPixelConstantBuffer[1] = nullptr;
+            self->pDomainConstantBuffer[1] = nullptr;
+            self->pHullConstantBuffer[1] = nullptr;
+            self->pVertexConstantBuffer[2] = nullptr;
+            self->pPixelConstantBuffer[2] = nullptr;
+            self->pDomainConstantBuffer[2] = nullptr;
+            self->pHullConstantBuffer[2] = nullptr;
+            self->pCurrentVertexShader = nullptr;
+            self->pCurrentDomainShader = nullptr;
+            self->pCurrentHullShader = nullptr;
+            self->pCurrentPixelShader = nullptr;
             return;
         }
     }
@@ -24843,10 +24859,10 @@ void BSGraphics_RendererShadowState_Invalidate(uint64_t self)
 }   // namespace ns_BSGraphics_RendererShadowState_Invalidate
 
 // @f4 0x141d200f0  bsgraphics/win32/bsgraphicsrenderer_win32.h:902
-uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, int aiFlag)
+uint32_t BSGraphics_RendererShadowState_IsDirty(layout::BSGraphics_RendererShadowState* object, int aiFlag)
 {
     uint32_t mask = 1u << aiFlag;
-    return mask & *object;
+    return mask & object->uiDirty;
 }
 
 // @f4 0x141d201b0  bscore/bstlocklessqueue.h:289
@@ -25401,33 +25417,44 @@ void BSTScatterTableBase_Rehash_ID3D11InputLayout(ScatterTable* table)
 
 // @f4 0x141d20a40  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics {
-uint64_t BSTObjectArenaHeapAlloc_Deallocate(uint64_t, uint64_t);
+struct Page { char pad00[0x400]; Page* pNext; };   // the members used here
+struct BSTObjectArena_StructuredBuffer   // the members used here
+{
+    Page* pHead;   // 0x00
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+};
 
-uint64_t BSTObjectArena_RemoveHeadPage_BSGraphics(uint64_t self, uint64_t abFreeMemory)
+uint64_t BSTObjectArenaHeapAlloc_Deallocate(uint64_t, void*);
+
+uint64_t BSTObjectArena_RemoveHeadPage_BSGraphics(BSTObjectArena_StructuredBuffer* self, uint64_t abFreeMemory)
 {
     uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x400);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    Page* value131 = self->pHead;
+    Page* value161 = value131->pNext;
+    Page* value231 = self->pCurr;
     if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = self;
-        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+        self->ppTail = reinterpret_cast<Page**>(self);
+        self->pCurrAddPos = nullptr;
+        self->pCurrHeadPos = nullptr;
+        self->pCurr = nullptr;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 0x28) = value161;
+        self->pCurrHeadPos = reinterpret_cast<char*>(value161);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
-        const uint64_t callResult631 = BSTObjectArenaHeapAlloc_Deallocate(self, value131);
-        *reinterpret_cast<uint64_t*>(self) = value161;
+        const uint64_t callResult631 = BSTObjectArenaHeapAlloc_Deallocate(reinterpret_cast<uint64_t>(self), value131);
+        self->pHead = value161;
         result = callResult631;
     } else {
-        const uint64_t value821 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        *reinterpret_cast<uint64_t*>(value131 + 0x400) = value821;
-        const uint64_t value931 = *reinterpret_cast<const uint64_t*>(self);
-        *reinterpret_cast<uint64_t*>(self) = value161;
-        *reinterpret_cast<uint64_t*>(self + 0x18) = value931;
-        result = value931;
+        Page* value821 = self->pAvail;
+        value131->pNext = value821;
+        Page* value931 = self->pHead;
+        self->pHead = value161;
+        self->pAvail = value931;
+        result = reinterpret_cast<uint64_t>(value931);
     }
     return result;
 }
@@ -25644,76 +25671,91 @@ void BSGraphics_Renderer_SetTextureMode(int, uint32_t auiStage, uint32_t aeAddrM
 
 // @f4 0x141d20f30  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_DynamicLineShape { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown(ResourceCache_DynamicLineShape* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown
 
 // @f4 0x141d20f60  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_DynamicTriShape { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown(ResourceCache_DynamicTriShape* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown
 
 // @f4 0x141d20f90  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_LineShape { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown(ResourceCache_LineShape* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown
 
 // @f4 0x141d20fc0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_TriShape { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown(ResourceCache_TriShape* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown
 
 // @f4 0x141d20ff0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_TriShapeDataAccess { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown(ResourceCache_TriShapeDataAccess* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown
 

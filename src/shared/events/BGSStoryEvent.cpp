@@ -18,6 +18,8 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEvent.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407ec4e0  shared/events/BGSStoryEvent.cpp:29
 struct Object
@@ -68,13 +70,13 @@ BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& 
 }   // namespace ns_BGSStoryEvent_ctor_2
 
 // @f4 0x1407ec690  shared/events/BGSStoryEvent.cpp:135
-uint64_t BGSStoryEvent_operator_assign(uint64_t arg1, uint64_t arg2)
+BGSStoryEvent* BGSStoryEvent_operator_assign(BGSStoryEvent* arg1, BGSStoryEvent* arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value3;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((arg1 + 8)), static_cast<size_t>(0x30), reinterpret_cast<const void*>(arg2 + 0x8), static_cast<size_t>(0x30)));
+    const uint32_t value1 = arg2->uiID;
+    arg1->uiID = value1;
+    const uint32_t value3 = arg2->uiIndex;
+    arg1->uiIndex = value3;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(&arg1->MemberArray), static_cast<size_t>(0x30), reinterpret_cast<const void*>(&arg2->MemberArray), static_cast<size_t>(0x30)));
     return arg1;
 }
 
@@ -600,12 +602,12 @@ extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t auiM
 // @f4 0x1407ecc10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEvent_lambda_28310e12_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -613,12 +615,12 @@ bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* aHandl
 
 // @f4 0x1407ecc90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

@@ -63,6 +63,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSFaceGenNiNode.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "layout/BSTArray_BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1403e1000  shared/tesforms/world/TESObjectCELL_Reference.cpp:1868
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -1511,6 +1513,8 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 
 // @f4 0x1403e2350  shared/tesforms/world/TESObjectCELL_Reference.cpp:2357
 namespace ns_TESObjectCELL_RemoveWaterRef {
+struct BSSimpleList { char pad00[0x10]; };   // the members used here
+
 typedef uint64_t vfunc_t(...);
 
 void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2);
@@ -1524,15 +1528,15 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *ahRef)
+void TESObjectCELL_RemoveWaterRef(TESObjectCELL* self, uint8_t *ahRef)
 {
     struct { uint8_t *v; } w_this_00;
 
     MemoryContextScope ctx0(0x67);
-    if (*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData != 0) {
-        w_this_00.v = (uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x180);
+    if (self->pLoadedData != 0) {
+        w_this_00.v = (uint8_t *)(&self->pLoadedData->kWaterLock);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-        BSSimpleList_Remove((uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x1a8),ahRef, (vfunc_t *)0x0,(uint8_t *)0x0);
+        BSSimpleList_Remove((uint8_t *)(&self->pLoadedData->WaterRefs),ahRef, (vfunc_t *)0x0,(uint8_t *)0x0);
         if (w_this_00.v != (uint8_t *)0x0) {
             ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
         }
@@ -2523,12 +2527,12 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *ahRef)
+void TESObjectCELL_AddMovingRef(TESObjectCELL* self, uint8_t *ahRef)
 {
 
     MemoryContextScope ctx0(0x67);
-    if (*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData != 0) {
-        AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x120),ahRef);
+    if (self->pLoadedData != 0) {
+        AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(&self->pLoadedData->MovingRefs),ahRef);
     }
     return;
 }

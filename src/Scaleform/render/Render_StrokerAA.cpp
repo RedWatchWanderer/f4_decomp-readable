@@ -2424,24 +2424,35 @@ unsigned int StrokerAA::addVertex(float x, float y, unsigned int style, unsigned
 
 // @f4 0x14238b0c0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType {
+class LinearHeap;
+struct TriangleType;
+struct ArrayPaged_TriangleType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    TriangleType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSizeC0(ArrayPaged_TriangleType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<TriangleType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<TriangleType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0xc0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType
 

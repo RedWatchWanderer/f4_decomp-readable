@@ -12,6 +12,9 @@
 #include "types/hkDataObjectImpl.h"
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataArrayImpl.h"
+#include "types/hkDataArray_Value.h"
+#include "types/hkDataObject_Value.h"
+#include "layout/hkResult.h"
 
 // @f4 0x1417e81b0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1158
 namespace ns_hkBinaryTagfileWriter_save {
@@ -802,11 +805,11 @@ HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, 
 // @f4 0x1417e9e40  Havok/common/serialize/data/hkDataObject.inl:407
 namespace ns_hkDataArray_Value_asObject {
 
-int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
+int64_t * hkDataArray_Value_asObject(hkDataArray_Value* argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((hkDataArrayImpl *)*argument1)->asObject(*(uint32_t *)(argument1 + 1));
+  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->asObject(static_cast<uint32_t>(argument1->m_index));
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -819,11 +822,11 @@ int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
 // @f4 0x1417e9e70  Havok/common/serialize/data/hkDataObject.inl:233
 namespace ns_hkDataObject_Value_asObject {
 
-int64_t * hkDataObject_Value_asObject(uint64_t *argument1,int64_t *argument2)
+int64_t * hkDataObject_Value_asObject(hkDataObject_Value* argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((hkDataObjectImpl *)*argument1)->asObject((const _hkDataObject_MemberHandle *)argument1[1]);
+  value1 = (uint64_t)((hkDataObjectImpl *)argument1->m_impl)->asObject((const _hkDataObject_MemberHandle *)argument1->m_handle);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -835,23 +838,26 @@ int64_t * hkDataObject_Value_asObject(uint64_t *argument1,int64_t *argument2)
 
 // @f4 0x1417ea1a0  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear {
-void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(int64_t *self)
+struct Pair;
+struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(hkMapBase_hkDataObject_Handle* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x18;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear
@@ -2082,7 +2088,7 @@ struct ValuePair
 GrowResult* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(Container* container, GrowContext* context, void* key, uint32_t newCapacity);
 uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(Container* container, void* key, ValuePair value, uint32_t arg4);
 
-uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* alloc, const ValuePair* key, uint32_t val, uint32_t* res)
+uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* alloc, const ValuePair* key, uint32_t val, layout::hkResult* res)
 {
     int32_t doubled = static_cast<int32_t>(container->countAndFlag & 0x7fffffff) * 2;
     int32_t capacity = static_cast<int32_t>(container->capacity);
@@ -2091,12 +2097,12 @@ uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container*
     {
         GrowContext context;
         uint32_t status = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(container, &context, alloc, capacity * 2 + 2)->status;
-        *res = status;
+        res->m_enum = status;
         if (status != 0)
             return 0;
     }
     else
-        *res = 0;
+        res->m_enum = 0;
 
     return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(container, alloc, *key, val);
 }
@@ -2104,14 +2110,18 @@ uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container*
 
 // @f4 0x1417ec7d0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1017
 namespace ns_Writer_writeHeader {
+struct hkArray_unsigned_short { unsigned short* m_data; int m_size; char pad0c[0x4]; };   // the members used here
+struct Options { char pad00[0x8]; hkArray_unsigned_short m_truePredicates; };   // the members used here
+struct Writer { char pad00[0xb8]; const Options* m_options; };   // the members used here
+
 extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write16u(uint64_t, uint64_t);
 extern void hkOArchive_write32(uint64_t, uint64_t);
 extern void Writer_writeString(uint64_t, uint64_t);
 
-void Writer_writeHeader(int64_t self)
+void Writer_writeHeader(Writer* self)
 {
-  int64_t value1;
+  const Options* value1;
   int index;
   int64_t index2;
 
@@ -2121,17 +2131,17 @@ void Writer_writeHeader(int64_t self)
   hkOArchive_write8u((uint64_t)(self), (uint8_t)(10));
   Writer_writeString((uint64_t)(self), (uint64_t)("hk_2014.1.0-r1"));
   hkOArchive_write16u((uint64_t)(self), (uint64_t)(0x15));
-  hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(*(int64_t *)(self + 0xb8) + 0x10)));
-  value1 = *(int64_t *)(self + 0xb8);
+  hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(self->m_options) + 0x10)));
+  value1 = self->m_options;
   index = 0;
-  if (0 < *(int *)(value1 + 0x10)) {
+  if (0 < value1->m_truePredicates.m_size) {
     index2 = 0;
     do {
-      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(*(int64_t *)(value1 + 8) + index2)));
-      value1 = *(int64_t *)(self + 0xb8);
+      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(value1->m_truePredicates.m_data) + index2)));
+      value1 = self->m_options;
       index = index + 1;
       index2 = index2 + 2;
-    } while (index < *(int *)(value1 + 0x10));
+    } while (index < value1->m_truePredicates.m_size);
   }
   return;
 }

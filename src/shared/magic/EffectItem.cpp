@@ -22,6 +22,11 @@
 #include "shared/BSStringT.h"
 #include "shared/Condition.h"
 #include "enums/BSContainer.h"
+#include "layout/ActorValueInfo.h"
+#include "layout/EffectItem.h"
+#include "layout/EffectItemData.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
 
 // @f4 0x14006ca00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -161,11 +166,11 @@ namespace ns_EffectItemData_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* field, uint32_t size, uint32_t elementSize);
 
 // src: reasoned name; serializes three 32-bit fields in first, third, second order.
-void SerializeThreeFields(uint32_t* fields, void* apLoadGameBuffer)
+void SerializeThreeFields(layout::EffectItemData* fields, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[2], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields[1], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &*reinterpret_cast<uint32_t*>(&fields->fMagnitude), 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields->iDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fields->iArea, 4, 4);
 }
 }   // namespace ns_EffectItemData_LoadGame
 
@@ -212,28 +217,31 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 
 // @f4 0x14006cce0  shared/magic/EffectItem.cpp:83
 namespace ns_EffectItem_ctor_EffectSetting {
+struct TESCondition { char pad00[0x8]; };   // the members used here
+
 extern "C" {
 void TESCondition_ctor(void* state);
 void EffectItem_RecalculateRawCost(void* object);
 }
 
 // src: reasoned name
-void* InitializeStateWithParameters(void* object, void* apEffectSetting, float afMagnitude,
+void* InitializeStateWithParameters(layout::EffectItem* object, void* apEffectSetting, float afMagnitude,
                                     uint32_t aiDuration, uint32_t aiArea)
 {
-    uint8_t* state = static_cast<uint8_t*>(object);
-    *reinterpret_cast<uint64_t*>(state) = 0;
-    *reinterpret_cast<uint32_t*>(state + 0x08) = 0;
-    *reinterpret_cast<void**>(state + 0x10) = 0;
-    *reinterpret_cast<uint32_t*>(state + 0x18) = 0;
-    TESCondition_ctor(state + 0x20);
+    layout::EffectItem* state = object;
+    state->data.fMagnitude = 0.0f;
+    state->data.iArea = 0;
+    state->data.iDuration = 0;
+    state->pEffectSetting = nullptr;
+    state->fRawCost = 0.0f;
+    TESCondition_ctor(&state->Conditions);
 
-    *reinterpret_cast<void**>(state + 0x10) = apEffectSetting;
+    state->pEffectSetting = reinterpret_cast<layout::EffectSetting*>(apEffectSetting);
     EffectItem_RecalculateRawCost(object);
 
-    *reinterpret_cast<float*>(state) = afMagnitude;
-    *reinterpret_cast<uint32_t*>(state + 0x04) = aiArea;
-    *reinterpret_cast<uint32_t*>(state + 0x08) = aiDuration;
+    state->data.fMagnitude = afMagnitude;
+    state->data.iArea = aiArea;
+    state->data.iDuration = aiDuration;
     EffectItem_RecalculateRawCost(object);
     return object;
 }
@@ -709,20 +717,18 @@ const void* Effect::GetBaseEffectNameStorage() const
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 
 // src: reasoned name
-void* GetLightBaseForm(const void* reference)
+void* GetLightBaseForm(const layout::EffectItem* reference)
 {
-    const uint8_t* data =
-        *reinterpret_cast<const uint8_t* const*>(
-            static_cast<const uint8_t*>(reference) + 0x10);
+    layout::EffectSetting* data =
+        reference->pEffectSetting;
 
-    if (EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(data + 0xd0)) == SCPT_ID) {
-        const uint8_t* form =
-            *reinterpret_cast<const uint8_t* const*>(data + 0x78);
-        if (form && form[0x1a] == 0x16) {
-            const uint8_t* currentData =
-                *reinterpret_cast<const uint8_t* const*>(
-                    static_cast<const uint8_t*>(reference) + 0x10);
-            return *reinterpret_cast<void* const*>(currentData + 0x78);
+    if (EffectArchetypes_GetAssociatedFormType(data->data.eArchetype) == SCPT_ID) {
+        TESForm* form =
+            data->data.pAssociatedForm;
+        if (form && form->cFormType == 0x16) {
+            layout::EffectSetting* currentData =
+                reference->pEffectSetting;
+            return currentData->data.pAssociatedForm;
         }
     }
 
@@ -736,14 +742,14 @@ float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t ind
 }
 
 // src: reasoned name; adjusts the amount for a type-2 source and clamps it to zero.
-float GetAdjustedNonnegativeAmount(const void* context, void* target)
+float GetAdjustedNonnegativeAmount(const layout::EffectItem* context, void* target)
 {
-    const uint8_t* contextBytes = static_cast<const uint8_t*>(context);
-    const uint8_t* owner = *reinterpret_cast<const uint8_t* const*>(contextBytes + 0x10);
-    uint8_t* source = *reinterpret_cast<uint8_t* const*>(owner + 0x80);
-    float fcost = *reinterpret_cast<const float*>(contextBytes + 0x18);
+    const layout::EffectItem* contextBytes = context;
+    layout::EffectSetting* owner = contextBytes->pEffectSetting;
+    layout::ActorValueInfo* source = owner->data.pAssociatedSkill;
+    float fcost = contextBytes->fRawCost;
 
-    if (target && source && *reinterpret_cast<const uint32_t*>(source + 0x170) == 2) {
+    if (target && source && source->eAVType == 2) {
         const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, source);
         fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
     }

@@ -62,6 +62,13 @@
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
 #include "enums/ActorMagicCaster_Flags.h"
+#include "shared/ReferenceEffectController.h"
+#include "types/BShkbAnimationGraph.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140c52310  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -88,16 +95,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ActorMagicCaster_lambda_3763db3e_operator_call(void **item);
+    bool ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -112,13 +119,15 @@ unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const un
 
 // @f4 0x140c52380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMagicCaster_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ActorMagicCaster_lambda_3917b636_operator_call
@@ -3233,21 +3242,21 @@ void ApplyResultToBlocks(MethodOwner* pThis, TargetBlock* arspNewAnimGraphMgr, T
 }   // namespace ns_ActorMagicCaster_PostChangeAnimationManager
 
 // @f4 0x140c54850  game/magic/ActorMagicCaster.cpp:1448
-uint64_t BShkbAnimationGraph_SetVariableImpl_bool(uint64_t, uint64_t, bool);
+uint64_t BShkbAnimationGraph_SetVariableImpl_bool(BShkbAnimationGraph*, uint64_t, bool);
 
 extern unsigned char FixedStrings_strRightGraphName[];
 extern unsigned char FixedStrings_strLeftGraphName[];
 
-uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, uint64_t aspNewGraph)
+uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, layout::BSTSmartPointer_BShkbAnimationGraph* aspNewGraph)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xac);
     if (value1 > 1) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aspNewGraph);
+    BShkbAnimationGraph* value2 = aspNewGraph->pPtr;
     BShkbAnimationGraph_SetVariableImpl_bool(value2, reinterpret_cast<uintptr_t>(FixedStrings_strRightGraphName), value1 == 1);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xac);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(aspNewGraph);
+    BShkbAnimationGraph* value5 = aspNewGraph->pPtr;
     BShkbAnimationGraph_SetVariableImpl_bool(value5, reinterpret_cast<uintptr_t>(FixedStrings_strLeftGraphName), value4 == 0);
     return 1;
 }
@@ -3481,7 +3490,7 @@ struct SoundHandle {
     SoundHandle() : id(0xffffffff), flag0(false), flag1(false) {}
 };
 
-uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t *a2)
+uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEventC, uint8_t *a2)
 {
     uint32_t v1;
     uint8_t *v2;
@@ -3491,7 +3500,7 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t 
     float fdistance;
 
     v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
-    if ((*(int64_t *)v2 == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
+    if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
         if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
             instance = (uint8_t *)BSAudioManager_QInstance();
@@ -3501,19 +3510,19 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t 
             fdistance = 0.0f;
         }
         SoundHandle handle;
-        v5 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
+        v5 = ((char *)(((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QString()));
         instance = (uint8_t *)BSAudioManager_QInstance();
         ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v5), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
         ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(v3));
         ((BSSoundHandle *)((uint8_t *)&handle))->Play();
         return Continue;
     }
-    if ((FixedStrings_strImod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
-        ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
+    if ((FixedStrings_strImod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
+        ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(&arEventC->PayloadC)));
         return Continue;
     }
-    if ((FixedStrings_strRimod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
-        ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
+    if ((FixedStrings_strRimod == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (v1 = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), v1 != 0)) {
+        ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(&arEventC->PayloadC)));
     }
     return Continue;
 }
@@ -3955,10 +3964,10 @@ namespace ns_ActorMagicCaster_lambda_0410d75b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMagicCaster_lambda_0410d75b_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorMagicCaster_lambda_0410d75b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorMagicCaster_lambda_0410d75b_operator_call
@@ -3968,10 +3977,10 @@ namespace ns_ActorMagicCaster_lambda_07e7c2e4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMagicCaster_lambda_07e7c2e4_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorMagicCaster_lambda_07e7c2e4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorMagicCaster_lambda_07e7c2e4_operator_call
@@ -3981,10 +3990,10 @@ namespace ns_ActorMagicCaster_lambda_30171d0c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorMagicCaster_lambda_30171d0c_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorMagicCaster_lambda_30171d0c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorMagicCaster_lambda_30171d0c_operator_call
@@ -4275,6 +4284,8 @@ int Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator(SearchArray* arArr
 
 // @f4 0x140c558d0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor {
+struct ClearControllerEnchantmentEffectsVisitor { ReferenceEffectController* pController; };   // the members used here
+
 // Gamebryo's RTTI record: the class name and the base class's record.
 struct NiRTTI {
     const char* name;       // +0x00
@@ -4309,7 +4320,7 @@ public:
     BSTArrayBase base;                 // +0x10
 };
 
-int BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(EntryArray* array, void** functor)
+int BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(EntryArray* array, ClearControllerEnchantmentEffectsVisitor* functor)
 {
     Entry** it = array->begin();
     Entry** last = array->end();
@@ -4326,7 +4337,7 @@ int BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(EntryArray* array,
         }
         do {
             if (rtti == &ReferenceEffect_ms_RTTI) {
-                if (entry->unk30 == *functor)
+                if (entry->unk30 == reinterpret_cast<void*>(functor->pController))
                     entry->unk30 = 0;
                 break;
             }

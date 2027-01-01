@@ -36,6 +36,8 @@
 #include "types/CombatBehaviorContextMagic.h"
 #include "enums/BSContainer.h"
 #include "types/MagicCaster.h"
+#include "layout/BGSSaveLoadBuffer.h"
+#include "layout/CombatBehaviorThread.h"
 
 // @f4 0x14115e6c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -86,13 +88,17 @@ unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x14115e730  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMagic_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorMagic_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorMagic_lambda_3917b636_operator_call(lambda_3917b636* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorMagic_lambda_3917b636_operator_call
@@ -1567,26 +1573,32 @@ bool CombatBehaviorMagic_lambda_14e183bb_operator_call(HandleOwner* owner, void*
 
 // @f4 0x1411612b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMagic_lambda_3013e347_operator_call {
+class Entry_BSAnimationDBData;
+struct RHandleType { Entry_BSAnimationDBData* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorMagic_lambda_3013e347_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorMagic_lambda_3013e347_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorMagic_lambda_3013e347_operator_call
 
 // @f4 0x141161330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMagic_lambda_877a01e6_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorMagic_lambda_877a01e6_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorMagic_lambda_877a01e6_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorMagic_lambda_877a01e6_operator_call
@@ -5716,24 +5728,32 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastConcentrationSp
 
 // @f4 0x1411644e0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell {
+struct BGSSaveFormBuffer   // the members used here
+{
+    char pad00[0x8];
+    layout::BGSSaveLoadBuffer Buffer;   // 0x08
+    unsigned int iBufferSize;   // 0x10
+    unsigned int iBufferPosition;   // 0x14
+};
+
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
+uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, layout::CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(apThread);
-    AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), apSaveGameBuffer);
+    const uint32_t value151 = apThread->uiStackPosition;
+    const uint64_t value241 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), reinterpret_cast<uint64_t>(apSaveGameBuffer));
     const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(value151) + value241) + 0x8);
-    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const uint32_t value421 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t value471 = apSaveGameBuffer->iBufferSize;
     if (!((value421 + 1) <= value471)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value421 + 1));
+        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value421 + 1));
     }
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value621 = apSaveGameBuffer->iBufferPosition;
+    const uint64_t value651 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value621) + value651) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value421 + 1);
+    apSaveGameBuffer->iBufferPosition = (value421 + 1);
     return value651;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell

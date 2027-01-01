@@ -45,6 +45,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/TargetStruct.h"
 #include "enums/NV_COOLER_POLICY.h"
+#include "layout/std_Container_proxy.h"
 
 // @f4 0x141483090  VC/xtree:1645
 struct Reference { void *value; };
@@ -3339,14 +3340,17 @@ Object* Object::std_map_ctor_Json_Value_CZString_jsoncpp(void* _Right)
 
 // @f4 0x1414885c0  VC/map:92
 namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp_2 {
+struct _Tree_node;
+struct map_CZString { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+
 void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_map_ctor_Json_Value_CZString_jsoncpp_2(void* apArg1)
+void* std_map_ctor_Json_Value_CZString_jsoncpp_2(map_CZString* apArg1)
 {
-    *(void**)((uint8_t*)apArg1 + 0) = nullptr;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    apArg1->_Myhead = nullptr;
+    apArg1->_Mysize = 0;
     void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
-    *(void**)apArg1 = result;
+    apArg1->_Myhead = reinterpret_cast<_Tree_node*>(result);
     return apArg1;
 }
 }   // namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp_2
@@ -8196,18 +8200,21 @@ extern "C" Cls* std_basic_string_scalar_deleting_dtor_char(Cls* self, uint32_t f
 
 // @f4 0x14148c7f0
 namespace ns_std_map_scalar_deleting_dtor {
+struct _Tree_node { _Tree_node* _Left; };   // the members used here
+struct map_CZString { _Tree_node* _Myhead; };   // the members used here
+
 void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(uint64_t, uint64_t, uint64_t, uint64_t);
 void operator_delete_BGSAIWorldLocation(uint64_t);
 
-uint64_t * std_map_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
+void* std_map_scalar_deleting_dtor(map_CZString* argument1,uint32_t argument2)
 
 {
 
   uint8_t auStackX_8 [8];
 
-  std_Tree_erase_Tmap_traits_Json_Value_jsoncpp((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(*(uint64_t *)*argument1),(uint64_t)((uint64_t *)*argument1));
+  std_Tree_erase_Tmap_traits_Json_Value_jsoncpp((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(argument1->_Myhead->_Left),(uint64_t)((uint64_t *)argument1->_Myhead));
 
-  operator_delete_BGSAIWorldLocation((uint64_t)(*argument1));
+  operator_delete_BGSAIWorldLocation((uint64_t)(argument1->_Myhead));
 
   if ((argument2 & 1) != 0) {
 
@@ -8637,10 +8644,13 @@ bool Json_IsIntegral(double value)
 
 // @f4 0x14148cdb0  VC/xutility:145
 namespace ns_std_Iterator_base12_Adopt {
+struct _Container_base12 { layout::std_Container_proxy* _Myproxy; };   // the members used here
+struct _Iterator_base12 { layout::std_Container_proxy* _Myproxy; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Iterator_base12_Adopt(void* self, void* src)
+extern "C" void std_Iterator_base12_Adopt(_Iterator_base12* self, _Container_base12* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -8648,7 +8658,7 @@ extern "C" void std_Iterator_base12_Adopt(void* self, void* src)
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
+    self->_Myproxy = src->_Myproxy;
 }
 }   // namespace ns_std_Iterator_base12_Adopt
 
@@ -9524,10 +9534,13 @@ void std_Tree_Rrotate_Tset_traits_basic_string(List* list, Node* _Wherenode)
 
 // @f4 0x14148ed10  VC/deque:531
 namespace ns_std_Deque_const_iterator_Setcont_Value {
+struct _Deque_const_iterator { layout::std_Container_proxy* _Myproxy; };   // the members used here
+struct _Deque_val { layout::std_Container_proxy* _Myproxy; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Value(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_Value(_Deque_const_iterator* self, _Deque_val* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -9535,7 +9548,7 @@ extern "C" void std_Deque_const_iterator_Setcont_Value(void* self, void* src)
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
+    self->_Myproxy = src->_Myproxy;
 }
 }   // namespace ns_std_Deque_const_iterator_Setcont_Value
 
@@ -9556,10 +9569,13 @@ extern "C" void std_Deque_const_iterator_Setcont_OurReader(void* self, void* src
 
 // @f4 0x14148ed90  VC/deque:531
 namespace ns_std_Deque_const_iterator_Setcont_Reader {
+struct _Deque_const_iterator { layout::std_Container_proxy* _Myproxy; };   // the members used here
+struct _Deque_val { layout::std_Container_proxy* _Myproxy; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Reader(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_Reader(_Deque_const_iterator* self, _Deque_val* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -9567,7 +9583,7 @@ extern "C" void std_Deque_const_iterator_Setcont_Reader(void* self, void* src)
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
+    self->_Myproxy = src->_Myproxy;
 }
 }   // namespace ns_std_Deque_const_iterator_Setcont_Reader
 

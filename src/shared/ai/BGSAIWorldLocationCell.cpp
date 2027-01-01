@@ -15,6 +15,8 @@
 #include "TESObjectREFR.h"
 #include "types/AutoMemContext.h"
 #include "types/BGSSaveFormBuffer.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "layout/BGSSaveGameBuffer.h"
 
 // @f4 0x140007240  bsmain/BSModelDB.h:365
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -561,9 +563,9 @@ void BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_dtor(void* s
 namespace ns_AutoMemContext_dtor {
 extern __declspec(thread) uint32_t etMemContextS;
 
-void AutoMemContext_dtor(uint32_t* p)
+void AutoMemContext_dtor(AutoMemContext* p)
 {
-    etMemContextS = *p;
+    etMemContextS = p->iOldMemContext;
 }
 }   // namespace ns_AutoMemContext_dtor
 
@@ -818,22 +820,22 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t s
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendFloatTriple(void* self, const float* apData, uint32_t auiSize,
+void AppendFloatTriple(layout::BGSSaveGameBuffer* self, const NiPoint3* apData, uint32_t auiSize,
                        uint32_t aiUnusuedMetaDataArg)
 {
     if (auiSize == 12) {
-        uint8_t* buffer = static_cast<uint8_t*>(self);
-        uint32_t& used = *reinterpret_cast<uint32_t*>(buffer + 0x14);
+        layout::BGSSaveGameBuffer* buffer = self;
+        uint32_t& used = buffer->iBufferPosition;
         const uint32_t end = used + auiSize;
-        const float x = apData[0];
-        const float y = apData[1];
-        const float z = apData[2];
+        const float x = apData->x;
+        const float y = apData->y;
+        const float z = apData->z;
 
-        if (end > *reinterpret_cast<const uint32_t*>(buffer + 0x10))
+        if (end > buffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(self, end);
 
         float* destination = reinterpret_cast<float*>(
-            *reinterpret_cast<uint8_t**>(buffer + 8) + used);
+            reinterpret_cast<uint8_t*>(buffer->Buffer.pBuffer) + used);
         destination[0] = x;
         destination[1] = y;
         destination[2] = z;

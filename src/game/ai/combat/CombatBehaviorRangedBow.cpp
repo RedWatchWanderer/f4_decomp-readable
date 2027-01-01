@@ -35,6 +35,11 @@
 #include "AITimeStamp.h"
 #include "AITimer.h"
 #include "types/CombatBehaviorThread.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x141188350  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -61,16 +66,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedBow_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorRangedBow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorRangedBow_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorRangedBow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -85,13 +90,15 @@ unsigned int* CombatBehaviorRangedBow_lambda_3917b636_ctor(unsigned int* self, c
 
 // @f4 0x1411883c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedBow_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorRangedBow_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorRangedBow_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorRangedBow_lambda_3917b636_operator_call
@@ -924,10 +931,10 @@ namespace ns_CombatBehaviorRangedBow_lambda_5a2f7457_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorRangedBow_lambda_5a2f7457_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorRangedBow_lambda_5a2f7457_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorRangedBow_lambda_5a2f7457_operator_call
@@ -937,10 +944,10 @@ namespace ns_CombatBehaviorRangedBow_lambda_9bf9851b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorRangedBow_lambda_9bf9851b_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorRangedBow_lambda_9bf9851b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorRangedBow_lambda_9bf9851b_operator_call
@@ -950,10 +957,10 @@ namespace ns_CombatBehaviorRangedBow_lambda_aec62c08_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorRangedBow_lambda_aec62c08_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorRangedBow_lambda_aec62c08_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorRangedBow_lambda_aec62c08_operator_call
@@ -1106,20 +1113,20 @@ BufferSlot ScrapBuffer::CombatBehaviorStack_Allocate_CombatBehaviorBowAttack() {
 // @f4 0x141189a60  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBow {
 uint64_t BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextBow(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextBow(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextBow(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value3 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value5 = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value5) + value9) == 0) {
         return arg2;
     }
@@ -1301,16 +1308,16 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorBowA
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(void* self);
 extern "C" void CombatBehaviorContextBow_dtor(void* ptr);
 
-extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextBow(void* self)
+extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextBow(layout::CombatBehaviorStack* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    layout::CombatBehaviorStack* p = self;
     void* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(self);
     uint32_t size = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(info) + 0x18);
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
     uint32_t total = aligned + 0x10;
-    uint32_t offset = *reinterpret_cast<uint32_t*>(p + 0xC) - total;
-    CombatBehaviorContextBow_dtor(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(p)) + offset);
-    *reinterpret_cast<uint32_t*>(p + 0xC) -= (total + 3) & 0xFFFFFFFC;
+    uint32_t offset = p->uiSize - total;
+    CombatBehaviorContextBow_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
+    p->uiSize -= (total + 3) & 0xFFFFFFFC;
 }
 
 // @f4 0x141189d70  game/ai/combat/CombatBehaviorStack.h:97
@@ -2555,10 +2562,10 @@ uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(uint64_t, uint
 uint64_t BGSEquipIndex_SaveGame(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
+uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
+    const uint32_t value1 = apThread->uiStackPosition;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
     BGSEquipIndex_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));

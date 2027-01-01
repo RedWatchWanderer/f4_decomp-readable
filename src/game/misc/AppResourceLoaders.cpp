@@ -5,6 +5,10 @@
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_StorageType.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x140d111e0  game/misc/AppResourceLoaders.cpp:38
 namespace ns_AppResourceLoaders_InitSDM {
@@ -112,9 +116,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AppResourceLoaders_lambda_bbf72c11_operator_call(HandleOwner* owner, void** aHandle)
+bool AppResourceLoaders_lambda_bbf72c11_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -128,10 +132,10 @@ namespace ns_AppResourceLoaders_lambda_74846edb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppResourceLoaders_lambda_74846edb_operator_call(unsigned int* apValue, void** aHandle)
+bool AppResourceLoaders_lambda_74846edb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_StorageType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_74846edb_operator_call
@@ -141,10 +145,10 @@ namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppResourceLoaders_lambda_fc443c5c_operator_call(unsigned int* apValue, void** aHandle)
+bool AppResourceLoaders_lambda_fc443c5c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_TriData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call
@@ -162,10 +166,10 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* registry, void* object, uint32_t id);
 
 // Registers the object under the id with the manager's registry; always returns false.
-bool AppResourceLoaders_lambda_09b1da62_operator_call(const uint32_t* id, void** aHandle)
+bool AppResourceLoaders_lambda_09b1da62_operator_call(const uint32_t* id, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, *aHandle, *id);
+    if (aHandle->pEntry)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, aHandle->pEntry, *id);
     return false;
 }
 }   // namespace ns_AppResourceLoaders_lambda_09b1da62_operator_call

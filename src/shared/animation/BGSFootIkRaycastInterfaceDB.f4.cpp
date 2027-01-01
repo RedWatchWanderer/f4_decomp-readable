@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
+#include "layout/hknpBSWorld.h"
 
 // @f4 0x140807ab0  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:615
 namespace ns_BGSFootIkRaycastInterfaceDB_QueryFootIKGraphVar {
@@ -531,7 +532,7 @@ public:
     CFilter GetCollisionFilterInfo() const;
 };
 
-void* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* apObject);   // the physics system of a collision object
+layout::hknpBSWorld* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* apObject);   // the physics system of a collision object
 
 // src: PC_PDB_2019 (bhkCharacterController: its world from virtual slot 64)
 class bhkCharacterController
@@ -844,8 +845,8 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
                 bhkNPCollisionObject* pCollisionObject = bhkUtilFunctions::FindFirstCollisionObject(p3d);
                 if (pCollisionObject)
                 {
-                    void* pSystem = bhkNPCollisionObject_GetWorld(pCollisionObject);
-                    pWorld = pSystem ? *reinterpret_cast<void**>(static_cast<char*>(pSystem) + 0x6d0) : 0;
+                    layout::hknpBSWorld* pSystem = bhkNPCollisionObject_GetWorld(pCollisionObject);
+                    pWorld = pSystem ? pSystem->m_userData : 0;
                     uiCollisionGroup = pCollisionObject->GetCollisionFilterInfo().GetSystemGroup();
                 }
             }

@@ -8,6 +8,7 @@
 #include "types/ImageSpaceShaderParam.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142895e70  bsshader/ImageSpaceEffectPipboyScreen.cpp:37
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -247,10 +248,10 @@ namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call(unsigned int* apValue, void** aHandle)
+bool ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call

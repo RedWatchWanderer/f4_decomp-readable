@@ -72,6 +72,10 @@
 #include "enums/DEBUGTEXT_LOCATION.h"
 #include "types/hknpEventType.h"
 #include "types/TESObjectCELL.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_BSNavmeshObstacleData.h"
 
 // @f4 0x140756860  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:323
 namespace ns_NavMeshObstacleManager_ctor {
@@ -4316,12 +4320,12 @@ int ValidateTask(void* self) { return BSContainer::Continue; }
 // @f4 0x14075e500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshObstacleManager_lambda_247771fc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshObstacleManager_lambda_247771fc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool NavMeshObstacleManager_lambda_247771fc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4330,12 +4334,12 @@ bool NavMeshObstacleManager_lambda_247771fc_operator_call(uint32_t* key, uint64_
 // @f4 0x14075e580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshObstacleManager_lambda_396b34f1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshObstacleManager_lambda_396b34f1_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool NavMeshObstacleManager_lambda_396b34f1_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4344,12 +4348,12 @@ bool NavMeshObstacleManager_lambda_396b34f1_operator_call(uint32_t* key, uint64_
 // @f4 0x14075e600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshObstacleManager_lambda_61c0c2c1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshObstacleManager_lambda_61c0c2c1_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool NavMeshObstacleManager_lambda_61c0c2c1_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6045,6 +6049,8 @@ void TraverseEntries(Table* arHashMap, uint32_t (*arFunctor)(uint64_t)) {
 
 // @f4 0x14075fe60  shared/pathfinding/obstacle/NavMeshObstacleManager.inl:50
 namespace ns_NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -6060,11 +6066,11 @@ __int64 TESObjectREFR_GetModel(__int64);
 __int64 TESObjectREFR_GetWorldSpace();
 void NavMeshObstacleManager_UpdateObstacleData(__int64);
 unsigned char HasNavmmeshObstacleCollider_Recursive_NiAVObject(__int64);
-void NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(__int64, unsigned char, __int64);
+void NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(__int64, unsigned char, BSTArray*);
 void BSFixedString_ctor_char(__int64, __int64);
 void BSFixedString_dtor(__int64);
 
-void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__int64 obj, unsigned char flag, __int64 arOUTspObstaclesA)
+void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__int64 obj, unsigned char flag, BSTArray* arOUTspObstaclesA)
 {
     unsigned char flag2;
     __int64 value;
@@ -6106,12 +6112,12 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)*(int*)(arOUTspObstaclesA + 0x18);
+    value3 = (unsigned int)arOUTspObstaclesA->iSize;
     index = 0;
     index2 = index;
     if (value3 > 0) {
         do {
-            ptr = *(__int64*)(arOUTspObstaclesA + 8);
+            ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
             *(unsigned char*)((char*)*(__int64*)(ptr + index2 * 8) + 0x121) = flag2;
             *(unsigned char*)((char*)*(__int64*)ptr2 + 0x122) = flag3;
@@ -6141,6 +6147,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
 
 // @f4 0x14075ffc0  shared/pathfinding/obstacle/NavMeshObstacleManager.inl:50
 namespace ns_NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -6156,11 +6164,11 @@ __int64 TESObjectREFR_GetModel(__int64);
 __int64 TESObjectREFR_GetWorldSpace();
 void NavMeshObstacleManager_UpdateObstacleData(__int64);
 unsigned char HasNavmmeshObstacleCollider_Recursive_NiAVObject(__int64);
-void NavMeshObstacleManager_GatherObstaclesFor3DRecursive(__int64, unsigned char, __int64);
+void NavMeshObstacleManager_GatherObstaclesFor3DRecursive(__int64, unsigned char, BSTArray*);
 void BSFixedString_ctor_char(__int64, __int64);
 void BSFixedString_dtor(__int64);
 
-void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__int64 obj, unsigned char flag, __int64 arOUTspObstaclesA)
+void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__int64 obj, unsigned char flag, BSTArray* arOUTspObstaclesA)
 {
     unsigned char flag2;
     __int64 value;
@@ -6202,12 +6210,12 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)*(int*)(arOUTspObstaclesA + 0x10);
+    value3 = (unsigned int)arOUTspObstaclesA->iSize;
     index = 0;
     index2 = index;
     if (value3 > 0) {
         do {
-            ptr = *(__int64*)arOUTspObstaclesA;
+            ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
             *(unsigned char*)((char*)*(__int64*)(ptr + index2 * 8) + 0x121) = flag2;
             *(unsigned char*)((char*)*(__int64*)ptr2 + 0x122) = isExternallyControlled;
@@ -7108,12 +7116,12 @@ struct PointerArray {
 
 void BSTArray_RemoveFast_BSNavmeshObstacleData(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqualFast_NiPointer(PointerArray* arArray, void* const* arValue)
+bool RemoveFirstEqualFast_NiPointer(PointerArray* arArray, const layout::NiPointer_BSNavmeshObstacleData* arValue)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = arArray->base.size;
     for (uint32_t i = 0; i < count && found == 0xFFFFFFFF; ++i) {
-        if (static_cast<void**>(arArray->heap.data)[i] == *arValue) {
+        if (static_cast<void**>(arArray->heap.data)[i] == arValue->m_pObject) {
             found = i;
         }
     }
@@ -8923,13 +8931,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSNavmeshObstacleData* self, uint32_t flags) {
+    BSNavmeshObstacleData* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

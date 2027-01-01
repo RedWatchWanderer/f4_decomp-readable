@@ -10,6 +10,8 @@
 #include "shared/TreeNode.h"
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/ContextImpl_EntryData.h"
+#include "layout/TreeNode_NodeData.h"
 
 // @f4 0x1421cc1a0  Scaleform/render/Render_Context.h:755
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
@@ -1365,30 +1367,30 @@ void* Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor
 
 // @f4 0x1421cd450  Scaleform/render/Render_TreeNode.cpp:367
-extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
+extern layout::ContextImpl_EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_ClearProjectionMatrix3D(uint64_t self)
 {
-  int64_t writableData;
+  layout::ContextImpl_EntryData* writableData;
 
   writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x100000));
-  Scaleform_Render_StateBag_RemoveState((uint64_t)(writableData + 0x40), (uint64_t)(6));
-  *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) & 0xefff;
+  Scaleform_Render_StateBag_RemoveState((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(6));
+  writableData->Flags = writableData->Flags & 0xefff;
   return;
 }
 
 // @f4 0x1421cd480  Scaleform/render/Render_TreeNode.cpp:350
-extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
+extern layout::ContextImpl_EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_ClearViewMatrix3D(uint64_t self)
 {
-  int64_t writableData;
+  layout::ContextImpl_EntryData* writableData;
 
   writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x80000));
-  Scaleform_Render_StateBag_RemoveState((uint64_t)(writableData + 0x40), (uint64_t)(5));
-  *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) & 0xf7ff;
+  Scaleform_Render_StateBag_RemoveState((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(5));
+  writableData->Flags = writableData->Flags & 0xf7ff;
   return;
 }
 
@@ -3685,11 +3687,11 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_TreeNode_SetBlendMode
 
 // @f4 0x1421cee90  Scaleform/render/Render_TreeNode.cpp:307
-extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
+extern layout::ContextImpl_EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
 {
-  int64_t writableData;
+  layout::ContextImpl_EntryData* writableData;
 
   if ((*(uint16_t *)
         (*(int64_t *)
@@ -3697,8 +3699,8 @@ void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
           ((int64_t)((self - (self & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
         + 10) & 0xc) != edgeAA) {
     writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x20));
-    *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) & 0xfff3;
-    *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) | (uint16_t)edgeAA;
+    writableData->Flags = writableData->Flags & 0xfff3;
+    writableData->Flags = writableData->Flags | (uint16_t)edgeAA;
   }
   return;
 }
@@ -4965,7 +4967,7 @@ struct Table
 };
 
 uint64_t* Scaleform_Render_StateBag_GetState(uint64_t* context, uint32_t type);
-uint16_t* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t table, uint32_t size);
+layout::ContextImpl_EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t table, uint32_t size);
 void Scaleform_Render_StateBag_RemoveState(uint64_t* flags, uint32_t mode);
 
 bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
@@ -4975,10 +4977,10 @@ bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
 
     if (entry != 0)
     {
-        uint16_t* flags = Scaleform_Render_ContextImpl_Entry_getWritableData(entry->table, 0x80);
+        layout::ContextImpl_EntryData* flags = Scaleform_Render_ContextImpl_Entry_getWritableData(entry->table, 0x80);
 
         ((Table*)entry->table)->countSlot = 0;
-        flags[5] &= 0xffdf;
+        flags->Flags &= 0xffdf;
         Scaleform_Render_StateBag_RemoveState((uint64_t*)((char*)flags + 0x40), Scaleform::Render::State_Internal_MaskOwner);
         result = true;
     }
@@ -4988,21 +4990,26 @@ bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
 }   // namespace ns_Scaleform_Render_TreeNode_removeThisAsMaskOwner
 
 // @f4 0x1421d02c0  Scaleform/render/Render_TreeNode.cpp:449
+namespace ns_Scaleform_Render_TreeNode_setThisAsMaskOwner {
+class Entry;
+struct TreeNode { char pad00[0x20]; Entry* pParent; };   // the members used here
+
 extern uint8_t Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl[];
-extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
+extern layout::ContextImpl_EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_SetStateVoid(uint64_t, uint64_t, uint64_t);
 
-uint8_t Scaleform_Render_TreeNode_setThisAsMaskOwner(uint64_t self,int64_t thisData,int64_t node)
+uint8_t Scaleform_Render_TreeNode_setThisAsMaskOwner(uint64_t self,layout::TreeNode_NodeData* thisData,TreeNode* node)
 {
-  int64_t writableData;
+  layout::ContextImpl_EntryData* writableData;
 
   writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(node), (uint64_t)(0x80));
-  *(uint64_t *)(node + 0x20) = self;
-  *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) | 0x20;
-  Scaleform_Render_StateBag_SetStateVoid((uint64_t)(writableData + 0x40), (uint64_t)(Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl), (uint64_t)(self));
-  *(uint16_t *)(thisData + 10) = *(uint16_t *)(thisData + 10) | 0x10;
+  node->pParent = reinterpret_cast<Entry*>(self);
+  writableData->Flags = writableData->Flags | 0x20;
+  Scaleform_Render_StateBag_SetStateVoid((uint64_t)(reinterpret_cast<int64_t>(writableData) + 0x40), (uint64_t)(Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl), (uint64_t)(self));
+  thisData->Flags = thisData->Flags | 0x10;
   return 1;
 }
+}   // namespace ns_Scaleform_Render_TreeNode_setThisAsMaskOwner
 
 // @f4 0x1421d0320  Scaleform/render/Render_TreeNode.cpp:1058
 namespace ns_Scaleform_Render_TreeContainer_NodeData_updateCache {

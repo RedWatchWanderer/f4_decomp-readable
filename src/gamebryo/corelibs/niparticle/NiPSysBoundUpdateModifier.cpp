@@ -8,6 +8,8 @@
 #include <new>
 #include "NiBound.h"
 #include "types/NiParticleSystem.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -193,12 +195,12 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0x30, 2);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
     return callResult2;
 }
 

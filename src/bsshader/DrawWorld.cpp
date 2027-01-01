@@ -60,6 +60,10 @@
 #include "enums/BSGraphics.h"
 #include "enums/GFSDK_SSAO_DepthTextureType.h"
 #include "types/ImageSpaceManager.h"
+#include "layout/BSDeferredDecal_BSDFDecal.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14284d120  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -79,12 +83,12 @@ PairB220* DrawWorld_lambda_466e87fd_ctor(PairB220* self, void* first, void* seco
 // @f4 0x14284d140  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** arEntry)
+extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, layout::HandleListHead_HandleList* arEntry)
 {
     void* a = *self;
     void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*arEntry == nullptr) ? nullptr : fn;
+    void* r9 = (arEntry->hHandle.pEntry == nullptr) ? nullptr : fn;
     if (r9 == r8) {
         void** slot = reinterpret_cast<void**>(self[1]);
         *slot = arEntry;
@@ -2081,7 +2085,7 @@ bool DrawWorld_DecalHasAllRequiredTextures(int64_t) __asm__("?DrawWorld_DecalHas
 #define F4_RESULT void
 #define F4_RETURN(value) return
 #endif
-F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
+F4_RESULT DrawWorld_DecalHasAllRequiredTextures(layout::BSDeferredDecal_BSDFDecal* apDecal)
 {
   int64_t *value1;
   uint32_t i;
@@ -2090,12 +2094,12 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
   uint32_t elementKind;
 
   value3 = false;
-  if (*(int64_t *)(apDecal + 0x10) != 0) {
-    kind = *(uint32_t *)(*(int64_t *)(apDecal + 0x10) + 0xc) & 0x70000000;
+  if (apDecal->hTextureHandles[0].pEntry != 0) {
+    kind = *(uint32_t *)(reinterpret_cast<int64_t>(apDecal->hTextureHandles[0].pEntry) + 0xc) & 0x70000000;
     value3 = (kind == 0x30000000) || (kind == 0x40000000);
   }
   i = 1;
-  value1 = (int64_t *)(apDecal + 0x18);
+  value1 = (int64_t *)(&apDecal->hTextureHandles[1]);
   do {
     if (!value3) {
       F4_RETURN(value3);
@@ -3150,11 +3154,11 @@ extern float DrawWorld_k1stPersonCameraLocation_y;
 extern float DrawWorld_k1stPersonCameraLocation_z;
 
 // Stores the three floats into the globals at 0x1467232e0.
-void DrawWorld_Set1stPersonCameraLocation(const float* aLoc)
+void DrawWorld_Set1stPersonCameraLocation(const NiPoint3* aLoc)
 {
-    DrawWorld_k1stPersonCameraLocation = aLoc[0];
-    DrawWorld_k1stPersonCameraLocation_y = aLoc[1];
-    DrawWorld_k1stPersonCameraLocation_z = aLoc[2];
+    DrawWorld_k1stPersonCameraLocation = aLoc->x;
+    DrawWorld_k1stPersonCameraLocation_y = aLoc->y;
+    DrawWorld_k1stPersonCameraLocation_z = aLoc->z;
 }
 }   // namespace ns_DrawWorld_Set1stPersonCameraLocation
 
@@ -3576,11 +3580,11 @@ extern float DrawWorld_kRainDirection_y;
 extern float DrawWorld_kRainDirection_z;
 
 // Stores the three floats into the globals at 0x146723340.
-void DrawWorld_SetRainDirection(const float* aRainDirection)
+void DrawWorld_SetRainDirection(const NiPoint3* aRainDirection)
 {
-    DrawWorld_kRainDirection = aRainDirection[0];
-    DrawWorld_kRainDirection_y = aRainDirection[1];
-    DrawWorld_kRainDirection_z = aRainDirection[2];
+    DrawWorld_kRainDirection = aRainDirection->x;
+    DrawWorld_kRainDirection_y = aRainDirection->y;
+    DrawWorld_kRainDirection_z = aRainDirection->z;
 }
 }   // namespace ns_DrawWorld_SetRainDirection
 
@@ -3713,9 +3717,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool DrawWorld_lambda_50bb07ff_operator_call(HandleOwner* owner, void** aHandle)
+bool DrawWorld_lambda_50bb07ff_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -3729,10 +3733,10 @@ namespace ns_DrawWorld_lambda_e293999b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DrawWorld_lambda_e293999b_operator_call(unsigned int* apValue, void** aHandle)
+bool DrawWorld_lambda_e293999b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DrawWorld_lambda_e293999b_operator_call

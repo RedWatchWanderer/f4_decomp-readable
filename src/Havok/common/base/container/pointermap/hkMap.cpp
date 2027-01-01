@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "layout/hkResult.h"
 
 // @f4 0x1416dc500  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
@@ -148,25 +149,30 @@ void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 }   // namespace ns_hkMapBase_operator_delete_hkMapOperations
 
 // @f4 0x1416dc6e0  Havok/common/base/container/pointermap/hkMap.cxx:56
-void hkMapBase_clear_uint64(int64_t *self)
+namespace ns_hkMapBase_clear_uint64 {
+struct Pair;
+struct hkMapBase_unsigned_int64 { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_clear_uint64(hkMapBase_unsigned_int64* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
+}   // namespace ns_hkMapBase_clear_uint64
 
 // @f4 0x1416dc710  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_uint64 {
@@ -221,22 +227,25 @@ template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsi
 
 // @f4 0x1416dc770  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_uint64 {
-uint64_t hkMapBase_findKey_uint64(int64_t *self,uint64_t key)
+struct Pair;
+struct hkMapBase_unsigned_int64 { Pair* m_elem; char pad08[0x4]; int m_hashMod; };   // the members used here
+
+uint64_t hkMapBase_findKey_uint64(hkMapBase_unsigned_int64* self,uint64_t key)
 {
   uint32_t value1;
   uint64_t value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  value1 = self->m_hashMod;
   if (0 < (int)value1) {
     value3 = (int)(key >> 4) * -0x61c8864f & value1;
-    value2 = *(uint64_t *)(*self + (uint64_t)value3 * 0x10);
+    value2 = *(uint64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
     while (value2 != 0xffffffffffffffff) {
       if (value2 == key) {
         return (uint64_t)value3;
       }
       value3 = value3 + 1 & value1;
-      value2 = *(uint64_t *)(*self + (uint64_t)value3 * 0x10);
+      value2 = *(uint64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
     }
   }
   return (int64_t)(int)(value1 + 1);
@@ -892,7 +901,7 @@ struct Map {
 extern int* hkMapBase_resizeTable_uint64(Map* map, int* local, void* key, int32_t newSize);
 extern int hkMapBase_insert_uint64(Map* map, void* key, void* arg3, void* arg4);
 
-int hkMapBase_tryInsert_uint64(Map* map, void* alloc, void* key, void* val, int* res)
+int hkMapBase_tryInsert_uint64(Map* map, void* alloc, void* key, void* val, layout::hkResult* res)
 {
     int32_t capacity = (map->bucketCount & 0x7fffffff) * 2;
     int32_t count = map->itemCount;
@@ -900,13 +909,13 @@ int hkMapBase_tryInsert_uint64(Map* map, void* alloc, void* key, void* val, int*
     {
         int local;
         int value = *hkMapBase_resizeTable_uint64(map, &local, alloc, count * 2 + 2);
-        *res = value;
+        res->m_enum = value;
         if (value != 0)
             return 0;
     }
     else
     {
-        *res = 0;
+        res->m_enum = 0;
     }
     return hkMapBase_insert_uint64(map, alloc, key, val);
 }

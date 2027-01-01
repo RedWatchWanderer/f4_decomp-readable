@@ -25,6 +25,9 @@
 #include "types/PathingDoor.h"
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 
 // @f4 0x1407779a0  shared/pathfinding/pathing/PathingDoor.cpp:54
 namespace ns_PathingDoor_dtor {
@@ -1038,12 +1041,12 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
 // @f4 0x140778a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingDoor_lambda_2fe95135_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1052,12 +1055,12 @@ bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140778ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingDoor_lambda_e5f6539b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1152,12 +1155,12 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 // @f4 0x140778cd0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -1167,15 +1170,15 @@ void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool re
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x140778d60  bscore/BSTScatterTable.h:438
@@ -1384,12 +1387,12 @@ AutoRegisterFactory<BSTDerivedCreator<PathingDoor, BSPathingDoor >, BSTSmartPoin
 void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_BSPathingDoor(char* map)
+void BSTScatterTableBase_dtor_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -1400,16 +1403,16 @@ void BSTScatterTableBase_dtor_BSPathingDoor(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 
@@ -1816,17 +1819,17 @@ namespace ns_BSTScatterTableBase_Rehash_BSPathingDoor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSPathingDoor(void* self)
+void BSTScatterTableBase_Rehash_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x40;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x618) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -1843,7 +1846,7 @@ void BSTScatterTableBase_Rehash_BSPathingDoor(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
@@ -1905,17 +1908,17 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 // @f4 0x140779ae0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_BSPathingDoor(char* a_map);
+void BSTScatterTableBase_Rehash_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
 	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingDoor(a_map);
 	}
 }

@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "types/NiBlendFloatInterpolator.h"
 
 // @f4 0x141c251b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:145
 // The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
@@ -221,12 +222,12 @@ uint64_t NiBlendInterpolator_ctor();
 extern unsigned char NiBlendFloatInterpolator_vftable[];
 extern float NiInterpolator_INVALID_FLOAT;
 
-uint64_t NiBlendFloatInterpolator_ctor(uint64_t self)
+NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator* self)
 {
     NiBlendInterpolator_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
     const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(self + 0x48) = value3;
+    self->m_fFloatValue = value3;
     return self;
 }
 

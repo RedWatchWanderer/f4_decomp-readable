@@ -297,13 +297,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, void** aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *aKey;
+            void* wanted = aKey->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;

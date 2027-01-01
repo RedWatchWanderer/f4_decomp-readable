@@ -38,6 +38,9 @@
 #include "enums/PERK_ENTRY_TYPE.h"
 #include "types/BGSPerkEntry.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14056f1c0  bsmain/BSModelDB.h:365
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -66,16 +69,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSPerk_lambda_3763db3e_operator_call(void **item);
+    bool BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -90,13 +93,15 @@ unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned in
 
 // @f4 0x14056f230  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSPerk_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2616,21 +2621,25 @@ uint32_t BGSPerk_AddPerkVisitor_operator_call(Source* source, Record* apPerkRank
 
 // @f4 0x1405717f0  shared/tesforms/character/BGSPerk.cpp:161
 namespace ns_BGSPerk_ApplyPerksVisitor_operator_call {
-uint64_t TaskQueueInterface_QueueApplyPerk(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
+class BGSPerk;
+struct ApplyPerksVisitor { char pad00[0x8]; Actor* pOwner; };   // the members used here
+struct PerkRankData { BGSPerk* pPerk; unsigned char cCurrentRank; };   // the members used here
+
+uint64_t TaskQueueInterface_QueueApplyPerk(uint64_t, Actor*, BGSPerk*, uint32_t, uint8_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
+uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRankData* apPerkRankData)
 {
     if (apPerkRankData == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
+    BGSPerk* value1 = apPerkRankData->pPerk;
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apPerkRankData + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint8_t value2 = apPerkRankData->cCurrentRank;
+    Actor* value3 = arg1->pOwner;
     const uint64_t value4 = TaskQueueInterface_pInstance;
     TaskQueueInterface_QueueApplyPerk(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
     return BSContainer::Continue;
@@ -2724,12 +2733,12 @@ LocalBSTEventSource* GetEventSource()
 // @f4 0x1405719c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_7e127bf0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_7e127bf0_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSPerk_lambda_7e127bf0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2754,12 +2763,12 @@ bool BGSPerk_lambda_1e33c37c_operator_call(const uint32_t& key, void* const& aHa
 // @f4 0x140571ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_483b3411_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPerk_lambda_483b3411_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSPerk_lambda_483b3411_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4370,24 +4379,26 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEn
 }
 
 // @f4 0x140572ee0  shared/tesforms/character/BGSPerk.cpp:849
+namespace ns_ApplyPerkVisitor_operator_call {
+struct ApplyPerkVisitor { Actor* pActor; unsigned char cOldRank; unsigned char cNewRank; };   // the members used here
 
-uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry)
+uint64_t ApplyPerkVisitor_operator_call(ApplyPerkVisitor* argument1,BGSPerkEntry* apPerkEntry)
 
 {
 
-  if (apPerkEntry != (int64_t *)0x0) {
+  if (apPerkEntry != 0) {
 
-    if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)(argument1 + 1)) {
+    if (apPerkEntry->cRank + 1 == (uint32_t)argument1->cOldRank) {
 
-      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->RemovePerkEntry(reinterpret_cast<Actor*>(*argument1));
+      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->RemovePerkEntry(reinterpret_cast<Actor*>(argument1->pActor));
 
       return BSContainer::Continue;
 
     }
 
-    if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)((int64_t)argument1 + 9)) {
+    if (apPerkEntry->cRank + 1 == (uint32_t)argument1->cNewRank) {
 
-      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->ApplyPerkEntry(reinterpret_cast<Actor*>(*argument1));
+      reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->ApplyPerkEntry(reinterpret_cast<Actor*>(argument1->pActor));
 
     }
 
@@ -4396,6 +4407,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry
   return BSContainer::Continue;
 
 }
+}   // namespace ns_ApplyPerkVisitor_operator_call
 
 // @f4 0x140572f30  shared/tesforms/character/BGSPerk.cpp:827
 namespace ns_InitItemsPerkVisitor_operator_call {

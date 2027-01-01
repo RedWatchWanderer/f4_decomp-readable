@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "shared/IMemoryStore.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141b13d90  bscore/ScrapHeap.cpp:677
 void ScrapHeap_Allocate(void* a, void* b, uint64_t value);
@@ -112,11 +113,11 @@ extern "C" void* ScrapHeap_vftable;
 extern "C" void* imp_VirtualFree;
 extern "C" void IMemoryStore_dtor(void* self);
 
-extern "C" void ScrapHeap_dtor(void* self)
+extern "C" void ScrapHeap_dtor(ScrapHeap* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    ScrapHeap* p = self;
     *reinterpret_cast<void**>(p) = &ScrapHeap_vftable;
-    void* block = *reinterpret_cast<void**>(p + 0x48);
+    void* block = p->pBaseAddress;
     reinterpret_cast<void(__stdcall*)(void*, uint32_t, uint32_t)>(imp_VirtualFree)(block, 0, 0x8000);
     IMemoryStore_dtor(self);
 }

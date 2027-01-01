@@ -459,16 +459,18 @@ Buffer* hkBufferedStreamReader_Buffer_ctor(Buffer* self, int cap)
 
 // @f4 0x141749df0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:35
 namespace ns_hkBufferedStreamReader_Buffer_dtor {
+struct Buffer { char* begin; };   // the members used here
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkBufferedStreamReader_Buffer_dtor(uint64_t *self)
+void hkBufferedStreamReader_Buffer_dtor(Buffer* self)
 {
   uint64_t value1;
   int64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<uint64_t>(self->begin);
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
   return;

@@ -13,6 +13,7 @@
 #include "NiObjectNET.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c39d70  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:110
 namespace ns_NiColorExtraDataController_CreateClone {
@@ -248,7 +249,7 @@ struct NiColorExtraDataController
     char pad50[8];
     NiExtraData* listener;
 
-    void NiColorExtraDataController_Update(const float* delta);
+    void NiColorExtraDataController_Update(const NiUpdateData* delta);
     bool IsForced() const { return ((m_uFlags >> 5) & 1) != 0; }
 };
 
@@ -256,11 +257,11 @@ extern float NiInterpController_INVALID_TIME;
 bool NiTimeController_DontDoUpdate(NiColorExtraDataController* updater, float delta);
 void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
 
-void NiColorExtraDataController::NiColorExtraDataController_Update(const float* UpdateData)
+void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdateData* UpdateData)
 {
     if (IsForced()) {
         time = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(this, *UpdateData)) {
+    } else if (NiTimeController_DontDoUpdate(this, UpdateData->fTime)) {
 
         if (!query || !query->AlwaysUpdate())
             return;

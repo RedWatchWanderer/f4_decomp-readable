@@ -19,6 +19,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
 
 // @f4 0x141aeb9b0  bsaudio/BSIAudioEffect.cpp:15
 // src: RTTI
@@ -1454,16 +1455,16 @@ extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSIAudioEffect(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect(void* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
+extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t local;
     BSCRC32_GenerateCRC_2(&local, *aKey, 0);
     uint32_t r14d = local;
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+    void* rdx = self->pTable;
     if (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, rdx, r14d, aKey, aValue, arPreviousValue)) {
         do {
             BSTScatterTableBase_Rehash_BSIAudioEffectParameters(self);
-            rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
+            rdx = self->pTable;
         } while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, rdx, r14d, aKey, aValue, arPreviousValue));
     }
 }
@@ -2777,17 +2778,17 @@ namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSIAudioEffect_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self)
+void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x8;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0xd8) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIAudioEffectParameters*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -2804,7 +2805,7 @@ void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BSIAudioEffect_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_BSIAudioEffect_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);

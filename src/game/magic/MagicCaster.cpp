@@ -37,16 +37,21 @@
 #include "types/ActiveEffect.h"
 #include "enums/BSContainer.h"
 #include "types/MagicItem.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c62cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_3917b636_operator_call
@@ -1009,16 +1014,16 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 
 // @f4 0x140c63450  game/magic/MagicCaster.cpp:294
 namespace ns_MagicCaster_CastWornEnchantment {
-void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8_t);
+void MagicCaster_FindTargets_uint(MagicCaster*, float, uint32_t*, char*, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, bool abLoadCast)
+void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apSource, bool abLoadCast)
 {
     uint32_t uitargetCount;
     if (apSpell != 0) {
-        *reinterpret_cast<char**>((self + 0x28)) = apSpell;
+        self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
         reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
-        *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
+        self->eState = 0;
         reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
@@ -3825,10 +3830,10 @@ namespace ns_MagicCaster_lambda_817c5312_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_817c5312_operator_call
@@ -3837,10 +3842,10 @@ bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** aHa
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -3849,10 +3854,10 @@ namespace ns_MagicCaster_lambda_a33d9f8c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MagicCaster_lambda_a33d9f8c_operator_call

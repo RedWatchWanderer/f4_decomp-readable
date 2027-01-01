@@ -28,6 +28,7 @@
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140843ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -186,6 +187,8 @@ int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* arTarget
 
 // @f4 0x140844820  game/ai/combat/AimModelPlayerComponent.cpp:76
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor {
+struct ActorTargetCollector { char pad00[0x70]; NiPoint3A AimingPos; NiPoint3A AimingDir; };   // the members used here
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -194,7 +197,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t self)
+ActorTargetCollector* AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTargetCollector* self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -202,22 +205,22 @@ uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t self)
     };
     LocalHelperState1 localState1;
     *reinterpret_cast<uint32_t*>(self) = 0x80000000u;
-    BSTArrayBase_ctor((self + 0x68));
+    BSTArrayBase_ctor((reinterpret_cast<uint64_t>(self) + 0x68));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
-    localState1.value2 = self;
-    BSTArrayBase_InitialReserve(self + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
+    localState1.value2 = reinterpret_cast<uint64_t>(self);
+    BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
     const float value6 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(self + 0x70) = value6;
+    self->AimingPos.x = value6;
     const float value8 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(self + 0x74) = value8;
+    self->AimingPos.y = value8;
     const float value10 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(self + 0x78) = value10;
+    self->AimingPos.z = value10;
     const float value12 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(self + 0x80) = value12;
+    self->AimingDir.x = value12;
     const float value14 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(self + 0x84) = value14;
+    self->AimingDir.y = value14;
     const float value16 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(self + 0x88) = value16;
+    self->AimingDir.z = value16;
     return self;
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor

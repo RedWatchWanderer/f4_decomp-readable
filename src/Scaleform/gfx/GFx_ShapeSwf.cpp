@@ -15,6 +15,9 @@
 #include "types/Scaleform_GFx_ShapeDataBase.h"
 #include "types/Scaleform_Render_MeshProvider.h"
 #include "types/Scaleform_GFx_CharacterDef.h"
+#include "layout/Ptr_ComplexFill.h"
+#include "layout/Ptr_ShapeDataBase.h"
+#include "layout/Ptr_ShapeMeshProvider.h"
 
 // @f4 0x142318690  Scaleform/kernel/sf_hash.h:933
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -64,24 +67,28 @@ uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uin
 }
 
 // @f4 0x142318750  Scaleform/kernel/sf_allocator.h:73
+namespace ns_Scaleform_Construct_Scaleform_Render_FillStyleType {
+struct FillStyleType { unsigned long Color; char pad04[0x4]; layout::Ptr_ComplexFill pFill; };   // the members used here
+
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
-uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, uint64_t source)
+uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, FillStyleType* source)
 {
     if (!(p == 0)) {
-        const uint32_t value211 = *reinterpret_cast<const uint32_t*>(source);
+        const uint32_t value211 = source->Color;
         *reinterpret_cast<uint32_t*>(p) = value211;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(source + 0x8);
+        layout::Render_ComplexFill* value251 = source->pFill.pObject;
         if (!(value251 == 0)) {
-            Scaleform_RefCountImpl_AddRef(value251);
+            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(value251));
         }
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(source + 0x8);
-        *reinterpret_cast<uint64_t*>(p + 0x8) = value391;
+        layout::Render_ComplexFill* value391 = source->pFill.pObject;
+        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(value391);
         return p;
     } else {
         return static_cast<uint64_t>(0);
     }
 }
+}   // namespace ns_Scaleform_Construct_Scaleform_Render_FillStyleType
 
 // @f4 0x1423187b0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_uint_HashsetCachedEntry {
@@ -915,16 +922,17 @@ void Scaleform_GFx_ImageShapeCharacterDef_dtor(ImageShapeCharacterDef* self)
 
 // @f4 0x1423199b0  Scaleform/gfx/GFx_Shape.h:116
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_dtor {
+struct ShapeBaseCharacterDef { char pad00[0x20]; layout::Ptr_ShapeMeshProvider pShapeMeshProvider; };   // the members used here
 
 extern unsigned char Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern unsigned char Scaleform_GFx_Resource_vftable[];
 
-uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(uint64_t self)
+uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(ShapeBaseCharacterDef* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    layout::Render_ShapeMeshProvider* value191 = self->pShapeMeshProvider.pObject;
     if (!(value191 == 0)) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(value191 + 16)->Release();
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value191) + 16)->Release();
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -1016,15 +1024,15 @@ __int64 Scaleform_Ptr_Scaleform_Render_Scale9GridInfo_operator_arrow(const __int
 }
 
 // @f4 0x142319b30  Scaleform/kernel/SF_RefCount.h:532
-__int64 Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_arrow(const __int64* value)
+layout::ShapeDataBase* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_arrow(const layout::Ptr_ShapeDataBase* value)
 {
-    return *value;
+    return value->pObject;
 }
 
 // @f4 0x142319b40  Scaleform/kernel/SF_RefCount.h:531
-__int64 Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_mul(const __int64* value)
+layout::Render_ComplexFill* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_mul(const layout::Ptr_ComplexFill* value)
 {
-    return *value;
+    return value->pObject;
 }
 
 // @f4 0x142319b50

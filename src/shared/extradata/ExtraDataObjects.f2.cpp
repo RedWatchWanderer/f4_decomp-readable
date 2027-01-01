@@ -15,6 +15,10 @@
 #include "types/NiCollisionObject.h"
 #include "types/BGSEntryPoint.h"
 #include "types/ExtraRefrPath.h"
+#include "NiAVObject.h"
+#include "layout/ExtraAttachedArrows3D_DataItem.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
@@ -386,9 +390,9 @@ struct NiObject {
 
 extern unsigned char real_3f800000[];
 
-unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
+unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedArrows3D_DataItem* self)
 {
-    __int64 v1002;
+    NiAVObject* v1002;
     __int64 v1003;
     __int64 v1001;
     __int64 v1004;
@@ -401,16 +405,16 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
     {
     unsigned char t2;
     unsigned char t6;
-    v1002 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1002 = self->spArrow3D.m_pObject;
     if (v1002 != (__int64)0) {
         __int64 v1018;
-          v1003 = (unsigned int)(*(unsigned int*)((char*)(v1002) + 264));
+          v1003 = (unsigned int)(*(unsigned int*)(&v1002->m_uFlags));
         v1001 = (__int64)((unsigned __int64)(v1003) >> (unsigned char)14);
         t2 = (unsigned char)((unsigned char)(v1001) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             {
                   __int64& v1004_in1 = v1004;
-                  __int64 v1002_in1 = v1002;
+                  NiAVObject* v1002_in1 = v1002;
                   __int64& v1001_in1 = v1001;
                   v1004_in1 = (__int64)(*(__int64*)((char*)(v1002_in1)));
                   v1001_in1 = (__int64)((NiObject*)(v1002_in1))->IsFadeNode();

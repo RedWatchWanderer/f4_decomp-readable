@@ -44,6 +44,11 @@
 #include "enums/BSContainer.h"
 #include "enums/LeveledListAllBelowForce.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "types/BGSListForm.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTTuple_TESBoundObject.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1402e74c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -70,16 +75,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSConstructibleObject_lambda_3763db3e_operator_call(void **item);
+    bool BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSConstructibleObject_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1815,25 +1820,34 @@ uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_
 
 // @f4 0x1402e8b00  shared/tesforms/objects/BGSConstructibleObject.cpp:664
 namespace ns_BGSConstructibleObject_lambda_aa5ef523_operator_call {
+struct lambda_aa5ef523   // the members used here
+{
+    unsigned int* uihas;   // 0x00
+    TESForm** prequireditem;   // 0x08
+    unsigned int* uiscaledcount;   // 0x10
+    bool* bhasit;   // 0x18
+    unsigned int** apiOutNeedsMore;   // 0x20
+};
+
 uint32_t BGSTypedFormValuePair_GetFormValue(uint8_t *, uint8_t *);
 
-int BGSConstructibleObject_lambda_aa5ef523_operator_call(uint64_t *self,int64_t *arPair)
+int BGSConstructibleObject_lambda_aa5ef523_operator_call(lambda_aa5ef523* self,layout::BSTTuple_TESBoundObject* arPair)
 {
-    int64_t v1;
+    TESBoundObject* v1;
     int *v2;
 
-    v1 = *arPair;
-    if ((v1 != 0) && (*(char *)(v1 + 0x1a) == '#')) {
-        v2 = (int *)*self;
-        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(v1 + 0x158),*(uint8_t **)self[1])) * (int)arPair[1];
-        if (*(uint32_t *)*self >= *(uint32_t *)self[2]) {
-            *(uint8_t *)self[3] = 1;
-            if (*(uint32_t **)self[4] != (uint32_t *)0x0) {
-                **(uint32_t **)self[4] = 0;
+    v1 = arPair->First;
+    if ((v1 != 0) && (static_cast<char>(v1->cFormType) == '#')) {
+        v2 = (int *)self->uihas;
+        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
+        if (*(uint32_t *)self->uihas >= *(uint32_t *)self->uiscaledcount) {
+            *(uint8_t *)self->bhasit = 1;
+            if (*(uint32_t **)self->apiOutNeedsMore != (uint32_t *)0x0) {
+                **(uint32_t **)self->apiOutNeedsMore = 0;
             }
         }
     }
-    return *(char *)self[3] == '\0';
+    return *(char *)self->bhasit == '\0';
 }
 }   // namespace ns_BGSConstructibleObject_lambda_aa5ef523_operator_call
 
@@ -2776,16 +2790,16 @@ struct Cls {
     void* unk08;
 };
 
-extern "C" bool RecipeFinder_operator_call(Cls* self, void* apForm)
+extern "C" bool RecipeFinder_operator_call(Cls* self, TESForm* apForm)
 {
     if (apForm != nullptr) {
-        if (*(static_cast<uint8_t*>(apForm) + 0x1a) == 0x8f) {
-            void* plist = *reinterpret_cast<void**>(static_cast<uint8_t*>(apForm) + 0x60);
+        if (apForm->cFormType == 0x8f) {
+            BGSListForm* plist = reinterpret_cast<BGSListForm*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apForm) + 0x60));
             void* q = self->unk00;
             if (plist == q) {
                 self->unk08 = apForm;
             } else if (plist != nullptr) {
-                if (*(static_cast<uint8_t*>(plist) + 0x1a) == 0x5e) {
+                if (plist->cFormType == 0x5e) {
                     if (BGSListForm_GetItemIndex(plist, q) >= 0) {
                         self->unk08 = apForm;
                     }

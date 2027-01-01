@@ -32,6 +32,9 @@ void BSDirectoryMonitor::BSDirectoryMonitor_dtor()
 
 // @f4 0x1428e0250  bsshader/BSDirectoryMonitor.cpp:206
 namespace ns_BSDirectoryMonitor_StartMonitoring {
+class BSThread;
+struct BSDirectoryMonitor { BSThread* pThread; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void* BSDirectoryMonitorThread_ctor(void* self, void* a, void* b);
@@ -50,9 +53,9 @@ struct Cls {
     uint8_t unk71;
 };
 
-extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* apDirectoryPath, void* arNotificationReceiver)
+extern "C" bool BSDirectoryMonitor_StartMonitoring(BSDirectoryMonitor* self, void* apDirectoryPath, void* arNotificationReceiver)
 {
-    void* rbx = *self;
+    void* rbx = self->pThread;
     if (rbx == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -66,7 +69,7 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* apDirector
         BSThread_Initialize(rbx, 0x4000, "Directory Monitor");
         BSThread_SetThreadPriority(rbx, 0xFFFFFFFFU);
         BSThread_SetName(rbx, "Directory Monitor");
-        *self = rbx;
+        self->pThread = reinterpret_cast<BSThread*>(rbx);
     }
     Cls* obj = static_cast<Cls*>(rbx);
     if (obj->unk71 != 0) {

@@ -19,6 +19,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSPerk.h"
 #include "types/PerkRankData.h"
+#include "types/Perks.h"
+#include "types/ReferenceCountedPerk.h"
 
 // @f4 0x1409c87e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Perks_lambda_3917b636_operator_call {
@@ -68,17 +70,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void Perks_dtor(int64_t *self)
+void Perks_dtor(Perks* self)
 
 {
   int64_t *value1;
 
-  value1 = (int64_t *)*self;
+  value1 = (int64_t *)self->pPerkRankA;
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)*self;
+  value1 = (int64_t *)self->pPerkRankA;
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -91,12 +93,12 @@ void Perks_dtor(int64_t *self)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  value1 = (int64_t *)self[2];
+  value1 = (int64_t *)self->pTemporaryPerksA;
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)self[2];
+  value1 = (int64_t *)self->pTemporaryPerksA;
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -109,12 +111,12 @@ void Perks_dtor(int64_t *self)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  value1 = (int64_t *)self[1];
+  value1 = (int64_t *)self->pPermanentPerksA;
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)self[1];
+  value1 = (int64_t *)self->pPermanentPerksA;
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -1055,9 +1057,9 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 }   // namespace ns_Perks_RemovePerkImpl
 
 // @f4 0x1409c98c0  game/ai/Perks.cpp:156
-bool FindReferenceCountedPerk(void** arItem, void* apPerk)
+bool FindReferenceCountedPerk(ReferenceCountedPerk* arItem, void* apPerk)
 {
-    return *arItem == apPerk;
+    return arItem->pPerk == apPerk;
 }
 
 // @f4 0x1409c98d0  bsmain/BSQueuedResourceCollection.h:216

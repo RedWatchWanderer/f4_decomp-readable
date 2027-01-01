@@ -33,16 +33,28 @@
 #include "enums/UserEvents.h"
 #include "types/InputEvent.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTArray_InventoryUserUIInterfaceEntry.h"
+#include "layout/ContainerMenuBase.h"
+#include "layout/InventoryUserUIInterface.h"
+#include "layout/std_unique_ptr_BSGFxShaderFXTarget.h"
 
 // @f4 0x140b095f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -74,10 +86,10 @@ class DisableHeavyItemsFunc;
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, char* arContainerRef)
+void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
     uint32_t l38;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>(arContainerRef);
+    uint32_t v1 = arContainerRef->iBits;
     l38 = v1;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
@@ -495,37 +507,39 @@ int ContainerMenuBase::ItemSorter::operator()(const InventoryUserUIInterfaceEntr
 
 // @f4 0x140b0b7a0  game/interface/menus/ContainerMenuBase.cpp:631
 namespace ns_ContainerMenuBase_SetContainerRef {
+struct DisableHeavyItemsFunc { char pad00[0x10]; };   // the members used here
+
 void InventoryUserUIInterface_SetInventoryRef(char*, uint32_t*);
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_SetContainerRef(char* self, char* ahContainerRef)
+void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::BSPointerHandle_TESObjectREFR* ahContainerRef)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahContainerRef);
-    *reinterpret_cast<uint32_t*>((self + 0x428)) = value1;
+    uint32_t value1 = ahContainerRef->iBits;
+    self->hContainerRef.iBits = value1;
     {
         uint32_t out1 = value1;
-        DisableHeavyItemsFunc_FindEncumbrance((self + 0x418), &out1);
+        DisableHeavyItemsFunc_FindEncumbrance((&self->DisableHeavyFunc), &out1);
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x428));
+    uint32_t value3 = self->hContainerRef.iBits;
     {
         uint32_t out1 = value3;
-        InventoryUserUIInterface_SetInventoryRef((self + 0x220), &out1);
+        InventoryUserUIInterface_SetInventoryRef((reinterpret_cast<char*>(&self->ContainerInv)), &out1);
     }
-    BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((self + 0x220), (self + 0xE0));
+    BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((reinterpret_cast<char*>(&self->ContainerInv)), (reinterpret_cast<char*>(self) + 0xE0));
 }
 }   // namespace ns_ContainerMenuBase_SetContainerRef
 
 // @f4 0x140b0b810  game/interface/menus/ContainerMenuBase.cpp:624
-void BSGFxShaderFXTarget_SetToHUDColor(char*, bool);
+void BSGFxShaderFXTarget_SetToHUDColor(BSGFxShaderFXTarget*, bool);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_SetContainerMenuMode(char* self, uint32_t aeMode)
+void ContainerMenuBase_SetContainerMenuMode(layout::ContainerMenuBase* self, uint32_t aeMode)
 {
     uint32_t value1 = aeMode - 1;
-    *reinterpret_cast<uint32_t*>((self + 0x410)) = aeMode;
-    char* value2 = *reinterpret_cast<char**>((self + 0x178));
+    self->eMode = aeMode;
+    BSGFxShaderFXTarget* value2 = self->pContainerList_mc._Myptr;
     bool value3 = value1 <= 1;
     BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
 }
@@ -777,15 +791,15 @@ namespace ns_ContainerMenuBase_GetInventoryItemByListIndex {
 class InventoryUserUIInterfaceEntry;
 extern "C" uint8_t InventoryUserUIInterface_INVALID_ENTRY[];
 
-void* ContainerMenuBase_GetInventoryItemByListIndex(uint8_t* self, uint8_t abInContainer, int32_t auiIndex)
+void* ContainerMenuBase_GetInventoryItemByListIndex(layout::ContainerMenuBase* self, uint8_t abInContainer, int32_t auiIndex)
 {
     if (abInContainer) {
-        if (!self[0x298] && auiIndex >= 0 && static_cast<uint32_t>(auiIndex) < *reinterpret_cast<uint32_t*>(self + 0x290)) {
-            return *reinterpret_cast<uint8_t**>(self + 0x280) + static_cast<uint32_t>(auiIndex) * 0x20ULL;
+        if (!self->ContainerInv.bEntriesInvalid && auiIndex >= 0 && static_cast<uint32_t>(auiIndex) < self->ContainerInv.StackedEntriesA.iSize) {
+            return reinterpret_cast<uint8_t*>(self->ContainerInv.StackedEntriesA.pBuffer) + static_cast<uint32_t>(auiIndex) * 0x20ULL;
         }
     } else {
-        if (!self[0x218] && auiIndex >= 0 && static_cast<uint32_t>(auiIndex) < *reinterpret_cast<uint32_t*>(self + 0x210)) {
-            return *reinterpret_cast<uint8_t**>(self + 0x200) + static_cast<uint32_t>(auiIndex) * 0x20ULL;
+        if (!self->PlayerInv.bEntriesInvalid && auiIndex >= 0 && static_cast<uint32_t>(auiIndex) < self->PlayerInv.StackedEntriesA.iSize) {
+            return reinterpret_cast<uint8_t*>(self->PlayerInv.StackedEntriesA.pBuffer) + static_cast<uint32_t>(auiIndex) * 0x20ULL;
         }
     }
     return InventoryUserUIInterface_INVALID_ENTRY;
@@ -1307,12 +1321,12 @@ unsigned int ContainerLambda::ContainerMenuBase_lambda_007edd8b_operator_call(It
 // @f4 0x140b0cf00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_c3cf1505_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_c3cf1505_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_c3cf1505_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1321,12 +1335,12 @@ bool ContainerMenuBase_lambda_c3cf1505_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140b0cf80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_a34cd73c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_a34cd73c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_a34cd73c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1335,12 +1349,12 @@ bool ContainerMenuBase_lambda_a34cd73c_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140b0d000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_a0dd75eb_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_a0dd75eb_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_a0dd75eb_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1349,12 +1363,12 @@ bool ContainerMenuBase_lambda_a0dd75eb_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140b0d080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_ebad1f36_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_ebad1f36_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_ebad1f36_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1363,12 +1377,12 @@ bool ContainerMenuBase_lambda_ebad1f36_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140b0d100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_9c02b029_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ContainerMenuBase_lambda_9c02b029_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool ContainerMenuBase_lambda_9c02b029_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2725,15 +2739,15 @@ void InventoryUserUIInterface::RemoveEntries(const RemovalFunctor& arRemovalFunc
 
 // @f4 0x140b0fa70  game/interface/InventoryUserUIInterface.h:179
 namespace ns_InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase {
-void InventoryUserUIInterface_ClearEntries(char*);
-void InventoryUserUIInterface_AddEntries_ContainerMenuBase(char*, void*, void*);
+void InventoryUserUIInterface_ClearEntries(InventoryUserUIInterface*);
+void InventoryUserUIInterface_AddEntries_ContainerMenuBase(InventoryUserUIInterface*, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(char* self, void* arValidationFunc, void* arSortingFunc)
+void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(InventoryUserUIInterface* self, void* arValidationFunc, void* arSortingFunc)
 {
     InventoryUserUIInterface_ClearEntries(self);
     InventoryUserUIInterface_AddEntries_ContainerMenuBase(self, arValidationFunc, arSortingFunc);
-    *((self + 0x78)) = 0x0;
+    self->bEntriesInvalid = false;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase
 

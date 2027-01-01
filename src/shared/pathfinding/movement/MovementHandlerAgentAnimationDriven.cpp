@@ -736,13 +736,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(self, self->entryList_618, index, item, arg3, arg4);
     while (bresult == 0)
@@ -761,14 +761,14 @@ struct BSPathingStreamWrite_Write_NiPoint3_Struct
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStreamWrite_Write_NiPoint3(BSPathingStreamWrite_Write_NiPoint3_Struct* self, float* arVal)
+extern "C" bool BSPathingStreamWrite_Write_NiPoint3(BSPathingStreamWrite_Write_NiPoint3_Struct* self, NiPoint3* arVal)
 {
     BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[0]);
+    fn(self, arVal->x);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[1]);
+    fn(self, arVal->y);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[2]);
+    fn(self, arVal->z);
     return true;
 }
 

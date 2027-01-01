@@ -21,6 +21,7 @@
 #include "types/PackageLocation.h"
 #include "types/TESObjectCELL.h"
 #include "types/ActorPackageData.h"
+#include "types/TESPackage.h"
 
 // @f4 0x140f57660  game/ai/custompackages/PatrolPackage.cpp:195
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
@@ -265,15 +266,15 @@ extern uint64_t TESObjectREFR_GetHandle(uint64_t, uint64_t);
 extern TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, BGSKeyword*);
 extern TESObjectREFR* PackageLocation_GetLocReference(PackageLocation*);
 
-uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument1,TESObjectREFR *apActor,int64_t apPack)
+uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument1,TESObjectREFR *apActor,TESPackage* apPack)
 {
   ScopedRefPtr ref;
   uint32_t *handle;
   uint8_t buffer8 [8];
 
   *argument1 = 0;
-  if (*(PackageLocation **)(apPack + 0x38) != (PackageLocation *)0x0) {
-    ref = PackageLocation_GetLocReference(*(PackageLocation **)(apPack + 0x38));
+  if (apPack->pPackLoc != 0) {
+    ref = PackageLocation_GetLocReference(apPack->pPackLoc);
   }
   if (ref.p == (TESObjectREFR *)0x0) {
     ref = TESObjectREFR_GetLinkedRef(apActor, (BGSKeyword *)0x0);

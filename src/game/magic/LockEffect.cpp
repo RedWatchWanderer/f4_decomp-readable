@@ -11,6 +11,8 @@
 #include "MagicTarget.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/EffectArchetypes.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140c62790  game/magic/LockEffect.cpp:49
 namespace ns_LockEffect_ctor {
@@ -105,10 +107,10 @@ namespace ns_LockEffect_lambda_74a8fd3a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockEffect_lambda_74a8fd3a_operator_call(unsigned int* apValue, void** aHandle)
+bool LockEffect_lambda_74a8fd3a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LockEffect_lambda_74a8fd3a_operator_call
@@ -117,10 +119,10 @@ bool LockEffect_lambda_74a8fd3a_operator_call(unsigned int* apValue, void** aHan
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockEffect_lambda_b467c4de_operator_call(unsigned int* apValue, void** appObject)
+bool LockEffect_lambda_b467c4de_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

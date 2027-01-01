@@ -2793,14 +2793,16 @@ void NiTransformPtrArray::BSTArray_NiTransform_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x141bb4a80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSSkin {
+struct BSTArray_BoundTransform { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_BSSkin(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_BSSkin(BSTArray_BoundTransform* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -3059,15 +3061,17 @@ void NiTransformPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x141bb4eb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSkin {
+struct BSTArray_BoundTransform { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_BSSkin(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_BSSkin(BSTArray_BoundTransform* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }

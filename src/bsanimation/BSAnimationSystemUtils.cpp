@@ -18,6 +18,7 @@
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
 #include "shared/SubgraphIdentifier.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -121,10 +122,10 @@ namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue, void** aHandle)
+bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call
@@ -499,16 +500,18 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
 
 // @f4 0x1414af340  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add {
+struct BSTObjectArena_SubgraphIdentifier { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg1, void* arElem)
+int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(BSTObjectArena_SubgraphIdentifier* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(apArg1, arElem);
     if (result != 0)
     {
         *(void**)result = *(void**)arElem;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x30);
+    int value = apArg1->Size;
     value--;
     return value;
 }

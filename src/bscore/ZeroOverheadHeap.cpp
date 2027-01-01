@@ -10,6 +10,7 @@
 #include "shared/ConstructedObject.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "types/MemoryStats.h"
 
 // @f4 0x141b1aa10  bscore/ZeroOverheadHeap.cpp:29
 namespace ns_ZeroOverheadHeap_ctor {
@@ -75,15 +76,17 @@ ZeroOverheadHeap::ZeroOverheadHeap(unsigned __int64 aiSize, const char* apName, 
 
 // @f4 0x141b1aac0  bscore/ZeroOverheadHeap.cpp:45
 namespace ns_ZeroOverheadHeap_dtor {
+struct ZeroOverheadHeap { char pad00[0x18]; void* pHeap; };   // the members used here
+
 extern "C" void* ZeroOverheadHeap_vftable;
 extern "C" void* imp_VirtualFree;
 extern "C" void IMemoryHeap_dtor(void* self);
 
-extern "C" void ZeroOverheadHeap_dtor(void* self)
+extern "C" void ZeroOverheadHeap_dtor(ZeroOverheadHeap* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    ZeroOverheadHeap* p = self;
     *reinterpret_cast<void**>(p) = &ZeroOverheadHeap_vftable;
-    void* block = *reinterpret_cast<void**>(p + 0x18);
+    void* block = p->pHeap;
     if (block != nullptr) {
         typedef int (__stdcall *VirtualFreeFn)(void*, uint32_t, uint32_t);
         VirtualFreeFn VirtualFree = reinterpret_cast<VirtualFreeFn>(imp_VirtualFree);
@@ -244,21 +247,21 @@ public:
     virtual uint64_t GetName() = 0;
 };
 
-uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, uint64_t apStats)
+uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(self)->GetName();
-    *reinterpret_cast<uint64_t*>(apStats) = callResult1;
+    apStats->pName = reinterpret_cast<const char*>(callResult1);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(apStats + 0x8) = static_cast<uint64_t>((value4 - value5));
+    apStats->uiUsedSize = static_cast<uint64_t>((value4 - value5));
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(apStats + 0x10) = static_cast<uint64_t>(value7);
+    apStats->uiCommittedSize = static_cast<uint64_t>(value7);
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    *reinterpret_cast<uint32_t*>(apStats + 0x20) = 0x38;
-    *reinterpret_cast<uint64_t*>(apStats + 0x18) = static_cast<uint64_t>(value9);
+    apStats->uiOverhead = 0x38;
+    apStats->uiReservedSize = static_cast<uint64_t>(value9);
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(apStats + 0x8);
-    *reinterpret_cast<uint64_t*>(apStats + 0x28) = static_cast<uint64_t>((value12 - value13));
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(apStats) + 0x8);
+    apStats->uiFreeSize = static_cast<uint64_t>((value12 - value13));
     return (value12 - value13);
 }
 
@@ -364,15 +367,17 @@ UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTest
 
 // @f4 0x141b1ade0  bscore/ZeroOverheadHeap.cpp:229
 namespace ns_UnitTestZeroOverheadHeap_dtor {
+struct UnitTestZeroOverheadHeap { char pad00[0x18]; void* pHeap; };   // the members used here
+
 extern "C" void* ZeroOverheadHeap_vftable;
 extern "C" void* imp_VirtualFree;
 extern "C" void IMemoryHeap_dtor(void* self);
 
-extern "C" void UnitTestZeroOverheadHeap_dtor(void* self)
+extern "C" void UnitTestZeroOverheadHeap_dtor(UnitTestZeroOverheadHeap* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    UnitTestZeroOverheadHeap* p = self;
     *reinterpret_cast<void**>(p) = &ZeroOverheadHeap_vftable;
-    void* block = *reinterpret_cast<void**>(p + 0x18);
+    void* block = p->pHeap;
     if (block != nullptr) {
         typedef int (__stdcall *VirtualFreeFn)(void*, uint32_t, uint32_t);
         VirtualFreeFn VirtualFree = reinterpret_cast<VirtualFreeFn>(imp_VirtualFree);

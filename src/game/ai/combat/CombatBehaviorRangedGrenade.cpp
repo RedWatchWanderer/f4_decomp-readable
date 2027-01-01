@@ -78,6 +78,8 @@
 #include "types/CombatBlackboard.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140886e20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -107,16 +109,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedGrenade_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorRangedGrenade_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorRangedGrenade_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::CombatBehaviorRangedGrenade_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }

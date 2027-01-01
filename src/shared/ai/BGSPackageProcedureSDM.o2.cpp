@@ -25,6 +25,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/IAIWorldLocation.h"
 #include "types/BGSProcedureHoldPositionExecState.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState.h"
 
 // @f4 0x1406be6b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -311,14 +312,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -793,8 +794,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAIWorldLocation(void* rcx
 }
 
 // @f4 0x1406bed70  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(layout::BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -805,8 +806,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 
 // @f4 0x1406bed90  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(layout::BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -830,9 +831,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IProcedureTreeItem(void* r
 
 // @f4 0x1406bedd0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_IProcedureTreeExecState(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_IProcedureTreeExecState(layout::BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1406bede0  bscore/BSTScatterTable.h:213

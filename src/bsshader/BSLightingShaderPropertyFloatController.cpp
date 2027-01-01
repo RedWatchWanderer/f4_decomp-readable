@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "types/BSShaderMaterial.h"
 #include "NiRefObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428c4710  bsshader/BSLightingShaderPropertyFloatController.cpp:23
 namespace ns_BSLightingShaderPropertyFloatController_CreateClone {
@@ -576,10 +577,10 @@ namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_ca
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsigned int* apValue, void** aHandle)
+bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call

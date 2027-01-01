@@ -40,16 +40,22 @@
 #include "enums/BSContainer.h"
 #include "types/hknpEventType.h"
 #include "types/BGSWaterCollisionManager_BGSWaterUpdateI.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSWaterCollisionManager_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1539,12 +1545,12 @@ int BGSWaterCollisionManager_lambda_88d50a50_operator_call(const Capture* captur
 // @f4 0x1407d9500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_8863b402_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1553,12 +1559,12 @@ bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, uint6
 // @f4 0x1407d9580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_4cca1c7e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSWaterCollisionManager_lambda_4cca1c7e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSWaterCollisionManager_lambda_4cca1c7e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1729,14 +1735,14 @@ namespace ns_Find_BGSWaterCollisionManager_RefInWater_bool {
 template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* items() const { return static_cast<T*>(data); }
 };
-uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const uint32_t* arValue, uint32_t start,
+uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue, uint32_t start,
     bool (*arFunctor)(void* item, uint32_t* arValue))
 {
     uint32_t isize = arArray->size;
     uint32_t result = 0xffffffff;
     for (uint32_t i = start; i < isize && result == 0xffffffff; ++i)
     {
-        uint32_t current = *arValue;
+        uint32_t current = arValue->iBits;
         if (arFunctor(arArray->items()[i], &current))
             result = i;
     }

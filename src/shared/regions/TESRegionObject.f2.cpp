@@ -7,6 +7,8 @@
 #include "types/TESRegionObjectBase.h"
 #include "types/TESRegionObjectList.h"
 #include "types/TESRegionObject.h"
+#include "layout/TESRegionObject.h"
+#include "layout/TESRegionObject_REGION_OBJECT_DATA.h"
 
 // @f4 0x1402944a0  shared/regions/TESRegionObject.cpp:778
 namespace ns_TESRegionObject_ConvertOldToNew {
@@ -105,10 +107,10 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 // @f4 0x140294d00  shared/regions/TESRegionObject.cpp:261
 extern "C" void TESRegionObject_ConstrainData(void* self);
 
-extern "C" bool TESRegionObject_SetDensity(void* self, float afDensity)
+extern "C" bool TESRegionObject_SetDensity(layout::TESRegionObject* self, float afDensity)
 {
-    if (!(afDensity < 0.0f) && !(afDensity > 100.0f) && afDensity != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10) = afDensity;
+    if (!(afDensity < 0.0f) && !(afDensity > 100.0f) && afDensity != self->Data.fDensity) {
+        self->Data.fDensity = afDensity;
         TESRegionObject_ConstrainData(self);
         return true;
     }
@@ -118,13 +120,13 @@ extern "C" bool TESRegionObject_SetDensity(void* self, float afDensity)
 // @f4 0x140294f10  shared/regions/TESRegionObject.cpp:363
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
+uint8_t TESRegionObject_SetMinimumZ(layout::TESRegionObject* self, float afMinimumZ)
 {
-    const float value41 = *reinterpret_cast<const float*>(self + 0x1c);
+    const float value41 = self->Data.fMinimumZ;
     if (!(afMinimumZ == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(self + 0x20);
+        const float value101 = self->Data.fMaximumZ;
         if (!(afMinimumZ > value101)) {
-            *reinterpret_cast<float*>(self + 0x1c) = afMinimumZ;
+            self->Data.fMinimumZ = afMinimumZ;
             TESRegionObject_ConstrainData();
             return 1;
         } else {
@@ -138,13 +140,13 @@ uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
 // @f4 0x140294f40  shared/regions/TESRegionObject.cpp:378
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
+uint8_t TESRegionObject_SetMaximumZ(layout::TESRegionObject* self, float afMaximumZ)
 {
-    const float value41 = *reinterpret_cast<const float*>(self + 0x20);
+    const float value41 = self->Data.fMaximumZ;
     if (!(afMaximumZ == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(self + 0x1c);
+        const float value101 = self->Data.fMinimumZ;
         if (!(afMaximumZ < value101)) {
-            *reinterpret_cast<float*>(self + 0x20) = afMaximumZ;
+            self->Data.fMaximumZ = afMaximumZ;
             TESRegionObject_ConstrainData();
             return 1;
         } else {

@@ -43,16 +43,23 @@
 #include "enums/BSStorageDefs.h"
 #include "enums/Setting_SETTING_TYPE.h"
 #include "types/GameScript_DelayFunctor.h"
+#include "types/Main.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSScript_Variable.h"
 
 // @f4 0x1413bfb20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameBindings_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameBindings_lambda_3917b636_operator_call
@@ -960,28 +967,31 @@ void GameScript_st_Game_FastTravel(BSScript::Logger* apVM, uint32_t auiStackID, 
 
 // @f4 0x1413c07c0  game/script/bindings/BGSGameBindings.cpp:354
 namespace ns_BGSGameBindings_lambda_0f6520bf_operator_call {
+struct BSScrapArray_TESBoundObject { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct lambda_0f6520bf { BSScrapArray_TESBoundObject* boundObjects; };   // the members used here
+
 // src: PC_PDB_2019 0x1413c07c0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 
-uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t self, uint8_t* apForm)
+uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, uint8_t* apForm)
 {
     uint64_t l18[2];
     uint64_t r1;
-    uint64_t t2;
+    BSScrapArray_TESBoundObject* t2;
     uint32_t t3;
     uint32_t addUninitialized;
     if (((uint64_t)apForm != (uint64_t)0)) {
         r1 = ((TESForm *)apForm)->IsBoundObject();
         if (((uint8_t)r1 != (uint8_t)0x0)) {
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
-            t3 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x10);
+            t2 = self->boundObjects;
+            t3 = t2->uiAllocSize;
             *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            *(uint64_t*)((uint8_t*)l18 + 0x8) = t2;
-            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t2 + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
-            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
+            *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t2);
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t2) + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
+            if (((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;
@@ -4071,9 +4081,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameBindings_lambda_c9b04b66_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameBindings_lambda_c9b04b66_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4087,10 +4097,10 @@ namespace ns_BGSGameBindings_lambda_64e8d56b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameBindings_lambda_64e8d56b_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameBindings_lambda_64e8d56b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameBindings_lambda_64e8d56b_operator_call
@@ -5479,15 +5489,17 @@ TESBoundObjectPtrScrapArray* TESBoundObjectPtrScrapArray::BSScrapArray(uint32_t 
 
 // @f4 0x1413c7560  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_Actor_ctor_BGSGameBindings {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_NiPointer_Actor_ctor(void** apThis)
+void** BSScrapArray_NiPointer_Actor_ctor(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_BGSGameBindings
 
@@ -8074,7 +8086,7 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, layout::BSScript_Variable* arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -8086,12 +8098,12 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(
     const uint64_t value12 = localState1.value1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
     *reinterpret_cast<uint64_t*>(arRetValue) = value12;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
+    const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
+    arRetValue->uiValue = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uint64_t>(arRetValue));
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1
@@ -8198,7 +8210,7 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, layout::BSScript_Variable* arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -8210,12 +8222,12 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjec
     const uint64_t value12 = localState1.value1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
     *reinterpret_cast<uint64_t*>(arRetValue) = value12;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
+    const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
+    arRetValue->uiValue = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uint64_t>(arRetValue));
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1
@@ -8382,7 +8394,7 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, layout::BSScript_Variable* arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -8394,12 +8406,12 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t ar
     const uint64_t value12 = localState1.value1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
     *reinterpret_cast<uint64_t*>(arRetValue) = value12;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
+    const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
+    arRetValue->uiValue = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uint64_t>(arRetValue));
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo
@@ -13586,13 +13598,13 @@ bool NativeFunction::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_StaticFunctionTag
 
 // @f4 0x1413ce880  game/script/bindings/BGSGameBindings.cpp:954
-extern char* appMain;
+extern Main* appMain;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
 {
-    char* v1 = appMain;
-    *((v1 + 0x25)) = 0x1;
+    Main* v1 = appMain;
+    v1->bResetGame = true;
 }
 
 // @f4 0x1413ce890  bsscript/bsscripttypetraitsobject.inl:287

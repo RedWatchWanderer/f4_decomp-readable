@@ -12910,11 +12910,13 @@ void bnet::AccountQuickCreationInfo::SetUsername(const char* username)
 
 // @f4 0x1425c1660  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap {
+struct BSTArray_BSLegalDocument { void* pBuffer; };   // the members used here
+
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
-extern "C" void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap(void* self, uint32_t aiIndex1, uint32_t aiIndex2)
+extern "C" void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Swap(BSTArray_BSLegalDocument* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    uint8_t* base = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* base = reinterpret_cast<uint8_t*>(self->pBuffer);
     uint8_t* dest = base + (static_cast<uint64_t>(aiIndex1) << 6);
     uint8_t* src = base + (static_cast<uint64_t>(aiIndex2) << 6);
     uint8_t tmp[0x40];

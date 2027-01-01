@@ -451,9 +451,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(char* apThis, void* value)
+void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

@@ -40,16 +40,22 @@
 #include "types/SpellItem.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/PROCESS_TYPE.h"
+#include "layout/Actor.h"
+#include "layout/BGSObjectInstance.h"
 
 // @f4 0x140e10680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Magic_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Magic_lambda_3917b636_operator_call(lambda_3917b636* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Actor_Magic_lambda_3917b636_operator_call
@@ -3583,9 +3589,9 @@ extern "C" void Actor_SetDualCasting(Actor* self, bool abVal)
 // @f4 0x140e13a10  game/ai/Actor_Magic.cpp:2514
 bool AIProcess_GetIsDualCasting(void* apObject);
 
-bool Actor_GetIsDualCasting(char* apThis)
+bool Actor_GetIsDualCasting(layout::Actor* apThis)
 {
-	void* pObject = *reinterpret_cast<void**>(apThis + 0x300);
+	void* pObject = apThis->pCurrentProcess;
 	if (pObject)
 		return AIProcess_GetIsDualCasting(pObject);
 	return false;
@@ -6410,23 +6416,26 @@ void SpellsLearned_NotifyOfSpellLearned()
 
 // @f4 0x140e16190  game/ai/Actor_Magic.cpp:409
 namespace ns_Actor_Magic_lambda_e732fd04_operator_call {
-uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t);
+class Actor;
+struct lambda_e732fd04 { bool* bretval; Actor* __this; };   // the members used here
 
-uint64_t Actor_Magic_lambda_e732fd04_operator_call(uint64_t self, uint64_t apEnch)
+uint64_t Actor_CanCastWornEnchantment(Actor*, uint64_t);
+
+uint64_t Actor_Magic_lambda_e732fd04_operator_call(lambda_e732fd04* self, uint64_t apEnch)
 {
     if (!(apEnch == 0)) {
         const uint64_t callResult271 = reinterpret_cast<EnchantmentItem*>(apEnch)->GetCastingType();
         if (!(static_cast<uint32_t>(callResult271) != 0)) {
             const uint64_t callResult431 = reinterpret_cast<EnchantmentItem*>(apEnch)->GetDelivery();
             if (!(static_cast<uint32_t>(callResult431) != 0)) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                Actor* value531 = self->__this;
                 const uint64_t callResult601 = Actor_CanCastWornEnchantment(value531, apEnch);
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value651 = reinterpret_cast<uint64_t>(self->bretval);
                 *reinterpret_cast<uint8_t*>(value651) = static_cast<uint8_t>(callResult601);
             }
         }
     }
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value701 = reinterpret_cast<uint64_t>(self->bretval);
     const uint8_t value801 = *reinterpret_cast<const uint8_t*>(value701);
     return static_cast<uint8_t>(value801 != static_cast<uint8_t>(0));
 }
@@ -7514,13 +7523,16 @@ unsigned int Actor_Magic_lambda_de079bdf_operator_call(Object* apThis, Arg1* arE
 
 // @f4 0x140e16a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_513e1de4_operator_call {
+class Entry_CpuBuffer;
+struct RHandleType { Entry_CpuBuffer* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Magic_lambda_513e1de4_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Magic_lambda_513e1de4_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Magic_lambda_513e1de4_operator_call
@@ -10432,6 +10444,9 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t apForm,
 
 // @f4 0x140e18610  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe {
+class Actor;
+struct lambda_c33335fe { Actor* __this; const layout::BGSObjectInstance* arObject; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
@@ -10440,7 +10455,7 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void MagicCaster_CastWornEnchantment(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,int64_t apExtra,int64_t *apData,lambda_c33335fe* arFunc)
 {
   int64_t value1;
   int64_t value2;
@@ -10465,14 +10480,17 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,
       return;
     }
   }
-  value3 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*arFunc + 0x3e0)))((uint64_t)((int64_t *)*arFunc), (uint64_t)(3));
-  MagicCaster_CastWornEnchantment((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(*(uint64_t *)arFunc[1]), (uint64_t)(0));
+  value3 = ((Callback2R)(*(uint64_t *)(*(int64_t *)arFunc->__this + 0x3e0)))((uint64_t)((int64_t *)arFunc->__this), (uint64_t)(3));
+  MagicCaster_CastWornEnchantment((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(arFunc->arObject->pObject), (uint64_t)(0));
   return;
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe
 
 // @f4 0x140e186e0  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04 {
+class Actor;
+struct lambda_e732fd04 { bool* bretval; Actor* __this; };   // the members used here
+
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
 extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
@@ -10480,7 +10498,7 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,int64_t apExtra,int64_t *apData,lambda_e732fd04* arFunc)
 {
   uint8_t value1;
   int value2;
@@ -10509,8 +10527,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,
   }
   value2 = (int32_t)(((EnchantmentItem *)value5)->GetCastingType());
   if ((value2 == 0) && (value2 = (int32_t)((EnchantmentItem *)value5)->GetDelivery(), value2 == 0)) {
-    value1 = (uint8_t)Actor_CanCastWornEnchantment((uint64_t)(arFunc[1]), (uint64_t)(value5));
-    *(uint8_t *)*arFunc = value1;
+    value1 = (uint8_t)Actor_CanCastWornEnchantment((uint64_t)(arFunc->__this), (uint64_t)(value5));
+    *(uint8_t *)arFunc->bretval = value1;
   }
   return;
 }

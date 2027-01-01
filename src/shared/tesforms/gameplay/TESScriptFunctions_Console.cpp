@@ -96,16 +96,23 @@
 #include "types/BSShaderProperty.h"
 #include "types/TESObjectCELL.h"
 #include "types/PlayerCharacter.h"
+#include "types/Main.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/ImageSpaceManager.h"
+#include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x1405179d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1752,7 +1759,7 @@ namespace ns_Script_ToggleSSR {
 extern bool BSShaderManager_St_ScreenSpaceReflectionsEnabled;
 extern bool bScreenSpaceReflections_uValue_str;
 extern unsigned char bScreenSpaceReflections;
-extern void* ImageSpaceManager_pInstance;
+extern layout::ImageSpaceManager* ImageSpaceManager_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern void SettingHandlerMap_SettingUpdated(void* setting);
 extern void BSShaderManager_ClearAllRenderPasses();
@@ -1765,7 +1772,7 @@ bool ToggleScreenSpaceReflections()
         bScreenSpaceReflections_uValue_str = true;
         SettingHandlerMap_SettingUpdated(&bScreenSpaceReflections);
     }
-    char* renderer = *reinterpret_cast<char**>(static_cast<char*>(ImageSpaceManager_pInstance) + 0x18);
+    char* renderer = reinterpret_cast<char*>(ImageSpaceManager_pInstance->pEffectList.m_pBase);
     char* effect = *reinterpret_cast<char**>(renderer + 0x238);
     if (effect) {
         *(effect + 0x120) = BSShaderManager_St_ScreenSpaceReflectionsEnabled;
@@ -5679,14 +5686,14 @@ namespace ns_Script_QuitGame {
 uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern uint64_t appMain;
+extern Main* appMain;
 
 uint8_t Script_QuitGame()
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>("Bye."));
-    const uint64_t value3 = appMain;
-    *reinterpret_cast<uint8_t*>(value3 + 0x24) = 1;
+    Main* value3 = appMain;
+    value3->bQuitGame = true;
     return 1;
 }
 }   // namespace ns_Script_QuitGame
@@ -6288,14 +6295,14 @@ bool Script_ToggleGamePause()
 
 // @f4 0x140520550  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:5829
 namespace ns_Script_StepOneFrame {
-extern uint64_t appMain;
+extern Main* appMain;
 
 uint8_t Script_StepOneFrame()
 {
-    const uint64_t value1 = appMain;
-    *reinterpret_cast<uint8_t*>(value1 + 0x2b) = 1;
-    const uint64_t value3 = appMain;
-    *reinterpret_cast<uint8_t*>(value3 + 0x2a) = 0;
+    Main* value1 = appMain;
+    value1->bFreezeNextFrame = true;
+    Main* value3 = appMain;
+    value3->bFreezeTime = false;
     return 1;
 }
 }   // namespace ns_Script_StepOneFrame
@@ -6316,7 +6323,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class PlayerCamera;
 
 extern bool bFXCamEnabled;            // whether the FX camera is active
-extern char* appMain;           // an object whose byte at +0x2A is cleared by mode 99
+extern Main* appMain;           // an object whose byte at +0x2A is cleared by mode 99
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // the player camera
 extern bool bcameraPreviouslyEnabled;            // a camera flag saved before entering the fly camera
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;           // the input layer toggled with the fly camera
@@ -6351,7 +6358,7 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
         return false;
     }
     if (ifreezeTime == 99) {
-        appMain[0x2A] = 0;
+        appMain->bFreezeTime = false;
         return true;
     }
     switch (ifreezeTime) {
@@ -11355,7 +11362,7 @@ extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Crea
 const BSFixedString& InterfaceStrings_QConsole();
 void UIMessageQueue_AddMessage_ConsoleData(void*, const BSFixedString&, int, void*);
 
-bool Script_RunConsoleBatch(void* apParameters, const char* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script_RunConsoleBatch(void* apParameters, const char* apCompiledParams, layout::TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     char fileName[260];
     char fileName2[260];
@@ -11411,7 +11418,7 @@ process:
         ConsoleData* data = pdata.p;
         data->pFile = stream;
         int handleBits;
-        if (apRefObject != 0 && (((fields::TESObjectREFR *)apRefObject)->m_uiRefCount & 0x3ff) == 0)
+        if (apRefObject != 0 && (apRefObject->m_uiRefCount & 0x3ff) == 0)
         {
             handleBits = BSUntypedPointerHandle_21_5_hNull;
         }

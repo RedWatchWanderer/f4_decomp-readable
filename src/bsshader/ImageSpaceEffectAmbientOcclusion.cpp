@@ -6,6 +6,7 @@
 #include "shared/HandleOwner.h"
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142869ef0  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:82
 // Stand-in for ImageSpaceEffect (src: RTTI); its constructor is ImageSpaceEffect_ctor.
@@ -358,9 +359,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call(HandleOwner* owner, void** aHandle)
+bool ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

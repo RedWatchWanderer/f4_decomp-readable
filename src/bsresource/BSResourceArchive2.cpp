@@ -6754,37 +6754,47 @@ void BSTSmallIndexScatterTable_Clear_Archive2(Object* object, bool abFreeMemory)
 
 // @f4 0x141b77850  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_Archive2 {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage_Archive2(uint64_t, uint32_t);
-
-void BSTObjectArena_ClearFront_Archive2(uint64_t self, uint8_t abFreeMemory)
+struct Page;
+struct BSTObjectArena_Entry   // the members used here
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    char pad10[0x20];
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
+uint64_t BSFixedString_dtor(uint64_t);
+uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena_Entry*, uint32_t);
+
+void BSTObjectArena_ClearFront_Archive2(BSTObjectArena_Entry* self, uint8_t abFreeMemory)
+{
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
     if (!(value2 != 0)) {
         const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
         const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x28);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value7 < (value5 + 0x500))) {
+        Page* value5 = self->pHead;
+        self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
+        const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+        if (!(value7 < (reinterpret_cast<uint64_t>(value5) + 0x500))) {
             BSTObjectArena_RemoveHeadPage_Archive2(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-            *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+            self->Size = (self->Size - 1);
             return;
         }
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return;
     }
     const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x20);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x28);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value6 < (value4 + 0x500))) {
+    Page* value4 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(value6 < (reinterpret_cast<uint64_t>(value4) + 0x500))) {
         const uint64_t callResult2 = BSTObjectArena_RemoveHeadPage_Archive2(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+    self->Size = (self->Size - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
@@ -8351,13 +8361,16 @@ ErrorCode BSResource_Stream_DoWaitTags(const Stream*, volatile uint32_t*, uint32
 
 // @f4 0x141b78720  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Archive2 {
+struct Page { char pad00[0x500]; Page* pNext; };   // the members used here
+struct BSTObjectArena_Entry { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
+
 // src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary500(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t pcurrPos = fields[5];
-    if (chunk && pcurrPos >= chunk + 0x500) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x500);
-        pcurrPos = next ? next : pcurrPos;
+uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena_Entry* fields, uintptr_t* result) {
+    Page* chunk = fields->pCurr;
+    uintptr_t pcurrPos = reinterpret_cast<uintptr_t>(fields->pCurrAddPos);
+    if (chunk && pcurrPos >= reinterpret_cast<uintptr_t>(chunk) + 0x500) {
+        Page* next = chunk->pNext;
+        pcurrPos = next ? reinterpret_cast<uintptr_t>(next) : pcurrPos;
     }
     result[0] = pcurrPos;
     result[1] = 0;

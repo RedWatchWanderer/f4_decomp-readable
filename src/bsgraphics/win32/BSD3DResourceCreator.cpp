@@ -1085,11 +1085,13 @@ void BSD3DResourceCreator::AddUAVToCreate(Texture* apTexture)
 
 // @f4 0x141d499a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1056
 namespace ns_BSD3DResourceCreator_AddBufferToRelease {
+struct Request { unsigned int RequestId; char pad04[0x4]; BSEventFlag* pEventToSignal; };   // the members used here
+
 class BSD3DResourceCreator;
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
+extern "C" Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* self, void* event);
 extern "C" void BSD3DResourceCreator_ReleaseBufferRequested(void* self, void* param);
 
@@ -1098,9 +1100,9 @@ extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* se
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (GetCurrentThreadId() != *reinterpret_cast<uint32_t*>(base + 0x40)) {
         WaitForSingleObject(*reinterpret_cast<void**>(base + 0x99148), 0xFFFFFFFF);
-        void* event = BSTLocklessQueue_PtrMultiProdCons_Next_Request(base + 0x48300);
-        *reinterpret_cast<uint32_t*>(event) = 9;
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(event) + 8) = 0;
+        Request* event = BSTLocklessQueue_PtrMultiProdCons_Next_Request(base + 0x48300);
+        event->RequestId = 9;
+        event->pEventToSignal = nullptr;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(event) + 0x18) = apBuffer;
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(base + 0x38100, event);
         SetEvent(*reinterpret_cast<void**>(base + 0x99150));
@@ -1408,9 +1410,11 @@ int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget*
 
 // @f4 0x141d49d70  bsgraphics/win32/BSD3DResourceCreator.cpp:1179
 namespace ns_BSD3DResourceCreator_AddSRVToRelease_Texture {
+struct Request { unsigned int RequestId; char pad04[0x4]; BSEventFlag* pEventToSignal; };   // the members used here
+
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
+extern "C" Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
 extern "C" void BSGraphics_Renderer_IncRef_Texture(void* self, void* param);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* self, void* param);
 extern "C" void* BSGraphics_gRenderer;
@@ -1426,10 +1430,10 @@ struct BSD3DResourceCreator {
 extern "C" void BSD3DResourceCreator_AddSRVToRelease_Texture(BSD3DResourceCreator* self, void* apTexture)
 {
     WaitForSingleObject(self->RequestAvailable, 0xFFFFFFFF);
-    uint8_t* p = reinterpret_cast<uint8_t*>(BSTLocklessQueue_PtrMultiProdCons_Next_Request(reinterpret_cast<uint8_t*>(self) + 0x48300));
-    *reinterpret_cast<uint32_t*>(p) = 0x10;
-    *reinterpret_cast<uint64_t*>(p + 8) = 0;
-    *reinterpret_cast<uint64_t*>(p + 0x18) = reinterpret_cast<uint64_t>(apTexture);
+    Request* p = BSTLocklessQueue_PtrMultiProdCons_Next_Request(reinterpret_cast<uint8_t*>(self) + 0x48300);
+    p->RequestId = 0x10;
+    p->pEventToSignal = nullptr;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 0x18) = reinterpret_cast<uint64_t>(apTexture);
     BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer, apTexture);
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(reinterpret_cast<uint8_t*>(self) + 0x38100, p);
     SetEvent(self->RequestAdded);
@@ -5008,112 +5012,160 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft
 
 // @f4 0x141d4c850  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeLeftWithParentTagAt18 {
+struct StoreBlock;
+struct RBTNode   // the members used here
+{
+    StoreBlock* pLeft;   // 0x00
+    StoreBlock* pRight;   // 0x08
+    char pad10[0x8];
+    unsigned __int64 uiParentAndBlack;   // 0x18
+};
+struct StoreBlock { RBTNode Addr; };   // the members used here
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeLeftWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[1]);
-    const uintptr_t oldParentAndColor = node[3];
-    const uintptr_t moved = pivot[0];
-    pivot[0] = reinterpret_cast<uintptr_t>(node);
-    node[3] = (node[3] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeLeftWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
+    StoreBlock* pivot = node->Addr.pRight;
+    const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
+    StoreBlock* moved = pivot->Addr.pLeft;
+    pivot->Addr.pLeft = node;
+    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[1] = moved;
+    node->Addr.pRight = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[3] = (child[3] & 1) | reinterpret_cast<uintptr_t>(node);
+        StoreBlock* child = moved;
+        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StoreBlock* replacement = pivot;
+    StoreBlock* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[0] == original) {
-        parent[0] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[0] == reinterpret_cast<uintptr_t>(original)) {
+        parent[0] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[1] = replacement;
+        parent[1] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[3] = (pivot[3] & 1) | oldParent;
+    pivot->Addr.uiParentAndBlack = (pivot->Addr.uiParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeLeftWithParentTagAt18
 
 // @f4 0x141d4c8b0  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeLeftWithParentTagAt38 {
+struct StoreBlock;
+struct RBTNode   // the members used here
+{
+    StoreBlock* pLeft;   // 0x00
+    StoreBlock* pRight;   // 0x08
+    char pad10[0x8];
+    unsigned __int64 uiParentAndBlack;   // 0x18
+};
+struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used here
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
-    const uintptr_t oldParentAndColor = node[7];
-    const uintptr_t moved = pivot[4];
-    pivot[4] = reinterpret_cast<uintptr_t>(node);
-    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeLeftWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
+    StoreBlock* pivot = node->Free.pRight;
+    const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
+    StoreBlock* moved = pivot->Free.pLeft;
+    pivot->Free.pLeft = node;
+    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[5] = moved;
+    node->Free.pRight = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+        StoreBlock* child = moved;
+        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StoreBlock* replacement = pivot;
+    StoreBlock* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[4] == original) {
-        parent[4] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[4] == reinterpret_cast<uintptr_t>(original)) {
+        parent[4] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[5] = replacement;
+        parent[5] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[7] = (pivot[7] & 1) | oldParent;
+    pivot->Free.uiParentAndBlack = (pivot->Free.uiParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeLeftWithParentTagAt38
 
 // @f4 0x141d4c920  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt18 {
+struct StoreBlock;
+struct RBTNode   // the members used here
+{
+    StoreBlock* pLeft;   // 0x00
+    StoreBlock* pRight;   // 0x08
+    char pad10[0x8];
+    unsigned __int64 uiParentAndBlack;   // 0x18
+};
+struct StoreBlock { RBTNode Addr; };   // the members used here
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
-    const uintptr_t oldParentAndColor = node[3];
-    const uintptr_t moved = pivot[1];
-    pivot[1] = reinterpret_cast<uintptr_t>(node);
-    node[3] = (node[3] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
+    StoreBlock* pivot = node->Addr.pLeft;
+    const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
+    StoreBlock* moved = pivot->Addr.pRight;
+    pivot->Addr.pRight = node;
+    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[0] = moved;
+    node->Addr.pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[3] = (child[3] & 1) | reinterpret_cast<uintptr_t>(node);
+        StoreBlock* child = moved;
+        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StoreBlock* replacement = pivot;
+    StoreBlock* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[1] == original) {
-        parent[1] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[1] == reinterpret_cast<uintptr_t>(original)) {
+        parent[1] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[0] = replacement;
+        parent[0] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[3] = (pivot[3] & 1) | oldParent;
+    pivot->Addr.uiParentAndBlack = (pivot->Addr.uiParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt18
 
 // @f4 0x141d4c980  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt38 {
+struct StoreBlock;
+struct RBTNode   // the members used here
+{
+    StoreBlock* pLeft;   // 0x00
+    StoreBlock* pRight;   // 0x08
+    char pad10[0x8];
+    unsigned __int64 uiParentAndBlack;   // 0x18
+};
+struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used here
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
-    const uintptr_t oldParentAndColor = node[7];
-    const uintptr_t moved = pivot[5];
-    pivot[5] = reinterpret_cast<uintptr_t>(node);
-    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
+    StoreBlock* pivot = node->Free.pLeft;
+    const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
+    StoreBlock* moved = pivot->Free.pRight;
+    pivot->Free.pRight = node;
+    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[4] = moved;
+    node->Free.pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+        StoreBlock* child = moved;
+        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StoreBlock* replacement = pivot;
+    StoreBlock* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[5] == original) {
-        parent[5] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[5] == reinterpret_cast<uintptr_t>(original)) {
+        parent[5] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[4] = replacement;
+        parent[4] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[7] = (pivot[7] & 1) | oldParent;
+    pivot->Free.uiParentAndBlack = (pivot->Free.uiParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt38
 
 // @f4 0x141d4c9f0  VC/type_traits:1790
 void* std_move_StoreBlock(void* value)
@@ -5947,6 +5999,8 @@ void StoreBlockAlloc_dtor(void)
 
 // @f4 0x141d4d4d0  bsgraphics/win32/BSD3DResourceCreator.cpp:60
 namespace ns_DeviceProxy_operator_arrow {
+struct DeviceProxy { ID3D11Device* pDevice; };   // the members used here
+
 extern volatile unsigned BSGraphics_PresentBarrier;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -5954,14 +6008,14 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 struct ID3D11Device;
 
 // `anonymous namespace'::DeviceProxy::operator->  // src: PDB 1.10.155
-ID3D11Device* DeviceProxy_operator_arrow(void** thisPtr)
+ID3D11Device* DeviceProxy_operator_arrow(DeviceProxy* thisPtr)
 {
     if (BSGraphics_PresentBarrier != 0) {
         do {
             Sleep(1u);
         } while (BSGraphics_PresentBarrier != 0);
     }
-    return (ID3D11Device*)*thisPtr;
+    return (ID3D11Device*)thisPtr->pDevice;
 }
 }   // namespace ns_DeviceProxy_operator_arrow
 
@@ -8658,9 +8712,11 @@ uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
 
 // @f4 0x141d4f3b0  bsgraphics/win32/BSD3DResourceCreator.cpp:89
 namespace ns_RBTNode_QParent {
+struct RBTNode { char pad00[0x18]; unsigned __int64 uiParentAndBlack; };   // the members used here
+
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[3]) & 0xfffffffffffffffe;
+uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const RBTNode* fields) {
+    return static_cast<uint64_t>(fields->uiParentAndBlack) & 0xfffffffffffffffe;
 }
 }   // namespace ns_RBTNode_QParent
 
@@ -9130,76 +9186,91 @@ void BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::RemoveFreeBlock(Store
 
 // @f4 0x141d4fc20  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_DeferredTextureCopyInfo { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown(ResourceCache_DeferredTextureCopyInfo* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown
 
 // @f4 0x141d4fc50  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_ImmutableConstantBuffer { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown(ResourceCache_ImmutableConstantBuffer* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown
 
 // @f4 0x141d4fc80  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_Buffer { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown(ResourceCache_Buffer* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown
 
 // @f4 0x141d4fcb0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_StructuredBuffer { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown(ResourceCache_StructuredBuffer* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown
 
 // @f4 0x141d4fce0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown {
+class TLockingUserPool;
+struct ResourceCache_Texture { char pad00[0x40]; TLockingUserPool* pAlloc; };   // the members used here
+
 class Object
 {
 public:
 	virtual void Destroy(bool abFree);
 };
 
-void BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown(char* apThis)
+void BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown(ResourceCache_Texture* apThis)
 {
-	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
-	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+	reinterpret_cast<Object*>(apThis->pAlloc)->Destroy(false);
+	apThis->pAlloc = nullptr;
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown
 

@@ -5,17 +5,21 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419416c0  Havok/common/base/container/substring/hkSubString.cpp:90
+namespace ns_hkSubString_operator_assign {
+struct hkSubString { const char* m_start; const char* m_end; };   // the members used here
+
 extern uint64_t hkString_strLen(uint64_t);
 
-void hkSubString_operator_assign(int64_t *argument1,int64_t rhs)
+void hkSubString_operator_assign(hkSubString* argument1,int64_t rhs)
 {
   int strLen;
 
-  *argument1 = rhs;
+  argument1->m_start = reinterpret_cast<const char*>(rhs);
   strLen = (int)hkString_strLen((uint64_t)(rhs));
-  argument1[1] = (int64_t)strLen + *argument1;
+  argument1->m_end = reinterpret_cast<const char*>((int64_t)strLen + reinterpret_cast<int64_t>(argument1->m_start));
   return;
 }
+}   // namespace ns_hkSubString_operator_assign
 
 // @f4 0x1419416f0  Havok/common/base/container/substring/hkSubString.cpp:55
 struct CharRange {

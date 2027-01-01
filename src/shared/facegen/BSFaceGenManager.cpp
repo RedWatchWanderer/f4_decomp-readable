@@ -43,16 +43,22 @@
 #include "NiPointer.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x1406784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSFaceGenManager_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1856,12 +1862,12 @@ int BSFaceGenManager_lambda_b137e7bb_helper_func_cdecl(void* apObj)
 // @f4 0x14067bba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_55eaf776_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenManager_lambda_55eaf776_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSFaceGenManager_lambda_55eaf776_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1870,12 +1876,12 @@ bool BSFaceGenManager_lambda_55eaf776_operator_call(uint32_t* key, uint64_t* aHa
 // @f4 0x14067bc20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_ed73199a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenManager_lambda_ed73199a_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BSFaceGenManager_lambda_ed73199a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1883,13 +1889,15 @@ bool BSFaceGenManager_lambda_ed73199a_operator_call(uint32_t* key, uint64_t* aHa
 
 // @f4 0x14067bca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_43311f41_operator_call {
+struct lambda_43311f41 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
-void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, layout::BSResource_Entry_TriData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenManager_lambda_43311f41_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *aHandle, *key);
+bool BSFaceGenManager_lambda_43311f41_operator_call(lambda_43311f41* key, layout::BSResource_RHandleType_Entry_TriData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2207,6 +2215,8 @@ void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(SlotRing* ring, NodeSin
 
 // @f4 0x14067c4a0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41 {
+struct lambda_43311f41 { int aeNewPriority; };   // the members used here
+
 // addr: 0x141c9e280
 // src: reasoned name
 
@@ -2226,7 +2236,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* self, uint32_t* aFunctor)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* self, lambda_43311f41* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -2242,7 +2252,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSTSmartPointer((char*)BSTSingletonSDMBase_pinstanceS_TRI + 0x200, item2, *aFunctor);
+                    BSResource_Streamer_RescheduleEntry_BSTSmartPointer((char*)BSTSingletonSDMBase_pinstanceS_TRI + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -4029,13 +4039,15 @@ void BSQueuedResourceCollection_DoClearHandles_BSFaceGenDB(void* apArg1)
 
 // @f4 0x14067df20  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSFaceGenDB
 
@@ -4153,13 +4165,15 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSFaceGenDB(Object* object)
 
 // @f4 0x14067e020  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSFaceGenDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BSFaceGenDB(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSFaceGenDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSFaceGenDB
 

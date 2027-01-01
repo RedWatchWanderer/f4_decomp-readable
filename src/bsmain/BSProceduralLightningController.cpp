@@ -37,6 +37,7 @@
 #include "types/BSLines.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -1601,9 +1602,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* owner, void** aHandle)
+bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

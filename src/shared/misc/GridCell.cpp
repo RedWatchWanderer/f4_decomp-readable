@@ -16,6 +16,9 @@
 #include "types/RunAnimationsParams.h"
 #include "types/TESObjectLAND.h"
 #include "types/GridCellArray.h"
+#include "types/NiNode.h"
+#include "layout/GridCellArray.h"
+#include "layout/TES.h"
 
 // @f4 0x1401d2c30  shared/misc/GridCell.cpp:73
 namespace ns_GridCellArray_dtor {
@@ -132,15 +135,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void GridCellArray_Set_GridCell(uint64_t self, uint64_t aiX, uint64_t aiY, uint64_t apGridCell)
+void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint64_t aiY, GridCell* apGridCell)
 {
-    const uint32_t idim = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t idim = self->iDimension;
     if (!(static_cast<uint32_t>(aiX) >= idim)) {
         if (!(static_cast<uint32_t>(aiY) >= idim)) {
             if (!(apGridCell == 0)) {
-                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apGridCell);
-                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = value3;
+                const uint64_t value2 = reinterpret_cast<uint64_t>(self->pGridCellA);
+                TESObjectCELL* value3 = apGridCell->pCell;
+                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = reinterpret_cast<uint64_t>(value3);
                 return;
             }
             const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -865,16 +868,16 @@ void UpdateManagedNodesJob(TESObjectCELL* apData)
 
 // @f4 0x1401d3d10  shared/misc/GridCell.cpp:624
 namespace ns_GridCell_lambda_ecdd78d9_operator_call {
-uint64_t TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
+uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
-extern uint64_t tes_2;
+extern layout::TES* tes_2;
 
 uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 {
-    const uint64_t value1 = tes_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
+    layout::TES* value1 = tes_2;
+    NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(apCell, value2);
     TESObjectCELL_AttachModels(apCell, 1);
     return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
@@ -883,16 +886,16 @@ uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 
 // @f4 0x1401d3d50  shared/misc/GridCell.cpp:632
 namespace ns_GridCell_lambda_ecdd78d9_helper_func_cdecl {
-uint64_t TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
+uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
-extern uint64_t tes_2;
+extern layout::TES* tes_2;
 
 uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t apCell)
 {
-    const uint64_t value1 = tes_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
+    layout::TES* value1 = tes_2;
+    NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(apCell, value2);
     TESObjectCELL_AttachModels(apCell, 1);
     return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
@@ -1197,6 +1200,8 @@ uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* arA
 
 // @f4 0x1401d4280  bscore/bstarrayalg.h:220
 namespace ns_Find_GridCellArray_QueuedDetach_BSTArray {
+struct QueuedDetach { TESObjectCELL* pCell; };   // the members used here
+
 struct Entry
 {
     void* key;
@@ -1208,12 +1213,12 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;
 };
 
-uint32_t Find_GridCellArray_QueuedDetach_BSTArray(Array* arArray, void** arValue)
+uint32_t Find_GridCellArray_QueuedDetach_BSTArray(Array* arArray, QueuedDetach* arValue)
 {
     uint32_t result = 0xffffffff;
     for (uint32_t i = 0; i < arArray->base.size && result == 0xffffffff; ++i)
     {
-        if (((Entry*)arArray->data)[i].key == *arValue)
+        if (((Entry*)arArray->data)[i].key == reinterpret_cast<void*>(arValue->pCell))
             result = i;
     }
     return result;

@@ -10,6 +10,8 @@
 #include "shared/ThreadData.h"
 #include "types/hkStreamReader.h"
 #include "types/hkMemoryTrackStreamReader.h"
+#include "layout/hkIstream.h"
+#include "layout/hkRefPtr_hkStreamReader.h"
 
 // @f4 0x1417c9410  Havok/common/base/system/io/istream/hkIstream.cpp:28
 namespace ns_hkIstream_ctor_hkStreamReader {
@@ -372,12 +374,12 @@ void* hkIstream_operator_shr_char(Object* apArg1, void* c)
 // @f4 0x1417c98a0  Havok/common/base/system/io/istream/hkIstream.cpp:281
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
+layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *argument2)
 {
   short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -388,12 +390,12 @@ int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
 // @f4 0x1417c98e0  Havok/common/base/system/io/istream/hkIstream.cpp:287
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-int64_t hkIstream_operator_shr_ushort(int64_t argument1,short *argument2)
+layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *argument2)
 {
   short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -517,12 +519,12 @@ SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* i)
 // @f4 0x1417c9a60  Havok/common/base/system/io/istream/hkIstream.cpp:326
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
+layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *argument2)
 {
   int64_t value1;
   char buffer8 [8];
 
-  value1 = readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }

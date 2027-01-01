@@ -25,6 +25,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -635,6 +636,8 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor(BSGeometrySegmentData* self)
 
 // @f4 0x141b9c500  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:35
 namespace ns_BSGeometrySegmentData_ctor_BSTSmartPointer {
+struct BSTSmartPointer_BSGeometrySegmentSharedData { BSGeometrySegmentSharedData* pPtr; };   // the members used here
+
 extern "C" void NiObject_ctor(void* self);
 extern "C" void BSGeometrySegmentData_Init(void* self, uint32_t a, uint32_t b);
 extern "C" void BSGeometrySegmentSharedData_dtor(void* self);
@@ -659,13 +662,13 @@ struct BSGeometrySegmentData {
     uint32_t uiSegToZeroMap;
 };
 
-extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSGeometrySegmentData* self, uint32_t auiNumSegments, uint32_t auiTotalPrimitives, void** aspSharedData)
+extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSGeometrySegmentData* self, uint32_t auiNumSegments, uint32_t auiTotalPrimitives, BSTSmartPointer_BSGeometrySegmentSharedData* aspSharedData)
 {
     NiObject_ctor(self);
     self->vftable = &BSGeometrySegmentData_vftable;
-    void* p = *aspSharedData;
+    void* p = aspSharedData->pPtr;
     self->spSharedData = p;
-    RefCounted* q = static_cast<RefCounted*>(*aspSharedData);
+    RefCounted* q = reinterpret_cast<RefCounted*>(aspSharedData->pPtr);
     if (q != nullptr) {
         _InterlockedIncrement(&q->refCount);
     }
@@ -673,7 +676,7 @@ extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSG
     self->pSegmentDrawData = nullptr;
     self->uiSegToZeroMap = 0;
     BSGeometrySegmentData_Init(self, auiNumSegments, auiTotalPrimitives);
-    RefCounted* r = static_cast<RefCounted*>(*aspSharedData);
+    RefCounted* r = reinterpret_cast<RefCounted*>(aspSharedData->pPtr);
     if (r != nullptr) {
         if (_InterlockedDecrement(&r->refCount) == 0) {
             BSGeometrySegmentSharedData_dtor(r);
@@ -4717,11 +4720,13 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
 
 // @f4 0x141b9ffb0  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString {
+struct AlwaysMatchExtractValueFunctor { BSFixedString* pValueStore; };   // the members used here
+
 void BSFixedString_operator_assign(void*, void*);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString(void* apArg1, void* apArg2, void* arValue)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString(AlwaysMatchExtractValueFunctor* apArg1, void* apArg2, void* arValue)
 {
-    BSFixedString_operator_assign(*(void**)apArg1, arValue);
+    BSFixedString_operator_assign(apArg1->pValueStore, arValue);
     return true;
 }
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString
@@ -4779,14 +4784,14 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
 
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData(void* apArg1, void* amValue)
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc* apArg1, void* amValue)
 {
     void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(apArg1, amValue);
     if (result != 0)
     {
         *(int*)result = *(int*)amValue;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -4796,14 +4801,14 @@ int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeomet
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2 {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
 
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2(void* apArg1, void* arElem)
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(apArg1, arElem);
     if (result != 0)
     {
         *(int*)result = *(int*)arElem;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }

@@ -2279,12 +2279,14 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKern
 
 // @f4 0x140c32680  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; PipboyValue* Value; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor(void* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    apArg1->Value = reinterpret_cast<PipboyValue*>(*(void**)(aValue));
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor

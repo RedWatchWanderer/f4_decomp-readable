@@ -472,6 +472,8 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 
 // @f4 0x142534fd0  bspathfinding/MovementMessageActivateDoor.cpp:219
 namespace ns_MovementMessageActivateDoor_Prepare {
+struct PathFollowerActionPrepareData { float fSpeedAtNode; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint8_t IMovementMessageInterface_TypeString;
@@ -540,7 +542,7 @@ struct PathFollowerStateUpdateData {
 
 extern "C" MovementMessageApproachingDoor* MovementMessageApproachingDoor_ctor_BSTSmartPointer(void* memory, MovementMessageActivateDoor* owner);
 
-bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, const PathFollowerStateUpdateData& arUpdateData, float* arOutPrepareData)
+bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, const PathFollowerStateUpdateData& arUpdateData, PathFollowerActionPrepareData* arOutPrepareData)
 {
     MovementMessageActivateDoor* owner = slot - 1;
     BSPathingDoor* source = owner->source;
@@ -583,14 +585,14 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
         }
         else
         {
-            *arOutPrepareData = 0.0f;
+            arOutPrepareData->fSpeedAtNode = 0.0f;
             return true;
         }
         float value = arUpdateData.provider->spDefaultParameters->GetMaxSpeed();
-        *arOutPrepareData = IMovementState_DenormalizeSpeed(arUpdateData.rMovementState, value);
+        arOutPrepareData->fSpeedAtNode = IMovementState_DenormalizeSpeed(arUpdateData.rMovementState, value);
         return true;
     }
-    *arOutPrepareData = 0.0f;
+    arOutPrepareData->fSpeedAtNode = 0.0f;
     return true;
 }
 }   // namespace ns_MovementMessageActivateDoor_Prepare

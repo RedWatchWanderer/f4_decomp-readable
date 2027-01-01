@@ -611,11 +611,11 @@ void* BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ctor(void* array)
 namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData(uint64_t self, const BSBoneLODTuple* aBoneLOD)
+BSBoneLODTuple* BSBoneLODTuple_ctor_BSBoneLODExtraData(BSBoneLODTuple* self, const BSBoneLODTuple* aBoneLOD)
 {
     const uint32_t value1 = aBoneLOD->uiDistance;
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    BSFixedString_ctor_2((self + 8), (reinterpret_cast<uint64_t>(aBoneLOD) + 8));
+    self->uiDistance = value1;
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->BoneName)), (reinterpret_cast<uint64_t>(aBoneLOD) + 8));
     return self;
 }
 }   // namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData
@@ -643,10 +643,10 @@ namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData_2 {
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
 
 
-uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData_2(uint64_t self)
+BSBoneLODTuple* BSBoneLODTuple_ctor_BSBoneLODExtraData_2(BSBoneLODTuple* self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
-    BSFixedString_ctor_char((self + 8), reinterpret_cast<uintptr_t>(""));
+    self->uiDistance = 0;
+    BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->BoneName)), reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData_2
@@ -698,10 +698,10 @@ void NamedEntryArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_dtor() {
 // @f4 0x141cf95f0  bsmain/BSBoneLODExtraData.h:49
 void BSFixedString_operator_assign(void* apThis, void* apOther);
 
-char* BSBoneLODTuple_operator_assign(char* apThis, char* arBoneLOD)
+BSBoneLODTuple* BSBoneLODTuple_operator_assign(BSBoneLODTuple* apThis, BSBoneLODTuple* arBoneLOD)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(arBoneLOD);
-	BSFixedString_operator_assign(apThis + 8, arBoneLOD + 8);
+	apThis->uiDistance = arBoneLOD->uiDistance;
+	BSFixedString_operator_assign(&apThis->BoneName, &arBoneLOD->BoneName);
 	return apThis;
 }
 

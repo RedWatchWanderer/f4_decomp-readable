@@ -13,17 +13,18 @@
 #include "shared/TESLeveledList.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "TESForm.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x1413f2210  shared/formcomponents/TESLeveledList.h:263
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, char* apForm)
+uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, TESForm* apForm)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     uint32_t value2 = *reinterpret_cast<uint32_t*>(value1);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
+    uint32_t value3 = apForm->iFormID;
     bool value4 = value3 != value2;
     return value4;
 }

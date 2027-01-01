@@ -8,6 +8,9 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "types/NiKeyBasedInterpolator.h"
+#include "NiPoint3.h"
+#include "layout/NiQuatTransform.h"
+#include "layout/NiQuaternion.h"
 
 // @f4 0x141c1fde0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:545
 namespace ns_NiTransformInterpolator_LoadBinary {
@@ -485,19 +488,19 @@ void NiTransformInterpolator::Collapse() {
 // @f4 0x141c20d60  gamebryo/corelibs/nianimation/NiQuatTransform.inl:172
 // NiQuatTransform_operator_ne - NiQuatTransform::operator!=  // src: PDB 1.10.155
 // Tests two transforms for inequality across translation, rotation and scale.
-bool NiQuatTransform_operator_ne(const void* thisTransform, const void* kTransform)
+bool NiQuatTransform_operator_ne(const layout::NiQuatTransform* thisTransform, const layout::NiQuatTransform* kTransform)
 {
-    const float* a = (const float*)thisTransform;
-    const float* b = (const float*)kTransform;
+    const layout::NiQuatTransform* a = thisTransform;
+    const layout::NiQuatTransform* b = kTransform;
     int different = 0;
 
-    if (a[0] != b[0] || a[1] != b[1] || a[2] != b[2]
-        || a[3] != b[3] || a[4] != b[4] || a[5] != b[5]
-        || a[6] != b[6])
+    if (a->m_kTranslate.x != b->m_kTranslate.x || a->m_kTranslate.y != b->m_kTranslate.y || a->m_kTranslate.z != b->m_kTranslate.z
+        || a->m_kRotate.m_fW != b->m_kRotate.m_fW || a->m_kRotate.m_fX != b->m_kRotate.m_fX || a->m_kRotate.m_fY != b->m_kRotate.m_fY
+        || a->m_kRotate.m_fZ != b->m_kRotate.m_fZ)
     {
         different = 0;
     }
-    else if (a[7] != b[7])
+    else if (a->m_fScale != b->m_fScale)
     {
         different = 0;
     }
@@ -530,10 +533,10 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
 
 
 // src: reasoned name (compares three floats of an object against a constant)
-bool IsBoundUnset(const float* values)
+bool IsBoundUnset(const layout::NiQuatTransform* values)
 {
     float zero = -FLT_MAX;
-    if (zero == values[7] && zero == values[4] && zero == values[0])
+    if (zero == values->m_fScale && zero == values->m_kRotate.m_fX && zero == values->m_kTranslate.x)
         return true;
     return false;
 }

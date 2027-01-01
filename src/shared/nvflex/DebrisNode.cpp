@@ -18,6 +18,11 @@
 #include "types/TaskQueueInterface.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/NiProperty.h"
+#include "layout/BSGeometry.h"
+#include "layout/NiNode.h"
+#include "layout/NiPointer_NiProperty.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
 
 // @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -234,9 +239,9 @@ public:
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
-uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
+uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(layout::BSGeometry* geom)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(geom + 0x138);
+    NiProperty* value1 = geom->spProperties[1].m_pObject;
     if (value1 == 0) {
         return BSVisit::Continue;
     }
@@ -244,13 +249,18 @@ uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
     if (callResult1 != reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
-    *reinterpret_cast<uint16_t*>(value1 + 0xe2) = static_cast<uint16_t>(1);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint64_t>(value1) + 0xe2) = static_cast<uint16_t>(1);
     return BSVisit::Continue;
 }
 }   // namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl
 
 // @f4 0x140265f00  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e306b361 {
+class DebrisInstanceManager;
+struct NiPointer_DebrisInstanceManager { DebrisInstanceManager* m_pObject; };   // the members used here
+struct DebrisNode { char pad00[0x140]; NiPointer_DebrisInstanceManager m_instanceManager; };   // the members used here
+struct lambda_e306b361 { DebrisNode* __this; };   // the members used here
+
 void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(__int64, __int64);
 
 static inline bool HasMoreChildren(uint32_t index, uint16_t count)
@@ -258,19 +268,19 @@ static inline bool HasMoreChildren(uint32_t index, uint16_t count)
     return index < count && index <= count;
 }
 
-int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
+int NiNode_ForEachChild_lambda_e306b361(layout::NiNode* self, lambda_e306b361* aFunctor)
 {
-    uint64_t functor = (uint64_t)aFunctor;
-    uint64_t node = (uint64_t)self;
+    lambda_e306b361* functor = aFunctor;
+    layout::NiNode* node = self;
     uint32_t uicurChild = 0;
-    while (HasMoreChildren(uicurChild, *(uint16_t*)(node + 0x132)))
+    while (HasMoreChildren(uicurChild, node->m_kChildren.m_usSize))
     {
-        uint64_t* children = (uint64_t*)(*(uint64_t*)(node + 0x128));
-        uint64_t pchild = children[uicurChild];
+        layout::NiPointer_NiAVObject* children = node->m_kChildren.m_pBase;
+        uint64_t pchild = reinterpret_cast<uint64_t*>(children)[uicurChild];
         if (pchild != 0)
         {
-            uint64_t holder = *(uint64_t*)functor;
-            uint64_t target = *(uint64_t*)(holder + 0x140);
+            DebrisNode* holder = functor->__this;
+            DebrisInstanceManager* target = holder->m_instanceManager.m_pObject;
             NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)pchild);
         }
         ++uicurChild;

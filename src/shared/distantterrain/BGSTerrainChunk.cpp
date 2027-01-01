@@ -46,6 +46,11 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "layout/BSResource_RHandleType_Entry_BGSTerrainChunk.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -72,16 +77,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSTerrainChunk_lambda_3763db3e_operator_call(void **item);
+    bool BGSTerrainChunk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSTerrainChunk_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSTerrainChunk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -96,13 +101,15 @@ unsigned int* BGSTerrainChunk_lambda_3917b636_ctor(unsigned int* self, const uns
 
 // @f4 0x1407b8720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainChunk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSTerrainChunk_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2134,12 +2141,12 @@ void BGSTerrainChunk::DeallocateStaticData(bool abShutdown)
 // @f4 0x1407ba2a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_b4b86094_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainChunk_lambda_b4b86094_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSTerrainChunk_lambda_b4b86094_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2148,12 +2155,12 @@ bool BGSTerrainChunk_lambda_b4b86094_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x1407ba320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_32e8b5a0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainChunk_lambda_32e8b5a0_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSTerrainChunk_lambda_32e8b5a0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2261,11 +2268,13 @@ void* BGSTerrainChunk_lambda_2c828c22_operator_call(ObjectPair* object, void* aK
 
 // @f4 0x1407ba680  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_c5b4623b_operator_call {
+struct lambda_c5b4623b { char pad00[0x8]; layout::BSResource_RHandleType_Entry_BGSTerrainChunk* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* first, void* second);
 
-uint32_t BGSTerrainChunk_lambda_c5b4623b_operator_call(void* self, void* aKey, void* apEntry)
+uint32_t BGSTerrainChunk_lambda_c5b4623b_operator_call(lambda_c5b4623b* self, void* aKey, void* apEntry)
 {
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(*(void**)((uint8_t*)self + 8), apEntry);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(self->h, apEntry);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerrainChunk_lambda_c5b4623b_operator_call
@@ -2299,23 +2308,28 @@ void RecordWriter::BGSTerrainChunk_lambda_5daafa0c_operator_call(RecordQuery* aK
 
 // @f4 0x1407ba720  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_e8842704_operator_call {
-uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(uint64_t, uint64_t);
+struct CountTerrainChunkFunc { const BGSTerrainManager* pManager; unsigned int uiCount; };   // the members used here
+struct Entry_BGSTerrainChunk { char pad00[0x20]; BGSTerrainChunk* Data; };   // the members used here
+struct RHandleType { Entry_BGSTerrainChunk* pEntry; };   // the members used here
+struct lambda_e8842704 { CountTerrainChunkFunc* aFunctor; RHandleType* h; };   // the members used here
 
-uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(uint64_t self, uint64_t aKey, uint64_t apEntry)
+uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(RHandleType*, uint64_t);
+
+uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, uint64_t aKey, uint64_t apEntry)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    RHandleType* value1 = self->h;
     BSResource_RHandleType_operator_assign_BGSTerrainChunk(value1, apEntry);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x20);
+    RHandleType* value3 = self->h;
+    CountTerrainChunkFunc* value4 = self->aFunctor;
+    Entry_BGSTerrainChunk* value5 = value3->pEntry;
+    BGSTerrainChunk* value6 = value5->Data;
     if (!(value6 == 0)) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
+        BGSTerrainNode* value7 = value6->pNode;
         if (!(value7 == 0)) {
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
+            const BGSTerrainManager* value8 = value4->pManager;
+            BGSTerrainManager* value9 = value7->pManager;
             if (!(value9 != value8)) {
-                *reinterpret_cast<uint32_t*>(value4 + 0x8) = (*reinterpret_cast<const uint32_t*>(value4 + 0x8) + 1);
+                value4->uiCount = (value4->uiCount + 1);
                 return BSContainer::Continue;
             }
             return BSContainer::Continue;
@@ -4031,31 +4045,42 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }
 
 // @f4 0x1407bc050  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt28 {
+struct StreamRequest   // the members used here
+{
+    char pad00[0x10];
+    StreamRequest* pLeft;   // 0x10
+    StreamRequest* pRight;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 ParentAndBlack;   // 0x28
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[5];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[5] = (node[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
+    StreamRequest* pivot = node->pLeft;
+    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+    StreamRequest* moved = pivot->pRight;
+    pivot->pRight = node;
+    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    node->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(node);
+        StreamRequest* child = moved;
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StreamRequest* replacement = pivot;
+    StreamRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[5] = (pivot[5] & 1) | oldParent;
+    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt28
 
 // @f4 0x1407bc0c0  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk {
@@ -7835,7 +7860,7 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
+int BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk(Container* container, void* apNameText, void* arNameID, layout::BSResource_RHandleType_Entry_BGSTerrainChunk* arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
     if (abCreateIfNotExist) {
@@ -7854,9 +7879,9 @@ int BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk(Container* contai
     }
     if (!item)
         return BSResource::EC_NOT_EXIST;
-    if (*arResult == item)
+    if (arResult->pEntry == item)
         BSResource_RHandleType_operator_assign_BGSTerrainChunk(arResult, 0);
-    return BSResource_EntryDBBase_RequestEntry_BGSBtrDB(container, apNameText, item, arResult, aPriority, arUserArgs);
+    return BSResource_EntryDBBase_RequestEntry_BGSBtrDB(container, apNameText, item, reinterpret_cast<void**>(arResult), aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk
 

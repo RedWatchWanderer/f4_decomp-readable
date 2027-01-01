@@ -31,6 +31,7 @@
 #include "enums/RAYCASTPATH_RESULT.h"
 #include "enums/BSPathing_FIND_CLOSEST_EDGES_RESULT.h"
 #include "enums/BSPathing_UPDATE_DETAILED_PATH_RESULT.h"
+#include "layout/BSTArray_BSPathingNode_BSScrapArrayAllocator.h"
 
 // @f4 0x1425203f0  bspathfinding/BSPathBuilder.cpp:2085
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -1835,12 +1836,12 @@ extern uint8_t NiPoint3_ZERO[];
 extern void BSPathingLocation_dtor(uint64_t);
 extern void BSPathingNode_ctor_BSPathingLocation_NiPoint3(uint64_t, uint64_t, uint64_t);
 
-void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(int64_t self,uint64_t aiStartIndex,uint32_t aiCount,uint64_t aP0)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,uint64_t aiStartIndex,uint32_t aiCount,uint64_t aP0)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8) + (aiStartIndex & 0xffffffff) * 0x48;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x48;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
@@ -2480,16 +2481,18 @@ void AllocatorArray::BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_
 
 // @f4 0x142528a50
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor {
+struct BSScrapArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor(void* self)
+void BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor(BSScrapArray* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    BSScrapArray* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -2499,9 +2502,9 @@ void BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor(vo
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor
 
@@ -2584,16 +2587,19 @@ void AllocatorArray::BSTArray_dtor_NodeData()
 }   // namespace ns_BSTArray_dtor_NodeData
 
 // @f4 0x142528b40  bscore/BSTArray.inl:155
+namespace ns_BSTArray_dtor_NodeLocationData {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSTArray_dtor_NodeLocationData(void* self)
+void BSTArray_dtor_NodeLocationData(BSTArray* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    BSTArray* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -2603,10 +2609,11 @@ void BSTArray_dtor_NodeLocationData(void* self)
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
+}   // namespace ns_BSTArray_dtor_NodeLocationData
 
 // @f4 0x142528ba0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_dtor {
@@ -3567,22 +3574,24 @@ uint32_t BSVirtualPathingNode::BSVirtualPathingNode_HasActualLocation() const
 
 // @f4 0x142529ac0  bspathfinding/BSVirtualPathingNode.h:135
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt2BBy1(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[43]) & 0x1;
+uint32_t MaskByteAt2BBy1(const BSVirtualPathingNode* fields) {
+    return static_cast<uint32_t>(fields->Location.uiClientData) & 0x1;
 }
 
 // @f4 0x142529ad0  bspathfinding/BSNavmeshInfo.h:157
 // Answers whether the 16-bit count at offset 0x58 is below the 16-bit limit at offset 0x3A.
-bool BSNavmeshInfo_HasPrefferedConnections(const void* object)
+bool BSNavmeshInfo_HasPrefferedConnections(const BSNavmeshInfo* object)
 {
-    const char* bytes = static_cast<const char*>(object);
-    return *reinterpret_cast<const unsigned short*>(bytes + 0x58) < *reinterpret_cast<const unsigned short*>(bytes + 0x3A);
+    const BSNavmeshInfo* bytes = object;
+    return bytes->usPreferredStartIndex < bytes->usAdjacentMeshCount;
 }
 
 // @f4 0x142529ae0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;

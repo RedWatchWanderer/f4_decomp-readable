@@ -27,6 +27,9 @@
 #include "types/hkClass.h"
 #include "types/ScrapHeap.h"
 #include "types/hknpConstraintCinfo.h"
+#include "layout/bhkPhysicsSystem.h"
+#include "layout/hkRefPtr_hknpPhysicsSystem.h"
+#include "layout/hknpMotionId.h"
 
 // @f4 0x141d83730  bshavok/bhkPhysicsSystem.cpp:329
 namespace ns_bhkPhysicsSystem_LoadBinary {
@@ -327,8 +330,8 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWor
 
 // @f4 0x141d83d00  bshavok/bhkPhysicsSystem.cpp:655
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const uint64_t* fields, uint64_t apSystemInstance) {
-    return fields[3] == apSystemInstance;
+bool QwordAt18Equals(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
+    return reinterpret_cast<uint64_t>(fields->spSystemInstance.m_pntr) == apSystemInstance;
 }
 
 // @f4 0x141d83d10  bshavok/bhkPhysicsSystem.cpp:455
@@ -419,11 +422,11 @@ LinkNode* bhkPhysicsSystem_accessWorld(LinkNode* self)
 
 // @f4 0x141d83db0  bshavok/bhkPhysicsSystem.cpp:304
 // Returns the pointer at +0x6D0 of the object's owner's owner (both at +0x18), or null when either is missing.
-void* bhkPhysicsSystem_accessBhkWorld(const char* object)
+void* bhkPhysicsSystem_accessBhkWorld(const layout::bhkPhysicsSystem* object)
 {
-    const char* owner = *reinterpret_cast<const char* const*>(object + 0x18);
+    hknpPhysicsSystem* owner = object->spSystemInstance.m_pntr;
     if (owner) {
-        const char* root = *reinterpret_cast<const char* const*>(owner + 0x18);
+        const char* root = *reinterpret_cast<const char* const*>(reinterpret_cast<char*>(owner) + 0x18);
         if (root) {
             return *reinterpret_cast<void* const*>(root + 0x6D0);
         }
@@ -445,11 +448,11 @@ void* bhkPhysicsSystem::getWorld() { return spSystemInstance ? *(void**)(spSyste
 
 // @f4 0x141d83e00  bshavok/bhkPhysicsSystem.cpp:310
 // Returns the pointer at +0x6D0 of the owner of the object's owner (each at +0x18), or null without them.
-void* bhkPhysicsSystem_getBhkWorld(const char* object)
+void* bhkPhysicsSystem_getBhkWorld(const layout::bhkPhysicsSystem* object)
 {
-    const char* owner = *reinterpret_cast<const char* const*>(object + 0x18);
+    hknpPhysicsSystem* owner = object->spSystemInstance.m_pntr;
     if (owner) {
-        const char* root = *reinterpret_cast<const char* const*>(owner + 0x18);
+        const char* root = *reinterpret_cast<const char* const*>(reinterpret_cast<char*>(owner) + 0x18);
         if (root) {
             return *reinterpret_cast<void* const*>(root + 0x6D0);
         }
@@ -1068,18 +1071,22 @@ int Find_hknpMotionId(const Arr* arArray, const uint32_t* arValue, uint32_t aiSt
 }   // namespace ns_Find_hknpMotionId
 
 // @f4 0x141d87400  bscore/bstarrayalg.h:220
-uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(uint8_t* arr, const uint32_t* key)
+namespace ns_Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId {
+struct BSTArray_hknpMotionId { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
+uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(BSTArray_hknpMotionId* arr, const layout::hknpMotionId* key)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
+    uint32_t size = arr->iSize;
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint32_t* buf = *reinterpret_cast<const uint32_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint32_t* buf = reinterpret_cast<uint32_t*>(arr->pBuffer);
+        if (buf[i] == key->m_value) {
             idx = i;
         }
     }
     return idx;
 }
+}   // namespace ns_Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId
 
 // @f4 0x141d87450  bscore/bstarrayalg.h:197
 namespace ns_Find_hknpMotionPropertiesId {

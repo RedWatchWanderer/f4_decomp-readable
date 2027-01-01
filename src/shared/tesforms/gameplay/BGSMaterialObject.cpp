@@ -16,6 +16,8 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSGeometry.h"
+#include "layout/NiPointer_NiProperty.h"
 
 // @f4 0x1404b16a0  shared/tesforms/gameplay/BGSMaterialObject.cpp:33
 namespace ns_BGSMaterialObject_ctor {
@@ -645,6 +647,8 @@ ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory()
 
 // @f4 0x1404b2690  shared/tesforms/gameplay/BGSMaterialObject.h:71
 namespace ns_BGSMaterialObject_FILE_DATA_dtor {
+struct FILE_DATA { char* pBuffer; };   // the members used here
+
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -653,9 +657,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BGSMaterialObject_FILE_DATA_dtor(void* const* storage)
+void BGSMaterialObject_FILE_DATA_dtor(const FILE_DATA* storage)
 {
-    void* block = *storage;
+    void* block = storage->pBuffer;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -824,13 +828,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_NiProperty_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_NiProperty_scalar_deleting_dtor(layout::NiPointer_NiProperty* self, uint32_t flags) {
+    NiProperty* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -1043,23 +1047,26 @@ uint32_t NiPointerNiPropertyArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1404b2b80  bscore/BSTArray.inl:1188
+namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear {
+struct BSTArray_FILE_DATA { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_FILE_DATA* self,char abFreeMemory)
 
 {
   uint64_t value1;
   uint64_t *value2;
   uint64_t value3;
 
-  value2 = (uint64_t *)*self;
+  value2 = (uint64_t *)self->pBuffer;
   if (value2 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *value2;
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1073,10 +1080,11 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *s
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
+}   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1404b2c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {
@@ -1364,10 +1372,10 @@ OBJECT_TYPE GetBGSMaterialObjectFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectType
 
 // @f4 0x1404b2e20  gamebryo/corelibs/nimain/BSGeometry.h:116
-uintptr_t BSGeometry_QNiShadeProperty(const void* record)
+uintptr_t BSGeometry_QNiShadeProperty(const layout::BSGeometry* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+    const layout::BSGeometry* data = record;
+    return reinterpret_cast<uintptr_t>(data->spProperties[1].m_pObject);
 }
 
 // @f4 0x1429cfe50  shared/tesforms/gameplay/BGSMaterialObject.cpp:28

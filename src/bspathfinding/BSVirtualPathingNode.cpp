@@ -9,16 +9,19 @@
 #include "MemoryManager.h"
 #include "types/BSNavmeshInfo.h"
 #include "NiPoint3.h"
+#include "types/BSVirtualPathingNode.h"
+#include "layout/BSTSmartPointer_MovementMessage.h"
+#include "layout/BSVirtualPathingNode.h"
 
 // @f4 0x1424fb4c0  bspathfinding/BSVirtualPathingNode.cpp:30
 void BSPathingLocation_ctor(void* object);
 
 // Runs BSPathingLocation_ctor on the object, then clears its pointer at +0x30 and its flags byte at +0x2B; returns the object.
-char* BSVirtualPathingNode_ctor(char* object)
+layout::BSVirtualPathingNode* BSVirtualPathingNode_ctor(layout::BSVirtualPathingNode* object)
 {
     BSPathingLocation_ctor(object);
-    *reinterpret_cast<void**>(object + 0x30) = 0;
-    object[0x2B] = 0;
+    object->spActionAtNode.pPtr = nullptr;
+    object->Location.uiClientData = 0;
     return object;
 }
 
@@ -54,12 +57,12 @@ void BSPathingLocation_ctor_2(void* object, const void* source);
 
 // Copies the common part (BSPathingLocation_ctor_2) and the reference-counted pointer at +0x30, adding a reference; returns the
 // object.
-char* BSVirtualPathingNode_ctor_2(char* object, const char* arNode)
+layout::BSVirtualPathingNode* BSVirtualPathingNode_ctor_2(layout::BSVirtualPathingNode* object, const layout::BSVirtualPathingNode* arNode)
 {
     BSPathingLocation_ctor_2(object, arNode);
-    *reinterpret_cast<Counted**>(object + 0x30) = *reinterpret_cast<Counted* const*>(arNode + 0x30);
-    if (*reinterpret_cast<Counted* const*>(arNode + 0x30)) {
-        _InterlockedIncrement(&(*reinterpret_cast<Counted* const*>(arNode + 0x30))->refCount);
+    object->spActionAtNode.pPtr = arNode->spActionAtNode.pPtr;
+    if (arNode->spActionAtNode.pPtr) {
+        _InterlockedIncrement(&reinterpret_cast<Counted*>(arNode->spActionAtNode.pPtr)->refCount);
     }
     return object;
 }
@@ -436,10 +439,10 @@ void BSVirtualPathingNode_SetLocation(char* object)
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
 // Sets bit 0 of the byte at +0x2B once BSPathingLocation_ResolveNavMeshInfo answers true for the object; skips the test when it is set.
-void BSVirtualPathingNode_UpdateNode(char* object)
+void BSVirtualPathingNode_UpdateNode(BSVirtualPathingNode* object)
 {
-    if (!(object[0x2B] & 1) && BSPathingLocation_ResolveNavMeshInfo(object)) {
-        object[0x2B] |= 1;
+    if (!(static_cast<char>(object->Location.uiClientData) & 1) && BSPathingLocation_ResolveNavMeshInfo(object)) {
+        object->Location.uiClientData |= 1;
     }
 }
 
@@ -453,9 +456,9 @@ struct Source {
 uint32_t MovementMessageActivateDoor_GetClassType();
 
 // Answers whether the source held at +0x30 reports the same id as MovementMessageActivateDoor_GetClassType.
-bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
+bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(layout::BSVirtualPathingNode* object)
 {
-    Source* source = *reinterpret_cast<Source**>(object + 0x30);
+    Source* source = reinterpret_cast<Source*>(object->spActionAtNode.pPtr);
     if (source) {
         uint32_t id = source->GetType();
         if (id == MovementMessageActivateDoor_GetClassType()) {

@@ -17,6 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatBlackboard.h"
 #include "enums/BSContainer.h"
+#include "types/CombatManager.h"
 
 // @f4 0x1410855d0  game/ai/combat/CombatManager.cpp:929
 namespace ns_CombatManager_CheckExplosionAttack {
@@ -759,10 +760,10 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 
 // @f4 0x141089e40  game/ai/combat/CombatManager.h:94
 
-uint8_t CombatManager_QCombatMusicStarted(uint64_t self)
+uint8_t CombatManager_QCombatMusicStarted(CombatManager* self)
 {
     const float value1 = -FLT_MAX;
-    const float value81 = *reinterpret_cast<const float*>(self + 0x40);
+    const float value81 = self->fCombatMusicStartedTimeStamp.fTimeStamp;
     if (!(value1 == value81)) {
         return 1;
     } else {

@@ -2215,20 +2215,20 @@ int BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer(uint32_t* block) { retur
 float powf_2(float, float);
 
 
-uint64_t NiColorA_Linearize(uint64_t arg1, uint64_t arg2)
+uint64_t NiColorA_Linearize(NiColorA* arg1, uint64_t arg2)
 {
     const float value1 = 2.2f;
-    const float value2 = *reinterpret_cast<const float*>(arg1);
+    const float value2 = arg1->r;
     const float callResult1 = powf_2(value2, value1);
     const float value4 = 2.2f;
     *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
+    const float value6 = arg1->g;
     const float callResult2 = powf_2(value6, value4);
     const float value8 = 2.2f;
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
+    const float value10 = arg1->b;
     const float callResult3 = powf_2(value10, value8);
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg1->a);
     *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
     *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value12;
     return arg2;

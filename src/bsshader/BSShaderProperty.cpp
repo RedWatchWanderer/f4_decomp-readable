@@ -26,6 +26,8 @@
 #include "types/BSRenderPass.h"
 #include "types/BSShaderProperty.h"
 #include "NiAVObject.h"
+#include "types/BSLight.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1427bb720  bsshader/BSShaderProperty.cpp:462
 namespace ns_BSShaderProperty_CreateClone {
@@ -1275,9 +1277,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1512,9 +1514,9 @@ void BSShaderProperty_PrecacheTextures(BSShaderProperty*)
 }
 
 // @f4 0x1427bccb0  bsshader/BSLight.h:373
-uint32_t BSLight_QAffectLand(const void* self)
+uint32_t BSLight_QAffectLand(const BSLight* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x175);
+    return static_cast<unsigned char>(self->bAffectLand);
 }
 
 // @f4 0x1427bccc0  bsshader/BSFadeNode.h:315

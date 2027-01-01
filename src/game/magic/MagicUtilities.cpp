@@ -30,6 +30,13 @@
 #include "types/MagicItem.h"
 #include "enums/EffectArchetypes.h"
 #include "enums/MagicItemDataCollector_Flag.h"
+#include "types/ActiveEffect.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
 
 // @f4 0x140c735b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -42,9 +49,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MagicUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool MagicUtilities_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1288,10 +1295,10 @@ namespace ns_MagicUtilities_lambda_d4b9eb25_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_d4b9eb25_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicUtilities_lambda_d4b9eb25_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_d4b9eb25_operator_call
@@ -1301,10 +1308,10 @@ namespace ns_MagicUtilities_lambda_7050159d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_7050159d_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicUtilities_lambda_7050159d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_7050159d_operator_call
@@ -1314,10 +1321,10 @@ namespace ns_MagicUtilities_lambda_727841d7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicUtilities_lambda_727841d7_operator_call(unsigned int* apValue, void** aHandle)
+bool MagicUtilities_lambda_727841d7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MagicUtilities_lambda_727841d7_operator_call
@@ -1765,39 +1772,43 @@ void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_7994efec
 
 // @f4 0x140c74660  game/magic/MagicUtilities.cpp:190
-uint64_t ActiveEffect_QEffectSetting(uint64_t);
+namespace ns_CountActorValueEffects_operator_call {
+struct CountActorValueEffects { const layout::ActorValueInfo* pActorValue; bool bFound; };   // the members used here
 
-bool CountActorValueEffects_operator_call(uint64_t arg1, uint64_t arg2)
+layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
+
+bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arg2)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg2);
+    ActiveEffect* value131 = arg2->pPtr;
     if (!(value131 == 0)) {
-        const uint64_t callResult241 = ActiveEffect_QEffectSetting(value131);
+        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value131));
         if (!(callResult241 == 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg2);
-            const uint64_t callResult371 = ActiveEffect_QEffectSetting(value341);
-            const uint32_t value421 = *reinterpret_cast<const uint32_t*>(callResult371 + 0x70);
+            ActiveEffect* value341 = arg2->pPtr;
+            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(value341);
+            const uint32_t value421 = callResult371->data.iFlags;
             if (!((static_cast<uint8_t>((value421 >> 1)) & 1) == 0)) {
-                const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg2);
-                const uint64_t callResult551 = ActiveEffect_QEffectSetting(value521);
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg1);
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(callResult551 + 0xd8);
+                ActiveEffect* value521 = arg2->pPtr;
+                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(value521);
+                const layout::ActorValueInfo* value601 = arg1->pActorValue;
+                layout::ActorValueInfo* value631 = callResult551->data.pPrimaryAV;
                 if (value631 == value601) {
-                    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 1;
+                    arg1->bFound = true;
                 } else {
-                    const uint64_t value721 = *reinterpret_cast<const uint64_t*>(arg2);
-                    const uint64_t callResult751 = ActiveEffect_QEffectSetting(value721);
-                    const uint64_t value801 = *reinterpret_cast<const uint64_t*>(arg1);
-                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(callResult751 + 0xf8);
+                    ActiveEffect* value721 = arg2->pPtr;
+                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(value721);
+                    const layout::ActorValueInfo* value801 = arg1->pActorValue;
+                    layout::ActorValueInfo* value831 = callResult751->data.pSecondaryAV;
                     if (!(value831 != value801)) {
-                        *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 1;
+                        arg1->bFound = true;
                     }
                 }
             }
         }
     }
-    const uint8_t value981 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
+    const uint8_t value981 = arg1->bFound;
     return value981 == static_cast<uint8_t>(0);
 }
+}   // namespace ns_CountActorValueEffects_operator_call
 
 // @f4 0x140c746f0  shared/ai/ActorValue.h:227
 namespace ns_ActorValue_QLEFT_ITEM_CHARGE {

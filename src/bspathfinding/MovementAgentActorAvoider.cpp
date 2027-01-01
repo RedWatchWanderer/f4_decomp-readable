@@ -49,9 +49,9 @@ extern void* IMovementPlannerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementAgentActorAvoider's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
-void* MovementAgentActorAvoider_GetPipelineStageInterface(MovementAgentActorAvoider* object, void* const* arStage)
+void* MovementAgentActorAvoider_GetPipelineStageInterface(MovementAgentActorAvoider* object, const BSFixedString* arStage)
 {
-    void* key = *arStage;
+    void* key = arStage->pData;
     if (key == IMovementPathManagerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x20 : 0;
     }
@@ -875,6 +875,8 @@ uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartI
 
 // @f4 0x142545c90  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator {
+struct BSTArray_AvoidActorInfo { void* pBuffer; };   // the members used here
+
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
@@ -883,10 +885,10 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual bool DoRead(uint64_t) = 0;
 };
-uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
+uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(BSTArray_AvoidActorInfo*, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 
-uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t self, uint64_t arRetVal)
+uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t self, BSTArray_AvoidActorInfo* arRetVal)
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
@@ -896,7 +898,7 @@ uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(u
     uint32_t loopValue1 = 0;
     if (!(value461 <= 0)) {
         for (;;) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arRetVal);
+            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
             AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
             loopValue1 = (loopValue1 + 1);
             const uint32_t value711 = outputValue1;
@@ -1828,6 +1830,8 @@ bool BSPathingStream_Trait_AvoidActorInfo_Read(char* arStream, char* arVal)
 
 // @f4 0x142546a20  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read {
+struct BSTArray_AvoidActorInfo { void* pBuffer; };   // the members used here
+
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1836,10 +1840,10 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual bool DoRead(uint64_t) = 0;
 };
-uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
+uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(BSTArray_AvoidActorInfo*, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 
-uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arStream, uint64_t arRetVal)
+uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arStream, BSTArray_AvoidActorInfo* arRetVal)
 {
     uint32_t isize;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&isize));
@@ -1849,7 +1853,7 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
     uint32_t loopValue1 = 0;
     if (!(value461 <= 0)) {
         for (;;) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arRetVal);
+            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
             AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), arStream);
             loopValue1 = (loopValue1 + 1);
             const uint32_t value711 = isize;

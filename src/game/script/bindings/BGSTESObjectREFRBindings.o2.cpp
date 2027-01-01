@@ -25,6 +25,8 @@
 #include "BSHandleRefObject.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
+#include "TESForm.h"
+#include "layout/BSTSmartPointer_IVirtualMachine.h"
 
 // @f4 0x141421910  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -4199,14 +4201,14 @@ struct Ref
 };
 
 // src: PC_PDB_2019 0x14142a030
-Obj* BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_ctor(Obj* self, const char* asName, const char* asObjName, void* apStub, void* smartPointer)
+Obj* BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_ctor(Obj* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* smartPointer)
 {
-    void** handle = (void**)smartPointer;
+    layout::BSTSmartPointer_IVirtualMachine* handle = smartPointer;
     BSScript_NativeFunction1_TESObjectREFR_bool_bool_ctor(self, asName, asObjName, apStub, smartPointer);
     self->m_vtable = BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_vftable;
 
     unsigned __int64 zero = 0;
-    void* holder = *handle;
+    void* holder = handle->pPtr;
     void** vtable = *(void***)holder;
     void* found = (void*)zero;
     bool ok = ((bool (*)(void*, unsigned int, void**))vtable[9])(holder, 0x40, &found) != 0;
@@ -4498,14 +4500,14 @@ struct Ref
 
 // src: PC_PDB_2019 0x14142a030
 // BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr in the 2019 PC symbols; placeholder name kept (template: BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::NativeL)
-Obj* BSScript_NativeLatentFunction2_ctor(Obj* self, const char* asName, const char* asObjName, void* apStub, void* smartPointer)
+Obj* BSScript_NativeLatentFunction2_ctor(Obj* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* smartPointer)
 {
-    void** handle = (void**)smartPointer;
+    layout::BSTSmartPointer_IVirtualMachine* handle = smartPointer;
     BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_ctor(self, asName, asObjName, apStub, smartPointer);
     self->m_vtable = BSScript_NativeLatentFunction2_vftable_TESForm;
 
     unsigned __int64 zero = 0;
-    void* holder = *handle;
+    void* holder = handle->pPtr;
     void** vtable = *(void***)holder;
     void* found = (void*)zero;
     bool ok = ((bool (*)(void*, unsigned int, void**))vtable[9])(holder, 0x40, &found) != 0;
@@ -5189,12 +5191,15 @@ void* std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindi
 
 // @f4 0x14142a8b0  VC/xrefwrap:404
 namespace ns_std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindings_2 {
+struct lambda_8bd6e63e { char pad00[0x8]; TESForm* arg2; };   // the members used here
+struct _Callable_obj { lambda_8bd6e63e _Object; };   // the members used here
+
 void BSFixedString_ctor_2(void*);
-void* std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindings_2(void* apArg1, void* _Right)
+void* std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindings_2(_Callable_obj* apArg1, _Callable_obj* _Right)
 {
     BSFixedString_ctor_2(apArg1);
-    void* value = *(void**)((uintptr_t)_Right + 8);
-    *(void**)((uintptr_t)apArg1 + 8) = value;
+    void* value = _Right->_Object.arg2;
+    apArg1->_Object.arg2 = reinterpret_cast<TESForm*>(value);
     return apArg1;
 }
 }   // namespace ns_std_Callable_obj_lambda_d82ec403_0_ctor_Callable_obj_BGSTESObjectREFRBindings_2

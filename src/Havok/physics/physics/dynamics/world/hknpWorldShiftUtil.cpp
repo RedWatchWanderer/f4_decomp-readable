@@ -9,6 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkpConstraintAtom.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
 
 // @f4 0x1417896a0  Havok/physics/physics/dynamics/world/hknpWorldShiftUtil.cpp:194
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -594,6 +595,8 @@ void shiftConstraint(hkpConstraintData* ctData, hkVector4fParameter offset, cons
 
 // @f4 0x141789ea0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -610,12 +613,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -632,12 +635,14 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil
 
 // @f4 0x141789f80  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -654,12 +659,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -676,6 +681,6 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(uint64_t* head, vo
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2

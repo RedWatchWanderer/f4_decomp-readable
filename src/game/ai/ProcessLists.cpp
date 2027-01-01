@@ -81,6 +81,14 @@
 #include "enums/PackageNS.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/QUICK_FURN_INIT.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_BSTempEffect.h"
+#include "layout/ProcessLists.h"
 
 // @f4 0x140f02ca0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -107,16 +115,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ProcessLists_lambda_3763db3e_operator_call(void **item);
+    bool ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -132,13 +140,15 @@ Pair* ProcessLists_lambda_3917b636_ctor(Pair* self, Pair* other)
 
 // @f4 0x140f02d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ProcessLists_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ProcessLists_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ProcessLists_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ProcessLists_lambda_3917b636_operator_call
@@ -809,12 +819,12 @@ struct IntArray {
 struct ProcessLists {
     char pad00[0xa0];
     IntArray* arrays[1];              // +0xa0
-    void RemoveReference(const int32_t* value, int index);
+    void RemoveReference(const layout::BSPointerHandle_Actor* value, int index);
 };
 
 // Removes the first occurrence of a value from one of the owner's indexed
 // arrays, under the global lock.  src: reasoned name
-void ProcessLists::RemoveReference(const int32_t* ahActor, int aWhichList)
+void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor, int aWhichList)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);
 
@@ -825,7 +835,7 @@ void ProcessLists::RemoveReference(const int32_t* ahActor, int aWhichList)
         for (uint32_t i = 0; i < array->base.size; ++i) {
             if (found != -1)
                 break;
-            if (((int32_t*)array->allocator.data)[i] == *ahActor)
+            if (((int32_t*)array->allocator.data)[i] == static_cast<int32_t>(ahActor->iBits))
                 found = i;
         }
 
@@ -857,7 +867,7 @@ int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t*
 namespace ns_ProcessLists_QueueLowMovementMessage {
 class ProcessLists;
 extern "C" uint32_t* Actor_GetActorHandle(void* arg, uint32_t* out);
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Actor(void* queue);
+extern "C" layout::BSPointerHandle_Actor* BSTLocklessQueue_PtrMultiProdCons_Next_Actor(void* queue);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* arg1, void* arg2);
 extern "C" void** Actor_QMovementControllerNPC(void* arg);
 extern "C" void MovementControllerNPC_ProcessMessages(void* arg);
@@ -871,9 +881,9 @@ extern "C" void ProcessLists_QueueLowMovementMessage(ProcessLists* self, void* a
     (void)self;
     uint32_t value;
     uint32_t* pValue = Actor_GetActorHandle(arActor, &value);
-    void* ptr = BSTLocklessQueue_PtrMultiProdCons_Next_Actor(&MovementMessageQueue_Free_QueueA_0);
+    layout::BSPointerHandle_Actor* ptr = BSTLocklessQueue_PtrMultiProdCons_Next_Actor(&MovementMessageQueue_Free_QueueA_0);
     if (ptr != nullptr) {
-        *(uint32_t*)ptr = *pValue;
+        ptr->iBits = *pValue;
         BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&MovementMessageQueue_Queued_QueueA_0, ptr);
         return;
     }
@@ -2200,16 +2210,16 @@ struct ProcessLists_IsInIdleChatterActorList_Node
 // Reasoned: whether the list at 0x190 contains the item.
 struct ProcessLists_IsInIdleChatterActorList_Object
 {
-    bool ProcessLists_IsInIdleChatterActorList(const uint32_t* ahActor) const;
+    bool ProcessLists_IsInIdleChatterActorList(const layout::BSPointerHandle_Actor* ahActor) const;
 
     uint8_t            unk00[0x190];
     ProcessLists_IsInIdleChatterActorList_Node list; // 0x190
 };
 
-bool ProcessLists_IsInIdleChatterActorList_Object::ProcessLists_IsInIdleChatterActorList(const uint32_t* ahActor) const
+bool ProcessLists_IsInIdleChatterActorList_Object::ProcessLists_IsInIdleChatterActorList(const layout::BSPointerHandle_Actor* ahActor) const
 {
     const ProcessLists_IsInIdleChatterActorList_Node* node = &list;
-    while (node && node->item != *ahActor)
+    while (node && node->item != ahActor->iBits)
         node = node->next;
     return node != NULL;
 }
@@ -2343,8 +2353,8 @@ namespace ns_ProcessLists_EnableAI {
 class ProcessLists;
 void ProcessLists_TurnOffMovementinHigh();
 
-void ProcessLists_EnableAI(void *object, bool abEnable) {
-  *(static_cast<char *>(object) + 0x214) = abEnable;
+void ProcessLists_EnableAI(layout::ProcessLists* object, bool abEnable) {
+  object->bRunSchedules = abEnable;
   if (abEnable) {
     return;
   }
@@ -2536,30 +2546,30 @@ float ProcessLists_GetSystemTimeClock()
 // @f4 0x140f094e0  game/ai/ProcessLists.cpp:4070
 namespace ns_ProcessLists_StopCombatandAlarmonActor {
 uint64_t CombatManager_StopCombatWithActor(uint64_t);
-uint64_t AIProcess_SetEndAlarm(uint64_t, uint8_t);
+uint64_t AIProcess_SetEndAlarm(AIProcess*, uint8_t);
 uint64_t PlayerCharacter_SetEscaping(uint64_t, uint32_t, uint32_t);
-uint64_t AIProcess_SetNumberGuardsArresting(uint64_t, uint32_t);
+uint64_t AIProcess_SetNumberGuardsArresting(AIProcess*, uint32_t);
 uint64_t ProcessLists_StopCombatandAlarmonPlayerTeammates(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t pPlayer_2;
 
-void ProcessLists_StopCombatandAlarmonActor(uint64_t self, uint64_t apActor, bool bNotAlarm)
+void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
     if (!(apActor == 0)) {
         const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
         CombatManager_StopCombatWithActor(value271);
         const uint64_t value461 = TESObjectREFR_pPlayerRefr;
-        if (!(apActor != value461)) {
+        if (!(reinterpret_cast<uint64_t>(apActor) != value461)) {
             ProcessLists_StopCombatandAlarmonPlayerTeammates(self);
         }
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apActor + 0x300);
+        AIProcess* value631 = apActor->pCurrentProcess;
         if (!(value631 == 0)) {
             AIProcess_SetNumberGuardsArresting(value631, 0);
         }
         const uint64_t value821 = pPlayer_2;
-        if (!(apActor != value821)) {
+        if (!(reinterpret_cast<uint64_t>(apActor) != value821)) {
             *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
             const uint64_t value1051 = pPlayer_2;
             *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
@@ -2567,7 +2577,7 @@ void ProcessLists_StopCombatandAlarmonActor(uint64_t self, uint64_t apActor, boo
             PlayerCharacter_SetEscaping(value1221, 0, 0);
         }
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) != 0)) {
-            const uint64_t value1411 = *reinterpret_cast<const uint64_t*>(apActor + 0x300);
+            AIProcess* value1411 = apActor->pCurrentProcess;
             if (!(value1411 == 0)) {
                 AIProcess_SetEndAlarm(value1411, 1);
             }
@@ -5725,16 +5735,16 @@ struct ProcessLists
     uint32_t* InitPackageLocationsQueue_pBuffer;
     uint8_t unk1b8[8];
     uint32_t InitPackageLocationsQueue_iSize;
-    bool QInInitPackageLocationQueue(const uint32_t* value) const;
+    bool QInInitPackageLocationQueue(const layout::BSPointerHandle_Actor* value) const;
 };
 
-bool ProcessLists::QInInitPackageLocationQueue(const uint32_t* ahActor) const
+bool ProcessLists::QInInitPackageLocationQueue(const layout::BSPointerHandle_Actor* ahActor) const
 {
     uint32_t count = InitPackageLocationsQueue_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i)
     {
-        if (InitPackageLocationsQueue_pBuffer[i] == *ahActor)
+        if (InitPackageLocationsQueue_pBuffer[i] == ahActor->iBits)
             index = i;
     }
     return index != ~0u;
@@ -5749,16 +5759,16 @@ struct ProcessLists
     uint32_t* InitAnimPositionQueue_pBuffer;
     uint8_t unk1d8[8];
     uint32_t InitAnimPositionQueue_iSize;
-    bool QInInitAnimationPositionQueue(const uint32_t* value) const;
+    bool QInInitAnimationPositionQueue(const layout::BSPointerHandle_Actor* value) const;
 };
 
-bool ProcessLists::QInInitAnimationPositionQueue(const uint32_t* ahActor) const
+bool ProcessLists::QInInitAnimationPositionQueue(const layout::BSPointerHandle_Actor* ahActor) const
 {
     uint32_t count = InitAnimPositionQueue_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i)
     {
-        if (InitAnimPositionQueue_pBuffer[i] == *ahActor)
+        if (InitAnimPositionQueue_pBuffer[i] == ahActor->iBits)
             index = i;
     }
     return index != ~0u;
@@ -6269,7 +6279,7 @@ extern uint32_t ActorRelativeToPlayer_uiFront;
 extern uint32_t ActorRelativeToPlayer_uiCount[];
 extern Entry ActorRelativeToPlayer_ActorsA[][64];
 
-bool ActorRelativeToPlayer_Find(const uint32_t* ahHandle, uint32_t auiCount, float afDistance, bool (*apFunc)(uint32_t*))
+bool ActorRelativeToPlayer_Find(const layout::BSPointerHandle_Actor* ahHandle, uint32_t auiCount, float afDistance, bool (*apFunc)(uint32_t*))
 {
     uint32_t buf = ActorRelativeToPlayer_uiFront;
     float r2 = afDistance * afDistance;
@@ -6285,7 +6295,7 @@ bool ActorRelativeToPlayer_Find(const uint32_t* ahHandle, uint32_t auiCount, flo
             ok = apFunc(&tmp);
         }
         if (ok) {
-            if (psrc->id == *ahHandle) return true;
+            if (psrc->id == ahHandle->iBits) return true;
             ++uinumChecked;
         }
         ++psrc;
@@ -6954,18 +6964,20 @@ uint32_t ProcessLists_lambda_8375d86d_operator_call(ActorCollector* collector, T
 
 // @f4 0x140f12be0  game/ai/ProcessLists.cpp:1684
 namespace ns_ProcessLists_lambda_6a25d20a_operator_call {
+struct lambda_6a25d20a { bool* addUpdateJob; };   // the members used here
+
 uint64_t BSClothExtraData_HasWorld(uint64_t);
 
-bool ProcessLists_lambda_6a25d20a_operator_call(uint64_t self, uint64_t apClothExtra)
+bool ProcessLists_lambda_6a25d20a_operator_call(lambda_6a25d20a* self, uint64_t apClothExtra)
 {
     if (!(apClothExtra == 0)) {
         const uint64_t callResult171 = BSClothExtraData_HasWorld(apClothExtra);
         if (!(static_cast<uint8_t>(callResult171) == 0)) {
-            const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
+            const uint64_t value261 = reinterpret_cast<uint64_t>(self->addUpdateJob);
             *reinterpret_cast<uint8_t*>(value261) = 1;
         }
     }
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value321 = reinterpret_cast<uint64_t>(self->addUpdateJob);
     const uint8_t value371 = *reinterpret_cast<const uint8_t*>(value321);
     return value371 == static_cast<uint8_t>(0);
 }
@@ -7342,19 +7354,22 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
 
 // @f4 0x140f13da0  game/ai/ProcessLists.cpp:4682
 namespace ns_ProcessLists_lambda_3d53259c_operator_call {
-uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(uint64_t, uint64_t);
+class BSTArray;
+struct lambda_3d53259c { BSTArray* ar1stPersonObjects; };   // the members used here
 
-uint32_t ProcessLists_lambda_3d53259c_operator_call(uint64_t self, uint64_t aspTempEffect)
+uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(BSTArray*, uint64_t);
+
+uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layout::NiPointer_BSTempEffect* aspTempEffect)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(aspTempEffect);
+    BSTempEffect* value131 = aspTempEffect->m_pObject;
     const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
     if (!(static_cast<uint32_t>(callResult221) != 5)) {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspTempEffect);
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331 + 0x42);
+        BSTempEffect* value331 = aspTempEffect->m_pObject;
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
         if (!(value361 == 0)) {
             const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
             if (!(callResult451 == 0)) {
-                const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
+                BSTArray* value561 = self->ar1stPersonObjects;
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
             }
         }
@@ -7851,9 +7866,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ProcessLists_lambda_3a66876b_operator_call(HandleOwner* owner, void** aHandle)
+bool ProcessLists_lambda_3a66876b_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -8092,19 +8107,22 @@ int ProcessLists_lambda_d8d3e44b_operator_call(ReferralContext* context, BSTempE
 
 // @f4 0x140f14520  game/ai/ProcessLists.cpp:328
 namespace ns_ProcessLists_lambda_c12dc436_operator_call {
-uint64_t UpdateAndRemoveFunctor_operator_call(uint64_t, uint64_t);
-uint64_t DeferredDeleter_Add_BSTempEffect(uint64_t);
+struct UpdateAndRemoveFunctor;
+struct lambda_c12dc436 { UpdateAndRemoveFunctor* functor; };   // the members used here
 
-uint32_t ProcessLists_lambda_c12dc436_operator_call(uint64_t self, uint64_t peffect, uint64_t abRemove)
+uint64_t UpdateAndRemoveFunctor_operator_call(UpdateAndRemoveFunctor*, BSTempEffect*);
+uint64_t DeferredDeleter_Add_BSTempEffect(layout::NiPointer_BSTempEffect*);
+
+uint32_t ProcessLists_lambda_c12dc436_operator_call(lambda_c12dc436* self, layout::NiPointer_BSTempEffect* peffect, uint64_t abRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(peffect);
+    UpdateAndRemoveFunctor* value1 = self->functor;
+    BSTempEffect* value2 = peffect->m_pObject;
     const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(value1, value2);
     *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(callResult1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(peffect);
+    BSTempEffect* value5 = peffect->m_pObject;
     if (value5 == 0) {
         return BSContainer::Continue;
     }
@@ -9197,12 +9215,12 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 
 // @f4 0x140f15dc0  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
+uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Actor* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
         const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
             result = i;
         }
     }
@@ -9302,6 +9320,8 @@ int32_t Find_NiPointer_BSTempEffect_BSTArrayHeapAllocator_BSTempEffect(PointerAr
 
 // @f4 0x140f15fa0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_DetachTempEffectFunctor {
+struct DetachTempEffectFunctor { bool bImmediate; };   // the members used here
+
 struct BSTempEffect {
     virtual void Unk00();
     virtual void DeleteThis();
@@ -9365,14 +9385,14 @@ struct ItemArray_BSTArray_ForEach_DetachTempEffectFunctor : BSTArrayHeapAllocato
     ItemIterator_BSTArray_ForEach_DetachTempEffectFunctor end() { return size == 0 ? 0 : (BSTempEffect**)data + size; }
 };
 
-uint32_t BSTArray_ForEach_DetachTempEffectFunctor(ItemArray_BSTArray_ForEach_DetachTempEffectFunctor* items, bool* functor)
+uint32_t BSTArray_ForEach_DetachTempEffectFunctor(ItemArray_BSTArray_ForEach_DetachTempEffectFunctor* items, DetachTempEffectFunctor* functor)
 {
     ItemIterator_BSTArray_ForEach_DetachTempEffectFunctor it = items->begin();
     ItemIterator_BSTArray_ForEach_DetachTempEffectFunctor last = items->end();
     for (; it != last; ++it) {
         BSTempEffect* item = *it;
         if (item) {
-            if (*functor) {
+            if (functor->bImmediate) {
                 item->Detach();
             } else {
                 TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance, item);
@@ -9904,6 +9924,8 @@ __int64 BSTArray_ForEach_PushMatchingEffectsFunctor(BSTArray<BSTempEffect*, BSTA
 
 // @f4 0x140f162c0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SuspendReferenceTempEffectFunctor {
+struct SuspendReferenceTempEffectFunctor { layout::BSPointerHandle_TESObjectREFR hReference; };   // the members used here
+
 // An object held by pointer in the array; the class is not identified yet.
 class ReferenceEffect {
 public:
@@ -10002,11 +10024,11 @@ public:
 };
 
 // Stops every object of kind 9 or 10 in the array whose owner matches.
-int BSTArray_ForEach_SuspendReferenceTempEffectFunctor(BSTArray<ReferenceEffect*, BSTArrayHeapAllocator>* objects, const uint32_t* functor)
+int BSTArray_ForEach_SuspendReferenceTempEffectFunctor(BSTArray<ReferenceEffect*, BSTArrayHeapAllocator>* objects, const SuspendReferenceTempEffectFunctor* functor)
 {
     for (BSTArrayIterator<ReferenceEffect*> it = objects->begin(), last = objects->end(); it != last; ++it) {
         ReferenceEffect* object = *it;
-        if (object && (object->GetKind() == 9 || object->GetKind() == 10) && object->hTarget == *functor) {
+        if (object && (object->GetKind() == 9 || object->GetKind() == 10) && object->hTarget == functor->hReference.iBits) {
             object->Stop();
         }
     }
@@ -10298,6 +10320,8 @@ VisitResult BSTArray_BSClothExtraData_BSTArrayHeapAllocator_ForEach_lambda_6a25d
 
 // @f4 0x140f16620  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CountSavedTempEffectsVisitor {
+struct CountSavedTempEffectsVisitor { unsigned int uiCount; };   // the members used here
+
 class BSTempEffect
 {
 public:
@@ -10357,14 +10381,14 @@ public:
     uint32_t count;
 };
 
-uint32_t BSTArray_ForEach_CountSavedTempEffectsVisitor(Object* object, uint32_t* functor)
+uint32_t BSTArray_ForEach_CountSavedTempEffectsVisitor(Object* object, CountSavedTempEffectsVisitor* functor)
 {
     BSTempEffect** current = object->count == 0 ? 0 : object->items;
     BSTempEffect** end = object->count == 0 ? 0 : object->items + object->count;
     for (; current != end; ++current)
     {
         if ((*current)->GetManagerHandlesSaveLoad())
-            ++*functor;
+            ++functor->uiCount;
     }
     return BSContainer::Continue;
 }
@@ -12324,6 +12348,8 @@ unsigned int CountSavedTempEffectsVisitor_operator_call(Object* apThis, Arg1* ar
 
 // @f4 0x140f192b0  game/ai/ProcessLists.cpp:434
 namespace ns_DetachTempEffectFunctor_operator_call {
+struct DetachTempEffectFunctor { bool bImmediate; };   // the members used here
+
 extern "C" void TaskQueueInterface_QueueDetachTempEffect(void* self);
 extern "C" void* TaskQueueInterface_pInstance;
 
@@ -12336,10 +12362,10 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" int DetachTempEffectFunctor_operator_call(uint8_t* self, Obj* apEffect)
+extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* self, Obj* apEffect)
 {
     if (apEffect != nullptr) {
-        if (*self != 0) {
+        if (self->bImmediate != 0) {
             apEffect->vtable->fn150(apEffect);
             return BSContainer::Continue;
         }
@@ -12442,13 +12468,14 @@ extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
 
 // @f4 0x140f19540  game/ai/ProcessLists.cpp:242
 namespace ns_PushMatchingEffectsFunctor_operator_call {
+struct PushMatchingEffectsFunctor { BSTempEffect* pEffect; };   // the members used here
 
-uint32_t PushMatchingEffectsFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
+uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* arg1, uint64_t apEffect)
 {
     if (!(apEffect == 0)) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
         if (!(static_cast<uint8_t>(callResult271) == 0)) {
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1);
+            BSTempEffect* value401 = arg1->pEffect;
             const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
             if (!(static_cast<uint8_t>(callResult461) == 0)) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
@@ -12461,26 +12488,29 @@ uint32_t PushMatchingEffectsFunctor_operator_call(uint64_t arg1, uint64_t apEffe
 
 // @f4 0x140f195d0  game/ai/ProcessLists.cpp:5045
 namespace ns_SaveTempEffectVisitor_operator_call {
+class BGSSaveGameBuffer;
+struct SaveTempEffectVisitor { BGSSaveGameBuffer* pSaveGameBuffer; };   // the members used here
+
 typedef uint64_t (*MemberCallback_26)(uint64_t);
-uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
+uint64_t BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, uint64_t, uint32_t, uint32_t, uint32_t);
 typedef uint64_t (*MemberCallback_57)(uint64_t, uint64_t);
 
-uint32_t SaveTempEffectVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout::NiPointer_BSTempEffect* arg2)
 {
     uint32_t outputValue1;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg2);
+    BSTempEffect* value131 = arg2->m_pObject;
     const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
     if (!(static_cast<uint8_t>(callResult221) == 0)) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg2);
+        BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
-        const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(value321);
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
+        BGSSaveGameBuffer* value441 = arg1->pSaveGameBuffer;
         outputValue1 = static_cast<uint32_t>(callResult381);
         BGSSaveGameBuffer_SaveDataEndian(value441, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
-        const uint64_t value781 = *reinterpret_cast<const uint64_t*>(arg2);
+        BSTempEffect* value781 = arg2->m_pObject;
         const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value781);
-        const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg1);
-        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(value781, value841);
+        BGSSaveGameBuffer* value841 = arg1->pSaveGameBuffer;
+        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(value841));
     }
     return BSContainer::Continue;
 }
@@ -13076,14 +13106,14 @@ uint32_t BSTempEffectNiPtrArray::Add(const NiPointer<BSTempEffect>& aValue)
 // @f4 0x140f19e90  bscore/BSTObjectArena.h:185
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
-int BSTObjectArena_Add_ProcessLists(void* apArg1, void* amValue)
+int BSTObjectArena_Add_ProcessLists(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc* apArg1, void* amValue)
 {
     void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, amValue);
     if (result != 0)
     {
         *(int*)result = *(int*)amValue;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -14609,6 +14639,9 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 
 // @f4 0x140f1b160  game/ai/ProcessLists.cpp:1461
 namespace ns_ProcessListJobs_MFJobData_Process {
+struct MuzzleFlash { char pad00[0x38]; layout::BSPointerHandle_TESObjectREFR hParentReference; };   // the members used here
+struct MFJobData { MuzzleFlash* pFlash; float fDeltaTime; bool bRemoved; };   // the members used here
+
 struct NiRefObject {
     virtual void s0();
     virtual __int64 s1();
@@ -14624,9 +14657,9 @@ static __forceinline void Help_1(unsigned int& v1052, __int64& t9, __int64& v105
     v1029 = (unsigned int)_InterlockedDecrement((long*)(t9));
 }
 
-__int64 ProcessListJobs_MFJobData_Process(__int64 self)
+__int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
 {
-    __int64 v1003;
+    MuzzleFlash* v1003;
 
     __int64 v1005;
     unsigned int v1006;
@@ -14634,21 +14667,21 @@ __int64 ProcessListJobs_MFJobData_Process(__int64 self)
     int v_lh0;
     __int64 v1007;
     __int64 v1021;
-    __int64 v1022;
+    MuzzleFlash* v1022;
 
     __int64 v1024;
     __int64 v1029;
-    __int64 v1038;
+    MuzzleFlash* v1038;
     __int64 v1051;
     unsigned int v1052;
     __int64 v1054;
 
     unsigned int t11;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    __int64 v1004;
-    v1004 = (__int64)((__int64)(self));
+    v1003 = self->pFlash;
+    MFJobData* v1004;
+    v1004 = self;
     v1005 = (__int64)((__int64)&v_lh0);
-    v1006 = (unsigned int)(*(int*)(56 + (char*)(v1003)));
+    v1006 = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
     {
       __int64 pparentref;
     pparentref = (__int64)((__int64)0);
@@ -14657,13 +14690,13 @@ __int64 ProcessListJobs_MFJobData_Process(__int64 self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1005), (__int64)(v1007));
     v1021 = (__int64)(pparentref);
     }
-    v1022 = (__int64)(*(__int64*)((char*)(v1004)));
+    v1022 = v1004->pFlash;
     float v1023;
-    v1023 = (float)(*(float*)((char*)(v1004) + 8));
+    v1023 = (float)(v1004->fDeltaTime);
     v1024 = (__int64)(v1021);
     v1029 = (__int64)MuzzleFlash_Update((__int64)(v1022), (float)(v1023), (__int64)(v1024));
-    if ((unsigned char)*(unsigned char*)((char*)(v1004) + 12) != (unsigned char)0) {
-        v1038 = (__int64)(*(__int64*)((char*)(v1004)));
+    if ((unsigned char)v1004->bRemoved != (unsigned char)0) {
+        v1038 = v1004->pFlash;
         v1029 = (__int64)DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
     }
     if (v1021 != (__int64)0) {
@@ -14970,6 +15003,8 @@ void SimpleList::BSSimpleList_Actor_RemoveAll(DisposeFunc apDeallocateFn, void* 
 
 // @f4 0x140f1b840  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_MuzzleFlash_RemoveAll {
+struct BSSimpleList_MuzzleFlash { MuzzleFlash* m_item; BSSimpleList_MuzzleFlash* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -14984,26 +15019,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_MuzzleFlash_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_MuzzleFlash_RemoveAll(BSSimpleList_MuzzleFlash* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_MuzzleFlash* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_MuzzleFlash_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_MuzzleFlash_RemoveAll(reinterpret_cast<BSSimpleList_MuzzleFlash*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_MuzzleFlash*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_MuzzleFlash_RemoveAll
 
@@ -15177,16 +15212,18 @@ EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAll
 
 // @f4 0x140f1bb60  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_PackageLocationsAwaitingPaths(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_PackageLocationsAwaitingPaths(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x18);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x18);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uint

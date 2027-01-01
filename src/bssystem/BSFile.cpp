@@ -16,6 +16,8 @@
 #include "types/BSFixedStringCS.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/BSCriticalSection.h"
+#include "layout/BSFile.h"
+#include "layout/BSTSmartPointer_PageCache.h"
 
 // @f4 0x141b544c0  bssystem/BSFile.cpp:1944
 namespace ns_BSFile_PageCache_dtor {
@@ -1227,7 +1229,7 @@ extern "C" void* BSFile_GetFileSize(BSFile_GetFileSize_Struct* self)
 }
 
 // @f4 0x141b55a60  bssystem/BSFile.cpp:1627
-uint64_t BSFile_ReadUsingExtraFeatures(uint64_t, uint64_t, uint64_t);
+uint64_t BSFile_ReadUsingExtraFeatures(layout::BSFile*, uint64_t, uint64_t);
 uint64_t NiFile_DoRead(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_2f {
 public:
@@ -1243,21 +1245,21 @@ public:
     virtual bool Open(uint32_t, uint32_t) = 0;
 };
 
-uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
+uint64_t BSFile_DoRead(layout::BSFile* self, uint64_t apBuffer, uint64_t auiBytes)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value151 = self->m_kSystemFile.uiFlags;
     if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
         const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_2f*>(self)->Open(0, 0);
     }
-    const uint8_t value501 = *reinterpret_cast<const uint8_t*>(self + 0x1a9);
-    if ((value501 != 0) || ((*reinterpret_cast<const uint64_t*>(self + 0x198)) != 0)) {
+    const uint8_t value501 = self->bReadThroughStreamer;
+    if ((value501 != 0) || ((self->spPageCache.pPtr) != 0)) {
         const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(self, apBuffer, auiBytes);
-        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult941);
+        self->uiTrueFilePos = (self->uiTrueFilePos + callResult941);
         return callResult941;
     } else {
-        const uint64_t callResult781 = NiFile_DoRead(self, apBuffer, auiBytes);
-        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult781);
+        const uint64_t callResult781 = NiFile_DoRead(reinterpret_cast<uint64_t>(self), apBuffer, auiBytes);
+        self->uiTrueFilePos = (self->uiTrueFilePos + callResult781);
         return callResult781;
     }
 }

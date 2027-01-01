@@ -50,16 +50,25 @@
 #include "types/TESBoundObject.h"
 #include "enums/ActorValue_AVType.h"
 #include "types/hknpCharacterState.h"
+#include "types/BGSInventoryItem.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/TESObjectARMO_InstanceData.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorUtils_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ActorUtils_lambda_3917b636_operator_call
@@ -178,7 +187,7 @@ extern uint64_t KeywordPlayerCanStimpak_pForm;
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 uint64_t ActorUtils_IsRobot(uint64_t);
 
-uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
+uint8_t ActorUtils_PlayerCanStimpak(layout::TESObjectREFR* arActor)
 
 {
   uint64_t instanceData;
@@ -187,8 +196,8 @@ uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
 
   value2 = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
-    instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(arActor + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
@@ -205,7 +214,7 @@ namespace ns_ActorUtils_IsRobot {
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 
-uint8_t ActorUtils_IsRobot(int64_t arActor)
+uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 
 {
   int64_t value1;
@@ -215,8 +224,8 @@ uint8_t ActorUtils_IsRobot(int64_t arActor)
   value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
-    instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(arActor + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       return 1;
     }
@@ -2320,10 +2329,10 @@ int ActorUtils_lambda_1d0727b0_operator_call(Source* source, Context* context)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, void** appObject)
+bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -2332,10 +2341,10 @@ namespace ns_ActorUtils_lambda_e7c4731d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorUtils_lambda_e7c4731d_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorUtils_lambda_e7c4731d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorUtils_lambda_e7c4731d_operator_call
@@ -2593,6 +2602,8 @@ uint32_t ActorUtils_lambda_cc3b6c6f_operator_call(Functor* self, Form** arEquipp
 
 // @f4 0x140ca7f30  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_ActorValueInfo {
+struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 extern "C" void* BSTObjectArena_Reserve_ActorValueInfo(void* self);
 
 struct Node {
@@ -2600,14 +2611,14 @@ struct Node {
     float unk08;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(void* self, void* aP0, float aP1)
+extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(BSTObjectArena* self, void* aP0, float aP1)
 {
     Node* node = static_cast<Node*>(BSTObjectArena_Reserve_ActorValueInfo(self));
     if (node != nullptr) {
         node->unk08 = aP1;
         node->unk00 = aP0;
     }
-    return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38) - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_ActorValueInfo
 
@@ -2881,6 +2892,8 @@ BSContainer::ForEachResult BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::ForEach
 
 // @f4 0x140ca8230  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_ActorValueInfo {
+struct lambda_27bc849b { Actor* arActor; };   // the members used here
+
 struct Cls {
     uint8_t unk00[8];
     uint8_t* unk08;
@@ -2894,16 +2907,16 @@ struct Item {
     uint32_t unk08;
 };
 
-extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, void* aFunctor)
+extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, lambda_27bc849b* aFunctor)
 {
     uint8_t* rbx = self->unk08;
     uint32_t uinumObj = self->unk38;
     Item* rdi = reinterpret_cast<Item*>(self->unk30);
     uint8_t* rbp = rbx + 0x200;
-    void* r14 = aFunctor;
+    lambda_27bc849b* r14 = aFunctor;
     if (uinumObj != 0) {
         do {
-            void** rcx = *reinterpret_cast<void***>(r14);
+            Actor* rcx = r14->arActor;
             void* rdx = rdi->unk00;
             float xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdi) + 8);
             void* obj = reinterpret_cast<uint8_t*>(rcx) + 0x58;
@@ -3789,7 +3802,7 @@ extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(void* aContext
 
 // Runs the visitor with the argument as its context.
 // src: reasoned name
-void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arActor, void* apInstanceData, unsigned char abEquip)
+void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arActor, layout::TESObjectARMO_InstanceData* apInstanceData, unsigned char abEquip)
 {
     if (apInstanceData == NULL)
         return;
@@ -3797,7 +3810,7 @@ void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arAc
     void* context[2];
     context[0] = arActor;
     context[1] = (void*)&abEquip;
-    BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(context, *(void**)((char*)apInstanceData + 0x38));
+    BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(context, apInstanceData->pActorValuesA);
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData
 
@@ -4105,18 +4118,21 @@ InitObject* BSTScrapHashMap_BGSDamageType_int_ctor(InitObject* self)
 
 // @f4 0x140ca9600  game/misc/ActorUtils.cpp:525
 namespace ns_DamageResistanceCollector_ctor {
-void TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(char*, char*);
+class ActorValueInfo;
+struct DamageResistanceCollector { const ActorValueInfo* pCondition; float fTotalResistance; };   // the members used here
+
+void TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(char*, DamageResistanceCollector*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* DamageResistanceCollector_ctor(char* self, char* arActor, char* arInfo)
+char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arActor, char* arInfo)
 {
-    *reinterpret_cast<char**>(self) = arInfo;
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
-    char* value1 = *reinterpret_cast<char**>((arActor + 0x300));
+    self->pCondition = reinterpret_cast<const ActorValueInfo*>(arInfo);
+    self->fTotalResistance = 0.0f;
+    AIProcess* value1 = arActor->pCurrentProcess;
     if (value1 != 0) {
-        TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(arActor, self);
+        TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(reinterpret_cast<char*>(arActor), self);
     }
-    return self;
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_DamageResistanceCollector_ctor
 
@@ -4262,9 +4278,9 @@ struct Inner {
     uint16_t unk54;
 };
 
-extern "C" int DamageResistanceCollector_operator_call(Cls* self, void** arEquippedItem)
+extern "C" int DamageResistanceCollector_operator_call(Cls* self, BGSInventoryItem* arEquippedItem)
 {
-    Sub* pobj = static_cast<Sub*>(*arEquippedItem);
+    Sub* pobj = reinterpret_cast<Sub*>(arEquippedItem->pObject);
     if (pobj != nullptr && pobj->unk1a == 0x1d) {
         if (TESObjectARMO_Protects(pobj, self->unk00, 0)) {
             Inner* inner = static_cast<Inner*>(BGSInventoryItem_GetInstanceData(arEquippedItem, 0));

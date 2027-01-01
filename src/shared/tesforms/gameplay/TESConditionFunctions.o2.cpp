@@ -39,6 +39,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/EquippedItem.h"
+#include "layout/PlayerCharacter.h"
 
 // @f4 0x1404da680  game/ai/AIProcess.h:1395
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -122,7 +125,7 @@ static inline void Release(ObjectTypeInfo* p)
     }
 }
 
-bool ScriptIsOrExtends(List* apObjType, uint64_t* asParentScript)
+bool ScriptIsOrExtends(List* apObjType, BSFixedString* asParentScript)
 {
     bool found = false;
     ObjectTypeInfo* node = apObjType->head;
@@ -137,7 +140,7 @@ bool ScriptIsOrExtends(List* apObjType, uint64_t* asParentScript)
         }
         else
         {
-            found = node->sName == *asParentScript;
+            found = node->sName == reinterpret_cast<uint64_t>(asParentScript->pData);
             ObjectTypeInfo* next = node->pParentTypeInfo;
             if (next != node)
             {
@@ -666,11 +669,11 @@ struct Self
     Inner* m_p0;
 };
 
-int TESConditionFunctions_lambda_b1f4adc9_operator_call(Self* self, void** arEquippedItem)
+int TESConditionFunctions_lambda_b1f4adc9_operator_call(Self* self, layout::EquippedItem* arEquippedItem)
 {
     Inner* p = self->m_p0;
     void* key = *(void**)p->m_pKey;
-    int r = BGSListForm_GetItemIndex(key, *arEquippedItem);
+    int r = BGSListForm_GetItemIndex(key, arEquippedItem->Item.pObject);
     float v = (r >= 0) ? 1.0f : 0.0f;
     *p->m_pValue = v;
     return !(v > 0.0f);
@@ -2987,14 +2990,16 @@ bool TypeTraits<bool>::ExtractFromVariable(Variable& akVar, IVirtualMachine& vm)
 
 // @f4 0x1404ddf60  game/ai/AIProcess.h:1379
 namespace ns_AIProcess_GetEquippedItems_uchar {
+struct BSScrapArray_EquippedItem { char pad00[0x18]; unsigned int iSize; };   // the members used here
+
 uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint64_t);
 
-uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, uint64_t arEquippedItemArray)
+uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BSScrapArray_EquippedItem* arEquippedItemArray)
 {
     uint64_t outputValue1;
-    outputValue1 = arEquippedItemArray;
+    outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEquippedItemArray + 0x18);
+    const uint32_t value3 = arEquippedItemArray->iSize;
     return value3;
 }
 }   // namespace ns_AIProcess_GetEquippedItems_uchar
@@ -4979,14 +4984,14 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* apPtr)
 }
 
 // @f4 0x1404debf0  game/ai/PlayerCharacter.h:950
-void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t self)
+void PlayerCharacter_ResetLastPlayingTimeUpdate(layout::PlayerCharacter* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xe02);
     if ((value1 & 0x20) != 0) {
         return;
     }
     const uint64_t callResult1 = GetTickCount64();
-    *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult1;
+    self->iLastPlayingTimeUpdate = callResult1;
     return;
 }
 

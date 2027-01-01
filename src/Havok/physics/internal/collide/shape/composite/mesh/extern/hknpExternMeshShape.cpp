@@ -19659,18 +19659,22 @@ hkArrayBase<unsigned int>& hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllo
 }   // namespace ns_hkArrayBase_unsigned_int_copyFromArray
 
 // @f4 0x14168f2b0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:146
+namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint {
+struct DynamicStorage { char pad00[0x10]; unsigned int m_firstFree; };   // the members used here
+
 extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(void);
 
-void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(int64_t self,int64_t other)
+void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(DynamicStorage* self,DynamicStorage* other)
 {
   uint32_t value1;
 
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  value1 = *(uint32_t *)(self + 0x10);
-  *(uint32_t *)(self + 0x10) = *(uint32_t *)(other + 0x10);
-  *(uint32_t *)(other + 0x10) = value1;
+  value1 = self->m_firstFree;
+  self->m_firstFree = other->m_firstFree;
+  other->m_firstFree = value1;
   return;
 }
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
 
 // @f4 0x14168f2e0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_expandBy {

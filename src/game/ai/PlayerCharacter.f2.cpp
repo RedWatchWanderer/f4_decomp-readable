@@ -42,6 +42,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSEntryPoint.h"
 #include "ActorValueOwner.h"
+#include "layout/PlayerCharacter.h"
 
 // @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
@@ -430,12 +431,12 @@ namespace ns_PlayerCharacter_ModStealWarning {
 class PlayerCharacter;
 extern float fWarningTimer_uValue_str;
 
-void PlayerCharacter_ModStealWarning(void *object) {
-  char *bytes = static_cast<char *>(object);
+void PlayerCharacter_ModStealWarning(layout::PlayerCharacter* object) {
+  layout::PlayerCharacter* bytes = object;
   float limit = -1.0f;
-  ++*reinterpret_cast<uint32_t *>(bytes + 0xa08);
-  if (limit == *reinterpret_cast<const float *>(bytes + 0xa0c)) {
-    *reinterpret_cast<float *>(bytes + 0xa0c) = fWarningTimer_uValue_str;
+  ++bytes->iNumberofStealWarnings;
+  if (limit == bytes->fStealWarningTimer) {
+    bytes->fStealWarningTimer = fWarningTimer_uValue_str;
   }
 }
 }   // namespace ns_PlayerCharacter_ModStealWarning
@@ -443,16 +444,16 @@ void PlayerCharacter_ModStealWarning(void *object) {
 // @f4 0x140eb1d00  game/ai/PlayerCharacter.cpp:10898
 extern float fWarningTimer_uValue_str;
 
-float PlayerCharacter_ModPickPocketWarning(uint64_t self)
+float PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
 {
     const float value1 = -1.0f;
-    *reinterpret_cast<uint32_t*>(self + 0xa10) = (*reinterpret_cast<const uint32_t*>(self + 0xa10) + 1);
-    const float value141 = *reinterpret_cast<const float*>(self + 0xa14);
+    self->iNumberofPickpocketWarnings = (self->iNumberofPickpocketWarnings + 1);
+    const float value141 = self->fPickPocketWarningTimer;
     if (value1 != value141) {
         return value1;
     } else {
         const float value231 = fWarningTimer_uValue_str;
-        *reinterpret_cast<float*>(self + 0xa14) = value231;
+        self->fPickPocketWarningTimer = value231;
         return value231;
     }
 }

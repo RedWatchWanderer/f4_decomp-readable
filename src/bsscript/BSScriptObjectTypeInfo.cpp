@@ -31,6 +31,11 @@
 #include "enums/BSContainer.h"
 #include "types/BSScript_IFunction.h"
 #include "types/BSScript_ObjectTypeInfo.h"
+#include "layout/BSScrapArray_BSFixedString.h"
+#include "layout/BSScript_ObjectTypeInfo.h"
+#include "layout/BSScript_PropertyTypeInfo.h"
+#include "layout/BSTScatterTableEntry_BSFixedString_PropertyTypeInfo.h"
+#include "layout/BSTSmartPointer_ObjectTypeInfo.h"
 
 // @f4 0x1426f3140  bsscript/BSScriptObjectTypeInfo.cpp:159
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -309,13 +314,13 @@ namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse {
 __int64 BSFixedString_QString(__int64);
 __int64 BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(__int64, __int64, int, __int64);
 
-bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 self, __int64 asName, bool abCheckValid)
+bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo* self, __int64 asName, bool abCheckValid)
 {
     unsigned int v1004;
     ;
     ;
     unsigned int v1007;
-    __int64 v1008;
+    layout::BSScript_ObjectTypeInfo* v1008;
     __int64 v1009;
     __int64 string;
     unsigned int v1023;
@@ -327,9 +332,9 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 self, __int64 asName, bo
     __int64 v1029;
     unsigned int v1030;
     __int64 v1031;
-    __int64 v1032;
+    layout::BSScript_ObjectTypeInfo* v1032;
     __int64 variableInfo;
-    __int64 v1046;
+    layout::BSScript_ObjectTypeInfo* v1046;
     ;
     __int64 v1048;
     unsigned char v1053;
@@ -340,7 +345,7 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 self, __int64 asName, bo
     ;
     ;
     v1007 = (unsigned int)(v1004 & (unsigned int)3);
-    v1008 = (__int64)((__int64)(self));
+    v1008 = self;
     if (v1007 != (unsigned int)3) {
         if ((unsigned char)(abCheckValid) != (unsigned char)0) goto LocalL;
         if (v1007 != (unsigned int)2) goto LocalL;
@@ -350,22 +355,22 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 self, __int64 asName, bo
     v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
     v1024 = (unsigned int)(v1023);
     v1025 = (__int64)(string);
-    v1026 = (__int64)(*(__int64*)((char*)(v1008) + 80));
+    v1026 = (__int64)(v1008->pData);
     v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
     v1028 = (unsigned int)(v1023 >> (unsigned char)8);
     v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
     v1030 = (unsigned int)(v1028 & (unsigned int)1023);
     t5 = (__int64)(v1029 << (int)3);
     v1031 = (__int64)(v1026 + t5);
-    v1032 = (__int64)(v1008);
+    v1032 = v1008;
     variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
     if (variableInfo != (__int64)0) goto LCopy;
     LocalL:;
-    v1046 = (__int64)(*(__int64*)((char*)(v1008) + 24));
+    v1046 = v1008->pParentTypeInfo.pPtr;
     if (v1046 != (__int64)0) {
         ;
         v1048 = (__int64)((asName));
-        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse((__int64)(v1046), (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
+        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
     v1062 = (unsigned char)((unsigned char)0);
@@ -3377,14 +3382,14 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo(Table* table, TableEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, uint32_t* aValue)
 {
     TableEntry* found = 0;
     if (apTable) {
         TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
         if (node && node->next) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -3968,16 +3973,18 @@ uint64_t BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo_2(uint
 
 // @f4 0x1426fa190
 namespace ns_BSScript_MemberArrayBuilderFunctor_dtor {
+struct MemberArrayBuilderFunctor { layout::BSScrapArray_BSFixedString MemberVariableArray; };   // the members used here
+
 extern void BSFixedString_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSScript_MemberArrayBuilderFunctor_dtor(void* self)
+void BSScript_MemberArrayBuilderFunctor_dtor(MemberArrayBuilderFunctor* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    MemberArrayBuilderFunctor* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->MemberVariableArray.pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->MemberVariableArray.iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -3987,9 +3994,9 @@ void BSScript_MemberArrayBuilderFunctor_dtor(void* self)
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->MemberVariableArray.iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
 }   // namespace ns_BSScript_MemberArrayBuilderFunctor_dtor
 
@@ -4689,15 +4696,17 @@ void* target(Obj* self, void* aspName) {
 
 // @f4 0x1426fb6e0  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_PropertyTypeInfo {
+struct ConstIterator { layout::BSTScatterTableEntry_BSFixedString_PropertyTypeInfo* pCurr; };   // the members used here
+
 extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSScript_PropertyTypeInfo_operator_assign(void* self, void* ptr);
 
-extern "C" void BSTHashMapBase_GetAt_PropertyTypeInfo(void* self, void** aWhere, void* aKey, void* aValue)
+extern "C" void BSTHashMapBase_GetAt_PropertyTypeInfo(void* self, ConstIterator* aWhere, void* aKey, void* aValue)
 {
-    void* ptr = *aWhere;
+    void* ptr = aWhere->pCurr;
     if (ptr != nullptr) {
         BSFixedString_operator_assign(aKey, ptr);
-        BSScript_PropertyTypeInfo_operator_assign(aValue, reinterpret_cast<uint8_t*>(*aWhere) + 8);
+        BSScript_PropertyTypeInfo_operator_assign(aValue, &aWhere->pCurr->Value);
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_PropertyTypeInfo
@@ -4840,10 +4849,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -4852,7 +4861,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction(HashTable *table, c
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -4873,15 +4882,17 @@ bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction(HashTable *table, c
 
 // @f4 0x1426fb960  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_PropertyTypeInfo {
+struct ConstIterator { layout::BSTScatterTableEntry_BSFixedString_PropertyTypeInfo* pCurr; };   // the members used here
+
 extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSScript_PropertyTypeInfo_operator_assign(void* self, void* ptr);
 
-extern "C" void BSTScatterTableBase_GetAtImpl_PropertyTypeInfo(void* self, void** aWhere, void* aKey, void* aValue)
+extern "C" void BSTScatterTableBase_GetAtImpl_PropertyTypeInfo(void* self, ConstIterator* aWhere, void* aKey, void* aValue)
 {
-    void* ptr = *aWhere;
+    void* ptr = aWhere->pCurr;
     if (ptr != nullptr) {
         BSFixedString_operator_assign(aKey, ptr);
-        BSScript_PropertyTypeInfo_operator_assign(aValue, reinterpret_cast<uint8_t*>(*aWhere) + 8);
+        BSScript_PropertyTypeInfo_operator_assign(aValue, &aWhere->pCurr->Value);
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PropertyTypeInfo
@@ -4924,12 +4935,14 @@ void BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer(void* context, IFunctio
 
 // @f4 0x1426fba30  bsscript/BSScriptObjectTypeInfo.h:409
 namespace ns_BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo {
+struct UserFlagInfo { unsigned __int64 uiData; };   // the members used here
+
 uint64_t BSFixedString_QString(uint64_t);
 
-uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, uint64_t arItem)
+uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, UserFlagInfo* arItem)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arItem);
+    const uint64_t value1 = arItem->uiData;
     outputValue1 = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
@@ -4976,12 +4989,14 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::BSTScatterTableKernel_GetN
 
 // @f4 0x1426fbfe0  bsscript/BSScriptObjectTypeInfo.h:269
 namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_QName {
+struct UserFlagInfo { unsigned __int64 uiData; };   // the members used here
+
 uint64_t BSFixedString_QString(uint64_t);
 
-uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(uint64_t self)
+uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(UserFlagInfo* self)
 {
     uint64_t uimasked;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = self->uiData;
     uimasked = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;

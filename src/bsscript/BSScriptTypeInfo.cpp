@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "layout/BSTSmartPointer_StructTypeInfo.h"
 
 // @f4 0x1426fcb40  bsscript/BSScriptTypeInfo.cpp:22
 namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo {
@@ -88,10 +89,10 @@ uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjType
 // @f4 0x1426fcbc0  bsscript/BSScriptTypeInfo.cpp:48
 // Sets a tag/handle: bit 0 of an existing non-zero handle is set when asked,
 // otherwise a small default code is stored. Returns the destination.
-uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* arStructTypeInfo, bool abIsArray)
+uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, layout::BSTSmartPointer_StructTypeInfo* arStructTypeInfo, bool abIsArray)
 {
-    if (*arStructTypeInfo) {
-        uint64_t value = *arStructTypeInfo;
+    if (arStructTypeInfo->pPtr) {
+        uint64_t value = reinterpret_cast<uint64_t>(arStructTypeInfo->pPtr);
         if (abIsArray) {
             value |= 1;
         }

@@ -30,6 +30,9 @@
 #include "types/DynamicIdleDataSingletonHelper.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_BSFixedString_BSScrapArrayAllocator.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -59,16 +62,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DynamicIdleDataSingleton_lambda_3763db3e_operator_call(void **item);
+    bool DynamicIdleDataSingleton_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::DynamicIdleDataSingleton_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::DynamicIdleDataSingleton_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -1221,12 +1224,14 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_DynamicIdle
 
 // @f4 0x140038a70  bscore/bsstring.h:957
 namespace ns_BSStaticStringT_260_ctor_char {
+struct BSStaticStringT { char pad00[0x108]; char* pString; };   // the members used here
+
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStaticStringT_260_ctor_char(void* self, void* apString)
+void* BSStaticStringT_260_ctor_char(BSStaticStringT* self, void* apString)
 {
     void* a2 = apString;
-    *(uint64_t*)((char*)self + 0x108) = 0;
+    self->pString = nullptr;
     *(uint32_t*)((char*)self + 0x110) = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
     return self;
@@ -1235,12 +1240,14 @@ void* BSStaticStringT_260_ctor_char(void* self, void* apString)
 
 // @f4 0x140038ac0  bscore/bsstring.h:649
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton {
+struct BSStringT_char { char pad00[0x108]; char* pString; };   // the members used here
+
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(void* self, void* apString)
+void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(BSStringT_char* self, void* apString)
 {
     void* a2 = apString;
-    *(uint64_t*)((char*)self + 0x108) = 0;
+    self->pString = nullptr;
     *(uint32_t*)((char*)self + 0x110) = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
     return self;
@@ -1924,13 +1931,13 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(void* self, const void* amValue) {
+uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(layout::BSTArray_BSFixedString_BSScrapArrayAllocator* self, const void* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10), 8);
+    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(self) + 0x18, &functor, self->uiAllocSize, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    char* elem = *reinterpret_cast<char**>(static_cast<char*>(self) + 8) + static_cast<uint64_t>(idx) * 8;
+    char* elem = reinterpret_cast<char*>(self->pBuffer) + static_cast<uint64_t>(idx) * 8;
     if (elem) {
         BSFixedString_ctor_3(elem, amValue);
     }
@@ -2964,21 +2971,23 @@ void RemoveArrayItems(ArrayOwner* self, uint32_t aiIndex, uint32_t aiHowMany)
 
 // @f4 0x14003ae60  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt {
+struct BSTArrayIterator_BSFixedString { const BSFixedString* pCurrent; };   // the members used here
+
 struct ArrayOwner;
 void RemoveArrayItems(ArrayOwner *, unsigned int, unsigned int);
 uint8_t * BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt(uint8_t *self, uint8_t *a1,int64_t *a3);
 
-uint8_t * BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt(uint8_t *self, uint8_t *a1,int64_t *aWhere)
+uint8_t * BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt(layout::BSTArray_BSFixedString_BSScrapArrayAllocator* self, uint8_t *a1,BSTArrayIterator_BSFixedString* aWhere)
 {
     struct { uint64_t v; } w_v1;
 
-    w_v1.v = (*aWhere - *(int64_t *)(self + 8)) >> 3;
+    w_v1.v = (reinterpret_cast<int64_t>(aWhere->pCurrent) - reinterpret_cast<int64_t>(self->pBuffer)) >> 3;
     RemoveArrayItems((ArrayOwner *)(self), (uint32_t)w_v1.v, 1);
-    if (*(int *)(self + 0x18) == 0) {
+    if (self->iSize == 0) {
         *(int64_t *)a1 = 0;
         return a1;
     }
-    *(uint64_t *)a1 = *(int64_t *)(self + 8) + (w_v1.v & 0xffffffff) * 8;
+    *(uint64_t *)a1 = reinterpret_cast<int64_t>(self->pBuffer) + (w_v1.v & 0xffffffff) * 8;
     return a1;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt

@@ -25,6 +25,8 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/TESWaterForm.h"
 #include "types/TBO_InstanceData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140d09300  game/savegame/buffers/BGSSaveFormBuffer.cpp:19
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -196,10 +198,10 @@ namespace ns_BGSSaveFormBuffer_lambda_27f9a86c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveFormBuffer_lambda_27f9a86c_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveFormBuffer_lambda_27f9a86c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_27f9a86c_operator_call
@@ -209,10 +211,10 @@ namespace ns_BGSSaveFormBuffer_lambda_b4e33fd6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveFormBuffer_lambda_b4e33fd6_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveFormBuffer_lambda_b4e33fd6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_b4e33fd6_operator_call

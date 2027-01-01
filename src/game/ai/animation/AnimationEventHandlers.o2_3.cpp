@@ -10,6 +10,8 @@
 #include "shared/ScatterEntry.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/GUN_STATE.h"
+#include "types/TESBoundObject.h"
+#include "layout/PipboyManager.h"
 
 // @f4 0x140f8ad30  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
@@ -4418,7 +4420,7 @@ extern "C" void* TESObjectWEAP_GetFastEquipSound(const TESObjectWEAP* self, Inst
 // @f4 0x140f8bdf0  game/interface/PipboyManager.h:97
 // PipboyManager_GetItemAnimOnClose: qword field getter at far offset 0x1b0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long PipboyManager_GetItemAnimOnClose(void* self) { return *(long long*)((char*)self + 0x1b0); }
+TESBoundObject* PipboyManager_GetItemAnimOnClose(layout::PipboyManager* self) { return self->pItemAnimOnClose; }
 
 // @f4 0x140f8be00  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor,BSFixedString>>*>: one slot of the hash table.

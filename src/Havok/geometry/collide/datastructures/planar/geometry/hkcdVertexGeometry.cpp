@@ -21,6 +21,7 @@
 #include "shared/hkFixedArray.h"
 #include "types/hkcdPlanarEntity.h"
 #include "types/hkcdPlanarEntityDebugger.h"
+#include "layout/hkHandle_unsigned_int_EdgeIdDiscriminant.h"
 
 // @f4 0x141fdd950  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:36
 namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor {
@@ -3798,58 +3799,73 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }   // namespace ns_hkArray_setSize_hkcdVertexGeometryImpl
 
 // @f4 0x141fe96b0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap {
+struct Edge;
+struct hkArray_Edge { Edge* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(hkArray_Edge* self,hkArray_Edge* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  Edge* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe96e0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap {
+struct Line;
+struct hkArray_Line { Line* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(hkArray_Line* self,hkArray_Line* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  Line* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9710  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap {
+struct Vertex;
+struct hkArray_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(hkArray_Vertex* self,hkArray_Vertex* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  Vertex* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9740  Havok/common/base/types/hkBaseTypes.h:868
 struct Obj
@@ -3874,9 +3890,9 @@ int hkHandle_value_VPolygonCollectionBase(int* self)
 // @f4 0x141fe9760  Havok/common/base/types/hkhandle.h:67
 // hkHandle_value_EdgeIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
-int hkHandle_value_EdgeIdDiscriminant(int* self)
+int hkHandle_value_EdgeIdDiscriminant(layout::hkHandle_unsigned_int_EdgeIdDiscriminant* self)
 {
-    return *self;
+    return self->m_value;
 }
 
 // @f4 0x141fe9770  Havok/common/base/types/hkhandle.h:67
@@ -3898,9 +3914,9 @@ int hkHandle_valueUnchecked_VPolygonCollectionBase(int* self)
 // @f4 0x141fe9790  Havok/common/base/types/hkhandle.h:69
 // hkHandle_valueUnchecked_EdgeIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
-int hkHandle_valueUnchecked_EdgeIdDiscriminant(int* self)
+int hkHandle_valueUnchecked_EdgeIdDiscriminant(layout::hkHandle_unsigned_int_EdgeIdDiscriminant* self)
 {
-    return *self;
+    return self->m_value;
 }
 
 // @f4 0x141fe97a0  Havok/common/base/types/hkhandle.h:69

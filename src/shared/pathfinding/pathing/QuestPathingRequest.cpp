@@ -22,6 +22,8 @@
 #include "shared/ScatterEntry.h"
 #include "types/TeleportPath.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase.h"
 
 // @f4 0x140288920  shared/pathfinding/pathing/QuestPathingRequest.cpp:33
 namespace ns_QuestPathingRequest_ctor {
@@ -417,12 +419,12 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_64(Owner* self, void (*aFunc
 // @f4 0x140288f00  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_IPathBuilderFactoryBase(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IPathBuilderFactoryBase(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -432,15 +434,15 @@ void BSTScatterTableBase_KillTable_IPathBuilderFactoryBase(void* self, VisitFn f
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 4);
-    *reinterpret_cast<uint32_t*>(base + 8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x140288f90  bscore/BSTScatterTable.h:438
@@ -650,16 +652,16 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBST
 namespace ns_BSTScatterTableBase_SetAtImpl_QuestPathingRequest {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* map);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
     BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(reinterpret_cast<char*>(map), map->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(map);
     }
@@ -794,12 +796,12 @@ namespace ns_BSTScatterTableBase_dtor_BSPathingRequest_64 {
 void BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_64(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_BSPathingRequest_64(char* map)
+void BSTScatterTableBase_dtor_BSPathingRequest_64(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -810,16 +812,16 @@ void BSTScatterTableBase_dtor_BSPathingRequest_64(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSPathingRequest_64
@@ -829,12 +831,12 @@ namespace ns_BSTScatterTableBase_dtor_IPathBuilderFactoryBase {
 void BSTScatterTableKernel_NoOpFunctor_IPathBuilderFactoryBase(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(char* map)
+void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -845,16 +847,16 @@ void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_IPathBuilderFactoryBase
@@ -1825,17 +1827,17 @@ namespace ns_BSTScatterTableBase_Rehash_IPathBuilderFactoryBase {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_QuestPathingRequest_4(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* self)
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x40;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x618) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -1852,7 +1854,7 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_QuestPathingRequest_4(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_QuestPathingRequest_4(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
@@ -1966,17 +1968,17 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_4(ScatterTable* table, Scat
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_BSPathingRequest_64(char* a_map);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(char* a_map, const uint32_t* aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
 	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, aKey, aValue, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(reinterpret_cast<char*>(a_map), a_map->pTable, hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingRequest_64(a_map);
 	}
 }
@@ -1986,17 +1988,17 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestP
 namespace ns_BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* a_map);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(char* a_map, const uint32_t* aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
 	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, aKey, aValue, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(reinterpret_cast<char*>(a_map), a_map->pTable, hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(a_map);
 	}
 }

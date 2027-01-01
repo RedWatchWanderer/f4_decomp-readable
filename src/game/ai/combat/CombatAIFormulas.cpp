@@ -12,6 +12,11 @@
 #include "shared/ActorHandle.h"
 #include "types/CombatTargetMap.h"
 #include "enums/BSContainer.h"
+#include "types/CombatStyleGeneralData.h"
+#include "types/TESCombatStyle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14123b650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_lambda_3917b636_operator_call {
@@ -24,9 +29,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatAIFormulas_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatAIFormulas_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -76,40 +81,40 @@ float CombatAIFormulas_CalcOffensiveMult(Actor* apActor) {
 // @f4 0x14123b710  game/ai/combat/CombatAIFormulas.cpp:39
 namespace ns_CombatAIFormulas_CalcDefensiveMult {
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 float CombatAIFormulas_CalcDefensiveMult(Actor* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = *reinterpret_cast<float*>((combatStyle + 0x24));
+    TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = combatStyle->GeneralData.fDefensiveMult;
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMult
 
 // @f4 0x14123b730  game/ai/combat/CombatAIFormulas.cpp:51
-extern "C" void* Actor_GetCombatStyle(void* self);
+extern "C" TESCombatStyle* Actor_GetCombatStyle(void* self);
 
 extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
 {
-    void* a = Actor_GetCombatStyle(self);
-    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x20);
-    void* b = Actor_GetCombatStyle(self);
-    value -= *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x24);
+    TESCombatStyle* a = Actor_GetCombatStyle(self);
+    float value = a->GeneralData.fOffensiveMult;
+    TESCombatStyle* b = Actor_GetCombatStyle(self);
+    value -= b->GeneralData.fDefensiveMult;
     return value;
 }
 
 // @f4 0x14123b770  game/ai/combat/CombatAIFormulas.cpp:59
 namespace ns_CombatAIFormulas_CalcDefensiveMultOffset {
 class Actor;
-extern "C" void* Actor_GetCombatStyle(void* self);
+extern "C" TESCombatStyle* Actor_GetCombatStyle(void* self);
 
 extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(Actor* apActor)
 {
-    void* a = Actor_GetCombatStyle(apActor);
-    float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);
-    void* b = Actor_GetCombatStyle(apActor);
-    float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x20);
+    TESCombatStyle* a = Actor_GetCombatStyle(apActor);
+    float hi = a->GeneralData.fDefensiveMult;
+    TESCombatStyle* b = Actor_GetCombatStyle(apActor);
+    float lo = b->GeneralData.fOffensiveMult;
     return hi - lo;
 }
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMultOffset
@@ -117,14 +122,14 @@ extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(Actor* apActor)
 // @f4 0x14123b7b0  game/ai/combat/CombatAIFormulas.cpp:67
 namespace ns_CombatAIFormulas_CalcModifiedOffensiveMult {
 class Actor;
-extern "C" void* Actor_GetCombatStyle(void* self);
+extern "C" TESCombatStyle* Actor_GetCombatStyle(void* self);
 extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
 extern "C" float fCombatGroupOffensiveMultMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(Actor* apActor)
 {
-    void* obj = Actor_GetCombatStyle(apActor);
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x20);
+    TESCombatStyle* obj = Actor_GetCombatStyle(apActor);
+    float xmm6 = obj->GeneralData.fOffensiveMult;
     float fgroupOffensiveMult = CombatAIFormulas_CalcGroupOffensiveMult(apActor);
     float xmm1 = fCombatGroupOffensiveMultMin_uValue_str;
     if (!(fgroupOffensiveMult > xmm1)) {
@@ -170,16 +175,16 @@ float CombatAIFormulas_CalcModifiedOffensiveMultOffset(Actor* apActor)
 // @f4 0x14123b870  game/ai/combat/CombatAIFormulas.cpp:88
 namespace ns_CombatAIFormulas_CalcModifiedDefensiveMultOffset {
 class Actor;
-extern "C" void* Actor_GetCombatStyle(void* self);
+extern "C" TESCombatStyle* Actor_GetCombatStyle(void* self);
 extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
 extern "C" float fCombatGroupOffensiveMultMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset(Actor* apActor)
 {
-    void* a = Actor_GetCombatStyle(apActor);
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);
-    void* b = Actor_GetCombatStyle(apActor);
-    float xmm7 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x20);
+    TESCombatStyle* a = Actor_GetCombatStyle(apActor);
+    float xmm6 = a->GeneralData.fDefensiveMult;
+    TESCombatStyle* b = Actor_GetCombatStyle(apActor);
+    float xmm7 = b->GeneralData.fOffensiveMult;
     float xmm0 = CombatAIFormulas_CalcGroupOffensiveMult(apActor);
     float xmm1 = fCombatGroupOffensiveMultMin_uValue_str;
     if (!(xmm0 > xmm1)) {
@@ -409,10 +414,10 @@ namespace ns_CombatAIFormulas_lambda_e0b06ff4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_lambda_e0b06ff4_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_lambda_e0b06ff4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_lambda_e0b06ff4_operator_call
@@ -422,10 +427,10 @@ namespace ns_CombatAIFormulas_lambda_f7b691ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_lambda_f7b691ae_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_lambda_f7b691ae_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_lambda_f7b691ae_operator_call

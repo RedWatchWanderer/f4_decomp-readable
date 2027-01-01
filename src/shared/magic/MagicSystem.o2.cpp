@@ -17,6 +17,8 @@
 #include "enums/MagicSystem_FlareType.h"
 #include "enums/MagicSystem_ProjectileType.h"
 #include "enums/MagicSystem_School.h"
+#include "layout/BGSEquipSlot.h"
+#include "layout/BSTArray_BGSEquipSlot.h"
 
 // @f4 0x14007b8a0  shared/magic/MagicSystem.cpp:239
 namespace ns_MagicSystem_SetShowMagicStats {
@@ -822,9 +824,9 @@ void* FixedStrings_QLeftMagicNode()
 
 // @f4 0x14007c6f0  shared/tesforms/character/BGSEquipSlot.h:98
 // Returns the 32-bit field at offset 0x30 of the object.
-int BGSEquipSlot_QParentCount(int* object)
+int BGSEquipSlot_QParentCount(layout::BGSEquipSlot* object)
 {
-    return object[12];
+    return object->ParentSlotA.iSize;
 }
 
 // @f4 0x14007c700  shared/tesforms/character/BGSEquipSlot.h:51

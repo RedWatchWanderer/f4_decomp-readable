@@ -94,6 +94,17 @@
 #include "types/NiAlphaProperty.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BSGeometrySegmentData.h"
+#include "layout/BSDismember_DismemberCSData.h"
+#include "layout/BSDismember_DismemberOutput.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTBTreePolicy_BSFixedString_unsigned_int.h"
+#include "layout/BSTObjectArena_LIMB_ENUM.h"
+#include "layout/NiPointer_BSGeometrySegmentData.h"
+#include "layout/NiPointer_BSSubIndexTriShape.h"
+#include "layout/hknpBody.h"
+#include "layout/hknpCollisionFlags.h"
 
 // @f4 0x1402acc00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -750,7 +761,7 @@ struct Out;
 class BGSDismembermentManager
 {
 public:
-    void BGSDismembermentManager_GatherQueuedBodyPartsForDismemberment(const uint32_t* id, Out* out);
+    void BGSDismembermentManager_GatherQueuedBodyPartsForDismemberment(const layout::BSPointerHandle_Actor* id, Out* out);
 
     char pad0000[0x80];
     char lockArea[0x7a00];      // 0x80
@@ -766,13 +777,13 @@ public:
 void BGSDismembermentManager_DismemberStateRing_LockForIteration(char* lockOwner);
 uint32_t* BSTObjectArena_Reserve_BGSBodyPartDefs(Out* out);
 
-void BGSDismembermentManager::BGSDismembermentManager_GatherQueuedBodyPartsForDismemberment(const uint32_t* ahActor, Out* arQueuedBodyParts)
+void BGSDismembermentManager::BGSDismembermentManager_GatherQueuedBodyPartsForDismemberment(const layout::BSPointerHandle_Actor* ahActor, Out* arQueuedBodyParts)
 {
     BGSDismembermentManager_DismemberStateRing_LockForIteration(lockArea);
     for (uint64_t i = StateRing_PostProcessCursor; i != writeIndex; ++i)
     {
         DismemberState* e = ring[(uint8_t)i];
-        if (e->id == *ahActor)
+        if (e->id == ahActor->iBits)
         {
             uint32_t* dst = BSTObjectArena_Reserve_BGSBodyPartDefs(arQueuedBodyParts);
             if (dst)
@@ -3547,9 +3558,9 @@ struct Object
     }
 };
 
-int BSDismember_lambda_2c9595df_operator_call(void* unused, uint32_t* ahActor, Object* apFinalizeData)
+int BSDismember_lambda_2c9595df_operator_call(void* unused, layout::BSPointerHandle_TESObjectREFR* ahActor, Object* apFinalizeData)
 {
-    uint32_t copy = *ahActor;
+    uint32_t copy = ahActor->iBits;
     FinalizeDismembermentForActor(&copy, apFinalizeData);
     if (apFinalizeData)
     {
@@ -3562,17 +3573,19 @@ int BSDismember_lambda_2c9595df_operator_call(void* unused, uint32_t* ahActor, O
 
 // @f4 0x1402b31a0  shared/tempeffects/BSDismember.cpp:1210
 namespace ns_BSDismember_lambda_c90618e4_operator_call {
-uint64_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, uint64_t);
+struct lambda_c90618e4 { unsigned int* fencePending; };   // the members used here
+
+uint64_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, layout::BSGraphics_StructuredBuffer*);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-bool BSDismember_lambda_c90618e4_operator_call(uint64_t self, uint64_t apDismemberComputeData)
+bool BSDismember_lambda_c90618e4_operator_call(lambda_c90618e4* self, layout::BSDismember_DismemberCSData* apDismemberComputeData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apDismemberComputeData + 0x100);
+    layout::BSGraphics_StructuredBuffer* value1 = apDismemberComputeData->pOutputStructuredBuffer;
     const uint64_t callResult1 = BSGraphics_Renderer_IsBufferWritePending(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->fencePending);
     *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(static_cast<uint8_t>(callResult1));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(self->fencePending);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5);
     return value6 == 0;
 }
@@ -4202,6 +4215,18 @@ done:
 
 // @f4 0x1402b3900  shared/tempeffects/BSDismember.cpp:1580
 namespace ns_BSDismember_lambda_0f436a40_operator_call {
+struct Node;
+struct BSTBTree   // the members used here
+{
+    char pad00[0x8];
+    unsigned int uiActiveEntry;   // 0x08
+    unsigned int uiAllocatedSize;   // 0x0c
+    Node* pRoot;   // 0x10
+    Node* pAvailNodes;   // 0x18
+};
+struct BSTScrapSet { BSTBTree Map; };   // the members used here
+struct lambda_0f436a40 { BSTScrapSet* cacheColObjSet; };   // the members used here
+
 struct Frame {
     __int64 pad0[3]; // +0x0
     volatile int count; // +0x18
@@ -4218,31 +4243,31 @@ struct vc1 {
 void BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect(__int64, __int64, __int64, __int64, __int64, __int64, __int64, unsigned char);
 __int64 BSTObjectArenaScrapAlloc_Allocate(__int64, int);
 
-int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
+int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollisionObject* apColObj)
 {
     Frame lframe;
     __int64 v_lh3;
-    __int64 v1004;
+    BSTScrapSet* v1004;
     __int64 v1005;
     __int64 v1006;
     __int64 v1007;
     unsigned int v1008;
-    __int64 v1009;
+    BSTScrapSet* v1009;
     __int64 allocate;
-    __int64 v1023;
+    Node* v1023;
     __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
+    Node* v1030;
+    BSTScrapSet* v1031;
     int v_lh1;
     __int64 v1045;
     __int64 v1046;
     unsigned int v1047;
-    __int64 v1048;
+    BSTScrapSet* v1048;
     __int64 allocate2;
     __int64 v1062;
     __int64 v1063;
@@ -4264,28 +4289,28 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
     int t34;
     v_lh3 = (__int64)((__int64)(apColObj));
     if ((__int64)(apColObj) != (__int64)0) {
-        t2 = (__int64)((__int64)&*(int*)((char*)((__int64)(apColObj)) + 8));
+        t2 = (__int64)((__int64)&apColObj->m_uiRefCount);
         t4 = (int)_InterlockedIncrement((long*)(t2));
     }
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1004 = self->cacheColObjSet;
     v1005 = (unsigned int)((unsigned int)0);
-    if ((__int64)*(__int64*)((char*)(v1004) + 16) == v1005) {
-        v1006 = (__int64)(*(__int64*)((char*)(v1004) + 24));
+    if ((__int64)v1004->Map.pRoot == v1005) {
+        v1006 = (__int64)(v1004->Map.pAvailNodes);
         if (v1006 != (__int64)0) {
             v1007 = (__int64)(*(__int64*)((char*)(v1006) + 48));
-            *(__int64*)((char*)(v1004) + 24) = (__int64)(v1007);
+            v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1007));
         } else {
             v1008 = (unsigned int)((int)128);
-            v1009 = (__int64)(v1004);
+            v1009 = v1004;
             allocate = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)((int)(v1008)));
-            *(int*)((char*)(v1004) + 12) += (int)6;
+            v1004->Map.uiAllocatedSize += (int)6;
             v1006 = (__int64)(allocate);
         }
         *(int*)((char*)(v1006) + 104) = (int)((unsigned int)(v1005));
-        *(__int64*)((char*)(v1004) + 16) = (__int64)(v1006);
+        v1004->Map.pRoot = reinterpret_cast<Node*>((__int64)(v1006));
         *(__int64*)((char*)(v1006) + 48) = (__int64)(v1005);
     }
-    v1023 = (__int64)(*(__int64*)((char*)(v1004) + 16));
+    v1023 = v1004->Map.pRoot;
     v1024 = (__int64)((__int64)&v_lh0);
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1024);
     v1025 = (__int64)((__int64)&lframe + (__int64)16);
@@ -4293,23 +4318,23 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
     v1027 = (__int64)((__int64)&v_lh3);
     v1028 = (__int64)((__int64)&v_lh1);
     v1029 = (__int64)((__int64)&v_lh3);
-    v1030 = (__int64)(v1023);
-    v1031 = (__int64)(v1004);
+    v1030 = v1023;
+    v1031 = v1004;
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1005);
     v_lh1 = (int)((unsigned int)(v1005));
     *(int*)((char*)((__int64)&lframe) + 24) = (int)((int)1);
     BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1031), (__int64)(v1030), (__int64)(v1028), (__int64)(v1026), (__int64)(v1029), (__int64)(v1027), (__int64)(v1025), (unsigned char)((unsigned char)(v1005)));
     if (v_lh1 != (int)((unsigned int)(v1005))) {
-        v1045 = (__int64)(*(__int64*)((char*)(v1004) + 24));
+        v1045 = (__int64)(v1004->Map.pAvailNodes);
         if (v1045 != (__int64)0) {
             v1046 = (__int64)(*(__int64*)((char*)(v1045) + 48));
-            *(__int64*)((char*)(v1004) + 24) = (__int64)(v1046);
+            v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1046));
         } else {
             v1047 = (unsigned int)((int)128);
-            v1048 = (__int64)(v1004);
+            v1048 = v1004;
             allocate2 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)((int)(v1047)));
-            *(int*)((char*)(v1004) + 12) += (int)6;
+            v1004->Map.uiAllocatedSize += (int)6;
             v1045 = (__int64)(allocate2);
         }
         *(int*)((char*)(v1045) + 104) = (int)((int)1);
@@ -4324,11 +4349,11 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
         *(__int64*)((char*)(v1045)) = (__int64)(v1063);
         v1064 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
         *(__int64*)((char*)(v1045) + 56) = (__int64)(v1064);
-        *(__int64*)((char*)(v1004) + 16) = (__int64)(v1045);
+        v1004->Map.pRoot = reinterpret_cast<Node*>((__int64)(v1045));
     }
     count2 = (unsigned int)(lframe.count);
     v1066 = (((__int64*)&lframe)[0]);
-    *(int*)((char*)(v1004) + 8) += (int)(count2);
+    v1004->Map.uiActiveEntry += (int)(count2);
     if (v1066 != (__int64)0) {
         t26 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
         t28 = (int)_InterlockedDecrement((long*)(t26));
@@ -4708,6 +4733,9 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
 
 // @f4 0x1402b4a20  shared/tempeffects/BSDismember.cpp:2209
 namespace ns_BSDismember_lambda_18a1f8d4_operator_call {
+struct DismemberState { DISMEMBERMENT_CREATION_DATA CreationData; };   // the members used here
+struct lambda_18a1f8d4 { unsigned int* intersectedSubSegment; DismemberState* arInput; };   // the members used here
+
 extern "C" unsigned char BSGraphics_gRenderer[];
 
 extern "C" void BSGraphics_Renderer_ReadBackStructuredBuffer(void* __restrict a, void* b, void* c, uint32_t d, uint32_t e);
@@ -4715,32 +4743,32 @@ extern "C" void BSDismember_DismemberCSData_ClearBuffers(void* __restrict p);
 extern "C" uint32_t BSGeometrySegmentData_GetSubSegmentCount(void* p, uint32_t a);
 extern "C" void BSGeometrySegmentData_DisableSegment(void* p, uint32_t a, uint32_t b, bool c);
 
-int BSDismember_lambda_18a1f8d4_operator_call(uint64_t* __restrict self, intptr_t apDismemberComputeData)
+int BSDismember_lambda_18a1f8d4_operator_call(lambda_18a1f8d4* self, layout::BSDismember_DismemberCSData* apDismemberComputeData)
 {
     int ret_p2;
     uint32_t n;
-    BSGraphics_Renderer_ReadBackStructuredBuffer(BSGraphics_gRenderer, *(void**)(apDismemberComputeData + 0x100), (void*)(0x60 + apDismemberComputeData), 0x70, 1u);
-    *(uint32_t*)(apDismemberComputeData + 0xf8) = *(uint32_t*)(apDismemberComputeData + 0xc0);
+    BSGraphics_Renderer_ReadBackStructuredBuffer(BSGraphics_gRenderer, apDismemberComputeData->pOutputStructuredBuffer, (void*)(0x60 + reinterpret_cast<intptr_t>(apDismemberComputeData)), 0x70, 1u);
+    apDismemberComputeData->NewVertexBufferSize = apDismemberComputeData->DismembermentComputeOutput.VertexBufferSize;
     BSDismember_DismemberCSData_ClearBuffers((void*)apDismemberComputeData);
-    int32_t v = *(uint32_t*)(0x9c + apDismemberComputeData);
+    int32_t v = apDismemberComputeData->DismembermentComputeOutput.IndexBufferSize2[3];
     if (v != 255)
-        *(uint32_t*)*self = v;
-    void* p = *(void**)(apDismemberComputeData + 0x1f0);
+        *(uint32_t*)self->intersectedSubSegment = v;
+    void* p = apDismemberComputeData->pOriginalTri.m_pObject;
     void* geom;
     geom = ((BSSubIndexTriShape *)p)->GetSegmentData();
 
-    auto t1 = *(1 + self);
+    auto t1 = reinterpret_cast<uint64_t>(self->arInput);
     n = BSGeometrySegmentData_GetSubSegmentCount(geom, *(uint32_t*)(t1 + 0x94));
     if (n != 0) {
         uint32_t i = 0;
         uint32_t mask = 1;
         for (; i < n; ++i) {
-            if (*(uint32_t*)(apDismemberComputeData + 0x98) & mask)
-                BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(self + 1u) + 0x94), i, false);
+            if (apDismemberComputeData->DismembermentComputeOutput.IndexBufferSize2[2] & mask)
+                BSGeometrySegmentData_DisableSegment(geom, self->arInput->CreationData.uiSeg, i, false);
             mask = (mask << 1) | (mask >> 31);
         }
-    } else if (*(uint32_t*)(apDismemberComputeData + 0x98) > 0) {
-        BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(1 + self) + 0x94), 0xff, false);
+    } else if (apDismemberComputeData->DismembermentComputeOutput.IndexBufferSize2[2] > 0) {
+        BSGeometrySegmentData_DisableSegment(geom, self->arInput->CreationData.uiSeg, 0xff, false);
     }
     return BSContainer::Continue;
 }
@@ -5113,9 +5141,9 @@ namespace ns_BSDismember_lambda_ff083842_operator_call {
 extern "C" void* FixedStrings_strLimbNodeName;
 extern "C" void BSGeometrySegmentData_DisableAllSegments(void* self);
 
-extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, void* apObject)
+extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, NiAVObject* apObject)
 {
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apObject) + 0x10) == FixedStrings_strLimbNodeName) {
+    if (apObject->m_kName.pData == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
     void* pgeom = reinterpret_cast<NiAVObject*>(apObject)->IsGeometry();
@@ -5242,22 +5270,24 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
 
 // @f4 0x1402b7690  shared/tempeffects/BSDismember.cpp:3086
 namespace ns_BSDismember_lambda_39606f33_operator_call {
-uint64_t bhkNPCollisionObject_AccessBody(uint64_t);
+struct lambda_39606f33 { unsigned int* headGroup; };   // the members used here
 
-uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t self, uint64_t apColObj)
+layout::hknpBody* bhkNPCollisionObject_AccessBody(uint64_t);
+
+uint32_t BSDismember_lambda_39606f33_operator_call(lambda_39606f33* self, uint64_t apColObj)
 {
     if (!(apColObj == 0)) {
-        const uint64_t body = bhkNPCollisionObject_AccessBody(apColObj);
+        layout::hknpBody* body = bhkNPCollisionObject_AccessBody(apColObj);
         if (!(body == 0)) {
-            const uint32_t value2 = *reinterpret_cast<const uint32_t*>(body + 0x44);
+            const uint32_t value2 = body->m_collisionFilterInfo;
             if (!((value2 & 0x1f00) != 0x100)) {
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-                const uint16_t value4 = *reinterpret_cast<const uint16_t*>(body + 0x46);
+                const uint64_t value3 = reinterpret_cast<uint64_t>(self->headGroup);
+                const uint16_t value4 = *reinterpret_cast<const uint16_t*>(reinterpret_cast<uint64_t>(body) + 0x46);
                 *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
-                *reinterpret_cast<uint32_t*>(body + 0x40) = (*reinterpret_cast<const uint32_t*>(body + 0x40) | 0x10000000);
+                body->m_flags.m_storage = (body->m_flags.m_storage | 0x10000000);
                 return BSVisit::Continue;
             }
-            *reinterpret_cast<uint32_t*>(body + 0x40) = (*reinterpret_cast<const uint32_t*>(body + 0x40) | 0x10000000);
+            body->m_flags.m_storage = (body->m_flags.m_storage | 0x10000000);
             return BSVisit::Continue;
         }
         return BSVisit::Continue;
@@ -5268,7 +5298,7 @@ uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t self, uint64_t apCol
 
 // @f4 0x1402b76f0  shared/tempeffects/BSDismember.cpp:3100
 namespace ns_BSDismember_lambda_8108fa60_operator_call {
-extern "C" void* bhkNPCollisionObject_AccessBody(void* self);
+extern "C" layout::hknpBody* bhkNPCollisionObject_AccessBody(void* self);
 
 struct BSDismember_lambda_8108fa60_operator_call_Struct {
     uint32_t* unk00;
@@ -5277,12 +5307,12 @@ struct BSDismember_lambda_8108fa60_operator_call_Struct {
 extern "C" int32_t BSDismember_lambda_8108fa60_operator_call(BSDismember_lambda_8108fa60_operator_call_Struct* self, void* apColObj)
 {
     if (apColObj != nullptr) {
-        void* body = bhkNPCollisionObject_AccessBody(apColObj);
+        layout::hknpBody* body = bhkNPCollisionObject_AccessBody(apColObj);
         if (body != nullptr) {
             uint32_t* ptr = self->unk00;
             uint16_t value = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(body) + 0x46);
             if (value != *ptr) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(body) + 0x40) &= 0xEFFFFFFF;
+                body->m_flags.m_storage &= 0xEFFFFFFF;
             }
         }
     }
@@ -5829,7 +5859,7 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
     if (apTable) {
@@ -5837,7 +5867,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->key == arKey->iBits) {
                     removed = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
@@ -7446,7 +7476,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSDismember(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSDismember(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -7456,7 +7486,7 @@ bool BSTScatterTableKernel_GetAt_BSDismember(TableHeader* table, TableEntry* apT
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -8177,14 +8207,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSDismember(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BSDismember(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_FinalizeDismembermentData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSDismember(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSDismember(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSDismember(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_FinalizeDismembermentData(object);
@@ -10951,20 +10981,23 @@ PointerWithValuebd2d0& PointerWithValuebd2d0::BSTBTreePolicy_EntryAccum_operator
 
 // @f4 0x1402bd320  bscore/bstbtree.h:144
 namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_uint {
+struct Node;
+struct EntryAccum { char pad00[0x8]; Node* pNode; };   // the members used here
+
 void BSFixedString_operator_assign(void*);
-void* BSTBTreePolicy_EntryAccum_operator_assign_uint(void* apArg1, void* arRhs)
+void* BSTBTreePolicy_EntryAccum_operator_assign_uint(EntryAccum* apArg1, EntryAccum* arRhs)
 {
     BSFixedString_operator_assign(apArg1);
-    void* value = *(void**)((uintptr_t)arRhs + 8);
-    *(void**)((uintptr_t)apArg1 + 8) = value;
+    void* value = arRhs->pNode;
+    apArg1->pNode = reinterpret_cast<Node*>(value);
     return apArg1;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_uint
 
 // @f4 0x1402bd440  gamebryo/corelibs/nimain/nismartpointer.h:125
-uint64_t NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData(const unsigned char* object)
+BSGeometrySegmentData* NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData(const layout::NiPointer_BSGeometrySegmentData* object)
 {
-    return *reinterpret_cast<const uint64_t*>(object);
+    return object->m_pObject;
 }
 
 // @f4 0x1402bd450  gamebryo/corelibs/nimain/nismartpointer.h:125
@@ -11465,9 +11498,9 @@ public:
 };
 #endif
 
-uint8_t* BSDismember_DismemberCSData_scalar_deleting_dtor(uint8_t* object, unsigned int flags)
+void* BSDismember_DismemberCSData_scalar_deleting_dtor(layout::BSDismember_DismemberCSData* object, unsigned int flags)
 {
-    NiRefObject* referenced = *reinterpret_cast<NiRefObject**>(object + 0x1f0);
+    NiRefObject* referenced = reinterpret_cast<NiRefObject*>(object->pOriginalTri.m_pObject);
     if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
         referenced->DeleteThis();
     }
@@ -11828,14 +11861,14 @@ unsigned int BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Add(Are
 namespace ns_BSTObjectArena_Add_BGSBodyPartDefs {
 void* BSTObjectArena_Reserve_BGSBodyPartDefs(void*, void*);
 
-int BSTObjectArena_Add_BGSBodyPartDefs(void* apArg1, void* arElem)
+int BSTObjectArena_Add_BGSBodyPartDefs(layout::BSTObjectArena_LIMB_ENUM* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_Reserve_BGSBodyPartDefs(apArg1, arElem);
     if (result != 0)
     {
         *(int*)result = *(int*)arElem;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -12706,7 +12739,10 @@ void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_ClearFront(Mess
 
 // @f4 0x1402be8f0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16 {
-uint64_t BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_t, uint32_t);
+struct Page;
+struct BSTObjectArena { Page* pHead; char pad08[0x20]; char* pCurrHeadPos; unsigned int Size; };   // the members used here
+
+uint64_t BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena*, uint32_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -12717,9 +12753,9 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_t self, uint8_t abFreeMemory)
+uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
     if (!(value201 == 0)) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value201)->value));
@@ -12728,15 +12764,15 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_
             reinterpret_cast<NiRefObject*>(value201)->DeleteThis();
         }
     }
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + 8);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value521 < (value401 - 0xffffffffffffff80ULL)) {
-        *reinterpret_cast<uint32_t*>(self + 0x30) = (*reinterpret_cast<const uint32_t*>(self + 0x30) - 1);
-        return (value401 - 0xffffffffffffff80ULL);
+    Page* value401 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
+    const uint64_t value521 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (value521 < (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL)) {
+        self->Size = (self->Size - 1);
+        return (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL);
     } else {
         const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x30) = (*reinterpret_cast<const uint32_t*>(self + 0x30) - 1);
+        self->Size = (self->Size - 1);
         return callResult651;
     }
 }
@@ -12891,22 +12927,24 @@ void BSTBTreePolicy_DeleteNode_NiPointer(Object* object, Entry* apNode, bool abF
 
 // @f4 0x1402beb30  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSDismember {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSDismember(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_BSDismember(layout::BSTBTreePolicy_BSFixedString_unsigned_int* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_BSFixedString_unsigned_int* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSDismember
@@ -13162,10 +13200,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_FinalizeDismembermentData(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_FinalizeDismembermentData(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -13175,7 +13213,7 @@ bool BSTScatterTableBase_GetAtImpl_FinalizeDismembermentData(HashTable* table, c
         {
             do
             {
-                if (bucket->key == *aKey)
+                if (bucket->key == aKey->iBits)
                 {
                     found = bucket;
                     break;
@@ -13589,17 +13627,18 @@ void* BSTBTreePolicy_NewNode_NiPointer(void* pool)
 
 // @f4 0x1402bf630  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSDismember {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSDismember(void* pool)
+void* BSTBTreePolicy_NewNode_BSDismember(layout::BSTBTreePolicy_BSFixedString_unsigned_int* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
@@ -13878,7 +13917,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_FinalizeDismembermentData(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_QContainsKey_FinalizeDismembermentData(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -13886,7 +13925,7 @@ bool BSTScatterTableKernel_QContainsKey_FinalizeDismembermentData(HashTable* tab
         entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -13942,11 +13981,11 @@ static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t has
 }
 
 // True when the table holds an entry for the key.
-bool BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(HashTable* table, const uint32_t* aKey)
+bool BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    HashEntry* entry = Find(table, table->entries, hash, aKey);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
+    HashEntry* entry = Find(table, table->entries, hash, reinterpret_cast<const uint32_t*>(aKey));
     return entry ? true : false;
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData
@@ -14370,32 +14409,44 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_
 
 // @f4 0x1402bffd0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_NiAVObject {
+struct Page;
+struct BSTObjectArena   // the members used here
+{
+    char pad00[0x8];
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+    unsigned int Size;   // 0x30
+};
+
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
-void* BSTObjectArena_Reserve_NiAVObject(uint8_t* pool)
+void* BSTObjectArena_Reserve_NiAVObject(BSTObjectArena* pool)
 {
-    uint8_t* cur_blk = *reinterpret_cast<uint8_t**>(pool + 0x10);
-    if (!cur_blk || *reinterpret_cast<uint8_t**>(pool + 0x20) == cur_blk + 0x100) {
-        uint8_t* blk = *reinterpret_cast<uint8_t**>(pool + 0x18);
+    Page* cur_blk = pool->pCurr;
+    if (!cur_blk || reinterpret_cast<uint8_t*>(pool->pCurrAddPos) == reinterpret_cast<uint8_t*>(cur_blk) + 0x100) {
+        uint8_t* blk = reinterpret_cast<uint8_t*>(pool->pAvail);
         if (blk) {
-            *reinterpret_cast<uint8_t**>(pool + 0x18) = *reinterpret_cast<uint8_t**>(blk + 0x100);
+            pool->pAvail = reinterpret_cast<Page*>(*reinterpret_cast<uint8_t**>(blk + 0x100));
         } else {
             blk = BSTObjectArenaHeapAlloc_Allocate(pool, 0x108);
         }
         if (blk) {
             *reinterpret_cast<uint8_t**>(blk + 0x100) = nullptr;
-            **reinterpret_cast<uint8_t***>(pool + 8) = blk;
-            *reinterpret_cast<uint8_t**>(pool + 8) = blk + 0x100;
+            *reinterpret_cast<uint8_t**>(pool->ppTail) = blk;
+            pool->ppTail = reinterpret_cast<Page**>(blk + 0x100);
         }
-        *reinterpret_cast<uint8_t**>(pool + 0x10) = blk;
-        *reinterpret_cast<uint8_t**>(pool + 0x20) = blk;
-        if (!*reinterpret_cast<uint8_t**>(pool + 0x28)) {
-            *reinterpret_cast<uint8_t**>(pool + 0x28) = blk;
+        pool->pCurr = reinterpret_cast<Page*>(blk);
+        pool->pCurrAddPos = reinterpret_cast<char*>(blk);
+        if (!pool->pCurrHeadPos) {
+            pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = *reinterpret_cast<void**>(pool + 0x20);
-    ++(*reinterpret_cast<uint32_t*>(pool + 0x30));
-    *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 0x10;
+    void* res = pool->pCurrAddPos;
+    ++(pool->Size);
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 0x10);
     return res;
 }
 }   // namespace ns_BSTObjectArena_Reserve_NiAVObject

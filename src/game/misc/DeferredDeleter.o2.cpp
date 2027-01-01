@@ -16,6 +16,12 @@
 #include "NiRefObject.h"
 #include "shared/QueuedFile.h"
 #include "types/BSAnimationGraphManager.h"
+#include "NiAVObject.h"
+#include "types/BSCloneReserver.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
+#include "layout/NiPointer_BSCloneReserver.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
@@ -1109,15 +1115,15 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 
 // @f4 0x140d33020  bssystem/IDeferredDeleter.h:398
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
+uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, layout::NiPointer_NiAVObject* aItem, layout::NiPointer_NiAVObject* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
-    char* value2 = *reinterpret_cast<char**>(aItem);
+    NiAVObject* value1 = arProcessedItem->m_pObject;
+    NiAVObject* value2 = aItem->m_pObject;
     if (value1 != value2) {
         if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
         }
-        *reinterpret_cast<char**>(arProcessedItem) = value2;
+        arProcessedItem->m_pObject = value2;
         if (value1 != 0) {
             reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
@@ -1159,15 +1165,15 @@ int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* a
 
 // @f4 0x140d330d0  bssystem/IDeferredDeleter.h:398
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
+uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, layout::NiPointer_BSCloneReserver* aItem, layout::NiPointer_BSCloneReserver* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
-    char* value2 = *reinterpret_cast<char**>(aItem);
+    BSCloneReserver* value1 = arProcessedItem->m_pObject;
+    BSCloneReserver* value2 = aItem->m_pObject;
     if (value1 != value2) {
         if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
         }
-        *reinterpret_cast<char**>(arProcessedItem) = value2;
+        arProcessedItem->m_pObject = value2;
         if (value1 != 0) {
             reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
@@ -1516,12 +1522,12 @@ static __forceinline void Unlock(BSSpinLock* pLock)
 }
 
 // Pushes a value onto the queue, or stores it into a fresh pool slot.  src: reasoned name
-void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const uint32_t* aItem)
+void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const layout::BSPointerHandle_TESObjectREFR* aItem)
 {
     Slot* pSlot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kPoolA);
     if (pSlot != NULL)
     {
-        pSlot->m_uiValue = *aItem;
+        pSlot->m_uiValue = aItem->iBits;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kQueue, pSlot);
         return;
     }
@@ -1530,7 +1536,7 @@ void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const u
     BSSpinLock_Lock(pLock, 0);
     Slot* pOther = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(&pOwner->m_kPoolB);
     if (pOther != NULL)
-        pOther->m_uiValue = *aItem;
+        pOther->m_uiValue = aItem->iBits;
     if (pLock != NULL)
         Unlock(pLock);
 }
@@ -1548,7 +1554,7 @@ struct Cls {
     uint8_t unk_e08[8];
 };
 
-extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, void** aItem)
+extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, layout::BSTSmartPointer_BSAnimationGraphManager* aItem)
 {
     if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(self, aItem)) {
         return;
@@ -1557,8 +1563,8 @@ extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, void**
     BSSpinLock_Lock(lock, 0);
     void* slot = BSTObjectArena_Reserve_BSAnimationGraphManager(&self->unk_e08);
     if (slot != nullptr) {
-        *static_cast<void**>(slot) = *aItem;
-        void* obj = *aItem;
+        *static_cast<void**>(slot) = aItem->pPtr;
+        void* obj = aItem->pPtr;
         if (obj != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(obj)->refCount);
         }
@@ -2727,32 +2733,44 @@ void* BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve(Queue* q) {
 
 // @f4 0x140d34fc0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve {
+struct Page;
+struct BSTObjectArena_MovieResource   // the members used here
+{
+    char pad00[0x8];
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+    unsigned int Size;   // 0x30
+};
+
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
-void* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint8_t* pool)
+void* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(BSTObjectArena_MovieResource* pool)
 {
-    uint8_t* cur_blk = *reinterpret_cast<uint8_t**>(pool + 0x10);
-    if (!cur_blk || *reinterpret_cast<uint8_t**>(pool + 0x20) == cur_blk + 4096) {
-        uint8_t* blk = *reinterpret_cast<uint8_t**>(pool + 0x18);
+    Page* cur_blk = pool->pCurr;
+    if (!cur_blk || reinterpret_cast<uint8_t*>(pool->pCurrAddPos) == reinterpret_cast<uint8_t*>(cur_blk) + 4096) {
+        uint8_t* blk = reinterpret_cast<uint8_t*>(pool->pAvail);
         if (blk) {
-            *reinterpret_cast<uint8_t**>(pool + 0x18) = *reinterpret_cast<uint8_t**>(blk + 4096);
+            pool->pAvail = reinterpret_cast<Page*>(*reinterpret_cast<uint8_t**>(blk + 4096));
         } else {
             blk = BSTObjectArenaHeapAlloc_Allocate(pool, 4104);
         }
         if (blk) {
             *reinterpret_cast<uint8_t**>(blk + 4096) = nullptr;
-            **reinterpret_cast<uint8_t***>(pool + 8) = blk;
-            *reinterpret_cast<uint8_t**>(pool + 8) = blk + 4096;
+            *reinterpret_cast<uint8_t**>(pool->ppTail) = blk;
+            pool->ppTail = reinterpret_cast<Page**>(blk + 4096);
         }
-        *reinterpret_cast<uint8_t**>(pool + 0x10) = blk;
-        *reinterpret_cast<uint8_t**>(pool + 0x20) = blk;
-        if (!*reinterpret_cast<uint8_t**>(pool + 0x28)) {
-            *reinterpret_cast<uint8_t**>(pool + 0x28) = blk;
+        pool->pCurr = reinterpret_cast<Page*>(blk);
+        pool->pCurrAddPos = reinterpret_cast<char*>(blk);
+        if (!pool->pCurrHeadPos) {
+            pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = *reinterpret_cast<void**>(pool + 0x20);
-    ++(*reinterpret_cast<uint32_t*>(pool + 0x30));
-    *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 16;
+    void* res = pool->pCurrAddPos;
+    ++(pool->Size);
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 16);
     return res;
 }
 }   // namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve

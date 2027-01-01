@@ -14,6 +14,7 @@
 #include "shared/Alloc.h"
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSearchRayCast.h"
+#include "layout/BSPrecisionTimer.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -1105,17 +1106,21 @@ void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* auiMinNewSize, 
 }
 
 // @f4 0x1425577b0  bspathfinding/BSPathingSearchRayCast.h:99
+namespace ns_BSPathingSearchRayCast_CheckUpdateTime {
+struct BSPathingSearchRayCast { char pad00[0xa8]; layout::BSPrecisionTimer UpdateTimer; };   // the members used here
+
 int64_t BSPrecisionTimer_GetTimer();  // the current tick count
 
 // Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
-bool BSPathingSearchRayCast_CheckUpdateTime(char* object)
+bool BSPathingSearchRayCast_CheckUpdateTime(BSPathingSearchRayCast* object)
 {
-    int64_t limit = *reinterpret_cast<int64_t*>(object + 0xB0);
-    if (limit && BSPrecisionTimer_GetTimer() - *reinterpret_cast<int64_t*>(object + 0xA8) > *reinterpret_cast<int64_t*>(object + 0xB0)) {
+    int64_t limit = object->UpdateTimer.iTargetTime;
+    if (limit && BSPrecisionTimer_GetTimer() - object->UpdateTimer.iStartTime > object->UpdateTimer.iTargetTime) {
         return true;
     }
     return false;
 }
+}   // namespace ns_BSPathingSearchRayCast_CheckUpdateTime
 
 // @f4 0x1425577f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear {

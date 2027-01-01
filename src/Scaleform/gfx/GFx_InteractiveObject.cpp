@@ -1790,47 +1790,72 @@ void Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList(IObj_x* self)
 }
 
 // @f4 0x142204b80  Scaleform/gfx/GFx_InteractiveObject.cpp:213
+namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromPlayList {
+struct ASMovieRootBase;
+struct InteractiveObject   // the members used here
+{
+    char pad00[0x20];
+    ASMovieRootBase* pASRoot;   // 0x20
+    char pad28[0x68];
+    InteractiveObject* pPlayNext;   // 0x90
+    InteractiveObject* pPlayPrev;   // 0x98
+    char pada0[0x8];
+    InteractiveObject* pPlayPrevOpt;   // 0xa8
+    char padb0[0x8];
+    unsigned long Flags;   // 0xb8
+};
+struct MovieImpl   // the members used here
+{
+    char pad00[0x2f68];
+    InteractiveObject* pPlayListHead;   // 0x2f68
+    InteractiveObject* pPlayListOptHead;   // 0x2f70
+    char pad2f78[0x8];
+    unsigned long Flags;   // 0x2f80
+    unsigned long Flags2;   // 0x2f84
+};
+struct ASMovieRootBase { char pad00[0x10]; MovieImpl* pMovieImpl; };   // the members used here
+
 // src: PC_PDB_2019 0x142204b80 (declaration types; members are read and written at byte offsets)
 
-void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint8_t* self)
+void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(InteractiveObject* self)
 {
-    uint64_t v0;
+    InteractiveObject* v0;
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
     uint64_t v5;
-    uint64_t t0;
+    ASMovieRootBase* t0;
     uint32_t t1;
-    uint64_t t2;
+    MovieImpl* t2;
     uint32_t t3;
     uint32_t t4;
     uint64_t t5;
-    uint64_t t6;
-    uint64_t t7;
-    uint64_t t8;
-    t0 = *(uint64_t*)(self + 0x20);
-    t1 = *(uint32_t*)(self + 0xb8);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
+    InteractiveObject* t6;
+    InteractiveObject* t7;
+    InteractiveObject* t8;
+    t0 = self->pASRoot;
+    t1 = self->Flags;
+    t2 = t0->pMovieImpl;
     if (((uint8_t)((uint8_t)(t1 >> (uint8_t)0x15) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        t3 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x2f80);
+        t3 = t2->Flags;
         if (((uint8_t)((uint8_t)(t3 >> (uint8_t)0x13) & (uint8_t)0x1) == (uint8_t)0x0)) {
-            t4 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x2f84);
+            t4 = t2->Flags2;
             if (((uint8_t)((uint8_t)((uint8_t)(t4 >> (uint8_t)0x3) ^ (uint8_t)(t1 >> (uint8_t)0x17)) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                t5 = *(uint64_t*)(self + 0xa0);
-                if ((*(uint64_t*)(self + 0xa8) != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xa8) + 0xa0) = t5;
+                t5 = *(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0);
+                if ((self->pPlayPrevOpt != (uint64_t)0)) {
+                    *(uint64_t*)((uint8_t*)(uint8_t*)self->pPlayPrevOpt + 0xa0) = t5;
                 } else {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x2f70) = t5;
+                    t2->pPlayListOptHead = reinterpret_cast<InteractiveObject*>(t5);
                 }
-                if ((*(uint64_t*)(self + 0xa0) != (uint64_t)0)) {
-                    t6 = *(uint64_t*)(self + 0xa8);
-                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xa0) + 0xa8) = t6;
+                if ((*(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) != (uint64_t)0)) {
+                    t6 = self->pPlayPrevOpt;
+                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) + 0xa8) = reinterpret_cast<uint64_t>(t6);
                     v0 = t6;
                 } else {
-                    v0 = (uint64_t)0;
+                    v0 = nullptr;
                 }
-                v1 = v0;
+                v1 = reinterpret_cast<uint64_t>(v0);
             } else {
                 v1 = (uint64_t)(uint8_t)((uint8_t)(t4 >> (uint8_t)0x3) ^ (uint8_t)(t1 >> (uint8_t)0x17));
             }
@@ -1838,38 +1863,39 @@ void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint8_t* self)
         } else {
             v2 = (uint64_t)(t3 >> (uint8_t)0x13);
         }
-        *(uint32_t*)(self + 0xb8) = (*(uint32_t*)(self + 0xb8) & 0xff9fffffu);
-        *(uint64_t*)(self + 0xa8) = (uint64_t)0;
-        *(uint64_t*)(self + 0xa0) = (uint64_t)0;
+        self->Flags = (self->Flags & 0xff9fffffu);
+        self->pPlayPrevOpt = nullptr;
+        *(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) = (uint64_t)0;
         v3 = v2;
     } else {
         v3 = (uint64_t)(t1 >> (uint8_t)0x15);
     }
-    if ((*(uint64_t*)(self + 0x90) != (uint64_t)0)) {
-        t7 = *(uint64_t*)(self + 0x98);
-        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x90) + 0x98) = t7;
-        v4 = t7;
+    if ((self->pPlayNext != (uint64_t)0)) {
+        t7 = self->pPlayPrev;
+        self->pPlayNext->pPlayPrev = t7;
+        v4 = reinterpret_cast<uint64_t>(t7);
     } else {
         v4 = v3;
     }
-    if ((*(uint64_t*)(self + 0x98) != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x98) + 0x90) = *(uint64_t*)(self + 0x90);
-        *(uint64_t*)(self + 0x98) = (uint64_t)0;
-        *(uint64_t*)(self + 0x90) = (uint64_t)0;
+    if ((self->pPlayPrev != (uint64_t)0)) {
+        self->pPlayPrev->pPlayNext = self->pPlayNext;
+        self->pPlayPrev = nullptr;
+        self->pPlayNext = nullptr;
         return;
     } else {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x2f68) == (uint64_t)self)) {
-            t8 = *(uint64_t*)(self + 0x90);
-            *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x2f68) = t8;
-            v5 = t8;
+        if ((reinterpret_cast<uint64_t>(t2->pPlayListHead) == (uint64_t)self)) {
+            t8 = self->pPlayNext;
+            t2->pPlayListHead = t8;
+            v5 = reinterpret_cast<uint64_t>(t8);
         } else {
             v5 = v4;
         }
-        *(uint64_t*)(self + 0x90) = (uint64_t)0;
-        *(uint64_t*)(self + 0x98) = (uint64_t)0;
+        self->pPlayNext = nullptr;
+        self->pPlayPrev = nullptr;
         return;
     }
 }
+}   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromPlayList
 
 // @f4 0x142204c80  Scaleform/gfx/GFx_InteractiveObject.h:132
 namespace ns_Scaleform_GFx_InteractiveObject_SetEnabledFlag {

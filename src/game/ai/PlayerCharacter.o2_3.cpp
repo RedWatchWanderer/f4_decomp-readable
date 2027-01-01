@@ -24,6 +24,10 @@
 #include "types/EaseOutInterpolator.h"
 #include "types/StolenItemValueStruct.h"
 #include "types/BGSInstancedQuestObjective.h"
+#include "types/hkbFootIkDriver.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/PlayerCharacter.h"
+#include "layout/hkRefPtr_hkbFootIkDriver.h"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
@@ -6002,9 +6006,9 @@ void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned c
 
 // @f4 0x140ef54b0  game/ai/PlayerCharacter.h:720
 // src: reasoned - set qword at 0xc78
-void PlayerCharacter_SetCombatGroup(void* self, long long value)
+void PlayerCharacter_SetCombatGroup(layout::PlayerCharacter* self, long long value)
 {
-    *(long long*)((char*)self + 0xc78) = value;
+    self->pCombatGroup = reinterpret_cast<CombatGroup*>(value);
 }
 
 // @f4 0x140ef54c0  game/ai/PlayerCharacter.h:704
@@ -6090,9 +6094,9 @@ struct PlayerCharacter {
 };
 
 // src: reasoned - field accessor at offset 0xbb4
-void PlayerCharacter_SetLastRiddenMount(PlayerCharacter* self, const int* ahMount)
+void PlayerCharacter_SetLastRiddenMount(PlayerCharacter* self, const layout::BSPointerHandle_Actor* ahMount)
 {
-    self->hLastRiddenMount = *ahMount;
+    self->hLastRiddenMount = static_cast<int>(ahMount->iBits);
 }
 }   // namespace ns_PlayerCharacter_SetLastRiddenMount
 
@@ -12841,9 +12845,9 @@ void SubtractVectorInPlace(__m128* destination, const __m128* xyz)
 
 // @f4 0x140efafd0  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkbFootIkDriver_val {
-__int64 hkRefPtr_hkbFootIkDriver_val(const __int64* value)
+hkbFootIkDriver* hkRefPtr_hkbFootIkDriver_val(const layout::hkRefPtr_hkbFootIkDriver* value)
 {
-    return *value;
+    return value->m_pntr;
 }
 }   // namespace ns_hkRefPtr_hkbFootIkDriver_val
 

@@ -2605,9 +2605,9 @@ bool TESForm_SetFormEditorID()
 
 // @f4 0x14006b430  shared/formcomponents/TESForm.h:474
 // Stores a byte flag in the object's field at offset 0x1A.
-void TESForm_SetFormType(uint8_t* object, uint8_t value)
+void TESForm_SetFormType(TESForm* object, uint8_t value)
 {
-    object[0x1A] = value;
+    object->cFormType = value;
 }
 
 // @f4 0x14006b440  shared/formcomponents/BGSModelMaterialSwap.h:61

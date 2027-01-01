@@ -29,6 +29,8 @@
 #include "shared/BSIntToType.h"
 #include "shared/ScatterEntry.h"
 #include "types/FlexCollisionGeometry.h"
+#include "layout/bhkWorld.h"
+#include "layout/hkRefPtr_hknpBSWorld.h"
 
 // @f4 0x1402745e0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -137,7 +139,7 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 }   // namespace ns_NVFlex_expandPredictedAabb
 
 // @f4 0x140274b10  shared/nvflex/utility.cpp:202
-extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
+extern "C" layout::bhkWorld* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer_2;
 
 extern "C" void* NVFlex_getHavokWorld()
@@ -150,11 +152,11 @@ extern "C" void* NVFlex_getHavokWorld()
     if (parentCell == nullptr) {
         return nullptr;
     }
-    void* havokWorld = TESObjectCELL_GetbhkWorld(parentCell);
+    layout::bhkWorld* havokWorld = TESObjectCELL_GetbhkWorld(parentCell);
     if (havokWorld == nullptr) {
         return nullptr;
     }
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(havokWorld) + 0x60);
+    return havokWorld->spWorldNP.m_pntr;
 }
 
 // @f4 0x140279ac0  shared/nvflex/utility.cpp:534

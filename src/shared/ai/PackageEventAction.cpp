@@ -12,6 +12,7 @@
 #include "types/PackageEventAction.h"
 #include "enums/PACK_EVENT_ACTION_TYPE.h"
 #include "TESForm.h"
+#include "types/TESIdleForm.h"
 
 // @f4 0x140725120  shared/ai/PackageEventAction.cpp:55
 namespace ns_PackageEventAction_ctor {
@@ -151,14 +152,14 @@ uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 // @f4 0x140725310  shared/ai/PackageEventAction.cpp:94
 uint64_t BGSTopicSubtypeUnion_Compare(uint64_t, uint64_t);
 
-bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
+bool PackageEventAction_Compare(PackageEventAction* self, PackageEventAction* apCompare)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCompare);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    TESIdleForm* value1 = apCompare->pIdle;
+    TESIdleForm* value2 = self->pIdle;
     if (!(value2 == value1)) {
         return static_cast<bool>(1);
     }
-    const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((self + 12), (apCompare + 12));
+    const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((reinterpret_cast<uint64_t>(&self->TopicSubtypeUnion)), (reinterpret_cast<uint64_t>(&apCompare->TopicSubtypeUnion)));
     return static_cast<uint8_t>(callResult1) != 0;
 }
 

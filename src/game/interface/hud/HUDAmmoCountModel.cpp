@@ -24,6 +24,9 @@
 #include "types/HUDExplosiveAmmoCounterData.h"
 #include "enums/BSContainer.h"
 #include "enums/SetValueCondition.h"
+#include "TESForm.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/EquippedItem.h"
 
 // @f4 0x140a19b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -396,6 +399,9 @@ uint32_t HUDAmmoCountModel_lambda_3ea96881_operator_call(VisitedItem* const* con
 
 // @f4 0x140a1a3c0  game/ai/AIProcess.h:1453
 namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call {
+struct lambda_5630a0e0 { HUDExplosiveAmmoCounterData* data; };   // the members used here
+struct lambda_b44a3bb1 { const lambda_5630a0e0* arFunctor; };   // the members used here
+
 struct Frame
 {
     __int64 q[2];
@@ -404,10 +410,10 @@ struct Frame
 extern unsigned char pPlayer_2[];
 void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(__int64, __int64, __int64, __int64);
 
-int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 self, __int64 arEquippedItem)
+int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(lambda_b44a3bb1* self, layout::EquippedItem* arEquippedItem)
 {
-    __int64 ammo = (__int64)(*(__int64*)((char*)((__int64)(arEquippedItem))));
-    __int64 inner = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    TESForm* ammo = arEquippedItem->Item.pObject;
+    const lambda_5630a0e0* inner = self->arFunctor;
     uint32_t type = (uint32_t)(*(unsigned char*)((char*)((__int64)(ammo)) + 719));
     uint8_t delta = (uint8_t)((uint8_t)(type) - (uint8_t)10);
     if (delta <= (uint8_t)1)
@@ -418,8 +424,8 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 self, __int64 arEqui
         flagValue = (uint32_t)(*(unsigned char*)((char*)((__int64)(ammo)) + 719) != (uint32_t)10);
         *(__int64*)((char*)((__int64)&frame)) = (__int64)((__int64)(arEquippedItem));
         __int64 addr = (__int64)((__int64)&frame);
-        *(int*)(*(__int64*)((char*)((__int64)(inner)))) = (int)(flagValue + (uint32_t)1);
-        __int64 target2 = (__int64)(*(__int64*)((char*)((__int64)(inner))));
+        inner->data->Type = (int)(flagValue + (uint32_t)1);
+        HUDExplosiveAmmoCounterData* target2 = inner->data;
         __int64 global = (__int64)((__int64)(*(__int64*)pPlayer_2));
         *(__int64*)((char*)((__int64)&frame) + 8) = (__int64)((__int64)(target2));
         TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((__int64)(global), (__int64)(addr), (__int64)(ammo), (__int64)(inner));

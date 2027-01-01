@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "types/BSPathingStreamWrite.h"
 #include "shared/BSPathingStreamRead.h"
+#include "layout/Movement_MaxSpeeds.h"
+#include "layout/Movement_TypeData.h"
 
 // @f4 0x14255ab20  bspathfinding/MovementDefines.cpp:63
 class FloatSink {
@@ -80,7 +82,7 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 
 // @f4 0x14255acb0  bspathfinding/MovementDefines.cpp:163
 
-void Movement_TypeData_Read(int64_t self,int64_t *arStream)
+void Movement_TypeData_Read(layout::Movement_TypeData* self,int64_t *arStream)
 
 {
 
@@ -92,7 +94,7 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(self));
 
-  value1 = self + 8;
+  value1 = reinterpret_cast<int64_t>(&self->DefaultData);
 
   value2 = 7;
 
@@ -114,9 +116,9 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
   } while (value2 != 0);
 
-  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(self + 0x78));
+  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self->fFloatHeight);
 
-  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(self + 0x7c));
+  reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self->fFlightAngleGain);
 
   return;
 

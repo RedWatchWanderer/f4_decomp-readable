@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "layout/KeyModifiers.h"
 
 // @f4 0x1421acf90  Scaleform/gfx/GFx_Event.cpp:25
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ctor {
@@ -222,11 +223,11 @@ public:
     unsigned int uiCount;      // 0x648
 
     bool ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned int* puiVal0,
-                   unsigned int* puiVal8, unsigned char* pucValD);
+                   unsigned int* puiVal8, layout::KeyModifiers* pucValD);
 };
 
 bool Reader::ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned int* puiVal0,
-                       unsigned int* puiVal8, unsigned char* pucValD)
+                       unsigned int* puiVal8, layout::KeyModifiers* pucValD)
 {
     if (this->uiCount > 0)
     {
@@ -236,7 +237,7 @@ bool Reader::ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned
     *puiVal8 = this->m_aEntries[this->uiIndex].ui8;
 
     if (pucValD)
-        *pucValD = this->m_aEntries[this->uiIndex].ucD;
+        pucValD->States = this->m_aEntries[this->uiIndex].ucD;
 
     this->uiIndex++;
     this->uiIndex = (this->uiIndex >= 0x64) ? 0 : this->uiIndex;

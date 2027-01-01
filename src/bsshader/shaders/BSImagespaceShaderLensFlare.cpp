@@ -18,6 +18,7 @@
 #include "types/BSLight.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/MemoryManager.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -764,9 +765,9 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
 
 // src: PDB 1.10.155 (<lambda_350172397d96f18c2ed4025254eb3e78>::operator())
-bool BSImagespaceShaderLensFlare_lambda_35017239_operator_call(void* aHandle, void** aEntryOut)
+bool BSImagespaceShaderLensFlare_lambda_35017239_operator_call(void* aHandle, layout::BSResource_RHandleType_Entry_NiTexture* aEntryOut)
 {
-    void* entry = *aEntryOut;
+    void* entry = aEntryOut->pEntry;
     if (entry != nullptr) {
         BSResource_Streamer_RescheduleEntry_NiTexture(
             (__int64)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200,

@@ -42,19 +42,19 @@ NiSearchPath::~NiSearchPath()
 // @f4 0x141b3fdc0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:38
 uint64_t NiPath_Standardize(uint64_t);
 
-void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
+void NiSearchPath_SetFilePath(NiSearchPath* self, uint64_t pcFilePath)
 {
     if (!(pcFilePath == 0)) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pcFilePath);
         if (!(value1 == 0)) {
-            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(self + 0xc), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(pcFilePath), static_cast<size_t>(0x103)));
-            NiPath_Standardize(self + 0xc);
+            static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(&self->m_acFilePath), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(pcFilePath), static_cast<size_t>(0x103)));
+            NiPath_Standardize(reinterpret_cast<uint64_t>(&self->m_acFilePath[0]));
             return;
         }
-        *reinterpret_cast<uint8_t*>(self + 0xc) = 0;
+        self->m_acFilePath[0] = 0;
         return;
     }
-    *reinterpret_cast<uint8_t*>(self + 0xc) = 0;
+    self->m_acFilePath[0] = 0;
     return;
 }
 

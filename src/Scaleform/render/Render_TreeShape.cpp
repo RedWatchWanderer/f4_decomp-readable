@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include <string.h>
 #include "enums/Scaleform_Render.h"
+#include "layout/Render_TreeCacheNode.h"
+#include "layout/Render_TreeCacheShapeLayer.h"
 
 // @f4 0x1421dfbd0  Scaleform/render/Render_Context.h:755
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg {
@@ -1068,18 +1070,18 @@ void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Object* apArg1)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_Clear
 
 // @f4 0x1421e0f40  Scaleform/render/Render_TreeShape.cpp:92
-uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(int64_t self)
+uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(layout::Render_TreeCacheShapeLayer* self)
 {
-  uint64_t value1;
+  layout::Render_TreeNode* value1;
 
-  value1 = *(uint64_t *)(self + 0x20);
+  value1 = self->pNode;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(*(int64_t *)(self + 0x30) + 0x20);
+    value1 = self->pParent->pNode;
   }
   return *(uint64_t *)
           ((*(uint64_t *)
-             (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x28) + 0x28 +
-             ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
+             (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
+             ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
            & 0xfffffffffffffffe) + 0x90);
 }
 
@@ -1336,14 +1338,14 @@ void * TreeCacheShape::Scaleform_Render_TreeCacheShape_GetNode()
 }   // namespace ns_Scaleform_Render_TreeCacheShape_GetNode
 
 // @f4 0x1421e1090  Scaleform/render/Render_TreeCacheNode.h:308
-uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(int64_t self)
+uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(layout::Render_TreeCacheNode* self)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  value1 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
@@ -1445,17 +1447,17 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr()
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr
 
 // @f4 0x1421e11a0  Scaleform/render/Render_TreeShape.cpp:86
-uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(int64_t self)
+uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(layout::Render_TreeCacheShapeLayer* self)
 {
-  uint64_t value1;
+  layout::Render_TreeNode* value1;
 
-  value1 = *(uint64_t *)(self + 0x20);
+  value1 = self->pNode;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(*(int64_t *)(self + 0x30) + 0x20);
+    value1 = self->pParent->pNode;
   }
   return *(uint64_t *)
-          (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x28) + 0x28 +
-          ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
+          ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
@@ -2794,18 +2796,18 @@ void TreeCacheShapeLayer::propagateScale9Flag(unsigned int partOfScale9)
 // @f4 0x1421e3230  Scaleform/render/Render_TreeShape.cpp:489
 extern void Scaleform_Render_TreeCacheShapeLayer_updateSortKey(uint64_t);
 
-void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(int64_t self)
+void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(layout::Render_TreeCacheShapeLayer* self)
 {
-  uint64_t value1;
+  layout::Render_TreeNode* value1;
 
-  value1 = *(uint64_t *)(self + 0x20);
+  value1 = self->pNode;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(*(int64_t *)(self + 0x30) + 0x20);
+    value1 = self->pParent->pNode;
   }
   if (*(char *)(*(int64_t *)
                  ((*(uint64_t *)
-                    (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x28) + 0x28 +
-                    ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU
+                    (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
+                    ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU
                     ) * 8) & 0xfffffffffffffffe) + 0x90) + 0x80) == '\0') {
     return;
   }

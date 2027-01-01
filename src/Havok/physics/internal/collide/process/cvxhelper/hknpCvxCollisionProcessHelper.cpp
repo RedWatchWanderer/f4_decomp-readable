@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "layout/hkPadSpu_int.h"
 
 // @f4 0x141901b30  Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper.cpp:41
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl {
@@ -37,15 +38,15 @@ void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
                    const hknpCacheHeader* cache,
                    hknpShape* shapeA,
                    hknpShape* shapeB,
-                   int* dimA,
+                   layout::hkPadSpu_int* dimA,
                    hkcdVertex* verticesOfAinA,
-                   int* dimB,
+                   layout::hkPadSpu_int* dimB,
                    hkcdVertex* verticesOfBinB)
 {
-    *dimA = cache->flags >> 6;
-    *dimB = cache->flags & 3;
-    shapeA->unpack(cache, *dimA, verticesOfAinA);
-    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), *dimB, verticesOfBinB);
+    dimA->m_storage = cache->flags >> 6;
+    dimB->m_storage = cache->flags & 3;
+    shapeA->unpack(cache, dimA->m_storage, verticesOfAinA);
+    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), dimB->m_storage, verticesOfBinB);
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl
 

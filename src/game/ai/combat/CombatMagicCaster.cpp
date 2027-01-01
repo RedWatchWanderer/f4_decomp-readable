@@ -49,17 +49,22 @@
 #include "types/CombatUtilities.h"
 #include "enums/MagicSystem.h"
 #include "types/CombatInventoryItem.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
+namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+bool CombatMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, apValue->aeNewPriority);
 	return false;
 }
+}   // namespace ns_CombatMagicCaster_lambda_3917b636_operator_call
 
 // @f4 0x141053ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatMagicCaster_lambda_4b841932_operator_call {

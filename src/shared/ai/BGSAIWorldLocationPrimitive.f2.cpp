@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x140008ff0  shared/ai/BGSAIWorldLocationPrimitive.cpp:242
 namespace ns_BGSAIWorldLocationPrimitive_GetOuterBoundRadius {
@@ -236,11 +237,11 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14000af60  gamebryo/corelibs/nimain/NiPoint3.h:495
-float NiPoint3_Length(float* v)
+float NiPoint3_Length(NiPoint3* v)
 {
-    float a = v[0] * v[0];
-    float b = v[1] * v[1];
-    float c = v[2] * v[2];
+    float a = v->x * v->x;
+    float b = v->y * v->y;
+    float c = v->z * v->z;
     return sqrtf(a + b + c);
 }
 

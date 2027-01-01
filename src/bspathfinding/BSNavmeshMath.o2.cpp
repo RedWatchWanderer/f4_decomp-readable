@@ -767,28 +767,28 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& aVert0, const NiPoint3
 }
 
 // @f4 0x1424c9680  bspathfinding/BSNavmeshMath.cpp:2464
-float BSNavmeshMath_SqrLengthFromVerticalSegment(uint64_t arPoint, uint64_t arSegmentMidPoint, float afSegmentHalfHeight)
+float BSNavmeshMath_SqrLengthFromVerticalSegment(NiPoint3* arPoint, NiPoint3* arSegmentMidPoint, float afSegmentHalfHeight)
 {
-    const float value1 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x8);
-    const float value2 = *reinterpret_cast<const float*>(arPoint + 0x8);
+    const float value1 = arSegmentMidPoint->z;
+    const float value2 = arPoint->z;
     if (!(value2 >= (value1 - afSegmentHalfHeight))) {
-        const float value3 = *reinterpret_cast<const float*>(arSegmentMidPoint);
-        const float value4 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arPoint + 0x4);
-        const float value6 = *reinterpret_cast<const float*>(arPoint);
+        const float value3 = arSegmentMidPoint->x;
+        const float value4 = arSegmentMidPoint->y;
+        const float value5 = arPoint->y;
+        const float value6 = arPoint->x;
         return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 - afSegmentHalfHeight) - value2) * ((value1 - afSegmentHalfHeight) - value2)));
     }
     if (!(!(value2 > (value1 + afSegmentHalfHeight)))) {
-        const float value3 = *reinterpret_cast<const float*>(arSegmentMidPoint);
-        const float value4 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arPoint + 0x4);
-        const float value6 = *reinterpret_cast<const float*>(arPoint);
+        const float value3 = arSegmentMidPoint->x;
+        const float value4 = arSegmentMidPoint->y;
+        const float value5 = arPoint->y;
+        const float value6 = arPoint->x;
         return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 + afSegmentHalfHeight) - value2) * ((value1 + afSegmentHalfHeight) - value2)));
     }
-    const float value3 = *reinterpret_cast<const float*>(arPoint);
-    const float value4 = *reinterpret_cast<const float*>(arPoint + 0x4);
-    const float value5 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
-    const float value6 = *reinterpret_cast<const float*>(arSegmentMidPoint);
+    const float value3 = arPoint->x;
+    const float value4 = arPoint->y;
+    const float value5 = arSegmentMidPoint->y;
+    const float value6 = arSegmentMidPoint->x;
     return (((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6)));
 }
 

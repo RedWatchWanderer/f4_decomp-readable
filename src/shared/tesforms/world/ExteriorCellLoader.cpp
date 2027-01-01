@@ -42,6 +42,8 @@
 #include "types/CellLoaderTask.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "shared/BGSOpenCloseForm.h"
+#include "layout/NiPointer_QueuedFile.h"
+#include "layout/TESObjectCELL.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -523,9 +525,9 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
     if (_InterlockedCompareExchange(&self->state58, 4, 3) != 3)
         return;
 
-    void* pcell = self->CellData_pCell;
+    layout::TESObjectCELL* pcell = reinterpret_cast<layout::TESObjectCELL*>(self->CellData_pCell);
     if (self->CellData_bInterior != 0)
-        ExteriorCellLoader_RemoveCell_uint(self->pLoader, *(uint32_t*)((char*)pcell + 0x14));
+        ExteriorCellLoader_RemoveCell_uint(self->pLoader, pcell->iFormID);
     else
         ExteriorCellLoader_RemoveCell_short(self->pLoader, self->first50, self->second54);
 
@@ -1597,17 +1599,20 @@ void ExteriorCellLoader::ClearData()
 
 // @f4 0x140393360  shared/tesforms/world/ExteriorCellLoader.cpp:351
 namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call {
+struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
+struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
+
 extern "C" void* pIOManager_2;
 extern "C" bool IOManager_TryCancelTask(void* self, void* ptr, int flag);
 
-extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void* parameter0, void** arspTask, bool* arbRemove)
+extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void* parameter0, NiPointer_CellLoaderTask* arspTask, bool* arbRemove)
 {
-    void* v = *arspTask;
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v) + 0x68);
+    CellLoaderTask* v = arspTask->m_pObject;
+    void* p = v->spAuxLoadTask.m_pObject;
     if (p != nullptr) {
         IOManager_TryCancelTask(pIOManager_2, p, 0);
     }
-    bool r = IOManager_TryCancelTask(pIOManager_2, *arspTask, 0);
+    bool r = IOManager_TryCancelTask(pIOManager_2, arspTask->m_pObject, 0);
     *arbRemove = r;
     return BSContainer::Continue;
 }
@@ -1615,17 +1620,20 @@ extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void
 
 // @f4 0x1403933c0  shared/tesforms/world/ExteriorCellLoader.cpp:356
 namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl {
+struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
+struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
+
 extern void *pIOManager_2;
 extern bool IOManager_TryCancelTask(void *manager, void *task, bool wait);
 // src: reasoned — processes a task dependency and records the task's completion
 // result.
-uint32_t RecordTaskCompletion(void *context, void **arspTask, bool *arbRemove) {
+uint32_t RecordTaskCompletion(void *context, NiPointer_CellLoaderTask* arspTask, bool *arbRemove) {
   (void)context;
   void *dependency =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(*arspTask) + 0x68);
+      arspTask->m_pObject->spAuxLoadTask.m_pObject;
   if (dependency)
     IOManager_TryCancelTask(pIOManager_2, dependency, false);
-  *arbRemove = IOManager_TryCancelTask(pIOManager_2, *arspTask, false);
+  *arbRemove = IOManager_TryCancelTask(pIOManager_2, arspTask->m_pObject, false);
   return BSContainer::Continue;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl
@@ -3519,7 +3527,17 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 
 // @f4 0x1403952f0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_CellLoaderTask {
-uint64_t BSTObjectArena_RemoveHeadPage_CellLoaderTask(uint64_t, uint32_t);
+struct Page;
+struct BSTObjectArena   // the members used here
+{
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    char pad10[0x20];
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
+uint64_t BSTObjectArena_RemoveHeadPage_CellLoaderTask(BSTObjectArena*, uint32_t);
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
@@ -3530,9 +3548,9 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t self, uint8_t abFreeMemory)
+uint64_t BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
     if (!(value201 == 0)) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
@@ -3541,15 +3559,15 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t self, uint8_t abFreeM
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 8);
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value591 < (value441 + 0x200)) {
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
-        return (value441 + 0x200);
+    Page* value441 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
+    const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
+        self->Size = (self->Size - 1);
+        return (reinterpret_cast<uint64_t>(value441) + 0x200);
     } else {
         const uint64_t callResult721 = BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return callResult721;
     }
 }

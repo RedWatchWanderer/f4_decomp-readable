@@ -36,6 +36,7 @@
 #include "types/NiTriStrips.h"
 #include "types/NiRTTI.h"
 #include "types/NiBlendInterpolator.h"
+#include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c29d10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:831
 void NiInterpolator_LinkObject();
@@ -1280,6 +1281,17 @@ void NiStreamSaveBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& kStrea
 
 // @f4 0x141c2b340
 namespace ns_NiBlendInterpolator_InterpArrayItem_operator_assign {
+struct InterpArrayItem   // the members used here
+{
+    layout::NiPointer_NiInterpolator m_spInterpolator;   // 0x00
+    float m_fWeight;   // 0x08
+    float m_fNormalizedWeight;   // 0x0c
+    char m_cPriority;   // 0x10
+    char pad11[0x3];
+    float m_fEaseSpinner;   // 0x14
+    float m_fUpdateTime;   // 0x18
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1290,15 +1302,15 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_operator_assign(uint64_t arg1, uint64_t arg2)
+InterpArrayItem* NiBlendInterpolator_InterpArrayItem_operator_assign(InterpArrayItem* arg1, InterpArrayItem* arg2)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(arg1);
+    NiInterpolator* value101 = arg2->m_spInterpolator.m_pObject;
+    NiInterpolator* value161 = arg1->m_spInterpolator.m_pObject;
     if (!(value161 == value101)) {
         if (!(value101 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1) = value101;
+        arg1->m_spInterpolator.m_pObject = value101;
         if (!(value161 == 0)) {
             const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value161)->value));
             if (!(atomicValue441 != 0)) {
@@ -1307,16 +1319,16 @@ uint64_t NiBlendInterpolator_InterpArrayItem_operator_assign(uint64_t arg1, uint
             }
         }
     }
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value621;
-    const uint8_t value681 = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value681));
-    const uint32_t value751 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = value751;
-    const uint32_t value811 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value811;
+    const uint32_t value561 = *reinterpret_cast<uint32_t*>(&arg2->m_fWeight);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fWeight) = value561;
+    const uint32_t value621 = *reinterpret_cast<uint32_t*>(&arg2->m_fNormalizedWeight);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fNormalizedWeight) = value621;
+    const uint8_t value681 = arg2->m_cPriority;
+    arg1->m_cPriority = static_cast<uint8_t>(static_cast<uint32_t>(value681));
+    const uint32_t value751 = *reinterpret_cast<uint32_t*>(&arg2->m_fEaseSpinner);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fEaseSpinner) = value751;
+    const uint32_t value811 = *reinterpret_cast<uint32_t*>(&arg2->m_fUpdateTime);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fUpdateTime) = value811;
     return arg1;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_operator_assign

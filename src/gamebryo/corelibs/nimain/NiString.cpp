@@ -177,9 +177,9 @@ void NiString_dtor(NiString* holder)
 
 // @f4 0x142972530  gamebryo/corelibs/nimain/NiString.cpp:350
 // Returns the count stored 8 bytes before the data, or 0 for no data.
-uint32_t NiString_Length(char** holder)
+uint32_t NiString_Length(NiString* holder)
 {
-    char* data = *holder;
+    char* data = holder->m_kHandle;
     if (!data) {
         return 0;
     }
@@ -386,14 +386,14 @@ bool NiString::EqualsNoCase(const char* pcStr) const
 // src: PC_PDB_2019 0x1429728f0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t* imp_strpbrk;
-void NiString_GetSubstring(uint8_t*, uint8_t*, uint32_t, uint32_t);
+void NiString_GetSubstring(NiString*, uint8_t*, uint32_t, uint32_t);
 
-uint8_t* NiString_GetSubstring_char(uint8_t* self, uint8_t* a1, uint32_t a2, uint8_t* a3)
+uint8_t* NiString_GetSubstring_char(NiString* self, uint8_t* a1, uint32_t a2, uint8_t* a3)
 {
     uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    t0 = *(uint64_t*)(self);
+    t0 = reinterpret_cast<uint64_t>(self->m_kHandle);
     if ((t0 != (uint64_t)0)) {
         if ((a2 < *(uint32_t*)((uint8_t*)(uint8_t*)t0 - 0x8))) {
             if (((uint64_t)a3 != (uint64_t)0)) {
@@ -2201,9 +2201,9 @@ namespace ns_NiString_operator_add_assign {
 void NiString_Concatenate(void* result, void* value);
 
 // Builds the result from the value the second argument points to.
-void* NiString_operator_add_assign(void* result, void** stringSrc)
+void* NiString_operator_add_assign(void* result, NiString* stringSrc)
 {
-    NiString_Concatenate(result, *stringSrc);
+    NiString_Concatenate(result, stringSrc->m_kHandle);
     return result;
 }
 }   // namespace ns_NiString_operator_add_assign
@@ -2374,12 +2374,12 @@ SharedString* SharedString::operator_add_char_NiString(char ch, const SharedStri
 // @f4 0x142974de0  gamebryo/corelibs/nimain/NiString.cpp:1335
 void NiString_Concatenate(uint64_t, uint64_t);
 
-int64_t * operator_add_char_NiString_2(int64_t *argument1,int64_t *argument2,uint64_t argument3)
+int64_t * operator_add_char_NiString_2(int64_t *argument1,NiString* argument2,uint64_t argument3)
 
 {
   int64_t value1;
 
-  value1 = *argument2;
+  value1 = reinterpret_cast<int64_t>(argument2->m_kHandle);
   *argument1 = value1;
   if (value1 != 0) {
     _InterlockedIncrement64((__int64 *)(value1 + -0x10));
@@ -2415,7 +2415,7 @@ extern uint64_t BSFixedString_QString(uint64_t);
 extern void NiString_Concatenate(uint64_t, uint64_t);
 extern uint64_t NiString_AllocateAndCopy(uint64_t);
 
-int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t kStr,uint64_t *string1)
+int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t kStr,NiString* string1)
 {
   uint64_t string;
   int64_t allocateAndCopy;
@@ -2428,7 +2428,7 @@ int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t kStr
     value3 = strlen((char *)allocateAndCopy);
     *(int64_t *)(allocateAndCopy + -8) = value3;
   }
-  NiString_Concatenate((uint64_t)argument1, *string1);
+  NiString_Concatenate((uint64_t)argument1, reinterpret_cast<uint64_t>(string1->m_kHandle));
   return argument1;
 }
 }   // namespace ns_operator_add_BSFixedString_NiString_2
@@ -2671,9 +2671,9 @@ struct RefCountHeader
 };
 
 // Assigns one reference-counted pointer to another.  src: reasoned name
-void NiString_SetBuffer(void** ppDst, void** kHandle)
+void NiString_SetBuffer(NiString* ppDst, void** kHandle)
 {
-    void* pOld = *ppDst;
+    void* pOld = ppDst->m_kHandle;
     if (*kHandle == pOld)
         return;
 
@@ -2683,13 +2683,13 @@ void NiString_SetBuffer(void** ppDst, void** kHandle)
         _InterlockedDecrement64(&pOldHeader->m_iRefCount);
         if (pOldHeader->m_iRefCount == 0)
         {
-            if (*ppDst != 0)
+            if (ppDst->m_kHandle != 0)
             {
-                NiFree_NiMemoryDefines((char*)*ppDst - 0x18);
-                *ppDst = 0;
+                NiFree_NiMemoryDefines((char*)ppDst->m_kHandle - 0x18);
+                ppDst->m_kHandle = nullptr;
             }
         }
-        *ppDst = 0;
+        ppDst->m_kHandle = nullptr;
     }
 
     if (*kHandle != 0)
@@ -2698,7 +2698,7 @@ void NiString_SetBuffer(void** ppDst, void** kHandle)
         _InterlockedIncrement64(&pNewHeader->m_iRefCount);
     }
 
-    *ppDst = *kHandle;
+    ppDst->m_kHandle = reinterpret_cast<char*>(*kHandle);
 }
 }   // namespace ns_NiString_SetBuffer
 

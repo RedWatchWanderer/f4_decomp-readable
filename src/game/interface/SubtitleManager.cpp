@@ -21,16 +21,23 @@
 #include "types/SubtitleInfo.h"
 #include "types/SubtitleManager.h"
 #include "enums/BSContainer.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESTopicInfo.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1412b2ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool SubtitleManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_SubtitleManager_lambda_3917b636_operator_call
@@ -289,10 +296,10 @@ namespace ns_SubtitleManager_lambda_11fe2e82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, void** aHandle)
+bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_SubtitleManager_lambda_11fe2e82_operator_call
@@ -548,20 +555,30 @@ char* HUDSubtitleDisplayData_ctor_char(char* self, void* apSpeakerName, void* ar
 
 // @f4 0x1412b4520
 namespace ns_SubtitleInfo_ctor_SubtitleManager {
+struct SubtitleInfo   // the members used here
+{
+    layout::BSPointerHandle_TESObjectREFR hSpeaker;   // 0x00
+    char pad04[0x4];
+    BSFixedStringCS strSubtitleText;   // 0x08
+    TESTopicInfo* pTopicInfo;   // 0x10
+    int ePriority;   // 0x18
+    float fDistFromPlayer;   // 0x1c
+};
+
 void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SubtitleInfo_ctor_SubtitleManager(char* self, char* p1)
+SubtitleInfo* SubtitleInfo_ctor_SubtitleManager(SubtitleInfo* self, SubtitleInfo* p1)
 {
-    uint32_t v1 = *reinterpret_cast<uint32_t*>(p1);
-    *reinterpret_cast<uint32_t*>(self) = v1;
-    BSFixedStringCS_ctor_2((self + 0x8), (p1 + 0x8));
-    char* v3 = *reinterpret_cast<char**>((p1 + 0x10));
-    *reinterpret_cast<char**>((self + 0x10)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p1 + 0x18));
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = v4;
-    uint32_t v5 = *reinterpret_cast<uint32_t*>((p1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = v5;
+    uint32_t v1 = p1->hSpeaker.iBits;
+    self->hSpeaker.iBits = v1;
+    BSFixedStringCS_ctor_2((reinterpret_cast<char*>(&self->strSubtitleText)), (&p1->strSubtitleText));
+    TESTopicInfo* v3 = p1->pTopicInfo;
+    self->pTopicInfo = v3;
+    uint32_t v4 = p1->ePriority;
+    self->ePriority = v4;
+    uint32_t v5 = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
+    *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = v5;
     return self;
 }
 }   // namespace ns_SubtitleInfo_ctor_SubtitleManager

@@ -23,6 +23,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/DialogueMenuUtils_DialogueMessageData.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x1412b9410  game/interface/UIMessageData.cpp:45
 namespace ns_SendUIMessage_ShowFaderMenu {
@@ -756,7 +757,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,uint8_t abyChallengeValue, bool abAlreadySaid)
+void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,layout::BSStringT_char_DynamicMemoryManagementPol* astrButtonText,uint8_t abyChallengeValue, bool abAlreadySaid)
 {
     struct { uint8_t *v; } w_self;
     uint64_t *v2;
@@ -769,8 +770,8 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
         UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData ((uint8_t *)pdata);
         v2 = pdata[0];
         v4 = "";
-        if (*(char **)astrButtonText != (char *)0x0) {
-            v4 = *(char **)astrButtonText;
+        if (astrButtonText->pString != 0) {
+            v4 = astrButtonText->pString;
         }
         ((BSString *)((uint8_t *)(pdata[0] + 4)))->Set((char const *)(v4), 0);
         *(uint8_t *)(v2 + 3) = byButtonID;

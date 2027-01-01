@@ -11,6 +11,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/PointerEntry.h"
 #include "types/BSIMusicType.h"
+#include "types/BSMusicEvent.h"
 
 // @f4 0x142486d40  bsmusic/BSMusicManager.cpp:163
 namespace ns_BSMusicEvent_ProcessEvent {
@@ -159,13 +160,15 @@ uint32_t Find(BSTEventSinkBSMusicEventPtrArray& arArray, BSTEventSinkBSMusicEven
 
 // @f4 0x142487640  bscore/bstpriorityqueue.h:131
 namespace ns_BSTPriorityQueue_Find_BSMusicManager {
+struct lambda_9af16a7a { const BSMusicEvent* aEvt; };   // the members used here
+
 struct Cls {
     void** data;
     uint8_t unk08[8];
     uint32_t size;
 };
 
-extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** arFunctor)
+extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, lambda_9af16a7a* arFunctor)
 {
     uint32_t count = self->size;
     uint32_t idx = 0xFFFFFFFF;
@@ -177,9 +180,9 @@ extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** arFunctor
                 break;
             }
             void** items = self->data;
-            void** k = static_cast<void**>(*arFunctor);
+            const BSMusicEvent* k = arFunctor->aEvt;
             void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(items) + off);
-            if (*k == item) {
+            if (k->pMusicType == item) {
                 idx = i;
             }
             ++i;
@@ -228,13 +231,15 @@ bool BSTPriorityQueue_Find_BSMusicManager_2(MusicPriorityHeap* self, const Track
 
 // @f4 0x142487710  bscore/bstbinaryheap.inl:239
 namespace ns_BSTBinaryHeap_FindImpl_BSIMusicType {
+struct lambda_9af16a7a { const BSMusicEvent* aEvt; };   // the members used here
+
 struct Cls {
     void** data;
     uint8_t unk08[8];
     uint32_t count;
 };
 
-extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** arFunctor, void** arElement)
+extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, lambda_9af16a7a* arFunctor, void** arElement)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -247,7 +252,7 @@ extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** arFunctor, void** arEle
             }
             void** data = self->data;
             void* val = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + off);
-            if (*reinterpret_cast<void**>(*arFunctor) == val) {
+            if (arFunctor->aEvt->pMusicType == val) {
                 idx = i;
             }
             ++i;

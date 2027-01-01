@@ -42,16 +42,20 @@
 #include "shared/LookupKey.h"
 #include "types/BSStateMachineCallbackSingleton.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool AnimationSystemUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool AnimationSystemUtils_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -3624,15 +3628,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubBehaviorLoadedQueryFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorLoadedQueryFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = SubBehaviorLoadedQueryFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -3655,15 +3659,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(owner->handler, *aspGraph, typed);
+            result = SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -3734,7 +3738,7 @@ struct Captures {
 
 struct Visitor {
     Captures* captures;
-    uint32_t AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(void** item);
+    uint32_t AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(layout::BSTSmartPointer_BShkbAnimationGraph* item);
 };
 
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* obj);
@@ -3743,14 +3747,14 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 // Visits one item: when its kind record matches the global kind, stores the
 // query result and stops (returns 0); otherwise continues (returns 1).
-uint32_t Visitor::AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(void** aspGraph)
+uint32_t Visitor::AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     uint32_t keepGoing = 1;
-    if (*aspGraph) {
-        void** kind = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+    if (aspGraph->pPtr) {
+        void** kind = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (*kind == BShkbAnimationGraph_GraphTypeName) {
             Captures* c = captures;
-            uint32_t found = BShkbAnimationGraph_GetCurrentSpeedContourData(*aspGraph, c->arg1, c->arg2);
+            uint32_t found = BShkbAnimationGraph_GetCurrentSpeedContourData(aspGraph->pPtr, c->arg1, c->arg2);
             *c->result = (uint8_t)found;
             keepGoing = 0;
         }

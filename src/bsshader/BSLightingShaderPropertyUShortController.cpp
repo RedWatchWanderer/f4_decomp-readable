@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "types/BSLightingShaderPropertyUShortController.h"
 #include "NiRefObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428c4ef0  bsshader/BSLightingShaderPropertyUShortController.cpp:23
 namespace ns_BSLightingShaderPropertyUShortController_CreateClone {
@@ -405,10 +406,10 @@ unsigned int* BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor(unsi
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

@@ -16,6 +16,10 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSFixedString.h"
 #include "BSScript_ErrorLogger.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14147f7e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -42,16 +46,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool StoreIfPicksAgree(void **item);
+    bool StoreIfPicksAgree(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::StoreIfPicksAgree(void **item)
+bool HolderStub::StoreIfPicksAgree(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -339,6 +343,8 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
 
 // @f4 0x14147ff60  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:146
 namespace ns_BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call {
+struct lambda_231741e1 { const char* apLinePrefix; };   // the members used here
+
 // src: modding community (shared symbol map)
 class BSFixedString
 {
@@ -361,10 +367,10 @@ struct LocalString
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, ...);
 
 // Builds "<prefix>Wait Events:" (src: STRING "%sWait Events:") into the fixed string.
-void BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call(const char** prefix, BSFixedString* arMessage)
+void BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call(const lambda_231741e1* prefix, BSFixedString* arMessage)
 {
     LocalString buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sWait Events:", *prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sWait Events:", prefix->apLinePrefix);
     *arMessage = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call
@@ -374,10 +380,10 @@ namespace ns_BGSGameScriptWaitEventHandler_lambda_f84bc338_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptWaitEventHandler_lambda_f84bc338_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptWaitEventHandler_lambda_f84bc338_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptWaitEventHandler_lambda_f84bc338_operator_call
@@ -393,9 +399,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptWaitEventHandler_lambda_3b89cbdc_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameScriptWaitEventHandler_lambda_3b89cbdc_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);

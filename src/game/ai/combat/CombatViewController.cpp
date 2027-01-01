@@ -31,6 +31,9 @@
 #include "types/CombatController.h"
 #include "AITimer.h"
 #include "types/CombatPathStateChangeEvent.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatViewController.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1409bbce0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -57,16 +60,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatViewController_lambda_3763db3e_operator_call(void **item);
+    bool CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -2094,9 +2097,9 @@ extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dt
 }
 
 // @f4 0x1409bdc30  game/ai/combat/CombatViewController.h:66
-void CombatViewController_ClearCombatController(void* self)
+void CombatViewController_ClearCombatController(layout::CombatViewController* self)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x20) = 0;
+    self->pCombatController = nullptr;
 }
 
 // @f4 0x1409bdc40  bssystem/bstcreatefactory.h:110

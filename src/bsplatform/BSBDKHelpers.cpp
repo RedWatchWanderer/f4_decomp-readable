@@ -4357,10 +4357,12 @@ void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
 
 // @f4 0x1425a6190  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
-extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* aKey, uint32_t* aValue)
+struct BSTScatterTableDefaultKVStorage_BNetError { unsigned __int64 Key; int Value; };   // the members used here
+
+extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(BSTScatterTableDefaultKVStorage_BNetError* dest, void* aKey, uint32_t* aValue)
 {
-    *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(aKey);
-    *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *aValue;
+    dest->Key = *reinterpret_cast<uint64_t*>(aKey);
+    dest->Value = *aValue;
 
     return dest;
 }
@@ -4785,6 +4787,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
 
 // @f4 0x1425a6540
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
+struct BSTScatterTableEntry_BNetResult { char pad00[0x10]; BSTScatterTableEntry_BNetResult* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4799,10 +4803,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(BSTScatterTableEntry_BNetResult* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

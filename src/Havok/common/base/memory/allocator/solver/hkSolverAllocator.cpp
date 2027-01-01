@@ -306,14 +306,24 @@ bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
 }
 
 // @f4 0x141e20be0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:250
-void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
+namespace ns_hkSolverAllocator_getMemoryStatistics {
+struct MemoryStatistics   // the members used here
 {
-  *u = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
-  u[3] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_currentEnd;
-  u[1] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_currentEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
-  u[2] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_peakUse;
+    __int64 m_allocated;   // 0x00
+    __int64 m_inUse;   // 0x08
+    __int64 m_peakInUse;   // 0x10
+    __int64 m_available;   // 0x18
+};
+
+void hkSolverAllocator_getMemoryStatistics(hkSolverAllocator* self,MemoryStatistics* u)
+{
+  u->m_allocated = reinterpret_cast<int64_t>(self->m_bufferEnd) - reinterpret_cast<int64_t>(self->m_bufferStart);
+  u->m_available = reinterpret_cast<int64_t>(self->m_bufferEnd) - reinterpret_cast<int64_t>(self->m_currentEnd);
+  u->m_inUse = reinterpret_cast<int64_t>(self->m_currentEnd) - reinterpret_cast<int64_t>(self->m_bufferStart);
+  u->m_peakInUse = self->m_peakUse;
   return;
 }
+}   // namespace ns_hkSolverAllocator_getMemoryStatistics
 
 // @f4 0x141e20c20  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:258
 struct BufferState

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <typeinfo>
 #include "types/BGSInstanceNamingRules.h"
+#include "types/BGSInstanceNamingRulesForm.h"
 
 // @f4 0x140049fc0  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:27
 namespace ns_BGSInstanceNamingRulesForm_ctor {
@@ -35,9 +36,9 @@ void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
 }
 
 // @f4 0x14004a000  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:42
-void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
+void BGSInstanceNamingRulesForm_ClearDataComponent(BGSInstanceNamingRulesForm* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->pInstanceNamingRules = 0;
 }
 
 // @f4 0x14004a010  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:49

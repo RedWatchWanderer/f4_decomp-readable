@@ -15,6 +15,7 @@
 #include "types/CachedValueData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140e91cb0  game/ai/CachedValues.cpp:81
 
@@ -646,10 +647,10 @@ namespace ns_CachedValues_lambda_0862fbf3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, void** aHandle)
+bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CachedValues_lambda_0862fbf3_operator_call

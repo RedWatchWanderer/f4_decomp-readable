@@ -34,16 +34,21 @@
 #include "enums/ImpactResult.h"
 #include "types/MissileProjectile.h"
 #include "types/NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140fc3090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MissileProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MissileProjectile_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MissileProjectile_lambda_3917b636_operator_call
@@ -641,10 +646,10 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 }   // namespace ns_MissileProjectile_GetAllowMovement
 
 // @f4 0x140fc46c0  game/ai/combat/MissileProjectile.cpp:138
-uint64_t MissileProjectile_Handle3DLoaded(uint64_t self)
+uint64_t MissileProjectile_Handle3DLoaded(MissileProjectile* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x260);
-    *reinterpret_cast<uint64_t*>(self + 0x260) = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t value1 = self->uiFlags;
+    self->uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
     return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 
@@ -943,7 +948,7 @@ extern uint8_t FixedStrings_strPinnedLimb[];
 uint8_t* BSUtilities_GetObjectByName(uint8_t*, uint8_t*, bool, bool);
 void Projectile_Revert(uint8_t*, uint8_t*);
 
-void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
+void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer)
 {
     uint64_t r1;
     uint64_t t2;
@@ -953,8 +958,8 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint64_t r6;
     uint8_t* t7;
     uint8_t* objectByName;
-    Projectile_Revert(self, apLoadGameBuffer);
-    *(uint32_t *)&((fields::MissileProjectile *)self)->eImpactResult = 0;
+    Projectile_Revert(reinterpret_cast<uint8_t*>(self), apLoadGameBuffer);
+    self->eImpactResult = 0;
     r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
     if ((r1 != (uint64_t)0)) {
         t2 = *(uint64_t*)(self);
@@ -1218,10 +1223,10 @@ namespace ns_MissileProjectile_lambda_bb802312_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void** aHandle)
+bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MissileProjectile_lambda_bb802312_operator_call
@@ -1230,10 +1235,10 @@ bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MissileProjectile_lambda_8f4f55ed_operator_call(unsigned int* apValue, void** appObject)
+bool MissileProjectile_lambda_8f4f55ed_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

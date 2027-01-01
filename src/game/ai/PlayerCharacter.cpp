@@ -125,6 +125,15 @@
 #include "enums/ActorValue_AVType.h"
 #include "enums/PACK_TARG_TYPE.h"
 #include "types/VATS.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/TESClass.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_BipedAnim.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_BSLight.h"
+#include "layout/PlayerCharacter.h"
+#include "layout/TES.h"
 
 // @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -153,16 +162,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PlayerCharacter_lambda_3763db3e_operator_call(void **item);
+    bool PlayerCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::PlayerCharacter_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::PlayerCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -194,13 +203,15 @@ uint32_t *PlayerCharacter_lambda_3917b636_ctor(uint32_t *destination, const uint
 
 // @f4 0x140e95970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerCharacter_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PlayerCharacter_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PlayerCharacter_lambda_3917b636_operator_call
@@ -424,10 +435,10 @@ namespace ns_ChestLooted_NotifyOfChestLooted {
 uint64_t ChestLooted_QEventSource();
 uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
-uint64_t ChestLooted_NotifyOfChestLooted(uint64_t ahChest)
+uint64_t ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahChest);
+    const uint32_t value1 = ahChest->iBits;
     outputValue1 = value1;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     const uint64_t callResult2 = BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
@@ -1713,7 +1724,7 @@ namespace ns_TravelMarkerStateChange_NotifyOfChange {
 uint64_t TravelMarkerStateChange_QEventSource();
 uint64_t BSTEventSource_TravelMarkerStateChange_Event_Notify(uint64_t, uint64_t);
 
-uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t ahMarkerRef, uint64_t apData, uint64_t aSelectedMarkerIndex, uint64_t Discovered)
+uint64_t TravelMarkerStateChange_NotifyOfChange(layout::BSPointerHandle_TESObjectREFR* ahMarkerRef, uint64_t apData, uint64_t aSelectedMarkerIndex, uint64_t Discovered)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -1722,7 +1733,7 @@ uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t ahMarkerRef, uint64_t a
         uint8_t value4;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahMarkerRef);
+    const uint32_t value1 = ahMarkerRef->iBits;
     localState1.value2 = apData;
     localState1.value3 = static_cast<uint32_t>(aSelectedMarkerIndex);
     localState1.value1 = value1;
@@ -6188,12 +6199,12 @@ struct PlayerCharacter
     BipedAnim* sp1stPersonBipedAnim;
 };
 
-extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** aspBiped)
+extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, layout::BSTSmartPointer_BipedAnim* aspBiped)
 {
     void* val = self->sp1stPersonBipedAnim;
     if (val != nullptr)
     {
-        if (val == aspBiped[0])
+        if (val == aspBiped->pPtr)
         {
             return true;
         }
@@ -6669,7 +6680,7 @@ extern uint32_t iSecondsToSleepPerUpdate_uValue_str;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t * appMain;
-extern int64_t tes_2;
+extern layout::TES* tes_2;
 extern uint32_t isecondsToSleepLow;
 extern float appTimer_fDelta;
 
@@ -6714,7 +6725,7 @@ void PlayerCharacter::PlayerSleep()
         ((Actor *)(self))->RestoreHealth(v3);
         ((Actor *)(self))->RestoreCondition(v3);
     }
-    ((Sky *)(*(uint8_t **)(tes_2 + 0x98)))->Update(appTimer_fDelta);
+    ((Sky *)(tes_2->pSky))->Update(appTimer_fDelta);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
     ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
@@ -10389,19 +10400,19 @@ void PlayerCharacter::ResetPlayerGreetFlag()
 
 // @f4 0x140ea6990  game/ai/PlayerCharacter.cpp:7743
 
-void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
+void PlayerCharacter_CheckPlayerGreetFlag(layout::PlayerCharacter* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xdfd);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 16) == 0) {
         return;
     }
     const float value2 = 5.0f;
-    const float value3 = *reinterpret_cast<const float*>(self + 0xb94);
+    const float value3 = self->fGreetTimer;
     if (value2 >= value3) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xb94) = 0;
-    *reinterpret_cast<uint8_t*>(self + 0xdfd) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0xef);
+    self->fGreetTimer = 0.0f;
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0xef);
     return;
 }
 
@@ -10409,13 +10420,13 @@ void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
 namespace ns_PlayerCharacter_ModPlayerGreetTimer {
 extern float appTimer_fDelta;
 
-void PlayerCharacter_ModPlayerGreetTimer(uint64_t self)
+void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xdfd);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if (!((value1 & 16) == 0)) {
         const float value2 = appTimer_fDelta;
-        const float value3 = *reinterpret_cast<const float*>(self + 0xb94);
-        *reinterpret_cast<float*>(self + 0xb94) = (value2 + value3);
+        const float value3 = self->fGreetTimer;
+        self->fGreetTimer = (value2 + value3);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -10735,9 +10746,9 @@ bool PlayerCharacter::GetCanForceGreet()
 
 // @f4 0x140ea6b30  game/ai/PlayerCharacter.cpp:7875
 // Answers whether the flag at offset 0xcf0 is set.
-bool PlayerCharacter_IsAMurderer(const char* object)
+bool PlayerCharacter_IsAMurderer(const layout::PlayerCharacter* object)
 {
-    return object[0xcf0] != 0;
+    return object->cMurder != 0;
 }
 
 // @f4 0x140ea6b50  game/ai/PlayerCharacter.cpp:7879
@@ -11433,9 +11444,9 @@ bool PlayerCharacter::ActivatePickRef()
 
 // @f4 0x140ead9c0  game/ai/PlayerCharacter.cpp:9418
 // src: reasoned - read qword at offset 0xbd8
-long long PlayerCharacter_CalculateClassCharGen(void* self)
+TESClass* PlayerCharacter_CalculateClassCharGen(layout::PlayerCharacter* self)
 {
-    return *(long long*)((char*)self + 0xbd8);
+    return self->pDefaultClass;
 }
 
 // @f4 0x140ead9d0  game/ai/PlayerCharacter.cpp:12173
@@ -20752,7 +20763,7 @@ namespace ns_PlayerCharacter_HandleAttributeDamaged {
 
 extern float fLowHealthTutorialPercentage_uValue_str;
 extern float fLowStaminaTutorialPercentage_uValue_str;
-extern uint64_t pSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 bool HandleShowTutorialMenu(uint8_t*, float, float, int32_t);
 uint8_t* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -20768,7 +20779,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
     bool r3;
     uint8_t* instance3;
     bool r5;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0)) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
         if (((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8))) {
             if (((uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0)) {
@@ -23244,18 +23255,18 @@ void PlayerCharacter::UpdateHighSpeedLoadingFlag() {
 
 // @f4 0x140eb9380  game/ai/PlayerCharacter.cpp:15917
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
-uint64_t PlayerCharacter_ShowPipboyLight(uint64_t, bool, uint32_t);
+uint64_t PlayerCharacter_ShowPipboyLight(layout::PlayerCharacter*, bool, uint32_t);
 uint64_t BSInputDeviceManager_SetInputDeviceLightState(uint64_t, uint32_t, bool);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
+uint64_t PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
+    BSLight* value1 = self->spPipboyLight.m_pObject;
     UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
+    BSLight* value3 = self->spPipboyLight.m_pObject;
     PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
+    BSLight* value5 = self->spPipboyLight.m_pObject;
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     return BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
 }

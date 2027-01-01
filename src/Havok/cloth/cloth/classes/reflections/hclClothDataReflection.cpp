@@ -177,6 +177,9 @@ void hkArray_hclSimClothData_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* 
 
 // @f4 0x141df9200  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor {
+class hclTransformSetDefinition;
+struct hkArray_hclTransformSetDefinition { const hclTransformSetDefinition** m_data; };   // the members used here
+
 // hkContainerHeapAllocator::s_alloc — first field is the vtable pointer // src: reasoned
 struct hkContainerHeapAllocator_s {
     void* vtable;
@@ -185,9 +188,9 @@ struct hkContainerHeapAllocator_s {
 extern hkContainerHeapAllocator_s hkContainerHeapAllocator_s_alloc;
 
 // hkArray<hclTransformSetDefinition const*,hkContainerHeapAllocator>::~hkArray // src: PDB 1.10.155
-void hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor(void* _this) {
+void hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor(hkArray_hclTransformSetDefinition* _this) {
     // hkArray layout: m_data (0x0), m_size (0x8), m_capacityAndFlags (0xC) // src: reasoned
-    void** m_data = (void**)_this;
+    hkArray_hclTransformSetDefinition* m_data = _this;
     int32_t* m_size = (int32_t*)((uint8_t*)_this + 8);
     int32_t* m_capacityAndFlags = (int32_t*)((uint8_t*)_this + 0xC);
 
@@ -195,14 +198,14 @@ void hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor(void* _this
     *m_size = 0;
 
     if (capacityAndFlags >= 0) {
-        void* data = *m_data;
+        void* data = m_data->m_data;
         // bufFree via vtable[4] (offset 0x20), this=&hkContainerHeapAllocator_s_alloc // src: reasoned
         void** vtable = (void**)hkContainerHeapAllocator_s_alloc.vtable;
         reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * 8);
-        *m_data = 0;
+        m_data->m_data = nullptr;
         *m_capacityAndFlags = 0x80000000;
     } else {
-        *m_data = 0;
+        m_data->m_data = nullptr;
         *m_capacityAndFlags = 0x80000000;
     }
 }

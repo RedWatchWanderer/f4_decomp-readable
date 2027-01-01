@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
+#include "layout/Internal_VDescTable.h"
+#include "layout/NF_util_NativeFunctionBase.h"
 
 // @f4 0x14270d330  bsscript/BSScriptNativeFunction.cpp:45
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetName {
@@ -202,9 +204,9 @@ IFunction::FunctionType GetFunctionType(const NativeFunctionBase*)
 // Reads the 32-bit field at offset 0x44.
 // src: reasoned name (field getter)
 
-uint32_t BSScript_NF_util_NativeFunctionBase_GetUserFlags(void* self)
+uint32_t BSScript_NF_util_NativeFunctionBase_GetUserFlags(layout::NF_util_NativeFunctionBase* self)
 {
-    return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x44);
+    return self->uiUserFlags;
 }
 
 // @f4 0x14270d400  bsscript/BSScriptNativeFunction.cpp:99
@@ -300,9 +302,9 @@ bool NativeFunctionBase::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTask
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
-void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, bool abTaskletCallable)
+void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(layout::NF_util_NativeFunctionBase* self, bool abTaskletCallable)
 {
-    *(static_cast<char*>(self) + 0x41) = abTaskletCallable;
+    self->bCallableFromTasklet = abTaskletCallable;
 }
 
 // @f4 0x14270d970  bsscript/BSScriptNativeFunction.cpp:165
@@ -471,40 +473,40 @@ extern uint8_t sNativeParam10NameC[];
 extern uint8_t sNativeParam11NameC[];
 uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
 
-void BSScript_NF_util_NativeFunctionBase_InitParamNames(uint8_t* self, uint32_t auiParamCount)
+void BSScript_NF_util_NativeFunctionBase_InitParamNames(layout::NF_util_NativeFunctionBase* self, uint32_t auiParamCount)
 {
     if ((auiParamCount >= 1)) {
-        BSFixedString_operator_assign((uint8_t*)*(uint64_t*)(self + 0x30), sNativeParam1NameC);
+        BSFixedString_operator_assign((uint8_t*)self->kDescTable.pEntries, sNativeParam1NameC);
     }
     if ((auiParamCount >= 2)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x10), sNativeParam2NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x10), sNativeParam2NameC);
     }
     if ((auiParamCount >= 3)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x20), sNativeParam3NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x20), sNativeParam3NameC);
     }
     if ((auiParamCount >= 4)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x30), sNativeParam4NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x30), sNativeParam4NameC);
     }
     if ((auiParamCount >= 5)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x40), sNativeParam5NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x40), sNativeParam5NameC);
     }
     if ((auiParamCount >= 6)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x50), sNativeParam6NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x50), sNativeParam6NameC);
     }
     if ((auiParamCount >= 7)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x60), sNativeParam7NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x60), sNativeParam7NameC);
     }
     if ((auiParamCount >= 8)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x70), sNativeParam8NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x70), sNativeParam8NameC);
     }
     if ((auiParamCount >= 9)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) - 0xffffffffffffff80ull), sNativeParam9NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) - 0xffffffffffffff80ull), sNativeParam9NameC);
     }
     if ((auiParamCount >= 0xa)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x90), sNativeParam10NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0x90), sNativeParam10NameC);
     }
     if ((auiParamCount >= 0xb)) {
-        BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0xa0), sNativeParam11NameC);
+        BSFixedString_operator_assign((uint8_t*)(reinterpret_cast<uint64_t>(self->kDescTable.pEntries) + (uint64_t)0xa0), sNativeParam11NameC);
         return;
     } else {
         return;

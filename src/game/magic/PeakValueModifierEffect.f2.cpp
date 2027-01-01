@@ -5,6 +5,8 @@
 #include <math.h>
 #include "types/BGSKeyword.h"
 #include "types/ActiveEffect.h"
+#include "types/PeakValueModifierEffect.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
 
 // @f4 0x140c79ea0  game/magic/PeakValueModifierEffect.cpp:115
 namespace ns_PeakValueModifierEffect_FindListPosition {
@@ -162,9 +164,17 @@ void PeakValueModifierEffect::FindListPosition() {
 }   // namespace ns_PeakValueModifierEffect_FindListPosition
 
 // @f4 0x140c7a1f0  game/magic/PeakValueModifierEffect.cpp:124
+namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call {
+struct lambda_6dce7675   // the members used here
+{
+    PeakValueModifierEffect* __this;   // 0x00
+    PeakValueModifierEffect** pinsertAfter;   // 0x08
+    PeakValueModifierEffect** poldHead;   // 0x10
+};
+
 void* ActiveEffect_QEffectSetting(void*);
 float ActiveEffect_GetMagnitude(void*);
-uint32_t PeakValueModifierEffect_IsPeakValueMatch(uint64_t a1,int64_t a2);
+uint32_t PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* a1,int64_t a2);
 
 static inline bool Cond_1(int64_t * a2)
 {
@@ -195,15 +205,15 @@ static inline bool Cond_6(int64_t * a2)
     return Cond_5(a2);
 }
 
-uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,int64_t *arspEffect)
+uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(lambda_6dce7675* self,layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
 
   void * __restrict pv2;
 
-  if (!(Cond_6(arspEffect))) {
-  pv2 = ActiveEffect_QEffectSetting((void *)*arspEffect);
+  if (!(Cond_6(reinterpret_cast<int64_t*>(arspEffect)))) {
+  pv2 = ActiveEffect_QEffectSetting((void *)arspEffect->pPtr);
   if (*(int *)((int64_t)pv2 + 0xd0) == 0x22) {
-    pv2 = (void *)*arspEffect;
+    pv2 = (void *)arspEffect->pPtr;
   }
   else {
     pv2 = (void *)0x0;
@@ -212,7 +222,7 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,in
 
           uint8_t c1;
 
-          c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(*self,(uint64_t)(pv2)));
+          c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(self->__this,(uint64_t)(pv2)));
 
           if (Cond_2(c1)) {
             unsigned int bits;
@@ -221,16 +231,16 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,in
               {
                 float f4;
     f3 = ActiveEffect_GetMagnitude(pv2);
-    f4 = ActiveEffect_GetMagnitude((void *)*self);
-    if ((fabsf(f3) > fabsf(f4)) && ((*(void **)self[1] == (void *)0x0 || (f4 = ActiveEffect_GetMagnitude(*(void **)self[1]), fabsf(f3) < fabsf(f4))))) {
-      *(void **)self[1] = pv2;
+    f4 = ActiveEffect_GetMagnitude((void *)self->__this);
+    if ((fabsf(f3) > fabsf(f4)) && ((*(void **)self->pinsertAfter == (void *)0x0 || (f4 = ActiveEffect_GetMagnitude(*(void **)self->pinsertAfter), fabsf(f3) < fabsf(f4))))) {
+      *(void **)self->pinsertAfter = pv2;
     }
     }
               bits = *(unsigned int *)((uint64_t)pv2 + 0x84);
     bits >>= 10;
     }
             if (Cond_4(bits)) {
-      *(void **)self[2] = pv2;
+      *(void **)self->poldHead = pv2;
     }
     return 1;
   }
@@ -241,3 +251,4 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,in
     return 1;
   }
 }
+}   // namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call

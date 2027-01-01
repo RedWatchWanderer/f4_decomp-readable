@@ -46,6 +46,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/MODEL_STATE.h"
 #include "types/ActiveEffect.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x140d586f0  game/misc/TaskQueueInterface.cpp:360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -4164,7 +4165,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueTintScenegraph(RefObject* a_object, const float* a_values);
+    void QueueTintScenegraph(RefObject* a_object, const NiColorA* a_values);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4176,7 +4177,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x5f with the object and four values; queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueTintScenegraph(RefObject* apRoot, const float* arColor)
+void TaskQueueInterface::QueueTintScenegraph(RefObject* apRoot, const NiColorA* arColor)
 {
     if (!apRoot) {
         return;
@@ -4186,10 +4187,10 @@ void TaskQueueInterface::QueueTintScenegraph(RefObject* apRoot, const float* arC
     memset(&task, 0, sizeof(task));
     task.type = 0x5f;
     task.arg1 = apRoot;
-    task.f0 = arColor[0];
-    task.f1 = arColor[1];
-    task.f2 = arColor[2];
-    task.f3 = arColor[3];
+    task.f0 = arColor->r;
+    task.f1 = arColor->g;
+    task.f2 = arColor->b;
+    task.f3 = arColor->a;
     if (TaskQueueInterface_bActive) {
         const uint32_t owner = TaskQueueInterface_ThreadID;
         if (owner != GetCurrentThreadId()) {

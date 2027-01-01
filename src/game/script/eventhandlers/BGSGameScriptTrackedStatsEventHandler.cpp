@@ -27,6 +27,10 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTSmartPointer_Object.h"
+#include "layout/BSTSmartPointer_StatsEventList.h"
 
 // @f4 0x141474910  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:228
 namespace ns_GameScript_TrackedStatsEventHandler_ctor {
@@ -1373,6 +1377,8 @@ extern "C" void BGSGameScriptTrackedStatsEventHandler_lambda_a46d6316_operator_c
 
 // @f4 0x141476080  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:409
 namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1a42f860_operator_call {
+struct lambda_1a42f860 { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -1392,10 +1398,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptTrackedStatsEventHandler_lambda_1a42f860_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptTrackedStatsEventHandler_lambda_1a42f860_operator_call(const lambda_1a42f860* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTracked stat events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTracked stat events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1a42f860_operator_call
@@ -1429,10 +1435,10 @@ namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_f7b3ad90_operator_call
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptTrackedStatsEventHandler_lambda_f7b3ad90_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptTrackedStatsEventHandler_lambda_f7b3ad90_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_f7b3ad90_operator_call
@@ -1442,10 +1448,10 @@ namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_feeb2cc8_operator_call
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptTrackedStatsEventHandler_lambda_feeb2cc8_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptTrackedStatsEventHandler_lambda_feeb2cc8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_feeb2cc8_operator_call
@@ -1530,11 +1536,11 @@ struct ValidationVisitor
     void* unk20;
 };
 
-uint32_t BGSGameScriptTrackedStatsEventHandler_lambda_6b907b9b_operator_call(ValidationVisitor* visitor, void* aKey, void** apValue)
+uint32_t BGSGameScriptTrackedStatsEventHandler_lambda_6b907b9b_operator_call(ValidationVisitor* visitor, void* aKey, layout::BSTSmartPointer_StatsEventList* apValue)
 {
     *visitor->result = (*visitor->result != 0 && BGSGameScriptTrackedStatsEventHandler_lambda_da361e62_operator_call(visitor->unk08)) ? 1 : 0;
-    if (*apValue) {
-        *visitor->result = (*visitor->result != 0 && GameScript_Internal_StatsEventList_Save(*apValue, visitor->unk10, visitor->unk18, visitor->unk20)) ? 1 : 0;
+    if (apValue->pPtr) {
+        *visitor->result = (*visitor->result != 0 && GameScript_Internal_StatsEventList_Save(apValue->pPtr, visitor->unk10, visitor->unk18, visitor->unk20)) ? 1 : 0;
     } else {
         *visitor->result = (*visitor->result != 0 && GameScript_Internal_StatsEventList_SaveEmpty(visitor->unk20)) ? 1 : 0;
     }
@@ -2665,12 +2671,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_StatsEventList(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_StatsEventList(TargetObject* object, void* aKey, layout::BSTSmartPointer_StatsEventList* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_StatsEventList
@@ -2712,11 +2718,11 @@ struct Record {
 };
 
 // src: reasoned; copies the object (with a reference, BSScript_Object_IncRef) and the value into the record. Name unknown.
-Record* BSTTuple_ctor_BSScript(Record* record, void* const* arFirst, const unsigned int* arSecond)
+Record* BSTTuple_ctor_BSScript(Record* record, const layout::BSTSmartPointer_Object* arFirst, const unsigned int* arSecond)
 {
-    record->object = *arFirst;
-    if (*arFirst) {
-        BSScript_Object_IncRef(*arFirst);
+    record->object = arFirst->pPtr;
+    if (arFirst->pPtr) {
+        BSScript_Object_IncRef(arFirst->pPtr);
     }
     record->value = *arSecond;
     return record;
@@ -3528,14 +3534,14 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_StatsEventList(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_StatsEventList(TargetObject* apEntry, void* apNext, void* aKey, layout::BSTSmartPointer_StatsEventList* aValue)
 {
     if (apEntry == NULL)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_StatsEventList

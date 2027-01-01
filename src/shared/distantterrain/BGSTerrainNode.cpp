@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "fields/BGSTerrainNode.h"
 #include "enums/BSResource.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407c5010  shared/distantterrain/BGSTerrainNode.cpp:134
 namespace ns_BGSTerrainNode_dtor {
@@ -1845,12 +1846,12 @@ bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& aLine0, const 
 // @f4 0x1407c78d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

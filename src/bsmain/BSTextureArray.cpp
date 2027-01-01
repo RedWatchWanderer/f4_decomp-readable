@@ -32,6 +32,8 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "types/BSTextureArray_Texture.h"
+#include "layout/BSGraphics_Texture.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141ce5bd0  bsmain/BSTextureArray.cpp:1186
 namespace ns_BSTextureArray_Texture_dtor {
@@ -629,6 +631,21 @@ void BSTextureArray_StaticTextureIndexed_dtor(StaticTextureIndexed* self)
 
 // @f4 0x141ce69a0  bsmain/BSTextureArray.cpp:1512
 namespace ns_BSTextureArray_StaticTextureIndexed_StartLoadSlices {
+struct BSTArray_ID { void* pBuffer; char pad08[0x10]; };   // the members used here
+struct StaticTextureIndexed   // the members used here
+{
+    char pad00[0x38];
+    layout::BSGraphics_Texture* pRendererTexture;   // 0x38
+    char pad40[0x8];
+    unsigned int uiSliceCount;   // 0x48
+    char pad4c[0x4];
+    unsigned int uiLoadCount;   // 0x50
+    unsigned int uiStreamLoadedCount;   // 0x54
+    unsigned int uiLooseLoadedCount;   // 0x58
+    unsigned int uiFailureCount;   // 0x5c
+    BSTArray_ID ContainedIDs;   // 0x60
+};
+
 extern unsigned char BSGraphics_gRenderer[];
 struct VolatileSlot
 {
@@ -648,13 +665,13 @@ extern "C" unsigned char BSTextureArray_StaticTexture_LoadSliceFromDesc(__int64,
 __int64 BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(__int64, int) throw();
 void* BSGraphics_Renderer_DecRef_Texture(__int64, __int64);
 
-int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 apToLoadA, unsigned int auiLoadCount)
+int BSTextureArray_StaticTextureIndexed_StartLoadSlices(StaticTextureIndexed* self, __int64 apToLoadA, unsigned int auiLoadCount)
 {
     unsigned int v1007;
     unsigned int v1008;
     __int64 v1009;
-    __int64 v1010;
-    __int64 v1011;
+    StaticTextureIndexed* v1010;
+    layout::BSGraphics_Texture* v1011;
     __int64 v1012;
     __int64 v1026;
     unsigned int v1027;
@@ -677,7 +694,7 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 ap
     __int64 v1056;
     unsigned char v1055;
     __int64 v1058;
-    __int64 v1059;
+    StaticTextureIndexed* v1059;
     unsigned char loadSliceFromDesc;
     __int64 v1073;
     __int64 v1074;
@@ -699,36 +716,36 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 ap
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (unsigned int)((unsigned int)(auiLoadCount));
     v1009 = (__int64)((__int64)(apToLoadA));
-    v1010 = (__int64)((__int64)(self));
+    v1010 = self;
     __int64 setSize;
-    if ((unsigned int)(auiLoadCount) > (unsigned int)*(int*)((char*)((__int64)(self)) + 72)) {
-        v1011 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
+    if ((unsigned int)(auiLoadCount) > (unsigned int)self->uiSliceCount) {
+        v1011 = self->pRendererTexture;
         if (v1011 != (__int64)0) {
             v1012 = (__int64)((__int64)BSGraphics_gRenderer);
             BSGraphics_Renderer_DecRef_Texture((__int64)(v1012), (__int64)(v1011));
-            *(__int64*)((char*)(v1010) + 56) = (__int64)(v1007);
+            v1010->pRendererTexture = reinterpret_cast<layout::BSGraphics_Texture*>((__int64)(v1007));
         }
-        v1026 = (__int64)(v1010 + (__int64)96);
-        if ((__int64)*(__int64*)((char*)(v1010) + 96) != v1007) {
+        v1026 = (__int64)(reinterpret_cast<__int64>(v1010) + (__int64)96);
+        if ((__int64)v1010->ContainedIDs.pBuffer != v1007) {
             *(int*)((char*)(v1026) + 16) = (int)((unsigned int)(v1007));
         }
         v1027 = (unsigned int)(v1008);
         setSize = (__int64)BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize((__int64)(v1026), (int)((int)(v1027)));
-        *(int*)((char*)(v1010) + 72) = (int)(v1008);
+        v1010->uiSliceCount = (int)(v1008);
     }
     ((VolatileSlot*)((char*)(v1010) + 88))->value = (unsigned int)((unsigned int)(v1007));
-    *(int*)((char*)(v1010) + 80) = (int)(v1008);
-    *(int*)((char*)(v1010) + 92) = (int)(v1008);
-    *(int*)((char*)(v1010) + 84) = (int)((unsigned int)(v1007));
+    v1010->uiLoadCount = (int)(v1008);
+    v1010->uiFailureCount = (int)(v1008);
+    v1010->uiStreamLoadedCount = (int)((unsigned int)(v1007));
     if (v1008 != (unsigned int)0) {
         v1040 = (__int64)(v1009 + (__int64)12);
         do {
             v1041 = (unsigned int)(*(int*)((char*)(v1040)));
             *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)((unsigned char)0);
-            if ((unsigned int)(v1041) < (unsigned int)*(int*)((char*)(v1010) + 72)) {
+            if ((unsigned int)(v1041) < (unsigned int)v1010->uiSliceCount) {
                 t10 = (__int64)(v1041 << (int)1);
                 v1042 = (__int64)(v1041 + t10);
-                v1043 = (__int64)(*(__int64*)((char*)(v1010) + 96));
+                v1043 = (__int64)(v1010->ContainedIDs.pBuffer);
                 v1044 = (unsigned int)(*(int*)((char*)(v1043) + (v1042)*4 + 4));
                 t11 = (__int64)(v1042 << (int)2);
                 v1045 = (__int64)(v1043 + t11);
@@ -745,24 +762,24 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 ap
                 t14 = (unsigned char)(v1055 & v1054);
                 if (t14 != (unsigned char)0) {
                     *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)((unsigned char)1);
-                    *(int*)((char*)(v1010) + 92) -= (int)1;
-                    *(int*)((char*)(v1010) + 88) += (int)1;
+                    v1010->uiFailureCount -= (int)1;
+                    v1010->uiLooseLoadedCount += (int)1;
                     continue;
                 }
                 v1056 = (unsigned int)((unsigned int)(v1007));
                 v1058 = (__int64)&((LoadDesc*)(v1009))[v1056];
-                v1059 = (__int64)(v1010);
+                v1059 = v1010;
                 loadSliceFromDesc = (unsigned char)BSTextureArray_StaticTexture_LoadSliceFromDesc((__int64)(v1059), (__int64)(v1058), (__int64)(v1045));
-                if ((__int64)*(__int64*)((char*)(v1010) + 56) == (__int64)0) goto LocalL;
+                if ((__int64)v1010->pRendererTexture == (__int64)0) goto LocalL;
                 if ((unsigned char)*(unsigned char*)((char*)(v1040) + 8) != (unsigned char)0) {
-                    *(int*)((char*)(v1010) + 92) -= (int)1;
+                    v1010->uiFailureCount -= (int)1;
                     if (loadSliceFromDesc != (unsigned char)0) {
-                        *(int*)((char*)(v1010) + 88) += (int)1;
+                        v1010->uiLooseLoadedCount += (int)1;
                     }
                     v1073 = (unsigned int)(*(int*)((char*)(v1040)));
                     t24 = (v1073 << (int)1);
                     v1074 = (__int64)(v1073 + t24);
-                    v1075 = (__int64)(*(__int64*)((char*)(v1010) + 96));
+                    v1075 = (__int64)(v1010->ContainedIDs.pBuffer);
                     t25 = (__int64)(v1074 << (int)2);
                     v1076 = (__int64)(v1075 + t25);
                     v1077 = (unsigned int)(*(int*)((char*)(v1040) - 4));
@@ -779,7 +796,7 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 ap
         } while (((++v1007), (v1040 = (__int64)(v1040 + (__int64)24)), v1007) < v1008);
         LocalL:;
     }
-    v1084 = (unsigned int)(v1008 - (unsigned int)*(int*)((char*)(v1010) + 92));
+    v1084 = (unsigned int)(v1008 - (unsigned int)v1010->uiFailureCount);
     v1087 = (unsigned int)(v1084);
     return (int)((int)(v1087));
 }
@@ -1119,9 +1136,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSTextureArray_lambda_aeb65394_operator_call(HandleOwner* owner, void** handle)
+bool BSTextureArray_lambda_aeb65394_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

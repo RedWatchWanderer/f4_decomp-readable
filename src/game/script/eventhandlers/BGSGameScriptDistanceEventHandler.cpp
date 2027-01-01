@@ -31,6 +31,9 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x14147a360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -709,6 +712,8 @@ bool GameScript_Internal_DistanceEventData_Save(
 
 // @f4 0x14147bae0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:288
 namespace ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches {
+struct DistanceEventData { char pad00[0x8]; layout::BSTSmartPointer_Object pObject; };   // the members used here
+
 struct IVirtualMachine {
     virtual void Unk_00();
     virtual void SetLoader();
@@ -767,13 +772,13 @@ extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_vf
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
 int BSFixedString_QLength(__int64);
-__int64 BSScript_Object_GetHandle(__int64);
+__int64 BSScript_Object_GetHandle(layout::BSScript_Object*);
 void BSScript_ICachedErrorMessage_ctor(__int64);
 void BSScript_ICachedErrorMessage_dtor(__int64);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, int);
-unsigned char BSScript_IsTypeOrParentType(__int64, __int64);
+unsigned char BSScript_IsTypeOrParentType(__int64, layout::BSScript_Object*);
 
-void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int64 apLinePrefix, unsigned __int64 aObject, __int64 aScriptName, __int64 aVM)
+void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData* obj, __int64 apLinePrefix, unsigned __int64 aObject, __int64 aScriptName, __int64 aVM)
 {
     struct Locals {
         __int64 first;
@@ -784,22 +789,22 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
         __int64 sixth;
         __int64 seventh;
     } locals;
-    __int64 value4;
+    layout::BSScript_Object* value4;
     __int64 value5;
     __int64 value6;
     __int64 value7;
     __int64 fourth2;
     __int64 third2;
-    value4 = *(__int64*)(obj + 8);
+    value4 = obj->pObject.pPtr;
     if (value4 != 0) {
         if (BSScript_Object_GetHandle(value4) == aObject) {
             if ((unsigned int)BSFixedString_QLength(aScriptName) != 0) {
-                if (BSScript_IsTypeOrParentType(aScriptName, *(__int64*)(obj + 8)) == 0) return;
+                if (BSScript_IsTypeOrParentType(aScriptName, obj->pObject.pPtr) == 0) return;
             }
             locals.fourth = apLinePrefix;
             locals.fifth = aScriptName;
             locals.sixth = aVM;
-            locals.seventh = obj;
+            locals.seventh = reinterpret_cast<__int64>(obj);
             value5 = ((IVirtualMachine*)aVM)->GetErrorLogger();
             value6 = (__int64)&locals;
             value7 = value5;
@@ -820,12 +825,14 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
 
 // @f4 0x14147bcc0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:229
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call {
+struct lambda_7bc3597f { unsigned __int64* uiobjectID; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call(void* apArg1, void* arsError)
+void BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call(lambda_7bc3597f* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiobjectID;
     void* v2 = *(void**)v1;
     char sbuffer[1024];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding distance event registration", v2);
@@ -1057,6 +1064,8 @@ bool EventArgumentPacker::BGSGameScriptDistanceEventHandler_lambda_a3690e09_oper
 
 // @f4 0x14147c3e0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:591
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_6706071d_operator_call {
+struct lambda_6706071d { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -1076,10 +1085,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptDistanceEventHandler_lambda_6706071d_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptDistanceEventHandler_lambda_6706071d_operator_call(const lambda_6706071d* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sDistance Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sDistance Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_6706071d_operator_call
@@ -1089,10 +1098,10 @@ namespace ns_BGSGameScriptDistanceEventHandler_lambda_c5bcb1cb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptDistanceEventHandler_lambda_c5bcb1cb_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptDistanceEventHandler_lambda_c5bcb1cb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_c5bcb1cb_operator_call
@@ -1102,10 +1111,10 @@ namespace ns_BGSGameScriptDistanceEventHandler_lambda_0c70862c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptDistanceEventHandler_lambda_0c70862c_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptDistanceEventHandler_lambda_0c70862c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_0c70862c_operator_call

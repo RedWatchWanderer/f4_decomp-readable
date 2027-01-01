@@ -1279,6 +1279,8 @@ void hkArray_clearAndDeallocate_hkEnum(hkArray48* self) {
 
 // @f4 0x141f797b0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hkEnum {
+struct hkEnum_State { unsigned char m_storage; };   // the members used here
+
 struct GrowResult {
     uint32_t status;
 };
@@ -1300,14 +1302,14 @@ inline void ConstructFill(uint8_t* bytes, int32_t count, const uint8_t& fill) {
 }
 
 // Resizes the array to size, filling new bytes with *fill (growing the buffer, at least doubling, when needed).
-void hkArray_setSize_hkEnum(ByteArray* array, int32_t size, const uint8_t* fill) {
+void hkArray_setSize_hkEnum(ByteArray* array, int32_t size, const hkEnum_State* fill) {
     int32_t capacity = array->capacityAndFlags & 0x3fffffff;
     if (capacity < size) {
         int32_t doubled = capacity * 2;
         GrowResult result;
         hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, array, size < doubled ? doubled : size, 1);
     }
-    ConstructFill(array->data + array->size, size - array->size, *fill);
+    ConstructFill(array->data + array->size, size - array->size, fill->m_storage);
     array->size = size;
 }
 }   // namespace ns_hkArray_setSize_hkEnum

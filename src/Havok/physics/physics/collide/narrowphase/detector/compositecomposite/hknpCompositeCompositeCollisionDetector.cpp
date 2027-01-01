@@ -9,6 +9,10 @@
 #include "shared/hknpQueryFilterData.h"
 #include "havok_base.h"
 #include "types/hknpShapeTagPathEntry.h"
+#include "layout/hknpBody.h"
+#include "layout/hknpCollisionFlags.h"
+#include "layout/hknpMaterialId.h"
+#include "layout/hknpModifierManager.h"
 
 // @f4 0x14176c2b0  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionDetector.cpp:554
 // Base implementation: the detector keeps no collision cache of its own.
@@ -243,10 +247,10 @@ void hknpShapeTagCodec::decodeImpl(const hknpShapeTagPathEntry* shapeTagPath, in
 }   // namespace ns_hknpShapeTagCodec_decodeImpl
 
 // @f4 0x14176e1f0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:56
-uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5)
+uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(layout::hknpModifierManager* argument1,uint32_t *argument2,int64_t argument3,hknpCdBodyBase* argument4, hknpCdBodyBase* argument5)
 {
-  *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument5 + 0x70) * 0x50) |
-             *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument4 + 0x70) * 0x50) |
-             *(uint32_t *)(*argument5 + 0x40) | *(uint32_t *)(*argument4 + 0x40) | *(uint32_t *)(argument1 + 0x5f0);
+  *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_materialId.m_value * 0x50) |
+             *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_materialId.m_value * 0x50) |
+             (reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_flags.m_storage | (reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
   return argument2;
 }

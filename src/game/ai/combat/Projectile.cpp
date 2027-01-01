@@ -70,16 +70,30 @@
 #include "types/EnchantmentItem.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESObjectCELL.h"
+#include "types/ActorCause.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "layout/BSPointerHandle_Projectile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_ActorCause.h"
+#include "layout/NiPointer_bhkNPCollisionObject.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/Projectile.h"
 
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Projectile_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Projectile_lambda_3917b636_operator_call
@@ -1026,12 +1040,14 @@ void Projectile_Manager_DeleteProjectile(void* unused, Projectile& obj)
 
 // @f4 0x140fc9910  game/ai/combat/Projectile.cpp:5139
 namespace ns_Projectile_KillAllFunctor_operator_call {
+struct BSPointerHandleSmartPointer { Projectile* m_pObject; };   // the members used here
+
 void Projectile_Kill(void* ptr);
 
-int32_t Projectile_KillAllFunctor_operator_call(void* unused, const void** aspProjectile)
+int32_t Projectile_KillAllFunctor_operator_call(void* unused, const BSPointerHandleSmartPointer* aspProjectile)
 {
-    if (*aspProjectile != nullptr)
-        Projectile_Kill(const_cast<void*>(*aspProjectile));
+    if (aspProjectile->m_pObject != nullptr)
+        Projectile_Kill(reinterpret_cast<void*>(aspProjectile->m_pObject));
     return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_KillAllFunctor_operator_call
@@ -1054,7 +1070,7 @@ void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(unsig
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_Projectile(unsigned int* aHandle, Hazard* apHazard)
+bool operator_eq_Projectile(layout::BSPointerHandle_Projectile* aHandle, Hazard* apHazard)
 {
     unsigned int iBits;
 
@@ -1063,9 +1079,9 @@ bool operator_eq_Projectile(unsigned int* aHandle, Hazard* apHazard)
             iBits = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(&iBits, apHazard);
-        if (iBits == *aHandle)
+        if (iBits == aHandle->iBits)
             goto equal;
-    } else if (*aHandle == BSUntypedPointerHandle_21_5_hNull) {
+    } else if (aHandle->iBits == BSUntypedPointerHandle_21_5_hNull) {
         goto equal;
     }
     return false;
@@ -2504,7 +2520,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x140fce280  game/ai/combat/Projectile.cpp:5798
 // Projectile_GetProjectileBase: qword field getter at far offset 0xe0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Projectile_GetProjectileBase(void* self) { return *(long long*)((char*)self + 0xe0); }
+long long Projectile_GetProjectileBase(layout::Projectile* self) { return reinterpret_cast<long long>(self->data.pObjectReference); }
 
 // @f4 0x140fce5e0  game/ai/combat/Projectile.cpp:5554
 namespace ns_Projectile_GetTotalDamage {
@@ -2778,7 +2794,7 @@ extern "C" void Projectile_SetCollisionController(RefCountedObject* self, RefCou
 // @f4 0x140fce8a0  game/ai/combat/Projectile.cpp:647
 // Projectile_QCollisionController: qword field getter at far offset 0x170.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Projectile_QCollisionController(void* self) { return *(long long*)((char*)self + 0x170); }
+bhkNPCollisionObject* Projectile_QCollisionController(layout::Projectile* self) { return self->spCollisionObject.m_pObject; }
 
 // @f4 0x140fce8b0  game/ai/combat/Projectile.cpp:664
 namespace ns_Projectile_SetActorCause {
@@ -2827,7 +2843,7 @@ void Projectile::SetActorCause(ActorCause* apActorCause)
 // @f4 0x140fce8e0  game/ai/combat/Projectile.cpp:665
 // Projectile_GetActorCause: qword field getter at far offset 0x1a0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Projectile_GetActorCause(void* self) { return *(long long*)((char*)self + 0x1a0); }
+ActorCause* Projectile_GetActorCause(layout::Projectile* self) { return self->spActorCause.m_pObject; }
 
 // @f4 0x140fce8f0  game/ai/combat/Projectile.cpp:4186
 namespace ns_Projectile_GetImpactData_TESObjectREFR {
@@ -4068,9 +4084,9 @@ public:
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t Projectile_HandleNew3D(uint64_t self, uint64_t ap3D)
+uint64_t Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
     reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
     const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
@@ -4436,14 +4452,14 @@ struct Projectile {
     TESBoundObject* data_pObjectReference;
 };
 
-extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* arFilter)
+extern "C" void Projectile_GetCollisionFilter(Projectile* self, CFilter* arFilter)
 {
-    *arFilter = 0;
+    arFilter->uiFilter = 0;
     uint32_t v = BGSProjectile_GetCollisionLayer(self->data_pObjectReference);
-    *arFilter = (*arFilter & 0xffffff80U) | (v & 0x7fU);
+    arFilter->uiFilter = (arFilter->uiFilter & 0xffffff80U) | (v & 0x7fU);
     uint32_t r = reinterpret_cast< ::Projectile*>(self)->GetCollisionGroup();
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(arFilter) + 2) = 0;
-    *arFilter |= r << 16;
+    arFilter->uiFilter |= r << 16;
 }
 }   // namespace ns_Projectile_GetCollisionFilter
 
@@ -8316,11 +8332,11 @@ struct Projectile_lambda_e1a4d50e_operator_call_Struct {
     uint64_t unk10;
 };
 
-extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d50e_operator_call_Struct* self, void** arInvItem)
+extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d50e_operator_call_Struct* self, BGSInventoryItem* arInvItem)
 {
-    void* p = *arInvItem;
+    TESBoundObject* p = arInvItem->pObject;
     if (p != nullptr) {
-        uint8_t value = *(reinterpret_cast<uint8_t*>(p) + 0x1A);
+        uint8_t value = p->cFormType;
         if (value == *self->unk00) {
             BSTArray_unsigned_int_BSScrapArrayAllocator_Add(reinterpret_cast<void*>(self->unk08), reinterpret_cast<void*>(self->unk10));
         }
@@ -8934,9 +8950,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** aHandle)
+bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -8949,10 +8965,10 @@ bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** aHandle
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, void** appObject)
+bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -8961,10 +8977,10 @@ namespace ns_Projectile_lambda_802bcb61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_802bcb61_operator_call(unsigned int* apValue, void** aHandle)
+bool Projectile_lambda_802bcb61_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Projectile_lambda_802bcb61_operator_call
@@ -9225,6 +9241,8 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
 
 // @f4 0x140fdafd0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle {
+struct BSTArray { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -9235,15 +9253,15 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle(void* pThis, uint32_t* aP0) {
+uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle(BSTArray* pThis, layout::BSPointerHandle_Projectile* aP0) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 8);
+    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != static_cast<uint32_t>(-1)) {
-        uint32_t tmp = *aP0;
-        uint64_t* elem = *reinterpret_cast<uint64_t**>(pThis) + idx;
+        uint32_t tmp = aP0->iBits;
+        uint64_t* elem = reinterpret_cast<uint64_t*>(pThis->pBuffer) + idx;
         if (elem) {
             *elem = 0;
             BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(&tmp, elem);
@@ -9909,6 +9927,10 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 
 // @f4 0x140fdc030  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3 {
+class Actor;
+struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };   // the members used here
+struct lambda_00d81bc3 { BSPointerHandleSmartPointer* spshooter; Actor** pcollideeActor; };   // the members used here
+
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
 extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
@@ -9916,7 +9938,7 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void TESObjectREFR_QuickRelease_MagicItem(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,int64_t apExtra,int64_t *apData,lambda_00d81bc3* arFunc)
 {
   int value1;
   int64_t rTDynamicCast;
@@ -9944,7 +9966,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
   }
   value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
   if ((value1 == 1) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
-    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(*(uint64_t *)*arFunc), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc[1]), (uint64_t)(0));
+    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(arFunc->spshooter->m_pObject), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc->pcollideeActor), (uint64_t)(0));
   }
   return;
 }

@@ -9,6 +9,8 @@
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140cd6a60  game/savegame/BGSChangeFlags.cpp:17
 const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
@@ -322,9 +324,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, void** handle)
+bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -337,10 +339,10 @@ namespace ns_BGSChangeFlags_lambda_5eb88d5f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSChangeFlags_lambda_5eb88d5f_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSChangeFlags_lambda_5eb88d5f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSChangeFlags_lambda_5eb88d5f_operator_call

@@ -29,6 +29,8 @@
 #include "enums/EffectArchetypes.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
 
 // @f4 0x14006e5e0  shared/magic/EffectSetting.cpp:198
 namespace ns_EffectSetting_ctor {
@@ -1160,15 +1162,15 @@ namespace ns_EffectSetting_CreateFilter {
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
-uint8_t* EffectSetting_ctor(uint8_t*);
+layout::EffectSetting* EffectSetting_ctor(uint8_t*);
 uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-uint8_t* EffectSetting_CreateFilter()
+layout::EffectSetting* EffectSetting_CreateFilter()
 {
-    uint8_t* v0;
+    layout::EffectSetting* v0;
     uint8_t* allocate;
-    uint8_t* r1;
+    layout::EffectSetting* r1;
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
@@ -1177,10 +1179,10 @@ uint8_t* EffectSetting_CreateFilter()
         r1 = EffectSetting_ctor(allocate);
         v0 = r1;
     } else {
-        v0 = 0;
+        v0 = nullptr;
     }
-    *(uint32_t*)(v0 + 0x70) = 0;
-    *(uint64_t*)(v0 + 0x80) = (uint64_t)0;
+    v0->data.iFlags = 0;
+    v0->data.pAssociatedSkill = nullptr;
     return v0;
 }
 }   // namespace ns_EffectSetting_CreateFilter
@@ -1299,17 +1301,17 @@ namespace ns_EffectSetting_SetEffectArchetype {
 extern "C" void EffectArchetypes_GetEffectSettingFlags(uint32_t value, uint32_t* flags, uint32_t* secondaryFlags);
 
 // src: reasoned name
-void SetValueAndApplyFlags(void* object, uint32_t value)
+void SetValueAndApplyFlags(layout::EffectSetting* object, uint32_t value)
 {
-    uint8_t* bytes = static_cast<uint8_t*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0xd0) = value;
+    layout::EffectSetting* bytes = object;
+    bytes->data.eArchetype = value;
 
     uint32_t flags = 0;
     uint32_t earchetypeDisabledFlags = 0;
     EffectArchetypes_GetEffectSettingFlags(value, &flags, &earchetypeDisabledFlags);
 
     if (flags != 0) {
-        *reinterpret_cast<uint32_t*>(bytes + 0x70) |= flags;
+        bytes->data.iFlags |= flags;
     }
 }
 }   // namespace ns_EffectSetting_SetEffectArchetype
@@ -1317,10 +1319,10 @@ void SetValueAndApplyFlags(void* object, uint32_t value)
 // @f4 0x14006fcd0  shared/magic/EffectSetting.cpp:782
 extern const char* EffectArchetypes_GetArchetypeName(int32_t archetype);
 
-const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
+const char* EffectSetting_GetObjectTypeName(const layout::EffectSetting* effectSetting)
 {
-    const char* record = static_cast<const char*>(effectSetting);
-    const int32_t archetype = *reinterpret_cast<const int32_t*>(record + 0xD0);
+    const layout::EffectSetting* record = effectSetting;
+    const int32_t archetype = record->data.eArchetype;
     return EffectArchetypes_GetArchetypeName(archetype);
 }
 
@@ -2140,85 +2142,128 @@ EffectSettingDataSaveStruct* EffectSettingDataSaveStruct_ctor(EffectSettingDataS
 
 // @f4 0x140070580  shared/magic/EffectSetting.cpp:103
 namespace ns_EffectSettingDataSaveStruct_CopyTo {
-void EffectSettingDataSaveStruct_CopyTo(uint32_t *self,uint32_t *apData)
+struct EffectSettingDataSaveStruct   // the members used here
+{
+    unsigned int iFlags;   // 0x00
+    float fBaseCost;   // 0x04
+    unsigned int uiAssociatedForm;   // 0x08
+    unsigned int uiAssociatedSkill;   // 0x0c
+    unsigned int uiResistVariable;   // 0x10
+    short iNumCounterEffects;   // 0x14
+    char pad16[0x2];
+    unsigned int uiLight;   // 0x18
+    float fTaperWeight;   // 0x1c
+    unsigned int uiEffectShader;   // 0x20
+    unsigned int uiEnchantEffect;   // 0x24
+    int iMinimumSkill;   // 0x28
+    int iSpellmakingArea;   // 0x2c
+    float fSpellmakingChargeTime;   // 0x30
+    float fTaperCurve;   // 0x34
+    float fTaperDuration;   // 0x38
+    float fSecondaryAVWeight;   // 0x3c
+    int eArchetype;   // 0x40
+    unsigned int uiPrimaryAV;   // 0x44
+    unsigned int uiProjectileBase;   // 0x48
+    unsigned int uiExplosion;   // 0x4c
+    int eCastingType;   // 0x50
+    int eDelivery;   // 0x54
+    unsigned int uiSecondaryAV;   // 0x58
+    unsigned int uiCastingArt;   // 0x5c
+    unsigned int uiHitEffectArt;   // 0x60
+    unsigned int uiImpactDataSet;   // 0x64
+    float fSkillUsageMult;   // 0x68
+    unsigned int uiDualCastData;   // 0x6c
+    float fDualCastScale;   // 0x70
+    unsigned int uiEnchantEffectArt;   // 0x74
+    unsigned int uiHitVisuals;   // 0x78
+    unsigned int uiEnchantVisuals;   // 0x7c
+    unsigned int uiEquipAbility;   // 0x80
+    unsigned int uiImageSpaceMod;   // 0x84
+    unsigned int uiPerk;   // 0x88
+    int eCastingSoundLevel;   // 0x8c
+    float fAIScore;   // 0x90
+    float fAIDelayTime;   // 0x94
+};
+
+void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout::EffectSetting_EffectSettingData* apData)
 
 {
 
-  *apData = *self;
+  apData->iFlags = self->iFlags;
 
-  apData[1] = self[1];
+  *reinterpret_cast<uint32_t*>(&apData->fBaseCost) = *reinterpret_cast<uint32_t*>(&self->fBaseCost);
 
-  *(uint64_t *)(apData + 2) = (uint64_t)(uint32_t)self[2];
+  apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)(uint32_t)self->uiAssociatedForm);
 
-  *(uint64_t *)(apData + 4) = (uint64_t)(uint32_t)self[3];
+  apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiAssociatedSkill);
 
-  *(uint64_t *)(apData + 6) = (uint64_t)(uint32_t)self[4];
+  apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiResistVariable);
 
-  *(uint16_t *)(apData + 8) = *(uint16_t *)(self + 5);
+  apData->iNumCounterEffects = self->iNumCounterEffects;
 
-  *(uint64_t *)(apData + 10) = (uint64_t)(uint32_t)self[6];
+  apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)(uint32_t)self->uiLight);
 
-  apData[0xc] = self[7];
+  *reinterpret_cast<uint32_t*>(&apData->fTaperWeight) = *reinterpret_cast<uint32_t*>(&self->fTaperWeight);
 
-  *(uint64_t *)(apData + 0xe) = (uint64_t)(uint32_t)self[8];
+  apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEffectShader);
 
-  *(uint64_t *)(apData + 0x10) = (uint64_t)(uint32_t)self[9];
+  apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEnchantEffect);
 
-  apData[0x12] = self[10];
+  apData->iMinimumSkill = self->iMinimumSkill;
 
-  apData[0x13] = self[0xb];
+  apData->iSpellmakingArea = self->iSpellmakingArea;
 
-  apData[0x14] = self[0xc];
+  *reinterpret_cast<uint32_t*>(&apData->fSpellmakingChargeTime) = *reinterpret_cast<uint32_t*>(&self->fSpellmakingChargeTime);
 
-  apData[0x15] = self[0xd];
+  *reinterpret_cast<uint32_t*>(&apData->fTaperCurve) = *reinterpret_cast<uint32_t*>(&self->fTaperCurve);
 
-  apData[0x16] = self[0xe];
+  *reinterpret_cast<uint32_t*>(&apData->fTaperDuration) = *reinterpret_cast<uint32_t*>(&self->fTaperDuration);
 
-  apData[0x17] = self[0xf];
+  *reinterpret_cast<uint32_t*>(&apData->fSecondaryAVWeight) = *reinterpret_cast<uint32_t*>(&self->fSecondaryAVWeight);
 
-  apData[0x18] = self[0x10];
+  apData->eArchetype = self->eArchetype;
 
-  *(uint64_t *)(apData + 0x1a) = (uint64_t)(uint32_t)self[0x11];
+  apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiPrimaryAV);
 
-  *(uint64_t *)(apData + 0x1c) = (uint64_t)(uint32_t)self[0x12];
+  apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)(uint32_t)self->uiProjectileBase);
 
-  *(uint64_t *)(apData + 0x1e) = (uint64_t)(uint32_t)self[0x13];
+  apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)(uint32_t)self->uiExplosion);
 
-  apData[0x20] = self[0x14];
+  apData->eCastingType = self->eCastingType;
 
-  apData[0x21] = self[0x15];
+  apData->eDelivery = self->eDelivery;
 
-  *(uint64_t *)(apData + 0x22) = (uint64_t)(uint32_t)self[0x16];
+  apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiSecondaryAV);
 
-  *(uint64_t *)(apData + 0x24) = (uint64_t)(uint32_t)self[0x17];
+  apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiCastingArt);
 
-  *(uint64_t *)(apData + 0x26) = (uint64_t)(uint32_t)self[0x18];
+  apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiHitEffectArt);
 
-  *(uint64_t *)(apData + 0x28) = (uint64_t)(uint32_t)self[0x19];
+  apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)(uint32_t)self->uiImpactDataSet);
 
-  apData[0x2a] = self[0x1a];
+  *reinterpret_cast<uint32_t*>(&apData->fSkillUsageMult) = *reinterpret_cast<uint32_t*>(&self->fSkillUsageMult);
 
-  *(uint64_t *)(apData + 0x2c) = (uint64_t)(uint32_t)self[0x1b];
+  apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)(uint32_t)self->uiDualCastData);
 
-  apData[0x2e] = self[0x1c];
+  *reinterpret_cast<uint32_t*>(&apData->fDualCastScale) = *reinterpret_cast<uint32_t*>(&self->fDualCastScale);
 
-  *(uint64_t *)(apData + 0x30) = (uint64_t)(uint32_t)self[0x1d];
+  apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiEnchantEffectArt);
 
-  *(uint64_t *)(apData + 0x32) = (uint64_t)(uint32_t)self[0x1e];
+  apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiHitVisuals);
 
-  *(uint64_t *)(apData + 0x34) = (uint64_t)(uint32_t)self[0x1f];
+  apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiEnchantVisuals);
 
-  *(uint64_t *)(apData + 0x36) = (uint64_t)(uint32_t)self[0x20];
+  apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)(uint32_t)self->uiEquipAbility);
 
-  *(uint64_t *)(apData + 0x38) = (uint64_t)(uint32_t)self[0x21];
+  apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)(uint32_t)self->uiImageSpaceMod);
 
-  *(uint64_t *)(apData + 0x3a) = (uint64_t)(uint32_t)self[0x22];
+  apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)(uint32_t)self->uiPerk);
 
-  apData[0x3c] = self[0x23];
+  apData->eCastingSoundLevel = self->eCastingSoundLevel;
 
-  apData[0x3d] = self[0x24];
+  *reinterpret_cast<uint32_t*>(&apData->fAIScore) = *reinterpret_cast<uint32_t*>(&self->fAIScore);
 
-  apData[0x3e] = self[0x25];
+  *reinterpret_cast<uint32_t*>(&apData->fAIDelayTime) = *reinterpret_cast<uint32_t*>(&self->fAIDelayTime);
 
   return;
 
@@ -3664,9 +3709,9 @@ bool TESForm_IsObject()
 }
 
 // @f4 0x140071c30  shared/magic/EffectSetting.h:230
-bool EffectSetting_IsSecondaryActorValueUsed(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0xd0) == 5;
+bool EffectSetting_IsSecondaryActorValueUsed(const layout::EffectSetting* object) {
+  const layout::EffectSetting* bytes = object;
+  return bytes->data.eArchetype == 5;
 }
 
 // @f4 0x140071c40  bscore/BSSimpleList.inl:218
@@ -3733,6 +3778,9 @@ void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage
 
 // @f4 0x140071ee0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_EffectSetting_RemoveAll {
+class EffectSetting;
+struct BSSimpleList_EffectSetting { EffectSetting* m_item; BSSimpleList_EffectSetting* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3747,26 +3795,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList_EffectSetting* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_EffectSetting* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_EffectSetting_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_EffectSetting_RemoveAll(reinterpret_cast<BSSimpleList_EffectSetting*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_EffectSetting*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_EffectSetting_RemoveAll
 

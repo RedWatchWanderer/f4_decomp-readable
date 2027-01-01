@@ -47,6 +47,14 @@
 #include "types/GameScript_BaseHandleReaderWriter.h"
 #include "types/GameScript_HandlePolicy.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/ContainerObject.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -59,9 +67,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptHandlePolicy_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameScriptHandlePolicy_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -567,15 +575,15 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual uint64_t EmptyHandle() = 0;
 };
-uint64_t GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
+TESObjectREFR* GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
 
 uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64_t ahNewHandle)
 {
     const uint64_t callResult1 = reinterpret_cast<HandlePolicy*>(self)->EmptyHandle();
     if (!(static_cast<uint32_t>((ahNewHandle >> 0x30)) != 1)) {
-        const uint64_t poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
+        TESObjectREFR* poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
         if (!(poriginalRef == 0)) {
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(poriginalRef + 0x14);
+            const uint32_t value4 = poriginalRef->iFormID;
             return (static_cast<uint64_t>(value4) | 0xffff00000000ULL);
         }
         return callResult1;
@@ -1853,14 +1861,14 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
     void* ret = 0;
     void* object = TESForm_GetFormByNumericID(auiContainerID);
     if (object != 0) {
-        void* prefr = ((TESForm *)object)->IsReference();
+        TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)object)->IsReference());
         if (prefr != 0) {
             ResultPair kvisitor;
             kvisitor.object = ret;
             kvisitor.field8 = ret;
             kvisitor.field10 = ausInventoryID;
 
-            void* fieldF8 = *(void**)((char*)prefr + 0xf8);
+            void* fieldF8 = prefr->pInventoryList;
             if (fieldF8 != 0) {
                 BSSpinLock* lock = (BSSpinLock*)((char*)fieldF8 + 0x78);
                 BSReadWriteLock_LockForRead(lock);
@@ -1913,10 +1921,10 @@ namespace ns_BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call
@@ -1926,10 +1934,10 @@ namespace ns_BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call
@@ -1939,10 +1947,10 @@ namespace ns_BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call
@@ -2054,35 +2062,38 @@ bool BGSGameScriptHandlePolicy_lambda_8622111f_helper_func_cdecl(ManagedObject* 
 
 // @f4 0x1412e5670  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call {
+struct FindBaseObjVisitor { TESForm* pFoundObj; TESForm* pCurrentObj; };   // the members used here
+struct lambda_2cbcd039 { layout::BGSInventoryItem* ritem; FindBaseObjVisitor* arFunctor; };   // the members used here
+
 typedef uint64_t code_t(...);
 
-uint8_t BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(int64_t, int64_t *a2);
+uint8_t BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(int64_t, FindBaseObjVisitor* a2);
 
-unsigned int BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call(int64_t *self, int *apContObj)
+unsigned int BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call(lambda_2cbcd039* self, layout::ContainerObject* apContObj)
 {
     unsigned int minValue = 1;
-    uint64_t *destPtr;
+    layout::BGSInventoryItem* destPtr;
     unsigned int handleValue;
-    int64_t targetObject;
-    int64_t *sourcePtr;
-    int64_t *targetPtr;
+    layout::BGSInventoryItem_Stack* targetObject;
+    layout::BGSInventoryItem* sourcePtr;
+    FindBaseObjVisitor* targetPtr;
 
-    if (apContObj != (int *)0x0) {
-        destPtr = (uint64_t *)*self;
-        handleValue = (unsigned int)*apContObj;
-        *destPtr = *(uint64_t *)(apContObj + 2);
-        targetObject = destPtr[1];
+    if (apContObj != 0) {
+        destPtr = self->ritem;
+        handleValue = (unsigned int)apContObj->i_count;
+        destPtr->pObject = apContObj->pObj;
+        targetObject = destPtr->spStackData.pPtr;
         if (targetObject != 0) {
             if (handleValue < minValue) {
                 handleValue = minValue;
             }
-            *(unsigned int *)(targetObject + 0x20) = handleValue;
+            targetObject->uiCount = handleValue;
         }
-        sourcePtr = (int64_t *)*self;
-        targetPtr = (int64_t *)self[1];
-        targetPtr[1] = *sourcePtr;
+        sourcePtr = self->ritem;
+        targetPtr = self->arFunctor;
+        targetPtr->pCurrentObj = reinterpret_cast<TESForm*>(sourcePtr->pObject);
         BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor((int64_t)sourcePtr, targetPtr);
-        minValue = (*targetPtr == 0);
+        minValue = (targetPtr->pFoundObj == 0);
     }
     return minValue;
 }
@@ -3663,13 +3674,15 @@ uint32_t GameScript_FindActiveEffectFunctor_operator_call(char* arg0, char* arsp
 
 // @f4 0x1412e6f90  game/script/BGSGameScriptHandlePolicy.cpp:306
 namespace ns_GameScript_FindRefrObjVisitor_operator_call_BGSInventoryItem {
-void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(void*, char*);
+struct FindRefrObjVisitor { char pad00[0x8]; int eResult; };   // the members used here
+
+void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(void*, FindRefrObjVisitor*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_FindRefrObjVisitor_operator_call(char* p0, void* arItem)
+uint32_t GameScript_FindRefrObjVisitor_operator_call(FindRefrObjVisitor* p0, void* arItem)
 {
     BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(arItem, p0);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>((p0 + 0x8));
+    uint32_t v2 = p0->eResult;
     return v2;
 }
 }   // namespace ns_GameScript_FindRefrObjVisitor_operator_call_BGSInventoryItem
@@ -4576,9 +4589,11 @@ unsigned int FindUniqueIDVisitor::QFoundID() {
 
 // @f4 0x1412e7d60  game/script/BGSGameScriptHandlePolicy.cpp:240
 namespace ns_GameScript_FindBaseObjVisitor_QFoundObj {
-__int64 GameScript_FindBaseObjVisitor_QFoundObj(const __int64* value)
+struct FindBaseObjVisitor { TESForm* pFoundObj; };   // the members used here
+
+TESForm* GameScript_FindBaseObjVisitor_QFoundObj(const FindBaseObjVisitor* value)
 {
-    return *value;
+    return value->pFoundObj;
 }
 }   // namespace ns_GameScript_FindBaseObjVisitor_QFoundObj
 
@@ -5269,14 +5284,14 @@ void BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator(Hash
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1412e8910  game/script/BGSGameScriptHandlePolicy.cpp:424
-void ExtraDataList_SetUniqueID(char*, uint16_t, uint32_t);
+void ExtraDataList_SetUniqueID(ExtraDataList*, uint16_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, char* arStack)
+void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, layout::BGSInventoryItem_Stack* arStack)
 {
     uint16_t v1 = *reinterpret_cast<uint16_t*>((self + 0x1C));
     uint32_t v2 = *reinterpret_cast<uint32_t*>((self + 0x18));
-    char* v3 = *reinterpret_cast<char**>((arStack + 0x18));
+    ExtraDataList* v3 = arStack->spExtra.pPtr;
     ExtraDataList_SetUniqueID(v3, v1, v2);
     *((self + 0x1E)) = 0x1;
 }

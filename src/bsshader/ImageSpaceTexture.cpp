@@ -4,11 +4,12 @@
 #include "MemoryManager.h"
 #include "shared/Texture.h"
 #include "types/ImageSpaceTexture.h"
+#include "types/NiTexture.h"
 
 // @f4 0x1428cd910  bsshader/ImageSpaceTexture.cpp:42
-void ImageSpaceTexture_dtor(void* rcx)
+void ImageSpaceTexture_dtor(ImageSpaceTexture* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->pTexture = nullptr;
 }
 
 // @f4 0x1428cd920  bsshader/ImageSpaceTexture.cpp:81
@@ -145,9 +146,9 @@ void ImageSpaceTexture::GetDimensions(int32_t* auiWidth_out, int32_t* auiHeight_
 
 // @f4 0x1428cda50  bsshader/ImageSpaceTexture.cpp:71
 // Answers the block's secondary link.
-void* ImageSpaceTexture_GetTexture(void** block)
+void* ImageSpaceTexture_GetTexture(ImageSpaceTexture* block)
 {
-    return block[1];
+    return block->pTexture;
 }
 
 // @f4 0x1428cda60  bsshader/ImageSpaceTexture.cpp:48

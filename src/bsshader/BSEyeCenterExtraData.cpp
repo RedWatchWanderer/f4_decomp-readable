@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <immintrin.h>
+#include "types/BSEyeCenterExtraData.h"
 
 // @f4 0x1428a28f0  bsshader/BSEyeCenterExtraData.cpp:26
 namespace ns_BSEyeCenterExtraData_CreateClone {
@@ -228,13 +229,13 @@ uint64_t NiExtraData_dtor(uint64_t);
 
 extern unsigned char NiFloatsExtraData_vftable[];
 
-uint64_t BSEyeCenterExtraData_dtor(uint64_t self)
+uint64_t BSEyeCenterExtraData_dtor(BSEyeCenterExtraData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pfValue);
     NiFree_NiMemoryDefines(value2);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
-    return NiExtraData_dtor(self);
+    self->m_pfValue = nullptr;
+    return NiExtraData_dtor(reinterpret_cast<uint64_t>(self));
 }
 
 // @f4 0x1428a2b40

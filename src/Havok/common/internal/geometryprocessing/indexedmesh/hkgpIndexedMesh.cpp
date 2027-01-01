@@ -2817,104 +2817,134 @@ template void hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAll
 }   // namespace ns_hkArrayBase_setSize_hkgpIndexedMesh
 
 // @f4 0x14197c100  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:50
+namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase {
+struct Item { unsigned char m_data[88]; char pad58[0x8]; void* m_pool; };   // the members used here
+struct Pool { char pad00[0xe00]; Item* m_free; char pade08[0x10]; int m_used; };   // the members used here
+struct PoolAllocator_Triangle { Pool* m_firstPool; };   // the members used here
+struct Triangle { char pad00[0x8]; Triangle* m_prev; };   // the members used here
+struct List_Triangle { PoolAllocator_Triangle m_allocator; Triangle* m_used; int m_numUsed; };   // the members used here
+
 // src: PC_PDB_2019 0x14197c100 (declaration types; members are read and written at byte offsets)
 
-uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(uint8_t*);
+Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(uint8_t*);
 
-uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase(uint8_t* self)
+uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase(List_Triangle* self)
 {
-    uint8_t* v0;
-    uint8_t* v1;
-    uint64_t v2;
-    uint64_t t0;
-    uint8_t* triangle;
-    uint8_t* triangle2;
-    uint64_t t3;
-    uint64_t t4;
-    t0 = *(uint64_t*)(self);
+    Pool* v0;
+    Pool* v1;
+    Triangle* v2;
+    Pool* t0;
+    Pool* triangle;
+    Pool* triangle2;
+    Item* t3;
+    Triangle* t4;
+    t0 = self->m_allocator.m_firstPool;
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xe00) == (uint64_t)0)) {
-            triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
+        if ((t0->m_free == (uint64_t)0)) {
+            triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(reinterpret_cast<uint8_t*>(self));
             v0 = triangle;
         } else {
-            v0 = (uint8_t*)t0;
+            v0 = t0;
         }
         v1 = v0;
     } else {
-        triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
+        triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(reinterpret_cast<uint8_t*>(self));
         v1 = triangle2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
-        t3 = *(uint64_t*)(v1 + 0xe00);
-        *(uint64_t*)(v1 + 0xe00) = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x60) = (uint64_t)v1;
-        *(uint32_t*)(v1 + 0xe18) = (*(uint32_t*)(v1 + 0xe18) + 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (uint64_t)0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = *(uint64_t*)(self + 0x8);
-        t4 = *(uint64_t*)(self + 0x8);
+        t3 = v1->m_free;
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
+        v1->m_used = (v1->m_used + 1);
+        t3->m_data[8] = 0;
+        t3->m_data[9] = 0;
+        t3->m_data[10] = 0;
+        t3->m_data[11] = 0;
+        t3->m_data[12] = 0;
+        t3->m_data[13] = 0;
+        t3->m_data[14] = 0;
+        t3->m_data[15] = 0;
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        t4 = self->m_used;
         if ((t4 != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = t3;
+            t4->m_prev = reinterpret_cast<Triangle*>(t3);
             v2 = t4;
         } else {
-            v2 = (uint64_t)0;
+            v2 = nullptr;
         }
-        *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) + 1);
-        *(uint64_t*)(self + 0x8) = t3;
+        self->m_numUsed = (self->m_numUsed + 1);
+        self->m_used = reinterpret_cast<Triangle*>(t3);
         return (uint8_t*)t3;
     } else {
         return 0;
     }
 }
+}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase
 
 // @f4 0x14197c180  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:50
+namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions {
+struct Item { unsigned char m_data[32]; void* m_pool; };   // the members used here
+struct Pool { char pad00[0x600]; Item* m_free; char pad608[0x10]; int m_used; };   // the members used here
+struct PoolAllocator_Vertex { Pool* m_firstPool; };   // the members used here
+struct Vertex { char pad00[0x8]; Vertex* m_prev; };   // the members used here
+struct List_Vertex { PoolAllocator_Vertex m_allocator; Vertex* m_used; int m_numUsed; };   // the members used here
+
 // src: PC_PDB_2019 0x14197c180 (declaration types; members are read and written at byte offsets)
 
-uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(uint8_t*);
+Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(uint8_t*);
 
-uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(uint8_t* self)
+uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(List_Vertex* self)
 {
-    uint8_t* v0;
-    uint8_t* v1;
-    uint64_t v2;
-    uint64_t t0;
-    uint8_t* vertex;
-    uint8_t* vertex2;
-    uint64_t t3;
-    uint64_t t4;
-    t0 = *(uint64_t*)(self);
+    Pool* v0;
+    Pool* v1;
+    Vertex* v2;
+    Pool* t0;
+    Pool* vertex;
+    Pool* vertex2;
+    Item* t3;
+    Vertex* t4;
+    t0 = self->m_allocator.m_firstPool;
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x600) == (uint64_t)0)) {
-            vertex = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
+        if ((t0->m_free == (uint64_t)0)) {
+            vertex = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(reinterpret_cast<uint8_t*>(self));
             v0 = vertex;
         } else {
-            v0 = (uint8_t*)t0;
+            v0 = t0;
         }
         v1 = v0;
     } else {
-        vertex2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
+        vertex2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(reinterpret_cast<uint8_t*>(self));
         v1 = vertex2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
-        t3 = *(uint64_t*)(v1 + 0x600);
-        *(uint64_t*)(v1 + 0x600) = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = (uint64_t)v1;
-        *(uint32_t*)(v1 + 0x618) = (*(uint32_t*)(v1 + 0x618) + 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (uint64_t)0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = *(uint64_t*)(self + 0x8);
-        t4 = *(uint64_t*)(self + 0x8);
+        t3 = v1->m_free;
+        v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
+        t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
+        v1->m_used = (v1->m_used + 1);
+        t3->m_data[8] = 0;
+        t3->m_data[9] = 0;
+        t3->m_data[10] = 0;
+        t3->m_data[11] = 0;
+        t3->m_data[12] = 0;
+        t3->m_data[13] = 0;
+        t3->m_data[14] = 0;
+        t3->m_data[15] = 0;
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
+        t4 = self->m_used;
         if ((t4 != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = t3;
+            t4->m_prev = reinterpret_cast<Vertex*>(t3);
             v2 = t4;
         } else {
-            v2 = (uint64_t)0;
+            v2 = nullptr;
         }
-        *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) + 1);
-        *(uint64_t*)(self + 0x8) = t3;
+        self->m_numUsed = (self->m_numUsed + 1);
+        self->m_used = reinterpret_cast<Vertex*>(t3);
         return (uint8_t*)t3;
     } else {
         return 0;
     }
 }
+}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions
 
 // @f4 0x14197c200  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpIndexedMeshDefinitions_Triangle {

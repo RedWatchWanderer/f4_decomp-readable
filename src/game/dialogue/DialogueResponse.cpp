@@ -17,16 +17,21 @@
 #include "types/BGSKeyword.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140ca1b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueResponse_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueResponse_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool DialogueResponse_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_DialogueResponse_lambda_3917b636_operator_call
@@ -318,14 +323,14 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void*
 struct LocalVisitor {
     uint32_t id;
 
-    bool DialogueResponse_lambda_d4c65ae5_operator_call(void* const* object);
+    bool DialogueResponse_lambda_d4c65ae5_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* object);
 };
 
-bool LocalVisitor::DialogueResponse_lambda_d4c65ae5_operator_call(void* const* aHandle)
+bool LocalVisitor::DialogueResponse_lambda_d4c65ae5_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -336,10 +341,10 @@ namespace ns_DialogueResponse_lambda_4c85a39d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DialogueResponse_lambda_4c85a39d_operator_call(unsigned int* apValue, void** aHandle)
+bool DialogueResponse_lambda_4c85a39d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DialogueResponse_lambda_4c85a39d_operator_call

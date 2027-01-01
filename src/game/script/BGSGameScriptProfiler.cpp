@@ -27,6 +27,10 @@
 #include "types/BSTimer.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_ObjectTypeInfo.h"
+#include "BSFixedString.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BSLog.h"
+#include "layout/BSTScatterTableKernel_unsigned_int64_BSLog.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_BSLog.h"
 
 // @f4 0x1413422f0  game/script/BGSGameScriptProfiler.cpp:156
 namespace ns_GameScript_Profiler_dtor {
@@ -1414,16 +1418,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
@@ -2133,12 +2137,14 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSLog_BSTScatterTableKernel(ScatterTab
 
 // @f4 0x1413464f0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; BSLog* Value; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor(void* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    apArg1->Value = reinterpret_cast<BSLog*>(*(void**)(aValue));
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSLog_ctor
@@ -3300,16 +3306,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSLog(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSLog(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -3609,8 +3615,8 @@ void* RawProfileCallQuery::GetStateName() {
 }   // namespace ns_GameScript_RawProfileCallQuery_GetStateName
 
 // @f4 0x141347f50  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(layout::BSTScatterTableKernel_unsigned_int_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3621,8 +3627,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(void
 }
 
 // @f4 0x141347f70  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(layout::BSTScatterTableKernel_unsigned_int_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3633,8 +3639,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(vo
 }
 
 // @f4 0x141347f90  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler(layout::BSTScatterTableKernel_BSFixedString_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3645,8 +3651,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 
 // @f4 0x141347fb0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2(layout::BSTScatterTableKernel_BSFixedString_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3657,8 +3663,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 
 // @f4 0x141347fd0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler(layout::BSTScatterTableKernel_unsigned_int64_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3669,8 +3675,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 }
 
 // @f4 0x141347ff0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2(layout::BSTScatterTableKernel_unsigned_int64_BSLog* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -3682,40 +3688,44 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 
 // @f4 0x141348010  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSLog_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSLog_BSTScatterTableHeapAllocator(layout::BSTScatterTableKernel_unsigned_int_BSLog* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x141348020  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSLog(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSLog(layout::BSTScatterTableKernel_BSFixedString_BSLog* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x141348030  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_uint64_BSLog(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_uint64_BSLog(layout::BSTScatterTableKernel_unsigned_int64_BSLog* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x141348040  bscore/bsstring.h:910
 namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_Init {
+struct BSStringT_char { char pad00[0x28]; char* pString; };   // the members used here
+
 // src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields28And30(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 48) = 0;
+void InitializeFields28And30(BSStringT_char* fields) {
+    fields->pString = nullptr;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(fields) + 48) = 0;
 }
 }   // namespace ns_BSStringT_char_36_FixedLengthMemoryManagementPol_Init
 
 // @f4 0x141348050  bscore/bsstring.h:910
 namespace ns_BSStringT_char_37_FixedLengthMemoryManagementPol_Init {
+struct BSStringT_char { char pad00[0x28]; char* pString; };   // the members used here
+
 // src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields28And30(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 48) = 0;
+void InitializeFields28And30(BSStringT_char* fields) {
+    fields->pString = nullptr;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(fields) + 48) = 0;
 }
 }   // namespace ns_BSStringT_char_37_FixedLengthMemoryManagementPol_Init
 

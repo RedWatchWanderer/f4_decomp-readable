@@ -5,16 +5,23 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x141248420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IronSightsState_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool IronSightsState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool IronSightsState_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_IronSightsState_lambda_3917b636_operator_call
@@ -111,30 +118,34 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* arRotation)
 }
 
 // @f4 0x1412486a0  game/ai/camera/IronSightsState.cpp:67
+namespace ns_IronSightsState_GetTranslation {
+struct IronSightsState { char pad00[0x28]; NiAVObject* pCameraObject; };   // the members used here
+
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IronSightsState_GetTranslation(char* self, char* arTranslation)
+void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslation)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
+    NiAVObject* value1 = self->pCameraObject;
     if (value1 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((value1 + 0xA0));
-        *reinterpret_cast<uint32_t*>(arTranslation) = value5;
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((value1 + 0xA4));
-        *reinterpret_cast<uint32_t*>((arTranslation + 0x4)) = value6;
-        uint32_t value7 = *reinterpret_cast<uint32_t*>((value1 + 0xA8));
-        *reinterpret_cast<uint32_t*>((arTranslation + 0x8)) = value7;
+        uint32_t value5 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.x);
+        *reinterpret_cast<uint32_t*>(&arTranslation->x) = value5;
+        uint32_t value6 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.y);
+        *reinterpret_cast<uint32_t*>(&arTranslation->y) = value6;
+        uint32_t value7 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.z);
+        *reinterpret_cast<uint32_t*>(&arTranslation->z) = value7;
         return;
     }
     float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arTranslation) = value2;
+    arTranslation->x = value2;
     float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arTranslation + 0x4)) = value3;
+    arTranslation->y = value3;
     float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((arTranslation + 0x8)) = value4;
+    arTranslation->z = value4;
 }
+}   // namespace ns_IronSightsState_GetTranslation
 
 // @f4 0x141248700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -149,10 +160,10 @@ namespace ns_IronSightsState_lambda_ed84fbdb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool IronSightsState_lambda_ed84fbdb_operator_call(unsigned int* apValue, void** aHandle)
+bool IronSightsState_lambda_ed84fbdb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_IronSightsState_lambda_ed84fbdb_operator_call
@@ -162,10 +173,10 @@ namespace ns_IronSightsState_lambda_c8101800_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool IronSightsState_lambda_c8101800_operator_call(unsigned int* apValue, void** aHandle)
+bool IronSightsState_lambda_c8101800_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_IronSightsState_lambda_c8101800_operator_call

@@ -62,6 +62,11 @@
 #include "types/GameScript_HandlePolicy.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_ErrorLogger.h"
+#include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
 
 // @f4 0x141370c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -74,9 +79,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameVM_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameVM_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -491,18 +496,21 @@ bool GameVM_IsVMFrozen(GameVM* object)
 
 // @f4 0x141371e30  game/script/BGSGameVM.cpp:995
 namespace ns_GameVM_PreSave {
-void GameScript_CustomEventHandler_PreSave(char*, char*);
-void GameScript_LOSEventHandler_PreSave(char*, char*);
+class IVMSaveLoadInterface;
+struct GameVM { char pad00[0xb8]; IVMSaveLoadInterface* pSaveLoadInterface; };   // the members used here
+
+void GameScript_CustomEventHandler_PreSave(char*, IVMSaveLoadInterface*);
+void GameScript_LOSEventHandler_PreSave(char*, IVMSaveLoadInterface*);
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameVM_PreSave(char* self)
+void GameVM_PreSave(GameVM* self)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0xB8));
+    IVMSaveLoadInterface* v1 = self->pSaveLoadInterface;
     char* v2 = BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
     GameScript_CustomEventHandler_PreSave(v2, v1);
-    char* v4 = *reinterpret_cast<char**>((self + 0xB8));
+    IVMSaveLoadInterface* v4 = self->pSaveLoadInterface;
     char* v5 = BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
     GameScript_LOSEventHandler_PreSave(v5, v4);
 }
@@ -1365,20 +1373,20 @@ BSEventNotifyControl GameVM::ProcessEvent(TESInitScriptEvent const& arEvt, BSTEv
 
 // @f4 0x1413737a0  game/script/BGSGameVM.cpp:1530
 namespace ns_GameVM_ProcessEvent_TESResolveNPCTemplatesEvent {
-uint64_t TESForm_GetFormByNumericID(uint64_t);
+TESForm* TESForm_GetFormByNumericID(uint64_t);
 void GameScript_ObjectBindPolicy_ResolveNPCTemplate(uint64_t, uint64_t);
 
 uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *arEvt)
 
 {
 
-  int64_t formByNumericID;
+  TESForm* formByNumericID;
 
   uint64_t hnpcHandle;
 
   formByNumericID = TESForm_GetFormByNumericID((uint64_t)(*arEvt));
 
-  if ((formByNumericID != 0) && (*(char *)(formByNumericID + 0x1a) == '-')) {
+  if ((formByNumericID != 0) && (static_cast<char>(formByNumericID->cFormType) == '-')) {
 
     hnpcHandle = reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1a0)->GetHandleForObject(0x2d, reinterpret_cast<const void*>(formByNumericID));
 
@@ -5177,16 +5185,19 @@ void BGSGameVM_lambda_381c7b3e_operator_call(char* self, char* aMessage)
 
 // @f4 0x141378970  game/script/BGSGameVM.cpp:1997
 namespace ns_BGSGameVM_lambda_452e3826_ctor {
+class GameVM;
+struct lambda_452e3826 { unsigned __int64 aObject; BSFixedString aScriptName; GameVM* __this; };   // the members used here
+
 void BSFixedString_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BGSGameVM_lambda_452e3826_ctor(char* self, char* _AObject, void* _AScriptName, char* _This)
+char* BGSGameVM_lambda_452e3826_ctor(lambda_452e3826* self, char* _AObject, void* _AScriptName, char* _This)
 {
     char* v1 = *reinterpret_cast<char**>(_AObject);
-    *reinterpret_cast<char**>(((self + 0x8) - 0x8)) = v1;
-    BSFixedString_ctor_2((self + 0x8), _AScriptName);
-    *reinterpret_cast<char**>((self + 0x10)) = _This;
-    return self;
+    *reinterpret_cast<char**>(&self->aObject) = v1;
+    BSFixedString_ctor_2((reinterpret_cast<char*>(&self->aScriptName)), _AScriptName);
+    self->__this = reinterpret_cast<GameVM*>(_This);
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BGSGameVM_lambda_452e3826_ctor
 
@@ -5473,10 +5484,10 @@ void FormatLabel(void*** a, void* dst) {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameVM_lambda_be5b9ff7_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameVM_lambda_be5b9ff7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -5490,9 +5501,9 @@ struct P1_187 {
     uint32_t f00;           // +0x00
 };
 
-bool BGSGameVM_lambda_aef38fe0_operator_call(P1_187* self, void** aHandle)
+bool BGSGameVM_lambda_aef38fe0_operator_call(P1_187* self, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* v = *aHandle;
+    void* v = aHandle->pEntry;
     if (v) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, v, self->f00);
     }
@@ -5978,10 +5989,12 @@ ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(
 
 // @f4 0x141379960  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_BSScript_Object {
+struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 extern void** BSTObjectArena_Reserve_Object(void* array);
 extern void BSScript_Object_IncRef(void* object);
 // src: reasoned name; appends and retains an object, returning its final index.
-unsigned int AppendRetainedObject(void* array, void* aP0)
+unsigned int AppendRetainedObject(BSTObjectArena* array, void* aP0)
 {
     void** slot = BSTObjectArena_Reserve_Object(array);
     if (slot) {
@@ -5989,7 +6002,7 @@ unsigned int AppendRetainedObject(void* array, void* aP0)
         if (aP0)
             BSScript_Object_IncRef(aP0);
     }
-    return *reinterpret_cast<unsigned int*>(static_cast<char*>(array) + 0x38) - 1;
+    return array->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BSScript_Object
 
@@ -10866,9 +10879,9 @@ void BSTObjectArena_dtor_ReadableStringTable(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_unique_ptr_dtor_ReadableStringTable(void* apArg1)
+void std_unique_ptr_dtor_ReadableStringTable(layout::std_unique_ptr_BSTObjectArena_StringTableScrapPage* apArg1)
 {
-    void* arg1 = *(void**)apArg1;
+    void* arg1 = apArg1->_Myptr;
     if (arg1 != 0)
     {
         BSTObjectArena_dtor_ReadableStringTable(arg1);
@@ -14040,36 +14053,51 @@ void BSTObjectArena_ClearFront_Object(char* self, uint8_t abFreeMemory)
 }   // namespace ns_BSTObjectArena_ClearFront_Object
 
 // @f4 0x141381480  bscore/BSTObjectArena.h:346
+namespace ns_BSTObjectArena_ClearFront_ReadableStringTable {
+struct Page;
+struct BSTObjectArena_StringTableScrapPage   // the members used here
+{
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    Page** ppTail;   // 0x10
+    Page* pCurr;   // 0x18
+    Page* pAvail;   // 0x20
+    char* pCurrAddPos;   // 0x28
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
 // src: PC_PDB_2019 0x141381480 (declaration types; members are read and written at byte offsets)
 
 void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
-void BSTObjectArena_ClearFront_ReadableStringTable(uint8_t* self, bool abFreeMemory)
+void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena_StringTableScrapPage* self, bool abFreeMemory)
 {
-    uint64_t t0;
+    Page* t0;
     uint64_t t1;
-    *(uint64_t*)(self + 0x30) = (*(uint64_t*)(self + 0x30) + (uint64_t)0x1010);
-    t0 = *(uint64_t*)((self + 0x8));
-    if ((*(uint64_t*)(self + 0x30) >= (t0 + (uint64_t)0x1010))) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x1010));
-        if ((t0 == *(uint64_t*)(self + 0x18))) {
-            *(uint64_t*)(self + 0x10) = (uint64_t)(self + 0x8);
-            *(uint64_t*)(self + 0x28) = (uint64_t)0;
-            *(uint64_t*)(self + 0x30) = (uint64_t)0;
-            *(uint64_t*)(self + 0x18) = (uint64_t)0;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1010);
+    t0 = self->pHead;
+    if ((reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010))) {
+        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010));
+        if ((t0 == self->pCurr)) {
+            self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+            self->pCurrAddPos = nullptr;
+            self->pCurrHeadPos = nullptr;
+            self->pCurr = nullptr;
         } else {
-            *(uint64_t*)(self + 0x30) = t1;
+            self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
         if (((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0)) {
-            BSTObjectArenaScrapAlloc_Deallocate(self, (uint8_t*)t0);
+            BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x1010)) = *(uint64_t*)(self + 0x20);
-            *(uint64_t*)(self + 0x20) = *(uint64_t*)((self + 0x8));
+            *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) = reinterpret_cast<uint64_t>(self->pAvail);
+            self->pAvail = self->pHead;
         }
-        *(uint64_t*)((self + 0x8)) = t1;
+        self->pHead = reinterpret_cast<Page*>(t1);
     }
-    *(uint32_t*)(self + 0x38) = (*(uint32_t*)(self + 0x38) - 1);
+    self->Size = (self->Size - 1);
 }
+}   // namespace ns_BSTObjectArena_ClearFront_ReadableStringTable
 
 // @f4 0x141381510  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_ErrorLogger {
@@ -14543,22 +14571,22 @@ struct ScatterTable {
     void* allocator;
     ScatterEntry* entries;
 
-    bool Get(const void** key, void** value);
+    bool Get(const BSFixedString* key, void** value);
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const void* key, unsigned int seed);
 
 // src: reasoned name (finds the key in the scatter table and copies out its value)
-bool ScatterTable::Get(const void** aKey, void** aValue)
+bool ScatterTable::Get(const BSFixedString* aKey, void** aValue)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
     ScatterEntry* result = 0;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -15061,8 +15089,8 @@ bool LatentCallback_HasCallback()
 
 // @f4 0x1413822d0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM(layout::BSTScatterTableKernel_BSFixedString_ErrorLogger* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -15075,8 +15103,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
 // @f4 0x1413822f0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(layout::BSTScatterTableKernel_BSFixedString_ErrorLogger* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -15090,9 +15118,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 // @f4 0x141382310  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_ErrorLogger {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_ErrorLogger(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_ErrorLogger(layout::BSTScatterTableKernel_BSFixedString_ErrorLogger* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_ErrorLogger
 

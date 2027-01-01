@@ -13,6 +13,8 @@
 #include "shared/NiColorA.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "layout/NiBlendInterpolator.h"
+#include "layout/NiTFlags_unsigned_char.h"
 
 // @f4 0x141c24930  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:51
 namespace ns_NiBlendTransformInterpolator_StoreSingleValue {
@@ -576,11 +578,11 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET* pkInter
 // @f4 0x141c25010  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:225
 extern float NiBlendInterpolator_INVALID_TIME;
 
-uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
+uint8_t NiBlendInterpolator_GetSingleUpdateTime(layout::NiBlendInterpolator* self, uint64_t fTime)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t value1 = self->m_uFlags.Flags;
     if (!((value1 & 1) == 0)) {
-        const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x34);
+        const uint32_t value61 = *reinterpret_cast<uint32_t*>(&self->m_fSingleTime);
         *reinterpret_cast<uint32_t*>(fTime) = value61;
     }
     const float value111 = NiBlendInterpolator_INVALID_TIME;

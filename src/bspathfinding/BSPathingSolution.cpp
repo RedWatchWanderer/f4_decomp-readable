@@ -32,6 +32,8 @@
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingNode.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSTArray_BSPathingNode_BSTArrayHeapAllocator.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution.h"
 
 // @f4 0x14249c410  bspathfinding/BSPathingSolution.cpp:65
 namespace ns_BSPathingSolution_ctor {
@@ -1699,16 +1701,16 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* 
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_BSPathingSolution(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_BSPathingSolution(char* map);
+void BSTScatterTableBase_Rehash_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
     BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_BSPathingSolution(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSPathingSolution(reinterpret_cast<char*>(map), map->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_BSPathingSolution(map);
     }
@@ -1754,15 +1756,15 @@ bool BSPathingStreamWrite::Write(Arg2* arVal) {
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSTArrayHeapAllocator {
 extern "C" void BSPathingNode_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSTArrayHeapAllocator(void* dst, uint8_t* arVal)
+uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSTArrayHeapAllocator(void* dst, layout::BSTArray_BSPathingNode_BSTArrayHeapAllocator* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingNode_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
+            BSPathingNode_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, dst);
             off += 72;
             --n;
         } while (n);
@@ -2965,17 +2967,17 @@ namespace ns_BSTScatterTableBase_Rehash_BSPathingSolution {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSPathingSolution_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSPathingSolution(void* self)
+void BSTScatterTableBase_Rehash_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x40;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x618) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingSolution*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -2992,7 +2994,7 @@ void BSTScatterTableBase_Rehash_BSPathingSolution(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BSPathingSolution_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_BSPathingSolution_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
@@ -3101,17 +3103,17 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, Scatte
 // @f4 0x1424a3d60  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSPathingSolution(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_BSPathingSolution(char* a_map);
+void BSTScatterTableBase_Rehash_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
 	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_BSPathingSolution(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_BSPathingSolution(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingSolution(a_map);
 	}
 }

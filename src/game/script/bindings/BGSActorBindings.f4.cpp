@@ -66,6 +66,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/HitData_Flag.h"
+#include "layout/Actor.h"
+#include "layout/OBJ_REFR.h"
 
 // @f4 0x1413865c0  game/script/bindings/BGSActorBindings.cpp:151
 namespace ns_GameScript_PlayIdleAction {
@@ -4611,9 +4613,9 @@ struct IVirtualMachine {
 
 // Validates the Papyrus script argument, dispatching to the engine helper or logging an error on null.
 // src: PC_PDB_2019 0x14138a6e0
-void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, void* arg1) {
+void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, layout::Actor* apSelf, void* arg1) {
     if (arg1) {
-        Actor_TrespassAlarm(arg1, apSelf, *reinterpret_cast<void**>(static_cast<uint8_t*>(apSelf) + 0xe0), 0xffffffffu); return;
+        Actor_TrespassAlarm(arg1, apSelf, apSelf->data.pObjectReference, 0xffffffffu); return;
     } else {
         Packet pkt("Cannot sound trespass alarm on a None actor");
         apVM->PostCachedErrorToLogger(&pkt, auiStackID, 2);

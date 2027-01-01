@@ -12,6 +12,7 @@
 #include "shared/HashMap.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "layout/BSFixedStringWCS.h"
 
 // @f4 0x142418d80  bsmenu/BSTranslator.cpp:25
 namespace ns_BSTranslator_AddTranslation {
@@ -78,13 +79,13 @@ uint32_t BSCRC32_CRC_BSFixedStringWCS_BSIntToType(uint64_t* aData, uint32_t aIni
 void BSFixedStringWCS_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSTranslator(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTranslator(ChainTable* table, ChainNode* buckets, uint32_t hash, const layout::BSFixedStringWCS* key, void* context) {
     ChainNode* found = 0;
     if (buckets != 0) {
         ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *key) {
+                if (node->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = node;
                     break;
                 }
@@ -321,17 +322,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSFixedStringWCS_operator_assign(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(HashTable* table, layout::BSFixedStringWCS* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

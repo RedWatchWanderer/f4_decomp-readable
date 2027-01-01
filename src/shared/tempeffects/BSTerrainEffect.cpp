@@ -25,16 +25,22 @@
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NiAVObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14073a900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSTerrainEffect_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -62,16 +68,18 @@ bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x14073aa40  shared/tempeffects/BSTerrainEffect.cpp:153
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight {
+struct BoneAdjustment { char pad00[0x30]; NiAVObject* pBone; float fZOffset; };   // the members used here
+
 extern "C" void* tes_2;
 extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
 
-extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(void* self, float value)
+extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self, float value)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* rdx = *reinterpret_cast<void**>(p + 0x30);
+    BoneAdjustment* p = self;
+    void* rdx = p->pBone;
     float result;
     TES_GetLandHeight(tes_2, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
-    *reinterpret_cast<float*>(p + 0x38) = result - value;
+    p->fZOffset = result - value;
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight
 
@@ -554,12 +562,12 @@ int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* self, void* apBone)
 // @f4 0x14073bf50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -568,12 +576,12 @@ bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x14073bfd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

@@ -30,16 +30,25 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESConditionItem.h"
 #include "enums/BSVisit.h"
+#include "types/BGSMessage.h"
+#include "types/TutorialEvent.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x140b10bd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool CookingMenu_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -882,12 +891,12 @@ int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1
 // @f4 0x140b12780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_b31106ee_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -896,12 +905,12 @@ bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140b12800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_3b0d8ec1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -910,12 +919,12 @@ bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140b12880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_2e70fc3d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -924,12 +933,12 @@ bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140b12900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_394636be_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -937,12 +946,12 @@ bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* aHandle)
 
 // @f4 0x140b12980  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1954,10 +1963,10 @@ Registration* TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor(Registration* re
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* TutorialEvent_ctor(char* self, void* arName, char* apAssocMsg)
+TutorialEvent* TutorialEvent_ctor(TutorialEvent* self, void* arName, char* apAssocMsg)
 {
-    BSFixedString_ctor_2(self);
-    *reinterpret_cast<char**>((self + 0x8)) = apAssocMsg;
+    BSFixedString_ctor_2(reinterpret_cast<char*>(self));
+    self->pAssocMsg = reinterpret_cast<const BGSMessage*>(apAssocMsg);
     return self;
 }
 

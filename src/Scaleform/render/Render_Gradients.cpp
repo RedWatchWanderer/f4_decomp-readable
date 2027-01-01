@@ -1834,31 +1834,35 @@ long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float g
 }
 
 // @f4 0x142368550  Scaleform/render/Render_Gradients.cpp:250
-void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2,int ratio,uint32_t maxRatio)
+namespace ns_Scaleform_Render_GradientRamp_blendColors {
+struct ColorType { unsigned short r; unsigned short g; unsigned short b; unsigned short a; };   // the members used here
+
+void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* c2,int ratio,uint32_t maxRatio)
 
 {
 
   maxRatio = maxRatio | maxRatio << 8;
 
-  *c = (char)((int)(((uint32_t)*c2 - (uint32_t)*c1) * ratio) / (int)maxRatio) +
+  *c = (char)((int)(((uint32_t)c2->r - (uint32_t)c1->r) * ratio) / (int)maxRatio) +
 
-             (char)*c1;
+             (char)c1->r;
 
-  c[1] = (char)((int)(((uint32_t)c2[1] - (uint32_t)c1[1]) * ratio) / (int)maxRatio) +
+  c[1] = (char)((int)(((uint32_t)c2->g - (uint32_t)c1->g) * ratio) / (int)maxRatio) +
 
-               (char)c1[1];
+               (char)c1->g;
 
-  c[2] = (char)((int)(((uint32_t)c2[2] - (uint32_t)c1[2]) * ratio) / (int)maxRatio) +
+  c[2] = (char)((int)(((uint32_t)c2->b - (uint32_t)c1->b) * ratio) / (int)maxRatio) +
 
-               (char)c1[2];
+               (char)c1->b;
 
-  c[3] = (char)((int)(((uint32_t)c2[3] - (uint32_t)c1[3]) * ratio) / (int)maxRatio) +
+  c[3] = (char)((int)(((uint32_t)c2->a - (uint32_t)c1->a) * ratio) / (int)maxRatio) +
 
-               (char)c1[3];
+               (char)c1->a;
 
   return;
 
 }
+}   // namespace ns_Scaleform_Render_GradientRamp_blendColors
 
 // @f4 0x142b317c0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;

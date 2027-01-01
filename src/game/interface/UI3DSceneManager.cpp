@@ -841,6 +841,8 @@ void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* 
 
 // @f4 0x1412b72c0  game/interface/UI3DSceneManager.cpp:283
 namespace ns_UI3DSceneManager_AddImageSpaceMod {
+struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
+
 struct PointerArray
 {
     void** data;                // 0x00
@@ -867,19 +869,19 @@ struct UI3DSceneManager
 {
     char pad000[0xa8];
     PointerArray ImageSpaceMods;   // 0xA8
-    void AddImageSpaceMod(void** item);
+    void AddImageSpaceMod(NiPointer_ImageSpaceModifierInstance* item);
 };
 
 void BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(PointerArray* array, void** item);
 
 // Appends the item to the owner's list unless it is null or already present.
-void UI3DSceneManager::AddImageSpaceMod(void** aspMod)
+void UI3DSceneManager::AddImageSpaceMod(NiPointer_ImageSpaceModifierInstance* aspMod)
 {
-    if (*aspMod)
+    if (aspMod->m_pObject)
     {
         PointerArray* items = &ImageSpaceMods;
-        if (items->Find(*aspMod) == -1)
-            BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(items, aspMod);
+        if (items->Find(aspMod->m_pObject) == -1)
+            BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(items, reinterpret_cast<void**>(aspMod));
     }
 }
 }   // namespace ns_UI3DSceneManager_AddImageSpaceMod
@@ -1468,6 +1470,8 @@ void INTERFACE_LIGHT_SCHEMEArray::BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAl
 
 // @f4 0x1412b7b10
 namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
+struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1482,13 +1486,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageSpaceModifierInstance* self, uint32_t flags) {
+    ImageSpaceModifierInstance* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

@@ -10,6 +10,8 @@
 #include "types/NiPlane.h"
 #include "types/NiFrustumPlanes.h"
 #include "types/NiVisibleArray.h"
+#include "layout/NiAVObject.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x141bc4a40  gamebryo/corelibs/nimain/NiCullingProcess.cpp:49
 namespace ns_NiCullingProcess_dtor {
@@ -341,8 +343,8 @@ void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
 
 // @f4 0x141bc4ed0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:98
 // src: REASONED sets the field to the observed constant.
-void SetDwordAt60To3F(uint32_t* fields) {
-    fields[24] = 0x3f;
+void SetDwordAt60To3F(NiFrustumPlanes* fields) {
+    fields->m_uiActivePlanes = 0x3f;
 }
 
 // @f4 0x141bc4ee0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
@@ -423,13 +425,13 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 }
 
 // @f4 0x141bc4f20  gamebryo/corelibs/nimain/NiAVObject.inl:134
-uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
+uint64_t NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
 {
     if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x40000000000ULL);
+        self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x40000000000ULL);
         return 0x40000000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffbffffffffffULL);
+    self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffbffffffffffULL);
     return 0xfffffbffffffffffULL;
 }
 

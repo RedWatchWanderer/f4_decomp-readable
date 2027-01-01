@@ -1781,22 +1781,27 @@ void hkTree::remove(Node* iter)
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_remove
 
 // @f4 0x141946520  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap {
+struct Attribute;
+struct hkArray_Attribute { Attribute* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(hkArray_Attribute* self,hkArray_Attribute* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  Attribute* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap
 
 // @f4 0x141946550  Havok/common/base/types/hkrefptr.inl:127
 // src: PC_PDB_2019 0x141946550  hkXmlParser::Node* hkRefPtr<hkXmlParser::Node>::val() const

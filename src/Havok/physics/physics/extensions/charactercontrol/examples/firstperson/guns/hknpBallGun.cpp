@@ -433,6 +433,15 @@ void hkQueue_hknpBodyId_releaseMemory(Object* apArg1)
 
 // @f4 0x141f8b780  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hknpBodyId_setCapacity {
+struct hkQueue_hknpBodyId   // the members used here
+{
+    hknpBodyId* m_data;   // 0x00
+    int m_capacity;   // 0x08
+    int m_head;   // 0x0c
+    int m_tail;   // 0x10
+    int m_elementsInUse;   // 0x14
+};
+
 struct hkMemoryAllocator {
     virtual void Unk_00();
     virtual __int64 blockAlloc(int);
@@ -448,13 +457,13 @@ extern unsigned char imp_TlsGetValue[];
 extern unsigned char hkMemoryRouter_s_memoryRouter[];
 void hkString_memCpy(__int64, __int64, int);
 
-void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
+void hkQueue_hknpBodyId_setCapacity(hkQueue_hknpBodyId* obj, int n)
 {
     unsigned int value3;
     unsigned int value4;
     unsigned int value5;
     __int64 value6;
-    __int64 value7;
+    hknpBodyId* value7;
     unsigned int value8;
     unsigned int value9;
     __int64 value10;
@@ -465,46 +474,46 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
     unsigned int value15;
     unsigned int value16;
     unsigned int value17;
-    __int64 value18;
-    unsigned int value2 = *(int*)(obj + 8);
+    hknpBodyId* value18;
+    unsigned int value2 = obj->m_capacity;
     if ((int)value2 < (int)(unsigned int)n) {
         value3 = *(int*)hkMemoryRouter_s_memoryRouter;
         value4 = value2 + value2;
         value5 = (int)value4 >= (int)(unsigned int)n ? value4 : n;
         value6 = ((hkMemoryAllocator*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value3) + 0x58))->blockAlloc((int)(value5 << 2));
         if (value6 != 0) {
-            value7 = *(__int64*)obj;
+            value7 = obj->m_data;
             if (value7 != 0) {
-                value8 = *(int*)(obj + 0x14);
+                value8 = obj->m_elementsInUse;
                 if (value8 != 0) {
-                    value9 = *(int*)(obj + 0x10);
-                    value10 = *(int*)(obj + 0xc);
+                    value9 = obj->m_tail;
+                    value10 = obj->m_head;
                     if ((int)value9 <= (int)(unsigned int)value10) {
-                        value11 = *(int*)(obj + 8) - (unsigned int)value10;
-                        hkString_memCpy(value6, value7 + (value10 << 2), value11 << 2);
-                        value12 = *(__int64*)obj;
+                        value11 = obj->m_capacity - (unsigned int)value10;
+                        hkString_memCpy(value6, reinterpret_cast<__int64>(value7) + (value10 << 2), value11 << 2);
+                        value12 = reinterpret_cast<__int64>(obj->m_data);
                         value13 = value6 + ((__int64)(int)value11 << 2);
                         value14 = value9 << 2;
                     } else {
-                        value12 = value7 + (value10 << 2);
+                        value12 = reinterpret_cast<__int64>(value7) + (value10 << 2);
                         value14 = value8 << 2;
                         value13 = value6;
                     }
                     hkString_memCpy(value13, value12, value14);
                 }
-                value15 = *(int*)(obj + 0x14);
-                *(int*)(obj + 0xc) = 0;
-                *(int*)(obj + 0x10) = value15;
+                value15 = obj->m_elementsInUse;
+                obj->m_head = 0;
+                obj->m_tail = value15;
             }
         }
-        value16 = *(int*)(obj + 8);
+        value16 = obj->m_capacity;
         if (value16 != 0) {
             value17 = *(int*)hkMemoryRouter_s_memoryRouter;
-            value18 = *(__int64*)obj;
-            ((VObject2*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value17) + 0x58))->blockFree(value18, (int)(value16 << 2));
+            value18 = obj->m_data;
+            ((VObject2*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value17) + 0x58))->blockFree(reinterpret_cast<__int64>(value18), (int)(value16 << 2));
         }
-        *(__int64*)obj = value6;
-        *(int*)(obj + 8) = value5;
+        obj->m_data = reinterpret_cast<hknpBodyId*>(value6);
+        obj->m_capacity = value5;
     }
 }
 }   // namespace ns_hkQueue_hknpBodyId_setCapacity

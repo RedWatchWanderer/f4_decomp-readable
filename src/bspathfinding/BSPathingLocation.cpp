@@ -31,6 +31,9 @@
 #include "types/BSPathingSpace.h"
 #include "types/bhkWorld.h"
 #include "shared/Resource.h"
+#include "layout/BSPathingLocation.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
+#include "layout/BSTSmartPointer_BSPathingCell.h"
 
 // @f4 0x142488da0  bspathfinding/BSPathingLocation.cpp:47
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
@@ -509,23 +512,23 @@ BSPathingLocation* BSPathingLocation::BSPathingLocation_ctor_ushort(const NiPoin
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
-uint32_t * BSPathingLocation_ctor_NiPoint3(uint32_t *self,uint32_t *arLocation,uint64_t arHintLoc)
+layout::BSPathingLocation* BSPathingLocation_ctor_NiPoint3(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc)
 
 {
 
-  *self = *arLocation;
+  *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
 
-  self[1] = arLocation[1];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
 
-  self[2] = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
 
-  *(uint64_t *)(self + 4) = 0;
+  self->pNavMesh = nullptr;
 
-  *(uint64_t *)(self + 6) = 0;
+  self->pNavMeshes = nullptr;
 
-  *(uint64_t *)(self + 8) = 0;
+  self->spCell.pPtr = nullptr;
 
-  self[10] = 0xffff;
+  reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
 
   BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8));
 
@@ -536,25 +539,23 @@ uint32_t * BSPathingLocation_ctor_NiPoint3(uint32_t *self,uint32_t *arLocation,u
 // @f4 0x142489170  bspathfinding/BSPathingLocation.cpp:190
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
-uint32_t *
-
-BSPathingLocation_ctor_FindTriangleForLocationFilter(uint32_t *self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
+layout::BSPathingLocation* BSPathingLocation_ctor_FindTriangleForLocationFilter(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
 
 {
 
-  *self = *arLocation;
+  *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
 
-  self[1] = arLocation[1];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
 
-  self[2] = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
 
-  *(uint64_t *)(self + 4) = 0;
+  self->pNavMesh = nullptr;
 
-  *(uint64_t *)(self + 6) = 0;
+  self->pNavMeshes = nullptr;
 
-  *(uint64_t *)(self + 8) = 0;
+  self->spCell.pPtr = nullptr;
 
-  self[10] = 0xffff;
+  reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
 
   BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(arFilter));
 
@@ -626,6 +627,8 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
 
 // @f4 0x142489280  bspathfinding/BSPathingLocation.cpp:354
 namespace ns_BSPathingLocation_SetNavMeshInfo {
+class BSNavmeshInfo { public: char pad00[0x50]; layout::BSTSmartPointer_BSPathingCell spCell; };   // the members used here
+
 class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
@@ -636,11 +639,11 @@ struct BSPathingLocation {
     uint8_t uiFlags;
 };
 
-extern "C" void BSPathingLocation_SetNavMeshInfo(BSPathingLocation* self, void* apNavMeshInfo)
+extern "C" void BSPathingLocation_SetNavMeshInfo(BSPathingLocation* self, BSNavmeshInfo* apNavMeshInfo)
 {
     self->pNavMeshes = 0;
     self->pNavMesh = apNavMeshInfo;
-    RefCounted* rax = *reinterpret_cast<RefCounted**>(static_cast<uint8_t*>(apNavMeshInfo) + 0x50);
+    RefCounted* rax = reinterpret_cast<RefCounted*>(apNavMeshInfo->spCell.pPtr);
     RefCounted* rcx = self->spCell;
     if (rax != rcx) {
         if (rax != nullptr) {
@@ -1817,7 +1820,7 @@ struct BSPathingLocation {
     uint8_t uiFlags;
 };
 
-extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, const uint32_t* arLocation, void** aspCell)
+extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, const uint32_t* arLocation, layout::BSTSmartPointer_BSPathingCell* aspCell)
 {
     self->Location_x = arLocation[0];
     self->Location_y = arLocation[1];
@@ -1825,7 +1828,7 @@ extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, co
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->uiFlags = 0;
 
-    void* rax = *aspCell;
+    void* rax = aspCell->pPtr;
     void* rcx = self->spCell;
     if (rax != rcx) {
         if (rax != nullptr) {
@@ -2146,18 +2149,18 @@ HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_
 // @f4 0x14248bdd0  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
@@ -2165,7 +2168,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const void* table, const uint32
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

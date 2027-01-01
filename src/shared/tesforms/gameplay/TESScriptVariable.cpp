@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "CHUNK_ID.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 class TESFile;
 // @f4 0x140558150  shared/tesforms/gameplay/TESScriptVariable.cpp:27
@@ -96,9 +97,9 @@ inline int CompareNullableText(const char* const* lhs, const char* rhs)
     return *lhs != 0;
 }
 
-bool CompareNullableTextEqual(const char* const* lhs, const char* const* arString)
+bool CompareNullableTextEqual(const char* const* lhs, const layout::BSStringT_char_DynamicMemoryManagementPol* arString)
 {
-    return CompareNullableText(lhs, *arString ? *arString : "") == 0;
+    return CompareNullableText(lhs, arString->pString ? arString->pString : "") == 0;
 }
 
 // @f4 0x1405582e0  bscore/bsstring.h:569

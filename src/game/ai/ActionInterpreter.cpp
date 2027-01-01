@@ -7,16 +7,18 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
+#include "types/BGSActionData.h"
 
 // @f4 0x140d6d820  game/ai/ActionInterpreter.cpp:22
 char* BSFixedString_QString(char*);
-char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, char*);
+char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, BGSActionData*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActionInterpreter_InterpretAction(char* arData)
+bool ActionInterpreter_InterpretAction(BGSActionData* arData)
 {
-    char* result1 = BSFixedString_QString((arData + 0x28));
+    char* result1 = BSFixedString_QString((reinterpret_cast<char*>(&arData->AnimEvent)));
     if (result1 != 0) {
         uint8_t value2 = *result1;
         if (value2 != 0) {
@@ -26,7 +28,7 @@ bool ActionInterpreter_InterpretAction(char* arData)
         char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(value3, arData);
         bool value5 = result4 != 0;
         if (value5 == 0) {
-            *reinterpret_cast<uint32_t*>((arData + 0x38)) = 0xFFFFFFFF;
+            arData->iResult = 0xFFFFFFFF;
         }
         return value5;
     }
@@ -34,7 +36,7 @@ bool ActionInterpreter_InterpretAction(char* arData)
     char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(value6, arData);
     bool value8 = result7 != 0;
     if (value8 == 0) {
-        *reinterpret_cast<uint32_t*>((arData + 0x38)) = 0xFFFFFFFF;
+        arData->iResult = 0xFFFFFFFF;
     }
     return value8;
 }

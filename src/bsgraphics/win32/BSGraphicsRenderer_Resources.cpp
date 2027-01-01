@@ -12,6 +12,8 @@
 #include "shared/BSEventFlag.h"
 #include "shared/BSTAtomicValue.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "layout/BSGraphics_RendererData.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -908,7 +910,7 @@ void BSGraphics_Renderer_FinishStreamingTextureUpgrade()
 
 // @f4 0x141d36590  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1218
 namespace ns_BSGraphics_Renderer_TextureDegrade {
-extern "C" void* BSGraphics_pData;
+extern "C" layout::BSGraphics_RendererData* BSGraphics_pData;
 extern "C" void BSD3DResourceCreator_AddDeferredTextureCopy(void* self, void* a, uint32_t b, uint32_t c);
 
 struct Obj {
@@ -921,7 +923,7 @@ struct Obj {
 extern "C" Obj* BSGraphics_Renderer_TextureDegrade(Obj* self, Obj* apTexture, uint32_t auiDegradeLevel)
 {
     if (apTexture->unk3D < auiDegradeLevel && (apTexture->unk3F & 1) && !(apTexture->unk3F & 2)) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(BSGraphics_pData) + 8);
+        void* p = BSGraphics_pData->D3DResourceCreator;
         BSD3DResourceCreator_AddDeferredTextureCopy(p, apTexture, auiDegradeLevel, 0);
         apTexture->unk3F &= 2;
     }
@@ -2466,9 +2468,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call(HandleOwner* owner, void** aHandle)
+bool BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

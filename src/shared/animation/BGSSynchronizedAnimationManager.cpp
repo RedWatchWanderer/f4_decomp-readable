@@ -67,6 +67,8 @@
 #include "enums/ATTACK_STATE_ENUM.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x14080bea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
@@ -3638,16 +3640,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(Node* buckets, uint32_t hash, const SubgraphIdentifier* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(Node* apTable, uint32_t auiHashValue, const SubgraphIdentifier* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == aKey->ulIdentifier) {
                     found = nd;
                     break;
                 }
@@ -3715,7 +3717,7 @@ struct HashTable {
 
 void BGSSynchronizedAnimationManager_SceneEventData_operator_assign(void* out, uint64_t value);
 
-bool BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_2(HashTable* table, HashNode* apTable, uint32_t auiHashValue, uint64_t* aKey, void* aValue)
+bool BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_2(HashTable* table, HashNode* apTable, uint32_t auiHashValue, BSFixedString* aKey, void* aValue)
 {
     HashNode* found = nullptr;
     if (apTable != nullptr)
@@ -3726,7 +3728,7 @@ bool BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_2(HashTable* ta
         {
             do
             {
-                if (node->key == *aKey)
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData))
                 {
                     found = node;
                     break;
@@ -4350,12 +4352,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel(ScatterTable* table, const SubgraphIdentifier* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(table, table->entries, keyHash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(table);
     }
 }
@@ -5750,15 +5752,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int GetAnimTimeFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimTimeFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimTimeFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = GetAnimTimeFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = GetAnimTimeFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -6420,10 +6422,10 @@ extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 struct SmallArray { uint32_t capacity; uint32_t padding; union { uint32_t* heap; uint32_t inlineData[2]; }; uint32_t count; };
 struct Allocator { void* vtable; SmallArray* array; };
 uint32_t BSTArrayBase_AddUninitialized(uint32_t*, Allocator*, uint32_t, uint32_t);
-uint32_t BSTArray_Add_BSPointerHandle_8(SmallArray* array, const uint32_t* aValue) {
+uint32_t BSTArray_Add_BSPointerHandle_8(SmallArray* array, const layout::BSPointerHandle_TESObjectREFR* aValue) {
  Allocator allocator = { BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, array };
  uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity & 0x7fffffff, 4);
- if (index != uint32_t(-1)) { uint32_t* data = (array->capacity & 0x80000000) ? array->inlineData : array->heap; uint32_t* slot = data + index; if (slot) *slot = *aValue; }
+ if (index != uint32_t(-1)) { uint32_t* data = (array->capacity & 0x80000000) ? array->inlineData : array->heap; uint32_t* slot = data + index; if (slot) *slot = aValue->iBits; }
  return index;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_8
@@ -8508,14 +8510,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_SyncData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_SyncData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->ulIdentifier) {
                     found = entry;
                     break;
                 }

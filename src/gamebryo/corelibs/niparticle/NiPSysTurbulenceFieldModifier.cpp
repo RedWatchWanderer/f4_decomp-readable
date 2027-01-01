@@ -18,6 +18,7 @@
 #include "NiAVObject.h"
 #include "types/NiPSysFieldModifier.h"
 #include "types/NiRTTI.h"
+#include "types/NiPSysTurbulenceFieldModifier.h"
 
 // @f4 0x141c7ad10  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:197
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
@@ -705,15 +706,15 @@ const NiRTTI* NiPSysTurbulenceFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI
 
 // @f4 0x141c7bac0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.inl:21
-void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
+void NiPSysTurbulenceFieldModifier_SetFrequency(NiPSysTurbulenceFieldModifier* self, float fFrequency)
 {
     const float value1 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(self + 0x50) = fFrequency;
+    self->m_fFrequency = fFrequency;
     if (!(fFrequency >= value1)) {
-        *reinterpret_cast<uint32_t*>(self + 0x54) = 0x461c4000;
+        self->m_fFrequencyUpdateTime = 10000.0f;
     } else {
         const float value221 = 1.0f;
-        *reinterpret_cast<float*>(self + 0x54) = (value221 / fFrequency);
+        self->m_fFrequencyUpdateTime = (value221 / fFrequency);
     }
 }
 

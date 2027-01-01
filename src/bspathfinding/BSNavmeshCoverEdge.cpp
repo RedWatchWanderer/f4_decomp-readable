@@ -761,10 +761,10 @@ extern const BitField BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];  // the bit-fiel
 
 // Returns value `index` of the record: its stored 16-bit value scaled by real_37800080 when its bit is set, otherwise
 // 0 for the first value and real_3f800000 for the others.
-float BSNavmeshCoverUtilities_GetVertexPosition(const uint16_t* arCoverEdge, uint32_t auiDirection)
+float BSNavmeshCoverUtilities_GetVertexPosition(const BSNavmeshCoverEdge* arCoverEdge, uint32_t auiDirection)
 {
-    if (*reinterpret_cast<const uint32_t*>(arCoverEdge + 2) & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[auiDirection].mask) {
-        return static_cast<float>(arCoverEdge[auiDirection]) * 0.000015259022f;
+    if (arCoverEdge->uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[auiDirection].mask) {
+        return static_cast<float>(reinterpret_cast<const uint16_t*>(arCoverEdge)[auiDirection]) * 0.000015259022f;
     }
     if (auiDirection == 0) {
         return 0.0f;
@@ -799,9 +799,9 @@ unsigned int BSMIN(unsigned int iA, unsigned char iB)
 namespace ns_BSNavmeshCoverEdge_QConnected {
 extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK[][4];
 
-bool BSNavmeshCoverEdge_QConnected(const uint32_t* obj, uint32_t auiDirection)
+bool BSNavmeshCoverEdge_QConnected(const BSNavmeshCoverEdge* obj, uint32_t auiDirection)
 {
-    uint32_t value = obj[1];
+    uint32_t value = obj->uiData;
     const uint32_t (*table)[4] = BSNavmeshCoverEdgeBase_CONNECTED_MASK;
     value &= table[auiDirection][0];
     uint32_t shift = table[auiDirection][3];
@@ -844,9 +844,9 @@ namespace ns_BSNavmeshCoverEdge_QConnectedStart {
 extern unsigned int BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;  // a global bit mask
 
 // Returns the 32-bit value at offset 4 of the object masked with the global mask BSNavmeshCoverEdgeBase_CONNECTED_START_MASK.
-unsigned int BSNavmeshCoverEdge_QConnectedStart(const unsigned int* object)
+unsigned int BSNavmeshCoverEdge_QConnectedStart(const BSNavmeshCoverEdge* object)
 {
-    return object[1] & BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;
+    return object->uiData & BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QConnectedStart
 

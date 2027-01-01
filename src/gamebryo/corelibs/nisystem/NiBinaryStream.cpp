@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141b3f180  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:23
 extern void* NiBinaryStream_vftable[];
@@ -102,7 +103,7 @@ size_t NiBinaryStream::GetLine(char* pBuffer, size_t uiMaxBytes)
 namespace ns_NiBinaryStream_PutS {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
-int64_t NiBinaryStream_PutS(int64_t *self,const char* pBuffer)
+int64_t NiBinaryStream_PutS(layout::NiBinaryStream* self,const char* pBuffer)
 
 {
 
@@ -124,11 +125,11 @@ int64_t NiBinaryStream_PutS(int64_t *self,const char* pBuffer)
 
     }
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*self + 0x30)))((uint64_t)(self), (uint64_t)(pBuffer), (uint64_t)(1));
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self) + 0x30)))((uint64_t)(self), (uint64_t)(pBuffer), (uint64_t)(1));
 
     pBuffer = pBuffer + 1;
 
-    self[1] = self[1] + value2;
+    self->m_uiAbsoluteCurrentPos = self->m_uiAbsoluteCurrentPos + value2;
 
     if (value2 != 1) break;
 

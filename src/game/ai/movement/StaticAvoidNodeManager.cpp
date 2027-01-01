@@ -1684,16 +1684,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_StaticAvoidNodeArray() {
 
 // @f4 0x140f4f9a0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove {
-void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+struct BSTArray_StaticAvoidNode { void* pBuffer; };   // the members used here
+
+void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(BSTArray_StaticAvoidNode* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray_StaticAvoidNode* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     if (aiHowMany == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x0) != nullptr) {
+        if (raw->pBuffer != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x0), aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x14);
+        base->MoveItems(raw->pBuffer, aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x14);
         base->size -= aiHowMany;
     }
 }

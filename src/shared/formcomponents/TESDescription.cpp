@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "shared/BGSLocalizedStringDL.h"
 #include "types/ScrapHeap.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -319,14 +320,16 @@ template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, Descri
 
 // @f4 0x140150290
 namespace ns_DescriptionReplaceTagsFunc_dtor {
+struct DescriptionReplaceTagsFunc { layout::BSStringT_char_DynamicMemoryManagementPol cBuffer; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void DescriptionReplaceTagsFunc_dtor(void* apArg1)
+void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -334,7 +337,7 @@ void DescriptionReplaceTagsFunc_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->cBuffer.pString = nullptr;
     }
 }
 }   // namespace ns_DescriptionReplaceTagsFunc_dtor

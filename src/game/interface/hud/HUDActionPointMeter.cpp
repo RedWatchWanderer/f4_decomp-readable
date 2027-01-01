@@ -1155,21 +1155,23 @@ void BSTEventSinkShowingWideSubtitleEventPtrArray::BSTArray_dtor_BSTEventSink_Sh
 
 // @f4 0x140a04b00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor {
+struct BSTArray_HUDModeType { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 8;
@@ -1177,9 +1179,9 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -1580,21 +1582,24 @@ void HUDMeterBase::HUDMeterBase_dtor()
 
 // @f4 0x140a050c0
 namespace ns_HUDModes_dtor {
+struct BSTArray_HUDModeType { void* pBuffer; char pad08[0x8]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct HUDModes { BSTArray_HUDModeType ValidHUDModesA; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void HUDModes_dtor(int64_t *self)
+void HUDModes_dtor(HUDModes* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->ValidHUDModesA.iSize != 0) {
+      value2 = (uint64_t)self->ValidHUDModesA.iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 8;
@@ -1602,9 +1607,9 @@ void HUDModes_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->ValidHUDModesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }

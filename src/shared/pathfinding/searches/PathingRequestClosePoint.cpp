@@ -12,6 +12,9 @@
 #include "shared/BSTDerivedCreator.h"
 #include "types/IValidateGoalFunctor.h"
 #include "enums/BSCRC32.h"
+#include "BSPathingLocation.h"
+#include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
+#include "layout/PathingRequestClosePoint.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35
 namespace ns_PathingRequestClosePoint_ctor {
@@ -786,12 +789,12 @@ struct PathingRequestClosePoint_scalar_deleting_dtor_Ref {
     volatile long refCount;
 };
 
-extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(void* self, uint32_t flags)
+extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRequestClosePoint* self, uint32_t flags)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x148);
+    layout::PathingRequestClosePoint* p = self;
+    BSPathingLocation_dtor(&p->MinDistLoc);
 
-    PathingRequestClosePoint_scalar_deleting_dtor_Ref* ref = *reinterpret_cast<PathingRequestClosePoint_scalar_deleting_dtor_Ref**>(p + 0x140);
+    PathingRequestClosePoint_scalar_deleting_dtor_Ref* ref = reinterpret_cast<PathingRequestClosePoint_scalar_deleting_dtor_Ref*>(p->spValidGoalFunc.pPtr);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             typedef void (*ReleaseFn)(PathingRequestClosePoint_scalar_deleting_dtor_Ref*, int);
@@ -868,17 +871,17 @@ void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, 
 
 // @f4 0x14078eee0  shared/pathfinding/searches/PathingRequestClosePoint.h:67
 
-extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, RefCounted** src)
+extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(layout::PathingRequestClosePoint* self, RefCounted** src)
 {
     RefCounted* incoming = *src;
-    RefCounted* current = *reinterpret_cast<RefCounted**>(self + 0x140);
+    RefCounted* current = reinterpret_cast<RefCounted*>(self->spValidGoalFunc.pPtr);
     if (incoming == current) {
         return;
     }
     if (incoming != nullptr) {
         _InterlockedIncrement(&incoming->refCount);
     }
-    *reinterpret_cast<RefCounted**>(self + 0x140) = incoming;
+    self->spValidGoalFunc.pPtr = reinterpret_cast<IValidateGoalFunctor*>(incoming);
     if (current != nullptr) {
         if (_InterlockedDecrement(&current->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(current);

@@ -8,6 +8,11 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "enums/BSContainer.h"
+#include "types/BGSRefAlias.h"
+#include "layout/BGSRefAlias_GenericFillData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1402abb90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -34,16 +39,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSRefCollectionAlias_lambda_3763db3e_operator_call(void **item);
+    bool BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSRefCollectionAlias_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -217,7 +222,7 @@ extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* self, void* functor, uint32_t capacity, uint32_t itemSize);
 
 // Appends a copy of the value and returns whether it worked.
-extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* self, uint32_t* ahRef)
+extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* self, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     ScrapArray* array = self->array;
     uint32_t capacity = array->capacity;
@@ -231,7 +236,7 @@ extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* 
     {
         uint32_t* slot = &((uint32_t*)array->data)[index];
         if (slot != 0)
-            *slot = *ahRef;
+            *slot = ahRef->iBits;
     }
     return BSContainer::Continue;
 }
@@ -373,12 +378,12 @@ struct IdArray
     uint32_t count;
 };
 
-int32_t Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const IdArray* arArray, const uint32_t* arValue)
+int32_t Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const IdArray* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue)
 {
     int32_t found = -1;
     for (uint32_t index = 0; index < arArray->count && found == -1; ++index)
     {
-        if (arArray->entries[index] == *arValue)
+        if (arArray->entries[index] == arValue->iBits)
             found = index;
     }
     return found;
@@ -900,9 +905,9 @@ uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
 // @f4 0x1402aca60  shared/tesforms/character/BGSRefAlias.h:439
 namespace ns_BGSRefAlias_QFromExternalFillData_BGSRefCollectionAlias_2 {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
-    if (fields[16] == 0x5) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals5(BGSRefAlias* fields) {
+    if (fields->eFillType == 0x5) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }

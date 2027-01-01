@@ -368,7 +368,7 @@ struct CombatCoverSearchData
 {
     int32_t hActor;
     uint32_t Flags;
-    float GetAttackOffset(void* object, int kind, int* index);
+    float GetAttackOffset(void* object, int kind, BGSEquipIndex* index);
 };
 
 struct ActorStance
@@ -407,19 +407,19 @@ extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, 
 extern "C" float Actor_GetFireLocationVerticalOffset(void* object, int index, ScanKey* key);
 extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, ActorStance* key, NiPoint3* out);
 
-float CombatCoverSearchData::GetAttackOffset(void* arActor, int aeStance, int* arEquipIndex)
+float CombatCoverSearchData::GetAttackOffset(void* arActor, int aeStance, BGSEquipIndex* arEquipIndex)
 {
     ActorStance key;
     float foffset;
     if (aeStance >= 4)
     {
         key.Reset((uint8_t)aeStance);
-        foffset = Actor_GetFireLocationHorizontalOffset(arActor, *arEquipIndex, &key);
+        foffset = Actor_GetFireLocationHorizontalOffset(arActor, arEquipIndex->uiIndex, &key);
     }
     else
     {
         ScanKey scanKey = { (uint8_t)aeStance, 1, 0 };
-        foffset = Actor_GetFireLocationVerticalOffset(arActor, *arEquipIndex, &scanKey);
+        foffset = Actor_GetFireLocationVerticalOffset(arActor, arEquipIndex->uiIndex, &scanKey);
     }
 
     NiPoint3 headLocation = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };

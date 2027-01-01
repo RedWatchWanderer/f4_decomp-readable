@@ -37,16 +37,23 @@
 #include "Actor.h"
 #include "types/CombatAIFormulas.h"
 #include "BSTEventSource.h"
+#include "types/CombatStyleCloseRangeData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/TESCombatStyle.h"
 
 // @f4 0x14123bfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call
@@ -447,7 +454,7 @@ void CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float 
 // @f4 0x14123c220  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:115
 namespace ns_CombatAIFormulas_CalcFallbackDistance {
 class Actor;
-extern "C" void* Actor_GetCombatStyle(void* self);
+extern "C" layout::TESCombatStyle* Actor_GetCombatStyle(void* self);
 extern "C" float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern "C" float Actor_GetRadius(void* self);
 extern "C" float fCombatFallbackDistanceMax_uValue_str;
@@ -455,8 +462,8 @@ extern "C" float fCombatFallbackDistanceMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* apActor)
 {
-    void* pcombatStyle = Actor_GetCombatStyle(apActor);
-    float xmm6 = CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0x80), fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
+    layout::TESCombatStyle* pcombatStyle = Actor_GetCombatStyle(apActor);
+    float xmm6 = CombatAIFormulas_Interpolate(pcombatStyle->CloseRangeData.fFallbackMult, fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
     float xmm0 = Actor_GetRadius(apActor) * 2.0f;
     if (xmm6 > xmm0) {
         xmm0 = xmm6;
@@ -522,7 +529,7 @@ void CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, floa
 // @f4 0x14123c2b0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:140
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleChanceMin_uValue_str;
 extern float fCombatCircleChanceMax_uValue_str;
@@ -531,7 +538,7 @@ extern float fCombatCircleChanceMax_uValue_str;
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x7C), fCombatCircleChanceMin_uValue_str, fCombatCircleChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fCircleMult, fCombatCircleChanceMin_uValue_str, fCombatCircleChanceMax_uValue_str);
 }
 
 
@@ -548,7 +555,7 @@ float CombatAIFormulas_CalcBackoffChance()
 // @f4 0x14123c410  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:185
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleDistantChanceMin_uValue_str;
 extern float fCombatCircleDistantChanceMax_uValue_str;
@@ -557,7 +564,7 @@ extern float fCombatCircleDistantChanceMax_uValue_str;
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x7C), fCombatCircleDistantChanceMin_uValue_str, fCombatCircleDistantChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fCircleMult, fCombatCircleDistantChanceMin_uValue_str, fCombatCircleDistantChanceMax_uValue_str);
 }
 
 
@@ -694,7 +701,7 @@ float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
 // @f4 0x14123c5e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:240
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlankingStalkTimeMin_uValue_str;
 extern float fCombatFlankingStalkTimeMax_uValue_str;
@@ -703,13 +710,13 @@ extern float fCombatFlankingStalkTimeMax_uValue_str;
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcStalkTime(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x88), fCombatFlankingStalkTimeMin_uValue_str, fCombatFlankingStalkTimeMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fStalkTimeMult, fCombatFlankingStalkTimeMin_uValue_str, fCombatFlankingStalkTimeMax_uValue_str);
 }
 
 
 // @f4 0x14123c610  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:252
 namespace ns_CombatAIFormulas_CalcChargeDistance {
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatChargingDistanceMin_uValue_str;
 extern float fCombatChargingDistanceMax_uValue_str;
@@ -718,31 +725,31 @@ extern float fCombatChargingDistanceMax_uValue_str;
 // fCombatChargingDistanceMin_uValue_str and fCombatChargingDistanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcChargeDistance(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(apActor) + 0x8C), fCombatChargingDistanceMin_uValue_str, fCombatChargingDistanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->CloseRangeData.fChargeDistanceMult, fCombatChargingDistanceMin_uValue_str, fCombatChargingDistanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcChargeDistance
 
 // @f4 0x14123c640  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:263
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = *reinterpret_cast<float*>((combatStyle + 0x90));
+    layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = combatStyle->CloseRangeData.fFlipThrowProbability;
     return v2;
 }
 
 // @f4 0x14123c660  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:271
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = *reinterpret_cast<float*>((combatStyle + 0x94));
+    layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = combatStyle->CloseRangeData.fSprintChargeProbability;
     return v2;
 }
 
@@ -750,13 +757,13 @@ float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 // @f4 0x14123c680  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:279
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = *reinterpret_cast<float*>((combatStyle + 0x98));
+    layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = combatStyle->CloseRangeData.fSideswipeProbability;
     return v2;
 }
 
@@ -764,25 +771,25 @@ float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 // @f4 0x14123c6a0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:288
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = *reinterpret_cast<float*>((combatStyle + 0x9C));
+    layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = combatStyle->CloseRangeData.fDisengageProbability;
     return v2;
 }
 
 
 // @f4 0x14123c6c0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:296
-char* Actor_GetCombatStyle(void* object);
+layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 {
-    char* combatStyle = Actor_GetCombatStyle(apActor);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>((combatStyle + 0xA0));
+    layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
+    uint32_t v2 = combatStyle->CloseRangeData.iThrowMaxTargets;
     return v2;
 }
 
@@ -820,10 +827,10 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call
@@ -833,10 +840,10 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call

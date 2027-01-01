@@ -26,6 +26,10 @@
 #include "enums/EffectArchetypes.h"
 #include "Actor.h"
 #include "enums/PTYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140c87da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -52,16 +56,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TargetValueModifierEffect_lambda_3763db3e_operator_call(void **item);
+    bool TargetValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TargetValueModifierEffect_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TargetValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -76,13 +80,15 @@ unsigned int* TargetValueModifierEffect_lambda_3917b636_ctor(unsigned int* self,
 
 // @f4 0x140c87e10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TargetValueModifierEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TargetValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool TargetValueModifierEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_3917b636_operator_call
@@ -774,7 +780,7 @@ float FrenzyEffect_GetTargetValue()
 
 // @f4 0x140c883b0  game/magic/TargetValueModifierEffect.cpp:184
 namespace ns_FrenzyEffect_Start {
-extern "C" void* MagicTarget_GetTargetAsActor(void* self);
+extern "C" Actor* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void TargetValueModifierEffect_Start(void* self);
 
 
@@ -782,8 +788,8 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
 {
     void* p = self->pTarget;
     if (p != nullptr) {
-        void* ptargetActor = MagicTarget_GetTargetAsActor(p);
-        if (ptargetActor != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptargetActor) + 0x328) != nullptr) {
+        Actor* ptargetActor = MagicTarget_GetTargetAsActor(p);
+        if (ptargetActor != nullptr && ptargetActor->pCombatController != nullptr) {
             reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
         }
     }
@@ -1208,10 +1214,10 @@ namespace ns_TargetValueModifierEffect_lambda_ca48269a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TargetValueModifierEffect_lambda_ca48269a_operator_call(unsigned int* apValue, void** aHandle)
+bool TargetValueModifierEffect_lambda_ca48269a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_ca48269a_operator_call
@@ -1221,10 +1227,10 @@ namespace ns_TargetValueModifierEffect_lambda_ec8f72de_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TargetValueModifierEffect_lambda_ec8f72de_operator_call(unsigned int* apValue, void** aHandle)
+bool TargetValueModifierEffect_lambda_ec8f72de_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_ec8f72de_operator_call
@@ -1234,10 +1240,10 @@ namespace ns_TargetValueModifierEffect_lambda_241f5de3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TargetValueModifierEffect_lambda_241f5de3_operator_call(unsigned int* apValue, void** aHandle)
+bool TargetValueModifierEffect_lambda_241f5de3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TargetValueModifierEffect_lambda_241f5de3_operator_call

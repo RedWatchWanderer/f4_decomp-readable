@@ -40,6 +40,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "enums/BSResource.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
+#include "layout/BShkbHkxDB_ProjectDBData.h"
 
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
 struct Obj {
@@ -476,14 +479,14 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginPopulateHandles
 
 // @f4 0x1414a6730  bsanimation/BShkbHkxDB.cpp:318
-uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t self)
+uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(layout::BShkbHkxDB_ProjectDBData* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
+    const uint32_t value1 = self->uiLoadedState;
     if (value1 != 1) {
         return value1;
     }
     _mm_mfence();
-    *reinterpret_cast<uint32_t*>(self + 0x158) = 2;
+    self->uiLoadedState = 2;
     return value1;
 }
 
@@ -565,14 +568,14 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
 }   // namespace ns_BShkbHkxDB_ProjectDBData_BeginInit
 
 // @f4 0x1414a68c0  bsanimation/BShkbHkxDB.cpp:383
-uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t self)
+uint32_t BShkbHkxDB_ProjectDBData_EndInit(layout::BShkbHkxDB_ProjectDBData* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
+    const uint32_t value1 = self->uiLoadedState;
     if (value1 != 3) {
         return value1;
     }
     _mm_mfence();
-    *reinterpret_cast<uint32_t*>(self + 0x158) = 4;
+    self->uiLoadedState = 4;
     return value1;
 }
 
@@ -1503,9 +1506,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BShkbHkxDB_lambda_b8fc041b_operator_call(HandleOwner* owner, void** aHandle)
+bool BShkbHkxDB_lambda_b8fc041b_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2418,13 +2421,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->entryList_318, index, item, arg3, arg4);
     while (bresult == 0)
@@ -3125,15 +3128,17 @@ ArgsType* BShkbHkxDB_DBTraits_ArgsType_ctor(ArgsType* self, const ArgsType* rhs)
 
 // @f4 0x1414a9a90  bsresource/BSResourceEntryDB.h:436
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType {
+struct CArgs { layout::BShkbHkxDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType(CArgs* self, uint64_t aNameText, layout::BShkbHkxDB_DBTraits_ArgsType* arUserArgs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arUserArgs);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    BSFixedString_ctor_2((self + 8), arUserArgs + 0x8);
-    BSFixedString_ctor_2(self + 0x10, aNameText);
-    return self;
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arUserArgs->pLoadedToken);
+    self->UserArgs.pLoadedToken = reinterpret_cast<bool*>(value1);
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->UserArgs.DBDataType)), reinterpret_cast<uint64_t>(&arUserArgs->DBDataType));
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->NameText), aNameText);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType
 
@@ -6166,7 +6171,7 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_BSAnimationDBData();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
+int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Container* container, void* apNameText, void* arNameID, layout::BSResource_RHandleType_Entry_BSAnimationDBData* arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
     if (abCreateIfNotExist) {
@@ -6185,9 +6190,9 @@ int BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(Containe
     }
     if (!item)
         return BSResource::EC_NOT_EXIST;
-    if (*arResult == item)
+    if (arResult->pEntry == item)
         BSResource_RHandleType_operator_assign_BShkbHkxDB(arResult, 0);
-    return BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(container, apNameText, item, arResult, aPriority, arUserArgs);
+    return BSResource_EntryDBBase_RequestEntry_BShkbHkxDB(container, apNameText, item, reinterpret_cast<void**>(arResult), aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData
 

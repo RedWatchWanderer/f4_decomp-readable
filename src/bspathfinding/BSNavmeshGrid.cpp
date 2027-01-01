@@ -9,13 +9,15 @@
 #include <cstdint>
 #include <new>
 #include <string.h>
+#include "types/BSNavmeshGrid.h"
+#include "layout/BSTArray_unsigned_short.h"
 
 // @f4 0x14250c330  bspathfinding/BSNavmeshGrid.cpp:29
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFieldsCAnd0And28(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 12) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
+BSNavmeshGrid* InitializeFieldsCAnd0And28(BSNavmeshGrid* fields) {
+    *reinterpret_cast<uint32_t*>(&fields->GridBoundsMin.x) = 0x7f7fffff;
+    fields->iGridSize = 0;
+    fields->GridData = 0;
     return fields;
 }
 
@@ -763,18 +765,18 @@ uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
 
 // @f4 0x14250e140  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize2(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x2);
+void MoveHeapArrayItemsOfSize2(layout::BSTArray_unsigned_short* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x2);
 }
 
 // @f4 0x14250e170  bscore/BSTArray.inl:1146
-void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
+void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(layout::BSTArray_unsigned_short* self, uint32_t index, uint32_t count)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
+    layout::BSTArray_unsigned_short* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     uint32_t tail = base->size - index - count;
     uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x2);
+    base->MoveItems(raw->pBuffer, index, base->size - moveCount, moveCount, 0x2);
     base->size -= count;
 }
 

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "fields/hkxAttributeGroup.h"
+#include "layout/hkBool.h"
 
 // @f4 0x141a99350  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:24
 namespace ns_hkxAttributeGroup_getBoolValue {
@@ -32,14 +33,14 @@ MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder*, void*);
 void hkError_messageWarning(uint32_t, const char*, const char*, uint32_t);
 void hkErrStream_dtor(MessageBuilder*);
 
-int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool warnIfNotFound, bool* boolOut)
+int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool warnIfNotFound, layout::hkBool* boolOut)
 {
     hkxSparselyAnimatedBool* boolAttribute = hkxAttributeGroup_findBoolAttributeByName(group, name);
     if (boolAttribute != 0)
     {
         bool* boolValue = boolAttribute->m_bools_m_data;
         *status = 0;
-        *boolOut = *boolValue;
+        boolOut->m_bool = *boolValue;
         return status;
     }
 
@@ -48,7 +49,7 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
     {
         int* intValue = intAttribute->m_ints_m_data;
         *status = 0;
-        *boolOut = *intValue != 0;
+        boolOut->m_bool = *intValue != 0;
         return status;
     }
 

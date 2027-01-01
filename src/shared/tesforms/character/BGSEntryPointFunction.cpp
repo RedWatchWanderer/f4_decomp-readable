@@ -24,16 +24,24 @@
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
 #include "enums/BSContainer.h"
+#include "Actor.h"
+#include "types/BShkbAnimationGraph.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "layout/TESFile.h"
 
 // @f4 0x140561350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSEntryPointFunction_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSEntryPointFunction_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1227,9 +1235,9 @@ struct BGSEntryPointFunctionDataAVAndValue {
     float unk20;
 };
 
-extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, void* other)
+extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, layout::TESFile* other)
 {
-    bool retVal = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
+    bool retVal = other->m_actualChunkSize == 8;
     if (retVal) {
         struct { uint32_t a; float b; } out;
         TESFile_GetChunkData_uint(other, &out, 8);
@@ -1861,12 +1869,12 @@ bool BGSEntryPointFunction_lambda_5f4105ed_operator_call(const uint32_t& key, vo
 // @f4 0x140562ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_31e227a4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSEntryPointFunction_lambda_31e227a4_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSEntryPointFunction_lambda_31e227a4_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1875,12 +1883,12 @@ bool BGSEntryPointFunction_lambda_31e227a4_operator_call(uint32_t* key, uint64_t
 // @f4 0x140562d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2196,19 +2204,23 @@ void BGSEntryPointFunctionDataText_dtor(BGSEntryPointFunctionDataText* apThis)
 }   // namespace ns_BGSEntryPointFunctionDataText_dtor
 
 // @f4 0x140563400  shared/tesforms/character/BGSEntryPointFunction.cpp:844
+namespace ns_ApplyOnAddAnimationGraphVisitor_operator_call {
+struct ApplyOnAddAnimationGraphVisitor { Actor* pOwner; int eEntryPoint; };   // the members used here
+
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
-uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t aspGraph)
+uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(ApplyOnAddAnimationGraphVisitor* arg1, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
+    BShkbAnimationGraph* value1 = aspGraph->pPtr;
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    BGSEntryPoint_HandleEntryPoint(value3, value2, value1);
+    Actor* value2 = arg1->pOwner;
+    const uint32_t value3 = arg1->eEntryPoint;
+    BGSEntryPoint_HandleEntryPoint(value3, reinterpret_cast<uint64_t>(value2), reinterpret_cast<uint64_t>(value1));
     return BSContainer::Continue;
 }
+}   // namespace ns_ApplyOnAddAnimationGraphVisitor_operator_call
 
 // @f4 0x140563430
 namespace ns_BGSEntryPointFunctionData_scalar_deleting_dtor {

@@ -17,16 +17,22 @@
 #include "BSPointerHandle.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "enums/BSContainer.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140d11f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSAcousticSpaceListener_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call
@@ -638,10 +644,10 @@ namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_88574ffe_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSAcousticSpaceListener_lambda_88574ffe_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call
@@ -651,10 +657,10 @@ namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAcousticSpaceListener_lambda_8b71f82e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSAcousticSpaceListener_lambda_8b71f82e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call
@@ -955,7 +961,7 @@ struct IdArrayOwner {
     uint32_t count;
 };
 
-uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const uint32_t* id)
+uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const layout::BSPointerHandle_TESObjectREFR* id)
 {
     uint32_t found = UINT32_MAX;
     uint32_t count = owner->count;
@@ -964,7 +970,7 @@ uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const uint32_t* id)
         uint64_t* items = (owner->flags & 0x80000000u)
             ? reinterpret_cast<uint64_t*>(&owner->unk08)
             : reinterpret_cast<uint64_t*>(owner->unk08);
-        if (static_cast<uint32_t>(items[index]) == *id)
+        if (static_cast<uint32_t>(items[index]) == id->iBits)
             found = index;
     }
     return found;

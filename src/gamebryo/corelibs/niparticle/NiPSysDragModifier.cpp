@@ -9,6 +9,9 @@
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiPSysDragModifier.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c6ef50  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:129
 namespace ns_NiPSysDragModifier_CreateClone {
@@ -212,7 +215,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void SaveLinkID(uint64_t) = 0;
 };
-uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
+uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 class DispatchInterface_4a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -244,21 +247,21 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPSysDragModifier_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(value3);
-    NiPoint3_SaveBinary(self + 0x38, kStream);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4a*>(value6)->Invoke(self + 0x44, 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult4);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_68*>(value10)->Invoke(self + 0x48, 4);
-    *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult5);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_86*>(value14)->Invoke(self + 0x4c, 4);
-    *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult6);
+    NiAVObject* value3 = self->m_pkDragObj;
+    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
+    NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kDragAxis), kStream);
+    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4a*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x44, 4);
+    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult4);
+    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_68*>(value10)->Invoke(reinterpret_cast<uint64_t>(self) + 0x48, 4);
+    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult5);
+    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_86*>(value14)->Invoke(reinterpret_cast<uint64_t>(self) + 0x4c, 4);
+    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult6);
     return callResult6;
 }
 

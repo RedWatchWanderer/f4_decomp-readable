@@ -26,6 +26,9 @@
 #include "types/hkbAnimationBindingSet.h"
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbPhysicsInterface.h"
+#include "layout/hkRefPtr_hkbCharacterSetup.h"
+#include "layout/hkRefPtr_hkbProjectData.h"
+#include "layout/hkbCharacter.h"
 
 // @f4 0x14198e600  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:53
 namespace ns_hkbProjectAssetManager_ctor {
@@ -803,14 +806,14 @@ namespace ns_hkbProjectAssetManager_unloadAnimations_2 {
 extern uint64_t hkbCharacter_accessAnimationBindingSet(uint64_t);
 extern void hkbProjectAssetManager_loadOrUnloadAnimationsInternal(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbProjectAssetManager_unloadAnimations(uint64_t self,int64_t character,uint64_t animationAssetsToUnload,uint64_t charactersToReactivate)
+void hkbProjectAssetManager_unloadAnimations(uint64_t self,layout::hkbCharacter* character,uint64_t animationAssetsToUnload,uint64_t charactersToReactivate)
 {
-  uint64_t value1;
-  uint64_t value2;
+  hkbCharacterSetup* value1;
+  hkbProjectData* value2;
   uint64_t accessAnimationBindingSet;
 
-  value1 = *(uint64_t *)(character + 0x78);
-  value2 = *(uint64_t *)(character + 0x88);
+  value1 = character->m_setup.m_pntr;
+  value2 = character->m_projectData.m_pntr;
   accessAnimationBindingSet = hkbCharacter_accessAnimationBindingSet((uint64_t)(character));
   hkbProjectAssetManager_loadOrUnloadAnimationsInternal((uint64_t)(self), (uint64_t)(0), (uint64_t)(value2), (uint64_t)(value1), (uint64_t)(accessAnimationBindingSet), (uint64_t)(animationAssetsToUnload), (uint64_t)(0), (uint64_t)(charactersToReactivate));
   return;

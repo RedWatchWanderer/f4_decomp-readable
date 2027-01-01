@@ -39,6 +39,11 @@
 #include "types/TBO_InstanceData.h"
 #include "types/SubGraphData.h"
 #include "types/BGSRefAliasInstanceData.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "layout/BGSSaveGameBuffer.h"
+#include "layout/BSFixedString.h"
+#include "layout/BSTSmartPointer_SoundData.h"
+#include "layout/ExtraAttachedArrows3D_DataItem.h"
 
 // @f4 0x1400d8a70  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -598,25 +603,28 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 
 // @f4 0x1400d9040  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
+struct Page;
+struct BSTObjectArena { Page* pHead; char pad08[0x20]; char* pCurrHeadPos; unsigned int Size; };   // the members used here
+
 extern "C" {
 void BSFixedString_dtor(uint8_t* entry);
 void BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc(void* queue, uint8_t recycleBlock);
 }
 
 // src: reasoned name from removing the front entry and advancing the block cursor.
-void PopFrontEntry(void* queue, uint8_t abFreeMemory)
+void PopFrontEntry(BSTObjectArena* queue, uint8_t abFreeMemory)
 {
-    uint8_t* const state = static_cast<uint8_t*>(queue);
-    uint8_t*& front = *reinterpret_cast<uint8_t**>(state + 0x28);
+    BSTObjectArena* state = queue;
+    uint8_t*& front = *reinterpret_cast<uint8_t**>(&state->pCurrHeadPos);
 
     BSFixedString_dtor(front);
 
-    uint8_t* block = *reinterpret_cast<uint8_t**>(state);
+    Page* block = state->pHead;
     front += 0x18;
-    if (front >= block + 0x300)
+    if (front >= reinterpret_cast<uint8_t*>(block) + 0x300)
         BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc(queue, abFreeMemory);
 
-    --*reinterpret_cast<uint32_t*>(state + 0x30);
+    --state->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc
 
@@ -874,14 +882,14 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds(TargetObject* apEntry, void* apNext, void* aKey, layout::BSTSmartPointer_SoundData* aValue)
 {
     if (apEntry == NULL)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds
@@ -1598,16 +1606,16 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-HashEntry* BSTScatterTableKernel_GetAt_ExtraDataObjects_7(HashTable* table, HashEntry* apTable, uint32_t aHashValue, const uint64_t* aKey)
+HashEntry* BSTScatterTableKernel_GetAt_ExtraDataObjects_7(HashTable* table, HashEntry* apTable, uint32_t aHashValue, const layout::BSFixedString* aKey)
 {
     HashEntry* result = nullptr;
     if (apTable != nullptr) {
         size_t index = (size_t)(table->bucketCount - 1) & aHashValue;
         HashEntry* item = &apTable[index];
         if (item != nullptr && item->next != nullptr) {
-            uint64_t wanted = *aKey;
+            layout::BSStringPool_Entry* wanted = aKey->pData;
             do {
-                if (item->key == wanted) {
+                if (item->key == reinterpret_cast<uint64_t>(wanted)) {
                     result = item;
                     break;
                 }
@@ -1734,10 +1742,9 @@ int MagicCaster_GetCasterStatsObject()
 // @f4 0x1400d9df0  shared/extradata/ExtraDataObjects.h:3070
 namespace ns_ExtraAttachedArrows3D_DataItem_GetClockTicksElapsed {
 // src: reasoned — elapsed system ticks since the timer's stored starting tick.
-uint64_t ElapsedSystemTicks(const void* timer)
+uint64_t ElapsedSystemTicks(const layout::ExtraAttachedArrows3D_DataItem* timer)
 {
-    return GetTickCount64() - *reinterpret_cast<const uint64_t*>(
-        static_cast<const uint8_t*>(timer) + 8);
+    return GetTickCount64() - timer->uiTimeStamp;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_GetClockTicksElapsed
 
@@ -4236,19 +4243,19 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const void* sourc
                              uint32_t valueSize, uint32_t flags);
 
 // src: reasoned name from the eight-byte append and size conversion paths.
-void AppendEightByteValue(void* buffer, const void* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
+void AppendEightByteValue(layout::BGSSaveGameBuffer* buffer, const void* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
 {
     if (auiSize == 8) {
         const uint64_t value = *static_cast<const uint64_t*>(apData);
-        uint8_t* const fields = static_cast<uint8_t*>(buffer);
-        uint32_t& size = *reinterpret_cast<uint32_t*>(fields + 0x14);
+        layout::BGSSaveGameBuffer* fields = buffer;
+        uint32_t& size = fields->iBufferPosition;
         const uint32_t newSize = size + auiSize;
 
-        if (newSize > *reinterpret_cast<const uint32_t*>(fields + 0x10)) {
+        if (newSize > fields->iBufferSize) {
             BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
         }
 
-        uint8_t* const data = *reinterpret_cast<uint8_t**>(fields + 0x08);
+        uint8_t* const data = reinterpret_cast<uint8_t*>(fields->Buffer.pBuffer);
         *reinterpret_cast<uint64_t*>(data + size) = value;
         size = newSize;
     } else {
@@ -5457,19 +5464,21 @@ void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 
 // @f4 0x1400ddd70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpBodyId_pushBack {
+struct hkArrayBase_hknpBodyId { hknpBodyId* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
 extern "C" void hkArrayUtil_reserveMore(void* allocator, void* array, int32_t elementSize);
 
 // src: reasoned name
-void AppendHavokArrayDword(void* array, void* alloc, const uint32_t* t)
+void AppendHavokArrayDword(hkArrayBase_hknpBodyId* array, void* alloc, const uint32_t* t)
 {
-    unsigned char* storage = static_cast<unsigned char*>(array);
-    int32_t& size = *reinterpret_cast<int32_t*>(storage + 8);
-    const int32_t capacity = *reinterpret_cast<const int32_t*>(storage + 12) & 0x3fffffff;
+    hkArrayBase_hknpBodyId* storage = array;
+    int32_t& size = storage->m_size;
+    const int32_t capacity = storage->m_capacityAndFlags & 0x3fffffff;
 
     if (size == capacity)
         hkArrayUtil_reserveMore(alloc, array, sizeof(*t));
 
-    uint32_t* destination = *reinterpret_cast<uint32_t**>(storage) + size;
+    uint32_t* destination = reinterpret_cast<uint32_t*>(storage->m_data) + size;
     if (destination)
         *destination = *t;
 

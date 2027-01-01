@@ -1360,9 +1360,9 @@ extern "C" {
 }
 
 
-extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, void* arStage)
+extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, BSFixedString* arStage)
 {
-    if (*(void**)arStage == IMovementTweenerAgent_StageString)
+    if (arStage->pData == IMovementTweenerAgent_StageString)
     {
         if (self != nullptr)
         {

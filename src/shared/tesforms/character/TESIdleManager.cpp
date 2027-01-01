@@ -42,6 +42,9 @@
 #include "types/IDLE_REPLAY_DELAY.h"
 #include "types/TESIdleManager.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1405a9f10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -68,16 +71,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESIdleManager_lambda_3763db3e_operator_call(void **item);
+    bool TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -92,13 +95,15 @@ unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsi
 
 // @f4 0x1405a9f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESIdleManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESIdleManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESIdleManager_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1328,6 +1333,8 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 
 // @f4 0x1405ab8c0  shared/tesforms/character/TESIdleManager.cpp:539
 namespace ns_TESIdleManager_GetBehaviorGraphNameForForm {
+class TESForm { public: char pad00[0x1a]; unsigned char cFormType; };   // the members used here
+
 class NiAVObject;
 class TESForm;
 void* TESModel_GetModel_TESForm(void* form);
@@ -1336,9 +1343,9 @@ void* BSFixedString_operator_assign(void* target, void* source);
 bool TESNPC_GetRootBehaviorGraphName(void* npc, void* argA, void* argB);
 
 // Dispatches a per-form request to the handler for the record's type tag.
-void TESIdleManager_GetBehaviorGraphNameForForm(void* apForm, void* aOutName, void* ap3d)
+void TESIdleManager_GetBehaviorGraphNameForForm(TESForm* apForm, void* aOutName, void* ap3d)
 {
-    unsigned int formType = *((const unsigned char*)apForm + 0x1a);
+    unsigned int formType = apForm->cFormType;
 
     switch (formType) {
     case 0x2d:
@@ -1760,12 +1767,12 @@ int TESIdleManager_lambda_75c70356_operator_call(Context* context, Input* apIdle
 
 // @f4 0x1405abed0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

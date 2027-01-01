@@ -46,6 +46,9 @@
 #include "enums/TES_RETURN_CODE.h"
 #include "types/NiFile.h"
 #include "shared/BSSystemFile.h"
+#include "layout/BSFile.h"
+#include "layout/BSTScatterTableBase_unsigned_int_ENUM_FORM_ID.h"
+#include "layout/TESFile.h"
 
 // @f4 0x14012d650  shared/fileio/TESFile.cpp:4365
 namespace ns_TESPageCache_ctor {
@@ -707,10 +710,10 @@ void *GetEmbeddedReferenceListValue(const void *owner, uint32_t index) {
 }   // namespace ns_TESFile_GetIndexName
 
 // @f4 0x14012f9f0  shared/fileio/TESFile.cpp:1444
-uint32_t TESFile_GetIndexCount(const void* record)
+uint32_t TESFile_GetIndexCount(const layout::TESFile* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uint32_t*>(data + 0x358);
+    const layout::TESFile* data = record;
+    return data->iMasterCount;
 }
 
 // @f4 0x14012fa00  shared/fileio/TESFile.cpp:1451
@@ -1048,9 +1051,9 @@ void TESFile::TESFile_ClearCompileIndex()
 }   // namespace ns_TESFile_ClearCompileIndex
 
 // @f4 0x140130540  shared/fileio/TESFile.cpp:2927
-bool TESFile_IsCompiledFile(const void* self)
+bool TESFile_IsCompiledFile(const layout::TESFile* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x370) != 0xffu;
+    return self->cCompileIndex != 0xffu;
 }
 
 // @f4 0x140130560  shared/fileio/TESFile.cpp:2934
@@ -2029,12 +2032,12 @@ extern bool TESFile_ReadFormHeader(void *object);
 extern void TESFile_ReadChunkHeader(void *object);
 
 // src: reasoned preparation of an unresolved reference handle.
-void PrepareMissingReferenceHandle(void *object) {
-  uint8_t *data = static_cast<uint8_t *>(object);
-  if (!*reinterpret_cast<const uint32_t *>(data + 0x29C) &&
+void PrepareMissingReferenceHandle(layout::TESFile* object) {
+  layout::TESFile* data = object;
+  if (!data->m_currentform.form &&
       TESFile_ReadFormHeader(object)) {
-    *reinterpret_cast<uint32_t *>(data + 0x2B4) = 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B8) = 0;
+    data->m_currentchunkID = 0;
+    data->m_actualChunkSize = 0;
     TESFile_ReadChunkHeader(object);
   }
 }
@@ -2047,25 +2050,25 @@ extern void TESFile_ReadChunkHeader(void *object);
 extern void *TESForm_GetFormTypeFromFormString(uint32_t handle);
 
 // src: reasoned lazy resolution of a stored reference handle.
-void *ResolvePreparedReferenceHandle(void *object) {
-  uint8_t *data = static_cast<uint8_t *>(object);
-  if (!*reinterpret_cast<const uint32_t *>(data + 0x29C)) {
+void *ResolvePreparedReferenceHandle(layout::TESFile* object) {
+  layout::TESFile* data = object;
+  if (!data->m_currentform.form) {
     if (!TESFile_ReadFormHeader(object))
       return 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B4) = 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B8) = 0;
+    data->m_currentchunkID = 0;
+    data->m_actualChunkSize = 0;
     TESFile_ReadChunkHeader(object);
   }
-  return TESForm_GetFormTypeFromFormString(*reinterpret_cast<const uint32_t *>(data + 0x29C));
+  return TESForm_GetFormTypeFromFormString(data->m_currentform.form);
 }
 }   // namespace ns_TESFile_GetTESForm
 
 // @f4 0x140131310  shared/fileio/TESFile.cpp:2075
 // Returns the sum of two counters plus a fixed offset. // src: reasoned name
 
-int SumCounters(void* self)
+int SumCounters(layout::TESFile* self)
 {
-    return *(int*)((char*)self + 0x2c0) + 0x18 + *(int*)((char*)self + 0x2c4);
+    return static_cast<int>(self->m_fileoffset) + 0x18 + static_cast<int>(self->m_formoffset);
 }
 
 // @f4 0x140131330  shared/fileio/TESFile.cpp:2025
@@ -3229,25 +3232,25 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
 namespace ns_TESFile_CloseForm {
 extern uint32_t NiFile_ms_iSeekSet;
 
-uint64_t TESFile_CloseForm(uint32_t *self)
+uint64_t TESFile_CloseForm(layout::TESFile* self)
 {
-  int64_t *value1;
+  layout::BSFile* value1;
   uint64_t value2;
 
-  self[0xcb] = self[0xcb] + 1;
-  self[0xb4] = self[0xba];
-  (*(NiFile **)(self + 0x14))->Seek((uint64_t)(self[0xb9]), NiFile_ms_iSeekSet);
-  if (self + 0xb3 != (uint32_t *)0x0) {
-    value1 = *(int64_t **)(self + 0x14);
-    value2 = ((NiFile *)value1)->DoWrite((const void *)(self + 0xb3), (uint64_t)(0x18));
-    value1[1] = value1[1] + value2;
+  self->fileHeaderInfo.iFormCount = self->fileHeaderInfo.iFormCount + 1;
+  self->m_saveform.length = self->m_savechunkoffset;
+  reinterpret_cast<NiFile*>(self->m_pFile)->Seek((uint64_t)(self->m_saveformoffset), NiFile_ms_iSeekSet);
+  if (reinterpret_cast<uint32_t*>(&self->m_saveform) != (uint32_t *)0x0) {
+    value1 = self->m_pFile;
+    value2 = ((NiFile *)value1)->DoWrite((const void *)(&self->m_saveform), (uint64_t)(0x18));
+    value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
     if (value2 < 0x18) {
       _errno();
-      *self = 10;
+      self->m_lastError = 10;
       return 10;
     }
   }
-  *self = 0;
+  self->m_lastError = 0;
   return 0;
 }
 }   // namespace ns_TESFile_CloseForm
@@ -3255,8 +3258,8 @@ uint64_t TESFile_CloseForm(uint32_t *self)
 // @f4 0x140131f50  shared/fileio/TESFile.cpp:1697
 namespace ns_TESFile_GetMaster {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt334By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[205]) & 0x1;
+uint32_t MaskDwordAt334By1(const layout::TESFile* fields) {
+    return static_cast<uint32_t>(fields->m_Flags) & 0x1;
 }
 }   // namespace ns_TESFile_GetMaster
 
@@ -3401,18 +3404,18 @@ uint32_t TESFile::TESFile_GetSmallFile() const
 }   // namespace ns_TESFile_GetSmallFile
 
 // @f4 0x140131fa0  shared/fileio/TESFile.cpp:1727
-extern "C" void TESFile_AdjustFormIDFileIndex(const uint8_t* self, uint32_t* out)
+extern "C" void TESFile_AdjustFormIDFileIndex(const layout::TESFile* self, uint32_t* out)
 {
     *(reinterpret_cast<uint8_t*>(out) + 3) = 0;
-    uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x334);
+    uint32_t flags = self->m_Flags;
     flags >>= 9;
     uint8_t bit = static_cast<uint8_t>(flags);
     if ((bit & 1) != 0) {
         *out = (*out & 0xFFF) | 0xFE000000U;
-        uint32_t value = *reinterpret_cast<const uint16_t*>(self + 0x372);
+        uint32_t value = self->sSmallFileCompileIndex;
         *out |= value << 12;
     } else {
-        uint32_t value = *(self + 0x370);
+        uint32_t value = self->cCompileIndex;
         *out |= value << 24;
     }
 }
@@ -3466,10 +3469,10 @@ void TESFile::SetChecked(bool checked)
 }   // namespace ns_TESFile_SetChecked
 
 // @f4 0x140132040  shared/fileio/TESFile.cpp:1761
-uint32_t TESFile_GetChecked(const void* file)
+uint32_t TESFile_GetChecked(const layout::TESFile* file)
 {
-    const char* record = static_cast<const char*>(file);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(record + 0x334);
+    const layout::TESFile* record = file;
+    const uint32_t flags = record->m_Flags;
     const unsigned int checkedBit = 2;
     return (flags >> checkedBit) & 1u;
 }
@@ -3652,10 +3655,10 @@ void TESFile::TESFile_SetDelocalized(bool abDelocalized)
 }   // namespace ns_TESFile_SetDelocalized
 
 // @f4 0x140132100  shared/fileio/TESFile.cpp:1821
-uint32_t TESFile_QDelocalized(const void* file)
+uint32_t TESFile_QDelocalized(const layout::TESFile* file)
 {
-    const char* record = static_cast<const char*>(file);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(record + 0x334);
+    const layout::TESFile* record = file;
+    const uint32_t flags = record->m_Flags;
     const unsigned int delocalizedBit = 7;
     return (flags >> delocalizedBit) & 1u;
 }
@@ -5195,10 +5198,10 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_uint_ENUM_FORM_ID(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_uint_ENUM_FORM_ID(layout::BSTScatterTableBase_unsigned_int_ENUM_FORM_ID* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
+    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
@@ -5838,10 +5841,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(layout::BSTScatterTableBase_unsigned_int_ENUM_FORM_ID* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -5850,14 +5853,16 @@ void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_ENUM_FORM_ID
 
@@ -6867,18 +6872,18 @@ bool BSTScatterTableBase_GetAtImpl_uint_TESFile(const HashMap* a_map, const uint
 namespace ns_BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID(const void* table, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID(const layout::BSTScatterTableBase_unsigned_int_ENUM_FORM_ID* table, const uint32_t* aKey, uint32_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
+    const layout::BSTScatterTableBase_unsigned_int_ENUM_FORM_ID* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 8) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -6886,7 +6891,7 @@ bool BSTScatterTableBase_GetAtImpl_ENUM_FORM_ID(const void* table, const uint32_
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -7180,10 +7185,12 @@ void* BSTScatterTableEntry_QKey_ENUM_FORM_ID(void* self) { return self; }
 
 // @f4 0x140135e20  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_TESFile {
+struct BSTHashMapBase { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_TESFile(const int* bounds)
+int BSTHashMapBase_QSize_TESFile(const BSTHashMapBase* bounds)
 {
-    return bounds[3] - bounds[4];
+    return static_cast<int>(bounds->uiSize) - static_cast<int>(bounds->uiFree);
 }
 }   // namespace ns_BSTHashMapBase_QSize_TESFile
 
@@ -7652,6 +7659,8 @@ uintptr_t BSTScatterTableKernel_Remove_ENUM_FORM_ID(void* self, void* apTable, v
 
 // @f4 0x140136440  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_char_RemoveAll_TESFile {
+struct BSSimpleList_char { char* m_item; BSSimpleList_char* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7666,31 +7675,38 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_char_RemoveAll_TESFile(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_char_RemoveAll_TESFile(BSSimpleList_char* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_char* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_char_RemoveAll_TESFile(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_char_RemoveAll_TESFile(reinterpret_cast<BSSimpleList_char*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_char*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_char_RemoveAll_TESFile
 
 // @f4 0x140136510  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ULARGE_INTEGER_RemoveAll {
+class _ULARGE_INTEGER;
+struct BSSimpleList__ULARGE_INTEGER   // the members used here
+{
+    _ULARGE_INTEGER* m_item;   // 0x00
+    BSSimpleList__ULARGE_INTEGER* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7705,31 +7721,33 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_ULARGE_INTEGER_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_ULARGE_INTEGER_RemoveAll(BSSimpleList__ULARGE_INTEGER* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList__ULARGE_INTEGER* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_ULARGE_INTEGER_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_ULARGE_INTEGER_RemoveAll(reinterpret_cast<BSSimpleList__ULARGE_INTEGER*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList__ULARGE_INTEGER*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_ULARGE_INTEGER_RemoveAll
 
 // @f4 0x1401365e0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_FORM_GROUP_RemoveAll {
+struct BSSimpleList_FORM_GROUP { FORM_GROUP* m_item; BSSimpleList_FORM_GROUP* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7744,26 +7762,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_FORM_GROUP_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_FORM_GROUP_RemoveAll(BSSimpleList_FORM_GROUP* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_FORM_GROUP* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_FORM_GROUP_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_FORM_GROUP_RemoveAll(reinterpret_cast<BSSimpleList_FORM_GROUP*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_FORM_GROUP*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_FORM_GROUP_RemoveAll
 

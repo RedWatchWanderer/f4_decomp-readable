@@ -13,6 +13,7 @@
 #include "Modifiers.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140e257e0  game/ai/ActorValueStorage.cpp:31
 void** Modifiers_ctor_ActorValueStorage(void** apThis)
@@ -737,10 +738,10 @@ namespace ns_ActorValueStorage_lambda_c51f2373_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorValueStorage_lambda_c51f2373_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorValueStorage_lambda_c51f2373_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorValueStorage_lambda_c51f2373_operator_call

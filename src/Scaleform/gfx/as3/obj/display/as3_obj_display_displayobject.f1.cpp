@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <string.h>
 #include "enums/Scaleform_Render.h"
+#include "layout/AS3_SPtr_LoaderInfo.h"
+#include "layout/AS3_Traits.h"
+#include "layout/fl_display_Loader.h"
 
 // @f4 0x142250a80  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:323
 extern uint64_t security_cookie;
@@ -14,18 +17,18 @@ extern void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(int64_t self,uint64_t url)
+void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_display_Loader* self,uint64_t url)
 {
-  uint64_t value1;
+  layout::fl_display_LoaderInfo* value1;
   uint8_t buffer448 [32];
   uint64_t buffer428 [2];
   uint8_t buffer418 [1024];
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer448;
-  if (*(int64_t *)(self + 0x78) != 0) {
+  if (self->pContentLoaderInfo.pObject != 0) {
     Scaleform_SFsprintf((uint64_t)(buffer418), (uint64_t)(0x400), (uint64_t)("Error reading %s"), (uint64_t)(url));
-    value1 = *(uint64_t *)(self + 0x78);
+    value1 = self->pContentLoaderInfo.pObject;
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(value1), (uint64_t)(buffer428), (uint64_t)(buffer418));
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((uint64_t)(buffer428[0] + 0x50), (uint64_t)(value1));
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(value1), (uint64_t)(buffer428[0]), (uint64_t)(0));
@@ -2654,10 +2657,13 @@ void DisplayObject::scrollRectSet(const Value&, fl_geom::Rectangle* value) {
 
 // @f4 0x142263840  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:462
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet {
+struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct Stage { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(int64_t self,int *result)
+void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(Stage* self,int *result)
 {
   int64_t *value1;
   int64_t value2;
@@ -2667,7 +2673,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(int64_t self,in
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
   value1 = *(int64_t **)
-            (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + 0x80) + 0x2d0) + 0x10);
+            (*(int64_t *)(reinterpret_cast<int64_t>(self->pTraits.pObject->pVM) + 0x2d0) + 0x10);
   value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
   *result = (int)(*(float *)(value2 + 0xc) - *(float *)(value2 + 4));
   return;
@@ -2676,10 +2682,13 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(int64_t self,in
 
 // @f4 0x1422638d0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:476
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet {
+struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct Stage { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet(int64_t self,int *result)
+void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet(Stage* self,int *result)
 {
   int64_t *value1;
   float *value2;
@@ -2689,7 +2698,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet(int64_t self,int
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
   value1 = *(int64_t **)
-            (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + 0x80) + 0x2d0) + 0x10);
+            (*(int64_t *)(reinterpret_cast<int64_t>(self->pTraits.pObject->pVM) + 0x2d0) + 0x10);
   value2 = (float *)((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
   *result = (int)(value2[2] - *value2);
   return;

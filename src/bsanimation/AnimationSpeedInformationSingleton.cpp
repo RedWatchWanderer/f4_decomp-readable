@@ -35,6 +35,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/AnimationSpeedInformation.h"
 #include "types/AnimationSpeedInformationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x14164ae90  bsanimation/AnimationSpeedInformationSingleton.cpp:161
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -133,12 +134,12 @@ int FilePathUtilities_Join(const char* directory, const char* fileName, FixedStr
 int BShkbHkxDB_QueuedHandles_AddRequest(void* object, const char* path, uint32_t flags, void* param);
 
 // AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph: builds Meshes\AnimTextData\AnimationSpeedInfo\<id>.txt and loads it.
-void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const uint64_t* arIdentifierC, void* arQueuedHandles)
+void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const SubgraphIdentifier* arIdentifierC, void* arQueuedHandles)
 {
     FixedStringBuffer260 identifierFilename;
     FixedStringBuffer260 filePath;
 
-    FormatFixedString260(&identifierFilename, "%llu.txt", *arIdentifierC);
+    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationSpeedInfo", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), 0, &AnimationSpeedInformationDBDataNameSC);
 }
@@ -155,9 +156,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationSpeedInformationSingleton_lambda_b83431ba_operator_call(HandleOwner* owner, void** aHandle)
+bool AnimationSpeedInformationSingleton_lambda_b83431ba_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -208,7 +209,7 @@ bool AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl(Manage
 
 // @f4 0x14164b130  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
+                   const SubgraphIdentifier* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
     if (table != NULL) {
@@ -216,7 +217,7 @@ bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* 
         unsigned long long idx = (unsigned long long)(m & want);
         BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
         if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
+            unsigned long long key = keyp->ulIdentifier;
             do {
                 if (nd->key == key) {
                     hit = nd;
@@ -388,12 +389,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel(ScatterTable* table, const SubgraphIdentifier* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(table, table->entries, keyHash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_AnimationSpeedInformation(table);
     }
 }
@@ -1464,14 +1465,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->ulIdentifier) {
                     found = entry;
                     break;
                 }

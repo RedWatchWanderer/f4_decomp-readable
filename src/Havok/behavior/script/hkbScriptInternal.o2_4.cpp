@@ -11,6 +11,11 @@
 #include "shared/Container.h"
 #include "types/hkbInternal_hks_SimpleCompilerState.h"
 #include "enums/hkbInternal_hks.h"
+#include "layout/hkbInternal_lua_State.h"
+#include "layout/hks_CallStack.h"
+#include "layout/hks_InternString.h"
+#include "layout/hks_MemoryAllocationsByType.h"
+#include "layout/hks_Method.h"
 
 // @f4 0x141a5b430  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:54
 namespace ns_hkbInternal_hks_FrequencyProfiler_opcodeFrequency {
@@ -2185,9 +2190,9 @@ void hkbInternal_hks_ChunkVisitor_pre_lua_State(ChunkVisitor* apArg1)
 namespace ns_hkbInternal_hks_ChunkVisitor_pre_InternString {
 typedef void (*Callback0V)(void);
 
-void hkbInternal_hks_ChunkVisitor_pre_InternString(int64_t *self,int64_t obj)
+void hkbInternal_hks_ChunkVisitor_pre_InternString(int64_t *self,layout::hks_InternString* obj)
 {
-  if ((obj == 0) || ((*(uint64_t *)(obj + 8) & 0x8000000000000000) != 0)) {
+  if ((obj == 0) || ((obj->m_lengthbits & 0x8000000000000000) != 0)) {
     return;
   }
                      ((Callback0V)(*(uint64_t *)(*self + 0x4f0)))();
@@ -2694,39 +2699,43 @@ void MemoryAllocationsByType::pre(GreyStack& obj)
 
 // @f4 0x141a5bac0  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:123
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_ResumeStack {
+struct ResumeStack { char pad00[0xc]; unsigned int m_numAllocated; };   // the members used here
+
 // src: PC_PDB_2019 0x141a5bac0
-void hkbInternal_hks_MemoryAllocationsByType_pre_ResumeStack(void* self, void* obj) {
-    unsigned long long count = (unsigned long long)*(unsigned int*)((char*)obj + 0xc) << 5;
+void hkbInternal_hks_MemoryAllocationsByType_pre_ResumeStack(layout::hks_MemoryAllocationsByType* self, ResumeStack* obj) {
+    unsigned long long count = (unsigned long long)obj->m_numAllocated << 5;
     if (count) {
-        *(long long*)((char*)self + 0x48) += count;
-        ++*(long long*)((char*)self + 0x100);
+        self->m_bytes[6] += count;
+        ++self->m_count[6];
     }
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_ResumeStack
 
 // @f4 0x141a5bae0  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:106
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_WeakStack {
+struct WeakStack { char pad00[0xc]; unsigned int m_numAllocated; };   // the members used here
+
 // src: PC_PDB_2019 0x141a5bae0
-void hkbInternal_hks_MemoryAllocationsByType_pre_WeakStack(void* self, void* obj) {
-    unsigned long long count = (unsigned long long)(unsigned int)*(int*)((char*)obj + 0xc) << 4;
+void hkbInternal_hks_MemoryAllocationsByType_pre_WeakStack(layout::hks_MemoryAllocationsByType* self, WeakStack* obj) {
+    unsigned long long count = (unsigned long long)(unsigned int)obj->m_numAllocated << 4;
     if (count) {
-        *(long long*)((char*)self + 0x50) += count;
-        ++*(long long*)((char*)self + 0x108);
+        self->m_bytes[7] += count;
+        ++self->m_count[7];
     }
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_WeakStack
 
 // @f4 0x141a5bb00  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:122
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_CallStack {
-void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(int64_t self,int64_t *obj)
+void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(layout::hks_MemoryAllocationsByType* self,layout::hks_CallStack* obj)
 {
   int64_t value1;
 
-  if (*obj != 0) {
-    value1 = ((obj[1] - *obj) / 0x18) * 0x18;
+  if (obj->m_records != 0) {
+    value1 = ((reinterpret_cast<int64_t>(obj->m_lastrecord) - reinterpret_cast<int64_t>(obj->m_records)) / 0x18) * 0x18;
     if (value1 != 0) {
-      *(int64_t *)(self + 0x20) = *(int64_t *)(self + 0x20) + value1;
-      *(int64_t *)(self + 0xd8) = *(int64_t *)(self + 0xd8) + 1;
+      self->m_bytes[1] = self->m_bytes[1] + value1;
+      self->m_count[1] = self->m_count[1] + 1;
     }
   }
   return;
@@ -2734,14 +2743,14 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(int64_t self,int64_t 
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_CallStack
 
 // @f4 0x141a5bb50  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:109
-void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(int64_t self,int64_t obj)
+void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(layout::hks_MemoryAllocationsByType* self,int64_t obj)
 {
   int64_t value1;
 
   value1 = *(int64_t *)(obj + 0x98) * 8;
   if (value1 != 0) {
-    *(int64_t *)(self + 0x40) = *(int64_t *)(self + 0x40) + value1;
-    *(int64_t *)(self + 0xf8) = *(int64_t *)(self + 0xf8) + 1;
+    self->m_bytes[5] = self->m_bytes[5] + value1;
+    self->m_count[5] = self->m_count[5] + 1;
   }
   return;
 }
@@ -2835,11 +2844,13 @@ void hkbInternal::hks::MemoryAllocationsByType::pre(HashTable* obj)
 
 // @f4 0x141a5bbf0  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:104
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_HksClosure {
-void hkbInternal_hks_MemoryAllocationsByType_pre_HksClosure(int64_t self,uint64_t *obj)
+struct HksClosure { unsigned __int64 m_flags; };   // the members used here
+
+void hkbInternal_hks_MemoryAllocationsByType_pre_HksClosure(layout::hks_MemoryAllocationsByType* self,HksClosure* obj)
 {
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x88) = *(int64_t *)(self + 0x88) + (*obj >> 10);
-    *(int64_t *)(self + 0x140) = *(int64_t *)(self + 0x140) + 1;
+  if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
+    self->m_bytes[14] = self->m_bytes[14] + (obj->m_flags >> 10);
+    self->m_count[14] = self->m_count[14] + 1;
   }
   return;
 }
@@ -2859,11 +2870,11 @@ void MemoryAllocationsByType::hkbInternal_hks_MemoryAllocationsByType_pre_HksGlo
 
 // @f4 0x141a5bc30  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:105
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_Method {
-void hkbInternal_hks_MemoryAllocationsByType_pre_Method(int64_t self,uint64_t *obj)
+void hkbInternal_hks_MemoryAllocationsByType_pre_Method(layout::hks_MemoryAllocationsByType* self,layout::hks_Method* obj)
 {
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x98) = *(int64_t *)(self + 0x98) + (*obj >> 10);
-    *(int64_t *)(self + 0x150) = *(int64_t *)(self + 0x150) + 1;
+  if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
+    self->m_bytes[16] = self->m_bytes[16] + (obj->m_flags >> 10);
+    self->m_count[16] = self->m_count[16] + 1;
   }
   return;
 }
@@ -2871,23 +2882,27 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_Method(int64_t self,uint64_t *o
 
 // @f4 0x141a5bc60  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:102
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_UserData {
+struct UserData { unsigned __int64 m_flags; };   // the members used here
+
 // src: PC_PDB_2019 0x141a5bc60
-void hkbInternal_hks_MemoryAllocationsByType_pre_UserData(void* self, void* obj) {
-    unsigned long long count = *(unsigned long long*)obj >> 0xa;
+void hkbInternal_hks_MemoryAllocationsByType_pre_UserData(layout::hks_MemoryAllocationsByType* self, UserData* obj) {
+    unsigned long long count = obj->m_flags >> 0xa;
     if (count) {
-        *(long long*)((char*)self + 0x58) += count;
-        ++*(long long*)((char*)self + 0x110);
+        self->m_bytes[8] += count;
+        ++self->m_count[8];
     }
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_UserData
 
 // @f4 0x141a5bc80  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:103
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_cclosure {
-void hkbInternal_hks_MemoryAllocationsByType_pre_cclosure(int64_t self,uint64_t *obj)
+struct cclosure { unsigned __int64 m_flags; };   // the members used here
+
+void hkbInternal_hks_MemoryAllocationsByType_pre_cclosure(layout::hks_MemoryAllocationsByType* self,cclosure* obj)
 {
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x80) = *(int64_t *)(self + 0x80) + (*obj >> 10);
-    *(int64_t *)(self + 0x138) = *(int64_t *)(self + 0x138) + 1;
+  if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
+    self->m_bytes[13] = self->m_bytes[13] + (obj->m_flags >> 10);
+    self->m_count[13] = self->m_count[13] + 1;
   }
   return;
 }
@@ -2895,11 +2910,11 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_cclosure(int64_t self,uint64_t 
 
 // @f4 0x141a5bcb0  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:82
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_lua_State {
-void hkbInternal_hks_MemoryAllocationsByType_pre_lua_State(int64_t self,uint64_t *obj)
+void hkbInternal_hks_MemoryAllocationsByType_pre_lua_State(layout::hks_MemoryAllocationsByType* self,layout::hkbInternal_lua_State* obj)
 {
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x18) = *(int64_t *)(self + 0x18) + (*obj >> 10);
-    *(int64_t *)(self + 0xd0) = *(int64_t *)(self + 0xd0) + 1;
+  if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
+    self->m_bytes[0] = self->m_bytes[0] + (obj->m_flags >> 10);
+    self->m_count[0] = self->m_count[0] + 1;
   }
   return;
 }
@@ -2971,11 +2986,13 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_StructInst(int64_t self,uint64_
 
 // @f4 0x141a5bd70  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:83
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_UpValue {
-void hkbInternal_hks_MemoryAllocationsByType_pre_UpValue(int64_t self,uint64_t *obj)
+struct UpValue { unsigned __int64 m_flags; };   // the members used here
+
+void hkbInternal_hks_MemoryAllocationsByType_pre_UpValue(layout::hks_MemoryAllocationsByType* self,UpValue* obj)
 {
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x90) = *(int64_t *)(self + 0x90) + (*obj >> 10);
-    *(int64_t *)(self + 0x148) = *(int64_t *)(self + 0x148) + 1;
+  if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
+    self->m_bytes[15] = self->m_bytes[15] + (obj->m_flags >> 10);
+    self->m_count[15] = self->m_count[15] + 1;
   }
   return;
 }
@@ -6059,10 +6076,13 @@ void* hkbInternal_hks_statePopCallsite(lua_State* s)
 
 // @f4 0x141a5d060  Havok/script/vm/virtualmachine/vm-core.inl:13
 namespace ns_hkbInternal_hks_statePushCallsite {
-void hkbInternal_hks_statePushCallsite(int64_t s,int64_t callsite)
+struct CallSite { char pad00[0x100]; CallSite* m_prev; };   // the members used here
+struct lua_State { char pad00[0x90]; CallSite* m_callsites; };   // the members used here
+
+void hkbInternal_hks_statePushCallsite(lua_State* s,CallSite* callsite)
 {
-  *(uint64_t *)(callsite + 0x100) = *(uint64_t *)(s + 0x90);
-  *(int64_t *)(s + 0x90) = callsite;
+  callsite->m_prev = s->m_callsites;
+  s->m_callsites = callsite;
   return;
 }
 }   // namespace ns_hkbInternal_hks_statePushCallsite

@@ -404,7 +404,7 @@ struct hkbBehaviorClient
     uint64_t unk00;
     uint64_t unk08;
     uint64_t field10;
-    void setVariableValueWordForAll(void* name, const uint32_t* value, uint32_t flag);
+    void setVariableValueWordForAll(void* name, const hkbVariableValue* value, uint32_t flag);
 };
 
 extern uint8_t hkbSetWordVariableCommand_vftable;
@@ -414,7 +414,7 @@ void hkStringPtr_operator_assign_char(StringHolder* holder, void* name);
 void hkStringPtr_dtor(void*);
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*,CommandData*);
 
-void hkbBehaviorClient::setVariableValueWordForAll(void* name, const uint32_t* value, uint32_t type)
+void hkbBehaviorClient::setVariableValueWordForAll(void* name, const hkbVariableValue* value, uint32_t type)
 {
     Object cmd;
     cmd.vtable = &hkbSetWordVariableCommand_vftable;
@@ -423,7 +423,7 @@ void hkbBehaviorClient::setVariableValueWordForAll(void* name, const uint32_t* v
     cmd.unk10 = 0;
     cmd.unk41 = 1;
     hkStringPtr_operator_assign_char(&cmd.variableName, name);
-    cmd.value = *value;
+    cmd.value = static_cast<uint32_t>(value->m_value);
     cmd.flag = (uint8_t)type;
     hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&field10, (CommandData*)&cmd);
     hkStringPtr_dtor((void*)&cmd.variableName);

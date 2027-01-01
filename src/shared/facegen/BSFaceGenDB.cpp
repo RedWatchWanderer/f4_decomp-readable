@@ -46,6 +46,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -57,13 +60,15 @@ unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigne
 
 // @f4 0x14066b450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenDB_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenDB_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSFaceGenDB_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1862,12 +1867,12 @@ BSResource::ErrorCode Request(const char *apNameText,
 // @f4 0x14066ca30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenDB_lambda_d885973e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
-void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, layout::BSResource_Entry_TriData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenDB_lambda_d885973e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *aHandle, *key);
+bool BSFaceGenDB_lambda_d885973e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_TriData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1939,13 +1944,17 @@ void BSFaceGenDB_lambda_15d0be18_operator_call(Object* object, void* aKey, void*
 
 // @f4 0x14066cc70  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BSFaceGenDB_lambda_ce704fb6_operator_call {
+struct OutputDataInfoFunctor;
+class RHandleType;
+struct lambda_ce704fb6 { OutputDataInfoFunctor* aFunctor; RHandleType* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_CoordData(void* apA, void* apB);
 void BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(void* apA, void* apB, void* apC);
 
-void BSFaceGenDB_lambda_ce704fb6_operator_call(void** apThis, void* aKey, void* apEntry)
+void BSFaceGenDB_lambda_ce704fb6_operator_call(lambda_ce704fb6* apThis, void* aKey, void* apEntry)
 {
-	BSResource_RHandleType_operator_assign_CoordData(apThis[1], apEntry);
-	BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(apThis[0], aKey, apThis[1]);
+	BSResource_RHandleType_operator_assign_CoordData(apThis->h, apEntry);
+	BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(apThis->aFunctor, aKey, apThis->h);
 }
 }   // namespace ns_BSFaceGenDB_lambda_ce704fb6_operator_call
 
@@ -3623,31 +3632,42 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }
 
 // @f4 0x14066e940  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt28 {
+struct StreamRequest   // the members used here
+{
+    char pad00[0x10];
+    StreamRequest* pLeft;   // 0x10
+    StreamRequest* pRight;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 ParentAndBlack;   // 0x28
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[5];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[5] = (node[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
+    StreamRequest* pivot = node->pLeft;
+    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+    StreamRequest* moved = pivot->pRight;
+    pivot->pRight = node;
+    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    node->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(node);
+        StreamRequest* child = moved;
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StreamRequest* replacement = pivot;
+    StreamRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[5] = (pivot[5] & 1) | oldParent;
+    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt28
 
 // @f4 0x14066e9b0  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_CoordData {
@@ -4914,21 +4934,23 @@ void ShortArray::BSTArray_short_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14066fe60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor {
+struct BSTArray_FffTriDiffMorphS { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMorphS* self)
 {
   int64_t *value1;
   uint64_t value2;
   int64_t value3;
 
-  value3 = *self;
+  value3 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value3 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       value1 = (int64_t *)(value3 + 0x10);
       do {
         if (*value1 != 0) {
@@ -4944,9 +4966,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -5861,6 +5883,9 @@ BSTSmartPointer& BSTSmartPointer::operator=(const BSTSmartPointer& aRhs)
 
 // @f4 0x140670c90  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2 {
+struct CoordData { char pad00[0x8]; BSFixedString Name; FanFgFileDataS Data; };   // the members used here
+struct BSTSmartPointer_CoordData { CoordData* pPtr; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5877,21 +5902,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2(void** self, long* apRhs) {
-    long* old = static_cast<long*>(*self);
-    if (apRhs != old) {
+void** BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2(BSTSmartPointer_CoordData* self, long* apRhs) {
+    CoordData* old = self->pPtr;
+    if (apRhs != reinterpret_cast<long*>(old)) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(apRhs);
         }
-        *self = apRhs;
-        if (old != nullptr && _InterlockedDecrement(old) == 0) {
-            uint8_t* p = reinterpret_cast<uint8_t*>(old);
-            FanFgFileDataS_dtor(p + 16);
-            BSFixedString_dtor(p + 8);
-            HeapFree(old);
+        self->pPtr = reinterpret_cast<CoordData*>(apRhs);
+        if (old != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(old)) == 0) {
+            CoordData* p = old;
+            FanFgFileDataS_dtor(&p->Data);
+            BSFixedString_dtor(&p->Name);
+            HeapFree(reinterpret_cast<long*>(old));
         }
     }
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2
 
@@ -7625,22 +7650,24 @@ void ShortArray::Clear(bool freeMemory)
 
 // @f4 0x140672540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear {
+struct BSTArray_FffTriDiffMorphS { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(int64_t *argument1,char abFreeMemory)
+void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMorphS* argument1,char abFreeMemory)
 
 {
   int64_t *value1;
   uint64_t value2;
   int64_t value3;
 
-  value3 = *argument1;
+  value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
   if (value3 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (argument1->iSize != 0) {
+      value2 = (uint64_t)argument1->iSize;
       value1 = (int64_t *)(value3 + 0x10);
       do {
         if (*value1 != 0) {
@@ -7658,7 +7685,7 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(int64_t *argument1,ch
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    argument1->iSize = 0;
   }
   return;
 }
@@ -9440,6 +9467,8 @@ extern "C" void BSResource_EntryDBBase_OnWaitForEntry_TRI(void* self, void* apEn
 
 // @f4 0x140674570  shared/facegen/BSFaceGenDB.cpp:495
 namespace ns_BSFaceGenDB_OutputDataInfoFunctor_OutputName {
+struct BaseData { unsigned int uiRefCount; char pad04[0x4]; BSFixedString Name; };   // the members used here
+
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void NiBinaryStream_PutS(void* self, void* a);
@@ -9449,10 +9478,10 @@ struct Cls {
     void* ptr208;
 };
 
-extern "C" void BSFaceGenDB_OutputDataInfoFunctor_OutputName(Cls* self, void* arData)
+extern "C" void BSFaceGenDB_OutputDataInfoFunctor_OutputName(Cls* self, BaseData* arData)
 {
-    void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(arData) + 8);
-    uint32_t n = *reinterpret_cast<uint32_t*>(arData);
+    void* r = BSFixedString_QString(&arData->Name);
+    uint32_t n = arData->uiRefCount;
     BSsprintf_char_uint64(reinterpret_cast<char*>(self), 0x208, "\t%3u\t%s\r\n", n - 1, r);
     void* p = self->ptr208;
     NiBinaryStream_PutS(p, self);
@@ -11053,7 +11082,7 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_TRI();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BSFaceGenDB_TRI_char_ID(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
+int BSResource_EntryDBBase_Request_BSFaceGenDB_TRI_char_ID(Container* container, void* apNameText, void* arNameID, layout::BSResource_RHandleType_Entry_TriData* arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
     if (abCreateIfNotExist) {
@@ -11072,9 +11101,9 @@ int BSResource_EntryDBBase_Request_BSFaceGenDB_TRI_char_ID(Container* container,
     }
     if (!item)
         return ::BSResource::EC_NOT_EXIST;
-    if (*arResult == item)
+    if (arResult->pEntry == item)
         BSResource_RHandleType_operator_assign_BSFaceGenDB(arResult, 0);
-    return BSResource_EntryDBBase_RequestEntry_TRI(container, apNameText, item, arResult, aPriority, arUserArgs);
+    return BSResource_EntryDBBase_RequestEntry_TRI(container, apNameText, item, reinterpret_cast<void**>(arResult), aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSFaceGenDB_TRI_char_ID
 
@@ -12195,7 +12224,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_CoordData(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_CoordData(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -12203,8 +12232,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_CoordData(LockVal* lockVa
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);
@@ -12224,7 +12253,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_TRI(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_TRI(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -12232,8 +12261,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_TRI(LockVal* lockVal, uin
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

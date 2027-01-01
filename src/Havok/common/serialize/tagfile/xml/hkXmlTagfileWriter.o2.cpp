@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkDataClassImpl.h"
+#include "layout/hkResult.h"
 
 // @f4 0x1417f3020  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_insert {
@@ -283,6 +285,8 @@ template void hkArray<char, hkContainerHeapAllocator>::pushBack(char const& e);
 
 // @f4 0x1417f3350  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack {
+struct hkDataClass { hkDataClassImpl* m_impl; };   // the members used here
+
 // addr: 0x1417f3350
 // src: reasoned from the exported symbol name and instruction flow
 
@@ -300,14 +304,14 @@ struct PtrArray {
     uint32_t sizeAndFlags;
 };
 
-void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, const uint64_t* e)
+void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, const hkDataClass* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *e;
+        *slot = reinterpret_cast<uint64_t>(e->m_impl);
     ++array->size;
 }
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
@@ -438,20 +442,20 @@ struct GrowResult
 extern GrowResult* hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(Table* table, GrowContext* context, void* allocator, int32_t newCapacity);
 extern int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_insert(Table* table, void* allocator, hkDataObject_Handle key, int32_t arg);
 
-int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* alloc, const hkDataObject_Handle* key, int32_t val, uint32_t* res)
+int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* alloc, const hkDataObject_Handle* key, int32_t val, layout::hkResult* res)
 {
     if ((table->count & 0x7fffffff) * 2 > table->capacity)
     {
         GrowContext context;
         GrowResult* result = hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(table, &context, alloc, table->capacity * 2 + 2);
         uint32_t status = result->status;
-        *res = status;
+        res->m_enum = status;
         if (status != 0)
             return 0;
     }
     else
     {
-        *res = 0;
+        res->m_enum = 0;
     }
     return hkMapBase_hkDataObject_Handle_int_HandleOps_insert(table, alloc, *key, val);
 }

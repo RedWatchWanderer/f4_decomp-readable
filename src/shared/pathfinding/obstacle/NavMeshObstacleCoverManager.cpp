@@ -249,13 +249,13 @@ unsigned int BSTArray_Add_BSNavmeshObstacleCoverData(RefArray* array, BSNavmeshO
 void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ChainTable* table, ChainNode* buckets, uint32_t hash, const BSFixedString* key, void* context) {
     ChainNode* found = 0;
     if (buckets != 0) {
         ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *key) {
+                if (node->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = node;
                     break;
                 }
@@ -543,6 +543,9 @@ Object* BSTArrayRefCounted_ctor(Object* apThis)
 
 // @f4 0x1402877d0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray {
+class BSNavmeshObstacleCoverDataArray;
+struct NiPointer_BSNavmeshObstacleCoverDataArray { BSNavmeshObstacleCoverDataArray* m_pObject; };   // the members used here
+
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct LocalBSFixedString {
@@ -557,12 +560,12 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" LocalBSFixedString* BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray(LocalBSFixedString* self, const void* aKey, void** aValue)
+extern "C" LocalBSFixedString* BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray(LocalBSFixedString* self, const void* aKey, NiPointer_BSNavmeshObstacleCoverDataArray* aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    RefCounted* p = static_cast<RefCounted*>(*aValue);
-    self->unk08 = *aValue;
-    RefCounted* q = static_cast<RefCounted*>(*aValue);
+    RefCounted* p = reinterpret_cast<RefCounted*>(aValue->m_pObject);
+    self->unk08 = aValue->m_pObject;
+    RefCounted* q = reinterpret_cast<RefCounted*>(aValue->m_pObject);
     if (q != nullptr) {
         _InterlockedIncrement(&q->refCount);
     }
@@ -1336,17 +1339,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

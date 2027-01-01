@@ -9,6 +9,7 @@
 #include "shared/ArrData.h"
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "layout/Render_Matrix2x4_float.h"
 
 // @f4 0x1421d0580  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
@@ -7451,19 +7452,23 @@ void Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo(Object* apArg1
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo
 
 // @f4 0x1421da560  Scaleform/render/Render_ShapeMeshProvider.h:57
-void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(int64_t self,float *x,float *y)
+namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4 {
+struct TransformerWrapper { char pad00[0x8]; const layout::Render_Matrix2x4_float* Tr; };   // the members used here
+
+void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(TransformerWrapper* self,float *x,float *y)
 {
   float value1;
   float value2;
-  float *value3;
+  const layout::Render_Matrix2x4_float* value3;
 
-  value3 = *(float **)(self + 8);
+  value3 = self->Tr;
   value1 = *x;
   value2 = *y;
-  *x = value2 * value3[1] + value1 * *value3 + value3[3];
-  *y = value2 * value3[5] + value1 * value3[4] + value3[7];
+  *x = value2 * value3->M[0][1] + value1 * value3->M[0][0] + value3->M[0][3];
+  *y = value2 * value3->M[1][1] + value1 * value3->M[1][0] + value3->M[1][3];
   return;
 }
+}   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4
 
 // @f4 0x1421da5b0  Scaleform/kernel/sf_array.h:480
 // A view over a byte table: the table pointer sits at offset 0.

@@ -10,6 +10,9 @@
 #include "shared/ArrData.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
+#include "layout/MovieDataDef_LoadTaskData.h"
+#include "layout/Ptr_LoadUpdateSync.h"
+#include "layout/String.h"
 
 // @f4 0x1421fc040  Scaleform/kernel/SF_Atomic.h:722
 namespace ns_Scaleform_AtomicOps_Scaleform_GFx_FrameBindData_Load_Acquire {
@@ -560,15 +563,18 @@ void Scaleform_ArrayBase_PushBack_Ptr_MovieDefImpl_AllocatorLH_264(Object* objec
 
 // @f4 0x1421fc610  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_String {
+struct ArrayData_String { layout::String* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct ArrayBase { ArrayData_String Data; };   // the members used here
+
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_String(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_String(int64_t *self,uint64_t val)
+void Scaleform_ArrayBase_PushBack_String(ArrayBase* self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + (self[1] + -1) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
+  value1 = reinterpret_cast<int64_t>(self->Data.Data) + (self->Data.Size + -1) * 8;
   if (value1 != 0) {
     Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(val));
   }
@@ -853,15 +859,17 @@ void Scaleform_ArrayData_PushBack_Ptr_GFx_MovieDefImpl_264(Object* object, void*
 
 // @f4 0x1421fc880  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_String {
+struct ArrayData_String { layout::String* Data; unsigned __int64 Size; };   // the members used here
+
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_String(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_String(int64_t *self,uint64_t val)
+void Scaleform_ArrayData_PushBack_String(ArrayData_String* self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + (self[1] + -1) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
+  value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size + -1) * 8;
   if (value1 != 0) {
     Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(val));
   }
@@ -1845,28 +1853,33 @@ template void ArrayDataBase<String, AllocatorGH<String, 2>, ArrayDefaultPolicy>:
 
 // @f4 0x1421fd200  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Reset_MovieDataDef {
+struct SceneInfo;
+struct ArrayData_SceneInfo { SceneInfo* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct ArrayLH_SceneInfo { ArrayData_SceneInfo Data; };   // the members used here
+struct AutoPtr { ArrayLH_SceneInfo* pObject; bool Owner; };   // the members used here
+
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t);
 
-void Scaleform_AutoPtr_Reset_MovieDataDef(int64_t *self,uint64_t *p,char owner)
+void Scaleform_AutoPtr_Reset_MovieDataDef(AutoPtr* self,uint64_t *p,char owner)
 {
-  uint64_t *value1;
+  ArrayLH_SceneInfo* value1;
 
-  value1 = (uint64_t *)*self;
-  if (value1 != p) {
-    if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
-      *(uint8_t *)(self + 1) = 0;
-      Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(*value1), (uint64_t)(value1[1]));
-      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value1);
+  value1 = self->pObject;
+  if (reinterpret_cast<uint64_t*>(value1) != p) {
+    if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
+      self->Owner = false;
+      Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(value1->Data.Data), (uint64_t)(value1->Data.Size));
+      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1->Data.Data);
       ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
-    *self = (int64_t)p;
+    self->pObject = reinterpret_cast<ArrayLH_SceneInfo*>(p);
   }
   if ((p == (uint64_t *)0x0) || (owner == '\0')) {
-    *(uint8_t *)(self + 1) = 0;
+    self->Owner = false;
   }
   else {
-    *(uint8_t *)(self + 1) = 1;
+    self->Owner = true;
   }
   return;
 }
@@ -3547,24 +3560,24 @@ void Scaleform_Mutex_DoLock(uint8_t*);
 void Scaleform_WaitCondition_NotifyAll(uint8_t*);
 void Scaleform_Mutex_Unlock(uint8_t*);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(uint8_t* self, uint32_t loadingFrame, int32_t loadState)
+void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(layout::MovieDataDef_LoadTaskData* self, uint32_t loadingFrame, int32_t loadState)
 {
-    uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    t0 = *(uint64_t*)(self + 0xf8);
+    layout::LoadUpdateSync* v0;
+    layout::LoadUpdateSync* t0;
+    layout::LoadUpdateSync* t1;
+    t0 = self->pFrameUpdate.pObject;
     if ((t0 != (uint64_t)0)) {
-        Scaleform_Mutex_DoLock((uint8_t*)(t0 + (uint64_t)0x10));
-        t1 = *(uint64_t*)(self + 0xf8);
-        *(uint32_t*)(self + 0xe8) = loadingFrame;
-        *(uint32_t*)(self + 0xe4) = (uint32_t)loadState;
-        Scaleform_WaitCondition_NotifyAll((uint8_t*)(t1 + (uint64_t)0x38));
-        Scaleform_Mutex_Unlock((uint8_t*)(t0 + (uint64_t)0x10));
+        Scaleform_Mutex_DoLock((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x10));
+        t1 = self->pFrameUpdate.pObject;
+        self->LoadingFrame = loadingFrame;
+        self->LoadState = (uint32_t)loadState;
+        Scaleform_WaitCondition_NotifyAll((uint8_t*)(reinterpret_cast<uint64_t>(t1) + (uint64_t)0x38));
+        Scaleform_Mutex_Unlock((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x10));
         v0 = t0;
     } else {
-        *(uint32_t*)(self + 0xe8) = loadingFrame;
-        *(uint32_t*)(self + 0xe4) = (uint32_t)loadState;
-        v0 = (uint64_t)0;
+        self->LoadingFrame = loadingFrame;
+        self->LoadState = (uint32_t)loadState;
+        v0 = nullptr;
     }
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState

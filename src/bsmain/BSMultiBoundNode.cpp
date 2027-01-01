@@ -29,6 +29,9 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBound.h"
 #include "types/BSMultiBoundNode.h"
+#include "shared/BSStreamHeader.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141cd84e0  bsmain/BSMultiBoundNode.cpp:139
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -100,7 +103,7 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
 
 // @f4 0x141cd8560  bsmain/BSMultiBoundNode.cpp:156
 uint64_t NiNode_LoadBinary();
-uint64_t NiStream_ReadLinkID(uint64_t);
+uint64_t NiStream_ReadLinkID(NiStream*);
 class DispatchInterface141cd8560_3d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -111,22 +114,25 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, uint64_t arStream)
+uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
 {
     NiNode_LoadBinary();
     const uint64_t callResult2 = NiStream_ReadLinkID(arStream);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arStream + 0x8);
+    const uint32_t value3 = arStream->m_BSStreamHeader.uiVersion;
     if (value3 < 0x4e) {
         return callResult2;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    layout::NiBinaryStream* value4 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cd8560_3d*>(value4)->Invoke(self + 0x148, 4);
-    *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult3);
+    value4->m_uiAbsoluteCurrentPos = (value4->m_uiAbsoluteCurrentPos + callResult3);
     return callResult3;
 }
 
 // @f4 0x141cd85c0  bsmain/BSMultiBoundNode.cpp:170
 namespace ns_BSMultiBoundNode_LinkObject {
+struct NiPointer_BSMultiBound { BSMultiBound* m_pObject; };   // the members used here
+struct BSMultiBoundNode { char pad00[0x140]; NiPointer_BSMultiBound spMultiBound; };   // the members used here
+
 uint64_t NiNode_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -139,18 +145,18 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
+uint64_t BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
 {
     NiNode_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x140);
-    if (value291 == callResult241) {
+    BSMultiBound* value291 = self->spMultiBound.m_pObject;
+    if (reinterpret_cast<uint64_t>(value291) == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x140) = callResult241;
+        self->spMultiBound.m_pObject = reinterpret_cast<BSMultiBound*>(callResult241);
         if (value291 == 0) {
             return callResult241;
         } else {

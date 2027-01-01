@@ -48,6 +48,10 @@
 #include "shared/CombatPathDestination.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/CombatPathingGoalPolicyWithdraw.h"
+#include "types/CombatBehaviorThread.h"
+#include "layout/BGSSaveGameBuffer.h"
 
 // @f4 0x14087b390  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -106,49 +110,49 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame(void* unuse
 // @f4 0x14087b3b0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorAnimate_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorAnimate_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorAnimate_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b3d0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorBackoff_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorBackoff_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorBackoff_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b3f0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorChargePast_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorChargePast_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorChargePast_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b410  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorCircle_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorCircle_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorCircle_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b430  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorFallback_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorFallback_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorFallback_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b450  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorFlipDynamicObject_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFlipDynamicObject(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFlipDynamicObject(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorFlipDynamicObject_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorFlipDynamicObject_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b470  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -160,17 +164,17 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_SaveGame()
 // @f4 0x14087b480  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorIdle_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorIdle_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorIdle_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b4a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorRepeat_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatBehaviorRepeat_SaveGame(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120), apArg);
+	CombatBehaviorRepeat_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
 }
 
 // @f4 0x14087b4c0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -430,26 +434,34 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSea
 
 // @f4 0x14087bf30  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw {
-uint64_t CombatPathingRequest_SaveGame();
-uint64_t CombatPathingGoalPolicyWithdraw_SaveGame(uint64_t, uint64_t);
-uint64_t CombatPathingSearchPolicyStandard_SaveGame(uint64_t, uint64_t);
-uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
+struct CombatPathingSearchPolicyWithdraw { char pad00[0x18]; float fGoalDirection; char pad1c[0x4]; };   // the members used here
+struct CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw   // the members used here
+{
+    char pad00[0x168];
+    CombatPathingGoalPolicyWithdraw GoalData;   // 0x168
+    CombatPathingSearchPolicyWithdraw SearchData;   // 0x190
+};
 
-uint64_t CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apSaveGameBuffer)
+uint64_t CombatPathingRequest_SaveGame();
+uint64_t CombatPathingGoalPolicyWithdraw_SaveGame(uint64_t, layout::BGSSaveGameBuffer*);
+uint64_t CombatPathingSearchPolicyStandard_SaveGame(uint64_t, layout::BGSSaveGameBuffer*);
+uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
+
+uint64_t CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingRequest_SaveGame();
-    CombatPathingGoalPolicyWithdraw_SaveGame(self + 0x168, apSaveGameBuffer);
-    CombatPathingSearchPolicyStandard_SaveGame(self + 0x190, apSaveGameBuffer);
-    const float value561 = *reinterpret_cast<const float*>(self + 0x1a8);
-    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    CombatPathingGoalPolicyWithdraw_SaveGame(reinterpret_cast<uint64_t>(&self->GoalData), apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<uint64_t>(&self->SearchData), apSaveGameBuffer);
+    const float value561 = self->SearchData.fGoalDirection;
+    const uint32_t value641 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t value701 = apSaveGameBuffer->iBufferSize;
     if (!((value641 + 4) <= value701)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value641 + 4));
     }
-    const uint32_t value851 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value851 = apSaveGameBuffer->iBufferPosition;
+    const uint64_t value881 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value851) + value881) = value561;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value641 + 4);
+    apSaveGameBuffer->iBufferPosition = (value641 + 4);
     return value881;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw

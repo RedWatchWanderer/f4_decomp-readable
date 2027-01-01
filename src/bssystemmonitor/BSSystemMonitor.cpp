@@ -20,6 +20,8 @@
 #include "NiPointer.h"
 #include "types/BSSystemMonitorMessage.h"
 #include "enums/BSSystemMonitor_TIMER.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -629,9 +631,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSSystemMonitor_lambda_ca053472_operator_call(HandleOwner* owner, void** aHandle)
+bool BSSystemMonitor_lambda_ca053472_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -645,10 +647,10 @@ namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSSystemMonitor_lambda_5dfa2f82_operator_call(unsigned int* apValue, void** aHandle)
+bool BSSystemMonitor_lambda_5dfa2f82_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call
@@ -720,13 +722,17 @@ bool BSSystemMonitor_lambda_87249459_helper_func_cdecl(ManagedObject* const& aHa
 
 // @f4 0x142927f90  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call {
+class RHandleType;
+struct SendModelInfoFunctor;
+struct lambda_363cf12c { SendModelInfoFunctor* aFunctor; RHandleType* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* apA, void* apB);
 void SendModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
 
-void BSSystemMonitor_lambda_363cf12c_operator_call(void** apThis, void* aKey, void* apEntry)
+void BSSystemMonitor_lambda_363cf12c_operator_call(lambda_363cf12c* apThis, void* aKey, void* apEntry)
 {
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apThis[1], apEntry);
-	SendModelInfoFunctor_operator_call(apThis[0], aKey, apThis[1]);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apThis->h, apEntry);
+	SendModelInfoFunctor_operator_call(apThis->aFunctor, aKey, apThis->h);
 }
 }   // namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call
 

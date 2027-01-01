@@ -63,16 +63,20 @@
 #include "enums/CHARISMA_CHALLENGE_DIFFICULTY.h"
 #include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
 #include "enums/DIALOGUE_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTopicInfo_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESTopicInfo_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -5582,12 +5586,12 @@ bool TESTopicInfo_lambda_ffc574ff_operator_call(const uint32_t& key, void* const
 // @f4 0x140624070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_cbf5f451_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTopicInfo_lambda_cbf5f451_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESTopicInfo_lambda_cbf5f451_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -9240,6 +9244,17 @@ void BSTScatterTableBase_dtor_TOPIC_INFO_QUESTSTAGEDATA(Collection* object)
 
 // @f4 0x140628d00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA {
+struct BSTScatterTableEntry_TESTopicInfo;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_TESTopicInfo* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_TOPIC_INFO_SCENEDATA(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -9248,11 +9263,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA(uint8_t* self)
+void BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -9261,17 +9276,19 @@ void BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA
@@ -14682,17 +14699,17 @@ struct PAFinder
     int32_t BestMatch;
     uint8_t bFound;
 
-    int PAFinder_VisitStringsImpl(const uint64_t* key, void* a, void* b);
+    int PAFinder_VisitStringsImpl(const BSFixedString* key, void* a, void* b);
 };
 
 void BSFixedStringCS_operator_assign(void* sink, void* value);
 void BSFixedString_operator_assign(void* sink, void* value);
 
-int PAFinder::PAFinder_VisitStringsImpl(const uint64_t* arPlayerName, void* arDisplayName, void* arFileName)
+int PAFinder::PAFinder_VisitStringsImpl(const BSFixedString* arPlayerName, void* arDisplayName, void* arFileName)
 {
     for (int32_t i = SearchNamesA_iSize - 1; i > BestMatch; --i)
     {
-        if (SearchNamesA_pBuffer[(uint32_t)i] == *arPlayerName)
+        if (SearchNamesA_pBuffer[(uint32_t)i] == reinterpret_cast<uint64_t>(arPlayerName->pData))
         {
             BSFixedStringCS_operator_assign(rOutDisplayName, arDisplayName);
             BSFixedString_operator_assign(rOutFileName, arFileName);

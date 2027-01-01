@@ -105,32 +105,37 @@ void nsHUDActiveEffects_UpdateSetting(uint32_t aNewSetting)
 }   // namespace ns_nsHUDActiveEffects_UpdateSetting
 
 // @f4 0x140a09d60  game/interface/hud/HUDActiveEffectsModel.cpp:117
+namespace ns_PlayerActiveEffectData_ctor {
+struct BSTSmartPointer_ActiveEffect { ActiveEffect* pPtr; };   // the members used here
+struct PlayerActiveEffectData { BSTSmartPointer_ActiveEffect spEffect; int eEffectID; int eColor; };   // the members used here
+
 uint64_t nsPipboyStatsData_GetEffectIconID();
-uint64_t nsHUDActiveEffects_CalculateIconColor(uint64_t);
+uint64_t nsHUDActiveEffects_CalculateIconColor(BSTSmartPointer_ActiveEffect*);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t PlayerActiveEffectData_ctor(uint64_t self, uint64_t arspEffect)
+PlayerActiveEffectData* PlayerActiveEffectData_ctor(PlayerActiveEffectData* self, BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspEffect);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arspEffect);
+    ActiveEffect* value1 = arspEffect->pPtr;
+    self->spEffect.pPtr = value1;
+    ActiveEffect* value3 = arspEffect->pPtr;
     if (value3 == 0) {
         const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
-        *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(callResult1);
+        self->eEffectID = static_cast<uint32_t>(callResult1);
         const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
-        *reinterpret_cast<uint32_t*>(self + 0xc) = static_cast<uint32_t>(callResult2);
+        self->eColor = static_cast<uint32_t>(callResult2);
         return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value3)->value);
     const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
-    *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(callResult1);
+    self->eEffectID = static_cast<uint32_t>(callResult1);
     const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = static_cast<uint32_t>(callResult2);
+    self->eColor = static_cast<uint32_t>(callResult2);
     return self;
 }
+}   // namespace ns_PlayerActiveEffectData_ctor
 
 // @f4 0x140a09dc0  game/interface/hud/HUDActiveEffectsModel.cpp:133
 namespace ns_PlayerActiveEffectData_ShouldDisplayOnPipboy {

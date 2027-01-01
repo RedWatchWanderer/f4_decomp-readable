@@ -183,9 +183,9 @@ extern void* IMovementPlannerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
-void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPathFollowerVirtual* object, void* const* arStage)
+void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPathFollowerVirtual* object, const BSFixedString* arStage)
 {
-    void* key = *arStage;
+    void* key = arStage->pData;
     if (key == IMovementPathManagerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x20 : 0;
     }
@@ -534,6 +534,8 @@ void MovementAgentPathFollowerVirtual::SetNewPath(
 
 // @f4 0x142542c00  bspathfinding/MovementAgentPathFollowerVirtual.cpp:503
 namespace ns_MovementAgentPathFollowerVirtual_PathManagerUpdate {
+struct MovementPathManagerAgentReturnData { int eResult; };   // the members used here
+
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -561,13 +563,13 @@ struct MovementAgentPathFollowerVirtual
     uint32_t unk24;
 };
 
-void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, uint32_t* arReturnData)
+void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, MovementPathManagerAgentReturnData* arReturnData)
 {
     ScopedLock readLock(&self->lock);
 
-    *arReturnData = 0;
+    arReturnData->eResult = 0;
     if (self->unk20 == 3)
-        *arReturnData = 4;
+        arReturnData->eResult = 4;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_PathManagerUpdate
 

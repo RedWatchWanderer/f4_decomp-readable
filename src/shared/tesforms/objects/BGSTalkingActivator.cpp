@@ -16,6 +16,9 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BGSChangeFlags.h"
+#include "layout/BGSTalkingActivator.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
@@ -219,9 +222,9 @@ extern "C" {
     void TESObjectACTI_InitializeData(void*);
 }
 
-void BGSTalkingActivator_Clear(void* self)
+void BGSTalkingActivator_Clear(layout::BGSTalkingActivator* self)
 {
-    *(void**)((char*)self + 0x150) = 0;
+    self->pVoiceType = nullptr;
     TESObjectACTI_InitializeData(self);
 }
 
@@ -326,15 +329,15 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 // @f4 0x140306340  shared/tesforms/objects/BGSTalkingActivator.cpp:196
 // src: reasoned — assigns an optional form of type 65 and updates its change
 // flag.
-void SetOptionalForm65(void *object, void *form) {
+void SetOptionalForm65(layout::BGSTalkingActivator* object, layout::TESObjectREFR* form) {
   if (form) {
-    void *typedForm = *(static_cast<uint8_t *>(form) + 0x1A) == 65 ? form : 0;
+    void *typedForm = form->cFormType == 65 ? form : 0;
     if (!typedForm)
       return;
   }
-  *reinterpret_cast<void **>(static_cast<uint8_t *>(object) + 0x148) = form;
+  object->pTempRef = reinterpret_cast<TESObjectREFR*>(form);
   typedef void (*ChangeFlags)(void *, uint32_t);
-  ChangeFlags *methods = *static_cast<ChangeFlags **>(object);
+  ChangeFlags *methods = *reinterpret_cast<ChangeFlags **>(object);
   if (form)
     methods[13](object, 0x800000);
   else
@@ -372,6 +375,8 @@ void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 
 // @f4 0x1403063e0  shared/tesforms/objects/BGSTalkingActivator.cpp:227
 namespace ns_BGSTalkingActivator_LoadGame {
+struct BGSLoadFormBuffer { char pad00[0x40]; layout::BGSChangeFlags iChangeFlags; };   // the members used here
+
 uint64_t TESObjectACTI_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -380,20 +385,20 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSTalkingActivator_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void BGSTalkingActivator_LoadGame(layout::BGSTalkingActivator* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t outputValue1;
     TESObjectACTI_LoadGame();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLoadGameBuffer + 0x40);
+    const uint32_t value2 = apLoadGameBuffer->iChangeFlags.iFlags;
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
     outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(apLoadGameBuffer), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x148) = callResult4;
+    self->pTempRef = reinterpret_cast<TESObjectREFR*>(callResult4);
     return;
 }
 }   // namespace ns_BGSTalkingActivator_LoadGame
@@ -941,9 +946,9 @@ OBJECT_TYPE GetBGSTalkingActivatorFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectType
 
 // @f4 0x140306be0  shared/tesforms/objects/BGSTalkingActivator.h:49
-void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<void *const *>(bytes + 0x150);
+void *BGSTalkingActivator_GetObjectVoiceType(const layout::BGSTalkingActivator* object) {
+  const layout::BGSTalkingActivator* bytes = object;
+  return bytes->pVoiceType;
 }
 
 // @f4 0x140306bf0  shared/tesforms/character/TESTopic.h:267

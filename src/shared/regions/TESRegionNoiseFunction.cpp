@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "shared/PolymorphicObject.h"
 #include "NiPoint2.h"
+#include "types/TESRegionPoint.h"
 
 // @f4 0x1402933e0  shared/regions/TESRegionNoiseFunction.cpp:222
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
@@ -115,11 +116,11 @@ void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPo
 extern float TESRegionNoiseFunction_GetValue_float(void* owner, float x, float y, unsigned char flag, char mode);
 
 // Forwards the two floats at the pointed-to address and the two byte flags.  src: reasoned (Q9).
-float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, float* apCheck, char abInterp, char abSmooth)
+float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, TESRegionPoint* apCheck, char abInterp, char abSmooth)
 {
     if (!apCheck)
         return 0.0f;
-    return TESRegionNoiseFunction_GetValue_float(owner, apCheck[0], apCheck[1], (unsigned char)abInterp, abSmooth);
+    return TESRegionNoiseFunction_GetValue_float(owner, apCheck->Point.x, apCheck->Point.y, (unsigned char)abInterp, abSmooth);
 }
 
 // @f4 0x140293870  shared/regions/TESRegionNoiseFunction.cpp:98

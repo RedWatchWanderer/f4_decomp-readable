@@ -42,16 +42,23 @@
 #include "enums/BSVisit.h"
 #include "enums/BIPED_PART.h"
 #include "ENUM_FORM_ID.h"
+#include "NiAVObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TEShavokUtilities_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TEShavokUtilities_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2396,16 +2403,18 @@ int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* apColObj)
 
 // @f4 0x14063e4d0  shared/havok/TEShavokUtilities.cpp:399
 namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call {
-float bhkNPCollisionObject_GetMass(uint64_t);
+struct lambda_499c6ed8 { float* fmass; };   // the members used here
 
-uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t apColObj)
+float bhkNPCollisionObject_GetMass(bhkNPCollisionObject*);
+
+uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(lambda_499c6ed8* self, bhkNPCollisionObject* apColObj)
 {
     if (!(apColObj == 0)) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(apColObj + 0x10);
+        NiAVObject* value91 = apColObj->m_pkSceneObject;
         if (!(value91 == 0)) {
-            const uint8_t value181 = *reinterpret_cast<const uint8_t*>(value91 + 0x108);
+            const uint8_t value181 = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
             if (!((value181 & 1) != 0)) {
-                const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value321 = reinterpret_cast<uint64_t>(self->fmass);
                 const float callResult381 = bhkNPCollisionObject_GetMass(apColObj);
                 const float value431 = *reinterpret_cast<const float*>(value321);
                 *reinterpret_cast<float*>(value321) = (callResult381 + value431);
@@ -2418,12 +2427,12 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t
 
 // @f4 0x14063eb00  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TEShavokUtilities_lambda_dcd4d85f_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TEShavokUtilities_lambda_dcd4d85f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

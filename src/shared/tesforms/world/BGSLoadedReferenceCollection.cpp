@@ -36,6 +36,9 @@
 #include "types/ContainerObject.h"
 #include "enums/BSContainer.h"
 #include "types/TBO_InstanceData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140379940  bsmain/BSModelDB.h:365
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -64,16 +67,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(void **item);
+    bool BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1987,10 +1990,10 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_uint_BSPointerHandle(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_uint_BSPointerHandle(layout::BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
+    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
@@ -2338,10 +2341,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(layout::BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -2350,14 +2353,16 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObje
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR
 
@@ -2779,9 +2784,11 @@ Entry* BSTScatterTableKernel_GetOccupied_uint(Entry* apStart, Entry* apEnd)
 
 // @f4 0x14037cd30  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollection {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollection(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollection(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;

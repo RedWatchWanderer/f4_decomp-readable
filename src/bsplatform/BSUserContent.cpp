@@ -22,6 +22,12 @@
 #include "enums/BSPlatform_BSUserContent_DLC.h"
 #include "enums/bnet_MediaImageFile_Size.h"
 #include "enums/bnet_MediaImage_SizeOption.h"
+#include "layout/BSPlatform_BSUserContent.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/BSTArray_BNetImage.h"
+#include "layout/BSTArray_ReleaseNote.h"
+#include "layout/BSUserContent_ReleaseNote.h"
+#include "layout/bnet_UgcContent.h"
 
 // @f4 0x14256cc50  bsplatform/BSUserContent.cpp:683
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote {
@@ -110,14 +116,14 @@ namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 
-uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(uint64_t self)
+uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNote* self)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x10, reinterpret_cast<uintptr_t>(""), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x20, reinterpret_cast<uintptr_t>(""), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x40, reinterpret_cast<uintptr_t>(""), 0);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(self), reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sVersionName), reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sPublished), reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sUpdated), reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sId), reinterpret_cast<uintptr_t>(""), 0);
+    self->iVersion = 0;
     return callResult5;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear
@@ -1073,11 +1079,11 @@ struct Entry {
 
 // Returns the name of entry `index` of the 0x18-byte entry table at +0xC8; the empty string for a missing name or an
 // index past the count at +0xD8.
-const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t auiImage)
+const char* BSPlatform_BSUserContent_GetDetailedImageURL(layout::BSPlatform_BSUserContent* object, uint32_t auiImage)
 {
     const char* name = "";
-    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0xC8))[auiImage].name;
+    if (auiImage < object->DetailedImages.iSize) {
+        const char* entry = reinterpret_cast<Entry*>(object->DetailedImages.pBuffer)[auiImage].name;
         if (entry) {
             name = entry;
         }
@@ -1095,10 +1101,10 @@ struct Entry {
 };
 
 // Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0xC8, or null past the count at +0xD8.
-void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t auiImage)
+void* BSPlatform_BSUserContent_GetDetailedImageSize(layout::BSPlatform_BSUserContent* object, uint32_t auiImage)
 {
-    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0xD8)) {
-        return (*reinterpret_cast<Entry**>(object + 0xC8))[auiImage].value;
+    if (auiImage < object->DetailedImages.iSize) {
+        return reinterpret_cast<Entry*>(object->DetailedImages.pBuffer)[auiImage].value;
     }
     return 0;
 }
@@ -1193,11 +1199,11 @@ struct Entry {
 
 // Returns the name (+0x10) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for a missing
 // name or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_t auiReleaseNote)
+const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(layout::BSPlatform_BSUserContent* object, uint32_t auiReleaseNote)
 {
     const char* name = "";
-    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].name;
+    if (auiReleaseNote < object->ReleaseNotes.iSize) {
+        const char* entry = reinterpret_cast<Entry*>(object->ReleaseNotes.pBuffer)[auiReleaseNote].name;
         if (entry) {
             name = entry;
         }
@@ -1220,11 +1226,11 @@ struct Entry {
 
 // Returns the label (+0x20) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for a missing
 // label or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, uint32_t auiReleaseNote)
+const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(layout::BSPlatform_BSUserContent* object, uint32_t auiReleaseNote)
 {
     const char* label = "";
-    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].label;
+    if (auiReleaseNote < object->ReleaseNotes.iSize) {
+        const char* entry = reinterpret_cast<Entry*>(object->ReleaseNotes.pBuffer)[auiReleaseNote].label;
         if (entry) {
             label = entry;
         }
@@ -1249,11 +1255,11 @@ struct Entry {
 
 // Returns the text (+0x30) of entry `index` of the 0x58-byte entry table at +0x140; the empty string for missing text
 // or an index past the count at +0x150.
-const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uint32_t auiReleaseNote)
+const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(layout::BSPlatform_BSUserContent* object, uint32_t auiReleaseNote)
 {
     const char* text = "";
-    if (auiReleaseNote < *reinterpret_cast<uint32_t*>(object + 0x150)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x140))[auiReleaseNote].text;
+    if (auiReleaseNote < object->ReleaseNotes.iSize) {
+        const char* entry = reinterpret_cast<Entry*>(object->ReleaseNotes.pBuffer)[auiReleaseNote].text;
         if (entry) {
             text = entry;
         }
@@ -1823,6 +1829,7 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
 
 // @f4 0x14256ec00  bsplatform/BSUserContent.cpp:817
 namespace ns_BSPlatform_BSCreation_GetDetailedImageURL {
+struct BSCreation { char pad00[0x60]; layout::BSTArray_BNetImage DetailedImages; };   // the members used here
 
 struct Entry {
     const char* name;
@@ -1832,11 +1839,11 @@ struct Entry {
 
 // Returns the name of entry `index` of the 0x18-byte entry table at +0x60; the empty string for a missing name or an
 // index past the count at +0x70.
-const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t auiImage)
+const char* BSPlatform_BSCreation_GetDetailedImageURL(BSCreation* object, uint32_t auiImage)
 {
     const char* name = "";
-    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0x70)) {
-        const char* entry = (*reinterpret_cast<Entry**>(object + 0x60))[auiImage].name;
+    if (auiImage < object->DetailedImages.iSize) {
+        const char* entry = reinterpret_cast<Entry*>(object->DetailedImages.pBuffer)[auiImage].name;
         if (entry) {
             name = entry;
         }
@@ -1847,6 +1854,8 @@ const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t aui
 
 // @f4 0x14256ec30  bsplatform/BSUserContent.cpp:834
 namespace ns_BSPlatform_BSCreation_GetDetailedImageSize {
+struct BSCreation { char pad00[0x60]; layout::BSTArray_BNetImage DetailedImages; };   // the members used here
+
 struct Entry {
     void* key;
     void* data;
@@ -1854,10 +1863,10 @@ struct Entry {
 };
 
 // Returns the value (+0x10) of entry `index` of the 0x18-byte entry table at +0x60, or null past the count at +0x70.
-void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t auiImage)
+void* BSPlatform_BSCreation_GetDetailedImageSize(BSCreation* object, uint32_t auiImage)
 {
-    if (auiImage < *reinterpret_cast<uint32_t*>(object + 0x70)) {
-        return (*reinterpret_cast<Entry**>(object + 0x60))[auiImage].value;
+    if (auiImage < object->DetailedImages.iSize) {
+        return reinterpret_cast<Entry*>(object->DetailedImages.pBuffer)[auiImage].value;
     }
     return 0;
 }
@@ -3522,20 +3531,20 @@ extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 
-uint64_t BSPlatform_BSUserContent_ReleaseNote_operator_assign(uint64_t arg1, uint64_t arg2)
+layout::BSUserContent_ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_operator_assign(layout::BSUserContent_ReleaseNote* arg1, layout::BSUserContent_ReleaseNote* arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x10, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x20, (value5 != 0) ? value5 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x30, (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x40, (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value11;
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arg2->sDescription.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(arg1), (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(arg2->sVersionName.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sVersionName), (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(arg2->sPublished.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sPublished), (value5 != 0) ? value5 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg2->sUpdated.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sUpdated), (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t value9 = reinterpret_cast<uint64_t>(arg2->sId.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sId), (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint32_t value11 = arg2->iVersion;
+    arg1->iVersion = value11;
     return arg1;
 }
 
@@ -4177,9 +4186,9 @@ extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserCo
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent
 
 // @f4 0x142570e80  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:294
-uint32_t bnet_UgcContent_IsCreationClubContent(const void* self)
+uint32_t bnet_UgcContent_IsCreationClubContent(const layout::bnet_UgcContent* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x8730);
+    return static_cast<unsigned char>(self->m_cc_isCreationClubContent);
 }
 
 // @f4 0x142570e90  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:148
@@ -4197,21 +4206,21 @@ uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
 }
 
 // @f4 0x142570ea0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:183
-uint32_t bnet_UgcContent_IsPublic(const void* self)
+uint32_t bnet_UgcContent_IsPublic(const layout::bnet_UgcContent* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x2326);
+    return static_cast<unsigned char>(self->m_isPublic);
 }
 
 // @f4 0x142570eb0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:173
-uint32_t bnet_UgcContent_IsPublished(const void* self)
+uint32_t bnet_UgcContent_IsPublished(const layout::bnet_UgcContent* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x2324);
+    return static_cast<unsigned char>(self->m_isPublished);
 }
 
 // @f4 0x142570ec0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:178
-uint32_t bnet_UgcContent_IsSubscribed(const void* self)
+uint32_t bnet_UgcContent_IsSubscribed(const layout::bnet_UgcContent* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x2325);
+    return static_cast<unsigned char>(self->m_isSubscribed);
 }
 
 // @f4 0x142570ed0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
@@ -4475,9 +4484,9 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10
 
 // @f4 0x142570fc0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:198
-uint32_t bnet_UgcContent_IsWorkInProgress(const void* self)
+uint32_t bnet_UgcContent_IsWorkInProgress(const layout::bnet_UgcContent* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x2370);
+    return static_cast<unsigned char>(self->m_isWip);
 }
 
 // @f4 0x142570fd0  bscore/BSTArray.inl:1478

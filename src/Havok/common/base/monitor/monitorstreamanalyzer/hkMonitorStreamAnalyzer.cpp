@@ -26,6 +26,7 @@
 #include "types/hkMonitorStreamAnalyzerPrintByTypeInfo.h"
 #include "types/hkbEventPayload.h"
 #include "types/hkMonitorStreamAnalyzer.h"
+#include "layout/hkArray_char.h"
 
 // @f4 0x141a9e400  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:24
 struct hkMonitorStreamStringMap;
@@ -6254,6 +6255,8 @@ hkResult hkArray<hkMonitorStreamAnalyzer::Node*, hkContainerHeapAllocator>::rese
 
 // @f4 0x141aa8f50  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1889
 namespace ns_Indenter_right {
+struct Indenter { layout::hkArray_char m_indent; };   // the members used here
+
 extern unsigned char hkContainerDebugAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(__int64, __int64, int);
 
@@ -6273,7 +6276,7 @@ static __forceinline void Help_2(__int64 v1004, __int64& v1024)
     v1024 = (__int64)(v1023 + (__int64)(t2));
 }
 
-__int64 Indenter_right(__int64 self)
+__int64 Indenter_right(Indenter* self)
 {
     unsigned int v1006;
     unsigned int v1005;
@@ -6290,17 +6293,17 @@ __int64 Indenter_right(__int64 self)
     __int64 v1044;
     __int64 v1004;
     {
-        __int64 a0_in1 = self;
+        Indenter* a0_in1 = self;
         __int64& v1004_in1 = v1004;
         unsigned int& v1005_in1 = v1005;
         v1004_in1 = (__int64)((__int64)(a0_in1));
-        *(unsigned char*)((char*)(*(__int64*)((char*)((__int64)(a0_in1)))) + (__int64)(*(int*)((char*)((__int64)(a0_in1)) + 8)) - 1) = (unsigned char)((unsigned char)32);
-        v1005_in1 = (unsigned int)(*(int*)((char*)((__int64)(a0_in1)) + 12));
+        *(unsigned char*)((char*)(a0_in1->m_indent.m_data) + (__int64)(a0_in1->m_indent.m_size) - 1) = (unsigned char)((unsigned char)32);
+        v1005_in1 = (unsigned int)(a0_in1->m_indent.m_capacityAndFlags);
     }
     v1006 = (unsigned int)(v1005 & (int)1073741823);
-    if ((int)*(int*)((signed char*)((__int64)(self)) + 8) == (int)(v1006)) {
-        __int64 v1007;
-        v1007 = (__int64)((__int64)(self));
+    if ((int)self->m_indent.m_size == (int)(v1006)) {
+        Indenter* v1007;
+        v1007 = self;
         v1008 = (__int64)((__int64)hkContainerDebugAllocator_s_alloc);
         v1009 = (unsigned int)((int)1);
         hkArrayUtil_reserveMore((__int64)(v1008), (__int64)(v1007), (int)((int)(v1009)));

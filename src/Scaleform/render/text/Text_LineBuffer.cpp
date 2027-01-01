@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "shared/TargetStruct.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/ArrayDefaultPolicy.h"
 
 // @f4 0x1423e8f50  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(void* apThis, int aiA, void* apB, void* apC, void* apD);
@@ -3110,6 +3111,10 @@ void LineBuffer::RemoveLines(unsigned lineIdx, unsigned num)
 
 // @f4 0x1423eb700  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text {
+class Line;
+struct ArrayData_Line { Line** Data; unsigned __int64 Size; layout::ArrayDefaultPolicy Policy; };   // the members used here
+struct ArrayBase { ArrayData_Line Data; };   // the members used here
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -3129,12 +3134,12 @@ struct MemoryHeap {
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern "C" void* memmove(void*, const void*, __int64);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 self, __int64 index, __int64 num)
+void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, __int64 num)
 {
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1007;
+    ArrayBase* v1007;
     __int64 v1008;
     __int64 v1009;
     __int64 v1010;
@@ -3151,31 +3156,31 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 self, __int64 index, __in
     __int64 t10;
     __int64 t11;
     v1004 = (__int64)((__int64)(num));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1005 = (__int64)(static_cast<__int64>(self->Data.Size));
     v1006 = (__int64)((__int64)(index));
-    v1007 = (__int64)((__int64)(self));
+    v1007 = self;
     if (v1005 == v1004) {
         v1008 = (unsigned int)((unsigned int)0);
         if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(self)) + 16) & (__int64)(-2));
+            t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+                v1009 = (__int64)(self->Data.Data);
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
                     v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
-                    *(__int64*)((char*)(v1007)) = (__int64)(v1008);
+                    v1007->Data.Data = reinterpret_cast<Line**>((__int64)(v1008));
                 }
-                *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
+                v1007->Data.Policy.Capacity = (__int64)(v1008);
             }
         }
         do {
-            *(__int64*)((char*)(v1007) + 8) = (__int64)(v1008);
+            v1007->Data.Size = (__int64)(v1008);
             v1004 = (__int64)((__int64)0);
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1026 = (__int64)(self->Data.Data);
     v1027 = (__int64)(v1005 - (__int64)(index));
     v1028 = (__int64)((__int64)(index) + v1004);
     t10 = (__int64)(v1028 << (int)3);
@@ -3185,7 +3190,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 self, __int64 index, __in
     v1031 = (__int64)(v1026 + t11);
     v1032 = (__int64)(v1030 << (unsigned char)3);
     memmove((void*)v1031, (void*)v1029, v1032);
-    *(__int64*)((char*)(v1007) + 8) -= v1004;
+    v1007->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text

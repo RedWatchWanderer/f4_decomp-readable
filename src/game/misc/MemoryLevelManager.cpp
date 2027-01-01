@@ -14,6 +14,10 @@
 #include "fields/MemoryLevelManager.h"
 #include "types/MemoryLevelManager.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_StorageType.h"
 
 // @f4 0x140d54060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
@@ -26,9 +30,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -311,6 +315,8 @@ bool MemoryLevelManager::HasMemoryToFree(bool abInIdle) const
 
 // @f4 0x140d54490  game/misc/MemoryLevelManager.cpp:266
 namespace ns_MemoryLevelManager_BeginMemoryFree {
+struct MEM_FREE_DATA { bool bLockedRenderer; bool bPausedIOManager; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t cbuffer_1112;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -320,25 +326,25 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void IOManager_Pause(uint64_t);
 void BSGraphics_Renderer_Lock(uint64_t);
 
-void MemoryLevelManager_BeginMemoryFree(int64_t self,char *aFreeData,bool abLockRenderer,bool abPauseIOManager)
+void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
-  if ((abPauseIOManager != '\0') && (*(char *)&((fields::MemoryLevelManager *)self)->bBackgroundThreadOOM == '\0')) {
+  if ((abPauseIOManager != '\0') && (static_cast<char>(self->bBackgroundThreadOOM) == '\0')) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager_2));
-      aFreeData[1] = '\x01';
+      aFreeData->bPausedIOManager = '\x01';
       goto finish;
     }
   }
-  aFreeData[1] = '\0';
+  aFreeData->bPausedIOManager = '\0';
 finish:
   if (abLockRenderer != '\0') {
     BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
   }
-  *aFreeData = abLockRenderer;
+  aFreeData->bLockedRenderer = abLockRenderer;
   return;
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree
@@ -398,10 +404,10 @@ namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, void** aHandle)
+bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call
@@ -409,12 +415,12 @@ bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, voi
 // @f4 0x140d54630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_9095820e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool MemoryLevelManager_lambda_9095820e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool MemoryLevelManager_lambda_9095820e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -425,10 +431,10 @@ namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, void** aHandle)
+bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_StorageType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call

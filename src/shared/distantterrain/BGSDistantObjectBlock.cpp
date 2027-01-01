@@ -42,6 +42,10 @@
 #include "types/BGSDistantObjectBlock.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1407a6dc0  shared/distantterrain/BGSDistantObjectBlock.cpp:550
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
@@ -1444,12 +1448,12 @@ void BGSDistantObjectBlock_lambda_dcc94a80_helper_func_cdecl(unsigned auiRefID)
 // @f4 0x1407a8690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDistantObjectBlock_lambda_0d6075fa_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSDistantObjectBlock_lambda_0d6075fa_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSDistantObjectBlock_lambda_0d6075fa_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1458,12 +1462,12 @@ bool BGSDistantObjectBlock_lambda_0d6075fa_operator_call(uint32_t* key, uint64_t
 // @f4 0x1407a8710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDistantObjectBlock_lambda_2d7a6b17_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSDistantObjectBlock_lambda_2d7a6b17_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSDistantObjectBlock_lambda_2d7a6b17_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1538,13 +1542,17 @@ bool BGSDistantObjectBlock_lambda_dedb0f89_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x1407a89b0  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSDistantObjectBlock_lambda_149f6884_operator_call {
+class RHandleType;
+struct UpdateMultiBoundVisibilityFunctor;
+struct lambda_149f6884 { UpdateMultiBoundVisibilityFunctor* aFunctor; RHandleType* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* apA, void* apB);
 void BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(void* apA, void* apB, void* apC);
 
-void BGSDistantObjectBlock_lambda_149f6884_operator_call(void** apThis, void* aKey, void* apEntry)
+void BGSDistantObjectBlock_lambda_149f6884_operator_call(lambda_149f6884* apThis, void* aKey, void* apEntry)
 {
-	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(apThis[1], apEntry);
-	BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(apThis[0], aKey, apThis[1]);
+	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(apThis->h, apEntry);
+	BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(apThis->aFunctor, aKey, apThis->h);
 }
 }   // namespace ns_BGSDistantObjectBlock_lambda_149f6884_operator_call
 
@@ -1585,13 +1593,17 @@ void BGSDistantObjectBlock_lambda_56806a34_operator_call(void** apThis, void* aK
 
 // @f4 0x1407a8b10  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSDistantObjectBlock_lambda_3ad60681_operator_call {
+struct OutputModelInfoFunctor;
+class RHandleType;
+struct lambda_3ad60681 { OutputModelInfoFunctor* aFunctor; RHandleType* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* apA, void* apB);
 void BGSBtoDB_OutputModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
 
-void BGSDistantObjectBlock_lambda_3ad60681_operator_call(void** apThis, void* aKey, void* apEntry)
+void BGSDistantObjectBlock_lambda_3ad60681_operator_call(lambda_3ad60681* apThis, void* aKey, void* apEntry)
 {
-	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(apThis[1], apEntry);
-	BGSBtoDB_OutputModelInfoFunctor_operator_call(apThis[0], aKey, apThis[1]);
+	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(apThis->h, apEntry);
+	BGSBtoDB_OutputModelInfoFunctor_operator_call(apThis->aFunctor, aKey, apThis->h);
 }
 }   // namespace ns_BGSDistantObjectBlock_lambda_3ad60681_operator_call
 
@@ -3376,31 +3388,42 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }
 
 // @f4 0x1407aa430  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt28 {
+struct StreamRequest   // the members used here
+{
+    char pad00[0x10];
+    StreamRequest* pLeft;   // 0x10
+    StreamRequest* pRight;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 ParentAndBlack;   // 0x28
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[5];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[5] = (node[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
+    StreamRequest* pivot = node->pLeft;
+    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+    StreamRequest* moved = pivot->pRight;
+    pivot->pRight = node;
+    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    node->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(node);
+        StreamRequest* child = moved;
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StreamRequest* replacement = pivot;
+    StreamRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[5] = (pivot[5] & 1) | oldParent;
+    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt28
 
 // @f4 0x1407aa4a0  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock {
@@ -3847,27 +3870,38 @@ extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_ArgsType(Cls* self,
 
 // @f4 0x1407aabc0  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock {
+struct ArgsType   // the members used here
+{
+    BGSTerrainNode* pNode;   // 0x00
+    int iCellX;   // 0x08
+    int iCellY;   // 0x0c
+    layout::BSResource_RHandleType_Entry_NiTexture Diffuse;   // 0x10
+    layout::BSResource_RHandleType_Entry_NiTexture Normal;   // 0x18
+    layout::BSResource_RHandleType_Entry_NiTexture Specular;   // 0x20
+};
+struct CArgs { ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(uint64_t self, uint64_t arRhs)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(CArgs* self, CArgs* arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arRhs + 0x28) - 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>((arRhs + 0x28) - 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x18);
-    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x10);
-    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value10;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x8);
-    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value13;
-    BSFixedString_ctor_2(self + 0x28, (arRhs + 0x28));
-    return self;
+    BGSTerrainNode* value1 = arRhs->UserArgs.pNode;
+    self->UserArgs.pNode = value1;
+    const uint32_t value3 = arRhs->UserArgs.iCellX;
+    self->UserArgs.iCellX = value3;
+    const uint32_t value5 = arRhs->UserArgs.iCellY;
+    self->UserArgs.iCellY = value5;
+    layout::BSResource_Entry_NiTexture* value7 = arRhs->UserArgs.Diffuse.pEntry;
+    arRhs->UserArgs.Diffuse.pEntry = nullptr;
+    self->UserArgs.Diffuse.pEntry = value7;
+    layout::BSResource_Entry_NiTexture* value10 = arRhs->UserArgs.Normal.pEntry;
+    arRhs->UserArgs.Normal.pEntry = nullptr;
+    self->UserArgs.Normal.pEntry = value10;
+    layout::BSResource_Entry_NiTexture* value13 = arRhs->UserArgs.Specular.pEntry;
+    arRhs->UserArgs.Specular.pEntry = nullptr;
+    self->UserArgs.Specular.pEntry = value13;
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->NameText), (reinterpret_cast<uint64_t>(&arRhs->NameText)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock
 
@@ -7675,7 +7709,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantObjectBlock(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantObjectBlock(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -7683,8 +7717,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantObjectBlock(Loc
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

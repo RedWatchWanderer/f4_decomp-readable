@@ -40,16 +40,23 @@
 #include "types/AlarmPackage.h"
 #include "enums/BSContainer.h"
 #include "enums/PackageNS.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140f4fea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AlarmPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AlarmPackage_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AlarmPackage_lambda_3917b636_operator_call
@@ -883,15 +890,18 @@ int Crime_CalculateValueofStolenItem(const UnknownRecord* record)
 
 // @f4 0x140f51030  game/ai/custompackages/AlarmPackage.cpp:413
 namespace ns_AlarmPackage_ctor {
+struct BSSimpleList_Crime { Crime* m_item; BSSimpleList_Crime* m_pkNext; };   // the members used here
+struct AlarmPackage { char pad00[0xc8]; BSSimpleList_Crime Crimes; };   // the members used here
+
 extern const void* const AlarmPackage_vftable[];
 extern uint8_t* TESPackage_ctor(uint8_t*);
 
 // src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializeAlarmPackage(uint8_t* fields) {
-    TESPackage_ctor(fields);
+AlarmPackage* InitializeAlarmPackage(AlarmPackage* fields) {
+    TESPackage_ctor(reinterpret_cast<uint8_t*>(fields));
     *reinterpret_cast<const void* const**>(fields) = AlarmPackage_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0xc8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0xd0) = 0;
+    fields->Crimes.m_item = nullptr;
+    fields->Crimes.m_pkNext = nullptr;
     return fields;
 }
 }   // namespace ns_AlarmPackage_ctor
@@ -1418,9 +1428,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, void** handle)
+bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1433,10 +1443,10 @@ namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, void** aHandle)
+bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call
@@ -1685,7 +1695,7 @@ void ProcessLists::ForAllProcessArrays(StopActorsRespondingToCrimeVisitor& aVisi
 // @f4 0x140f51ca0  game/ai/custompackages/AlarmPackage.cpp:142
 namespace ns_StopActorsRespondingToCrimeVisitor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
-extern "C" void* Actor_GetCurrentPackage(void* self);
+extern "C" TESPackage* Actor_GetCurrentPackage(void* self);
 extern "C" void AlarmPackage_RemoveCrime(void* a, void* b, void* c);
 
 struct Cls {
@@ -1698,8 +1708,8 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hActor, &spactor);
     void* ptr = spactor;
     if (ptr != nullptr) {
-        void* pbasepack = Actor_GetCurrentPackage(ptr);
-        if (pbasepack != nullptr && *(reinterpret_cast<uint8_t*>(pbasepack) + 0x24) == 0x15) {
+        TESPackage* pbasepack = Actor_GetCurrentPackage(ptr);
+        if (pbasepack != nullptr && static_cast<uint8_t>(pbasepack->PackData.cPackType) == 0x15) {
             void* rdx = self->unk00;
             void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pbasepack) + 0xc8);
             if (node != nullptr) {

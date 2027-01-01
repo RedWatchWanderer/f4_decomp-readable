@@ -17,6 +17,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BSInputEventQueue.h"
 #include "shared/NiBinaryStream.h"
+#include "layout/BSFixedStringCS.h"
 
 // @f4 0x141b2f9b0  bsdevices/BSInputDevice.cpp:118
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -571,14 +572,14 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSInputDevice(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSInputDevice(Table* table, TableEntry* apTable, uint32_t auiHashValue, layout::BSFixedStringCS* aKey, uint32_t* aValue)
 {
     TableEntry* found = 0;
     if (apTable) {
         TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
         if (node && node->next) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -925,13 +926,15 @@ void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableKernel(Sc
 
 // @f4 0x141b30930  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedStringCS { char pad00[0x8]; unsigned int Value; };   // the members used here
+
 void BSFixedStringCS_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor(void* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor(BSTScatterTableDefaultKVStorage_BSFixedStringCS* apArg1, void* aKey, void* aValue)
 {
     BSFixedStringCS_ctor_2(apArg1, aKey, aValue);
     int32_t value = *(int32_t*)(aValue);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    apArg1->Value = value;
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor

@@ -39,6 +39,7 @@
 #include "shared/Counted.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/UI.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -464,8 +465,8 @@ extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
 
 // @f4 0x1420422c0  bsmenu/UI.cpp:1311
 // src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1ECPositive(const uint32_t* fields) {
-    return fields[123] > 0;
+bool IsDwordAt1ECPositive(const UI* fields) {
+    return fields->uiFreezeFrameMenuBG > 0;
 }
 
 // @f4 0x1420422e0  bsmenu/UI.cpp:1316
@@ -565,8 +566,8 @@ bool UI::UI_GetSavingAllowed()
 
 // @f4 0x142042320  bsmenu/UI.cpp:1216
 // src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1FCPositive(const uint32_t* fields) {
-    return fields[127] > 0;
+bool IsDwordAt1FCPositive(const UI* fields) {
+    return fields->uiLargeCacheRenderModeCount > 0;
 }
 
 // @f4 0x1420437b0  bsmenu/UI.cpp:1000
@@ -2137,23 +2138,28 @@ namespace
 }   // namespace ns_BubbleSortMenus
 
 // @f4 0x142045240  bsmenu/UI.cpp:276
+namespace ns_UI_lambda_714bde53_operator_call {
+struct IMenu { char pad00[0x50]; BSFixedString MenuName; };   // the members used here
+struct lambda_714bde53 { const BSFixedString* rtopMenuName; bool* bpassesTopMostTest; };   // the members used here
+
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
-uint64_t UI_lambda_714bde53_operator_call(uint64_t *self,int64_t *arMenu)
+uint64_t UI_lambda_714bde53_operator_call(lambda_714bde53* self,IMenu* arMenu)
 
 {
 
-  if (arMenu[10] == *(int64_t *)*self) {
+  if (arMenu->MenuName.pData == self->rtopMenuName->pData) {
 
-    *(uint8_t *)self[1] = 1;
+    *(uint8_t *)self->bpassesTopMostTest = 1;
 
   }
 
-  (*reinterpret_cast<const StoredCallback1*>((*arMenu + 0x48)))((uint64_t)(arMenu), (uint64_t)(*self), (uint64_t)(*(uint8_t *)self[1]));
+  (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(arMenu) + 0x48)))((uint64_t)(arMenu), (uint64_t)(self->rtopMenuName), (uint64_t)(*(uint8_t *)self->bpassesTopMostTest));
 
   return 1;
 
 }
+}   // namespace ns_UI_lambda_714bde53_operator_call
 
 // @f4 0x142045280  bsmenu/UI.cpp:311
 namespace ns_UI_lambda_9d0c2f59_operator_call {
@@ -5105,6 +5111,9 @@ extern "C" Cls* UIMenuEntry_operator_assign(Cls* self, Cls* aMenuEntry)
 
 // @f4 0x142047f80  bsmenu/UI.cpp:1274
 namespace ns_CloseAllMenusFunctor_operator_call {
+class BSTArray;
+struct CloseAllMenusFunctor { BSTArray* rMenuStack; };   // the members used here
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint64_t IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu(uint64_t, uint64_t);
 extern uint64_t InterfaceStrings_QButtonBarMenu(void);
@@ -5116,18 +5125,18 @@ extern uint64_t InterfaceStrings_QPowerArmorHUDMenu(void);
 extern uint64_t UIMessageQueue_HasMessage(uint64_t, uint64_t, uint64_t);
 extern void BSUIMessageData_SendUIStringMessage(uint64_t, uint64_t, uint64_t);
 
-uint64_t CloseAllMenusFunctor_operator_call(uint64_t *argument1,int64_t *arMenuName,uint64_t arEntry)
+uint64_t CloseAllMenusFunctor_operator_call(CloseAllMenusFunctor* argument1,BSFixedString* arMenuName,uint64_t arEntry)
 {
   char value1;
   int64_t *value2;
   uint64_t closingAllMenus;
 
   value2 = (int64_t *)InterfaceStrings_QHUDMenu();
-  if ((((*arMenuName != *value2) && (value2 = (int64_t *)InterfaceStrings_QPowerArmorHUDMenu(), *arMenuName != *value2)) &&
-      (value2 = (int64_t *)InterfaceStrings_QDebugTextMenu(), *arMenuName != *value2)) &&
-     ((value2 = (int64_t *)InterfaceStrings_QCursorMenu(), *arMenuName != *value2 &&
-      (value2 = (int64_t *)InterfaceStrings_QButtonBarMenu(), *arMenuName != *value2)))) {
-    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(*argument1), (uint64_t)(arEntry)));
+  if ((((reinterpret_cast<int64_t>(arMenuName->pData) != *value2) && (value2 = (int64_t *)InterfaceStrings_QPowerArmorHUDMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
+      (value2 = (int64_t *)InterfaceStrings_QDebugTextMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
+     ((value2 = (int64_t *)InterfaceStrings_QCursorMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2 &&
+      (value2 = (int64_t *)InterfaceStrings_QButtonBarMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)))) {
+    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(argument1->rMenuStack), (uint64_t)(arEntry)));
     if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage((uint64_t)(BSTSingletonSDMBase_pinstanceS_UIMessageQueue), (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
       return BSContainer::Continue;
     }

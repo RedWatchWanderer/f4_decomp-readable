@@ -168,6 +168,8 @@ bool AnimationStanceDataHelperSingleton::AddStanceDataForSubgraph(
 
 // @f4 0x1416ad0d0  bsanimation/AnimationStanceDataSingleton.cpp:50
 namespace ns_AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph {
+struct BSTSmartPointer_IAnimationStanceData { IAnimationStanceData* pPtr; };   // the members used here
+
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct BSReadWriteLock
@@ -205,18 +207,18 @@ struct AnimationStanceDataHelperSingleton
     char pad00[0x10];
     Table table;              // 0x10
 
-    bool AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out);
+    bool AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const SubgraphIdentifier* key, BSTSmartPointer_IAnimationStanceData* out);
 };
 
-bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* arIdentifierC, void** arspStanceData)
+bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const SubgraphIdentifier* arIdentifierC, BSTSmartPointer_IAnimationStanceData* arspStanceData)
 {
     bool result;
     {
         BSAutoWriteLock guard(&table.lock);
         Table* t = &table;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, *arIdentifierC, 0);
-        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(t, t->entries, hash, arIdentifierC, arspStanceData) && *arspStanceData)
+        BSCRC32_GenerateCRC_uint64(&hash, arIdentifierC->ulIdentifier, 0);
+        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(t, t->entries, hash, reinterpret_cast<const uint64_t*>(arIdentifierC), reinterpret_cast<void**>(arspStanceData)) && arspStanceData->pPtr)
             result = true;
         else
             result = false;

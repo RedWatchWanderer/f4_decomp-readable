@@ -16,6 +16,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkPhysicsSystem.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x141d7f260  bshavok/bhkNPCollisionObject.cpp:1078
 class bhkNPCollisionObject;
@@ -92,14 +93,14 @@ struct bhkWorld
 };
 
 // Returns the value of the entry the handle names, or null for a missing owner, table or invalid handle.
-void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* apWorld, const int* aBodyId)
+void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* apWorld, const layout::hknpBodyId* aBodyId)
 {
     if (apWorld)
     {
         hknpBSWorld* table = apWorld->spWorldNP;
         if (table)
         {
-            int index = *aBodyId;
+            int index = aBodyId->m_value;
             if (index != 0x7fffffff)
             {
                 hknpBody* entry;

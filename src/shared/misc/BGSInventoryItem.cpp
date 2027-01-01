@@ -29,6 +29,10 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "types/BGSInventoryEquipSlots.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1401a5530  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -55,16 +59,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryItem_lambda_3763db3e_operator_call(void **item);
+    bool BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSInventoryItem_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1542,9 +1546,9 @@ void* ExtraTextDisplayData_GetDisplayName(BSExtraData* extra, void* name);
 const char* BSFixedStringCS_QString(void* object);
 const char* TESFullName_GetFullName_TESForm(void* name);
 
-const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(void** namePtr, const ExtraDataList& arExtra)
+const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(layout::BGSInventoryItem* namePtr, const ExtraDataList& arExtra)
 {
-    void* name = *namePtr;
+    void* name = namePtr->pObject;
     BSExtraData* extra = GetTextDisplayDataExtraData(&arExtra);
     const char* text;
     if (extra)
@@ -5656,14 +5660,16 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* ot
 
 // @f4 0x1401aa170  shared/misc/BGSInventoryItem.cpp:1180
 namespace ns_GetItemOwnershipFunctor_operator_call {
+struct GetItemOwnershipFunctor { TESForm* pOwnershipForm; };   // the members used here
+
 struct GetItemOwnershipFunctor_operator_call_Key;
 void* ExtraDataList_GetOwner(GetItemOwnershipFunctor_operator_call_Key* key);
 
 // Reasoned: looks the key up into the result; returns whether nothing was found.
-int32_t GetItemOwnershipFunctor_operator_call(void** result, GetItemOwnershipFunctor_operator_call_Key* arExtra)
+int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, GetItemOwnershipFunctor_operator_call_Key* arExtra)
 {
     void* found = ExtraDataList_GetOwner(arExtra);
-    *result = found;
+    result->pOwnershipForm = reinterpret_cast<TESForm*>(found);
     return found == NULL;
 }
 }   // namespace ns_GetItemOwnershipFunctor_operator_call
@@ -5960,9 +5966,9 @@ unsigned short FlagHolder_1401aa4d0::BGSInventoryItem_Stack_GetFlags(unsigned sh
 }
 
 // @f4 0x1401aa4e0  shared/misc/BGSInventoryEquipSlots.h:53
-extern "C" uint32_t BGSInventoryEquipSlots_GetSlotCount(uint32_t* self)
+extern "C" uint32_t BGSInventoryEquipSlots_GetSlotCount(BGSInventoryEquipSlots* self)
 {
-    uint32_t uislotsCopy = *self;
+    uint32_t uislotsCopy = self->uiSlots;
     uint32_t uicount = 0;
 
     if (uislotsCopy != 0)

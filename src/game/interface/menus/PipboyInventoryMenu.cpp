@@ -27,16 +27,23 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "types/ActionInput.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/PipboyPrimitiveValue_unsigned_int.h"
 
 // @f4 0x140b8d4f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call
@@ -92,7 +99,7 @@ struct LocalBGSInventoryInterface;
 struct LocalInventory3DManager;
 
 // scatter table lookup on the pipboy object
-extern "C" void* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* owner, const uint64_t& key);
+extern "C" layout::PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* owner, const uint64_t& key);
 
 struct Iter
 {
@@ -163,7 +170,7 @@ void PipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(int aSelectedIndex)
     }
     const BGSInventoryItem* item = 0;
     if (obj) {
-        uint32_t handle = *(uint32_t*)((uint8_t*)PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(obj, PipboyInventoryData_HandleIDKeySC) + 0x18);
+        uint32_t handle = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(obj, PipboyInventoryData_HandleIDKeySC)->Value;
         item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
     }
     if (item && item->object->formType != 0x1d)
@@ -462,7 +469,7 @@ void PipboyInventoryMenu::SetQuickkey(int aSelectedIndex, int aQuickkeyIndex)
 
 // @f4 0x140b8f140  game/interface/menus/PipboyInventoryMenu.cpp:662
 namespace ns_PipboyInventoryMenu_ToggleComponentFavorite {
-char* TESForm_GetFormByNumericID();
+TESForm* TESForm_GetFormByNumericID();
 void FavoritesManager_ToggleComponentFavorite(char*, char*);
 void UIUtils_PlayPipboySound(const char*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -470,12 +477,12 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyInventoryMenu_ToggleComponentFavorite()
 {
-    char* result1 = TESForm_GetFormByNumericID();
+    TESForm* result1 = TESForm_GetFormByNumericID();
     if (result1 != 0) {
-        uint8_t value2 = *((result1 + 0x1A));
+        uint8_t value2 = result1->cFormType;
         if (value2 == 8) {
             char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-            FavoritesManager_ToggleComponentFavorite(value3, result1);
+            FavoritesManager_ToggleComponentFavorite(value3, reinterpret_cast<char*>(result1));
             UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");
         }
         return;
@@ -1739,9 +1746,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PipboyInventoryMenu_lambda_d59a570e_operator_call(HandleOwner* owner, void** aHandle)
+bool PipboyInventoryMenu_lambda_d59a570e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1755,10 +1762,10 @@ namespace ns_PipboyInventoryMenu_lambda_d30fe839_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryMenu_lambda_d30fe839_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryMenu_lambda_d30fe839_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_d30fe839_operator_call
@@ -1768,10 +1775,10 @@ namespace ns_PipboyInventoryMenu_lambda_ce097a8a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryMenu_lambda_ce097a8a_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryMenu_lambda_ce097a8a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_ce097a8a_operator_call
@@ -1781,10 +1788,10 @@ namespace ns_PipboyInventoryMenu_lambda_6187567d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryMenu_lambda_6187567d_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryMenu_lambda_6187567d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyInventoryMenu_lambda_6187567d_operator_call

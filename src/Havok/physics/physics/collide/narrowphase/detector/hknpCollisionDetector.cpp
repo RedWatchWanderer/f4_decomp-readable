@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hknpCollisionTypes.h"
 #include "types/hknpCollisionDetector.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x14176bab0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:26
 extern "C" {
@@ -471,17 +472,22 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 }
 
 // @f4 0x14176c010  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:48
-void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
+namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys {
+struct hkEnum_Enum { unsigned char m_storage; };   // the members used here
+struct hknpCollisionCache { layout::hknpBodyId m_bodyA; char pad04[0x4]; hkEnum_Enum m_type; };   // the members used here
+
+void hknpCollisionCacheUtils_getLeafShapeKeys(hknpCollisionCache* cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
 {
-  if (*(char *)(cache + 2) == '\x01') {
-    *shapeKeyB = *cache;
+  if (static_cast<char>(cache->m_type.m_storage) == '\x01') {
+    *shapeKeyB = cache->m_bodyA.m_value;
     return;
   }
-  if (*(char *)(cache + 2) == '\x02') {
-    *shapeKeyA = *cache;
+  if (static_cast<char>(cache->m_type.m_storage) == '\x02') {
+    *shapeKeyA = cache->m_bodyA.m_value;
   }
   return;
 }
+}   // namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys
 
 // @f4 0x14176c030
 // src: PC_PDB_2019 0x14176c030  hknpCollisionCacheConsumer::hknpCollisionCacheConsumer()
@@ -586,16 +592,16 @@ public:
     uint8_t     m_pad010[0x04];  // 0x10
     int         m_counter;       // 0x14
 public:
-    const void* advanceAndAccessNext(const unsigned char* pData);
+    const void* advanceAndAccessNext(const hknpCollisionCache* pData);
 };
 
 const void* hkBlockStreamBase_Reader_advanceToNewBlock(void* pThis);
 
-const void* Reader::advanceAndAccessNext(const unsigned char* data)
+const void* Reader::advanceAndAccessNext(const hknpCollisionCache* data)
 {
     if (--m_counter > 0)
     {
-        const char* pNew = m_current + (data[9] << 4);
+        const char* pNew = m_current + (data->m_sizeDiv16 << 4);
         m_current = pNew;
         return pNew;
     }

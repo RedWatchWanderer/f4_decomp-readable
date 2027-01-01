@@ -44,16 +44,29 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
+#include "types/BGSInventoryItem.h"
+#include "types/InventoryUserUIInterface.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_InventoryUserUIInterfaceEntry.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/ContainerObject.h"
 
 // @f4 0x140aec790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool InventoryUserUIInterface_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool InventoryUserUIInterface_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1229,9 +1242,9 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 // @f4 0x140aed740  game/interface/InventoryUserUIInterface.cpp:681
 namespace ns_InventoryUserUIUtils_PopulateItemCardInfo {
 extern __int64 BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-__int64 BGSInventoryInterface_RequestInventoryItem(__int64, __int64);
-void InventoryUserUIUtils_PopulateItemCardInfo_Helper(__int64, __int64, int, __int64, unsigned char);
-void GetComparisonItems(__int64, __int64);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(__int64, __int64);
+void InventoryUserUIUtils_PopulateItemCardInfo_Helper(__int64, BGSInventoryItem*, int, __int64, unsigned char);
+void GetComparisonItems(TESBoundObject*, __int64);
 void BSTArrayBase_ctor(__int64);
 void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
@@ -1252,16 +1265,16 @@ void InventoryUserUIUtils_PopulateItemCardInfo(__int64 arEntry, __int64 arMenuOb
     if ((*(int*)(arMenuObj + 8) & 143) == 9) {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(*(__int64*)arMenuObj, *(__int64*)(arMenuObj + 0x10), 0, (unsigned int)-1);
     }
-    __int64 ptr = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
-    __int64 ptr2 = ptr;
+    BGSInventoryItem* ptr = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
+    BGSInventoryItem* ptr2 = ptr;
     if (ptr != 0) {
-        if (*(__int64*)ptr != 0) {
+        if (ptr->pObject != 0) {
             value = (__int64)&comparisonItems.fourth;
             comparisonItems.first = 0;
             comparisonItems.second = 0;
             comparisonItems.third = (unsigned int)0;
             BSTArrayBase_ctor(value);
-            GetComparisonItems(*(__int64*)ptr2, (__int64)&comparisonItems);
+            GetComparisonItems(ptr2->pObject, (__int64)&comparisonItems);
             if ((*(int*)(arEntry + 8) & (-2147483647 - 1)) != 0) {
                 ptr3 = arEntry + 16;
             } else {
@@ -2846,27 +2859,30 @@ void GetComparisonItems(Form* apObject, FormMatches& aComparisonItems)
 
 // @f4 0x140af1e90  game/interface/InventoryUserUIInterface.cpp:504
 namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call {
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t, uint64_t, uint64_t);
-uint64_t BGSInventoryItem_GetEquippedStackID(uint64_t);
-uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, uint64_t, uint32_t);
+class BSScrapArray;
+struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
 
-uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(uint64_t self, uint64_t arItem)
+uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t, uint64_t, uint64_t);
+uint64_t BGSInventoryItem_GetEquippedStackID(BGSInventoryItem*);
+uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, BGSInventoryItem*, uint32_t);
+
+uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(lambda_0c8daead* self, BGSInventoryItem* arItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->apObject);
+    TESBoundObject* value2 = arItem->pObject;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
+    const uint8_t value5 = value2->cFormType;
     if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0, value3, value2);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult2 = BGSInventoryItem_GetEquippedStackID(arItem);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    BSTArray_Add_BGSInventoryItem_uint(value8, arItem, static_cast<uint32_t>(callResult2));
+    BSScrapArray* value8 = self->aComparisonItems;
+    BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(value8), arItem, static_cast<uint32_t>(callResult2));
     return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call
@@ -4106,12 +4122,12 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
 // @f4 0x140af3140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_f806de94_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool InventoryUserUIInterface_lambda_f806de94_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool InventoryUserUIInterface_lambda_f806de94_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4120,12 +4136,12 @@ bool InventoryUserUIInterface_lambda_f806de94_operator_call(uint32_t* key, uint6
 // @f4 0x140af31c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_fed39df3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool InventoryUserUIInterface_lambda_fed39df3_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool InventoryUserUIInterface_lambda_fed39df3_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4134,12 +4150,12 @@ bool InventoryUserUIInterface_lambda_fed39df3_operator_call(uint32_t* key, uint6
 // @f4 0x140af3240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_c6fa199e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool InventoryUserUIInterface_lambda_c6fa199e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool InventoryUserUIInterface_lambda_c6fa199e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4656,34 +4672,38 @@ bool PartialUpdateFilter::operator()(const BGSInventoryItem& arItem, unsigned in
 
 // @f4 0x140af3a60  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_InventoryUserUIInterface_lambda_5ea149dd_operator_call {
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
-uint64_t BGSInventoryItem_GetEquippedStackID(uint64_t);
-uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, uint64_t, uint32_t);
+class BSScrapArray;
+struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
+struct lambda_5ea149dd { layout::BGSInventoryItem* ritem; const lambda_0c8daead* arFunctor; };   // the members used here
 
-uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(uint64_t self, uint64_t apContObj)
+uint64_t BGSInventoryItem_IsEquipped_uint(layout::BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_GetEquippedStackID(layout::BGSInventoryItem*);
+uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, layout::BGSInventoryItem*, uint32_t);
+
+uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd* self, layout::ContainerObject* apContObj)
 {
     if (!(apContObj == 0)) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value181 = *reinterpret_cast<const uint64_t*>(apContObj + 0x8);
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(apContObj);
-        *reinterpret_cast<uint64_t*>(value151) = value181;
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value151 + 0x8);
+        layout::BGSInventoryItem* value151 = self->ritem;
+        TESBoundObject* value181 = apContObj->pObj;
+        const uint32_t value221 = apContObj->i_count;
+        value151->pObject = value181;
+        layout::BGSInventoryItem_Stack* value281 = value151->spStackData.pPtr;
         if (!(value281 == 0)) {
-            *reinterpret_cast<uint32_t*>(value281 + 0x20) = (value221 < 1) ? 1 : value221;
+            value281->uiCount = (value221 < 1) ? 1 : value221;
         }
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value631);
-        const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value671);
+        const lambda_0c8daead* value631 = self->arFunctor;
+        layout::BGSInventoryItem* value671 = self->ritem;
+        const uint64_t value701 = reinterpret_cast<uint64_t>(value631->apObject);
+        TESBoundObject* value731 = value671->pObject;
         const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value701);
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
-        const uint8_t value831 = *reinterpret_cast<const uint8_t*>(value731 + 0x1a);
+        const uint8_t value831 = value731->cFormType;
         if (!(value831 != static_cast<uint8_t>(static_cast<uint32_t>(value791)))) {
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped_uint(value671, 0);
             if (!(static_cast<uint8_t>(callResult941) == 0)) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
-                const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(value631 + 0x8);
-                BSTArray_Add_BGSInventoryItem_uint(value1111, value671, static_cast<uint32_t>(callResult1061));
+                BSScrapArray* value1111 = value631->aComparisonItems;
+                BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(value1111), value671, static_cast<uint32_t>(callResult1061));
             }
         }
     }
@@ -6716,12 +6736,12 @@ namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_e104b686 {
 extern "C" void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* self, uint8_t flag);
 extern "C" void InventoryUserUIInterface_AddEntries_lambda_e104b686(void* self, void* a, void* b);
 
-extern "C" void InventoryUserUIInterface_UpdateInventory_Full_lambda_e104b686(void* self, void* arValidationFunc, void* arSortingFunc)
+extern "C" void InventoryUserUIInterface_UpdateInventory_Full_lambda_e104b686(InventoryUserUIInterface* self, void* arValidationFunc, void* arSortingFunc)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(p + 0x60, 1);
+    InventoryUserUIInterface* p = self;
+    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&p->StackedEntriesA, 1);
     InventoryUserUIInterface_AddEntries_lambda_e104b686(self, arValidationFunc, arSortingFunc);
-    p[0x78] = 0;
+    p->bEntriesInvalid = false;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_e104b686
 
@@ -7319,6 +7339,8 @@ void AllocatorArray::BSTArray_dtor_BGSInventoryItem()
 
 // @f4 0x140af75a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -7326,16 +7348,16 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t self)
+void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(BSTArray* self)
 {
   int64_t value1;
   int64_t *value2;
   uint64_t value3;
 
-  value2 = *(int64_t **)(self + 8);
+  value2 = reinterpret_cast<int64_t*>(self->pBuffer);
   if (value2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 0x18);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *value2;
         if (value1 != 0) {
@@ -7350,9 +7372,9 @@ void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAlloc
       } while (value3 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x18));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
@@ -7705,23 +7727,26 @@ void NiCamera::BSTArray_Clear_BGSInventoryItem(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BGSInventoryItem_uint
 
 // @f4 0x140af7c20  bscore/BSTArray.inl:1188
+namespace ns_BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t self,char abFreeMemory)
+void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = *(int64_t **)(self + 8);
+  destination2 = reinterpret_cast<int64_t*>(self->pBuffer);
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 0x18);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -7738,10 +7763,11 @@ void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllo
     if (abFreeMemory != '\0') {
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
   return;
 }
+}   // namespace ns_BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
 // @f4 0x140af7ce0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_ClearValue {
@@ -8044,14 +8070,14 @@ template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserU
 // @f4 0x140af82c0  bscore/BSTArray.inl:1146
 extern void BSTArray_DestructItems_InventoryUserUIInterfaceEntry(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
+void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast(layout::BSTArray_InventoryUserUIInterfaceEntry* self, uint32_t index, uint32_t count)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    layout::BSTArray_InventoryUserUIInterfaceEntry* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - index - count;
     uint32_t moveCount = (tail < count) ? tail : count;
     BSTArray_DestructItems_InventoryUserUIInterfaceEntry(self, index, count);
-    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x20);
+    base->MoveItems(raw->pBuffer, index, base->size - moveCount, moveCount, 0x20);
     base->size -= count;
 }
 

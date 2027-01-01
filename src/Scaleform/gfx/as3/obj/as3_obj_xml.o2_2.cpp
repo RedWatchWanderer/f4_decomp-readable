@@ -18,6 +18,15 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_XMLParser_Kind.h"
+#include "layout/AS3_Instances_fl_Namespace.h"
+#include "layout/AS3_SPtr_VMAppDomain.h"
+#include "layout/AS3_SPtr_XML.h"
+#include "layout/AS3_Traits.h"
+#include "layout/ASString.h"
+#include "layout/ASStringNode.h"
+#include "layout/ArrayData_Traits.h"
+#include "layout/ClassTraits_Traits.h"
+#include "layout/fl_Domain.h"
 
 // @f4 0x142183030  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1089
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -6088,11 +6097,11 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Domain_ForEachChild_GC {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_Domain_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Instances_fl_Domain_ForEachChild_GC(layout::fl_Domain* self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x40) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x40));
+  if (self->VMDomain.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->VMDomain));
   }
   return;
 }
@@ -6206,21 +6215,24 @@ void Scaleform_GFx_AS3_Instances_FunctionAOT_ForEachChild_GC(FunctionAOT* apArg1
 
 // @f4 0x142187b00  Scaleform/gfx/as3/obj/as3_obj_global.cpp:505
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_ForEachChild_GC {
+struct ArrayLH { layout::ArrayData_Traits Data; };   // the members used here
+struct GlobalObjectCPP { char pad00[0xc8]; ArrayLH CTraits; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_ForEachChild_GC(GlobalObjectCPP* self,uint64_t prcc,Callback2V op)
 {
   uint64_t value1;
   uint64_t index;
 
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  value1 = *(uint64_t *)(self + 0xd0);
+  value1 = self->CTraits.Data.Size;
   index = 0;
   if (value1 != 0) {
     do {
-      if (*(int64_t *)(*(int64_t *)(self + 200) + index * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 200) + index * 8));
+      if (*(int64_t *)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8) != 0) {
+        (*op)((uint64_t)(prcc), (uint64_t)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8));
       }
       index = index + 1;
     } while (index < value1);
@@ -6304,14 +6316,17 @@ void Namespace::ForEachChild_GC(RefCountCollector<328>* prcc,
 
 // @f4 0x142187bf0  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:163
 namespace ns_Scaleform_GFx_AS3_Instances_fl_QName_ForEachChild_GC {
+struct SPtr_Namespace { layout::AS3_Instances_fl_Namespace* pObject; };   // the members used here
+struct QName { char pad00[0x48]; SPtr_Namespace Ns; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_QName_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Instances_fl_QName_ForEachChild_GC(QName* self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x48) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x48));
+  if (self->Ns.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->Ns));
   }
   return;
 }
@@ -6518,14 +6533,16 @@ void Scaleform_GFx_AS3_InstanceTraits_UserDefined_ForEachChild_GC(UserDefined* a
 
 // @f4 0x142187dc0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ForEachChild_GC {
+struct XML { char pad00[0x48]; layout::AS3_SPtr_XML Parent; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Instances_fl_XML_ForEachChild_GC(XML* self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x48) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x48));
+  if (self->Parent.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->Parent));
   }
   return;
 }
@@ -19969,25 +19986,25 @@ extern uint8_t Scaleform_GFx_AS3_Instances_fl_QName_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(uint8_t*, uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_QName_MakeInstance_Traits(uint8_t* self, uint8_t* a1, uint8_t* t, uint8_t* n, uint8_t* ns)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_QName_MakeInstance_Traits(uint8_t* self, uint8_t* a1, uint8_t* t, layout::ASString* n, layout::AS3_Instances_fl_Namespace* ns)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
     uint8_t* alloc;
-    uint64_t t1;
+    layout::ASStringNode* t1;
     uint32_t t2;
     alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (((uint64_t)alloc != (uint64_t)0)) {
         Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(alloc, t);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_QName_vftable;
-        t1 = *(uint64_t*)(n);
-        *(uint64_t*)(alloc + 0x40) = t1;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x18) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x18) + 1);
+        t1 = n->pNode;
+        *(uint64_t*)(alloc + 0x40) = reinterpret_cast<uint64_t>(t1);
+        t1->RefCount = (t1->RefCount + 1);
         *(uint64_t*)(alloc + 0x48) = (uint64_t)ns;
         if (((uint64_t)ns != (uint64_t)0)) {
-            t2 = *(uint32_t*)((uint8_t*)(uint8_t*)ns + 0x20);
-            *(uint32_t*)((uint8_t*)(uint8_t*)ns + 0x20) = ((t2 + 1) & 0x8fbfffffu);
+            t2 = ns->RefCount;
+            ns->RefCount = ((t2 + 1) & 0x8fbfffffu);
             v0 = (uint8_t*)((t2 + 1) & 0x8fbfffffu);
         } else {
             v0 = Scaleform_GFx_AS3_Instances_fl_QName_vftable;
@@ -20416,11 +20433,14 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits(void* apTh
 
 // @f4 0x142197810  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:947
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_MakeInstance_Object {
+struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct XMLList { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_XMLList_MakeInstance_Object(int64_t argument1,uint64_t argument2,uint64_t tgt_obj,uint64_t tgt_prop, uint64_t tgt_ns)
+uint64_t Scaleform_GFx_AS3_Instances_fl_XMLList_MakeInstance_Object(XMLList* argument1,uint64_t argument2,uint64_t tgt_obj,uint64_t tgt_prop, uint64_t tgt_ns)
 {
-  Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(tgt_obj), (uint64_t)(tgt_prop), (uint64_t)(tgt_ns));
+  Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits((uint64_t)(argument1->pTraits.pObject), (uint64_t)(argument2), (uint64_t)(argument1->pTraits.pObject), (uint64_t)(tgt_obj), (uint64_t)(tgt_prop), (uint64_t)(tgt_ns));
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_MakeInstance_Object
@@ -24982,20 +25002,23 @@ void* Scaleform_GFx_AS3_InstanceTraits_UserDefined_PreInit(UserDefined* apArg1, 
 
 // @f4 0x14219a7a0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_SPtr_ClassTraits_Traits {
+struct ArrayBase { layout::ArrayData_Traits Data; };   // the members used here
+struct SPtr_Traits { layout::ClassTraits_Traits* pObject; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_SPtr_ClassTraits_Traits(int64_t *self,int64_t *val)
+void Scaleform_ArrayBase_PushBack_SPtr_ClassTraits_Traits(ArrayBase* self,SPtr_Traits* val)
 {
   int64_t *value1;
-  int64_t value2;
+  layout::ClassTraits_Traits* value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
+  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
   if (value1 != (int64_t *)0x0) {
-    value2 = *val;
-    *value1 = value2;
+    value2 = val->pObject;
+    *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
+      value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
   return;
@@ -25004,20 +25027,25 @@ void Scaleform_ArrayBase_PushBack_SPtr_ClassTraits_Traits(int64_t *self,int64_t 
 
 // @f4 0x14219a800  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_XMLAttr {
+struct XMLAttr { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_XMLAttr { XMLAttr* pObject; };   // the members used here
+struct ArrayData { SPtr_XMLAttr* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct ArrayBase { ArrayData Data; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_XMLAttr(int64_t *self,int64_t *val)
+void Scaleform_ArrayBase_PushBack_XMLAttr(ArrayBase* self,SPtr_XMLAttr* val)
 {
   int64_t *value1;
-  int64_t value2;
+  XMLAttr* value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
+  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
   if (value1 != (int64_t *)0x0) {
-    value2 = *val;
-    *value1 = value2;
+    value2 = val->pObject;
+    *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
+      value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
   return;
@@ -25125,20 +25153,22 @@ void Scaleform_ArrayBase_PushBack_XMLParser(Object* array, const uint32_t* val)
 
 // @f4 0x14219aa10  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_SPtr_ClassTraits_Traits {
+struct SPtr_Traits { layout::ClassTraits_Traits* pObject; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_SPtr_ClassTraits_Traits(int64_t *self,int64_t *val)
+void Scaleform_ArrayData_PushBack_SPtr_ClassTraits_Traits(layout::ArrayData_Traits* self,SPtr_Traits* val)
 {
   int64_t *value1;
-  int64_t value2;
+  layout::ClassTraits_Traits* value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_ClassTraits_Traits((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
+  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
   if (value1 != (int64_t *)0x0) {
-    value2 = *val;
-    *value1 = value2;
+    value2 = val->pObject;
+    *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
+      value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
   return;
@@ -25147,20 +25177,24 @@ void Scaleform_ArrayData_PushBack_SPtr_ClassTraits_Traits(int64_t *self,int64_t 
 
 // @f4 0x14219aa70  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_XMLAttr {
+struct XMLAttr { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_XMLAttr { XMLAttr* pObject; };   // the members used here
+struct ArrayData { SPtr_XMLAttr* Data; unsigned __int64 Size; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_XMLAttr(int64_t *self,int64_t *val)
+void Scaleform_ArrayData_PushBack_XMLAttr(ArrayData* self,SPtr_XMLAttr* val)
 {
   int64_t *value1;
-  int64_t value2;
+  XMLAttr* value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_XMLAttr((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
+  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
   if (value1 != (int64_t *)0x0) {
-    value2 = *val;
-    *value1 = value2;
+    value2 = val->pObject;
+    *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
+      value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
   return;

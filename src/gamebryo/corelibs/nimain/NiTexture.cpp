@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "types/IRendererResourceManager.h"
+#include "layout/NiTexture.h"
 
 // @f4 0x141ba4af0  gamebryo/corelibs/nimain/NiTexture.cpp:182
 namespace ns_NiTexture_dtor {
@@ -422,9 +423,9 @@ class NiTexture;
 extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(void* self, void* a, void* b, void* c, void* d);
 extern "C" void* BSGraphics_gRenderer;
 
-extern "C" void NiTexture_GetDimensions(void* self, uint32_t* arWidth, uint32_t* arHeight, uint32_t* arMipCount)
+extern "C" void NiTexture_GetDimensions(layout::NiTexture* self, uint32_t* arWidth, uint32_t* arHeight, uint32_t* arMipCount)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x38);
+    void* p = self->pRendererTexture;
     if (p != nullptr) {
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(&BSGraphics_gRenderer, p, arWidth, arHeight, arMipCount);
         return;
@@ -631,21 +632,21 @@ extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
 extern uint64_t NiTexture_ms_pkTail;
 
-void NiTexture_AddTextureToList(uint64_t self)
+void NiTexture_AddTextureToList(layout::NiTexture* self)
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
-    NiTexture_ms_pkHead = (value221 == 0) ? self : value221;
+    NiTexture_ms_pkHead = (value221 == 0) ? reinterpret_cast<uint64_t>(self) : value221;
     const uint64_t value451 = NiTexture_ms_pkTail;
     if (!(value451 == 0)) {
-        *reinterpret_cast<uint64_t*>(value451 + 0x28) = self;
+        *reinterpret_cast<uint64_t*>(value451 + 0x28) = reinterpret_cast<uint64_t>(self);
         const uint64_t value611 = NiTexture_ms_pkTail;
-        *reinterpret_cast<uint64_t*>(self + 0x20) = value611;
+        self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(value611));
     } else {
-        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+        self->m_pkPrev = nullptr;
     }
-    NiTexture_ms_pkTail = self;
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    NiTexture_ms_pkTail = reinterpret_cast<uint64_t>(self);
+    self->m_pkNext = nullptr;
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
 }
 

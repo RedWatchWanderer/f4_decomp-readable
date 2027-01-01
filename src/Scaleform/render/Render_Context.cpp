@@ -10,6 +10,7 @@
 #include "shared/MovieDefRootNode.h"
 #include "shared/ObjectSlot.h"
 #include "shared/ListNode.h"
+#include "layout/ContextImpl_EntryData.h"
 
 // @f4 0x14213de50  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor {
@@ -4793,20 +4794,26 @@ void Entry::SetChange(EntryChange* p) {
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_SetChange
 
 // @f4 0x142140ec0  Scaleform/render/Render_Context.cpp:192
-void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *self,uint64_t arg)
+namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit {
+struct SnapshotPage { char pad00[0x28]; layout::ContextImpl_EntryData* pData[72]; };   // the members used here
+struct EntryPage { char pad00[0x20]; SnapshotPage* pSnapshotPage; };   // the members used here
+struct EntryRef { EntryPage* pPage; unsigned int Index; };   // the members used here
+
+void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(EntryRef* self,uint64_t arg)
 {
   uint64_t *value1;
   uint32_t value2;
-  int64_t value3;
+  SnapshotPage* value3;
 
-  value2 = *(uint32_t *)(self + 1);
-  value3 = *(int64_t *)(*self + 0x20);
-  value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
+  value2 = self->Index;
+  value3 = self->pPage->pSnapshotPage;
+  value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
   *value1 = *value1 & 1;
-  value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
+  value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
   *value1 = *value1 | arg;
   return;
 }
+}   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit
 
 // @f4 0x142140ee0  Scaleform/render/Render_Context.h:657
 struct FlagsArray

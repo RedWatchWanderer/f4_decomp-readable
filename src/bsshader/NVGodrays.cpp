@@ -15,6 +15,7 @@
 #include "types/ID3D11ShaderResourceView.h"
 #include "types/ID3D11RenderTargetView.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142878490  bsshader/NVGodrays.cpp:248
 namespace ns_NVGodrays_Initialize {
@@ -533,10 +534,10 @@ namespace ns_NVGodrays_lambda_5b7e26c9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, void** aHandle)
+bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_NVGodrays_lambda_5b7e26c9_operator_call

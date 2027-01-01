@@ -1250,16 +1250,19 @@ SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int6
 
 // @f4 0x141b0bc90  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BSCompanionConnection {
+class BSTListNode_BSCompanionMessage;
+struct BSTList_BSCompanionMessage { BSTListNode_BSCompanionMessage* pList; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_Clear_BSCompanionConnection(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_dtor_BSCompanionConnection(void* apArg1)
+void BSTList_dtor_BSCompanionConnection(BSTList_BSCompanionMessage* apArg1)
 {
     BSTList_Clear_BSCompanionConnection(apArg1);
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->pList;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1267,23 +1270,26 @@ void BSTList_dtor_BSCompanionConnection(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_dtor_BSCompanionConnection
 
 // @f4 0x141b0bcf0  bscore/bstlist.inl:138
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor {
+class BSTListNode_Value;
+struct BSTList_Value { BSTListNode_Value* pList; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_Json_Value_BSTListHeapAllocator_Clear(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_Json_Value_BSTListHeapAllocator_dtor(void* apArg1)
+void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Value* apArg1)
 {
     BSTList_Json_Value_BSTListHeapAllocator_Clear(apArg1);
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->pList;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1291,7 +1297,7 @@ void BSTList_Json_Value_BSTListHeapAllocator_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor
@@ -1776,39 +1782,45 @@ void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* apNode)
 
 // @f4 0x141b0c590  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BSCompanionConnection {
+class BSTListNode_BSCompanionMessage;
+struct BSTList_BSCompanionMessage { BSTListNode_BSCompanionMessage* pList; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_DestroyList_BSCompanionConnection(void* apArg1)
+void BSTList_DestroyList_BSCompanionConnection(BSTList_BSCompanionMessage* apArg1)
 {
-    void* lValue = *(void**)apArg1;
+    void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
-    *(void**)apArg1 = 0;
+    apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BSCompanionConnection
 
 // @f4 0x141b0c5e0  bscore/bstlist.inl:1077
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList {
+class BSTListNode_Value;
+struct BSTList_Value { BSTListNode_Value* pList; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(void* apArg1)
+void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(BSTList_Value* apArg1)
 {
-    void* lValue = *(void**)apArg1;
+    void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
-    *(void**)apArg1 = 0;
+    apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList
 

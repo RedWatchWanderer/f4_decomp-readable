@@ -171,16 +171,35 @@
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SUBTITLE_PRIORITY.h"
 #include "types/ActionInput.h"
+#include "AITimeStamp.h"
+#include "types/ActorKnowledge.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ExtraCanTalkToPlayer.h"
+#include "types/MovementControllerNPC.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PackageLocation.h"
+#include "types/TESBoundObject.h"
+#include "layout/AIProcess.h"
+#include "layout/Actor.h"
+#include "layout/ActorPackage.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_MovementControllerNPC.h"
+#include "layout/NiTFlags_unsigned_int.h"
+#include "layout/OBJ_REFR.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Actor_lambda_3917b636_operator_call
@@ -1159,17 +1178,17 @@ namespace ns_ActorSounds_ResumeAwakeSound {
 
 bool ExtraDataList_GetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ExtraDataList_SetCreatureAwakeSound(uint8_t*, uint8_t*);
-void ActorSounds_UpdateAwakeSound(uint8_t*);
+void ActorSounds_UpdateAwakeSound(layout::Actor*);
 
-void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
+void ActorSounds_ResumeAwakeSound(layout::Actor* arActor)
 {
     uint64_t localData[4];
     float t0;
-    uint64_t t1;
+    ExtraDataList* t1;
     bool bhasData;
-    uint64_t t3;
+    ExtraDataList* t3;
     t0 = 1.0f;
-    t1 = *(uint64_t*)(arActor + 0x100);
+    t1 = arActor->spExtraList.pPtr;
     *(uint32_t*)(localData) = 0xffffffffu;
     *(uint8_t*)((uint8_t*)localData + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)localData + 0x4) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)localData + 0xc) = t0;
@@ -1177,7 +1196,7 @@ void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
     *(uint32_t*)((uint8_t*)localData + 0x10) = 0;
     bhasData = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)localData));
     if (((uint8_t)bhasData != (uint8_t)0x0)) {
-        t3 = *(uint64_t*)(arActor + 0x100);
+        t3 = arActor->spExtraList.pPtr;
         *(uint32_t*)((uint8_t*)localData + 0x10) = 0;
         ExtraDataList_SetCreatureAwakeSound((uint8_t*)t3, ((uint8_t*)localData));
     }
@@ -3849,7 +3868,7 @@ void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float Actor_GetActorTransform(char* self, char* arOutTransform)
+float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
     struct Local20 {
         float f0;
@@ -3861,15 +3880,15 @@ float Actor_GetActorTransform(char* self, char* arOutTransform)
     float value2 = out1.f4;
     float value3 = out1.f0;
     float value4 = out1.f8;
-    NiMatrix3_FromEulerAnglesZXY(arOutTransform, value4, value3, value2);
+    NiMatrix3_FromEulerAnglesZXY(reinterpret_cast<char*>(arOutTransform), value4, value3, value2);
     uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0xD0));
-    *reinterpret_cast<uint32_t*>((arOutTransform + 0x30)) = value6;
+    *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.x) = value6;
     uint32_t value7 = *reinterpret_cast<uint32_t*>((self + 0xD4));
-    *reinterpret_cast<uint32_t*>((arOutTransform + 0x34)) = value7;
+    *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.y) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((self + 0xD8));
-    *reinterpret_cast<uint32_t*>((arOutTransform + 0x38)) = value8;
+    *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value8;
     float result9 = TESObjectREFR_GetScale(self);
-    *reinterpret_cast<float*>((arOutTransform + 0x3C)) = result9;
+    arOutTransform->m_fScale = result9;
     return result9;
 }
 
@@ -4197,11 +4216,11 @@ namespace ns_Actor_GetActorOrientation_NiPoint3 {
 void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetActorOrientation_NiPoint3(char* arRotation, char* arOrientation)
+char* Actor_GetActorOrientation_NiPoint3(NiPoint3* arRotation, char* arOrientation)
 {
-    float value1 = *reinterpret_cast<float*>((arRotation + 0x4));
-    float value2 = *reinterpret_cast<float*>(arRotation);
-    float value3 = *reinterpret_cast<float*>((arRotation + 0x8));
+    float value1 = arRotation->y;
+    float value2 = arRotation->x;
+    float value3 = arRotation->z;
     NiMatrix3_FromEulerAnglesZXY(arOrientation, value3, value2, value1);
     return arOrientation;
 }
@@ -4828,9 +4847,9 @@ void Actor_UpdateAnimation_ReplayDelays(void* self)
 }
 
 // @f4 0x140d71530  game/ai/Actor.cpp:24496
-float Actor_GetHeading(const void* self)
+float Actor_GetHeading(const layout::Actor* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xc8);
+    return self->data.Angle.z;
 }
 
 // @f4 0x140d71540  game/ai/Actor.cpp:2006
@@ -5733,9 +5752,9 @@ unsigned char Actor::GetTraversalFlags() const
 // @f4 0x140d71c30  game/ai/Actor.cpp:37154
 extern "C" void* AIProcess_GetCharController(void* self);
 
-extern "C" bool Actor_IsQuadruped(void* self)
+extern "C" bool Actor_IsQuadruped(Actor* self)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    void* p = self->pCurrentProcess;
     if (p != nullptr) {
         void* pcon = AIProcess_GetCharController(p);
         if (pcon != nullptr) {
@@ -7302,18 +7321,18 @@ void* Actor_GetCurrentScene_Object::Actor_GetCurrentScene()
 // @f4 0x140d73610  game/ai/Actor.cpp:34998
 uint64_t AIProcess_GetPackedDate();
 
-uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
+uint8_t Actor_GetIntimidatedbyPlayer(Actor* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
+    const uint32_t value1 = self->iIntimidateBribeDayStamp;
     if (!(value1 == 0x7fffffff)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x43c);
+        const uint32_t value2 = self->uiFlags;
         if (!((static_cast<uint8_t>((value2 >> 10)) & 1) != 0)) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
+            const uint32_t value4 = self->iIntimidateBribeDayStamp;
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
                 return 1;
             }
-            *reinterpret_cast<uint32_t*>(self + 0x3a8) = 0x7fffffff;
+            self->iIntimidateBribeDayStamp = 0x7fffffff;
             return 0;
         }
         return 0;
@@ -7349,19 +7368,19 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool abIntimidate)
 // @f4 0x140d736b0  game/ai/Actor.cpp:35031
 uint64_t AIProcess_GetPackedDate();
 
-uint8_t Actor_GetBribedbyPlayer(uint64_t self)
+uint8_t Actor_GetBribedbyPlayer(Actor* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
+    const uint32_t value1 = self->iIntimidateBribeDayStamp;
     if (!(value1 == 0x7fffffff)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x43c);
+        const uint32_t value2 = self->uiFlags;
         if (!((static_cast<uint8_t>((value2 >> 10)) & 1) == 0)) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
+            const uint32_t value4 = self->iIntimidateBribeDayStamp;
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
                 return 1;
             }
-            *reinterpret_cast<uint32_t*>(self + 0x43c) = (*reinterpret_cast<const uint32_t*>(self + 0x43c) & 0xfffffbffu);
-            *reinterpret_cast<uint32_t*>(self + 0x3a8) = 0x7fffffff;
+            self->uiFlags = (self->uiFlags & 0xfffffbffu);
+            self->iIntimidateBribeDayStamp = 0x7fffffff;
             return 0;
         }
         return 0;
@@ -7736,13 +7755,13 @@ void Actor::DisableCollision()
 
 // @f4 0x140d73b40  game/ai/Actor.cpp:26428
 namespace ns_Actor_StartFloating {
-char* AIProcess_GetCharController(char*);
+char* AIProcess_GetCharController(AIProcess*);
 void bhkCharacterController_SetTrueState(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_StartFloating(char* self)
+void Actor_StartFloating(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         char* result2 = AIProcess_GetCharController(value1);
         if (result2 != 0) {
@@ -7758,9 +7777,9 @@ extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" uint32_t GetCCWantState(void* self);
 extern "C" void bhkCharacterController_SetTrueState(void* self, uint32_t value);
 
-extern "C" void Actor_StopFloating(void* self)
+extern "C" void Actor_StopFloating(Actor* self)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    void* obj = self->pCurrentProcess;
     if (obj != nullptr) {
         void* pcon = AIProcess_GetCharController(obj);
         if (pcon != nullptr) {
@@ -7898,18 +7917,18 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueDisableReference(void* self, void* obj);
 
-extern "C" void Actor_Disable(void* self)
+extern "C" void Actor_Disable(Actor* self)
 {
     if (self == TESObjectREFR_pPlayerRefr) {
         return;
     }
-    uint32_t flags = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    uint32_t flags = self->iFormFlags;
     uint8_t bit = static_cast<uint8_t>(flags >> 0xB);
     if (bit & 1) {
         return;
     }
     TaskQueueInterface_QueueDisableReference(TaskQueueInterface_pInstance, self);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x440) |= 0x400;
+    self->uiMoreFlags |= 0x400;
 }
 
 // @f4 0x140d73dd0  game/ai/Actor.cpp:26535
@@ -8328,13 +8347,13 @@ void Actor::UpdateCombatData()
 }   // namespace ns_Actor_UpdateCombatData
 
 // @f4 0x140d73f20  game/ai/Actor.cpp:34816
-uint64_t Actor_EndInterruptPackage(uint64_t, uint32_t);
-uint64_t AIProcess_ClearActionHeadTrackTarget(uint64_t, uint64_t, uint8_t);
+uint64_t Actor_EndInterruptPackage(Actor*, uint32_t);
+uint64_t AIProcess_ClearActionHeadTrackTarget(AIProcess*, Actor*, uint8_t);
 
-uint64_t Actor_StopAlarmOnActor(uint64_t self)
+uint64_t Actor_StopAlarmOnActor(Actor* self)
 {
     Actor_EndInterruptPackage(self, 0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+    AIProcess* value2 = self->pCurrentProcess;
     return AIProcess_ClearActionHeadTrackTarget(value2, self, 1);
 }
 
@@ -8498,22 +8517,22 @@ void Actor::SetGhost(bool abflag) {
 // @f4 0x140d741e0  game/ai/Actor.cpp:17289
 unsigned char ActorState_DoGetMoveModeBits(__int64, int);
 
-bool Actor_CanDrawWeapon(__int64 actor)
+bool Actor_CanDrawWeapon(Actor* actor)
 {
-    __int64 stateAddress = actor + 296;
+    __int64 stateAddress = reinterpret_cast<__int64>(actor) + 296;
     unsigned int moveBits = 1024;
     unsigned char canMove = (unsigned char)ActorState_DoGetMoveModeBits(stateAddress, (int)moveBits);
     if (canMove != 0)
     {
-        __int64 race = *(__int64 *)&((fields::Actor *)actor)->pRace;
-        unsigned int flags = *(unsigned int*)((uint8_t*)race + 0x1a0);
+        TESRace* race = actor->pRace;
+        unsigned int flags = race->Data.iFlags;
         if (((uint8_t)(flags >> 6) & 1) == 0)
             goto fail;
         uint8_t invertedBit = (uint8_t)(~(uint8_t)(flags >> 11) & 1);
         if ((invertedBit & invertedBit) == 0)
             goto fail;
     }
-    int result = ((ActorState *)(actor + 296))->DoGetSitSleepState();
+    int result = ((ActorState *)(reinterpret_cast<__int64>(actor) + 296))->DoGetSitSleepState();
     if (result == 0)
     {
         return true;
@@ -10173,10 +10192,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Actor_GetClassFullName(uint64_t self)
+uint64_t Actor_GetClassFullName(layout::Actor* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x240);
+    TESBoundObject* value1 = self->data.pObjectReference;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value1) + 0x240);
     if (!(value2 == 0)) {
         if (!((value2 + 0x20) == 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 + 0x20));
@@ -10424,13 +10443,13 @@ bool Actor::GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginal
 }   // namespace ns_Actor_GetEditorLocation_NiPoint3
 
 // @f4 0x140d759b0  game/ai/Actor.cpp:26978
-char* AIProcess_GetCharController(char*);
+char* AIProcess_GetCharController(AIProcess*);
 void bhkCharacterController_SetWorld(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_DetachCharController(char* self)
+bool Actor_DetachCharController(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         char* result2 = AIProcess_GetCharController(value1);
         if (result2 != 0) {
@@ -11277,10 +11296,10 @@ extern "C" {
     bool AIProcess_GetRagdollInstant(void* param_rcx);
 }
 
-bool Actor_GetRagdollInstant(void* self)
+bool Actor_GetRagdollInstant(Actor* self)
 {
 
-    void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
+    void* ptr = self->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -12119,12 +12138,12 @@ bool Actor::IsInSittingSleepingState(bool abIncludeMount)
 }   // namespace ns_Actor_IsInSittingSleepingState
 
 // @f4 0x140d79c60  game/ai/Actor.cpp:34963
-void AIProcess_ClearFurniture(char*, char*, uint32_t);
+void AIProcess_ClearFurniture(AIProcess*, Actor*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearFurniture(char* self)
+void Actor_ClearFurniture(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_ClearFurniture(value1, self, SIT_SLEEP_COUNT);
     }
@@ -13222,17 +13241,17 @@ void Actor::HandleSkyCellLoadedAreaChange()
 
 // @f4 0x140d7cc10  game/ai/Actor.cpp:6108
 namespace ns_Actor_ProcessMovementControllerMessages {
-void MovementControllerNPC_ProcessMessages(char*);
+void MovementControllerNPC_ProcessMessages(MovementControllerNPC*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ProcessMovementControllerMessages(char* self)
+void Actor_ProcessMovementControllerMessages(layout::Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x318));
+    MovementControllerNPC* value1 = self->spMovementController.pPtr;
     if (value1 != 0) {
         uint32_t value2 = etMemContextS;
         etMemContextS = 0x4C;
-        char* value3 = *reinterpret_cast<char**>((self + 0x318));
+        MovementControllerNPC* value3 = self->spMovementController.pPtr;
         MovementControllerNPC_ProcessMessages(value3);
         etMemContextS = value2;
     }
@@ -13240,16 +13259,16 @@ void Actor_ProcessMovementControllerMessages(char* self)
 }   // namespace ns_Actor_ProcessMovementControllerMessages
 
 // @f4 0x140d7d510  game/ai/Actor.cpp:6287
-uint32_t AIProcess_GetBumped(char*);
-void AIProcess_EndBumpTimer(char*);
+uint32_t AIProcess_GetBumped(AIProcess*);
+void AIProcess_EndBumpTimer(AIProcess*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_UpdateMovement_ResetBumpTimer(char* self)
+void Actor_UpdateMovement_ResetBumpTimer(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     uint32_t result2 = AIProcess_GetBumped(value1);
     if (result2 == 0xFFFFFFFF) {
-        char* value3 = *reinterpret_cast<char**>((self + 0x300));
+        AIProcess* value3 = self->pCurrentProcess;
         AIProcess_EndBumpTimer(value3);
     }
 }
@@ -13582,7 +13601,7 @@ bool Actor::IsGraphDriven()
 namespace ns_Actor_IsGraphSetGraphDriven {
 extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self);
 extern "C" void AIProcess_GetLastGraphMotionVariables(void* self, void* a, void* b);
-extern "C" void* pSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 
 struct Actor {
     uint8_t unk00[0x48];
@@ -13601,9 +13620,9 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
     } else {
         bgraphDriven = 1;
     }
-    void* g = pSaveLoadGame;
+    BGSSaveLoadGame* g = pSaveLoadGame;
     if (g != nullptr) {
-        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(g) + 0x360);
+        uint32_t v = g->iGlobalFlags;
         bool bit = (v >> 1) & 1;
         if (bit != 0) {
             void* p = self->pCurrentProcess;
@@ -14342,26 +14361,26 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 }   // namespace ns_Actor_CheckRelationshipValueforCrime
 
 // @f4 0x140d7e820  game/ai/Actor.cpp:30591
-uint64_t Actor_UpdateSceneGraph(uint64_t, uint8_t);
+uint64_t Actor_UpdateSceneGraph(layout::Actor*, uint8_t);
 
-uint8_t Actor_UpdateQueuedScenegraph(uint64_t self)
+uint8_t Actor_UpdateQueuedScenegraph(layout::Actor* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x2d0);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&self->m_uFlags);
     if (!((value1 & 1) == 0)) {
         Actor_UpdateSceneGraph(self, 1);
-        *reinterpret_cast<uint32_t*>(self + 0x2d0) = (*reinterpret_cast<const uint32_t*>(self + 0x2d0) & 0xfffffffeu);
+        self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffffeu);
         return 1;
     }
     return 0;
 }
 
 // @f4 0x140d7e860  game/ai/Actor.cpp:11584
-void AIProcess_ClearEquippedItem(char*, char*, char*, uint32_t);
+void AIProcess_ClearEquippedItem(AIProcess*, Actor*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearFromEquippedItems(char* self, char* apForm)
+void Actor_ClearFromEquippedItems(Actor* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_ClearEquippedItem(value1, self, apForm, 0);
     }
@@ -14386,11 +14405,11 @@ void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, bool
 void TESFaction_SetCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
+void Actor_SetCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
     if (apFaction != 0) {
-        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
-        TESFaction_SetCrimeGoldValue(apFaction, value1, aiValue);
+        TESBoundObject* value1 = self->data.pObjectReference;
+        TESFaction_SetCrimeGoldValue(apFaction, reinterpret_cast<char*>(value1), aiValue);
     }
 }
 
@@ -14399,11 +14418,11 @@ namespace ns_Actor_ModCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, int aiValue)
+uint32_t Actor_ModCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, int aiValue)
 {
     if (apFaction != 0) {
-        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
-        TESFaction_ModCrimeGoldValue(apFaction, value1, aiValue);
+        TESBoundObject* value1 = self->data.pObjectReference;
+        TESFaction_ModCrimeGoldValue(apFaction, reinterpret_cast<char*>(value1), aiValue);
     }
     return aiValue;
 }
@@ -14413,11 +14432,11 @@ uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, int ai
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_RemoveCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
+void Actor_RemoveCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
     if (apFaction != 0) {
-        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
-        TESFaction_ModCrimeGoldValue(apFaction, value1, aiValue);
+        TESBoundObject* value1 = self->data.pObjectReference;
+        TESFaction_ModCrimeGoldValue(apFaction, reinterpret_cast<char*>(value1), aiValue);
     }
 }
 
@@ -15145,15 +15164,15 @@ BSEventNotifyControl Actor_MediatorCallback(const AnimationNotification& notific
 }
 
 // @f4 0x140d7f570  game/ai/Actor.cpp:5657
-void AIProcess_GetCurrentPackageLocation(char*, char*, char*);
+void AIProcess_GetCurrentPackageLocation(AIProcess*, char*, Actor*);
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetCurrentPackageCoordinate(char* arg0, char* arg1)
+char* Actor_GetCurrentPackageCoordinate(Actor* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    AIProcess* value1 = arg0->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_GetCurrentPackageLocation(value1, arg1, arg0);
         return arg1;
@@ -15169,16 +15188,16 @@ char* Actor_GetCurrentPackageCoordinate(char* arg0, char* arg1)
 
 // @f4 0x140d7f620  game/ai/Actor.cpp:5667
 namespace ns_Actor_GetCurrentPackageLocation {
-char* AIProcess_GetPackageThatIsRunning_2(char*);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetCurrentPackageLocation(char* self)
+PackageLocation* Actor_GetCurrentPackageLocation(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
-        char* result2 = AIProcess_GetPackageThatIsRunning_2(value1);
+        TESPackage* result2 = AIProcess_GetPackageThatIsRunning_2(value1);
         if (result2 != 0) {
-            char* value3 = *reinterpret_cast<char**>((result2 + 0x38));
+            PackageLocation* value3 = result2->pPackLoc;
             return value3;
         }
         return 0;
@@ -15485,29 +15504,29 @@ BSPointerHandle Actor::GetCurrentTarget()
 
 // @f4 0x140d7f6f0  game/ai/Actor.cpp:3212
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
-void AIProcess_SetTarget(char*, char*, uint32_t*);
+void AIProcess_SetTarget(AIProcess*, Actor*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCurrentTarget(char* self, char* apRef)
+void Actor_SetCurrentTarget(Actor* self, TESObjectREFR* apRef)
 {
     uint32_t out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         if (apRef != 0) {
-            uint32_t value2 = *reinterpret_cast<uint32_t*>((apRef + 0x28));
+            uint32_t value2 = apRef->m_uiRefCount;
             if ((value2 & 0x3FF) == 0) {
                 uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
                 out1 = value4;
             } else {
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1);
             }
-            char* value6 = *reinterpret_cast<char**>((self + 0x300));
+            AIProcess* value6 = self->pCurrentProcess;
             AIProcess_SetTarget(value6, self, &out1);
             return;
         }
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1);
-        char* value9 = *reinterpret_cast<char**>((self + 0x300));
+        AIProcess* value9 = self->pCurrentProcess;
         AIProcess_SetTarget(value9, self, &out1);
     }
 }
@@ -15517,13 +15536,13 @@ namespace ns_Actor_GetCurrentPackageTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetCurrentPackageTarget(char* arg0, char* arg1)
+char* Actor_GetCurrentPackageTarget(Actor* arg0, char* arg1)
 {
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint32_t*>(arg1) = value1;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x300));
+    layout::AIProcess* value2 = reinterpret_cast<layout::AIProcess*>(arg0->pCurrentProcess);
     if (value2 != 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x30));
+        uint32_t value3 = value2->CurrentPackage.hTarget.iBits;
         *reinterpret_cast<uint32_t*>(arg1) = value3;
     }
     return arg1;
@@ -16367,7 +16386,7 @@ void Actor::InitiateSummonCreatureDefendPackage(Actor* apActor)
 
 // @f4 0x140d81290  game/ai/Actor.cpp:12860
 namespace ns_Actor_ClearMovementBlockedPackage {
-extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* self);
+extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* self);
 extern "C" void TESPackage_SetIsCreated(void* self, bool flag);
 extern "C" void Actor_EndInterruptPackage(void* self, uint32_t flag);
 
@@ -16390,10 +16409,10 @@ extern "C" void Actor_ClearMovementBlockedPackage(Actor* self)
     if (p == nullptr) {
         return;
     }
-    void* prunOncePackage = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(p);
+    TESPackage* prunOncePackage = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(p);
     Node* rdx = static_cast<Node*>(self->pCurrentProcess);
     Node* pcurrentPackage = rdx->ptr20;
-    if (prunOncePackage != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(prunOncePackage) + 0x24) == 0x24) {
+    if (prunOncePackage != nullptr && static_cast<uint8_t>(prunOncePackage->PackData.cPackType) == 0x24) {
         Actor_EndInterruptPackage(self, 0);
         return;
     }
@@ -16931,7 +16950,7 @@ extern "C" float Actor_GetFlightRadius(Actor* self)
 namespace ns_Actor_GetWidth {
 // src: PC_PDB_2019 0x140d86590 (declaration types; members are read and written at byte offsets)
 
-float Actor_CalculateCachedWidth(uint8_t*);
+float Actor_CalculateCachedWidth(Actor*);
 
 struct Acc58_uint64_t {
     uint8_t pad[0x58];
@@ -16939,10 +16958,10 @@ struct Acc58_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-float Actor_GetWidth(uint8_t* self)
+float Actor_GetWidth(Actor* self)
 {
     uint64_t v0;
-        v0 = (*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess))->Get() : (uint64_t)0;
+        v0 = (self->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(self->pCurrentProcess))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
@@ -16959,7 +16978,7 @@ float Actor_GetWidth(uint8_t* self)
 namespace ns_Actor_GetActorWidthOrRefDiameter {
 // src: PC_PDB_2019 0x140d865d0 (declaration types; members are read and written at byte offsets)
 
-float Actor_CalculateCachedWidth(uint8_t*);
+float Actor_CalculateCachedWidth(Actor*);
 
 struct Acc58_uint64_t {
     uint8_t pad[0x58];
@@ -16967,10 +16986,10 @@ struct Acc58_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-float Actor_GetActorWidthOrRefDiameter(uint8_t* self)
+float Actor_GetActorWidthOrRefDiameter(Actor* self)
 {
     uint64_t v0;
-        v0 = (*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess))->Get() : (uint64_t)0;
+        v0 = (self->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(self->pCurrentProcess))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
@@ -18432,7 +18451,7 @@ void* Actor::Actor_GetClass()
 
 // @f4 0x140d889d0  game/ai/Actor.cpp:13001
 namespace ns_Actor_CanTalk {
-extern "C" void* ExtraDataList_GetTalkToPlayer(const void* extraDataList);
+extern "C" ExtraCanTalkToPlayer* ExtraDataList_GetTalkToPlayer(const void* extraDataList);
 
 struct Actor {
     uint8_t unk000[0x100];
@@ -18443,9 +18462,9 @@ struct Actor {
 
 extern "C" uint8_t Actor_CanTalk(Actor* self)
 {
-    void* pextra = ExtraDataList_GetTalkToPlayer(self->extraDataList);
+    ExtraCanTalkToPlayer* pextra = ExtraDataList_GetTalkToPlayer(self->extraDataList);
     if (pextra != nullptr) {
-        return *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pextra) + 0x18);
+        return pextra->bTalk;
     }
     uint32_t flags = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->pRace) + 0x1A0);
     uint8_t bit = static_cast<uint8_t>(flags >> 0x15);
@@ -21139,7 +21158,7 @@ public:
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern int64_t pSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern uint8_t * tes_2;
 extern uint8_t * pPlayer_2;
 
@@ -21164,8 +21183,8 @@ PROCESS_TYPE Actor::GetDesiredProcessLevel() const
     v2 = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
     if (!v2) {
         v1 = *(uint8_t **)(self + 0xb8);
-        if (((bit_1(*(uint32_t *)(pSaveLoadGame + 0x360))) || (v3 = ((uint8_t *)(((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::Get3D())), v3 != (uint8_t *)0x0)) || (v2 = ((ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((TESObjectREFR const *)((uint8_t *)self)), v2)) {
-            if (((!bit_1(*(uint32_t *)(pSaveLoadGame + 0x360))) && (v1 != (uint8_t *)0x0)) && ((bit_13(*(uint32_t *)(v1 + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2)))) {
+        if (((bit_1(pSaveLoadGame->iGlobalFlags)) || (v3 = ((uint8_t *)(((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::Get3D())), v3 != (uint8_t *)0x0)) || (v2 = ((ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((TESObjectREFR const *)((uint8_t *)self)), v2)) {
+            if (((!bit_1(pSaveLoadGame->iGlobalFlags)) && (v1 != (uint8_t *)0x0)) && ((bit_13(*(uint32_t *)(v1 + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2)))) {
                 return (PROCESS_TYPE)(2);
             }
             v2 = ((TES *)(tes_2))->IsCellLoaded((TESObjectCELL *)(v1), true);
@@ -23755,9 +23774,9 @@ void Actor::HeavyBreath(uint32_t aeSubType, bool abInterrupt)
 // @f4 0x140d94650  game/ai/Actor.cpp:28274
 extern "C" void* AIProcess_GetCharController(void* self);
 
-extern "C" void Actor_SetChaseBip(void* self, uint8_t flag)
+extern "C" void Actor_SetChaseBip(Actor* self, uint8_t flag)
 {
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    void* obj = self->pCurrentProcess;
     if (obj == nullptr) {
         return;
     }
@@ -24595,11 +24614,11 @@ uint32_t *ResolveServiceWord(void *source, uint32_t *output) {
 
 // @f4 0x140d96270  game/ai/Actor.cpp:26845
 namespace ns_Actor_GetCurrentCollisionGroup {
-unsigned char Actor_GetMount(__int64, __int64);
+unsigned char Actor_GetMount(Actor*, __int64);
 __int64 AIProcess_GetCharController(__int64);
 __int64 bhkNPCollisionObject_GetCollisionFilterInfo(__int64, __int64);
 
-int Actor_GetCurrentCollisionGroup(__int64 obj)
+int Actor_GetCurrentCollisionGroup(Actor* obj)
 {
     struct Locals {
         __int64 first;
@@ -24610,7 +24629,7 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
     __int64 charController;
     __int64 ptr;
     int value4;
-    __int64 pCurrentProcess2;
+    AIProcess* pCurrentProcess2;
     __int64 charController2;
     int value7;
     __int64 ptr2;
@@ -24632,9 +24651,9 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
         ptr = (__int64)&value4;
         goto done;
     }
-    pCurrentProcess2 = *(__int64 *)&((fields::Actor *)obj)->pCurrentProcess;
+    pCurrentProcess2 = obj->pCurrentProcess;
     if (pCurrentProcess2 != 0) {
-        charController2 = AIProcess_GetCharController(pCurrentProcess2);
+        charController2 = AIProcess_GetCharController(reinterpret_cast<__int64>(pCurrentProcess2));
         if (charController2 != 0) {
             ptr = bhkNPCollisionObject_GetCollisionFilterInfo(charController2, (__int64)&locals);
             goto done;
@@ -24656,17 +24675,17 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
 // @f4 0x140d96440  game/ai/Actor.cpp:26880
 namespace ns_Actor_DeleteCurrentProcess {
 void Actor_PreDeleteCachedActorValues();
-void AIProcess_dtor(char*);
+void AIProcess_dtor(AIProcess*);
 void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, char*, uint32_t);
+void MemoryManager_Deallocate(char*, void*, uint32_t);
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_DeleteCurrentProcess(char* self)
+void Actor_DeleteCurrentProcess(Actor* self)
 {
     Actor_PreDeleteCachedActorValues();
-    char* value2 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value2 = self->pCurrentProcess;
     if (value2 != 0) {
         AIProcess_dtor(value2);
         uint32_t value4 = MemoryManager_Instance_uiinitFence;
@@ -24675,7 +24694,7 @@ void Actor_DeleteCurrentProcess(char* self)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
     }
-    *reinterpret_cast<char**>((self + 0x300)) = 0;
+    self->pCurrentProcess = nullptr;
 }
 }   // namespace ns_Actor_DeleteCurrentProcess
 
@@ -25125,12 +25144,12 @@ bool VendorActor::Actor_GetOfferBarter()
 
 // @f4 0x140d96fc0  game/ai/Actor.cpp:24432
 namespace ns_Actor_FadeIn {
-void AIProcess_FadeIn(char*, char*, uint32_t);
+void AIProcess_FadeIn(AIProcess*, Actor*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_FadeIn(char* self)
+void Actor_FadeIn(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_FadeIn(value1, self, 0);
     }
@@ -25138,12 +25157,12 @@ void Actor_FadeIn(char* self)
 }   // namespace ns_Actor_FadeIn
 
 // @f4 0x140d96ff0  game/ai/Actor.cpp:24439
-void AIProcess_FadeOut(char*, char*, uint32_t, uint32_t);
+void AIProcess_FadeOut(AIProcess*, Actor*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_FadeOut(char* self)
+void Actor_FadeOut(Actor* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_FadeOut(value1, self, 0, 0);
     }
@@ -26279,9 +26298,9 @@ void Actor::ModLooking(float afModAngle)
 }   // namespace ns_Actor_ModLooking
 
 // @f4 0x140d984c0  game/ai/Actor.cpp:28243
-float Actor_GetBanking(const void* self)
+float Actor_GetBanking(const layout::Actor* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xc4);
+    return self->data.Angle.y;
 }
 
 // @f4 0x140d98c60  game/ai/Actor.cpp:19577
@@ -26515,9 +26534,9 @@ void Actor::SetIsContinuingPackage()
 void ExtraDataList_SetBoneScaleMap(void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls ExtraDataList_SetBoneScaleMap).
-void Actor_RemoveMiddleHighExtra(void* self)
+void Actor_RemoveMiddleHighExtra(layout::Actor* self)
 {
-    ExtraDataList_SetBoneScaleMap(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x100), 0);
+    ExtraDataList_SetBoneScaleMap(self->spExtraList.pPtr, 0);
 }
 
 // @f4 0x140d9c1c0  game/ai/Actor.cpp:18135
@@ -28964,7 +28983,7 @@ extern "C" uint32_t* Actor_GetCommandingActor(Actor_GetCommandingActor_Struct* s
 // @f4 0x140da2fb0  game/ai/Actor.cpp:23442
 namespace ns_Actor_GetFactionFightReaction {
 __int64 Actor_CalculateFactionFightReaction(__int64, __int64, int) throw();
-__int64 AIProcess_CreateActorKnowledge(__int64, __int64, __int64);
+ActorKnowledge* AIProcess_CreateActorKnowledge(AIProcess*, Actor*, Actor*);
 extern "C" __int64 ActorKnowledge_CalculateFightReaction(__int64);
 
 struct ProcessInfo
@@ -28986,16 +29005,16 @@ static __forceinline bool IsNotReady(__int64 state)
     return (unsigned int)(state) != (int)4;
 }
 
-__int64 Actor_GetFactionFightReaction(__int64 self, __int64 apActor)
+__int64 Actor_GetFactionFightReaction(Actor* self, Actor* apActor)
 {
     __int64 result;
-    __int64 actorCopy = apActor;
-    __int64 selfCopy = self;
+    Actor* actorCopy = apActor;
+    Actor* selfCopy = self;
     unsigned int flag;
-    __int64 process;
-    __int64 selfProcess;
-    __int64 knowledge;
-    __int64 knowledgeResult;
+    AIProcess* process;
+    AIProcess* selfProcess;
+    ActorKnowledge* knowledge;
+    ActorKnowledge* knowledgeResult;
     __int64 sharedResult;
     __int64 out;
     __int64 selfLocal;
@@ -29003,21 +29022,21 @@ __int64 Actor_GetFactionFightReaction(__int64 self, __int64 apActor)
     {
         if (apActor != 0)
         {
-            process = *(__int64 *)&((fields::Actor *)apActor)->pCurrentProcess;
+            process = apActor->pCurrentProcess;
             if (process != 0)
             {
                 ProcessInfo* __restrict info = (ProcessInfo*)process;
                 flag = (unsigned int)(info->flagDF);
                 if (flag == 0)
                 {
-                    selfProcess = *(__int64 *)&((fields::Actor *)self)->pCurrentProcess;
+                    selfProcess = self->pCurrentProcess;
                     if (selfProcess != 0)
                     {
                         knowledge = AIProcess_CreateActorKnowledge(selfProcess, self, apActor);
                         knowledgeResult = knowledge;
                         if (knowledge != 0)
                         {
-                            sharedResult = (unsigned int)(*(int*)((uint8_t*)knowledge + 0x18));
+                            sharedResult = (unsigned int)(knowledge->eFactionFightReaction);
                             if (IsNotReady(sharedResult))
                                 goto fallbackLabel;
                             __int64 tailResult = (__int64)ActorKnowledge_CalculateFightReaction((__int64)knowledgeResult);
@@ -29028,7 +29047,7 @@ __int64 Actor_GetFactionFightReaction(__int64 self, __int64 apActor)
                 }
             }
         }
-        StoreFallback(out, actorCopy, zero, selfLocal, selfCopy, sharedResult);
+        StoreFallback(out, reinterpret_cast<__int64>(actorCopy), zero, selfLocal, reinterpret_cast<__int64>(selfCopy), sharedResult);
 fallbackLabel:;
     }
     result = (__int64)(sharedResult);
@@ -29258,7 +29277,7 @@ FIGHT_REACTION Actor::CalculateFactionFightReaction(Actor *apActor, bool abIgnor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140da36e0  game/ai/Actor.cpp:23618
-extern "C" void* AIProcess_GetActorKnowledge(void* self);
+extern "C" ActorKnowledge* AIProcess_GetActorKnowledge(void* self);
 extern "C" void AIProcess_ForceDetectionUpdate(void* self);
 
 
@@ -29268,13 +29287,13 @@ extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
     if (p == nullptr) {
         return;
     }
-    void* pknowledge = AIProcess_GetActorKnowledge(p);
+    ActorKnowledge* pknowledge = AIProcess_GetActorKnowledge(p);
     if (pknowledge == nullptr) {
         return;
     }
     float value = -FLT_MAX;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pknowledge) + 0x18) = 4;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pknowledge) + 0x1c) = *reinterpret_cast<uint32_t*>(&value);
+    pknowledge->eFactionFightReaction = 4;
+    *reinterpret_cast<uint32_t*>(&pknowledge->fShouldAttackTargetTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&value);
     AIProcess_ForceDetectionUpdate(self->pCurrentProcess);
 }
 
@@ -31078,16 +31097,16 @@ void Actor::Actor_RemoveTemporaryPerk(BGSPerk* apPerk) {
 }   // namespace ns_Actor_RemoveTemporaryPerk
 
 // @f4 0x140da6600  game/ai/Actor.cpp:34047
-uint64_t AIProcess_GetPerkRank(uint64_t, uint64_t, uint64_t);
+uint64_t AIProcess_GetPerkRank(AIProcess*, Actor*, uint64_t);
 
-uint64_t Actor_GetPerkRank(uint64_t self, uint64_t apPerk)
+uint64_t Actor_GetPerkRank(Actor* self, uint64_t apPerk)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+    AIProcess* value1 = self->pCurrentProcess;
     if (!(value1 == 0)) {
         const uint64_t callResult1 = AIProcess_GetPerkRank(value1, self, apPerk);
         return static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     }
-    return value1;
+    return reinterpret_cast<uint64_t>(value1);
 }
 
 // @f4 0x140da6640  game/ai/Actor.cpp:34054

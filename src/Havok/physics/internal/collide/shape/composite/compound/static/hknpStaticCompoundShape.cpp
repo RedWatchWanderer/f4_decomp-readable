@@ -47,6 +47,8 @@
 #include "types/hknpShapeTagCodec.h"
 #include "types/hknpCompoundShapeKeyMask.h"
 #include "types/hknpCollisionQueryType.h"
+#include "layout/hkResult.h"
+#include "layout/hkcdDynamicTree_CodecRawUlong.h"
 
 // @f4 0x1415425d0  Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:93
 namespace ns_hknpStaticCompoundShape_getInstanceAabb {
@@ -57353,47 +57355,54 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(ArrBase
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap
 
 // @f4 0x141577f80  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap {
+struct hkArray_unsigned_int64 { unsigned __int64* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(hkArray_unsigned_int64* self,hkArray_unsigned_int64* a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = reinterpret_cast<uint64_t>(self->m_data);
+  self->m_data = a->m_data;
+  a->m_data = reinterpret_cast<unsigned __int64*>(value2);
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap
 
 // @f4 0x141577fb0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:201
 namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong {
+struct hkArray_CodecRawUlong { layout::hkcdDynamicTree_CodecRawUlong* m_data; char pad08[0x8]; };   // the members used here
+struct DynamicStorage { hkArray_CodecRawUlong m_nodes; unsigned __int64 m_firstFree; };   // the members used here
+
 extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64_t, uint64_t, uint64_t);
 
-int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(int64_t *self,int *res)
+int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStorage* self,layout::hkResult* res)
 {
   int value1;
   int64_t newNode;
   int *codecRawUlong;
   uint8_t buffer8 [8];
 
-  if (self[2] == 0) {
+  if (self->m_firstFree == 0) {
     codecRawUlong = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong((uint64_t)(self), (uint64_t)(buffer8), (uint64_t)(1));
     value1 = *codecRawUlong;
-    *res = value1;
+    res->m_enum = value1;
     if (value1 != 0) {
       return 0;
     }
   }
   else {
-    *res = 0;
+    res->m_enum = 0;
   }
-  newNode = self[2];
-  self[2] = *(int64_t *)((int64_t)(int)newNode * 0x40 + *self);
+  newNode = self->m_firstFree;
+  self->m_firstFree = *(int64_t *)((int64_t)(int)newNode * 0x40 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
   return newNode;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong

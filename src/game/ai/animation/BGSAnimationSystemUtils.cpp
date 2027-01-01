@@ -60,6 +60,11 @@
 #include "enums/BSContainer.h"
 #include "types/ActionInput.h"
 #include "types/TESActionData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTObjectArena_BSTTuple_BSTTuple_BSFixedString.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x140f90250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -72,9 +77,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSAnimationSystemUtils_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSAnimationSystemUtils_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -2216,10 +2221,10 @@ namespace ns_BGSAnimationSystemUtils_lambda_1e8539ca_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAnimationSystemUtils_lambda_1e8539ca_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSAnimationSystemUtils_lambda_1e8539ca_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_1e8539ca_operator_call
@@ -2229,10 +2234,10 @@ namespace ns_BGSAnimationSystemUtils_lambda_6c67acd5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSAnimationSystemUtils_lambda_6c67acd5_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSAnimationSystemUtils_lambda_6c67acd5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_6c67acd5_operator_call
@@ -3765,11 +3770,11 @@ struct Entry
     uint64_t value;         // 0x10
 };
 
-Entry* BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAnimationSystemUtils_2(Entry* self, const Entry* arFirst, const uint64_t* arSecond)
+Entry* BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAnimationSystemUtils_2(Entry* self, const Entry* arFirst, const SubgraphIdentifier* arSecond)
 {
     BSFixedString_ctor_2(&self->name, &arFirst->name);
     self->flag = arFirst->flag;
-    self->value = *arSecond;
+    self->value = arSecond->ulIdentifier;
     return self;
 }
 }   // namespace ns_BSTTuple_BSTTuple_BSFixedString_bool_SubgraphIdentifier_ctor_BGSAnimationSystemUtils_3
@@ -3828,13 +3833,15 @@ BSFixedString* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_3(BSFixe
 
 // @f4 0x140f96c80  bsanimation/BSAnimationGraphEvent.h:40
 namespace ns_BSAnimationGraphEvent_ctor_BGSAnimationSystemUtils {
+struct BSAnimationGraphEvent { __int64 uiHolderIDC; BSFixedString TagC; BSFixedString PayloadC; };   // the members used here
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSAnimationGraphEvent_ctor(uint64_t self, uint64_t arTagC, uint64_t arPayloadC, __int64 auiHolderIDC)
+BSAnimationGraphEvent* BSAnimationGraphEvent_ctor(BSAnimationGraphEvent* self, uint64_t arTagC, uint64_t arPayloadC, __int64 auiHolderIDC)
 {
-    *reinterpret_cast<uint64_t*>(self) = auiHolderIDC;
-    BSFixedString_ctor_2((self + 8), arTagC);
-    BSFixedString_ctor_2(self + 0x10, arPayloadC);
+    self->uiHolderIDC = auiHolderIDC;
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->TagC)), arTagC);
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->PayloadC), arPayloadC);
     return self;
 }
 }   // namespace ns_BSAnimationGraphEvent_ctor_BGSAnimationSystemUtils
@@ -4259,15 +4266,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubgraphDataLoadingFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BSTObjectArena(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BSTObjectArena(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubgraphDataLoadingFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = SubgraphDataLoadingFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4290,15 +4297,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubgraphDataLoadingFunctor_BSTSmallArray_SubgraphHandle_2_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BSTSmallArray(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BSTSmallArray(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubgraphDataLoadingFunctor_BSTSmallArray_SubgraphHandle_2_operator_call(owner->handler, *aspGraph, typed);
+            result = SubgraphDataLoadingFunctor_BSTSmallArray_SubgraphHandle_2_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4321,15 +4328,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubBehaviorLoadingFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadingFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadingFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorLoadingFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = SubBehaviorLoadingFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4352,15 +4359,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SubBehaviorReleaseFunctor_operator_call_BGSAnimationSystemUtils(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BGSAnimationSystemUtils(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BGSAnimationSystemUtils(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorReleaseFunctor_operator_call_BGSAnimationSystemUtils(owner->handler, *aspGraph, typed);
+            result = SubBehaviorReleaseFunctor_operator_call_BGSAnimationSystemUtils(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4415,20 +4422,23 @@ int Functor::operator()(const GraphPtr& aspGraph) const
 
 // @f4 0x140f97bb0  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_lambda_b74c0df3_operator_call {
+struct lambda_b74c0df3 { bool* bshouldInitialize; };   // the members used here
+struct VisithkbGraphFunctor { lambda_b74c0df3* rFunctor; };   // the members used here
+
 extern "C" void* BShkbAnimationGraph_GetGraphTypeImpl(void* self);
 extern "C" char BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(void* self);
 extern "C" void* BShkbAnimationGraph_GraphTypeName;
 
-extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_lambda_b74c0df3_operator_call(void** self, void** aspGraph)
+extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_lambda_b74c0df3_operator_call(VisithkbGraphFunctor* self, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    void* p = *aspGraph;
+    void* p = aspGraph->pPtr;
     if (p != nullptr) {
         void* r = BShkbAnimationGraph_GetGraphTypeImpl(p);
         if (*reinterpret_cast<void**>(r) == BShkbAnimationGraph_GraphTypeName) {
-            void* a = *aspGraph;
-            void* b = *self;
+            void* a = aspGraph->pPtr;
+            lambda_b74c0df3* b = self->rFunctor;
             char result = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(reinterpret_cast<uint8_t*>(a) + 0x1C8);
-            *reinterpret_cast<char*>(*reinterpret_cast<void**>(b)) = result;
+            *reinterpret_cast<char*>(b->bshouldInitialize) = result;
         }
     }
     return BSContainer::Continue;
@@ -4451,15 +4461,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int BGSAnimationSystemUtils_lambda_c2acaa92_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_lambda_c2acaa92_operator_call(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_lambda_c2acaa92_operator_call(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = BGSAnimationSystemUtils_lambda_c2acaa92_operator_call(owner->handler, *aspGraph, typed);
+            result = BGSAnimationSystemUtils_lambda_c2acaa92_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4482,15 +4492,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int BGSAnimationSystemUtils_lambda_c2df9635_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_lambda_c2df9635_operator_call(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_lambda_c2df9635_operator_call(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = BGSAnimationSystemUtils_lambda_c2df9635_operator_call(owner->handler, *aspGraph, typed);
+            result = BGSAnimationSystemUtils_lambda_c2df9635_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -4583,12 +4593,14 @@ BSContainer::ForEachResult LocalSubBehaviorReleaseFunctor::SubBehaviorReleaseFun
 
 // @f4 0x140f980d0  bscore/bsstring.h:980
 namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils {
+struct BSStaticStringT { char pad00[0x108]; char* pString; };   // the members used here
+
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(uint64_t, uint64_t);
 
 
-uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, uint64_t arString)
+uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, BSStaticStringT* arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString + 0x108);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""));
     return self;
 }
@@ -4968,7 +4980,7 @@ namespace ns_BSTObjectArena_Add_BSFixedString_bool_SubgraphIdentifier {
 uint64_t BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier();
 uint64_t BSFixedString_ctor_3(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(uint64_t self, uint64_t amValue)
+uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(layout::BSTObjectArena_BSTTuple_BSTTuple_BSFixedString* self, uint64_t amValue)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier();
     if (!(callResult1 == 0)) {
@@ -4977,10 +4989,10 @@ uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(uint6
         *reinterpret_cast<uint8_t*>(callResult1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(amValue + 0x10);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value5;
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value7 = self->Size;
         return (value7 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value2 = self->Size;
     return (value2 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BSFixedString_bool_SubgraphIdentifier
@@ -6771,32 +6783,44 @@ void BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(No
 
 // @f4 0x140f99ed0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
+struct Page;
+struct BSTObjectArena   // the members used here
+{
+    char pad00[0x8];
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+    unsigned int Size;   // 0x30
+};
+
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
-void* BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc(uint8_t* pool)
+void* BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTObjectArena* pool)
 {
-    uint8_t* cur_blk = *reinterpret_cast<uint8_t**>(pool + 0x10);
-    if (!cur_blk || *reinterpret_cast<uint8_t**>(pool + 0x20) == cur_blk + 768) {
-        uint8_t* blk = *reinterpret_cast<uint8_t**>(pool + 0x18);
+    Page* cur_blk = pool->pCurr;
+    if (!cur_blk || reinterpret_cast<uint8_t*>(pool->pCurrAddPos) == reinterpret_cast<uint8_t*>(cur_blk) + 768) {
+        uint8_t* blk = reinterpret_cast<uint8_t*>(pool->pAvail);
         if (blk) {
-            *reinterpret_cast<uint8_t**>(pool + 0x18) = *reinterpret_cast<uint8_t**>(blk + 768);
+            pool->pAvail = reinterpret_cast<Page*>(*reinterpret_cast<uint8_t**>(blk + 768));
         } else {
             blk = BSTObjectArenaHeapAlloc_Allocate(pool, 776);
         }
         if (blk) {
             *reinterpret_cast<uint8_t**>(blk + 768) = nullptr;
-            **reinterpret_cast<uint8_t***>(pool + 8) = blk;
-            *reinterpret_cast<uint8_t**>(pool + 8) = blk + 768;
+            *reinterpret_cast<uint8_t**>(pool->ppTail) = blk;
+            pool->ppTail = reinterpret_cast<Page**>(blk + 768);
         }
-        *reinterpret_cast<uint8_t**>(pool + 0x10) = blk;
-        *reinterpret_cast<uint8_t**>(pool + 0x20) = blk;
-        if (!*reinterpret_cast<uint8_t**>(pool + 0x28)) {
-            *reinterpret_cast<uint8_t**>(pool + 0x28) = blk;
+        pool->pCurr = reinterpret_cast<Page*>(blk);
+        pool->pCurrAddPos = reinterpret_cast<char*>(blk);
+        if (!pool->pCurrHeadPos) {
+            pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = *reinterpret_cast<void**>(pool + 0x20);
-    ++(*reinterpret_cast<uint32_t*>(pool + 0x30));
-    *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 24;
+    void* res = pool->pCurrAddPos;
+    ++(pool->Size);
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 24);
     return res;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc

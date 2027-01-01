@@ -34,6 +34,10 @@
 #include "types/PathingCell.h"
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
+#include "types/TESObjectCELL.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTSmartPointer_BSPathingCell.h"
 
 // @f4 0x14074da80  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:98
 namespace ns_NavMeshInfoMap_dtor {
@@ -871,12 +875,12 @@ BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> const* NavMeshInfoMap::FindNavMe
 // @f4 0x1407511c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshInfoMap_lambda_dbe78581_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshInfoMap_lambda_dbe78581_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool NavMeshInfoMap_lambda_dbe78581_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -885,12 +889,12 @@ bool NavMeshInfoMap_lambda_dbe78581_operator_call(uint32_t* key, uint64_t* aHand
 // @f4 0x140751240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMeshInfoMap_lambda_03ce4f7b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMeshInfoMap_lambda_03ce4f7b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool NavMeshInfoMap_lambda_03ce4f7b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -3043,20 +3047,24 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo(HashTable *table, cons
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753ba0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:73
-uint64_t PathingCell_GetInteriorCell(uint64_t);
+namespace ns_GetKeyForNavMeshInfo {
+struct BSNavmeshInfo { char pad00[0x50]; layout::BSTSmartPointer_BSPathingCell spCell; };   // the members used here
 
-uint32_t GetKeyForNavMeshInfo(uint64_t apNavMeshInfo)
+TESObjectCELL* PathingCell_GetInteriorCell(uint64_t);
+
+uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
-    const uint64_t pcell = PathingCell_GetInteriorCell(value1);
+    BSPathingCell* value1 = apNavMeshInfo->spCell.pPtr;
+    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(value1));
     if (pcell != 0) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(pcell + 0x14);
+        const uint32_t value3 = pcell->iFormID;
         return value3;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
     return value4;
 }
+}   // namespace ns_GetKeyForNavMeshInfo
 
 // @f4 0x140753bd0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfo {

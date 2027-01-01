@@ -56,6 +56,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_ACTION.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
@@ -4111,7 +4112,7 @@ public:
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void BSSimpleList_Remove(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);
+void BSSimpleList_Remove(uint8_t *, layout::BSPointerHandle_TESObjectREFR*, vfunc_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
@@ -4119,13 +4120,13 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *ahChild)
+void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_TESObjectREFR* ahChild)
 {
     struct { uint8_t *v; } w_this_00;
     uint8_t *v2;
 
     MemoryContextScope ctx0(0x5e);
-    if (*(int *)ahChild != 0) {
+    if (ahChild->iBits != 0) {
         v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('7')));
         if (v2 != (uint8_t *)0x0) {
             BSSimpleList_Remove((uint8_t *)(v2 + 0x18),ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
@@ -8615,7 +8616,7 @@ struct ExtraDataList {
     uint8_t field_00[8];
     uint8_t table[0x18];
     uint8_t lock[0x10];
-    void SetBendableSplineInfo(const float* scale, const float* radius, const float* position, const uint8_t* mode);
+    void SetBendableSplineInfo(const float* scale, const float* radius, const NiPoint3* position, const uint8_t* mode);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8644,7 +8645,7 @@ struct ProbeData {
     ~ProbeData() { data.vtable = &BSExtraData_vftable; }
 };
 
-void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float* apSlack, const float* apHalfExtents, const uint8_t* apDetachedEnd)
+void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float* apSlack, const NiPoint3* apHalfExtents, const uint8_t* apDetachedEnd)
 {
     ExtraBendableSplineParams* pextra = ExtraDataList_GetExtraData(this, EXTRA_BENDABLE_SPLINE_PARAMS);
     if (!pextra) {
@@ -8652,9 +8653,9 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         if (apThickness) temp.data.Data_fThickness = *apThickness;
         if (apSlack) temp.data.Data_fSlack = *apSlack;
         if (apHalfExtents) {
-            temp.data.Data_HalfExtents_x = apHalfExtents[0];
-            temp.data.Data_HalfExtents_y = apHalfExtents[1];
-            temp.data.Data_HalfExtents_z = apHalfExtents[2];
+            temp.data.Data_HalfExtents_x = apHalfExtents->x;
+            temp.data.Data_HalfExtents_y = apHalfExtents->y;
+            temp.data.Data_HalfExtents_z = apHalfExtents->z;
         }
         if (apDetachedEnd) temp.data.Data_bEndDetached = *apDetachedEnd;
         if (!ExtraBendableSplineParams_IsDefault(&temp.data)) {
@@ -8668,9 +8669,9 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         if (apThickness) pextra->Data_fThickness = *apThickness;
         if (apSlack) pextra->Data_fSlack = *apSlack;
         if (apHalfExtents) {
-            pextra->Data_HalfExtents_x = apHalfExtents[0];
-            pextra->Data_HalfExtents_y = apHalfExtents[1];
-            pextra->Data_HalfExtents_z = apHalfExtents[2];
+            pextra->Data_HalfExtents_x = apHalfExtents->x;
+            pextra->Data_HalfExtents_y = apHalfExtents->y;
+            pextra->Data_HalfExtents_z = apHalfExtents->z;
         }
         if (apDetachedEnd) pextra->Data_bEndDetached = *apDetachedEnd;
         if (ExtraBendableSplineParams_IsDefault(pextra)) {

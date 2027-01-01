@@ -18,61 +18,64 @@
 #include "types/CombatStyleLongRangeData.h"
 #include "types/CombatStyleCoverData.h"
 #include "types/CombatStyleFlightData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/TESCombatStyle.h"
 
 // @f4 0x14030e920  shared/tesforms/objects/TESCombatStyle.h:196
 // Returns the float stored at offset 0x20 of the object.
-float TESCombatStyle_QOffensiveMult(const void* self)
+float TESCombatStyle_QOffensiveMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x20);
+    return self->GeneralData.fOffensiveMult;
 }
 
 // @f4 0x14030e930  shared/tesforms/objects/TESCombatStyle.h:197
 // Returns the float stored at offset 0x24 of the object.
-float TESCombatStyle_QDefensiveMult(const void* self)
+float TESCombatStyle_QDefensiveMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x24);
+    return self->GeneralData.fDefensiveMult;
 }
 
 // @f4 0x14030e940  shared/tesforms/objects/TESCombatStyle.h:198
 // Returns the float stored at offset 0x28 of the object.
-float TESCombatStyle_QGroupOffensiveMult(const void* self)
+float TESCombatStyle_QGroupOffensiveMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x28);
+    return self->GeneralData.fGroupOffensiveMult;
 }
 
 // @f4 0x14030e950  shared/tesforms/objects/TESCombatStyle.h:199
 // Returns the float stored at offset 0x44 of the object.
-float TESCombatStyle_QAvoidThreatChance(float* self)
+float TESCombatStyle_QAvoidThreatChance(layout::TESCombatStyle* self)
 {
-    return self[17];
+    return self->GeneralData.fAvoidThreatChance;
 }
 
 // @f4 0x14030e960  shared/tesforms/objects/TESCombatStyle.h:200
 // Returns the float stored at offset 0x48 of the object.
-float TESCombatStyle_QDodgeThreatChance(float* self)
+float TESCombatStyle_QDodgeThreatChance(layout::TESCombatStyle* self)
 {
-    return self[18];
+    return self->GeneralData.fDodgeThreatChance;
 }
 
 // @f4 0x14030e970  shared/tesforms/objects/TESCombatStyle.h:201
 // Returns the float stored at offset 0x4c of the object.
-float TESCombatStyle_QEvadeThreatChance(const void* self)
+float TESCombatStyle_QEvadeThreatChance(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x4c);
+    return self->GeneralData.fEvadeThreatChance;
 }
 
 // @f4 0x14030e980  shared/tesforms/objects/TESCombatStyle.h:202
 // Returns the float stored at offset 0x2c of the object.
-float TESCombatStyle_QMeleeScoreMult(const void* self)
+float TESCombatStyle_QMeleeScoreMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x2c);
+    return self->GeneralData.fMeleeScoreMult;
 }
 
 // @f4 0x14030e990  shared/tesforms/objects/TESCombatStyle.h:203
 // Returns the float stored at offset 0x34 of the object.
-float TESCombatStyle_QRangedScoreMult(const void* self)
+float TESCombatStyle_QRangedScoreMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x34);
+    return self->GeneralData.fRangedScoreMult;
 }
 
 // @f4 0x14030e9a0  shared/tesforms/objects/TESCombatStyle.h:204
@@ -118,9 +121,9 @@ float TESCombatStyle::TESCombatStyle_QShoutScoreMult() const
 
 // @f4 0x14030e9c0  shared/tesforms/objects/TESCombatStyle.h:206
 // Returns the float stored at offset 0x3c of the object.
-float TESCombatStyle_QUnarmedScoreMult(const void* self)
+float TESCombatStyle_QUnarmedScoreMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x3c);
+    return self->GeneralData.fUnarmedScoreMult;
 }
 
 // @f4 0x14030e9d0  shared/tesforms/objects/TESCombatStyle.h:207
@@ -179,9 +182,9 @@ float TESCombatStyle::TESCombatStyle_QAttackIncapacitatedMult() const
 
 // @f4 0x14030e9f0  shared/tesforms/objects/TESCombatStyle.h:224
 // Returns the float stored at offset 0x74 of the object.
-float TESCombatStyle_QAttackWhenIncapacitatedMult(const void* self)
+float TESCombatStyle_QAttackWhenIncapacitatedMult(const layout::TESCombatStyle* self)
 {
-    return *(const float*)((const uint8_t*)self + 0x74);
+    return self->MeleeData.fAttackWhenIncapacitatedMult;
 }
 
 // @f4 0x14030ea00  shared/tesforms/objects/TESCombatStyle.h:225
@@ -683,10 +686,10 @@ float TESCombatStyle::QPerchAttackTimeMult() { return FlightData_fPerchAttackTim
 }   // namespace ns_TESCombatStyle_QPerchAttackTimeMult
 
 // @f4 0x14030ebb0  shared/tesforms/objects/TESCombatStyle.h:301
-float TESCombatStyle_QFlyingAttackChance(const void* record)
+float TESCombatStyle_QFlyingAttackChance(const layout::TESCombatStyle* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0xdc);
+    const layout::TESCombatStyle* data = record;
+    return data->FlightData.fFlyingAttackChance;
 }
 
 // @f4 0x14030ebc0  bsmain/BSModelDB.h:365
@@ -714,16 +717,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESCombatStyle_lambda_3763db3e_operator_call(void **item);
+    bool TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1793,8 +1796,8 @@ TESCombatStyle* TESCombatStyle::QCoverData() { return (TESCombatStyle*)(this + 0
 
 // @f4 0x14030fdd0  shared/tesforms/objects/TESCombatStyle.h:322
 // src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtE0HasMaskBits(const uint32_t* fields, uint32_t mask) {
-    return (fields[56] & mask) != 0;
+bool DwordAtE0HasMaskBits(const layout::TESCombatStyle* fields, uint32_t mask) {
+    return (fields->uiFlags & mask) != 0;
 }
 
 // @f4 0x14030fde0  shared/tesforms/objects/TESCombatStyle.h:323

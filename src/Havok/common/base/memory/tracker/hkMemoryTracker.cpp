@@ -34,17 +34,19 @@ ResultFlag* hkMemoryTracker_isBasicType(void* a1, ResultFlag* flag, void* name)
 
 // @f4 0x141ac3450  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:79
 namespace ns_hkMemoryTracker_findClassDefinition_hkSubString {
-extern uint64_t hkMemoryTracker_findTypeDefinition(void);
+struct TypeDefinition { char pad00[0x13]; unsigned char m_type; };   // the members used here
+
+extern TypeDefinition* hkMemoryTracker_findTypeDefinition(void);
 
 int64_t hkMemoryTracker_findClassDefinition_hkSubString(void)
 {
-  int64_t findTypeDefinition;
+  TypeDefinition* findTypeDefinition;
 
   findTypeDefinition = hkMemoryTracker_findTypeDefinition();
-  if ((findTypeDefinition == 0) || (*(char *)(findTypeDefinition + 0x13) != '\x01')) {
+  if ((findTypeDefinition == 0) || (static_cast<char>(findTypeDefinition->m_type) != '\x01')) {
     findTypeDefinition = 0;
   }
-  return findTypeDefinition;
+  return reinterpret_cast<int64_t>(findTypeDefinition);
 }
 }   // namespace ns_hkMemoryTracker_findClassDefinition_hkSubString
 

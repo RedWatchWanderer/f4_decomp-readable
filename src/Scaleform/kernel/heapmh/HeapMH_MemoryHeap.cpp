@@ -3,14 +3,18 @@
 #include <stdint.h>
 #include <windows.h>
 #include "shared/CriticalSection.h"
+#include "layout/Lock.h"
+#include "layout/MemoryHeapMH.h"
 
 // @f4 0x1420390e0  Scaleform/kernel/SF_Atomic.h:1082
 namespace ns_Scaleform_Lock_Locker_ctor {
+struct Locker { layout::Lock* pLock; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 
-uint64_t * Scaleform_Lock_Locker_ctor(uint64_t *self,uint64_t plock)
+Locker* Scaleform_Lock_Locker_ctor(Locker* self,uint64_t plock)
 {
-  *self = plock;
+  self->pLock = reinterpret_cast<layout::Lock*>(plock);
   EnterCriticalSection((void *)(plock));
   return self;
 }
@@ -919,10 +923,10 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap
 void Scaleform_HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with its fourth and fifth arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap(const char* object, void* parentInfo, void* thisPtr, void* size, void* align, void* info, bool globalLocked)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap(const layout::MemoryHeapMH* object, void* parentInfo, void* thisPtr, void* size, void* align, void* info, bool globalLocked)
 {
     char pageInfo[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), size, align, pageInfo, globalLocked);
+    Scaleform_HeapMH_AllocEngineMH_Alloc(object->pEngine, size, align, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap
 
@@ -953,10 +957,10 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap {
 void Scaleform_HeapMH_AllocEngineMH_Alloc(void* target, void* first, void* second, void* scratch, bool flag);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc on the object's target (+0xC8) with the two arguments, a scratch buffer and the flag.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const char* object, void* size, void* align, void* info, bool globalLocked)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const layout::MemoryHeapMH* object, void* size, void* align, void* info, bool globalLocked)
 {
     char pageInfo[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc(*reinterpret_cast<void* const*>(object + 0xC8), size, align, pageInfo, globalLocked);
+    Scaleform_HeapMH_AllocEngineMH_Alloc(object->pEngine, size, align, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap
 

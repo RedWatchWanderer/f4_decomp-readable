@@ -93,6 +93,15 @@
 #include "enums/BSVisit.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/Attachment_Mod.h"
+#include "layout/BGSMod_ObjectIndexData.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BGSTypedKeywordValueArray.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "layout/BuildABot_ModTreeNode.h"
+#include "layout/EquippedItem.h"
 
 // @f4 0x1409e6d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -156,9 +165,9 @@ namespace ns_BuildABot_SetBuildRobot {
 extern uint32_t BuildABot_hBuildRobot;  // the stored value
 
 // src: reasoned name. Stores the value in BuildABot_hBuildRobot.
-void BuildABot_SetBuildRobot(const uint32_t* ahBuildRobot)
+void BuildABot_SetBuildRobot(const layout::BSPointerHandle_TESObjectREFR* ahBuildRobot)
 {
-    BuildABot_hBuildRobot = *ahBuildRobot;
+    BuildABot_hBuildRobot = ahBuildRobot->iBits;
 }
 }   // namespace ns_BuildABot_SetBuildRobot
 
@@ -198,9 +207,9 @@ extern bool BuildABot_QueuedPreviewMod;      // set while the tracked id is not 
 extern uint32_t BuildABot_hBuildRobot;  // the tracked id
 
 // src: reasoned name. Clears the flag when the given id is the tracked one; otherwise leaves it as it is.
-void BuildABot_HandleActorCastPermanentMagicEvent(const uint32_t* ahEventSource)
+void BuildABot_HandleActorCastPermanentMagicEvent(const layout::BSPointerHandle_TESObjectREFR* ahEventSource)
 {
-    BuildABot_QueuedPreviewMod = *ahEventSource == BuildABot_hBuildRobot ? false : BuildABot_QueuedPreviewMod;
+    BuildABot_QueuedPreviewMod = ahEventSource->iBits == BuildABot_hBuildRobot ? false : BuildABot_QueuedPreviewMod;
 }
 }   // namespace ns_BuildABot_HandleActorCastPermanentMagicEvent
 
@@ -4486,13 +4495,15 @@ void BuildABot_RevertMod()
 
 // @f4 0x1409ed820  game/interface/BuildABot.cpp:2348
 namespace ns_BuildABot_lambda_0180d530_operator_call {
-uint64_t BGSKeywordForm_GetFormAsKeywordForm(uint64_t);
-uint64_t BGSKeywordForm_GetInstanceKeywordData(uint64_t, uint64_t);
+struct lambda_0180d530 { bool* hasEquippedWeapWithHint; };   // the members used here
+
+uint64_t BGSKeywordForm_GetFormAsKeywordForm(TESForm*);
+uint64_t BGSKeywordForm_GetInstanceKeywordData(uint64_t, TBO_InstanceData*);
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(uint64_t, uint64_t);
 
 extern unsigned char BuildABot_EquipWeapFirstKeywords_at_8[];
 
-uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquippedItem)
+uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::EquippedItem* arEquippedItem)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -4501,7 +4512,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquip
     LocalHelperState1 localState1;
     uint64_t pkeywordBase;
     uint64_t localState3;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x10);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
     if (value1 == 0) {
         return BSContainer::Continue;
     }
@@ -4509,12 +4520,12 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquip
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
+    TESForm* value3 = arEquippedItem->Item.pObject;
     const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(value3);
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x8);
+    TBO_InstanceData* value5 = arEquippedItem->Item.spInstanceData.pPtr;
     const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, value5);
     if (callResult2 == 0) {
         return BSContainer::Continue;
@@ -4523,7 +4534,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquip
     if ((callResult2 + 8) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value8 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
     localState1.value1 = value8;
     localState1.value2 = reinterpret_cast<uintptr_t>(&pkeywordBase);
     localState3 = reinterpret_cast<uintptr_t>(&localState1);
@@ -5241,18 +5252,22 @@ int32_t EntryVisitor::BuildABot_lambda_878728b6_operator_call(const Entry* arDat
 }   // namespace ns_BuildABot_lambda_878728b6_operator_call
 
 // @f4 0x1409ee4b0  shared/extradata/BGSObjectInstanceExtra.h:164
-__int64 BGSObjectInstanceExtra_GetModFromID(int);
+namespace ns_BuildABot_lambda_ad5a55a4_operator_call {
+struct lambda_c19da631 { bool* abIgnoreCollections; const void* arFunctor; };   // the members used here
+struct lambda_ad5a55a4 { const lambda_c19da631* arFunctor; };   // the members used here
 
-int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
+layout::Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(int);
+
+int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMod_ObjectIndexData* arData)
 {
     int ret_p2;
-    __int64 v1004;
+    lambda_ad5a55a4* v1004;
     unsigned int v1005;
-    __int64 v1006;
+    layout::BGSMod_ObjectIndexData* v1006;
     unsigned int v1007;
-    __int64 modFromID;
+    layout::Attachment_Mod* modFromID;
     __int64 v1022;
-    __int64 v1021;
+    const lambda_c19da631* v1021;
 
     unsigned int v1023;
 
@@ -5266,19 +5281,19 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
     {
       unsigned int v1024;
     unsigned char t5;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(arData))));
-    v1006 = (__int64)((__int64)(arData));
+    v1004 = self;
+    v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
+    v1006 = arData;
     v1007 = (unsigned int)((int)1);
-    modFromID = (__int64)BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    modFromID = BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
 
         if (modFromID != (__int64)0) {
           __int64 v1028;
-            v1021 = (__int64)(*(__int64*)((char*)(v1004)));
-            if ((unsigned char)*(unsigned char*)((char*)(v1006) + 6) == (unsigned char)0) {
-                v1022 = (__int64)(*(__int64*)((char*)(v1021)));
+            v1021 = v1004->arFunctor;
+            if ((unsigned char)v1006->bDisabled == (unsigned char)0) {
+                v1022 = (__int64)(v1021->abIgnoreCollections);
                 if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(*(int*)((char*)(modFromID) + 16));
+                    v1023 = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
                     v1024 = (unsigned int)(v1023 >> (unsigned char)7);
                     t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
@@ -5289,13 +5304,13 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
                 }
                 }
               {
-                auto t1 = *(__int64*)((char*)(v1021) + 8);
+                auto t1 = reinterpret_cast<__int64>(v1021->arFunctor);
                 v1025 = (__int64)(t1);
               }
-                if (modFromID == (__int64)*(__int64*)((char*)(v1025))) {
+                if (reinterpret_cast<__int64>(modFromID) == (__int64)*(__int64*)((char*)(v1025))) {
                     v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1026)));
-                    if ((unsigned char)*(unsigned char*)((char*)(v1006) + 4) == (unsigned char)(v1027)) {
+                    if ((unsigned char)v1006->ucIndex == (unsigned char)(v1027)) {
                         v1028 = (__int64)(((*(__int64*)((char*)(v1025) + 16))));
                         *(unsigned char*)((char*)(v1028)) = (unsigned char)((unsigned char)(v1007));
                     }
@@ -5311,6 +5326,7 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
     exit_p2:
     return ret_p2;
 }
+}   // namespace ns_BuildABot_lambda_ad5a55a4_operator_call
 
 // @f4 0x1409ee570  bscore/BSTArray.inl:629
 // Append one uninitialised pair-sized element to an engine array and clear it.
@@ -8550,6 +8566,8 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_2c232a36(Cls* 
 
 // @f4 0x1409f0830  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_375966a2 {
+struct lambda_375966a2 { layout::BuildABot_ModTreeNode* __this; };   // the members used here
+
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(int type, uint16_t id);
 extern "C" void BuildABot_ModTreeNode_AddChild(void* a, void* b, uint8_t c, bool d);
 
@@ -8558,13 +8576,13 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_375966a2(Cls* self, void* aFunc)
+extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_375966a2(Cls* self, lambda_375966a2* aFunc)
 {
     for (uint32_t i = 0; i < self->count; ++i) {
         void* p = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->data[i]);
         if (p != nullptr) {
-            void* owner = *static_cast<void**>(aFunc);
-            BuildABot_ModTreeNode_AddChild(owner, p, *(static_cast<uint8_t*>(owner) + 0x4c), true);
+            layout::BuildABot_ModTreeNode* owner = aFunc->__this;
+            BuildABot_ModTreeNode_AddChild(owner, p, owner->ucIndex, true);
         }
     }
 }
@@ -8579,14 +8597,14 @@ uint64_t BGSKeyword_GetTypedKeywordByIndex(int, int);
 int64_t * BuildABot_ModTreeNode_AddChild(int64_t a1,int64_t a2,char a3, char a4);
 uint64_t BuildABot_FindModTreeNode_BGSKeyword(uint64_t a1,int64_t a2,char a3);
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,uint64_t *aFunc)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(layout::BGSTypedKeywordValueArray* self,uint64_t *aFunc)
 {
     uint32_t i = 0;
     uint64_t *rdi = aFunc;
-    int64_t *r15 = self;
-    if (*(uint32_t*)(r15 + 1) <= i) return;
+    layout::BGSTypedKeywordValueArray* r15 = self;
+    if (r15->uiSize <= i) return;
     do {
-        auto t1 = *(uint16_t*)(*r15 + (uint64_t)i * 2);
+        auto t1 = *(uint16_t*)(reinterpret_cast<int64_t>(r15->pArray) + (uint64_t)i * 2);
         uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, t1);
         uint64_t rax = (uint64_t)((BGSKeyword *)typedKeywordByIndex)->GetFormEditorID();
         int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)(strrchr((char*)rax, 0x5f)), (char*)(*rdi));
@@ -8602,7 +8620,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,ui
             }
         }
         i++;
-    } while (i < *(uint32_t*)(r15 + 1));
+    } while (i < r15->uiSize);
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510
 
@@ -10558,6 +10576,17 @@ ChunkQueue::~ChunkQueue() {
 
 // @f4 0x1409f2c20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_uchar {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10573,10 +10602,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_uint_uchar(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_uint_uchar(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -10585,14 +10614,16 @@ void BSTScatterTableBase_dtor_uint_uchar(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_uchar
 
@@ -10945,15 +10976,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int BuildABot_ChangeRegistrationForTransformDelta_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BuildABot(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BuildABot(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = BuildABot_ChangeRegistrationForTransformDelta_operator_call(owner->handler, *aspGraph, typed);
+            result = BuildABot_ChangeRegistrationForTransformDelta_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -11031,6 +11062,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVSt
 
 // @f4 0x1409f37a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot {
+struct BSTScatterTableEntry_BGSKeyword { char pad00[0x8]; BSTScatterTableEntry_BGSKeyword* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11045,10 +11078,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot(BSTScatterTableEntry_BGSKeyword* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

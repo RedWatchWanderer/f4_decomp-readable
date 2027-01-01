@@ -37,6 +37,11 @@
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "layout/AS3_StringManager.h"
+#include "layout/ASString.h"
+#include "layout/ASStringNode.h"
+#include "layout/fl_display_DisplayObject.h"
+#include "layout/fl_geom_Vector3D.h"
 
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
@@ -6034,15 +6039,15 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_PerspectiveProjection
 
 // @f4 0x1423c3e80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:43
-uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint32_t, uint32_t);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(layout::ASStringManager*, uint64_t, uint32_t, uint32_t);
 
 
-uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, layout::AS3_StringManager* arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x208);
-    const uint64_t callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
-    *reinterpret_cast<uint32_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x18) + 1);
+    layout::ASStringManager* value1 = arg2->pStringManager;
+    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uint64_t>(callResult1);
+    callResult1->RefCount = (callResult1->RefCount + 1);
     return arg1;
 }
 
@@ -7004,6 +7009,8 @@ UnboxArgs::UnboxArgs(VM& machine, Value& returnValue, uint32_t argc, const Value
 
 // @f4 0x1423c55c0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject {
+struct DefArgs1_DisplayObject { layout::fl_display_DisplayObject* _0; };   // the members used here
+
 // Result of a lookup: a flags word (low 5 bits: kind; bit 9: owned flag), then two pointers.
 struct LookupResult {
     int flags;
@@ -7026,12 +7033,12 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(LookupResult* result);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LookupResult* result);
 
 LookupRecord* Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject(LookupRecord* self, void* vm, void* reference, int argc, void* argv,
-                            void** da)
+                            DefArgs1_DisplayObject* da)
 {
     self->owner = vm;
     self->reference = reference;
     self->cleared = NULL;
-    self->value = *da;
+    self->value = da->_0;
     if (argc != 0) {
         LookupResult result;
         result.flags = 0;
@@ -7246,6 +7253,8 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle(ScriptResult* res
 
 // @f4 0x1423c5900  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D {
+struct DefArgs1_Vector3D { layout::fl_geom_Vector3D* _0; };   // the members used here
+
 struct ScriptValue {
     uint32_t flags;
     void* data;
@@ -7264,12 +7273,12 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D(ScriptResult* result, void* vm, void* name, int argc, void* argv, void** da)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D(ScriptResult* result, void* vm, void* name, int argc, void* argv, DefArgs1_Vector3D* da)
 {
     result->owner = vm;
     result->name = name;
     result->resolved = 0;
-    result->handle = *da;
+    result->handle = da->_0;
     if (argc != 0) {
         ScriptValue value;
         value.flags = 0;
@@ -7412,6 +7421,8 @@ Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(Binding* binding, VM*
 
 // @f4 0x1423c6180  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double {
+struct VM { char pad00[0xa8]; bool HandleException; };   // the members used here
+
 struct LocalSlot;
 
 struct Value {
@@ -7432,18 +7443,18 @@ struct Result {
 };
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(LocalSlot*,uint32_t*,uint64_t*);
 
-Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double(Result* result, uint64_t vm, uint64_t b, uint32_t count,
+Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double(Result* result, VM* vm, uint64_t b, uint32_t count,
                                 Value* argv, uint64_t* da)
 {
     uint32_t scratch;
     result->value08 = b;
-    result->value00 = vm;
+    result->value00 = reinterpret_cast<uint64_t>(vm);
     result->value10 = 0;
     result->value18 = da[0];
     if (count != 0)
         Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&argv[0]), &scratch, &result->value18);
     result->value20 = da[1];
-    if (*(uint8_t*)(vm + 0xa8) == 0 && count > 1)
+    if (vm->HandleException == 0 && count > 1)
         Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&argv[1]), &scratch, &result->value20);
     return result;
 }
@@ -10648,12 +10659,12 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, uint64_t r)
+uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::ASString* r)
 {
     uint64_t outputValue1;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(r);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(value101 + 0x20);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value101);
+    layout::ASStringNode* value101 = r->pNode;
+    const uint32_t value191 = value101->Size;
+    const uint64_t value231 = reinterpret_cast<uint64_t>(value101->pData);
     const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
@@ -13390,19 +13401,23 @@ template void Matrix4x4<double>::MultiplyMatrix_NonOpt(const Matrix4x4<double>& 
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt
 
 // @f4 0x1423cb480  Scaleform/render/render_point3.h:68
+namespace ns_Scaleform_Render_Point3_double_Normalize {
+struct Point3_double { double x; double y; double z; };   // the members used here
+
 double sqrt_2(double, double, double);
 
-double Scaleform_Render_Point3_double_Normalize(uint64_t self)
+double Scaleform_Render_Point3_double_Normalize(Point3_double* self)
 {
-    const double value111 = *reinterpret_cast<const double*>(self);
-    const double value201 = *reinterpret_cast<const double*>(self + 0x8);
-    const double value371 = *reinterpret_cast<const double*>(self + 0x10);
+    const double value111 = self->x;
+    const double value201 = self->y;
+    const double value371 = self->z;
     const double callResult711 = sqrt_2((((value111 * value111) + (value201 * value201)) + (value371 * value371)), (value201 * value201), (value371 * value371));
-    *reinterpret_cast<double*>(self) = (value111 / callResult711);
-    *reinterpret_cast<double*>(self + 0x8) = (value201 / callResult711);
-    *reinterpret_cast<double*>(self + 0x10) = (value371 / callResult711);
+    self->x = (value111 / callResult711);
+    self->y = (value201 / callResult711);
+    self->z = (value371 / callResult711);
     return callResult711;
 }
+}   // namespace ns_Scaleform_Render_Point3_double_Normalize
 
 // @f4 0x1423cb500  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_Pick {
@@ -16489,21 +16504,21 @@ void Point::normalize(double result, double thickness)
 // @f4 0x1423d1610  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:297
 double sqrt_2(double, double, double);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(uint64_t self, uint64_t result)
+void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(layout::fl_geom_Vector3D* self, uint64_t result)
 {
-    const double value1 = *reinterpret_cast<const double*>(self + 0x48);
-    const double value2 = *reinterpret_cast<const double*>(self + 0x40);
-    const double value3 = *reinterpret_cast<const double*>(self + 0x50);
+    const double value1 = self->y;
+    const double value2 = self->x;
+    const double value3 = self->z;
     const double callResult1 = sqrt_2((((value2 * value2) + (value1 * value1)) + (value3 * value3)), (value1 * value1), (value3 * value3));
     *reinterpret_cast<double*>(result) = callResult1;
-    const double value6 = *reinterpret_cast<const double*>(self + 0x40);
-    const double value7 = *reinterpret_cast<const double*>(self + 0x48);
-    *reinterpret_cast<double*>(self + 0x40) = (value6 / callResult1);
+    const double value6 = self->x;
+    const double value7 = self->y;
+    self->x = (value6 / callResult1);
     const double value9 = *reinterpret_cast<const double*>(result);
-    const double value10 = *reinterpret_cast<const double*>(self + 0x50);
-    *reinterpret_cast<double*>(self + 0x48) = (value7 / value9);
+    const double value10 = self->z;
+    self->y = (value7 / value9);
     const double value12 = *reinterpret_cast<const double*>(result);
-    *reinterpret_cast<double*>(self + 0x50) = (value10 / value12);
+    self->z = (value10 / value12);
     return;
 }
 

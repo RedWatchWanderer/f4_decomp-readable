@@ -33,6 +33,8 @@
 #include "shared/StringData.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "shared/SubgraphIdentifier.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1416e8770  bsanimation/AnimationFileLookupSingleton.cpp:197
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -713,9 +715,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationFileLookupSingleton_lambda_bbdb6974_operator_call(HandleOwner* owner, void** aHandle)
+bool AnimationFileLookupSingleton_lambda_bbdb6974_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -829,16 +831,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const SubgraphIdentifier* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* apTable, uint32_t auiHashValue, const SubgraphIdentifier* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == aKey->ulIdentifier) {
                     found = nd;
                     break;
                 }
@@ -868,16 +870,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
@@ -1316,12 +1318,12 @@ bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpP
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table);
 
 // Hashes the key and inserts it into the scatter table, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table, const uint64_t* aKey, const uint64_t* aValue, const uint64_t* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table, const SubgraphIdentifier* aKey, const uint64_t* aValue, const uint64_t* arPreviousValue)
 {
     BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Hash result;
-    BSCRC32_GenerateCRC_uint64(&result, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&result, aKey->ulIdentifier, 0);
     uint32_t hash = result.value;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(table, table->entries, hash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(table);
     }
 }
@@ -1863,16 +1865,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_BSTArray(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_BSTArray(HashMap* map, const SubgraphIdentifier* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->ulIdentifier) {
                     found = entry;
                     break;
                 }
@@ -1903,16 +1905,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

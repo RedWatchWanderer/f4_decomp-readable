@@ -15,6 +15,7 @@
 #include "shared/BSIAudioEffectParameters.h"
 #include "BSTSingletonImplicit.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
 
 // @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
@@ -516,12 +517,12 @@ bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEn
 // @f4 0x1402ca400  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -531,15 +532,15 @@ void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn 
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0xd8) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x1402ca490  bssystem/BSMemStorage.h:73

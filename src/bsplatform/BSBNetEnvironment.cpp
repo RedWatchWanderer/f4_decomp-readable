@@ -7,26 +7,35 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
+#include "layout/BSPlatform_BSBNetEnvironment.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x1425b1cf0  bsplatform/BSBNetEnvironment.cpp:227
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4CAnd50And58And60And68(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 64) = 0;
-    fields[68] = 0;
-    *reinterpret_cast<uint32_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 76) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 96) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 104) = 0;
+layout::BSPlatform_BSBNetEnvironment* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4CAnd50And58And60And68(layout::BSPlatform_BSBNetEnvironment* fields) {
+    fields->eEnvironment = 0;
+    fields->sBeamKey.pString = 0;
+    fields->sBeamKey.sLen = 0;
+    fields->sBeamKey.sMaxLen = 0;
+    fields->sOAuthId.pString = 0;
+    fields->sOAuthId.sLen = 0;
+    fields->sOAuthId.sMaxLen = 0;
+    fields->iEntitlementsProductId = 0;
+    fields->iMotdProductId = 0;
+    fields->sLoggingKey.pString = 0;
+    fields->sLoggingKey.sLen = 0;
+    fields->sLoggingKey.sMaxLen = 0;
+    fields->iLoggingProductId = 0;
+    fields->bEnableLogging = false;
+    fields->iMinHttpResonseStatusToLog = 0;
+    fields->bEnableEventLogging = false;
+    fields->bIsLiveEventLogging = false;
+    fields->sAccountsURL.pString = 0;
+    fields->sAccountsURL.sLen = 0;
+    fields->sAccountsURL.sMaxLen = 0;
+    fields->sModsURL.pString = 0;
+    fields->sModsURL.sLen = 0;
+    fields->sModsURL.sMaxLen = 0;
     return fields;
 }
 

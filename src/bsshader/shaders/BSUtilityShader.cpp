@@ -15,6 +15,7 @@
 #include "NiPoint2.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSRenderPass.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
@@ -983,10 +984,10 @@ namespace ns_BSUtilityShader_lambda_5147d0be_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, void** aHandle)
+bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSUtilityShader_lambda_5147d0be_operator_call

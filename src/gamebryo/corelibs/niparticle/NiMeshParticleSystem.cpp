@@ -7,6 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c61230  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:207
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
@@ -321,15 +322,15 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
 // @f4 0x141c616a0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:114
 uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t UpdateData, uint64_t uFlags)
+uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData* UpdateData, uint64_t uFlags)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(UpdateData + 0x10);
+    const uint32_t value1 = UpdateData->Flags;
     if (!((static_cast<uint8_t>((value1 >> 1)) & 1) == 0)) {
-        *reinterpret_cast<uint32_t*>(UpdateData + 0x10) = (value1 | (1u << 16));
+        UpdateData->Flags = (value1 | (1u << 16));
         return (value1 >> 1);
     }
-    NiParticleSystem_UpdateSelectedDownwardPass(self, UpdateData, uFlags, value1);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(UpdateData);
+    NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, value1);
+    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
     *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
     return value3;
 }

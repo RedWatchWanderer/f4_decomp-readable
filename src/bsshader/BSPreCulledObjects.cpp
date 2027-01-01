@@ -1681,16 +1681,18 @@ void* BSPreCulledObjects_lambda_40a65060_helper_func_cdecl(void* apObj, const Pa
 
 // @f4 0x14280ac10  bsshader/BSPreCulledObjects.cpp:123
 namespace ns_BSPreCulledObjects_lambda_21e58582_operator_call {
+struct BSTTuple { char pad00[0x8]; void* Second; };   // the members used here
+
 extern "C" {
     typedef void (__fastcall *FUN_VTABLE_ENTRY)(void* self, uint8_t param);
 }
 
-int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* self, void* parameter0, void** aCallback)
+int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* self, void* parameter0, BSTTuple* aCallback)
 {
-    void** vtable_ptr = aCallback;
-    FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*vtable_ptr);
+    BSTTuple* vtable_ptr = aCallback;
+    FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*reinterpret_cast<void**>(vtable_ptr));
 
-    void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);
+    void* param_r8_8 = aCallback->Second;
     func(param_r8_8, 1);
 
     return BSContainer::Continue;
@@ -2304,6 +2306,16 @@ void BSTScatterTableBase_ForEachImpl_lambda_f17fd087(const ScatterTable* table,
 
 // @f4 0x14280b550  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BSTTuple {
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    void* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2318,10 +2330,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_uint_BSTTuple(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_KillTable_uint_BSTTuple(BSTScatterTableBase* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t uisize = self->uiSize;
         while (uisize != 0) {
             --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
@@ -2331,16 +2343,16 @@ void BSTScatterTableBase_KillTable_uint_BSTTuple(uint8_t* self, void (*aFunctor)
             table += 32;
         }
         if (abFreeMemory) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
+            HeapFree(self->pTable);
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
+        self->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
+    uint32_t cap = self->uiSize;
+    self->uiFree = cap;
+    self->uiLastFree = cap;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTTuple
 
@@ -2835,6 +2847,16 @@ void BlockQueue::BSTObjectArena_dtor_BSPreCulledObjects()
 
 // @f4 0x14280c3e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSTTuple_bool {
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    void* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BSTTuple_bool(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2843,11 +2865,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BSTTuple_bool(uint8_t* self)
+void BSTScatterTableBase_dtor_BSTTuple_bool(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -2856,23 +2878,35 @@ void BSTScatterTableBase_dtor_BSTTuple_bool(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSTTuple_bool
 
 // @f4 0x14280c4a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTTuple {
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    void* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTTuple(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2881,11 +2915,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_NiAVObject_BSTTuple(uint8_t* self)
+void BSTScatterTableBase_dtor_NiAVObject_BSTTuple(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -2894,17 +2928,19 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTTuple(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTTuple
@@ -3538,6 +3574,8 @@ unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool(unsigned
 
 // @f4 0x14280cfe0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry20
 {
 	void* pA;
@@ -3546,17 +3584,19 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BSTTuple_bool(char* apThis, Entry20* apTable)
+void BSTScatterTableKernel_InitializeTable_BSTTuple_bool(BSTScatterTableKernel* apThis, Entry20* apTable)
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool
 
 // @f4 0x14280d000  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_bool {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry20
 {
 	void* pA;
@@ -3565,11 +3605,11 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_NiAVObject_bool(char* apThis, Entry20* apTable)
+void BSTScatterTableKernel_InitializeTable_NiAVObject_bool(BSTScatterTableKernel* apThis, Entry20* apTable)
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_bool

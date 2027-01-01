@@ -4,6 +4,7 @@
 #include <vector>
 #include <ostream>
 #include "shared/Pointer.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1414a5ba0  bsanimation/BSSubGraphDataTypes.cpp:15
 Pointer* SubgraphHandle_ctor_BSSubGraphDataTypes(Pointer* ptr)
@@ -23,8 +24,8 @@ Pointer* SubgraphIdentifier_ctor_BSSubGraphDataTypes(Pointer* ptr)
 }
 
 // @f4 0x1414a5bf0  bsanimation/BSSubGraphDataTypes.cpp:29
-unsigned __int64* SubgraphIdentifier_ctor_uint64(unsigned __int64* destination, unsigned __int64 aulIdentifier)
+SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* destination, unsigned __int64 aulIdentifier)
 {
-    *destination = aulIdentifier;
+    destination->ulIdentifier = aulIdentifier;
     return destination;
 }

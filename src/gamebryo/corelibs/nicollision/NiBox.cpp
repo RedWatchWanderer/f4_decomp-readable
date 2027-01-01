@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141bfb430  gamebryo/corelibs/nicollision/NiBox.cpp:23
 namespace ns_NiBox_GetPoint {
@@ -70,7 +72,7 @@ struct Sub {
     uint64_t unk08;
 };
 
-extern "C" void NiBox_LoadBinary(Target* self, void* stream)
+extern "C" void NiBox_LoadBinary(Target* self, NiStream* stream)
 {
     NiPoint3_LoadBinary(self, stream);
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xc;
@@ -78,7 +80,7 @@ extern "C" void NiBox_LoadBinary(Target* self, void* stream)
         NiPoint3_LoadBinary(p, stream);
         p += 0xc;
     }
-    Sub* sub = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(stream) + 0x398);
+    Sub* sub = reinterpret_cast<Sub*>(stream->m_pkIstr);
     uint64_t result = reinterpret_cast<uint64_t (*)(Sub*, void*, uint32_t)>(sub->vtable[5])(sub, reinterpret_cast<uint8_t*>(self) + 0x30, 0xc);
     sub->unk08 += result;
 }

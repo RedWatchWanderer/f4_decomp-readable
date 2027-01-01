@@ -31,6 +31,8 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/CustomActorPackageData.h"
 #include "enums/BSContainer.h"
+#include "types/TESPackage.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1400275f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -404,7 +406,7 @@ void FUN_0(BSTArrayHeapAllocator* allocators)
 }
 
 // @f4 0x140027cf0  shared/ai/BGSProcedureStayAway.cpp:389
-extern "C" void* AIProcess_GetPackageThatIsRunning_2(void*);
+extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* p300; };
 void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
@@ -412,8 +414,8 @@ void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
     S* ractor = *pp;
     void* pproc = ractor->p300;
     if (!pproc) return;
-    void* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
-    if (*(uint32_t*)((char*)ppack + 0xc0) != 50) return;
+    TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
+    if (ppack->ePROCEDURE_TYPE != 50) return;
     Actor_EndInterruptPackage(ractor, 0);
 }
 
@@ -855,7 +857,7 @@ void BGSProcedureStayAwayExecState_InitLoadGame()
 }
 
 // @f4 0x140028260  shared/ai/BGSProcedureStayAway.cpp:292
-void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* value)
+void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPointerHandle_TESObjectREFR* value)
 {
     BSTArrayHeapAllocator* allocator =
         reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<unsigned char*>(self) + 0x20);
@@ -864,7 +866,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* val
     const uint32_t invalidIndex = static_cast<uint32_t>(-1);
     uint32_t index = invalidIndex;
     for (uint32_t i = 0; i < array->size && index == invalidIndex; ++i) {
-        if (static_cast<const uint32_t*>(allocator->data)[i] == *value)
+        if (static_cast<const uint32_t*>(allocator->data)[i] == value->iBits)
             index = i;
     }
 
@@ -874,7 +876,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* val
         if (index != invalidIndex) {
             uint32_t* item = static_cast<uint32_t*>(allocator->data) + index;
             if (item)
-                *item = *value;
+                *item = value->iBits;
         }
     }
 }
@@ -1289,7 +1291,7 @@ struct IntArray {
     int count;
 };
 
-bool IsInArray_BGSProcedureStayAway(IntArray* arArray, int* arValue)
+bool IsInArray_BGSProcedureStayAway(IntArray* arArray, layout::BSPointerHandle_TESObjectREFR* arValue)
 {
     unsigned int count = (unsigned int)arArray->count;
     int found = -1;
@@ -1297,7 +1299,7 @@ bool IsInArray_BGSProcedureStayAway(IntArray* arArray, int* arValue)
     if (count != 0) {
         do {
             if (found != -1) break;
-            if (arArray->data[i] == *arValue) found = (int)i;
+            if (arArray->data[i] == static_cast<int>(arValue->iBits)) found = (int)i;
             i++;
         } while (i < count);
     }
@@ -1856,9 +1858,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const layout::BSPointerHandle_TESObjectREFR* value)
 {
-    return array->PushBack(*value);
+    return array->PushBack(value->iBits);
 }
 
 // @f4 0x140029720  bscore/BSTArray.inl:584

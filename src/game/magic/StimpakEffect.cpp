@@ -19,16 +19,21 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c846c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StimpakEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool StimpakEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_3917b636_operator_call
@@ -83,10 +88,10 @@ namespace ns_StimpakEffect_lambda_7a3db821_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_7a3db821_operator_call(unsigned int* apValue, void** aHandle)
+bool StimpakEffect_lambda_7a3db821_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_7a3db821_operator_call
@@ -96,10 +101,10 @@ namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StimpakEffect_lambda_bdd7ab89_operator_call(unsigned int* apValue, void** aHandle)
+bool StimpakEffect_lambda_bdd7ab89_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call
@@ -175,19 +180,22 @@ bool StimpakEffect_lambda_4b888849_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140c84a10  shared/ai/ActorValue.h:345
 namespace ns_StimpakEffect_lambda_f958ac1b_operator_call {
+class lambda_f5375c30;
+struct lambda_f958ac1b { int* aeType; const lambda_f5375c30* arFunctor; };   // the members used here
+
 uint64_t ValueModifierEffect_ModifyActorValue(uint64_t, uint64_t, float, uint64_t);
 
-uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apForm)
+uint32_t StimpakEffect_lambda_f958ac1b_operator_call(lambda_f958ac1b* self, uint64_t apForm)
 {
     if (!(apForm == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeType);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
         if (!(value2 == 10)) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x170);
             if (!(value3 != value2)) {
                 const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
                 if (!((static_cast<uint8_t>((value4 >> 1)) & 1) != 0)) {
-                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                    const uint64_t value5 = reinterpret_cast<uint64_t>(self->arFunctor);
                     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x8);
                     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
                     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
@@ -202,7 +210,7 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apF
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
         if (!((static_cast<uint8_t>((value3 >> 1)) & 1) != 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value4 = reinterpret_cast<uint64_t>(self->arFunctor);
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4);

@@ -32,6 +32,17 @@
 #include "NiRefObject.h"
 #include "types/ActorMagicCaster.h"
 #include "types/OwnedController.h"
+#include "NiPoint3.h"
+#include "NiTransform.h"
+#include "layout/ActiveEffect.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x140c7ce20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -58,16 +69,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ReferenceEffectControllers_lambda_3763db3e_operator_call(void **item);
+    bool ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -82,13 +93,15 @@ unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self
 
 // @f4 0x140c7ce90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ReferenceEffectControllers_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call
@@ -719,13 +732,15 @@ TESEffectShader* OwnedController_GetHitEffectShader(const OwnedController* self)
 
 // @f4 0x140c7d1f0  game/magic/ReferenceEffectControllers.cpp:353
 namespace ns_OwnedController_EffectShouldFaceTarget {
+struct OwnedController { char pad00[0x24]; layout::BSPointerHandle_TESObjectREFR hFacingTarget; };   // the members used here
+
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool OwnedController_EffectShouldFaceTarget(char* self)
+bool OwnedController_EffectShouldFaceTarget(OwnedController* self)
 {
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x24));
+    uint32_t value2 = self->hFacingTarget.iBits;
     bool value3 = value2 != value1;
     return value3;
 }
@@ -1121,7 +1136,7 @@ float ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControll
 
 // @f4 0x140c7d810  game/magic/ReferenceEffectControllers.cpp:440
 namespace ns_ActiveEffectReferenceEffectController_GetScale {
-uint64_t ActiveEffect_QEffectSetting(uint64_t);
+layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 
@@ -1130,12 +1145,12 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pEffect);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
     if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
-        const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
+        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value1));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (!(static_cast<uint8_t>(callResult2) != 0)) {
             const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
-            const uint64_t callResult3 = ActiveEffect_QEffectSetting(value5);
-            const float value7 = *reinterpret_cast<const float*>(callResult3 + 0x128);
+            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(value5);
+            const float value7 = callResult3->data.fDualCastScale;
             return value7;
         }
         const float value5 = 1.0f;
@@ -1187,11 +1202,11 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 
 // @f4 0x140c7d890  game/magic/ReferenceEffectControllers.cpp:464
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
+char* ActiveEffectReferenceEffectController_GetSourcePosition(ActiveEffectReferenceEffectController* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x40));
-    return (value2 + 0xA0);
+    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    NiNode* value2 = value1->spSourceNode.m_pObject;
+    return (reinterpret_cast<char*>(&value2->m_kWorld.m_Translate));
 }
 
 // @f4 0x140c7d8b0  game/magic/ReferenceEffectControllers.cpp:472
@@ -1441,15 +1456,15 @@ unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(const ActiveEf
 
 // @f4 0x140c7d9a0  game/magic/ReferenceEffectControllers.cpp:499
 namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect {
-void BSSimpleList_ReferenceEffect_Remove(char*, uint64_t*, uint32_t, uint32_t);
+void BSSimpleList_ReferenceEffect_Remove(layout::BSSimpleList_ReferenceEffect*, uint64_t*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffectReferenceEffectController_RemoveHitEffect(char* self, uint64_t apHitEffect)
+void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReferenceEffectController* self, uint64_t apHitEffect)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
     out1 = apHitEffect;
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x68));
+    layout::BSSimpleList_ReferenceEffect* value2 = value1->pHitEffects;
     if (value2 != 0) {
         BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
     }
@@ -2510,10 +2525,10 @@ namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_1f6f58d3_operator_call(unsigned int* apValue, void** aHandle)
+bool ReferenceEffectControllers_lambda_1f6f58d3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call
@@ -2523,10 +2538,10 @@ namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_97fe5ed8_operator_call(unsigned int* apValue, void** aHandle)
+bool ReferenceEffectControllers_lambda_97fe5ed8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call
@@ -2536,10 +2551,10 @@ namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apValue, void** aHandle)
+bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call

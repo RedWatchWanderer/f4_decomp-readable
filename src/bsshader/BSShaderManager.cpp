@@ -39,6 +39,8 @@
 #include "enums/BSVisit.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSResource.h"
+#include "types/BSEffectShaderProperty.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
@@ -1547,10 +1549,10 @@ namespace ns_BSShaderManager_lambda_c2cd3784_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderManager_lambda_c2cd3784_operator_call(unsigned int* apValue, void** aHandle)
+bool BSShaderManager_lambda_c2cd3784_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSShaderManager_lambda_c2cd3784_operator_call
@@ -3614,11 +3616,11 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHea
 namespace ns_BSEffectShaderProperty_SetExternalEmitColor {
 uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
 
-uint64_t BSEffectShaderProperty_SetExternalEmitColor(uint64_t self, uint64_t apColor)
+uint64_t BSEffectShaderProperty_SetExternalEmitColor(BSEffectShaderProperty* self, uint64_t apColor)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x78) = apColor;
-    const uint64_t callResult1 = BSShaderProperty_SetFlag(self, 0x3e, apColor == 0);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
+    self->pExternalEmitColor = reinterpret_cast<const NiColor*>(apColor);
+    const uint64_t callResult1 = BSShaderProperty_SetFlag(reinterpret_cast<uint64_t>(self), 0x3e, apColor == 0);
+    self->iLastRenderPassState = 0x7fffffff;
     return callResult1;
 }
 }   // namespace ns_BSEffectShaderProperty_SetExternalEmitColor

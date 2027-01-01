@@ -25,6 +25,8 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/BSPrecisionTimeStamp.h"
 #include "types/BGSZoneTargetListener.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x14062f710  shared/havok/BGSZoneTargetListener.cpp:29
 namespace ns_ZoneEntry_ctor {
@@ -577,11 +579,11 @@ struct ZoneEntry {
 struct BGSZoneTargetListener {
     void* unk00;
     ZoneEntry* pZones;  // +0x08
-    ZoneEntry* RemoveTargetFromZone(int key, int* value);
+    ZoneEntry* RemoveTargetFromZone(int key, layout::BSPointerHandle_TESObjectREFR* value);
 };
 
 void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* self, ZoneEntry* node, int* value);
-ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, int* ahTarget) {
+ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, layout::BSPointerHandle_TESObjectREFR* ahTarget) {
     ZoneEntry* node = pZones;
     while (node) {
         if (node->BodyId == aZoneBodyId) {
@@ -592,7 +594,7 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, int* ahT
     ZoneEntry* found = node;
     if (!node)
         return 0;
-    int copy = *ahTarget;
+    int copy = ahTarget->iBits;
     BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(this, found, &copy);
     return found;
 }
@@ -689,14 +691,14 @@ struct ZoneEntry {
 struct BGSZoneTargetListener {
     uint64_t field00;
     ZoneEntry* pZones;
-    void RemoveTargetFromZone(ZoneEntry* node, uint32_t* value);
+    void RemoveTargetFromZone(ZoneEntry* node, layout::BSPointerHandle_TESObjectREFR* value);
 };
 
 void ZoneEntry_RemoveTarget(ZoneEntry* node, uint32_t* value);
 
-void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* ahTarget)
+void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, layout::BSPointerHandle_TESObjectREFR* ahTarget)
 {
-    uint32_t v = *ahTarget;
+    uint32_t v = ahTarget->iBits;
     if (v == 0)
         return;
 
@@ -739,12 +741,12 @@ void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* ah
 
 // @f4 0x140630140  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSZoneTargetListener_lambda_b291a72a_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSZoneTargetListener_lambda_b291a72a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

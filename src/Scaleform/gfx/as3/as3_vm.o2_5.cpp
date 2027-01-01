@@ -11,6 +11,16 @@
 #include "enums/Scaleform_GFx_AS3_TR.h"
 #include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
 #include "enums/Scaleform_GFx_EventId_IdCode.h"
+#include "layout/AS3_AvmDisplayObj.h"
+#include "layout/AS3_SPtr_DisplayObject.h"
+#include "layout/AS3_StringManager.h"
+#include "layout/AS3_Value.h"
+#include "layout/ASStringNode.h"
+#include "layout/ArrayData_StringView.h"
+#include "layout/ArrayLH_StringView.h"
+#include "layout/Ptr_DocView.h"
+#include "layout/TextField.h"
+#include "layout/Text_DocView.h"
 
 // @f4 0x1420b3590  Scaleform/kernel/sf_array.h:452
 namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
@@ -1566,9 +1576,9 @@ bool Value::IsFunction(KindType k)
 // The helper has no name in the development build's symbols; it tests the
 // five-bit kind stored in the first word of the argument.
 
-extern "C" bool Scaleform_GFx_AS3_Value_IsGarbageCollectable(const int* value)
+extern "C" bool Scaleform_GFx_AS3_Value_IsGarbageCollectable(const layout::AS3_Value* value)
 {
-    return (*value & 0x1F) > 0x0A;
+    return (static_cast<int>(value->Flags) & 0x1F) > 0x0A;
 }
 
 // @f4 0x1420b3c50  Scaleform/gfx/as3/as3_slot.h:192
@@ -7340,9 +7350,9 @@ uint32_t DocView::IsWordWrap() const
 }
 
 // @f4 0x1420b5f10  Scaleform/gfx/GFx_TextField.h:529
-uint8_t Scaleform_GFx_TextField_IsWordWrap(int64_t self)
+uint8_t Scaleform_GFx_TextField_IsWordWrap(layout::TextField* self)
 {
-  return (*(uint8_t *)(*(int64_t *)(self + 0xe0) + 0x148) >> 3) & 1;
+  return (self->pDocument.pObject->Flags >> 3) & 1;
 }
 
 // @f4 0x1420b5f30  Scaleform/gfx/as3/as3_value.h:2002
@@ -8889,31 +8899,39 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, vo
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char
 
 // @f4 0x1420b7770  Scaleform/gfx/as3/as3_vm.cpp:691
+namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString {
+struct ConstPool { char pad00[0x40]; layout::ArrayLH_StringView ConstStr; char pad58[0x60]; };   // the members used here
+struct File { char pad00[0x28]; ConstPool Const_Pool; };   // the members used here
+struct Ptr_File { File* pObject; };   // the members used here
+struct VM { char pad00[0x10]; layout::AS3_StringManager* StringManagerRef; };   // the members used here
+struct VMAbcFile { char pad00[0x28]; VM* VMRef; char pad30[0x68]; Ptr_File File; };   // the members used here
+
 // src: PC_PDB_2019 0x1420b7770 (declaration types; members are read and written at byte offsets)
 
-uint8_t* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint8_t*, uint64_t, uint32_t);
 
-uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* a1, uint32_t a2)
+uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(VMAbcFile* self, uint8_t* a1, uint32_t a2)
 {
     uint64_t l18[2];
-    uint64_t t0;
+    VM* t0;
     uint64_t t1;
-    uint64_t t2;
+    layout::AS3_StringManager* t2;
     uint64_t t3;
-    uint64_t t4;
-    uint8_t* uint;
-    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x98) + 0x68) + ((uint64_t)a2 * (uint64_t)8)), ((uint8_t*)l18), *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x98) + 0x68), (uint32_t)a2);
-    t0 = *(uint64_t*)(self + 0x28);
+    layout::ASStringManager* t4;
+    layout::ASStringNode* uint;
+    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data) + ((uint64_t)a2 * (uint64_t)8)), ((uint8_t*)l18), reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data), (uint32_t)a2);
+    t0 = self->VMRef;
     t1 = *(uint64_t*)((uint8_t*)l18 + 0x8);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
+    t2 = t0->StringManagerRef;
     t3 = *(uint64_t*)(l18);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x208);
+    t4 = t2->pStringManager;
     uint = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2((uint8_t*)t4, (uint8_t*)t3, t1);
-    *(uint32_t*)(uint + 0x18) = (*(uint32_t*)(uint + 0x18) + 1);
+    uint->RefCount = (uint->RefCount + 1);
     *(uint64_t*)(a1) = (uint64_t)uint;
     return a1;
 }
+}   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString
 
 // @f4 0x1420b77d0  Scaleform/gfx/as3/as3_vm.cpp:4615
 namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString {
@@ -13962,19 +13980,19 @@ void Scaleform_GFx_AS3_AvmButton_OnEventLoad(AvmButton* buffer)
 // @f4 0x1420baae0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:72
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t self)
+void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(layout::AS3_AvmDisplayObj* self)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(self + 0x10);
+  value1 = reinterpret_cast<uint64_t>(self->pAS3RawPtr);
   if (value1 == 0) {
-    value1 = *(uint64_t *)(self + 8);
+    value1 = reinterpret_cast<uint64_t>(self->pAS3CollectiblePtr.pObject);
   }
   if ((value1 & 1) != 0) {
     value1 = value1 - 1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), (uint64_t)(value1));
-  *(uint64_t *)(self + 0x10) = 0;
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(&self->pAS3CollectiblePtr), (uint64_t)(value1));
+  self->pAS3RawPtr = nullptr;
   return;
 }
 

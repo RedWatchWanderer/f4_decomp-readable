@@ -25,6 +25,9 @@
 #include "BSPathingLocation.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
 #include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -237,12 +240,12 @@ bool TeleportDoorSearch_IsGoalNode(TeleportDoorSearch* self, const SearchNode* a
 // @f4 0x14077d200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportDoorSearch_lambda_befa13b2_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -251,12 +254,12 @@ bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, uint64_t* a
 // @f4 0x14077d280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportDoorSearch_lambda_00050e13_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TeleportDoorSearch_lambda_00050e13_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TeleportDoorSearch_lambda_00050e13_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2743,24 +2746,28 @@ TeleportNode* TeleportNodeHelper::Create()
 }
 
 // @f4 0x14077f610  bscore/bstbtree.h:1122
+namespace ns_BSTBTreePolicy_DeleteNode_ParentSpaceNode {
+struct Node { char pad00[0x540]; Node* pNodes[85]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_ParentSpaceNode(layout::BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaHeapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 4)) -= 0x54;
+        obj->uiAllocatedSize -= 0x54;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x10));
-        *((int32_t*)((uintptr_t)apNode + 0x7e8)) = 0;
-        *((void**)((uintptr_t)apNode + 0x540)) = value;
-        *((void**)((uintptr_t)obj + 0x10)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
+}   // namespace ns_BSTBTreePolicy_DeleteNode_ParentSpaceNode
 
 // @f4 0x14077f690  bscore/bstbtree.h:338
 namespace ns_BSTBTreePolicy_GetAtImpl_ParentSpaceNode {

@@ -41,16 +41,22 @@
 #include "types/TESFaction.h"
 #include "types/QueuedPromoteQuestTask.h"
 #include "enums/BSContainer.h"
+#include "layout/BGSRefAlias.h"
+#include "layout/BGSRefAlias_GenericFillData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140579de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSRefAlias_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSRefAlias_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1513,12 +1519,12 @@ bool BGSRefAlias_lambda_4f7e8fc3_operator_call(const uint32_t& key, void* const&
 // @f4 0x14057e800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRefAlias_lambda_8a25ed20_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSRefAlias_lambda_8a25ed20_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSRefAlias_lambda_8a25ed20_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1527,12 +1533,12 @@ bool BGSRefAlias_lambda_8a25ed20_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x14057e880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRefAlias_lambda_e7a2ef35_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSRefAlias_lambda_e7a2ef35_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSRefAlias_lambda_e7a2ef35_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4887,6 +4893,8 @@ OwnerObject* OwnerObject::BSTArray_TESPackage_BSTArrayHeapAllocator_scalar_delet
 
 // @f4 0x140583680
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SpellItem {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4901,10 +4909,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_SpellItem(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_SpellItem(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4912,6 +4920,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SpellItem(void** self, uint32_t 
 
 // @f4 0x1405836d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESFaction {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4926,10 +4936,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESFaction(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESFaction(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4959,6 +4969,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESPackage(OwnedObject* object, 
 
 // @f4 0x140583770
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4973,10 +4985,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4984,6 +4996,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword(void** se
 
 // @f4 0x1405837c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordForm {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4998,10 +5012,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordForm(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordForm(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5009,6 +5023,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordForm(void*
 
 // @f4 0x140583810
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMessage {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5023,10 +5039,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMessage(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMessage(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5066,6 +5082,8 @@ Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BGSOverridePackCollect
 
 // @f4 0x1405838b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5080,10 +5098,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5091,6 +5109,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType(void** self, uint32
 
 // @f4 0x140583900
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5105,10 +5125,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5116,6 +5136,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer(void** 
 
 // @f4 0x140583950
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESLevItem {
+struct BSTScatterTableEntry_BGSRefAlias { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5130,10 +5152,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESLevItem(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESLevItem(BSTScatterTableEntry_BGSRefAlias* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -6554,9 +6576,9 @@ void BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem()
 
 // @f4 0x140585620  shared/tesforms/character/BGSRefAlias.h:461
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals0(uint16_t* fields) {
-    if (fields[16] == 0x0) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals0(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x0) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6637,9 +6659,9 @@ void* BGSRefAlias::BGSRefAlias_QCreatedFillData()
 
 // @f4 0x140585680  shared/tesforms/character/BGSRefAlias.h:425
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals4(uint16_t* fields) {
-    if (fields[16] == 0x4) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals4(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x4) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6663,9 +6685,9 @@ int32_t BGSRefAlias_QForcedEventData_Value::BGSRefAlias_QForcedEventData() const
 
 // @f4 0x1405856a0  shared/tesforms/character/BGSRefAlias.h:358
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals1(uint16_t* fields) {
-    if (fields[16] == 0x1) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals1(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x1) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6704,9 +6726,9 @@ void* BGSRefAlias::QForcedRefType() { return eFillType == 2 ? FillData_iData2 : 
 // @f4 0x1405856d0  shared/tesforms/character/BGSRefAlias.h:372
 namespace ns_BGSRefAlias_QFromAliasFillData {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals2(uint16_t* fields) {
-    if (fields[16] == 0x2) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals2(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x2) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6715,9 +6737,9 @@ uint16_t* GetOffset28IfWordAt20Equals2(uint16_t* fields) {
 // @f4 0x1405856e0  shared/tesforms/character/BGSRefAlias.h:376
 namespace ns_BGSRefAlias_QFromAliasFillData_2 {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals2(uint16_t* fields) {
-    if (fields[16] == 0x2) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals2(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x2) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6726,9 +6748,9 @@ uint16_t* GetOffset28IfWordAt20Equals2(uint16_t* fields) {
 // @f4 0x1405856f0  shared/tesforms/character/BGSRefAlias.h:406
 namespace ns_BGSRefAlias_QFromEventFillData {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals3(uint16_t* fields) {
-    if (fields[16] == 0x3) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals3(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x3) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6737,9 +6759,9 @@ uint16_t* GetOffset28IfWordAt20Equals3(uint16_t* fields) {
 // @f4 0x140585700  shared/tesforms/character/BGSRefAlias.h:410
 namespace ns_BGSRefAlias_QFromEventFillData_2 {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals3(uint16_t* fields) {
-    if (fields[16] == 0x3) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals3(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x3) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -6853,9 +6875,9 @@ unsigned long long BGSRefAlias_QLinkedAliasArray(unsigned long long key)
 
 // @f4 0x140585830  shared/tesforms/character/BGSRefAlias.h:392
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals7(uint16_t* fields) {
-    if (fields[16] == 0x7) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals7(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x7) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }
@@ -7014,9 +7036,9 @@ void* BGSRefAlias::QUniqueActor() { return eFillType == 6 ? FillData_iData1 : 0;
 // @f4 0x140585950  shared/tesforms/character/BGSRefAlias.h:448
 namespace ns_BGSRefAlias_QUniqueActorFillData {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals6(uint16_t* fields) {
-    if (fields[16] == 0x6) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals6(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x6) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }

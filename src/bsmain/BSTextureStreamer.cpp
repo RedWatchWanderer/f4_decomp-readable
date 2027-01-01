@@ -58,6 +58,7 @@
 #include "types/BSTextureStreamer_TextureModifyBatch.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
@@ -3566,31 +3567,42 @@ void BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRe
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight
 
 // @f4 0x141cb19f0  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt38 {
+struct FreeBlock   // the members used here
+{
+    char pad00[0x10];
+    FreeBlock* pLeft;   // 0x10
+    FreeBlock* pRight;   // 0x18
+    char pad20[0x18];
+    unsigned __int64 uiParentAndBlack;   // 0x38
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[7];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt38(uintptr_t* root, FreeBlock* node) {
+    FreeBlock* pivot = node->pLeft;
+    const uintptr_t oldParentAndColor = node->uiParentAndBlack;
+    FreeBlock* moved = pivot->pRight;
+    pivot->pRight = node;
+    node->uiParentAndBlack = (node->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    node->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+        FreeBlock* child = moved;
+        child->uiParentAndBlack = (child->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    FreeBlock* replacement = pivot;
+    FreeBlock* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[7] = (pivot[7] & 1) | oldParent;
+    pivot->uiParentAndBlack = (pivot->uiParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt38
 
 // @f4 0x141cb1a60  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft {
@@ -8836,13 +8848,13 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Manager* self, void** arHandle)
+extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Manager* self, layout::BSResource_RHandleType_Entry_NiTexture* arHandle)
 {
     void* pereq = BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest(&self->unk98980);
     void* rsi = pereq;
     bool bresult = pereq != nullptr;
     if (bresult) {
-        RefCounted* rc = *reinterpret_cast<RefCounted**>(arHandle);
+        RefCounted* rc = reinterpret_cast<RefCounted*>(arHandle->pEntry);
         _InterlockedIncrement(&rc->refCount);
         // The original keeps the incremented entry in RDX for operator=.
         BSResource_RHandleType_operator_assign_TESDataHandler(rsi, rc);
@@ -10436,30 +10448,41 @@ template void BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest, unsigned __i
 }   // namespace ns_BSTIntrusiveRBTree_Insert_TextureRequest
 
 // @f4 0x141cb7930  bsmain/BSTextureStreamer.cpp:756
-uint64_t BSTIntrusiveRBTree_Insert_LocalHeap(uint64_t, uint64_t, uint64_t);
+namespace ns_BSTextureStreamer_LocalHeap_InsertFreeBlock {
+struct FreeBlock   // the members used here
+{
+    unsigned __int64 uiSizeFlags;   // 0x00
+    char pad08[0x20];
+    FreeBlock* pLeftSibling;   // 0x28
+    FreeBlock* pRightSibling;   // 0x30
+};
+struct LocalHeap { char pad00[0x8]; FreeBlock* pFreeList; unsigned int uiFreeBlocks; };   // the members used here
 
-uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(uint64_t self, uint64_t apFreeBlock)
+uint64_t BSTIntrusiveRBTree_Insert_LocalHeap(uint64_t, FreeBlock*, uint64_t);
+
+uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apFreeBlock)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
-    BSTIntrusiveRBTree_Insert_LocalHeap((self + 8), apFreeBlock, reinterpret_cast<uintptr_t>(&outputValue1));
+    BSTIntrusiveRBTree_Insert_LocalHeap((reinterpret_cast<uint64_t>(&self->pFreeList)), apFreeBlock, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value3 = outputValue1;
-    if (!(value3 != apFreeBlock)) {
-        *reinterpret_cast<uint64_t*>(apFreeBlock + 0x30) = apFreeBlock;
-        *reinterpret_cast<uint64_t*>(apFreeBlock + 0x28) = apFreeBlock;
-        *reinterpret_cast<uint64_t*>(apFreeBlock) = (*reinterpret_cast<const uint64_t*>(apFreeBlock) | 0x4000000000000000ULL);
-        *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + 1);
+    if (!(value3 != reinterpret_cast<uint64_t>(apFreeBlock))) {
+        apFreeBlock->pRightSibling = apFreeBlock;
+        apFreeBlock->pLeftSibling = apFreeBlock;
+        apFreeBlock->uiSizeFlags = (apFreeBlock->uiSizeFlags | 0x4000000000000000ULL);
+        self->uiFreeBlocks = (self->uiFreeBlocks + 1);
         return 0x4000000000000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(apFreeBlock + 0x30) = value3;
+    apFreeBlock->pRightSibling = reinterpret_cast<FreeBlock*>(value3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    *reinterpret_cast<uint64_t*>(apFreeBlock + 0x28) = value5;
+    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(value5);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    *reinterpret_cast<uint64_t*>(value7 + 0x30) = apFreeBlock;
-    *reinterpret_cast<uint64_t*>(value3 + 0x28) = apFreeBlock;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + 1);
+    *reinterpret_cast<uint64_t*>(value7 + 0x30) = reinterpret_cast<uint64_t>(apFreeBlock);
+    *reinterpret_cast<uint64_t*>(value3 + 0x28) = reinterpret_cast<uint64_t>(apFreeBlock);
+    self->uiFreeBlocks = (self->uiFreeBlocks + 1);
     return value7;
 }
+}   // namespace ns_BSTextureStreamer_LocalHeap_InsertFreeBlock
 
 // @f4 0x141cb7b80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTextureStreamer {
@@ -11554,32 +11577,44 @@ void BSTObjectArena_RemoveHeadPage_BSTextureStreamer(Queue* q, bool abFreeMemory
 
 // @f4 0x141cb9c60  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSTextureStreamer {
+struct Page;
+struct BSTObjectArena_TextureRequest   // the members used here
+{
+    char pad00[0x8];
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+    unsigned int Size;   // 0x30
+};
+
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
-void* BSTObjectArena_Reserve_BSTextureStreamer(uint8_t* pool)
+void* BSTObjectArena_Reserve_BSTextureStreamer(BSTObjectArena_TextureRequest* pool)
 {
-    uint8_t* cur_blk = *reinterpret_cast<uint8_t**>(pool + 0x10);
-    if (!cur_blk || *reinterpret_cast<uint8_t**>(pool + 0x20) == cur_blk + 139264) {
-        uint8_t* blk = *reinterpret_cast<uint8_t**>(pool + 0x18);
+    Page* cur_blk = pool->pCurr;
+    if (!cur_blk || reinterpret_cast<uint8_t*>(pool->pCurrAddPos) == reinterpret_cast<uint8_t*>(cur_blk) + 139264) {
+        uint8_t* blk = reinterpret_cast<uint8_t*>(pool->pAvail);
         if (blk) {
-            *reinterpret_cast<uint8_t**>(pool + 0x18) = *reinterpret_cast<uint8_t**>(blk + 139264);
+            pool->pAvail = reinterpret_cast<Page*>(*reinterpret_cast<uint8_t**>(blk + 139264));
         } else {
             blk = BSTObjectArenaHeapAlloc_Allocate(pool, 139272);
         }
         if (blk) {
             *reinterpret_cast<uint8_t**>(blk + 139264) = nullptr;
-            **reinterpret_cast<uint8_t***>(pool + 8) = blk;
-            *reinterpret_cast<uint8_t**>(pool + 8) = blk + 139264;
+            *reinterpret_cast<uint8_t**>(pool->ppTail) = blk;
+            pool->ppTail = reinterpret_cast<Page**>(blk + 139264);
         }
-        *reinterpret_cast<uint8_t**>(pool + 0x10) = blk;
-        *reinterpret_cast<uint8_t**>(pool + 0x20) = blk;
-        if (!*reinterpret_cast<uint8_t**>(pool + 0x28)) {
-            *reinterpret_cast<uint8_t**>(pool + 0x28) = blk;
+        pool->pCurr = reinterpret_cast<Page*>(blk);
+        pool->pCurrAddPos = reinterpret_cast<char*>(blk);
+        if (!pool->pCurrHeadPos) {
+            pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = *reinterpret_cast<void**>(pool + 0x20);
-    ++(*reinterpret_cast<uint32_t*>(pool + 0x30));
-    *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 272;
+    void* res = pool->pCurrAddPos;
+    ++(pool->Size);
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 272);
     return res;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTextureStreamer

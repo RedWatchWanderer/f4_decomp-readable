@@ -36,6 +36,8 @@
 #include "types/TESReactionForm.h"
 #include "types/FACTION_DATA.h"
 #include "enums/PC_FACTION_FLAG.h"
+#include "types/TESActorBase.h"
+#include "layout/TESActorBaseData.h"
 
 // @f4 0x140147d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -223,6 +225,8 @@ void FactionUtil::IntegrateFactionArrays(BSTSmallArray<TESFaction*, 128>& arDest
 
 // @f4 0x140148010  shared/formcomponents/TESActorBaseData.cpp:56
 namespace ns_FactionUtil_CopyFactionArray {
+struct BSTArray_FACTION_RANK { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -238,14 +242,14 @@ struct Elem16 {
     uint8_t m_o09[7];
 };
 
-void FactionUtil_CopyFactionArray(void* arDest, void* arFactionsA) {
+void FactionUtil_CopyFactionArray(void* arDest, BSTArray_FACTION_RANK* arFactionsA) {
     char* dst = (char*)arDest;
-    char* src = (char*)arFactionsA;
-    uint32_t count = *(uint32_t*)(src + 0x10);
+    BSTArray_FACTION_RANK* src = arFactionsA;
+    uint32_t count = src->iSize;
     Elem16* end = nullptr;
     Elem16* begin = nullptr;
     if (count != 0) {
-        begin = *(Elem16**)src;
+        begin = reinterpret_cast<Elem16*>(src->pBuffer);
         end = begin + count;
     }
 
@@ -605,8 +609,8 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 
 // @f4 0x1401487f0  shared/formcomponents/TESActorBaseData.cpp:236
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAt16ByF(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[11]) >> 0xf;
+uint32_t ShiftRightWordAt16ByF(const layout::TESActorBaseData* fields) {
+    return static_cast<uint32_t>(fields->actorData.sTemplateUseFlags) >> 0xf;
 }
 
 // @f4 0x140148800  shared/formcomponents/TESActorBaseData.cpp:242
@@ -1442,10 +1446,10 @@ unsigned short TESActorBaseData::GetLevel() const
 // @f4 0x140149870  shared/formcomponents/TESActorBaseData.cpp:1186
 // src: reasoned — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord7(void *component, uint16_t value) {
-  uint8_t *data = static_cast<uint8_t *>(component);
-  *reinterpret_cast<uint16_t *>(data + 0xE) = value;
-  void *form = data - 0x68;
+void SetFormComponentWord7(layout::TESActorBaseData* component, uint16_t value) {
+  layout::TESActorBaseData* data = component;
+  data->actorData.sLevel = value;
+  void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
     AddChange *methods = *static_cast<AddChange **>(form);
@@ -1456,10 +1460,10 @@ void SetFormComponentWord7(void *component, uint16_t value) {
 // @f4 0x140149890  shared/formcomponents/TESActorBaseData.cpp:1123
 // src: reasoned — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord8(void *component, uint16_t value) {
-  uint8_t *data = static_cast<uint8_t *>(component);
-  *reinterpret_cast<uint16_t *>(data + 0x10) = value;
-  void *form = data - 0x68;
+void SetFormComponentWord8(layout::TESActorBaseData* component, uint16_t value) {
+  layout::TESActorBaseData* data = component;
+  data->actorData.usCalcLevelMin = value;
+  void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
     AddChange *methods = *static_cast<AddChange **>(form);
@@ -1470,10 +1474,10 @@ void SetFormComponentWord8(void *component, uint16_t value) {
 // @f4 0x1401498b0  shared/formcomponents/TESActorBaseData.cpp:1132
 // src: reasoned — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord9(void *component, uint16_t value) {
-  uint8_t *data = static_cast<uint8_t *>(component);
-  *reinterpret_cast<uint16_t *>(data + 0x12) = value;
-  void *form = data - 0x68;
+void SetFormComponentWord9(layout::TESActorBaseData* component, uint16_t value) {
+  layout::TESActorBaseData* data = component;
+  data->actorData.usCalcLevelMax = value;
+  void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
     AddChange *methods = *static_cast<AddChange **>(form);
@@ -1484,10 +1488,10 @@ void SetFormComponentWord9(void *component, uint16_t value) {
 // @f4 0x1401498d0  shared/formcomponents/TESActorBaseData.cpp:1141
 // src: reasoned — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord10(void *component, uint16_t value) {
-  uint8_t *data = static_cast<uint8_t *>(component);
-  *reinterpret_cast<uint16_t *>(data + 0x14) = value;
-  void *form = data - 0x68;
+void SetFormComponentWord10(layout::TESActorBaseData* component, uint16_t value) {
+  layout::TESActorBaseData* data = component;
+  data->actorData.usBaseDisposition = value;
+  void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
     AddChange *methods = *static_cast<AddChange **>(form);
@@ -1498,10 +1502,10 @@ void SetFormComponentWord10(void *component, uint16_t value) {
 // @f4 0x1401498f0  shared/formcomponents/TESActorBaseData.cpp:1197
 // src: reasoned — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord6(void *component, uint16_t value) {
-  uint8_t *data = static_cast<uint8_t *>(component);
-  *reinterpret_cast<uint16_t *>(data + 0xC) = value;
-  void *form = data - 0x68;
+void SetFormComponentWord6(layout::TESActorBaseData* component, uint16_t value) {
+  layout::TESActorBaseData* data = component;
+  data->actorData.sXPValueOffset = value;
+  void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
     AddChange *methods = *static_cast<AddChange **>(form);
@@ -1679,9 +1683,9 @@ uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( const TESFaction* apF
 }   // namespace ns_TESActorBaseData_GetFactionRank
 
 // @f4 0x140149c80  shared/formcomponents/TESActorBaseData.cpp:2952
-void TESActorBaseData_SetVoiceType(unsigned char* object, uint64_t apVoiceType)
+void TESActorBaseData_SetVoiceType(layout::TESActorBaseData* object, uint64_t apVoiceType)
 {
-    *reinterpret_cast<uint64_t*>(object + 0x28) = apVoiceType;
+    object->pVoiceType = reinterpret_cast<BGSVoiceType*>(apVoiceType);
 }
 
 // @f4 0x140149c90  shared/formcomponents/TESActorBaseData.cpp:2800
@@ -2212,21 +2216,23 @@ void TESActorBaseData_lambda_8357fd8f_operator_call(FormQuery* query, TESForm* a
 
 // @f4 0x14014a3f0  shared/formcomponents/TESActorBaseData.cpp:657
 namespace ns_TESActorBaseData_lambda_94e5e77e_operator_call {
+struct lambda_94e5e77e { TESActorBase** apCheckBase; bool* bretval; };   // the members used here
+
 uint64_t TESActorBaseData_IsActorBaseInTemplateHierarchy(uint64_t);
 
-void TESActorBaseData_lambda_94e5e77e_operator_call(uint64_t self, uint64_t apTemplate)
+void TESActorBaseData_lambda_94e5e77e_operator_call(lambda_94e5e77e* self, TESForm* apTemplate)
 {
     if (!(apTemplate == 0)) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value101 = reinterpret_cast<uint64_t>(self->apCheckBase);
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value101);
-        if (!(apTemplate != value161)) {
-            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        if (!(reinterpret_cast<uint64_t>(apTemplate) != value161)) {
+            const uint64_t value241 = reinterpret_cast<uint64_t>(self->bretval);
             *reinterpret_cast<uint8_t*>(value241) = 1;
         } else {
-            const uint8_t value371 = *reinterpret_cast<const uint8_t*>(apTemplate + 0x1a);
+            const uint8_t value371 = apTemplate->cFormType;
             if (!(value371 != 0x2d)) {
                 const uint64_t callResult431 = TESActorBaseData_IsActorBaseInTemplateHierarchy(value161);
-                const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value481 = reinterpret_cast<uint64_t>(self->bretval);
                 *reinterpret_cast<uint8_t*>(value481) = static_cast<uint8_t>(callResult431);
             }
         }
@@ -3005,19 +3011,21 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 
 // @f4 0x14014b310  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_TESLevCharacter {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_TESLevCharacter(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_TESLevCharacter(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESLevCharacter

@@ -13,6 +13,8 @@
 #include "shared/ASStringNode.h"
 #include "shared/RefObj.h"
 #include "enums/Scaleform_Render_Text_StyleManagerBase_KeyType.h"
+#include "layout/AS3_SPtr_Array.h"
+#include "layout/Ptr_DisplayObject.h"
 
 // @f4 0x1423b3bb0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:492
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet {
@@ -994,6 +996,7 @@ void TextSnapshot::hitTestTextNearPos(double* result, double x, double y, double
 
 // @f4 0x1423b6820  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:516
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet {
+struct TextField { char pad00[0x60]; layout::Ptr_DisplayObject pDispObj; };   // the members used here
 
 // ASString: holds pointer to ASStringNode // src: PDB 1.10.155
 struct ASString {
@@ -1005,9 +1008,9 @@ ASString * __fastcall Scaleform_GFx_TextField_GetHtml(void *pDispObj, ASString *
 void __fastcall Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode *pNode);  // ASStringNode::ReleaseNode // src: PDB 1.10.155
 
 // Scaleform::GFx::AS3::Instances::fl_text::TextField::htmlTextGet // src: PDB 1.10.155
-void __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet(void *pTextField, ASString *result) {
+void __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet(TextField* pTextField, ASString *result) {
     ASString tempStr;
-    ASString *htmlStr = Scaleform_GFx_TextField_GetHtml(*(void **)((uint8_t *)pTextField + 0x60), &tempStr);
+    ASString *htmlStr = Scaleform_GFx_TextField_GetHtml(pTextField->pDispObj.pObject, &tempStr);
     ASStringNode *pNode = htmlStr->pNode;
     pNode->RefCount++;
     ASStringNode *oldNode = result->pNode;
@@ -1681,12 +1684,14 @@ void TextField::multilineGet(bool& result)
 
 // @f4 0x1423b6af0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:585
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet {
+struct TextField { char pad00[0x60]; layout::Ptr_DisplayObject pDispObj; };   // the members used here
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x1423b6af0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_GFx_TextField_SetDirtyFlag(uint8_t*);
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(uint8_t*);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(TextField*);
 
 struct Vol_148_uint8_t
 {
@@ -1694,11 +1699,11 @@ struct Vol_148_uint8_t
     uint8_t volatile f;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet(uint8_t* self, uint8_t* result, bool value)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet(TextField* self, uint8_t* result, bool value)
 {
-    uint64_t t0;
+    layout::DisplayObject* t0;
     uint64_t t1;
-    t0 = *(uint64_t*)(self + 0x60);
+    t0 = self->pDispObj.pObject;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xe0);
     if (((uint8_t)((uint8_t)((uint8_t)((Vol_148_uint8_t*)((uint8_t*)(uint8_t*)t1))->f >> (uint8_t)0x2) & (uint8_t)0x1) != (uint8_t)value)) {
         if (((uint8_t)value != (uint8_t)0x0)) {
@@ -2997,6 +3002,8 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text
 
 // @f4 0x1423b8520  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:338
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr {
+class Array;
+
 // Releases one reference on a refcounted object.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 
@@ -3013,24 +3020,24 @@ struct TextFormat
 {
     uint8_t unknown000[0x200];  // 0x000
     void* slot;                 // 0x200
-    void tabStopsGet(void** other);
+    void tabStopsGet(layout::AS3_SPtr_Array* other);
 };
 
 // Copies the owner's tagged slot into another slot, taking one reference on the
 // new object and releasing the slot's old value.  src: reasoned name
-void TextFormat::tabStopsGet(void** result)
+void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
 {
-    if (&slot != result) {
+    if (&slot != reinterpret_cast<void**>(result)) {
         void* current = slot;
         if (current != NULL) {
             TaggedObject* object = (TaggedObject*)current;
             object->countAndFlags = (object->countAndFlags + 1) & 0x8fbfffff;
         }
 
-        void* value = *result;
+        void* value = result->pObject;
         if (value != NULL) {
             if (((uintptr_t)value & 1) != 0) {
-                *result = (void*)((uintptr_t)value - 1);
+                result->pObject = reinterpret_cast<Array*>((void*)((uintptr_t)value - 1));
             } else {
                 TaggedObject* object = (TaggedObject*)value;
                 if ((object->countAndFlags & 0x3fffff) != 0) {
@@ -3040,7 +3047,7 @@ void TextFormat::tabStopsGet(void** result)
             }
         }
 
-        *result = slot;
+        result->pObject = reinterpret_cast<Array*>(slot);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr
@@ -3479,6 +3486,8 @@ void StaticText::textGet(RefObject** out)
 
 // @f4 0x1423b8790  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:762
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet {
+struct TextField { char pad00[0x60]; layout::Ptr_DisplayObject pDispObj; };   // the members used here
+
 // AS3 text field string node: data at 0x00, manager 0x08,
 // lower|next at 0x10, refcount at 0x18 // src: PDB 1.10.155
 struct ASStringNode {
@@ -3501,11 +3510,11 @@ ASString *Scaleform_GFx_TextField_GetText(void *pDispObj, ASString *outStr, bool
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode *pNode);
 
 // Scaleform::GFx::AS3::Instances::fl_text::TextField::textGet // src: PDB 1.10.155
-void __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet(void *pTextField, ASString *result)
+void __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet(TextField* pTextField, ASString *result)
 {
     ASString textLocal;
     ASString *textOut =
-        Scaleform_GFx_TextField_GetText(*(void **)((uint8_t *)pTextField + 0x60), &textLocal, false);
+        Scaleform_GFx_TextField_GetText(pTextField->pDispObj.pObject, &textLocal, false);
     ASStringNode *pNode = textOut->pNode;
     ++pNode->refCount;
     ASStringNode *oldNode = result->pNode;

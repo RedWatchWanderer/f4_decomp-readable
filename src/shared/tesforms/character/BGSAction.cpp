@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/IFormFactory.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "types/BGSAction.h"
 
 // @f4 0x14055aca0  shared/tesforms/character/BGSAction.cpp:23
 namespace ns_BGSAction_ctor {
@@ -14,14 +15,14 @@ uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 extern unsigned char BGSAction_vftable[];
 extern uint32_t BGSAction_uiActionCount;
 
-uint64_t BGSAction_ctor(uint64_t self)
+BGSAction* BGSAction_ctor(BGSAction* self)
 {
     BGSKeyword_ctor();
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 6;
+    self->cFormType = 6;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSAction_vftable);
-    TESForm_SetInitialized(self, 1);
+    TESForm_SetInitialized(reinterpret_cast<uint64_t>(self), 1);
     const uint32_t value5 = BGSAction_uiActionCount;
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value5;
+    self->uiIndex = value5;
     BGSAction_uiActionCount = (BGSAction_uiActionCount + 1);
     return self;
 }

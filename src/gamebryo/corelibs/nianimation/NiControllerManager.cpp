@@ -41,6 +41,7 @@
 #include "types/NiAVObjectPalette.h"
 #include "types/NiInterpolator.h"
 #include "types/NiControllerManager.h"
+#include "types/NiQuatTransform.h"
 
 // @f4 0x141c0c090  gamebryo/corelibs/nianimation/NiControllerManager.cpp:874
 namespace ns_NiControllerManager_CreateClone {
@@ -5853,10 +5854,10 @@ void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 
 // @f4 0x141c11ca0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:145
 // src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
-void InitializeLowestFloat(float* value, bool bValid)
+void InitializeLowestFloat(NiQuatTransform* value, bool bValid)
 {
     if (!bValid)
-        *value = -FLT_MAX;
+        value->m_kTranslate.x = -FLT_MAX;
 }
 
 // @f4 0x141c11cb0  bscore/BSTScatterTable.h:1617

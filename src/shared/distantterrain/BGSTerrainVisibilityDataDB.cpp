@@ -24,6 +24,7 @@
 #include "types/BGSTerrainVisibilityData.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -4685,7 +4686,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -4693,8 +4694,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

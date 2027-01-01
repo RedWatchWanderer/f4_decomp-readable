@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "shared/NiColorA.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x14288bc50  bsshader/shaders/BSWaterShader.cpp:68
 namespace ns_BSWaterShader_ctor {
@@ -1176,10 +1177,10 @@ namespace ns_BSWaterShader_lambda_a69708c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, void** aHandle)
+bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSWaterShader_lambda_a69708c8_operator_call

@@ -42,25 +42,28 @@ void BGSPackageDataList_dtor(void)
 }
 
 // @f4 0x1406a6f30  shared/ai/BGSNamedPackageData.cpp:171
+namespace ns_BGSPackageDataList_InitItems {
+struct BGSPackageDataList { IPackageData** pDataA; char pad08[0x8]; unsigned short uiDataSize; };   // the members used here
+
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void InitItem(uint64_t) = 0;
 };
 
-void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
+void BGSPackageDataList_InitItems(BGSPackageDataList* self, uint64_t apOwner)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    const uint16_t value231 = self->uiDataSize;
     if (static_cast<uint16_t>(0) >= value231) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
+            const uint64_t value321 = reinterpret_cast<uint64_t>(self->pDataA);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_2d*>(value381)->InitItem(apOwner);
-            const uint16_t value481 = *reinterpret_cast<const uint16_t*>(self + 0x10);
+            const uint16_t value481 = self->uiDataSize;
             loopValue1 = (loopValue1 + 1);
             if (loopValue1 < static_cast<uint32_t>(value481)) {
                 continue;
@@ -70,6 +73,7 @@ void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
         }
     }
 }
+}   // namespace ns_BGSPackageDataList_InitItems
 
 // @f4 0x1406a7120  shared/ai/BGSNamedPackageData.cpp:230
 struct Object
@@ -1321,13 +1325,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData(HashTable* table, HashEntry* buckets, uint32_t hash, BSFixedString* key, void** out)
 {
     HashEntry* found = 0;
     if (buckets != 0) {
         HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = key->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -2003,14 +2007,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const BSFixedString* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
         ScatterEntry24* entry = SlotFor(table, entries, hash);
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == reinterpret_cast<uint64_t>(key->pData)) {
                     result = entry;
                     break;
                 }

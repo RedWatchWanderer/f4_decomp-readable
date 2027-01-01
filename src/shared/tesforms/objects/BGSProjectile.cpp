@@ -22,6 +22,9 @@
 #include "enums/COL_LAYER.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BGSProjectile.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1402f9580  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -48,16 +51,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProjectile_lambda_3763db3e_operator_call(void **item);
+    bool BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -2482,10 +2485,10 @@ int BGSCollisionLayer_QCollisionIdx(const UnknownRecord* record)
 }
 
 // @f4 0x1402fbc00  shared/tesforms/objects/BGSProjectile.h:212
-uintptr_t BGSProjectile_QCollisionLayer(const void* record)
+BGSCollisionLayer* BGSProjectile_QCollisionLayer(const layout::BGSProjectile* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+    const layout::BGSProjectile* data = record;
+    return data->Data.pCollisionLayer;
 }
 
 // @f4 0x1402fbc10  shared/tesforms/objects/BGSProjectile.h:210

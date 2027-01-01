@@ -36,6 +36,11 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/ProcessResult.h"
 #include "types/BSSubBehaviorGraphSingletonData.h"
+#include "shared/SubgraphHandle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTArray_BSFixedString_BSTArrayHeapAllocator.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData.h"
+#include "layout/hkStringPtr.h"
 
 // @f4 0x141710800  bsanimation/BSSubBehaviorGraphSingleton.cpp:31
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -854,10 +859,10 @@ namespace ns_BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call(unsigned int* apValue, void** aHandle)
+bool BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call
@@ -1138,18 +1143,18 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const SubgraphHandle* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x141711bc0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const SubgraphHandle* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
         ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key == *arKey) {
+                if (cur->key == arKey->ulHandle) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {
@@ -1179,17 +1184,17 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStrin
 extern void hkStringPtr_dtor(uint64_t);
 extern void BSFixedString_ctor_char(uint64_t, uint64_t);
 
-void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(int64_t *self,uint32_t aiStartIndex,uint32_t aiCount,uint64_t *aP0)
+void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(layout::BSTArray_BSFixedString_BSTArrayHeapAllocator* self,uint32_t aiStartIndex,uint32_t aiCount,layout::hkStringPtr* aP0)
 {
   int64_t ploc;
   uint64_t value2;
 
-  ploc = *self + (uint64_t)aiStartIndex * 8;
+  ploc = reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 8;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
       if (ploc != 0) {
-        BSFixedString_ctor_char((uint64_t)(ploc), (uint64_t)(*aP0 & 0xfffffffffffffffe));
+        BSFixedString_ctor_char((uint64_t)(ploc), (uint64_t)(reinterpret_cast<uint64_t>(aP0->m_stringAndFlag) & 0xfffffffffffffffe));
       }
       ploc = ploc + 8;
       value2 = value2 - 1;
@@ -2163,13 +2168,13 @@ SubBehaviorGraphSingletonDataObjectQueue::SubBehaviorGraphSingletonDataObjectQue
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSubBehaviorGraphSingletonData {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSSubBehaviorGraphSingletonData(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSSubBehaviorGraphSingletonData(layout::BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSubBehaviorGraphSingletonData
@@ -2275,6 +2280,10 @@ QueuedSubBehaviorHandles* QueuedSubBehaviorHandles_ctor(QueuedSubBehaviorHandles
 
 // @f4 0x141713460  bsmain/BSQueuedResourceCollection.h:310
 namespace ns_BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor {
+struct QueuedSubBehaviorHandles { char pad00[0x30]; int iRefCount; };   // the members used here
+struct BSTSmartPointer { QueuedSubBehaviorHandles* pPtr; };   // the members used here
+struct BSAutoQueuedResourceCollection { char pad00[0x8]; BSTSmartPointer spCollection; };   // the members used here
+
 class IOTask {
 public:
 
@@ -2284,16 +2293,16 @@ uint64_t QueuedFile_QueueMe(uint64_t);
 
 extern unsigned char BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable[];
 
-void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(uint64_t self)
+void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    QueuedSubBehaviorHandles* value191 = self->spCollection.pPtr;
     if (!(value191 == 0)) {
-        QueuedFile_QueueMe(value191);
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    QueuedSubBehaviorHandles* value331 = self->spCollection.pPtr;
     if (!(value331 == 0)) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
+        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
@@ -3693,7 +3702,9 @@ uint32_t Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized()
 
 // @f4 0x1417151b0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData(void* self);
+struct NiPointer_BSSubBehaviorGraphSingletonData { BSSubBehaviorGraphSingletonData* m_pObject; };   // the members used here
+
+extern "C" NiPointer_BSSubBehaviorGraphSingletonData* BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void* self, void* item);
 
 struct RefCounted {
@@ -3706,19 +3717,19 @@ struct Cls {
     uint8_t unk200[0x600];
 };
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData(Cls* self, void** apObj)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData(Cls* self, NiPointer_BSSubBehaviorGraphSingletonData* apObj)
 {
-    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData(reinterpret_cast<uint8_t*>(self) + 0x800);
+    NiPointer_BSSubBehaviorGraphSingletonData* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_BSSubBehaviorGraphSingletonData(reinterpret_cast<uint8_t*>(self) + 0x800);
     if (pallocedObj == nullptr) {
         return false;
     }
-    void* old = *reinterpret_cast<void**>(pallocedObj);
-    void* nw = *apObj;
+    void* old = pallocedObj->m_pObject;
+    void* nw = apObj->m_pObject;
     if (old != nw) {
         if (nw != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
         }
-        *reinterpret_cast<void**>(pallocedObj) = nw;
+        pallocedObj->m_pObject = reinterpret_cast<BSSubBehaviorGraphSingletonData*>(nw);
         if (old != nullptr) {
             long v = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, -1) - 1;
             if (v == 0) {
@@ -3942,13 +3953,13 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSubBehaviorGraphSingletonData {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSubBehaviorGraphSingletonData(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSubBehaviorGraphSingletonData(layout::BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSubBehaviorGraphSingletonData
 

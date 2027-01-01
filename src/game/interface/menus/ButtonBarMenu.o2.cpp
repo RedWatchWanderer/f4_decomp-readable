@@ -12,6 +12,8 @@
 #include "shared/SinkLock.h"
 #include "BSFixedString.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSTOptional_SaveLoadMessageStringData.h"
+#include "layout/std_unique_ptr_ButtonHintDataVector.h"
 
 // @f4 0x140b07020  bsmenu/components/BSGFxFunctionHandler.h:88
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -308,9 +310,9 @@ void ButtonHintDataVector_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_unique_ptr_dtor_ButtonHintDataVector(void* apArg1)
+void std_unique_ptr_dtor_ButtonHintDataVector(layout::std_unique_ptr_ButtonHintDataVector* apArg1)
 {
-    void* arg1 = *(void**)apArg1;
+    void* arg1 = apArg1->_Myptr;
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);
@@ -349,6 +351,8 @@ void std_unique_ptr_dtor_ButtonHintDataWithClone(char* self)
 
 // @f4 0x140b076f0
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent {
+struct BSTEventValueData { layout::BSTOptional_SaveLoadMessageStringData OptionalValue; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -357,13 +361,13 @@ public:
 };
 void BSFixedStringCS_dtor(void* apThis);
 
-void BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent(char* apThis)
+void BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent(BSTEventValueData* apThis)
 {
-	if (*(apThis + 0x10))
+	if (apThis->OptionalValue.hasValue)
 	{
-		reinterpret_cast<BSFixedString*>(apThis + 8)->~BSFixedString();
+		reinterpret_cast<BSFixedString*>(reinterpret_cast<char*>(apThis) + 8)->~BSFixedString();
 		BSFixedStringCS_dtor(apThis);
-		*(apThis + 0x10) = false;
+		apThis->OptionalValue.hasValue = false;
 	}
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent
@@ -918,6 +922,8 @@ void BSTEventSinkButtonBarMenuUpdateEventPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140b080b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ButtonHintDataWithClone {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void ButtonHintData_dtor(uint64_t);
@@ -925,17 +931,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_ButtonHintDataWithClone(int64_t *self,char abFreeMemory)
+void BSTArray_Clear_ButtonHintDataWithClone(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
   int64_t *value3;
 
-  value3 = (int64_t *)*self;
+  value3 = (int64_t *)self->pBuffer;
   if (value3 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         value1 = *value3;
         if (value1 != 0) {
@@ -953,7 +959,7 @@ void BSTArray_Clear_ButtonHintDataWithClone(int64_t *self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -1836,9 +1842,9 @@ void ButtonHintDataVector_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_unique_ptr_Delete_ButtonHintDataVector(void* apArg1)
+void std_unique_ptr_Delete_ButtonHintDataVector(layout::std_unique_ptr_ButtonHintDataVector* apArg1)
 {
-    void* arg1 = *(void**)apArg1;
+    void* arg1 = apArg1->_Myptr;
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);

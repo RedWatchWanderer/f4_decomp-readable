@@ -1315,13 +1315,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
@@ -2558,20 +2558,22 @@ void BSTTupleFloatFloatArray::Clear(bool abFreeMemory)
 
 // @f4 0x1416f2690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSpeedSampleStateData {
+struct BSTArray_DirectionSampleData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_Clear_BSSpeedSampleStateData(int64_t *self,char abFreeMemory)
+void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_DirectionSampleData* self,char abFreeMemory)
 
 {
   int64_t *value1;
   uint64_t value2;
 
-  value1 = (int64_t *)*self;
+  value1 = (int64_t *)self->pBuffer;
   if (value1 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         if (*value1 != 0) {
           BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -2586,7 +2588,7 @@ void BSTArray_Clear_BSSpeedSampleStateData(int64_t *self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }

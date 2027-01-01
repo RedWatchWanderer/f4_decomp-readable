@@ -36,6 +36,8 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "enums/BSVisit.h"
 #include "shared/IOTask.h"
+#include "types/DestructibleObjectData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
@@ -339,15 +341,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BGSDestructibleObjectForm_ClearDataComponent(void** self) {
-    uint8_t* ptr = static_cast<uint8_t*>(self[1]);
+void BGSDestructibleObjectForm_ClearDataComponent(BGSDestructibleObjectForm* self) {
+    DestructibleObjectData* ptr = self->pData;
     if (ptr != nullptr) {
         DestructibleObjectData_dtor(ptr);
-        HeapFree(ptr);
-        self[1] = nullptr;
+        HeapFree(reinterpret_cast<uint8_t*>(ptr));
+        self->pData = nullptr;
         return;
     }
-    self[1] = nullptr;
+    self->pData = nullptr;
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearDataComponent
 
@@ -776,15 +778,15 @@ bool BGSDestructibleObjectForm_IsDestructible()
 
 // @f4 0x14013a330  shared/formcomponents/BGSDestructibleObjectForm.cpp:215
 namespace ns_BGSDestructibleObjectForm_GetObjectHealth {
-uint64_t BGSDestructibleObjectForm_GetDestructionForm();
+BGSDestructibleObjectForm* BGSDestructibleObjectForm_GetDestructionForm();
 
 uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
-    const uint64_t pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
+    BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
     if (!(pdestruct == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pdestruct + 0x8);
+        DestructibleObjectData* value2 = pdestruct->pData;
         if (!(value2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
+            const uint32_t value3 = value2->iHealth;
             return value3;
         }
         return 0;
@@ -3040,10 +3042,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3052,7 +3054,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable 
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -3075,8 +3077,8 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable 
 namespace ns_NiTMapBase_GetNext_TESObjectREFR {
 // Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
 struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
-struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext_TESObjectREFR(Node**,unsigned*,unsigned*);};
-void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,unsigned* key,unsigned* val){unsigned i;Node* pkItem=*pos;*key=pkItem->GetKey();*val=pkItem->value;if(pkItem->next){*pos=pkItem->next;}else{i=Hash(pkItem->GetKey());++i;for(;i<bucketCount;++i){pkItem=buckets[i];if(pkItem){*pos=pkItem;return;}}*pos=0;}}
+struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext_TESObjectREFR(Node**,layout::BSPointerHandle_TESObjectREFR*,unsigned*);};
+void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,layout::BSPointerHandle_TESObjectREFR* key,unsigned* val){unsigned i;Node* pkItem=*pos;key->iBits = pkItem->GetKey();*val=pkItem->value;if(pkItem->next){*pos=pkItem->next;}else{i=Hash(pkItem->GetKey());++i;for(;i<bucketCount;++i){pkItem=buckets[i];if(pkItem){*pos=pkItem;return;}}*pos=0;}}
 }   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
 
 // @f4 0x14013ec10  gamebryo/corelibs/nianimation/NiControllerManager.inl:23
@@ -3148,9 +3150,9 @@ struct HashTable {
 };
 
 // NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint: maps the key behind a pointer to a bucket index.  src: reasoned name (placeholder kept)
-uint32_t NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(HashTable* table, const uint32_t* key)
+uint32_t NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* key)
 {
-    return (uint32_t)((uint64_t)*key % table->capacity);
+    return (uint32_t)((uint64_t)key->iBits % table->capacity);
 }
 }   // namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 

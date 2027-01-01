@@ -1009,28 +1009,31 @@ CollectMeshes* NVFlex_CollectMeshes_ctor(CollectMeshes* self)
 
 // @f4 0x140260cc0  VC/ostream:103
 namespace ns_std_basic_ostream_Sentry_base_ctor {
+class basic_ostream_char;
+struct _Sentry_base { basic_ostream_char* _Myostr; };   // the members used here
+
 // src: PC_PDB_2019 0x140260cc0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t* imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ;
 
-uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* self, uint8_t* _Ostr)
+uint64_t std_basic_ostream_Sentry_base_ctor(_Sentry_base* self, uint8_t* _Ostr)
 {
     uint64_t t0;
     int32_t t1;
     uint64_t r2;
-    uint64_t t3;
+    basic_ostream_char* t3;
     uint64_t t4;
     int32_t t5;
     uint64_t r6;
-    *(uint64_t*)(self) = (uint64_t)_Ostr;
+    self->_Myostr = reinterpret_cast<basic_ostream_char*>(_Ostr);
     t0 = *(uint64_t*)(_Ostr);
     t1 = *(int32_t*)((uint8_t*)(uint8_t*)t0 + 0x4);
     r2 = ((uint64_t (*)(uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t1 + (uint64_t)_Ostr));
     if ((r2 != (uint64_t)0)) {
-        t3 = *(uint64_t*)(self);
+        t3 = self->_Myostr;
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         t5 = *(int32_t*)((uint8_t*)(uint8_t*)t4 + 0x4);
-        r6 = ((uint64_t (*)(uint64_t, uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t5 + t3), t3);
+        r6 = ((uint64_t (*)(uint64_t, uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t5 + reinterpret_cast<uint64_t>(t3)), reinterpret_cast<uint64_t>(t3));
         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x8))(r6);
     }
     return (uint64_t)self;
@@ -1412,6 +1415,9 @@ void std_locale_dtor(ObjectA** objectPtr)
 
 // @f4 0x1402611a0  VC/ostream:133
 namespace ns_std_basic_ostream_sentry_dtor {
+class basic_ostream_char;
+struct sentry { basic_ostream_char* _Myostr; };   // the members used here
+
 struct BasicOstreamVtable
 {
     uint8_t pad00[4];
@@ -1439,16 +1445,16 @@ extern "C" __declspec(dllimport) void imp_Osfx_basic_ostream_DU_char_traits_D_st
 extern "C" __declspec(dllimport) BasicStreambuf* imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(const void* ios);
 
 // src: PC_PDB_2019 0x1402611a0
-void std_basic_ostream_sentry_dtor(void* self)
+void std_basic_ostream_sentry_dtor(sentry* self)
 {
-    imp_Osfx_basic_ostream_DU_char_traits_D_std_std_QEAAXXZ(*(void**)self);
-    BasicOstreamVtable* vtable = (*(BasicOstream**)self)->vtable;
-    BasicOstream* ios = (BasicOstream*)((uint8_t*)(*(BasicOstream**)self) + vtable->offset04);
+    imp_Osfx_basic_ostream_DU_char_traits_D_std_std_QEAAXXZ(self->_Myostr);
+    BasicOstreamVtable* vtable = reinterpret_cast<BasicOstream*>(self->_Myostr)->vtable;
+    BasicOstream* ios = (BasicOstream*)((uint8_t*)(self->_Myostr) + vtable->offset04);
     BasicStreambuf* streambuf = imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(ios);
     if (streambuf)
     {
-        vtable = (*(BasicOstream**)self)->vtable;
-        ios = (BasicOstream*)((uint8_t*)(*(BasicOstream**)self) + vtable->offset04);
+        vtable = reinterpret_cast<BasicOstream*>(self->_Myostr)->vtable;
+        ios = (BasicOstream*)((uint8_t*)(self->_Myostr) + vtable->offset04);
         streambuf = imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(ios);
         BasicStreambufVtable* streambufVtable = streambuf->vtable;
         streambufVtable->Unknown10(streambuf);

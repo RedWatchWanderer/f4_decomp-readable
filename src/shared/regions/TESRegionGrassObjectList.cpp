@@ -641,6 +641,12 @@ void BSSimpleList_TESRegionGrassObject_Remove(ListNode* list, void* const* item,
 
 // @f4 0x140292020  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESRegionGrassObject_RemoveAll {
+struct BSSimpleList_TESRegionGrassObject   // the members used here
+{
+    TESRegionGrassObject* m_item;   // 0x00
+    BSSimpleList_TESRegionGrassObject* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -655,26 +661,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESRegionGrassObject_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESRegionGrassObject_RemoveAll(BSSimpleList_TESRegionGrassObject* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESRegionGrassObject* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESRegionGrassObject_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESRegionGrassObject_RemoveAll(reinterpret_cast<BSSimpleList_TESRegionGrassObject*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESRegionGrassObject*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_RemoveAll
 

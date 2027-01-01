@@ -13,6 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 #include "types/NiNode.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
@@ -321,6 +322,9 @@ bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMesh
 }   // namespace ns_NiPSysMeshUpdateModifier_IsEqual
 
 // @f4 0x141c65d00  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:132
+namespace ns_NiPSysMeshUpdateModifier_ProcessClone {
+struct NiPSysMeshUpdateModifier { char pad00[0x30]; layout::NiTObjectArray_NiAVObject m_kMeshes; };   // the members used here
+
 uint64_t NiPSysModifier_ProcessClone();
 class DispatchInterface_35 {
 public:
@@ -359,16 +363,16 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
+void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint64_t kCloning)
 {
     const uint64_t callResult211 = NiPSysModifier_ProcessClone();
-    const uint16_t value281 = *reinterpret_cast<const uint16_t*>(self + 0x42);
+    const uint16_t value281 = self->m_kMeshes.m_usSize;
     uint64_t loopValue1 = callResult211;
     uint32_t loopValue2 = 0;
     if (!(static_cast<uint16_t>(0) >= value281)) {
         for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-            loopValue1 = value341;
+            layout::NiPointer_NiAVObject* value341 = self->m_kMeshes.m_pBase;
+            loopValue1 = reinterpret_cast<uint64_t>(value341);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(loopValue2) * 8));
             if (!(value381 == 0)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
@@ -376,7 +380,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
                 const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->Invoke(kCloning);
                 loopValue1 = callResult531;
             }
-            const uint16_t value591 = *reinterpret_cast<const uint16_t*>(self + 0x42);
+            const uint16_t value591 = self->m_kMeshes.m_usSize;
             loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(value591));
             loopValue2 = (loopValue2 + 1);
             if (!(loopValue2 < static_cast<uint32_t>(loopValue1))) {
@@ -385,6 +389,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
         }
     }
 }
+}   // namespace ns_NiPSysMeshUpdateModifier_ProcessClone
 
 // @f4 0x141c65d60  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:236
 namespace ns_NiPSysMeshUpdateModifier_PostLinkObject {

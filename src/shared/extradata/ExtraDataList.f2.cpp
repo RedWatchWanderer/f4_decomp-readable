@@ -1004,15 +1004,15 @@ struct VectorObject
 
 // Looks the object up and stores the vector on it, creating it when absent.
 // src: reasoned name
-void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* arVelocity)
+void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const NiPoint3* arVelocity)
 {
     VectorObject* pextra = (VectorObject*)ExtraDataList_GetExtraData(self, EXTRA_WATER_CURRENT_ZONE_DATA);
 
     if (!pextra)
     {
-        if (NiPoint3_ZERO == arVelocity[0] &&
-            NiPoint3_ZERO_y == arVelocity[1] &&
-            NiPoint3_ZERO_z == arVelocity[2])
+        if (NiPoint3_ZERO == arVelocity->x &&
+            NiPoint3_ZERO_y == arVelocity->y &&
+            NiPoint3_ZERO_z == arVelocity->z)
             return;
 
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1025,9 +1025,9 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
             return;
     }
 
-    pextra->m_fField58 = arVelocity[0];
-    pextra->m_fField5C = arVelocity[1];
-    pextra->m_fField60 = arVelocity[2];
+    pextra->m_fField58 = arVelocity->x;
+    pextra->m_fField5C = arVelocity->y;
+    pextra->m_fField60 = arVelocity->z;
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity
 

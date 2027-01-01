@@ -53,16 +53,23 @@
 #include "enums/BSContainer.h"
 #include "types/MovementControllerNPC.h"
 #include "enums/PROCESS_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage.h"
+#include "layout/MovementControllerNPC.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementControllerNPC_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementControllerNPC_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MovementControllerNPC_lambda_3917b636_operator_call
@@ -2141,14 +2148,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLand(uint64_t self)
+uint64_t MovementControllerNPC_DoSetMotionDrivenLand(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 2;
+    self->eMovementType = 2;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLand
@@ -2159,14 +2166,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(uint64_t self)
+uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 3;
+    self->eMovementType = 3;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlight
@@ -2507,14 +2514,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetDirectControl(uint64_t self)
+uint64_t MovementControllerNPC_DoSetDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 7;
+    self->eMovementType = 7;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetDirectControl
@@ -2525,14 +2532,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetPlannerDirectControl(uint64_t self)
+uint64_t MovementControllerNPC_DoSetPlannerDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 8;
+    self->eMovementType = 8;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetPlannerDirectControl
@@ -2572,14 +2579,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(uint64_t self)
+uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 10;
+    self->eMovementType = 10;
     return callResult1;
 }
 
@@ -2589,14 +2596,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(uint64_t self)
+uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x198) = 11;
+    self->eMovementType = 11;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlightLow
@@ -3839,10 +3846,10 @@ namespace ns_MovementControllerNPC_lambda_2ba341cf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementControllerNPC_lambda_2ba341cf_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementControllerNPC_lambda_2ba341cf_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MovementControllerNPC_lambda_2ba341cf_operator_call
@@ -3852,10 +3859,10 @@ namespace ns_MovementControllerNPC_lambda_1043de38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementControllerNPC_lambda_1043de38_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementControllerNPC_lambda_1043de38_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MovementControllerNPC_lambda_1043de38_operator_call
@@ -4701,13 +4708,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, void** aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *aKey;
+            void* wanted = aKey->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -4738,16 +4745,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_2(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_2(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_2(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_2(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
@@ -4832,12 +4839,12 @@ extern "C" void MovementControllerAI_GetInterface_IMovementSetSprinting_Movement
 // @f4 0x140f2c630  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_MovementMessage(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -4847,15 +4854,15 @@ void BSTScatterTableBase_KillTable_MovementMessage(void* self, VisitFn fn, bool 
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x140f2c6c0  bscore/BSTScatterTable.h:962
@@ -5234,13 +5241,13 @@ namespace ns_IdleResultMovementData_ctor_MovementControllerNPC {
 extern "C" void IdleMovementData_ctor_MovementControllerNPC(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-extern "C" void* IdleResultMovementData_ctor_MovementControllerNPC(IdleResultMovementData* self, void* other)
+extern "C" void* IdleResultMovementData_ctor_MovementControllerNPC(IdleResultMovementData* self, IdleResultMovementData* other)
 {
     uint8_t* dst = reinterpret_cast<uint8_t*>(self);
-    uint8_t* src = reinterpret_cast<uint8_t*>(other);
+    IdleResultMovementData* src = other;
     IdleMovementData_ctor_MovementControllerNPC(self, other);
-    BSFixedString_ctor_2(dst + 0xD0, src + 0xD0);
-    self->IdleFormID = *reinterpret_cast<uint32_t*>(src + 0xD8);
+    BSFixedString_ctor_2(dst + 0xD0, &src->DynamicAnimationFilename);
+    self->IdleFormID = src->IdleFormID;
     return self;
 }
 }   // namespace ns_IdleResultMovementData_ctor_MovementControllerNPC
@@ -5587,12 +5594,12 @@ namespace ns_BSTScatterTableBase_dtor_MovementMessage {
 void BSTScatterTableKernel_NoOpFunctor_MovementMessage(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_MovementMessage(char* map)
+void BSTScatterTableBase_dtor_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -5603,16 +5610,16 @@ void BSTScatterTableBase_dtor_MovementMessage(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_MovementMessage
@@ -6670,22 +6677,24 @@ uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Count
 
 // @f4 0x140f2e6c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_IdleResultMovementData {
+struct BSTObjectArena_IdleResultMovementData { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 uint64_t BSTObjectArena_Reserve_IdleResultMovementData();
 uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t, uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_IdleResultMovementData(uint64_t self, uint64_t arElem)
+uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena_IdleResultMovementData* self, IdleResultMovementData* arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_IdleResultMovementData();
     if (!(callResult1 == 0)) {
-        IdleMovementData_ctor_MovementControllerNPC(callResult1, arElem);
-        BSFixedString_ctor_2(callResult1 + 0xd0, arElem + 0xd0);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arElem + 0xd8);
+        IdleMovementData_ctor_MovementControllerNPC(callResult1, reinterpret_cast<uint64_t>(arElem));
+        BSFixedString_ctor_2(callResult1 + 0xd0, reinterpret_cast<uint64_t>(&arElem->DynamicAnimationFilename));
+        const uint32_t value4 = arElem->IdleFormID;
         *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value6 = self->Size;
         return (value6 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value2 = self->Size;
     return (value2 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_IdleResultMovementData
@@ -7442,18 +7451,18 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 namespace ns_BSTScatterTableBase_GetAtImpl_MovementMessage {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_MovementMessage(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_MovementMessage(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_MovementMessage* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -7461,7 +7470,7 @@ bool BSTScatterTableBase_GetAtImpl_MovementMessage(const void* table, const uint
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -9158,16 +9167,16 @@ public:
     virtual bool DoWrite(uint32_t) = 0;
 };
 
-uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, uint64_t arVal)
+uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, OptWarpToMessage* arVal)
 {
-    BSPathingLocation_Write(arVal, arStream);
-    const float value3 = *reinterpret_cast<const float*>(arVal + 0x30);
+    BSPathingLocation_Write(reinterpret_cast<uint64_t>(arVal), arStream);
+    const float value3 = arVal->Angle.x;
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(arVal + 0x34);
+    const float value6 = arVal->Angle.y;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const float value9 = *reinterpret_cast<const float*>(arVal + 0x38);
+    const float value9 = arVal->Angle.z;
     reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(value9);
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arVal + 0x3c);
+    const uint32_t value12 = arVal->uiMessageCount;
     reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(value12);
     return 1;
 }

@@ -40,16 +40,21 @@
 #include "types/hkCommand.h"
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LoadedAreaBound_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool LoadedAreaBound_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1011,12 +1016,12 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 // @f4 0x140639520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_84b57a48_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool LoadedAreaBound_lambda_84b57a48_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool LoadedAreaBound_lambda_84b57a48_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1460,14 +1465,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, layout::hknpBodyId* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel(Object* object, layout::hknpBodyId* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->m_value, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(object);
@@ -1978,9 +1983,11 @@ Entry* BSTScatterTableKernel_GetOccupied_hknpBodyId(Entry* apStart, Entry* apEnd
 
 // @f4 0x14063a610  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId {
-uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t self, uint64_t apTable, uint64_t auiHashValue)
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(BSTScatterTableKernel* self, uint64_t apTable, uint64_t auiHashValue)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x4);
+    const uint32_t value1 = self->uiSize;
     return (((static_cast<uint64_t>((value1 - 1)) & static_cast<uint64_t>(static_cast<uint32_t>(auiHashValue))) << 4) + apTable);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId
@@ -2012,10 +2019,12 @@ void* BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QKey(void* self) { return self;
 
 // @f4 0x14063a6d0  bscore/bstset.h:91
 namespace ns_BSTSetBase_QSize_hknpBodyId {
+struct BSTSetBase { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTSetBase_QSize_hknpBodyId(const int* bounds)
+int BSTSetBase_QSize_hknpBodyId(const BSTSetBase* bounds)
 {
-    return bounds[3] - bounds[4];
+    return static_cast<int>(bounds->uiSize) - static_cast<int>(bounds->uiFree);
 }
 }   // namespace ns_BSTSetBase_QSize_hknpBodyId
 

@@ -14,6 +14,7 @@
 #include "shared/BSSemaphore.h"
 #include "shared/BSTAtomicValue.h"
 #include "enums/BSContainer.h"
+#include "layout/BSJobs_JobList.h"
 
 // @f4 0x141b50290  bssystem/BSJobs.cpp:1957
 namespace ns_BSJobs_JobList_ctor {
@@ -203,10 +204,10 @@ void JobList::BSJobs_JobList_Submit(const JobList* apWaitForJobList) const
 namespace ns_BSJobs_JobList_Wait {
 void BSJobs_JobListLocal_Wait(void* apObject);
 
-void BSJobs_JobList_Wait(void** apThis)
+void BSJobs_JobList_Wait(layout::BSJobs_JobList* apThis)
 {
-	if (*apThis)
-		BSJobs_JobListLocal_Wait(*apThis);
+	if (apThis->pJob)
+		BSJobs_JobListLocal_Wait(apThis->pJob);
 }
 }   // namespace ns_BSJobs_JobList_Wait
 
@@ -234,10 +235,10 @@ bool JobList::TryWait() const
 namespace ns_BSJobs_JobList_Reset {
 void BSJobs_JobListLocal_Reset(void* apObject);
 
-void BSJobs_JobList_Reset(void** apThis)
+void BSJobs_JobList_Reset(layout::BSJobs_JobList* apThis)
 {
-	if (*apThis)
-		BSJobs_JobListLocal_Reset(*apThis);
+	if (apThis->pJob)
+		BSJobs_JobListLocal_Reset(apThis->pJob);
 }
 }   // namespace ns_BSJobs_JobList_Reset
 
@@ -272,9 +273,9 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
-extern "C" void* BSJobs_JobList_GetName(void* self)
+extern "C" void* BSJobs_JobList_GetName(layout::BSJobs_JobList* self)
 {
-    void* p = *reinterpret_cast<void**>(self);
+    void* p = self->pJob;
     if (p != nullptr) {
         return reinterpret_cast<uint8_t*>(p) + 0x60;
     }
@@ -926,10 +927,10 @@ bool JobThreadStartLambda::BSJobs_lambda_5220284c_operator_call(BSJobs::JobThrea
 namespace ns_BSJobs_lambda_20c53c2e_operator_call {
 void BSJobs_JobListLocal_Wait(void* ptr);
 
-int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const void** apJobList)
+int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const layout::BSJobs_JobList* apJobList)
 {
-    if (*apJobList != nullptr)
-        BSJobs_JobListLocal_Wait(const_cast<void*>(*apJobList));
+    if (apJobList->pJob != nullptr)
+        BSJobs_JobListLocal_Wait(reinterpret_cast<void*>(apJobList->pJob));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSJobs_lambda_20c53c2e_operator_call

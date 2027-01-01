@@ -16,6 +16,8 @@
 #include "shared/BSTOptional.h"
 #include "MemoryManager.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140ae0090  game/interface/hud/HUDTutorialText.cpp:24
 struct Object;
@@ -54,12 +56,12 @@ Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned 
 // @f4 0x140ae0240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTutorialText_lambda_4951d418_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDTutorialText_lambda_4951d418_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDTutorialText_lambda_4951d418_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -69,12 +71,12 @@ bool HUDTutorialText_lambda_4951d418_operator_call(uint32_t* key, uint64_t* aHan
 namespace ns_HUDTutorialText_lambda_da44cb76_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // pinstanceS
 
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(__int64, __int64, int);  // Streamer<...>::RescheduleEntry
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(__int64, layout::BSResource_Entry_CpuBuffer*, int);  // Streamer<...>::RescheduleEntry
 
 // lambda operator(): reschedule the entry held by the handle, then report handled=false.  // src: PDB 1.10.155
-char HUDTutorialText_lambda_da44cb76_operator_call(const unsigned int* aHandle, __int64* entrySlot)
+char HUDTutorialText_lambda_da44cb76_operator_call(const unsigned int* aHandle, layout::BSResource_RHandleType_Entry_CpuBuffer* entrySlot)
 {
-    __int64 entry = *entrySlot;
+    layout::BSResource_Entry_CpuBuffer* entry = entrySlot->pEntry;
     if (entry)
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((__int64)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     return 0;

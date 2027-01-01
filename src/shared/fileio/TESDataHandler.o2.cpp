@@ -34,6 +34,15 @@
 #include "TESObjectREFR.h"
 #include "shared/BSSystemFile.h"
 #include "enums/BSResource.h"
+#include "types/BSSystemDir.h"
+#include "types/_FILETIME.h"
+#include "types/_WIN32_FIND_DATAA.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_bool.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
 
 // @f4 0x140128760  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -809,17 +818,25 @@ int BGSAddonNode::GetIndex() { return iIndex; }
 
 // @f4 0x140128c70  bssystem/win32/BSSystemDir_Win32.inl:32
 namespace ns_BSSystemDir_GetInfo {
-uint8_t BSSystemDir_GetInfo(uint64_t self, uint64_t arInfo)
+struct Info   // the members used here
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x114);
-    *reinterpret_cast<uint64_t*>(arInfo + 0x10) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x11c);
+    char pad00[0x8];
+    _FILETIME ModifyTime;   // 0x08
+    _FILETIME CreateTime;   // 0x10
+    unsigned __int64 uiFileSize;   // 0x18
+};
+
+uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = value1;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
     *reinterpret_cast<uint64_t*>(arInfo) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x124);
-    *reinterpret_cast<uint64_t*>(arInfo + 0x8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x130);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(self + 0x12c);
-    *reinterpret_cast<uint64_t*>(arInfo + 0x18) = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(value7));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = value5;
+    const uint32_t value7 = self->FindData_.nFileSizeLow;
+    const uint32_t value8 = self->FindData_.nFileSizeHigh;
+    arInfo->uiFileSize = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(value7));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -1044,29 +1061,33 @@ BSFixedStringBSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountEnt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Stream
 
 // @f4 0x140129050  shared/fileio/TESDataHandler.cpp:11269
+namespace ns_BarterFindFunctor_GetOriginalReference {
+struct BarterFindFunctor { char pad00[0xc]; layout::BSPointerHandle_TESObjectREFR hOriginalRef; };   // the members used here
+
 extern int BSUntypedPointerHandle_21_5_hNull;
 uint8_t * ExtraDataList_GetOriginalReference(uint8_t *, uint8_t *);
 
 inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
-uint8_t * BarterFindFunctor_GetOriginalReference(uint8_t *self, uint8_t *a1, uint8_t *a2)
+uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
 {
     int v1;
     uint8_t *originalReference;
-    int64_t v3;
+    layout::BGSInventoryItem_Stack* v3;
     uint64_t home_8;
 
-    v3 = *(int64_t *)(a2 + 8);
+    v3 = a2->spStackData.pPtr;
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
         v1 = *(int *)originalReference;
-        *(int *)(self + 0xc) = v1;
-        v3 = *(int64_t *)(v3 + 0x10);
+        self->hOriginalRef.iBits = v1;
+        v3 = v3->spNextStack.pPtr;
     } while (v1 == BSUntypedPointerHandle_21_5_hNull);
-    *(uint32_t *)a1 = *(uint32_t *)(self + 0xc);
+    *(uint32_t *)a1 = self->hOriginalRef.iBits;
     return a1;
 }
+}   // namespace ns_BarterFindFunctor_GetOriginalReference
 
 // @f4 0x140129120  bssystem/BSSystemFile.h:137
 extern "C" {
@@ -1172,6 +1193,8 @@ HashBucket* BSTScatterTableKernel_HashToEntry_TESDataHandler(HashTableHeader* ta
 
 // @f4 0x140129250  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_2 {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry18
 {
 	void* pA;
@@ -1179,16 +1202,16 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESDataHandler_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESDataHandler_2(BSTScatterTableKernel* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_2
 
 // @f4 0x140129270  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(layout::BSTScatterTableKernel_unsigned_int_bool* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -1198,9 +1221,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx
 }
 
 // @f4 0x140129290  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(layout::BSTScatterTableKernel_unsigned_int_bool* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -1230,8 +1253,10 @@ HashBucket* BSTScatterTableKernel_HashToEntry_TESDataHandler_5(HashTableHeader* 
 
 // @f4 0x1401292d0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_6 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_6(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_6(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1263,8 +1288,10 @@ HashBucket* BSTScatterTableKernel_HashToEntry_BSFixedString_TESForm(HashTableHea
 
 // @f4 0x140129310  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_7 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_7(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_7(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1303,35 +1330,41 @@ unsigned int BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAlloca
 
 // @f4 0x140129360  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator(layout::BSTScatterTableKernel_unsigned_int_bool* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x140129370  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_TESObjectREFR_char {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESObjectREFR_char(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_TESObjectREFR_char(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_TESObjectREFR_char
 
 // @f4 0x140129380  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_TESForm {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_TESForm(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_TESForm(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_TESForm
 
 // @f4 0x140129390  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_Stream {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_Stream(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_Stream(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_Stream
 
@@ -2691,14 +2724,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSResource(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_BSResource(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -3631,6 +3664,9 @@ void BSTArray_TESForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
 
 // @f4 0x14012b960  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESFile_RemoveAll {
+class TESFile;
+struct BSSimpleList_TESFile { TESFile* m_item; BSSimpleList_TESFile* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3645,26 +3681,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESFile_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESFile_RemoveAll(BSSimpleList_TESFile* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESFile* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESFile_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESFile_RemoveAll(reinterpret_cast<BSSimpleList_TESFile*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESFile*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESFile_RemoveAll
 
@@ -4604,10 +4640,10 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void TESObjectREFR_SetExtra(TESObjectREFR* self, void** aspExtraList)
+extern "C" void TESObjectREFR_SetExtra(TESObjectREFR* self, layout::BSTSmartPointer_ExtraDataList* aspExtraList)
 {
     BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler(reinterpret_cast<uint8_t*>(self) + 0x100);
-    RefCounted* obj = static_cast<RefCounted*>(*aspExtraList);
+    RefCounted* obj = reinterpret_cast<RefCounted*>(aspExtraList->pPtr);
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             ExtraDataList_dtor(obj);

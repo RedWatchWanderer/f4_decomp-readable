@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/TESRegionData.h"
 #include "enums/REGION_DATA_ID.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x14028cc70  shared/regions/TESRegionDataLandscape.cpp:28
 namespace ns_TESRegionDataLandscape_ctor {
@@ -160,7 +161,7 @@ public:
     void* unk08;    // +0x08
     char* pCanopyShadowTexture;    // +0x10
 
-    bool TESRegionDataLandscape_SetCanopyShadowTexture(const char** arg);
+    bool TESRegionDataLandscape_SetCanopyShadowTexture(const layout::BSStringT_char_DynamicMemoryManagementPol* arg);
 };
 
 extern "C" int BSFixedString_QLength(char*);
@@ -169,14 +170,14 @@ extern "C" void BSFixedString_operator_shl(char*, const char*);
 
 extern "C" __declspec(thread) int etMemContextS;
 
-bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const char** aCanopyShadowTexture)
+bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const layout::BSStringT_char_DynamicMemoryManagementPol* aCanopyShadowTexture)
 {
     if (!this->pCanopyShadowTexture
         || (BSFixedString_QLength(this->pCanopyShadowTexture + 8)
-            && _stricmp(BSFixedString_QString(this->pCanopyShadowTexture + 8), *aCanopyShadowTexture ? *aCanopyShadowTexture : "") == 0))
+            && _stricmp(BSFixedString_QString(this->pCanopyShadowTexture + 8), aCanopyShadowTexture->pString ? aCanopyShadowTexture->pString : "") == 0))
         return false;
 
-    const char* name = *aCanopyShadowTexture ? *aCanopyShadowTexture : "";
+    const char* name = aCanopyShadowTexture->pString ? aCanopyShadowTexture->pString : "";
     char* lock = this->pCanopyShadowTexture;
     int saved = etMemContextS;
     etMemContextS = 0x62;

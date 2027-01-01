@@ -43,6 +43,8 @@
 #include "types/NiStream.h"
 #include "types/NiCamera.h"
 #include "types/NiTimeController.h"
+#include "types/NiUpdateData.h"
+#include "layout/NiPointer_NiCollisionObject.h"
 
 // @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -626,15 +628,15 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
 // Reasoned: this node when it has the key, else NULL.
 struct NiAVObject_GetObjectByName_Node
 {
-    NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName(void* const* key);
+    NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName(const BSFixedString* key);
 
     uint8_t unk00[0x10];
     void*   key; // 0x10
 };
 
-NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_GetObjectByName(void* const* kName)
+NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_GetObjectByName(const BSFixedString* kName)
 {
-    return key == *kName ? this : NULL;
+    return key == kName->pData ? this : NULL;
 }
 
 // @f4 0x141ba3dc0  gamebryo/corelibs/nimain/NiAVObject.cpp:361
@@ -1950,9 +1952,9 @@ bool NiObjectNET::HasControllerWithFlag100() const
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 
 // @f4 0x141ba4840  gamebryo/corelibs/nimain/NiAVObject.cpp:120
-void NiAVObject_DetachParent(void* self)
+void NiAVObject_DetachParent(NiAVObject* self)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
+    self->m_pkParent = nullptr;
 }
 
 // @f4 0x141ba4990  gamebryo/corelibs/nimain/NiAVObject.cpp:396
@@ -2061,9 +2063,9 @@ uint32_t NiTimeController::NiTimeController_QMandatoryUpdate() const
 
 // @f4 0x141ba4ac0  gamebryo/corelibs/nimain/NiObject.h:108
 // src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields12And14(uint8_t* fields) {
-    *reinterpret_cast<uint16_t*>(fields + 18) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 20) = 0;
+void InitializeFields12And14(NiUpdateData* fields) {
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(fields) + 18) = 0;
+    fields->RenderObjects = 0;
 }
 
 // @f4 0x141ba4ad0  gamebryo/corelibs/nimain/NiAVObject.inl:382
@@ -2074,9 +2076,9 @@ void NiAVObject_UpdateWorldBound(NiAVObject*)
 }
 
 // @f4 0x141ba4ae0  gamebryo/corelibs/nimain/nismartpointer.h:191
-__int64 NiPointer_NiCollisionObject_getPtr(const __int64* value)
+NiCollisionObject* NiPointer_NiCollisionObject_getPtr(const layout::NiPointer_NiCollisionObject* value)
 {
-    return *value;
+    return value->m_pObject;
 }
 
 // @f4 0x142aeec20  gamebryo/corelibs/nimain/NiAVObject.cpp:31

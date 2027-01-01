@@ -12,6 +12,9 @@
 #include <cstdint>
 #include <stdlib.h>
 #include "enums/hkbInternal_hks_netTransport_Status.h"
+#include "layout/LuaPlus_LuaObject.h"
+#include "layout/hkbInternal_lua_State.h"
+#include "layout/hks_ApiStack.h"
 
 // @f4 0x141a130a0  Havok/script/vm/debugger/Debugger.cpp:201
 struct vc0 {
@@ -1153,22 +1156,32 @@ void hkbInternal_hks_netTransport_dtor(netTransport* self)
 
 // @f4 0x141a14300  Havok/script/vm/debugger/netTransport.cpp:18
 namespace ns_hkbInternal_hks_netTransport_testBufferOverFlow {
+class Debugger;
+struct netTransport   // the members used here
+{
+    char pad00[0x8];
+    Debugger* m_parent;   // 0x08
+    char pad10[0x8];
+    char* m_recvBuffer;   // 0x18
+    unsigned __int64 m_recvBufferSize;   // 0x20
+};
+
 extern uint64_t hkbInternal_hks_Debugger_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_netTransport_testBufferOverFlow(int64_t self,uint64_t reqSize,bool copyContents)
+void hkbInternal_hks_netTransport_testBufferOverFlow(netTransport* self,uint64_t reqSize,bool copyContents)
 {
   uint64_t allocate;
 
-  if (*(uint64_t *)(self + 0x20) < reqSize) {
-    allocate = hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(reqSize));
-    if (*(int64_t *)(self + 0x18) != 0) {
+  if (self->m_recvBufferSize < reqSize) {
+    allocate = hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(0), (uint64_t)(0), (uint64_t)(reqSize));
+    if (self->m_recvBuffer != 0) {
       if (copyContents != '\0') {
-        memcpy((void *)(allocate), (const void *)(*(int64_t *)(self + 0x18)), (size_t)(*(uint64_t *)(self + 0x20)));
+        memcpy((void *)(allocate), (const void *)(self->m_recvBuffer), (size_t)(self->m_recvBufferSize));
       }
-      hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0));
+      hkbInternal_hks_Debugger_Allocate((uint64_t)(self->m_parent), (uint64_t)(self->m_recvBuffer), (uint64_t)(self->m_recvBufferSize), (uint64_t)(0));
     }
-    *(uint64_t *)(self + 0x18) = allocate;
-    *(uint64_t *)(self + 0x20) = reqSize;
+    self->m_recvBuffer = reinterpret_cast<char*>(allocate);
+    self->m_recvBufferSize = reqSize;
   }
   return;
 }
@@ -1865,21 +1878,21 @@ extern void hkbInternal_lua_pushfstring(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_obj_tolstring(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_LuaPlus_ReportStackTrace(uint64_t, uint64_t);
 
-void hkbInternal_LuaPlus_ReportBadArgument(int64_t L,uint32_t narg)
+void hkbInternal_LuaPlus_ReportBadArgument(layout::hkbInternal_lua_State* L,uint32_t narg)
 {
   uint64_t tolstring;
   uint64_t value2;
 
   hkbInternal_lua_pushfstring((uint64_t)(L), (uint64_t)("bad argument #%d"), (uint64_t)(narg));
-  value2 = *(int64_t *)(L + 0x48) - 0x10;
-  if (value2 < *(uint64_t *)(L + 0x50)) {
+  value2 = reinterpret_cast<int64_t>(L->m_apistack.top) - 0x10;
+  if (value2 < reinterpret_cast<uint64_t>(L->m_apistack.base)) {
     tolstring = 0;
   }
   else {
     tolstring = hkbInternal_hks_obj_tolstring((uint64_t)(L), (uint64_t)(value2), (uint64_t)(0));
   }
   hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(L), (uint64_t)(tolstring));
-  *(int64_t *)(L + 0x48) = *(int64_t *)(L + 0x48) + -0x10;
+  L->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(L->m_apistack.top) + -0x10);
   return;
 }
 
@@ -3384,40 +3397,40 @@ void LuaObject::RegisterHelper(void* funcName, void* function, int nupvalues,
 
 // @f4 0x141a16b00  Havok/script/vm/luaplus/LuaObject.cpp:24
 namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList {
-void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(int64_t *self,int64_t state)
+void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(layout::LuaPlus_LuaObject* self,int64_t state)
 {
   int64_t value1;
 
-  *self = state;
+  self->m_state = reinterpret_cast<layout::LuaPlus_LuaState*>(state);
   value1 = *(int64_t *)(*(int64_t *)(state + 0x10) + 0x588);
   if (value1 == 0) {
-    *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = self;
-    self[3] = 0;
-    self[4] = 0;
+    *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = reinterpret_cast<int64_t*>(self);
+    self->m_next = nullptr;
+    self->m_prev = nullptr;
     return;
   }
-  self[3] = value1;
-  *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = self;
-  *(int64_t **)(self[3] + 0x20) = self;
-  self[4] = 0;
+  self->m_next = reinterpret_cast<layout::LuaPlus_LuaObject*>(value1);
+  *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = reinterpret_cast<int64_t*>(self);
+  self->m_next->m_prev = self;
+  self->m_prev = nullptr;
   return;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList
 
 // @f4 0x141a16b50  Havok/script/vm/luaplus/LuaObject.cpp:46
-void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *self)
+void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(layout::LuaPlus_LuaObject* self)
 {
-  if (*self != 0) {
-    if (self[4] == 0) {
-      *(int64_t *)(*(int64_t *)(*self + 0x10) + 0x588) = self[3];
+  if (self->m_state != 0) {
+    if (self->m_prev == 0) {
+      *(int64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self->m_state) + 0x10) + 0x588) = reinterpret_cast<int64_t>(self->m_next);
     }
     else {
-      *(int64_t *)(self[4] + 0x18) = self[3];
+      self->m_prev->m_next = self->m_next;
     }
-    if (self[3] != 0) {
-      *(int64_t *)(self[3] + 0x20) = self[4];
+    if (self->m_next != 0) {
+      self->m_next->m_prev = self->m_prev;
     }
-    *self = 0;
+    self->m_state = nullptr;
   }
   return;
 }
@@ -3426,9 +3439,9 @@ void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *self)
 namespace ns_hkbInternal_LuaPlus_LuaObject_ChangeState {
 extern "C" void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(void*);
 extern "C" void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(void*, void*);
-void hkbInternal_LuaPlus_LuaObject_ChangeState(void* self, void* state) {
+void hkbInternal_LuaPlus_LuaObject_ChangeState(layout::LuaPlus_LuaObject* self, void* state) {
 
-    if (state == *(void**)self) return;
+    if (state == self->m_state) return;
     hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(self);
     hkbInternal_LuaPlus_LuaObject_AddToLinkedList(self, state);
 }
@@ -3856,15 +3869,18 @@ void hkbInternal_hksf_rename(void)
 
 // @f4 0x141a16f00  Havok/script/vm/platform/file/filewindows.cpp:169
 namespace ns_hkbInternal_hksf_fileLength {
+struct _iobuf;
+struct HksFile { _iobuf* m_file; };   // the members used here
+
 extern "C" __declspec(dllimport) long ftell(void* stream);
 extern "C" __declspec(dllimport) int fseek(void* stream, long offset, int origin);
 
-int64_t hkbInternal_hksf_fileLength(void** file)
+int64_t hkbInternal_hksf_fileLength(HksFile* file)
 {
-    int64_t position = ftell(*file);
-    fseek(*file, 0, 2);
-    int64_t size = ftell(*file);
-    fseek(*file, static_cast<long>(position), 0);
+    int64_t position = ftell(file->m_file);
+    fseek(file->m_file, 0, 2);
+    int64_t size = ftell(file->m_file);
+    fseek(file->m_file, static_cast<long>(position), 0);
     return size;
 }
 }   // namespace ns_hkbInternal_hksf_fileLength

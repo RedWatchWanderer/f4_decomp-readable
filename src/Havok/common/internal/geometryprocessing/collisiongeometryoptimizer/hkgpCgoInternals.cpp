@@ -16,6 +16,8 @@
 #include "fields/hkgpCgoInternal.h"
 #include "types/hkGeometry.h"
 #include "enums/hkgpCgo_Config_VertexSemantic.h"
+#include "layout/hkArray_int.h"
+#include "layout/hkgpCgoInternal_HTriangle.h"
 
 // @f4 0x1419ef240  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -1911,7 +1913,7 @@ struct PtrArrayOwner {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 
-void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrArrayOwner* owner, const uint64_t* item)
+void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrArrayOwner* owner, const layout::hkgpCgoInternal_HTriangle* item)
 {
     PtrArray* array = owner->array;
 
@@ -1920,7 +1922,7 @@ void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrA
 
     uint64_t* slot = &array->data[array->size];
     if (slot != 0)
-        *slot = *item;
+        *slot = reinterpret_cast<uint64_t>(item->m_triangle);
     ++array->size;
 }
 }   // namespace ns_hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call
@@ -2135,14 +2137,14 @@ struct LocalPtrArray {
 
 void hkArrayUtil_reserveMore(void* lock, LocalPtrArray* array, int32_t itemSize);
 
-void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* alloc, void** t)
+void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* alloc, layout::hkgpCgoInternal_HTriangle* t)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);
 
     void** slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *t;
+        *slot = t->m_triangle;
     ++array->size;
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_pushBack
@@ -2988,14 +2990,14 @@ struct EntryArray {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
+void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack(EntryArray* array, const layout::hkgpCgoInternal_HTriangle* e)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
     uint64_t* slot = &array->items[array->size];
     if (slot != 0)
-        *slot = *e;
+        *slot = reinterpret_cast<uint64_t>(e->m_triangle);
     ++array->size;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack
@@ -3871,40 +3873,49 @@ template void hkArray<hkgpCgoInternal::VertexInfo, hkContainerHeapAllocator>::se
 }   // namespace ns_hkArray_hkgpCgoInternal_VertexInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1419f71b0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+void hkArray_int_hkContainerHeapAllocator_swap(layout::hkArray_int* self,layout::hkArray_int* a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = reinterpret_cast<uint64_t>(self->m_data);
+  self->m_data = a->m_data;
+  a->m_data = reinterpret_cast<int*>(value2);
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
 
 // @f4 0x1419f71e0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap {
+struct hkArray_HTriangle   // the members used here
+{
+    layout::hkgpCgoInternal_HTriangle* m_data;   // 0x00
+    int m_size;   // 0x08
+    int m_capacityAndFlags;   // 0x0c
+};
+
+void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(hkArray_HTriangle* self,hkArray_HTriangle* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  layout::hkgpCgoInternal_HTriangle* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap
 
 // @f4 0x1419f7210  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:46
 namespace ns_hkgpCgoInternal_HTriangle_triangle {

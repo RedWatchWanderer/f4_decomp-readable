@@ -37,6 +37,9 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/CategoryFadeDesc.h"
+#include "layout/BSTBTreePolicy_BSGameSound.h"
+#include "layout/BSTList_BSGameSound.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x141ae28c0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
@@ -351,22 +354,24 @@ void DeferMessage(RenderCommand* arMsgToDefer) {
 
 // @f4 0x141ae2cd0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSGameSound {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSGameSound(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_BSGameSound(layout::BSTBTreePolicy_BSGameSound* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_BSGameSound* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSGameSound
@@ -435,15 +440,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_BSGameSound_BSTListHeapAllocator_DestroyList(void* apArg1)
+void BSTList_BSGameSound_BSTListHeapAllocator_DestroyList(layout::BSTList_BSGameSound* apArg1)
 {
-    void* lValue = *(void**)apArg1;
+    void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
-    *(void**)apArg1 = 0;
+    apArg1->pList = nullptr;
 }
 
 // @f4 0x141ae2df0  bscore/BSTScatterTable.h:211
@@ -3375,17 +3380,18 @@ void BSTBTreePolicy_MoveToNode_BSGameSound(uint64_t* destination, uint32_t desti
 
 // @f4 0x141ae5730  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSGameSound {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSGameSound(void* pool)
+void* BSTBTreePolicy_NewNode_BSGameSound(layout::BSTBTreePolicy_BSGameSound* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
@@ -6012,16 +6018,18 @@ int64_t * BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayItera
 
 // @f4 0x141ae8580  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 extern void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_PendingAudioIO_BSTArrayHeapAllocator_DestructItems(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x40);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x40);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint
@@ -6158,6 +6166,9 @@ bool BSTScatterTableBase_RemoveImpl_NiPoint3(HashMap* a_map, void** aKey)
 
 // @f4 0x141ae8810  bscore/bstlist.inl:946
 namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast {
+struct BSTListNode_BSGameSound { char pad00[0x8]; BSTListNode_BSGameSound* pPrev; };   // the members used here
+struct BSTList_BSGameSound { BSTListNode_BSGameSound* pList; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -6168,9 +6179,9 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast(void* self)
+extern "C" void BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast(BSTList_BSGameSound* self)
 {
-    Node* pnode = *reinterpret_cast<Node**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 8);
+    Node* pnode = reinterpret_cast<Node*>(self->pList->pPrev);
     pnode->next->prev = pnode->prev;
     pnode->prev->next = pnode->next;
     pnode->next = nullptr;
@@ -7634,6 +7645,9 @@ void BSTScatterTableBase_SetAtImpl_BSAudioManager_4(HashMap* map, const uint32_t
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_4
 
 // @f4 0x141aeabc0  bsaudio/BSSoundMessage.h:66
+namespace ns_BSSoundMessage_SetSPData {
+struct BSSoundMessage { char pad00[0x20]; layout::NiPointer_NiAVObject spData; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -7650,12 +7664,12 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
+uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVObject* arspIn)
 {
     uint64_t outputValue1;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    NiAVObject* value151 = self->spData.m_pObject;
     if (!(value151 == 0)) {
-        outputValue1 = value151;
+        outputValue1 = reinterpret_cast<uint64_t>(value151);
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
         NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value491 = outputValue1;
@@ -7667,21 +7681,21 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
             }
         }
     }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arspIn);
+    NiAVObject* value711 = self->spData.m_pObject;
+    NiAVObject* value751 = arspIn->m_pObject;
     if (value711 == value751) {
-        return value751;
+        return reinterpret_cast<uint64_t>(value751);
     } else {
         if (!(value751 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x20) = value751;
+        self->spData.m_pObject = value751;
         if (value711 == 0) {
-            return value751;
+            return reinterpret_cast<uint64_t>(value751);
         } else {
             const uint32_t atomicValue1011 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
             if (atomicValue1011 != 0) {
-                return value751;
+                return reinterpret_cast<uint64_t>(value751);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
                 const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
@@ -7690,6 +7704,7 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
         }
     }
 }
+}   // namespace ns_BSSoundMessage_SetSPData
 
 // @f4 0x141aeae10  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade {

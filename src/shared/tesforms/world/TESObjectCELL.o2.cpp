@@ -81,6 +81,12 @@
 #include "types/NiCamera.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NiAVObject.h"
+#include "types/NiUpdateData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/NiPointer_TESObjectREFR.h"
+#include "layout/TESWorldSpace.h"
 
 // @f4 0x1403cefd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -1470,14 +1476,14 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, BSMultiBoundNode** aValue)
+bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, BSMultiBoundNode** aValue)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[(table->mask - 1) & auiHashValue];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -4705,38 +4711,42 @@ Entry* BSTScatterTableBase_ctor_bhkPhysicsSystem(Entry* entry)
 
 // @f4 0x1403d34c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiNode_TESObjectREFR
 
 // @f4 0x1403d3500  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem
@@ -4880,13 +4890,16 @@ void** DecalApplier_ctor(void** apThis)
 
 // @f4 0x1403d3ea0  shared/tesforms/world/TESObjectCELL.cpp:597
 namespace ns_CELLJobs_TransUpdateFunctor_ctor {
-uint64_t CELLJobs_TransUpdateFunctor_operator_call(uint64_t, uint64_t);
+struct AnimatedRefJobData { layout::NiPointer_NiAVObject sp3D; };   // the members used here
+struct TransUpdateFunctor { const AnimatedRefJobData* rData; NiUpdateData* rUpdateData; };   // the members used here
 
-uint64_t CELLJobs_TransUpdateFunctor_ctor(uint64_t self, uint64_t arData, uint64_t arUpdateData)
+uint64_t CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor*, NiAVObject*);
+
+TransUpdateFunctor* CELLJobs_TransUpdateFunctor_ctor(TransUpdateFunctor* self, AnimatedRefJobData* arData, uint64_t arUpdateData)
 {
-    *reinterpret_cast<uint64_t*>(self) = arData;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = arUpdateData;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData);
+    self->rData = arData;
+    self->rUpdateData = reinterpret_cast<NiUpdateData*>(arUpdateData);
+    NiAVObject* value3 = arData->sp3D.m_pObject;
     CELLJobs_TransUpdateFunctor_operator_call(self, value3);
     return self;
 }
@@ -10308,26 +10321,36 @@ void ChunkQueue_PopFrontItem(ChunkQueue* q, bool abFreeMemory)
 
 // @f4 0x1403d9800  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_CollectedObjectData {
+struct Page;
+struct BSTObjectArena   // the members used here
+{
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    char pad10[0x20];
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
 uint64_t BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(uint64_t);
 uint64_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(uint64_t);
 uint64_t BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage_CollectedObjectData(uint64_t, uint32_t);
+uint64_t BSTObjectArena_RemoveHeadPage_CollectedObjectData(BSTObjectArena*, uint32_t);
 
-void BSTObjectArena_ClearFront_CollectedObjectData(uint64_t self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_CollectedObjectData(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x80);
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x40);
     BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(value1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0xc0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value7 < (value5 + 0x3000))) {
+    Page* value5 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0xc0);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(value7 < (reinterpret_cast<uint64_t>(value5) + 0x3000))) {
         BSTObjectArena_RemoveHeadPage_CollectedObjectData(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+    self->Size = (self->Size - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CollectedObjectData
@@ -10931,6 +10954,8 @@ void NodeAllocator::Free(PooledNode* pkItem)
 
 // @f4 0x1403d9f70  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_CollectedObjectData {
+struct Node { char pad00[0xa0]; Node* pNodes[11]; unsigned int uiUsedEntries; };   // the members used here
+
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
 struct BSTBTreePolicy_DeleteNode_CollectedObjectData_Struct {
@@ -10941,7 +10966,7 @@ struct BSTBTreePolicy_DeleteNode_CollectedObjectData_Struct {
     void* unk18;
 };
 
-extern "C" void BSTBTreePolicy_DeleteNode_CollectedObjectData(BSTBTreePolicy_DeleteNode_CollectedObjectData_Struct* self, uint8_t* apNode, uint8_t abFreeMemory)
+extern "C" void BSTBTreePolicy_DeleteNode_CollectedObjectData(BSTBTreePolicy_DeleteNode_CollectedObjectData_Struct* self, Node* apNode, uint8_t abFreeMemory)
 {
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(self);
@@ -10949,9 +10974,9 @@ extern "C" void BSTBTreePolicy_DeleteNode_CollectedObjectData(BSTBTreePolicy_Del
         return;
     }
     void* prev = self->unk18;
-    *reinterpret_cast<uint32_t*>(apNode + 0xF8) = 0;
-    *reinterpret_cast<void**>(apNode + 0xA0) = prev;
-    self->unk18 = apNode;
+    apNode->uiUsedEntries = 0;
+    apNode->pNodes[0] = reinterpret_cast<Node*>(prev);
+    self->unk18 = reinterpret_cast<uint8_t*>(apNode);
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_CollectedObjectData
 
@@ -11783,11 +11808,14 @@ ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* cons
 
 // @f4 0x1403dafa0  bscore/BSTArray.inl:865
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex {
-int64_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
+struct BSTArray { void* pBuffer; };   // the members used here
+struct BSTArrayIterator { const layout::NiPointer_TESObjectREFR* pCurrent; };   // the members used here
+
+int64_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex(BSTArray* rcx, BSTArrayIterator* aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
-    int64_t b = *reinterpret_cast<int64_t*>(rcx);
-    return (a - b) >> 3;
+    const layout::NiPointer_TESObjectREFR* a = aWhere->pCurrent;
+    int64_t b = reinterpret_cast<int64_t>(rcx->pBuffer);
+    return (reinterpret_cast<int64_t>(a) - b) >> 3;
 }
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex
 
@@ -11832,25 +11860,28 @@ LOADED_CELL_DATA* TESObjectCELL::GetLoadedData() { return pLoadedData; }
 
 // @f4 0x1403daff0  shared/pathfinding/navmesh/NavMeshArray.h:255
 namespace ns_NavMeshArray_GetNavMeshByID {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct NavMeshArray { BSTArray NavMeshes; };   // the members used here
+
 typedef uint64_t code_t(...);
 
 extern uint64_t NavMeshArray_ArrayAccessLock;
 void BSReadWriteLock_LockForRead(uint64_t);
 void BSReadWriteLock_UnlockRead(uint64_t);
 
-int64_t * NavMeshArray_GetNavMeshByID(int64_t *a1,int64_t *a2,unsigned int auiNavMeshID)
+int64_t * NavMeshArray_GetNavMeshByID(NavMeshArray* a1,int64_t *a2,unsigned int auiNavMeshID)
 {
   int64_t *pl2;
   uint32_t u4;
 
   BSReadWriteLock_LockForRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
   u4 = 0;
-  if (*(uint32_t *)(a1 + 2) != 0) {
+  if (a1->NavMeshes.iSize != 0) {
     int64_t l1;
-    pl2 = (int64_t *)*a1;
+    pl2 = (int64_t *)a1->NavMeshes.pBuffer;
     do {
       if (*(int *)(*pl2 + 0x14) == auiNavMeshID) {
-        l1 = ((int64_t *)*a1)[u4];
+        l1 = ((int64_t *)a1->NavMeshes.pBuffer)[u4];
         *a2 = l1;
         if (l1 != 0) {
           _InterlockedIncrement((long *)(l1 + 0x30));
@@ -11862,7 +11893,7 @@ int64_t * NavMeshArray_GetNavMeshByID(int64_t *a1,int64_t *a2,unsigned int auiNa
       }
       ++u4;
       pl2 = pl2 + 1;
-    } while (u4 < *(uint32_t *)(a1 + 2));
+    } while (u4 < a1->NavMeshes.iSize);
   }
   *a2 = 0;
 BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
@@ -12064,9 +12095,9 @@ void* BGSEncounterZone_GetNoZone()
 
 // @f4 0x1403db220  shared/tesforms/world/TESWorldSpace.h:643
 namespace ns_TESWorldSpace_GetNorthRotation {
-float TESWorldSpace_GetNorthRotation(const void* self)
+float TESWorldSpace_GetNorthRotation(const layout::TESWorldSpace* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x2b8);
+    return self->fNorthRotation;
 }
 }   // namespace ns_TESWorldSpace_GetNorthRotation
 
@@ -12750,7 +12781,7 @@ struct BTree
     BTreeNode* root;
 };
 
-bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle(BTree* tree, const uint32_t* arKey)
+bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle(BTree* tree, const layout::BSPointerHandle_TESObjectREFR* arKey)
 {
     if (tree->root)
     {
@@ -12766,12 +12797,12 @@ bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle(BTree* tree, const uint32_t
                 do
                 {
                     uint32_t mid = (hi + lo) >> 1;
-                    if (*arKey <= node->keys[mid])
+                    if (arKey->iBits <= node->keys[mid])
                         hi = mid;
                     else
                         lo = mid + 1;
                 } while (lo < hi);
-                if (hi < count && node->keys[hi] == *arKey)
+                if (hi < count && node->keys[hi] == arKey->iBits)
                 {
                     found = true;
                     break;
@@ -13176,31 +13207,35 @@ Iterator PointerArray::BSTArray_RemoveAt_LOADED_CELL_DATA(Iterator aWhere)
 
 // @f4 0x1403dc8d0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_TESObjectCELL {
+struct AttachedRefData;
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArrayIterator { const AttachedRefData* pCurrent; };   // the members used here
+
 void BSTArrayBase_MoveItems(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint8_t * BSTArray_RemoveAt_TESObjectCELL(uint8_t *self,uint8_t *a1,int64_t *aWhere)
+uint8_t * BSTArray_RemoveAt_TESObjectCELL(BSTArray* self,uint8_t *a1,BSTArrayIterator* aWhere)
 {
     uint8_t *v1;
     uint32_t v2;
     struct { uint64_t v; } w_v3;
 
-    v1 = *(uint8_t **)(self + 8);
-    w_v3.v = (*aWhere - (int64_t)v1) >> 4;
+    v1 = reinterpret_cast<uint8_t*>(self->pBuffer);
+    w_v3.v = (reinterpret_cast<int64_t>(aWhere->pCurrent) - (int64_t)v1) >> 4;
     v2 = (uint32_t)w_v3.v;
-    if (*(int *)(self + 0x18) == 1) {
+    if (self->iSize == 1) {
         if (v1 != (uint8_t *)0x0) {
-            *(uint32_t *)(self + 0x18) = 0;
+            self->iSize = 0;
         }
     }
     else {
-        BSTArrayBase_MoveItems((uint8_t *)(self + 0x18),v1,v2,v2 + 1, (*(int *)(self + 0x18) - v2) - 1,0x10);
-        *(int *)(self + 0x18) = *(int *)(self + 0x18) + -1;
+        BSTArrayBase_MoveItems((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x18),v1,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
+        self->iSize = self->iSize + -1;
     }
-    if (*(int *)(self + 0x18) == 0) {
+    if (self->iSize == 0) {
         *(int64_t *)a1 = 0;
     }
     else {
-        *(uint64_t *)a1 = (w_v3.v & 0xffffffff) * 0x10 + *(int64_t *)(self + 8);
+        *(uint64_t *)a1 = (w_v3.v & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer);
     }
     return a1;
 }
@@ -13447,13 +13482,15 @@ AttachedRefDataIterator AttachedRefDataArray::RemoveFast(AttachedRefDataIterator
 
 // @f4 0x1403dcc60  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESObjectCELL_RunAnimations {
-void BSTArray_RemoveFast_TESObjectCELL(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+struct BSTArray { char pad00[0x8]; void* pBuffer; };   // the members used here
+
+void BSTArray_RemoveFast_TESObjectCELL(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 8), aiIndex, base->size - moveCount, moveCount, 0x10);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x10);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_TESObjectCELL_RunAnimations
@@ -15590,13 +15627,16 @@ uintptr_t* GetCurrentChunkIteratorAtBoundaryC00(const uintptr_t* fields, uintptr
 
 // @f4 0x1403df0e0  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_end {
+struct Page { char pad00[0x200]; Page* pNext; };   // the members used here
+struct BSTObjectArena { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
+
 // src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x200) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
-        current = next ? next : current;
+uintptr_t* GetCurrentChunkIteratorAtBoundary200(const BSTObjectArena* fields, uintptr_t* result) {
+    Page* chunk = fields->pCurr;
+    uintptr_t current = reinterpret_cast<uintptr_t>(fields->pCurrAddPos);
+    if (chunk && current >= reinterpret_cast<uintptr_t>(chunk) + 0x200) {
+        Page* next = chunk->pNext;
+        current = next ? reinterpret_cast<uintptr_t>(next) : current;
     }
     result[0] = current;
     result[1] = 0;

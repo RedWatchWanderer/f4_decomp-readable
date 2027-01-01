@@ -11,6 +11,7 @@
 #include "fields/MovementErrorTracker.h"
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSPathingStreamWrite.h"
+#include "types/MovementErrorTracker.h"
 
 // @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
@@ -274,12 +275,12 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 
 // @f4 0x14256ae30  bspathfinding/MovementError.cpp:151
 // Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
-void MovementErrorTracker_IncrementCurrentIndex(char* object)
+void MovementErrorTracker_IncrementCurrentIndex(MovementErrorTracker* object)
 {
-    uint16_t& counter = *reinterpret_cast<uint16_t*>(object + 0x32);
+    uint16_t& counter = object->ErrorFrameCurrentIndex;
     ++counter;
-    if (counter >= *reinterpret_cast<uint16_t*>(object + 0x30)) {
-        object[0x34] = 1;
+    if (counter >= object->ErrorBufferSize) {
+        object->Buffering = true;
         counter = 0;
     }
 }
@@ -462,17 +463,19 @@ extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead*
 
 // @f4 0x14256b3d0  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_MovementErrorFrame {
+struct BSTArray_MovementErrorFrame { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void MovementErrorFrame_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, uint8_t* arVal)
+uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, BSTArray_MovementErrorFrame* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            MovementErrorFrame_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
+            MovementErrorFrame_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, dst);
             off += 52;
             --n;
         } while (n);

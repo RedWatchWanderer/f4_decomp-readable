@@ -9,6 +9,7 @@
 #include "shared/SharedObject.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1418b1000  bsanimation/BSiStateTaggingUtils.cpp:92
 namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState {
@@ -73,9 +74,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSiStateTaggingUtils_lambda_32d618c3_operator_call(HandleOwner* owner, void** aHandle)
+bool BSiStateTaggingUtils_lambda_32d618c3_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);

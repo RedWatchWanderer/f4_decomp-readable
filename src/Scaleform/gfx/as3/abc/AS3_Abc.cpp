@@ -4,6 +4,9 @@
 #include <new>
 #include "shared/ArrData.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/Abc_MethodBodyTable.h"
+#include "layout/ArrayData_MethodBodyInfo.h"
+#include "layout/ArrayLH_POD_MethodBodyInfo.h"
 
 // @f4 0x1421a8620  Scaleform/gfx/as3/abc/AS3_Abc.cpp:121
 namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char {
@@ -680,17 +683,17 @@ namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor {
 extern uint8_t Scaleform_GFx_AS3_Abc_Code_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *self)
+void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* self)
 {
   uint64_t value1;
   uint64_t *value2;
   uint64_t index;
 
-  value1 = self[1];
+  value1 = self->Info.Data.Size;
   index = 0;
   if (value1 != 0) {
     do {
-      value2 = *(uint64_t **)(*self + index * 8);
+      value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
       if (value2 != (uint64_t *)0x0) {
         ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2[8]);
         value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
@@ -700,7 +703,7 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *self)
       index = index + 1;
     } while (index < value1);
   }
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*self);
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)self->Info.Data.Data);
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor

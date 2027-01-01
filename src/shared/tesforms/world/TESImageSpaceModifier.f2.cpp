@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESImageSpaceModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14039a430  shared/tesforms/world/TESImageSpaceModifier.cpp:513
 struct Color { float r, g, b, a;  };
@@ -158,12 +159,12 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
 }
 
 // @f4 0x14039be20  gamebryo/corelibs/nimain/NiColor.inl:178
-extern "C" bool NiColorA_operator_eq(const float* self, const float* c)
+extern "C" bool NiColorA_operator_eq(const NiColorA* self, const NiColorA* c)
 {
-    if (self[0] == c[0] &&
-        self[1] == c[1] &&
-        self[2] == c[2] &&
-        self[3] == c[3])
+    if (self->r == c->r &&
+        self->g == c->g &&
+        self->b == c->b &&
+        self->a == c->a)
     {
         return true;
     }

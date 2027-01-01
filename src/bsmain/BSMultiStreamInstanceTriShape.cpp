@@ -911,17 +911,19 @@ void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::BSTArray_dtor_GroupAtta
 
 // @f4 0x141cc5460  bsmain/BSMultiStreamInstanceTriShape.cpp:78
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_dtor {
+struct InstanceGroup { char pad00[0x40]; void* pVertexStream; };   // the members used here
+
 extern "C" void* IRendererResourceManager_pInstance;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" void* NiRefObject_vftable;
 
-extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(void* self)
+extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(InstanceGroup* self)
 {
     void* obj = IRendererResourceManager_pInstance;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Func)(void*, void*);
     Func func = reinterpret_cast<Func>(vtable[0x148 / 8]);
-    func(obj, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x40));
+    func(obj, self->pVertexStream);
     *reinterpret_cast<void**>(self) = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }

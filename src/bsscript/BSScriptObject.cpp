@@ -17,6 +17,7 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
+#include "layout/BSTSmartPointer_ObjectTypeInfo.h"
 
 // @f4 0x1426ebfa0  bsscript/BSScriptObject.cpp:48
 // BSScript_Object_dtor: destructor body of a script struct instance. When its variables were
@@ -250,6 +251,10 @@ void* Object::BSScript_Object_GetHandle()
 
 // @f4 0x1426ec190  bsscript/BSScriptObject.cpp:60
 namespace ns_BSScript_Object_PreSave {
+class ObjectTypeInfo;
+struct BSTSmartPointer_ObjectTypeInfo { ObjectTypeInfo* pPtr; };   // the members used here
+struct Object { char pad00[0x8]; BSTSmartPointer_ObjectTypeInfo pType; BSFixedString sCurrentState; };   // the members used here
+
 class IVMSaveLoadInterface {
 public:
     virtual void ReservedSlot0() = 0;
@@ -303,25 +308,25 @@ public:
     virtual uint64_t GetWritableTypeTable() = 0;
 };
 uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(uint64_t, uint64_t, uint64_t);
-uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
+uint64_t BSScript_ObjectTypeInfo_GetVariableCount(ObjectTypeInfo*);
 uint64_t BSScript_Variable_PreSave(uint64_t, uint64_t);
 
-uint64_t BSScript_Object_PreSave(uint64_t self, uint64_t akSaveLoadInterface)
+uint64_t BSScript_Object_PreSave(Object* self, uint64_t akSaveLoadInterface)
 {
     const uint64_t callResult271 = reinterpret_cast<IVMSaveLoadInterface*>(akSaveLoadInterface)->GetWritableStringTable();
-    BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, self + 0x10);
+    BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, reinterpret_cast<uint64_t>(&self->sCurrentState));
     const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(akSaveLoadInterface)->GetWritableTypeTable();
-    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, self + 0x8, akSaveLoadInterface);
+    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, reinterpret_cast<uint64_t>(&self->pType), akSaveLoadInterface);
     const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self);
     if ((value721 & 1) == 0) {
         return callResult671;
     } else {
-        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        ObjectTypeInfo* value771 = self->pType.pPtr;
         const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(value771);
         if (static_cast<uint32_t>(callResult811) == 0) {
             return callResult811;
         } else {
-            uint64_t loopValue1 = (self + 0x30);
+            uint64_t loopValue1 = (reinterpret_cast<uint64_t>(self) + 0x30);
             uint64_t loopValue2 = static_cast<uint64_t>(static_cast<uint32_t>(callResult811));
             for (;;) {
                 const uint64_t callResult1021 = BSScript_Variable_PreSave(loopValue1, akSaveLoadInterface);
@@ -572,12 +577,12 @@ struct Object {
     uint32_t unk28;
 };
 
-extern "C" Object* BSScript_Object_ctor(Object* self, void** apType, void* arHandlePolicy, uint32_t auiRemainingPropsToInit)
+extern "C" Object* BSScript_Object_ctor(Object* self, layout::BSTSmartPointer_ObjectTypeInfo* apType, void* arHandlePolicy, uint32_t auiRemainingPropsToInit)
 {
     self->flags = (auiRemainingPropsToInit * 8) | 4;
-    void* p = *apType;
+    void* p = apType->pPtr;
     self->unk08 = p;
-    void* q = *apType;
+    void* q = apType->pPtr;
     if (q != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(q)->refCount);
     }

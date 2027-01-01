@@ -31,6 +31,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
+#include "layout/CombatTarget.h"
 
 // @f4 0x141024ba0  game/ai/combat/CombatGroup.cpp:446
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -718,7 +719,7 @@ bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
 
 // @f4 0x141028750  game/ai/combat/CombatGroup.cpp:2141
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
-extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* arg);
+extern "C" layout::CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* arg);
 extern "C" float real_ff7fffff;
 
 extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
@@ -729,11 +730,11 @@ extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
     {
         void* out;
         void* r = Actor_GetActorHandle(arg, &out);
-        void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
+        layout::CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
         if (pcombatTarget == nullptr) {
             goto fail;
         }
-        if (-FLT_MAX == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xB4)) {
+        if (-FLT_MAX == pcombatTarget->fLastAttackTimeStamp.fTimeStamp) {
             goto fail;
         }
     }

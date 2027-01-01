@@ -2474,7 +2474,7 @@ struct HashTable {
 };
 
 // Walks the bucket chain selected by the hash and returns the entry whose key matches.
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, uint64_t* aKey)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
@@ -2482,7 +2482,7 @@ HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTC
         if (entry != 0 && entry->next != 0) {
             HashEntry* node = entry;
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }

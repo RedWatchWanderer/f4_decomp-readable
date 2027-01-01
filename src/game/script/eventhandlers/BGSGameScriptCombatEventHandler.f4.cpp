@@ -27,6 +27,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x1412ea6e0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1500
 namespace ns_GameScript_CombatEventHandler_DropAllRunningData {
@@ -342,23 +343,23 @@ struct CombatEventHandler {
     uint8_t m_30[0x30];
 
     void UnregisterForHitEvent(
-        uint64_t* pHandle, uint64_t a3, uint64_t a4,
+        layout::BSTSmartPointer_Object* pHandle, uint64_t a3, uint64_t a4,
         uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
         uint64_t a9, uint64_t a10, uint64_t a11);
 };
 
 // src: PC_PDB_2019 0x1412eac80
 void CombatEventHandler::UnregisterForHitEvent(
-    uint64_t* apObject, uint64_t ahTarget, uint64_t ahCauseFilter,
+    layout::BSTSmartPointer_Object* apObject, uint64_t ahTarget, uint64_t ahCauseFilter,
     uint64_t apSourceFilter, uint64_t apProjectileFilter, uint64_t aePowerHitFilter, uint64_t aeSneakHitFilter,
     uint64_t aeBashHitFilter, uint64_t aeBlockHitFilter, uint64_t abMatchFilter) {
-    if (*apObject == 0) {
+    if (apObject->pPtr == 0) {
         return;
     }
     TLSAutoTag tag(0x12);
     BSAutoLock<BSSpinLock> guard(m_28);
     HitFilter filter;
-    filter.ptrs[0] = apObject;
+    filter.ptrs[0] = reinterpret_cast<uint64_t*>(apObject);
     filter.ptrs[1] = &ahCauseFilter;
     filter.ptrs[2] = &apSourceFilter;
     filter.ptrs[3] = &apProjectileFilter;
@@ -637,7 +638,7 @@ void GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(void** a
 class CombatEventHandler
 {
 public:
-    void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** a, void* b);
+    void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(layout::BSTSmartPointer_Object* a, void* b);
 
     char pad00[0x20];
     IVirtualMachine* source;       // 0x20
@@ -646,13 +647,13 @@ public:
     char table[1];                  // 0x68
 };
 
-void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** apObject, void* ahTarget)
+void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(layout::BSTSmartPointer_Object* apObject, void* ahTarget)
 {
-    if (*apObject)
+    if (apObject->pPtr)
     {
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
-        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(apObject, ahTarget, source->GetObjectHandlePolicy(), (Table*)table);
+        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(reinterpret_cast<void**>(apObject), ahTarget, source->GetObjectHandlePolicy(), (Table*)table);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents

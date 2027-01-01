@@ -37,6 +37,14 @@
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
 #include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "types/BSPathingGoal.h"
+#include "layout/BSPathingRequest.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1406cd2f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -63,16 +71,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureEscort_lambda_3763db3e_operator_call(void **item);
+    bool BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -87,13 +95,15 @@ unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const 
 
 // @f4 0x1406cd360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEscort_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureEscort_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1799,12 +1809,12 @@ void DestroyNamedEntry() {
 // @f4 0x1406d0c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEscort_lambda_4d3c038f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_4d3c038f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSProcedureEscort_lambda_4d3c038f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1813,12 +1823,12 @@ bool BGSProcedureEscort_lambda_4d3c038f_operator_call(uint32_t* key, uint64_t* a
 // @f4 0x1406d0ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEscort_lambda_1644cde4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEscort_lambda_1644cde4_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSProcedureEscort_lambda_1644cde4_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1980,12 +1990,12 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint
 // @f4 0x1406d10c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR {
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
         const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->iBits) {
             result = i;
         }
     }
@@ -2615,9 +2625,9 @@ float BSPathingGoal_QNormalizedSpeedAtGoal(C* self)
 
 // @f4 0x1406d18c0  bspathfinding/BSPathingRequest.h:178
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x90.
-float BSPathingRequest_QNormalizedSpeedAtGoal(void* object)
+float BSPathingRequest_QNormalizedSpeedAtGoal(layout::BSPathingRequest* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x90);
+    return object->Goal.fNormalizedSpeedAtGoal;
 }
 
 // @f4 0x1406d18d0  shared/ai/BGSProcedure.h:313
@@ -2698,16 +2708,16 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* apP
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release
 
 // @f4 0x1406d1920  bspathfinding/BSPathingRequest.h:144
-void BSPathingRequest_SetActorRadius(void* self, float value)
+void BSPathingRequest_SetActorRadius(layout::BSPathingRequest* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc0) = value;
+    self->ActorAttributes.fRadius = value;
 }
 
 // @f4 0x1406d1930  bspathfinding/BSPathingActorAttributes.h:166
 // Sets the flags the object keeps at offset 0x18; no other part of the type is visible here.
-void BSPathingActorAttributes_SetFlag(uint32_t* object, uint32_t aeFlag)
+void BSPathingActorAttributes_SetFlag(BSPathingActorAttributes* object, uint32_t aeFlag)
 {
-    object[6] |= aeFlag;
+    object->uiData |= aeFlag;
 }
 
 // @f4 0x1406d1960  bspathfinding/BSPathingRequest.h:242
@@ -2743,23 +2753,23 @@ void BSPathingRequest_SetPathAsLargeCreature(void *object, bool abLarge) {
 
 // @f4 0x1406d19a0  bspathfinding/BSPathingActorAttributes.h:150
 // Stores a float through the pointer the caller passes in.
-void BSPathingActorAttributes_SetRadius(float* target, float value)
+void BSPathingActorAttributes_SetRadius(BSPathingActorAttributes* target, float value)
 {
-    *target = value;
+    target->fRadius = value;
 }
 
 // @f4 0x1406d19e0  bspathfinding/BSPathingActorAttributes.h:172
 // Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
-void BSPathingActorAttributes_SetTraversalFlag(uint8_t* object, uint8_t aeFlag)
+void BSPathingActorAttributes_SetTraversalFlag(BSPathingActorAttributes* object, uint8_t aeFlag)
 {
-    object[0x1c] |= aeFlag;
+    object->ucTraversalFlags |= aeFlag;
 }
 
 // @f4 0x1406d19f0  bspathfinding/BSPathingActorAttributes.h:170
 // Stores the byte the object keeps at offset 0x1c; no other part of the type is visible here.
-void BSPathingActorAttributes_SetTraversalFlags(uint8_t* object, uint8_t aucTraversalFlags)
+void BSPathingActorAttributes_SetTraversalFlags(BSPathingActorAttributes* object, uint8_t aucTraversalFlags)
 {
-    object[0x1c] = aucTraversalFlags;
+    object->ucTraversalFlags = aucTraversalFlags;
 }
 
 // @f4 0x1406d1a00  bspathfinding/BSPathingRequest.h:189

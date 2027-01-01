@@ -4486,6 +4486,8 @@ int TESObjectCELL::ForEachReference() {
 
 // @f4 0x1405403c0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_a5f6bec2 {
+struct lambda_a5f6bec2 { bool bval; };   // the members used here
+
 // Holds the spin lock for its scope.
 struct BSAutoLock
 {
@@ -4710,10 +4712,10 @@ struct TESObjectCELL
     char pad84[0xc0 - 0x84];
     BSSpinLock lock;            // 0xc0
 
-    int TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t* flag);
+    int TESObjectCELL_ForEachReference_lambda_a5f6bec2(const lambda_a5f6bec2* flag);
 };
 
-int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t* aFunc)
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const lambda_a5f6bec2* aFunc)
 {
     BSAutoLock guard(&lock);
     for (int i = ReferencesA_iSize - 1; i >= 0; --i)
@@ -4722,7 +4724,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t*
         if (e)
         {
             if (e->AsType41() && e->GetSub())
-                e->GetSub()->SetFlag(*aFunc == 0);
+                e->GetSub()->SetFlag(aFunc->bval == 0);
         }
     }
     return BSContainer::Continue;

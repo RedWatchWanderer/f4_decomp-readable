@@ -1870,6 +1870,17 @@ TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* s
 
 // @f4 0x1408c3410  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatPositionMap {
+struct BSTScatterTableEntry_Key;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_Key* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1878,11 +1889,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_CombatPositionMap(uint8_t* self)
+void BSTScatterTableBase_dtor_CombatPositionMap(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -1891,17 +1902,19 @@ void BSTScatterTableBase_dtor_CombatPositionMap(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatPositionMap

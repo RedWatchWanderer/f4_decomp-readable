@@ -20,6 +20,7 @@
 #include "types/hkbBehaviorGraph.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -500,7 +501,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* lock, uint32_t* arSleeper)
+void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* lock, BSSafeSleep* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -515,10 +516,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* loc
         }
         if (prev < 0)
         {
-            uint32_t n = *arSleeper;
+            uint32_t n = arSleeper->uiCounter;
             if (n < 10000)
             {
-                *arSleeper = n + 1;
+                arSleeper->uiCounter = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }

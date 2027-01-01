@@ -7,6 +7,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "types/Scaleform_Render_ContextImpl_EntryData.h"
+#include "layout/ArrayData_StrokeStyleType.h"
 
 // @f4 0x1422651d0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -647,20 +648,25 @@ bool DrawingContext::AcquirePath(bool newShapeFlag)
 }   // namespace ns_Scaleform_GFx_DrawingContext_AcquirePath
 
 // @f4 0x1422659d0  Scaleform/render/render_shapedatapacked.h:377
+namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle {
+struct ArrayLH_StrokeStyleType { layout::ArrayData_StrokeStyleType Data; };   // the members used here
+struct ShapeDataPacked { char pad00[0x48]; ArrayLH_StrokeStyleType StrokeStyles; };   // the members used here
+
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(int64_t self,uint64_t stroke)
+uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(ShapeDataPacked* self,uint64_t stroke)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self + 0x48), (uint64_t)(self + 0x48), (uint64_t)(*(int64_t *)(self + 0x50) + 1));
-  value1 = *(int64_t *)(self + 0x48) + (*(int64_t *)(self + 0x50) * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(&self->StrokeStyles.Data), (uint64_t)(reinterpret_cast<int64_t>(self) + 0x48), (uint64_t)(static_cast<int64_t>(self->StrokeStyles.Data.Size) + 1));
+  value1 = reinterpret_cast<int64_t>(self->StrokeStyles.Data.Data) + (self->StrokeStyles.Data.Size * 5 + -5) * 8;
   if (value1 != 0) {
     Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(stroke));
   }
-  return *(uint32_t *)(self + 0x50);
+  return *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x50);
 }
+}   // namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle
 
 // @f4 0x142265dd0  Scaleform/gfx/GFx_DrawingContext.cpp:193
 namespace ns_Scaleform_GFx_DrawingContext_BeginFill {
@@ -2634,31 +2640,35 @@ bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
 }
 
 // @f4 0x1422670d0  Scaleform/kernel/sf_array.h:503
+namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType {
+struct ArrayBase { layout::ArrayData_StrokeStyleType Data; };   // the members used here
+
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
+void Scaleform_ArrayBase_PushBack_StrokeStyleType(ArrayBase* self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + (self[1] * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
+  value1 = reinterpret_cast<int64_t>(self->Data.Data) + (self->Data.Size * 5 + -5) * 8;
   if (value1 != 0) {
     Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
+}   // namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType
 
 // @f4 0x142267130  Scaleform/kernel/sf_array.h:242
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
+void Scaleform_ArrayData_PushBack_StrokeStyleType(layout::ArrayData_StrokeStyleType* self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value1 = *self + (self[1] * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
+  value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size * 5 + -5) * 8;
   if (value1 != 0) {
     Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
   }

@@ -5,9 +5,10 @@
 #include <new>
 #include <memory>
 #include <stdint.h>
+#include "layout/BSBinarySerializer.h"
 
 // @f4 0x141b0cad0  bscompanion/BSBinarySerializer.cpp:10
-void* BSBinarySerializer_ctor(void** self, void* arByteBuffer) { *self = arByteBuffer; return self; }
+void* BSBinarySerializer_ctor(layout::BSBinarySerializer* self, void* arByteBuffer) { self->rByteBuffer = reinterpret_cast<BSByteBuffer*>(arByteBuffer); return self; }
 
 // @f4 0x141b0cae0  bscompanion/BSBinarySerializer.cpp:19
 void BSByteBuffer_Write(void* object, void* data, unsigned long long size);

@@ -22,6 +22,7 @@
 #include "types/ScriptRunner.h"
 #include "enums/EXPRESSION_ERROR.h"
 #include "enums/SCRIPT_ERROR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x140556530  shared/tesforms/gameplay/TESScriptRunManager.cpp:227
 namespace ns_ScriptRunner_InitActionList {
@@ -928,12 +929,12 @@ bool TESScriptRunManager_lambda_a2723ad3_operator_call(const uint32_t& key, void
 // @f4 0x140557c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptRunManager_lambda_ee1c6f23_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptRunManager_lambda_ee1c6f23_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESScriptRunManager_lambda_ee1c6f23_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

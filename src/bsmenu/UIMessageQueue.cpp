@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "enums/BSContainer.h"
+#include "types/UIMessage.h"
 
 // @f4 0x14204cb10  bsmenu/UIMessageQueue.cpp:17
 namespace ns_UIMessageQueue_ctor {
@@ -408,18 +409,23 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
 }   // namespace ns_BSTArray_ForEach_UIMessage
 
 // @f4 0x14204d350  bsmenu/UIMessageQueue.cpp:34
+namespace ns_FindUIMessageFunc_operator_call {
+struct FindUIMessageFunc { const BSFixedString* rMenuName; int eType; bool bFound; };   // the members used here
+struct unique_ptr_UIMessage { UIMessage* _Myptr; };   // the members used here
+
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *apMessage)
+uint64_t FindUIMessageFunc_operator_call(FindUIMessageFunc* argument1,unique_ptr_UIMessage* apMessage)
 
 {
   int length;
 
-  length = (int)(BSFixedString_QLength((uint64_t)(*argument1)));
-  if (((length == 0) || (*(int64_t *)(*apMessage + 8) == *(int64_t *)*argument1)) &&
-     (*(int *)(*apMessage + 0x10) == *(int *)(argument1 + 1))) {
-    *(uint8_t *)((int64_t)argument1 + 0xc) = 1;
+  length = (int)(BSFixedString_QLength((uint64_t)(argument1->rMenuName)));
+  if (((length == 0) || (apMessage->_Myptr->Menu.pData == argument1->rMenuName->pData)) &&
+     (apMessage->_Myptr->eType == argument1->eType)) {
+    argument1->bFound = true;
     return BSContainer::Stop;
   }
   return BSContainer::Continue;
 }
+}   // namespace ns_FindUIMessageFunc_operator_call

@@ -848,12 +848,14 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t apDescriptor) {
 
 // @f4 0x1402ce8f0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:278
 namespace ns_BGSCompoundSoundDef_lambda_39952a63_operator_call {
+struct lambda_39952a63 { bool* bisLoop; };   // the members used here
+
 uint64_t BGSSoundDescriptorForm_GetIsLoop(uint64_t);
 
-uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(uint64_t self, uint64_t apDesc)
+uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(lambda_39952a63* self, uint64_t apDesc)
 {
     const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(apDesc);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->bisLoop);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
     return BSContainer::Stop;
 }
@@ -2620,17 +2622,19 @@ unsigned int HasChildFormFunctor::HasChildFormFunctor_operator_call(const BGSSou
 
 // @f4 0x1402cfff0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:125
 namespace ns_MaxAudibleDistanceFunctor_operator_call {
+struct MaxAudibleDistanceFunctor { float fMaxDistance; };   // the members used here
+
 extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* self);
 
-extern "C" int MaxAudibleDistanceFunctor_operator_call(float* self, void* apDescriptor)
+extern "C" int MaxAudibleDistanceFunctor_operator_call(MaxAudibleDistanceFunctor* self, void* apDescriptor)
 {
     if (apDescriptor != nullptr) {
         float value = BGSSoundDescriptorForm_GetMaxAudibleDistance(apDescriptor);
-        float current = *self;
+        float current = self->fMaxDistance;
         if (!(current > value)) {
             current = value;
         }
-        *self = current;
+        self->fMaxDistance = current;
     }
     return BSContainer::Continue;
 }

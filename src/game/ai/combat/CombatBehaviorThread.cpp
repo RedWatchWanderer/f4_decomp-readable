@@ -21,16 +21,23 @@
 #include "types/CombatBehaviorController.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatBehaviorThread.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorThread.h"
+#include "layout/CombatFlagsT_int.h"
 
 // @f4 0x1410c7670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorThread_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call
@@ -696,14 +703,14 @@ bool CombatBehaviorThread::Update() throw()
 }   // namespace ns_CombatBehaviorThread_Update
 
 // @f4 0x1410c7be0  game/ai/combat/CombatBehaviorThread.cpp:133
-void CombatBehaviorThread_Ascend(uint64_t self)
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x138);
+    const CombatBehaviorTreeNode* value1 = self->pCurrentNode;
     if (!(value1 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x140) = value1;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(self + 0x14c) = 0;
-        *reinterpret_cast<uint64_t*>(self + 0x138) = value3;
+        self->pPreviousNode = value1;
+        CombatBehaviorTreeNode* value3 = value1->pParent;
+        self->eState = 0;
+        self->pCurrentNode = value3;
     }
 }
 
@@ -1035,33 +1042,33 @@ void CombatBehaviorThread::Resume()
 
 // @f4 0x1410c7e40  game/ai/combat/CombatBehaviorThread.cpp:229
 namespace ns_CombatBehaviorThread_Abort {
-uint64_t CombatBehaviorController_QueueThread(uint64_t, uint64_t);
+uint64_t CombatBehaviorController_QueueThread(uint64_t, layout::CombatBehaviorThread*);
 uint64_t CombatBehaviorThread_SetAborted();
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Abort(uint64_t self)
+void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x148);
+    const uint32_t value61 = self->eStatus;
     if (!(value61 == 2)) {
         CombatBehaviorThread_SetAborted();
     }
-    const uint8_t value231 = *reinterpret_cast<const uint8_t*>(self + 0x150);
+    const uint8_t value231 = *reinterpret_cast<const uint8_t*>(&self->Flags);
     if (!((value231 & 1) != 0)) {
         const uint64_t value561 = CombatBehaviorController_pCurrentThread;
-        if (!(value561 == self)) {
-            *reinterpret_cast<uint32_t*>(self + 0x150) = (*reinterpret_cast<const uint32_t*>(self + 0x150) & 0xfffffffeu);
-            const uint32_t value691 = *reinterpret_cast<const uint32_t*>(self + 0x150);
+        if (!(value561 == reinterpret_cast<uint64_t>(self))) {
+            self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
+            const uint32_t value691 = self->Flags.Flags;
             if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(self + 0x158);
+                const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
                 CombatBehaviorController_QueueThread(value811, self);
             }
         }
     } else {
-        *reinterpret_cast<uint32_t*>(self + 0x150) = (*reinterpret_cast<const uint32_t*>(self + 0x150) & 0xfffffffeu);
-        const uint32_t value691 = *reinterpret_cast<const uint32_t*>(self + 0x150);
+        self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
+        const uint32_t value691 = self->Flags.Flags;
         if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-            const uint64_t value811 = *reinterpret_cast<const uint64_t*>(self + 0x158);
+            const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
             CombatBehaviorController_QueueThread(value811, self);
         }
     }
@@ -1815,10 +1822,10 @@ namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call
@@ -1827,10 +1834,10 @@ bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, v
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_77098651_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorThread_lambda_77098651_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

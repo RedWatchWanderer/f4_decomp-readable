@@ -55,16 +55,25 @@
 #include "types/BSShaderProperty.h"
 #include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
 #include "enums/BackgroundColorTypes.h"
+#include "types/DisplayItemModel.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_TESForm.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool WorkshopMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool WorkshopMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_WorkshopMenu_lambda_3917b636_operator_call
@@ -223,13 +232,13 @@ public:
     virtual void AdvanceMovie();
     virtual void PreDisplay();
     virtual void PostDisplay();
-    virtual bool PassesRenderConditionText(int message, void** arg);
+    virtual bool PassesRenderConditionText(int message, BSFixedString* arg);
 };
 
-bool WorkshopMenu::PassesRenderConditionText(int aeReason, void** arCustomRendererName)
+bool WorkshopMenu::PassesRenderConditionText(int aeReason, BSFixedString* arCustomRendererName)
 {
     bool bpassesTest = IMenu_PassesRenderConditionText();
-    if (aeReason == MRC_RENDER_COPYQUADS && IMenu_IsMenuDisplayEnabled() && flag63 && (menuFlags & 0x8000) > 0 && BSFixedString_QLength(arCustomRendererName) && *arCustomRendererName == strWorkshopMenu3D)
+    if (aeReason == MRC_RENDER_COPYQUADS && IMenu_IsMenuDisplayEnabled() && flag63 && (menuFlags & 0x8000) > 0 && BSFixedString_QLength(reinterpret_cast<void**>(arCustomRendererName)) && arCustomRendererName->pData == strWorkshopMenu3D)
     {
         void* guard = lock;
         BSReadWriteLock_LockForRead(guard);
@@ -1075,17 +1084,17 @@ extern void BaseLoadedInventoryModel_ctor_TESForm(void *object, void *first, voi
                           float scale);
 // src: reasoned — initializes a base object and its trailing identifier and
 // word fields.
-void *InitializeTrailingWordRecord(void *object, void *first, void *second,
+void *InitializeTrailingWordRecord(DisplayItemModel* object, void *first, void *second,
                                    void *third, float scale,
                                    uint32_t identifier, uint16_t low,
                                    uint16_t middle, uint16_t high) {
   BaseLoadedInventoryModel_ctor_TESForm(object, first, second, third, scale);
-  uint8_t *data = static_cast<uint8_t *>(object);
-  *reinterpret_cast<uint32_t *>(data + 0x40) = 0;
-  *reinterpret_cast<uint32_t *>(data + 0x44) = identifier;
-  *reinterpret_cast<uint16_t *>(data + 0x48) = low;
-  *reinterpret_cast<uint16_t *>(data + 0x4A) = middle;
-  *reinterpret_cast<uint16_t *>(data + 0x4C) = high;
+  DisplayItemModel* data = object;
+  data->fItemRotation = 0.0f;
+  data->uiUniqueIndex = identifier;
+  data->uiColumn = low;
+  data->uiIndex = middle;
+  data->uiRow = high;
   return object;
 }
 
@@ -2617,9 +2626,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool WorkshopMenu_lambda_639634d0_operator_call(HandleOwner* owner, void** aHandle)
+bool WorkshopMenu_lambda_639634d0_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2633,10 +2642,10 @@ namespace ns_WorkshopMenu_lambda_a19fbef3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool WorkshopMenu_lambda_a19fbef3_operator_call(unsigned int* apValue, void** aHandle)
+bool WorkshopMenu_lambda_a19fbef3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_WorkshopMenu_lambda_a19fbef3_operator_call
@@ -2646,10 +2655,10 @@ namespace ns_WorkshopMenu_lambda_dd38faa9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool WorkshopMenu_lambda_dd38faa9_operator_call(unsigned int* apValue, void** aHandle)
+bool WorkshopMenu_lambda_dd38faa9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_WorkshopMenu_lambda_dd38faa9_operator_call
@@ -2659,10 +2668,10 @@ namespace ns_WorkshopMenu_lambda_bca58df6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool WorkshopMenu_lambda_bca58df6_operator_call(unsigned int* apValue, void** aHandle)
+bool WorkshopMenu_lambda_bca58df6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_WorkshopMenu_lambda_bca58df6_operator_call
@@ -2672,10 +2681,10 @@ namespace ns_WorkshopMenu_lambda_6eceace3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool WorkshopMenu_lambda_6eceace3_operator_call(unsigned int* apValue, void** aHandle)
+bool WorkshopMenu_lambda_6eceace3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_WorkshopMenu_lambda_6eceace3_operator_call
@@ -6099,75 +6108,79 @@ Obj* BSTArray_ctor_nsInventory3DManager(Obj* self)
 
 // @f4 0x140bfe3b0  bssystem/BSTSmartPointer.h:126
 namespace ns_BSTSmartPointer_ctor_WorkshopMenu {
-uint8_t TESForm_IsCreated(char*);
+uint8_t TESForm_IsCreated(TESForm*);
 void BGSCreatedObjectManager_IncrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_ctor_WorkshopMenu(char* self, char* aRhs)
+char* BSTSmartPointer_ctor_WorkshopMenu(layout::BSTSmartPointer_TESForm* self, layout::BSTSmartPointer_TESForm* aRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(aRhs);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(aRhs);
+    TESForm* value1 = aRhs->pPtr;
+    self->pPtr = value1;
+    TESForm* value2 = aRhs->pPtr;
     if (value2 != 0) {
         uint8_t result3 = TESForm_IsCreated(value2);
         if (result3 != 0) {
-            uint8_t value4 = *((value2 + 0x1A));
+            uint8_t value4 = value2->cFormType;
             if (value4 == 0x30) {
                 char* value5 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_IncrementRef(value5, value2);
+                BGSCreatedObjectManager_IncrementRef(value5, reinterpret_cast<char*>(value2));
             }
         }
     }
-    return self;
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTSmartPointer_ctor_WorkshopMenu
 
 // @f4 0x140bfe410  bscore/bsttuple.h:31
 namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu {
+struct BSTTuple_DisplayItemModel { DisplayItemModel First; TESObjectREFR* Second; };   // the members used here
+
 void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(char* self, char* arOtherPair)
+char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(BSTTuple_DisplayItemModel* self, BSTTuple_DisplayItemModel* arOtherPair)
 {
-    BaseLoadedInventoryModel_ctor_WorkshopMenu(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arOtherPair + 0x40));
-    *reinterpret_cast<uint32_t*>((self + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arOtherPair + 0x44));
-    *reinterpret_cast<uint32_t*>((self + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x48));
-    *reinterpret_cast<uint16_t*>((self + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x4A));
-    *reinterpret_cast<uint16_t*>((self + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x4C));
-    *reinterpret_cast<uint16_t*>((self + 0x4C)) = value6;
-    char* value7 = *reinterpret_cast<char**>((arOtherPair + 0x50));
-    *reinterpret_cast<char**>((self + 0x50)) = value7;
-    return self;
+    BaseLoadedInventoryModel_ctor_WorkshopMenu(reinterpret_cast<char*>(self));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(&arOtherPair->First.fItemRotation);
+    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = value2;
+    uint32_t value3 = arOtherPair->First.uiUniqueIndex;
+    self->First.uiUniqueIndex = value3;
+    uint16_t value4 = arOtherPair->First.uiColumn;
+    self->First.uiColumn = value4;
+    uint16_t value5 = arOtherPair->First.uiIndex;
+    self->First.uiIndex = value5;
+    uint16_t value6 = arOtherPair->First.uiRow;
+    self->First.uiRow = value6;
+    TESObjectREFR* value7 = arOtherPair->Second;
+    self->Second = value7;
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu
 
 // @f4 0x140bfe460  bscore/bsttuple.h:30
 namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2 {
+struct BSTTuple_DisplayItemModel { DisplayItemModel First; TESObjectREFR* Second; };   // the members used here
+
 void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2(char* self, char* arFirst, char* arSecond)
+char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2(BSTTuple_DisplayItemModel* self, DisplayItemModel* arFirst, char* arSecond)
 {
-    BaseLoadedInventoryModel_ctor_WorkshopMenu(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arFirst + 0x40));
-    *reinterpret_cast<uint32_t*>((self + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arFirst + 0x44));
-    *reinterpret_cast<uint32_t*>((self + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arFirst + 0x48));
-    *reinterpret_cast<uint16_t*>((self + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arFirst + 0x4A));
-    *reinterpret_cast<uint16_t*>((self + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arFirst + 0x4C));
-    *reinterpret_cast<uint16_t*>((self + 0x4C)) = value6;
+    BaseLoadedInventoryModel_ctor_WorkshopMenu(reinterpret_cast<char*>(self));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(&arFirst->fItemRotation);
+    *reinterpret_cast<uint32_t*>(&self->First.fItemRotation) = value2;
+    uint32_t value3 = arFirst->uiUniqueIndex;
+    self->First.uiUniqueIndex = value3;
+    uint16_t value4 = arFirst->uiColumn;
+    self->First.uiColumn = value4;
+    uint16_t value5 = arFirst->uiIndex;
+    self->First.uiIndex = value5;
+    uint16_t value6 = arFirst->uiRow;
+    self->First.uiRow = value6;
     char* value7 = *reinterpret_cast<char**>(arSecond);
-    *reinterpret_cast<char**>((self + 0x50)) = value7;
-    return self;
+    self->Second = reinterpret_cast<TESObjectREFR*>(value7);
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2
 
@@ -6575,21 +6588,21 @@ void StoredArray::BSTArray_dtor_nsInventory3DManager()
 
 // @f4 0x140bfebd0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_TESForm {
-uint8_t TESForm_IsCreated(char*);
+uint8_t TESForm_IsCreated(TESForm*);
 void BGSCreatedObjectManager_DecrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_TESForm(char* self)
+void BSTSmartPointer_dtor_TESForm(layout::BSTSmartPointer_TESForm* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    TESForm* value1 = self->pPtr;
     if (value1 != 0) {
         uint8_t result2 = TESForm_IsCreated(value1);
         if (result2 != 0) {
-            uint8_t value3 = *((value1 + 0x1A));
+            uint8_t value3 = value1->cFormType;
             if (value3 == 0x30) {
                 char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_DecrementRef(value4, value1);
+                BGSCreatedObjectManager_DecrementRef(value4, reinterpret_cast<char*>(value1));
             }
             return;
         }
@@ -7535,11 +7548,11 @@ extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* arg);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_TESForm(void* apPtr)
+extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_TESForm(TESForm* apPtr)
 {
     if (apPtr != nullptr) {
         if (TESForm_IsCreated(apPtr)) {
-            if (*(reinterpret_cast<uint8_t*>(apPtr) + 0x1A) == 0x30) {
+            if (apPtr->cFormType == 0x30) {
                 BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apPtr);
             }
         }
@@ -8099,15 +8112,15 @@ void BGSCreatedObjectManager_DecrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(char* apPtr)
+void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(TESForm* apPtr)
 {
     if (apPtr != 0) {
         uint8_t result1 = TESForm_IsCreated();
         if (result1 != 0) {
-            uint8_t value2 = *((apPtr + 0x1A));
+            uint8_t value2 = apPtr->cFormType;
             if (value2 == 0x30) {
                 char* value3 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_DecrementRef(value3, apPtr);
+                BGSCreatedObjectManager_DecrementRef(value3, reinterpret_cast<char*>(apPtr));
             }
         }
     }

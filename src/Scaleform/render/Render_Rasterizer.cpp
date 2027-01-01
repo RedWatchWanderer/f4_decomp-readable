@@ -1182,25 +1182,38 @@ void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero(Targe
 }
 
 // @f4 0x142452c60  Scaleform/render/render_containers.h:250
+namespace ns_InsertArenaPointerTableBlockOfSize100 {
+struct Cell;
+class LinearHeap;
+struct ArrayPaged_Cell   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    Cell** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize100(ArrayPaged_Cell* fields, size_t index) {
+    if (index >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<Cell**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<Cell**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x100);
+    reinterpret_cast<void**>(fields->Pages)[index] = entry;
+    ++fields->NumPages;
 }
+}   // namespace ns_InsertArenaPointerTableBlockOfSize100
 
 // @f4 0x142452d90  Scaleform/render/Render_Rasterizer.h:175
 bool Scaleform_Render_Rasterizer_cellXLess(const int* left, const int* right)

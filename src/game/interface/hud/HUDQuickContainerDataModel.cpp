@@ -58,16 +58,30 @@
 #include "enums/REMOVE_TYPE.h"
 #include "shared/BGSOpenCloseForm.h"
 #include "types/WorkbenchData.h"
+#include "types/ExtraLock.h"
+#include "types/REFR_LOCK.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSFixedStringCS.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
 
 // @f4 0x140a8f830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDQuickContainerDataModel_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -192,28 +206,48 @@ struct PartA{void* value;void BSFixedStringCS_operator_assign(const PartA*);};st
 
 // @f4 0x140a8fb70  game/interface/hud/HUDQuickContainerDataModel.cpp:151
 namespace ns_QuickContainerStateData_operator_eq {
+struct QuickContainerStateData   // the members used here
+{
+    char pad00[0x88];
+    layout::BSPointerHandle_TESObjectREFR hContainerRef;   // 0x88
+    layout::BSPointerHandle_TESObjectREFR hInventoryRef;   // 0x8c
+    layout::BSFixedStringCS AButtonText;   // 0x90
+    BSFixedString ContainerName;   // 0x98
+    layout::BSFixedStringCS PerkButtonText;   // 0xa0
+    int SelectedClipIndex;   // 0xa8
+    int eMode;   // 0xac
+    bool PerkButtonEnabled;   // 0xb0
+    bool IsNewContainer;   // 0xb1
+    bool AddedDroppedItems;   // 0xb2
+    bool IsLocked;   // 0xb3
+    bool ButtonAEnabled;   // 0xb4
+    bool ButtonXEnabled;   // 0xb5
+    bool RefreshContainerSize;   // 0xb6
+    bool ContainerActivated;   // 0xb7
+};
+
 uint64_t UIUtils_ArraysEqual_InventoryItemDisplayData();
 
-uint8_t QuickContainerStateData_operator_eq(int64_t argument1,int64_t arRHS)
+uint8_t QuickContainerStateData_operator_eq(QuickContainerStateData* argument1,QuickContainerStateData* arRHS)
 
 {
   char inventoryItemDisplayData;
 
-  if (((((*(int *)(argument1 + 0x88) == *(int *)(arRHS + 0x88)) &&
-        (*(int *)(argument1 + 0x8c) == *(int *)(arRHS + 0x8c))) &&
-       (*(int64_t *)(argument1 + 0x90) == *(int64_t *)(arRHS + 0x90))) &&
-      (((*(int64_t *)(argument1 + 0x98) == *(int64_t *)(arRHS + 0x98) &&
-        (*(int64_t *)(argument1 + 0xa0) == *(int64_t *)(arRHS + 0xa0))) &&
-       ((*(int *)(argument1 + 0xa8) == *(int *)(arRHS + 0xa8) &&
-        ((*(int *)(argument1 + 0xac) == *(int *)(arRHS + 0xac) &&
-         (*(char *)(argument1 + 0xb0) == *(char *)(arRHS + 0xb0))))))))) &&
-     ((*(char *)(argument1 + 0xb1) == *(char *)(arRHS + 0xb1) &&
-      (((((*(char *)(argument1 + 0xb2) == *(char *)(arRHS + 0xb2) &&
-          (*(char *)(argument1 + 0xb3) == *(char *)(arRHS + 0xb3))) &&
-         (*(char *)(argument1 + 0xb4) == *(char *)(arRHS + 0xb4))) &&
-        ((*(char *)(argument1 + 0xb5) == *(char *)(arRHS + 0xb5) &&
-         (*(char *)(argument1 + 0xb6) == *(char *)(arRHS + 0xb6))))) &&
-       (*(char *)(argument1 + 0xb7) == *(char *)(arRHS + 0xb7))))))) {
+  if (((((static_cast<int>(argument1->hContainerRef.iBits) == static_cast<int>(arRHS->hContainerRef.iBits)) &&
+        (static_cast<int>(argument1->hInventoryRef.iBits) == static_cast<int>(arRHS->hInventoryRef.iBits))) &&
+       (argument1->AButtonText.pData == arRHS->AButtonText.pData)) &&
+      (((argument1->ContainerName.pData == arRHS->ContainerName.pData &&
+        (argument1->PerkButtonText.pData == arRHS->PerkButtonText.pData)) &&
+       ((argument1->SelectedClipIndex == arRHS->SelectedClipIndex &&
+        ((argument1->eMode == arRHS->eMode &&
+         (static_cast<char>(argument1->PerkButtonEnabled) == static_cast<char>(arRHS->PerkButtonEnabled))))))))) &&
+     ((static_cast<char>(argument1->IsNewContainer) == static_cast<char>(arRHS->IsNewContainer) &&
+      (((((static_cast<char>(argument1->AddedDroppedItems) == static_cast<char>(arRHS->AddedDroppedItems) &&
+          (static_cast<char>(argument1->IsLocked) == static_cast<char>(arRHS->IsLocked))) &&
+         (static_cast<char>(argument1->ButtonAEnabled) == static_cast<char>(arRHS->ButtonAEnabled))) &&
+        ((static_cast<char>(argument1->ButtonXEnabled) == static_cast<char>(arRHS->ButtonXEnabled) &&
+         (static_cast<char>(argument1->RefreshContainerSize) == static_cast<char>(arRHS->RefreshContainerSize))))) &&
+       (static_cast<char>(argument1->ContainerActivated) == static_cast<char>(arRHS->ContainerActivated))))))) {
     inventoryItemDisplayData = (char)(UIUtils_ArraysEqual_InventoryItemDisplayData());
     if (inventoryItemDisplayData != '\0') {
       return static_cast<uint8_t>(1);
@@ -2638,22 +2672,25 @@ extern "C" void* HUDQuickContainerDataModel_lambda_db61711d_operator_call(Cls** 
 
 // @f4 0x140a94390  game/interface/hud/HUDQuickContainerDataModel.cpp:538
 namespace ns_HUDQuickContainerDataModel_lambda_1881dc9e_operator_call {
-extern "C" void* BSTCachedCalculation_lambda_170b21ea_operator_call(void* self);
-extern "C" void* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
-extern "C" void* TESObjectREFR_GetLock(void* self);
+class BSTCachedCalculation;
+struct lambda_1881dc9e { BSTCachedCalculation* spnextContainer; };   // the members used here
 
-extern "C" bool HUDQuickContainerDataModel_lambda_1881dc9e_operator_call(void* self)
+extern "C" void* BSTCachedCalculation_lambda_170b21ea_operator_call(void* self);
+extern "C" ExtraLock* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
+extern "C" REFR_LOCK* TESObjectREFR_GetLock(void* self);
+
+extern "C" bool HUDQuickContainerDataModel_lambda_1881dc9e_operator_call(lambda_1881dc9e* self)
 {
-    void* a = BSTCachedCalculation_lambda_170b21ea_operator_call(*reinterpret_cast<void**>(self));
+    void* a = BSTCachedCalculation_lambda_170b21ea_operator_call(self->spnextContainer);
     void* b = *reinterpret_cast<void**>(a);
     void* r = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(b);
-    void* p;
+    REFR_LOCK* p;
     if (r != nullptr) {
-        p = *reinterpret_cast<void**>(static_cast<uint8_t*>(TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(b)) + 0x18);
+        p = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(b)->pLock;
     } else {
         p = TESObjectREFR_GetLock(b);
     }
-    if (p != nullptr && (*(static_cast<uint8_t*>(p) + 0x10) & 1) != 0) {
+    if (p != nullptr && (static_cast<uint8_t>(p->cFlags) & 1) != 0) {
         return true;
     }
     return false;
@@ -4654,12 +4691,12 @@ int LocalCollector::operator()(void* source, uint32_t value) const
 // @f4 0x140a95b10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_af38984a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_af38984a_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDQuickContainerDataModel_lambda_af38984a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4668,12 +4705,12 @@ bool HUDQuickContainerDataModel_lambda_af38984a_operator_call(uint32_t* key, uin
 // @f4 0x140a95b90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_aa231539_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_aa231539_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDQuickContainerDataModel_lambda_aa231539_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4681,12 +4718,12 @@ bool HUDQuickContainerDataModel_lambda_aa231539_operator_call(uint32_t* key, uin
 
 // @f4 0x140a95c10  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -4694,12 +4731,12 @@ bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, uin
 // @f4 0x140a95c90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_75442c76_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_75442c76_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool HUDQuickContainerDataModel_lambda_75442c76_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4708,12 +4745,12 @@ bool HUDQuickContainerDataModel_lambda_75442c76_operator_call(uint32_t* key, uin
 // @f4 0x140a95d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_f73edb67_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_f73edb67_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool HUDQuickContainerDataModel_lambda_f73edb67_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -9637,9 +9674,9 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* InventoryUserUIInterfaceEntry_ctor_BSPointerHandle(Cls* self, uint32_t* ahRef, uint32_t apObj, uint32_t auiStackID)
+extern "C" Cls* InventoryUserUIInterfaceEntry_ctor_BSPointerHandle(Cls* self, layout::BSPointerHandle_TESObjectREFR* ahRef, uint32_t apObj, uint32_t auiStackID)
 {
-    uint32_t v = *ahRef;
+    uint32_t v = ahRef->iBits;
     InventoryInterface_Handle_ctor_TESBoundObject(self, &v);
     self->capacity = 0x80000000U;
     BSTArrayBase_ctor(&self->size);
@@ -10154,14 +10191,16 @@ void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_dtor(void* apA
 
 // @f4 0x140a9c7b0
 namespace ns_BSTCachedCalculation_lambda_02b2de47_dtor {
+struct BSTCachedCalculation { char pad00[0x20]; bool hasValue; };   // the members used here
+
 extern "C" {
     void MultiActivateManager_ButtonInfo_dtor(void* param);
 }
 
-void BSTCachedCalculation_lambda_02b2de47_dtor(void* param) {
-    if (((uint8_t*)param)[0x20] != 0) {
+void BSTCachedCalculation_lambda_02b2de47_dtor(BSTCachedCalculation* param) {
+    if (param->hasValue != 0) {
         MultiActivateManager_ButtonInfo_dtor(param);
-        ((uint8_t*)param)[0x20] = 0;
+        param->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_02b2de47_dtor
@@ -12085,26 +12124,30 @@ bool& CachedCalculation1da150df81d4fdeeaf99c21bc593b428::BSTCachedCalculation_la
 }   // namespace ns_BSTCachedCalculation_lambda_1da150df_operator_call
 
 // @f4 0x140a9e710  bscore/bstcachedcalculation.h:54
+namespace ns_BSTCachedCalculation_lambda_1f69866f_operator_call {
+struct BSTCachedCalculation { char pad00[0x1]; bool hasValue; };   // the members used here
+
 uint64_t InterfaceStrings_QSitWaitMenu();
 uint64_t UI_GetMenuOpen_BSFixedString(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(uint64_t self)
+uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation* self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+    const uint8_t value61 = self->hasValue;
     if (!(value61 != 0)) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
-        const uint8_t value431 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+        const uint8_t value431 = self->hasValue;
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult381);
         if (!(value431 != 0)) {
-            *reinterpret_cast<uint8_t*>(self + 0x1) = 1;
+            self->hasValue = true;
         }
     }
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_BSTCachedCalculation_lambda_1f69866f_operator_call
 
 // @f4 0x140a9e760  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2e7a72e8_operator_call {
@@ -14257,45 +14300,55 @@ extern "C" uint32_t HealthiestBatteryCollector_operator_call_HUDQuickContainerDa
 
 // @f4 0x140a9f6d0  game/interface/hud/HUDQuickContainerDataModel.cpp:333
 namespace ns_HealthiestBatteryCollector_operator_call_Stack {
-uint64_t PowerArmor_IsPowerArmorBattery(uint64_t);
-float ExtraDataList_GetHealthPerc(uint64_t);
+struct HealthiestBatteryCollector   // the members used here
+{
+    TESBoundObject* pBestObj;   // 0x00
+    unsigned int uiBestStackID;   // 0x08
+    char pad0c[0x4];
+    const BGSInventoryItem* pCurrItem;   // 0x10
+    float fBestHealth;   // 0x18
+    unsigned int uiStackID;   // 0x1c
+};
+
+uint64_t PowerArmor_IsPowerArmorBattery(TESBoundObject*);
+float ExtraDataList_GetHealthPerc(ExtraDataList*);
 
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
-uint64_t HealthiestBatteryCollector_operator_call_Stack(uint64_t arg1, uint64_t arStack)
+uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollector* arg1, layout::BGSInventoryItem_Stack* arStack)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
+    const BGSInventoryItem* value101 = arg1->pCurrItem;
+    TESBoundObject* value201 = value101->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(value201);
     if (!(static_cast<uint8_t>(callResult231) == 0)) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arStack + 0x18);
+        ExtraDataList* value321 = arStack->spExtra.pPtr;
         const float callResult361 = ExtraDataList_GetHealthPerc(value321);
         if (callResult361 >= _mm_cvtss_f32(_mm_setzero_ps())) {
-            const float value571 = *reinterpret_cast<const float*>(arg1 + 0x18);
+            const float value571 = arg1->fBestHealth;
             if (!(!(callResult361 > value571))) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
                 const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
-                const uint32_t value701 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1c);
-                *reinterpret_cast<float*>(arg1 + 0x18) = callResult361;
-                *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value701;
-                *reinterpret_cast<uint64_t*>(arg1) = value671;
+                const uint32_t value701 = arg1->uiStackID;
+                arg1->fBestHealth = callResult361;
+                arg1->uiBestStackID = value701;
+                arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         } else {
             const float value491 = PowerArmor_fNewBatteryCapacity_uValue_str;
-            const float value571 = *reinterpret_cast<const float*>(arg1 + 0x18);
+            const float value571 = arg1->fBestHealth;
             if (!(!(value491 > value571))) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
                 const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
-                const uint32_t value701 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1c);
-                *reinterpret_cast<float*>(arg1 + 0x18) = value491;
-                *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value701;
-                *reinterpret_cast<uint64_t*>(arg1) = value671;
+                const uint32_t value701 = arg1->uiStackID;
+                arg1->fBestHealth = value491;
+                arg1->uiBestStackID = value701;
+                arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         }
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x1c) + 1);
+    arg1->uiStackID = (arg1->uiStackID + 1);
     const float value871 = PowerArmor_fNewBatteryCapacity_uValue_str;
-    const float value971 = *reinterpret_cast<const float*>(arg1 + 0x18);
+    const float value971 = arg1->fBestHealth;
     return static_cast<uint8_t>(value871 > value971);
 }
 }   // namespace ns_HealthiestBatteryCollector_operator_call_Stack

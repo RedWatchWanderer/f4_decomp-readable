@@ -54,6 +54,9 @@
 #include "types/CheckStoppedMovingFunctor.h"
 #include "types/PathFollowerStatePlayIdle.h"
 #include "types/PathFollowerStateTurnToAngle.h"
+#include "types/BSPathingGoal.h"
+#include "layout/BSPathingRequest.h"
+#include "layout/BSTSmartPointer_BSPathingRequest.h"
 
 // @f4 0x142503a80  bspathfinding/MovementAgentPathFollowerStandard.cpp:249
 namespace ns_IMovementSelectIdle_dtor {
@@ -1480,10 +1483,10 @@ bool MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(char* follow
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable, a secondary base at +0x20); the function's name is
 // not known. When the full follower does not accept the point (MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed), clears the point's low two flag bits
 // (+0x3B) and sets its distance (+0x40) to the largest float.
-void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, char** point)
+void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, layout::BSTSmartPointer_BSPathingRequest* point)
 {
-    if (*point && !MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(base - 0x20, *point)) {
-        char* target = *point;
+    if (point->pPtr && !MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(base - 0x20, point->pPtr)) {
+        char* target = reinterpret_cast<char*>(point->pPtr);
         target[0x3B] &= ~3;
         *reinterpret_cast<float*>(target + 0x40) = 3.402823466e+38f;
     }
@@ -4303,14 +4306,14 @@ struct BSPathingStreamWrite
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite* self, float* arVal)
+extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite* self, NiPoint3A* arVal)
 {
     BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[0]);
+    fn(self, arVal->x);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[1]);
+    fn(self, arVal->y);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, arVal[2]);
+    fn(self, arVal->z);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_NiPoint3A
@@ -5516,9 +5519,9 @@ int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedF
 }   // namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex
 
 // @f4 0x14250c140  bspathfinding/BSPathingRequest.h:154
-float BSPathingRequest_GetGoalZDelta(const void* self)
+float BSPathingRequest_GetGoalZDelta(const layout::BSPathingRequest* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x88);
+    return self->Goal.fZDelta;
 }
 
 // @f4 0x14250c150  bspathfinding/BSPathingNode.h:197
@@ -5626,14 +5629,14 @@ struct BSPathingStreamWrite
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStream_Trait_NiPoint3A_Write(BSPathingStreamWrite* arStream, float* arVal)
+extern "C" bool BSPathingStream_Trait_NiPoint3A_Write(BSPathingStreamWrite* arStream, NiPoint3A* arVal)
 {
     BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
-    fn(arStream, arVal[0]);
+    fn(arStream, arVal->x);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
-    fn(arStream, arVal[1]);
+    fn(arStream, arVal->y);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(arStream->vtable[1]);
-    fn(arStream, arVal[2]);
+    fn(arStream, arVal->z);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Write

@@ -844,24 +844,27 @@ int BoneMapCompareFunc::operator()(const uint64_t& arObjName, uint64_t apObj)
 
 // @f4 0x141cddf30  bsmain/BSBoneMap.cpp:59
 namespace ns_FillBoneMapFunctor_operator_call {
+class BSTHashMap_BSFixedString;
+struct FillBoneMapFunctor { BSTHashMap_BSFixedString* rBoneMap; bool bTest; };   // the members used here
+
 void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 unsigned char BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(__int64, __int64, int, __int64, __int64, __int64);
 void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(__int64);
 unsigned char BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(__int64, __int64);
 
-int FillBoneMapFunctor_operator_call(__int64 a0, __int64 apObject)
+int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 {
     __int64 v1004;
-    __int64 v1005;
+    FillBoneMapFunctor* v1005;
     __int64 v1007;
     __int64 v1012;
-    __int64 v1021;
+    BSTHashMap_BSFixedString* v1021;
     __int64 v1022;
     __int64 v1023;
     unsigned char niAVObject;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1039;
+    BSTHashMap_BSFixedString* v1039;
     __int64 v1040;
     unsigned int v1041;
     __int64 v1042;
@@ -889,24 +892,24 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 apObject)
     unsigned int v1110;
     __int64 v_lh2;
     v1004 = (__int64)((__int64)(apObject));
-    v1005 = (__int64)((__int64)(a0));
+    v1005 = a0;
     if ((__int64)(apObject) != (__int64)0) {
         v1007 = (__int64)((__int64)(apObject));
         v1012 = (__int64)(__int64)((NiAVObject *)v1007)->IsGeometry();
         if (v1012 == (__int64)0) {
-            if ((unsigned char)*(unsigned char*)((char*)(v1005) + 8) != (unsigned char)(v1012)) {
-                v1021 = (__int64)(*(__int64*)((char*)(v1005)));
+            if ((unsigned char)v1005->bTest != (unsigned char)(v1012)) {
+                v1021 = v1005->rBoneMap;
                 v1022 = (__int64)(v1004 + (__int64)16);
-                v1023 = (__int64)(v1021 + (__int64)8);
+                v1023 = (__int64)(reinterpret_cast<__int64>(v1021) + (__int64)8);
                 niAVObject = (unsigned char)BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject((__int64)(v1023), (__int64)(v1022));
                 if (niAVObject != (unsigned char)0) goto LocalL;
             }
             v1037 = (__int64)(*(__int64*)((char*)(v1004) + 16));
             v1038 = (__int64)(v1004 + (__int64)16);
-            v1039 = (__int64)(*(__int64*)((char*)(v1005)));
+            v1039 = v1005->rBoneMap;
             v1040 = (__int64)((__int64)((char*)&v_lh3 + 0x18));
             v1041 = (unsigned int)((unsigned int)0);
-            v1042 = (__int64)(v1039 + (__int64)8);
+            v1042 = (__int64)(reinterpret_cast<__int64>(v1039) + (__int64)8);
             BSCRC32_GenerateCRC_uint64((__int64)(v1040), (__int64)(v1037), (int)((int)(v1041)));
             v1056 = *(unsigned int*)((char*)&v_lh3 + 0x18);
             v1057 = (__int64)(*(__int64*)((char*)(v1042) + 32));
@@ -1000,14 +1003,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
                     found = entry;
                     break;
                 }

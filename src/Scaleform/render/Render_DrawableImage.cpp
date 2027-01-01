@@ -18,6 +18,11 @@
 #include "enums/Scaleform_Render.h"
 #include "enums/Scaleform_Render_ContextImpl_Context_CaptureMode.h"
 #include "enums/Scaleform_Render_DICommandType.h"
+#include "layout/Ptr_DrawableImage.h"
+#include "layout/Ptr_Image.h"
+#include "layout/Render_Color.h"
+#include "layout/Render_Point_long.h"
+#include "layout/Render_Rect_long.h"
 
 // @f4 0x1422d0be0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage {
@@ -7326,43 +7331,56 @@ uint64_t * Scaleform_Render_DICommand_Histogram_ctor_DrawableImage(uint64_t *sel
 
 // @f4 0x1422d49c0
 namespace ns_Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest {
+struct DICommand_HitTest   // the members used here
+{
+    char pad00[0x8];
+    layout::Ptr_DrawableImage pImage;   // 0x08
+    layout::Ptr_Image SecondImage;   // 0x10
+    layout::Render_Rect_long SecondArea;   // 0x18
+    layout::Render_Point_long FirstPoint;   // 0x28
+    layout::Render_Point_long SecondPoint;   // 0x30
+    unsigned int FirstThreshold;   // 0x38
+    unsigned int SecondThreshold;   // 0x3c
+    bool* Result;   // 0x40
+};
+
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_HitTest_vftable;
 
-uint8_t * Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(uint8_t *self,uint8_t *a1)
+DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DICommand_HitTest* self,DICommand_HitTest* a1)
 {
     uint32_t v1;
     uint32_t v2;
     uint32_t v3;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
-    if (*(int64_t **)(a1 + 8) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 8) + 8)))(*(int64_t **)(a1 + 8));
+    if (a1->pImage.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
     }
-    *(uint64_t *)(self + 8) = *(uint64_t *)(a1 + 8);
+    self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_HitTest_vftable);
-    if (*(int64_t **)(a1 + 0x10) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 0x10) + 8)))(*(int64_t **)(a1 + 0x10));
+    if (a1->SecondImage.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->SecondImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->SecondImage.pObject));
     }
-    *(uint64_t *)(self + 0x10) = *(uint64_t *)(a1 + 0x10);
-    v2 = *(uint32_t *)(a1 + 0x24);
-    v1 = *(uint32_t *)(a1 + 0x1c);
-    v3 = *(uint32_t *)(a1 + 0x20);
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(a1 + 0x18);
-    *(uint32_t *)(self + 0x1c) = v1;
-    *(uint32_t *)(self + 0x20) = v3;
-    *(uint32_t *)(self + 0x24) = v2;
-    v1 = *(uint32_t *)(a1 + 0x2c);
-    *(uint32_t *)(self + 0x28) = *(uint32_t *)(a1 + 0x28);
-    *(uint32_t *)(self + 0x2c) = v1;
-    v1 = *(uint32_t *)(a1 + 0x34);
-    *(uint32_t *)(self + 0x30) = *(uint32_t *)(a1 + 0x30);
-    *(uint32_t *)(self + 0x34) = v1;
-    *(uint32_t *)(self + 0x38) = *(uint32_t *)(a1 + 0x38);
-    *(uint32_t *)(self + 0x3c) = *(uint32_t *)(a1 + 0x3c);
-    *(uint64_t *)(self + 0x40) = *(uint64_t *)(a1 + 0x40);
+    self->SecondImage.pObject = a1->SecondImage.pObject;
+    v2 = a1->SecondArea.y2;
+    v1 = a1->SecondArea.y1;
+    v3 = a1->SecondArea.x2;
+    self->SecondArea.x1 = a1->SecondArea.x1;
+    self->SecondArea.y1 = v1;
+    self->SecondArea.x2 = v3;
+    self->SecondArea.y2 = v2;
+    v1 = a1->FirstPoint.y;
+    self->FirstPoint.x = a1->FirstPoint.x;
+    self->FirstPoint.y = v1;
+    v1 = a1->SecondPoint.y;
+    self->SecondPoint.x = a1->SecondPoint.x;
+    self->SecondPoint.y = v1;
+    self->FirstThreshold = a1->FirstThreshold;
+    self->SecondThreshold = a1->SecondThreshold;
+    self->Result = a1->Result;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest
@@ -7876,41 +7894,55 @@ void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_Perlin
 
 // @f4 0x1422d5290
 namespace ns_Scaleform_Render_DICommand_PixelDissolve_ctor_DICommand_PixelDissolve {
+struct DICommand_PixelDissolve   // the members used here
+{
+    char pad00[0x8];
+    layout::Ptr_DrawableImage pImage;   // 0x08
+    layout::Ptr_DrawableImage pSource;   // 0x10
+    layout::Render_Rect_long SourceRect;   // 0x18
+    layout::Render_Point_long DestPoint;   // 0x28
+    unsigned int RandomSeed;   // 0x30
+    unsigned int NumPixels;   // 0x34
+    layout::Render_Color Fill;   // 0x38
+    char pad3c[0x4];
+    unsigned int* Result;   // 0x40
+};
+
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_PixelDissolve_vftable;
 
-uint8_t * Scaleform_Render_DICommand_PixelDissolve_ctor(uint8_t *self,uint8_t *a1)
+DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand_PixelDissolve* self,DICommand_PixelDissolve* a1)
 {
     uint32_t v1;
     uint32_t v2;
     uint32_t v3;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
-    if (*(int64_t **)(a1 + 8) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 8) + 8)))(*(int64_t **)(a1 + 8));
+    if (a1->pImage.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
     }
-    *(uint64_t *)(self + 8) = *(uint64_t *)(a1 + 8);
+    self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_PixelDissolve_vftable);
-    if (*(int64_t **)(a1 + 0x10) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 0x10) + 8)))(*(int64_t **)(a1 + 0x10));
+    if (a1->pSource.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
     }
-    *(uint64_t *)(self + 0x10) = *(uint64_t *)(a1 + 0x10);
-    v2 = *(uint32_t *)(a1 + 0x24);
-    v1 = *(uint32_t *)(a1 + 0x1c);
-    v3 = *(uint32_t *)(a1 + 0x20);
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(a1 + 0x18);
-    *(uint32_t *)(self + 0x1c) = v1;
-    *(uint32_t *)(self + 0x20) = v3;
-    *(uint32_t *)(self + 0x24) = v2;
-    v1 = *(uint32_t *)(a1 + 0x2c);
-    *(uint32_t *)(self + 0x28) = *(uint32_t *)(a1 + 0x28);
-    *(uint32_t *)(self + 0x2c) = v1;
-    *(uint32_t *)(self + 0x30) = *(uint32_t *)(a1 + 0x30);
-    *(uint32_t *)(self + 0x34) = *(uint32_t *)(a1 + 0x34);
-    *(uint32_t *)(self + 0x38) = *(uint32_t *)(a1 + 0x38);
-    *(uint64_t *)(self + 0x40) = *(uint64_t *)(a1 + 0x40);
+    self->pSource.pObject = a1->pSource.pObject;
+    v2 = a1->SourceRect.y2;
+    v1 = a1->SourceRect.y1;
+    v3 = a1->SourceRect.x2;
+    self->SourceRect.x1 = a1->SourceRect.x1;
+    self->SourceRect.y1 = v1;
+    self->SourceRect.x2 = v3;
+    self->SourceRect.y2 = v2;
+    v1 = a1->DestPoint.y;
+    self->DestPoint.x = a1->DestPoint.x;
+    self->DestPoint.y = v1;
+    self->RandomSeed = a1->RandomSeed;
+    self->NumPixels = a1->NumPixels;
+    *(uint32_t *)(&self->Fill) = *(uint32_t *)(&a1->Fill);
+    self->Result = a1->Result;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_ctor_DICommand_PixelDissolve
@@ -8052,32 +8084,42 @@ void* Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage(DICommand_SetPixe
 
 // @f4 0x1422d55d0
 namespace ns_Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels {
+class DIPixelProvider;
+struct DICommand_SetPixels   // the members used here
+{
+    char pad00[0x8];
+    layout::Ptr_DrawableImage pImage;   // 0x08
+    layout::Render_Rect_long DestRect;   // 0x10
+    DIPixelProvider* Provider;   // 0x20
+    bool* Result;   // 0x28
+};
+
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SetPixels_vftable;
 
-uint8_t * Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(uint8_t *self,uint8_t *a1)
+DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(DICommand_SetPixels* self,DICommand_SetPixels* a1)
 {
     uint32_t v1;
     uint32_t v2;
     uint32_t v3;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
-    if (*(int64_t **)(a1 + 8) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 8) + 8)))(*(int64_t **)(a1 + 8));
+    if (a1->pImage.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
     }
-    *(uint64_t *)(self + 8) = *(uint64_t *)(a1 + 8);
+    self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SetPixels_vftable);
-    v1 = *(uint32_t *)(a1 + 0x1c);
-    v2 = *(uint32_t *)(a1 + 0x18);
-    v3 = *(uint32_t *)(a1 + 0x14);
-    *(uint32_t *)(self + 0x10) = *(uint32_t *)(a1 + 0x10);
-    *(uint32_t *)(self + 0x14) = v3;
-    *(uint32_t *)(self + 0x18) = v2;
-    *(uint32_t *)(self + 0x1c) = v1;
-    *(uint64_t *)(self + 0x20) = *(uint64_t *)(a1 + 0x20);
-    *(uint64_t *)(self + 0x28) = *(uint64_t *)(a1 + 0x28);
+    v1 = a1->DestRect.y2;
+    v2 = a1->DestRect.x2;
+    v3 = a1->DestRect.y1;
+    self->DestRect.x1 = a1->DestRect.x1;
+    self->DestRect.y1 = v3;
+    self->DestRect.x2 = v2;
+    self->DestRect.y2 = v1;
+    self->Provider = a1->Provider;
+    self->Result = a1->Result;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels
@@ -8114,37 +8156,46 @@ uint64_t * Scaleform_Render_DICommand_SetPixels_ctor_DrawableImage(uint64_t *sel
 
 // @f4 0x1422d56e0
 namespace ns_Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect {
+struct DICommand_SourceRect   // the members used here
+{
+    char pad00[0x8];
+    layout::Ptr_DrawableImage pImage;   // 0x08
+    layout::Ptr_DrawableImage pSource;   // 0x10
+    layout::Render_Rect_long SourceRect;   // 0x18
+    layout::Render_Point_long DestPoint;   // 0x28
+};
+
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint8_t Scaleform_Render_DICommand_SourceRect_vftable;
 
-uint8_t * Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t *self,uint8_t *a1)
+DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(DICommand_SourceRect* self,DICommand_SourceRect* a1)
 {
     uint32_t v1;
     uint32_t v2;
     uint32_t v3;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
-    if (*(int64_t **)(a1 + 8) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 8) + 8)))(*(int64_t **)(a1 + 8));
+    if (a1->pImage.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pImage.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pImage.pObject));
     }
-    *(uint64_t *)(self + 8) = *(uint64_t *)(a1 + 8);
+    self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SourceRect_vftable);
-    if (*(int64_t **)(a1 + 0x10) != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(a1 + 0x10) + 8)))(*(int64_t **)(a1 + 0x10));
+    if (a1->pSource.pObject != 0) {
+        (*(vfunc_t *)(*(vfunc_t **)(*reinterpret_cast<int64_t*>(a1->pSource.pObject) + 8)))(reinterpret_cast<int64_t*>(a1->pSource.pObject));
     }
-    *(uint64_t *)(self + 0x10) = *(uint64_t *)(a1 + 0x10);
-    v2 = *(uint32_t *)(a1 + 0x24);
-    v1 = *(uint32_t *)(a1 + 0x1c);
-    v3 = *(uint32_t *)(a1 + 0x20);
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(a1 + 0x18);
-    *(uint32_t *)(self + 0x1c) = v1;
-    *(uint32_t *)(self + 0x20) = v3;
-    *(uint32_t *)(self + 0x24) = v2;
-    v1 = *(uint32_t *)(a1 + 0x2c);
-    *(uint32_t *)(self + 0x28) = *(uint32_t *)(a1 + 0x28);
-    *(uint32_t *)(self + 0x2c) = v1;
+    self->pSource.pObject = a1->pSource.pObject;
+    v2 = a1->SourceRect.y2;
+    v1 = a1->SourceRect.y1;
+    v3 = a1->SourceRect.x2;
+    self->SourceRect.x1 = a1->SourceRect.x1;
+    self->SourceRect.y1 = v1;
+    self->SourceRect.x2 = v3;
+    self->SourceRect.y2 = v2;
+    v1 = a1->DestPoint.y;
+    self->DestPoint.x = a1->DestPoint.x;
+    self->DestPoint.y = v1;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect

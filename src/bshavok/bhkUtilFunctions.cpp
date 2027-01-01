@@ -42,6 +42,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/hknpWorld.h"
+#include "layout/NiAVObject.h"
+#include "layout/NiPointer_NiCollisionObject.h"
 
 // @f4 0x141d8bbc0  Havok/common/base/config/hkProductFeatures.cxx:50
 namespace ns_hkProductFeatures_initialize {
@@ -345,14 +347,14 @@ void NiAVObject::bhkUtilFunctions_SyncInstanceTo3d(bhkWorld* item)
 }   // namespace ns_bhkUtilFunctions_SyncInstanceTo3d
 
 // @f4 0x141d8c5f0  bshavok/bhkUtilFunctions.cpp:357
-void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* map, const uint32_t* key);
+bhkNPCollisionObject* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* map, const uint32_t* key);
 
 // Looks the key up with bhkNPCollisionObject_Getbhk_hknpBSWorld and returns the found entry's value (+0x10), or null.
 void* bhkUtilFunctions_GetAVObjectFromBodyID(void* arWorld, uint32_t aBodyId)
 {
-    char* pcol = static_cast<char*>(bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId));
+    bhkNPCollisionObject* pcol = bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId);
     if (pcol) {
-        return *reinterpret_cast<void**>(pcol + 0x10);
+        return pcol->m_pkSceneObject;
     }
     return 0;
 }
@@ -569,18 +571,18 @@ int bhkUtilFunctions_RemoveHavokFromSceneGraph(NiAVObject* apObject)
 namespace ns_bhkUtilFunctions_FindRootCollisionObject {
 // Walks up from the node through its parents (+0x28) until it reaches `stop`; returns the last node on the way that
 // has a body (+0x100), or `stop` when none has one.
-char* bhkUtilFunctions_FindRootCollisionObject(char* apPickObj, char* apRefRoot)
+char* bhkUtilFunctions_FindRootCollisionObject(layout::NiAVObject* apPickObj, char* apRefRoot)
 {
     char* pret = apRefRoot;
     if (apPickObj && apRefRoot) {
         do {
-            if (*reinterpret_cast<void**>(apPickObj + 0x100)) {
-                pret = apPickObj;
+            if (apPickObj->m_spCollisionObject.m_pObject) {
+                pret = reinterpret_cast<char*>(apPickObj);
             }
-            if (apPickObj == apRefRoot) {
+            if (reinterpret_cast<char*>(apPickObj) == apRefRoot) {
                 break;
             }
-            apPickObj = *reinterpret_cast<char**>(apPickObj + 0x28);
+            apPickObj = reinterpret_cast<layout::NiAVObject*>(apPickObj->m_pkParent);
         } while (apPickObj);
     }
     return pret;
@@ -2846,18 +2848,20 @@ int bhkUtilFunctions_lambda_e0993463_operator_call(const SetNPCollisionAngularVe
 
 // @f4 0x141d8ffe0  bshavok/bhkUtilFunctions.cpp:672
 namespace ns_bhkUtilFunctions_lambda_b2064e20_operator_call {
+struct lambda_b2064e20 { bool* bresult; };   // the members used here
+
 extern "C" void* bhkNPCollisionObject_GetBodyId(void* self, void* out);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 
-extern "C" bool bhkUtilFunctions_lambda_b2064e20_operator_call(void** out, void* apColObj)
+extern "C" bool bhkUtilFunctions_lambda_b2064e20_operator_call(lambda_b2064e20* out, void* apColObj)
 {
     void* local;
     void* p = bhkNPCollisionObject_GetBodyId(apColObj, &local);
     if (*static_cast<uint32_t*>(p) != 0x7FFFFFFF) {
         void* q = bhkNPCollisionObject_GetBody(apColObj);
-        *static_cast<uint8_t*>(*out) = (static_cast<uint8_t*>(q)[0x40] & 5) == 0;
+        *reinterpret_cast<uint8_t*>(out->bresult) = (static_cast<uint8_t*>(q)[0x40] & 5) == 0;
     }
-    return *static_cast<uint8_t*>(*out) != 0;
+    return *reinterpret_cast<uint8_t*>(out->bresult) != 0;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_b2064e20_operator_call
 
@@ -3597,6 +3601,8 @@ void SlotTable::BSTScatterTableBase_ForEachImpl_lambda_c9247df6(SlotRecordArray*
 
 // @f4 0x141d90ff0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions {
+struct MaterialData { unsigned int FilterInfo; unsigned int MaterialCRC; };   // the members used here
+
 struct HashEntry {
     uint32_t key0;
     uint32_t key1;
@@ -3614,14 +3620,14 @@ struct HashTable {
     HashEntry* end;
 };
 
-bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, uint16_t* aValue)
+bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const MaterialData* aKey, uint16_t* aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
         if (entry != 0 && entry->next != 0) {
             do {
-                if (entry->key0 == aKey[0] && entry->key1 == aKey[1]) {
+                if (entry->key0 == aKey->FilterInfo && entry->key1 == aKey->MaterialCRC) {
                     found = entry;
                     break;
                 }
@@ -5889,6 +5895,8 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject
 
 // @f4 0x141d93d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5903,10 +5911,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

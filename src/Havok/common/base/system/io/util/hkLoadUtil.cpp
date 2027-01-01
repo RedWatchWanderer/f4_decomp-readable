@@ -7,6 +7,8 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 #include "havok_base.h"
+#include "layout/hkIstream.h"
+#include "layout/hkRefPtr_hkStreamReader.h"
 
 // @f4 0x141a82270  Havok/common/base/system/io/util/hkLoadUtil.cpp:16
 namespace ns_hkLoadUtil_ctor_char {
@@ -96,11 +98,11 @@ struct hkLoadUtil
 };
 
 // src: PC_PDB_2019 0x141a822e0
-void* hkLoadUtil_ctor_hkIstream(hkLoadUtil* self, void* is)
+void* hkLoadUtil_ctor_hkIstream(hkLoadUtil* self, layout::hkIstream* is)
 {
     hkLoadUtil* result = self;
     result->m_fileName = 0;
-    Obj* value = *(Obj**)((char*)is + 0x10);
+    Obj* value = reinterpret_cast<Obj*>(is->m_streamReader.m_pntr);
     if (value && value->m_state != 0)
     {
         long* counter = (long*)&value->m_low;

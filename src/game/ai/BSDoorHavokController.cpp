@@ -10,6 +10,10 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "types/NiRTTI.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/NiTFlags_unsigned_short_NiTimeController.h"
+#include "layout/NiTimeController.h"
 
 // @f4 0x140e90a80  game/ai/BSDoorHavokController.cpp:170
 struct Arg1;
@@ -50,7 +54,7 @@ BSDoorHavokController* BSDoorHavokController_ctor(BSDoorHavokController* apThis)
 
 // @f4 0x140e90b00  game/ai/BSDoorHavokController.cpp:52
 namespace ns_BSDoorHavokController_AttachController {
-extern "C" void* NiObjectNET_GetController(void* self, void* type);
+extern "C" layout::NiTimeController* NiObjectNET_GetController(void* self, void* type);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t align, bool a);
 extern "C" void NiTimeController_ctor(void* self);
@@ -81,9 +85,9 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
     if (obj == nullptr) {
         return;
     }
-    void* found = NiObjectNET_GetController(obj, &BSDoorHavokController_ms_RTTI);
+    layout::NiTimeController* found = NiObjectNET_GetController(obj, &BSDoorHavokController_ms_RTTI);
     if (found != nullptr) {
-        *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(found) + 0x10) |= 8;
+        found->m_uFlags.Flags |= 8;
         *(reinterpret_cast<uint8_t*>(found) + 0x48) = 1;
         return;
     }
@@ -466,10 +470,10 @@ namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDoorHavokController_lambda_dc15e7d0_operator_call(unsigned int* apValue, void** aHandle)
+bool BSDoorHavokController_lambda_dc15e7d0_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call
@@ -479,10 +483,10 @@ namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, void** aHandle)
+bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call

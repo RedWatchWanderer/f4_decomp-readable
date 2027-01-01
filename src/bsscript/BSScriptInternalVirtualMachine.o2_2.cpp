@@ -56,6 +56,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_Internal_CodeTasklet_ResumeReason.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x142730650  bsscript/BSScriptInternalVirtualMachine.cpp:1416
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -5031,12 +5032,14 @@ bool BSScript::Internal::VirtualMachine::SavePendingLatentReturns(BSStorage& arS
 
 // @f4 0x14274b420  bsscript/BSScriptInternalVirtualMachine.cpp:660
 namespace ns_BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call {
+struct lambda_6f50e4ae { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(lambda_6f50e4ae* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array table entry for array 0x%016I64X to save game", v2);
@@ -5223,6 +5226,8 @@ void BSScriptInternalVirtualMachine_lambda_9605dbb6_operator_call(const Substitu
 
 // @f4 0x14274bf20  bsscript/BSScriptInternalVirtualMachine.cpp:3124
 namespace ns_BSScriptInternalVirtualMachine_lambda_199e09d3_operator_call {
+struct lambda_199e09d3 { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -5242,10 +5247,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BSScriptInternalVirtualMachine_lambda_199e09d3_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BSScriptInternalVirtualMachine_lambda_199e09d3_operator_call(const lambda_199e09d3* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sObject Variables:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sObject Variables:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_199e09d3_operator_call
@@ -5339,13 +5344,13 @@ struct Visitor {
 void BSScript_Object_DumpVarsPointingAtObjToLog(void* obj, const char* name, void* a, void* b);
 
 struct Target {
-	int BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(void** obj);
+	int BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(layout::BSTSmartPointer_Object* obj);
 };
 
-int Target::BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(void** aspScript)
+int Target::BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(layout::BSTSmartPointer_Object* aspScript)
 {
 	Visitor* self = (Visitor*)this;
-	void* p = *aspScript;
+	void* p = aspScript->pPtr;
 	if (p) {
 		const char* name = self->info->name;
 		if (!name)
@@ -5358,6 +5363,8 @@ int Target::BSScriptInternalVirtualMachine_lambda_a26ac5fa_operator_call(void** 
 
 // @f4 0x14274c0c0  bsscript/BSScriptInternalVirtualMachine.cpp:3158
 namespace ns_BSScriptInternalVirtualMachine_lambda_60beb8b8_operator_call {
+struct lambda_60beb8b8 { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -5377,10 +5384,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BSScriptInternalVirtualMachine_lambda_60beb8b8_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BSScriptInternalVirtualMachine_lambda_60beb8b8_operator_call(const lambda_60beb8b8* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sStack Variables:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sStack Variables:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_60beb8b8_operator_call
@@ -5471,6 +5478,8 @@ int BSScriptInternalVirtualMachine_lambda_b22c91e9_operator_call(Ctx* self, uint
 
 // @f4 0x14274c210  bsscript/BSScriptInternalVirtualMachine.cpp:3194
 namespace ns_BSScriptInternalVirtualMachine_lambda_727d175a_operator_call {
+struct lambda_727d175a { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -5490,16 +5499,19 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BSScriptInternalVirtualMachine_lambda_727d175a_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BSScriptInternalVirtualMachine_lambda_727d175a_operator_call(const lambda_727d175a* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sRemote Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sRemote Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_727d175a_operator_call
 
 // @f4 0x14274c2a0  bsscript/BSScriptInternalVirtualMachine.cpp:3202
 namespace ns_BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call {
+class EventRelay;
+struct BSTSmartPointer_EventRelay { EventRelay* pPtr; };   // the members used here
+
 struct Info {
     char pad00[0x40];
     const char* name;  // 40
@@ -5513,11 +5525,11 @@ struct Context {
 void BSScript_Internal_EventRelay_DumpEventsSentToObj(void* target, const char* name, void* value, void* a, void* b, void* c);
 
 // Passes the context's parts to BSScript_Internal_EventRelay_DumpEventsSentToObj for the target (when there is one); always continues (1).
-uint32_t BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call(Context* context, void* aSource, void** aspRelay)
+uint32_t BSScriptInternalVirtualMachine_lambda_ec1c822c_operator_call(Context* context, void* aSource, BSTSmartPointer_EventRelay* aspRelay)
 {
-    if (*aspRelay) {
+    if (aspRelay->pPtr) {
         const char* name = context->info->name;
-        BSScript_Internal_EventRelay_DumpEventsSentToObj(*aspRelay, name ? name : "", aSource, context->a, context->b, context->c);
+        BSScript_Internal_EventRelay_DumpEventsSentToObj(aspRelay->pPtr, name ? name : "", aSource, context->a, context->b, context->c);
     }
     return BSContainer::Continue;
 }
@@ -6387,6 +6399,8 @@ void BSScriptInternalVirtualMachine_lambda_7ae6587c_operator_call(void*** value,
 
 // @f4 0x14274d880  bsscript/BSScriptInternalVirtualMachine.cpp:6874
 namespace ns_BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call {
+struct lambda_65ce5eb2 { BSFixedString* sobjTypeName; };   // the members used here
+
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6397,12 +6411,12 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(Buffer* buffer, 
 void BSFixedString_operator_shl(void* message, const char* text);
 
 // Formats the heading (format at 0x14307efd0) for the name into a buffer and copies its text (empty when none) into the message.
-void BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call(void** name, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call(lambda_65ce5eb2* name, void* arsError)
 {
     Buffer sbuffer;
     sbuffer.text = 0;
     sbuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Unable to re-create a %s object which is detached", BSFixedString_QString(*name));
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "Unable to re-create a %s object which is detached", BSFixedString_QString(name->sobjTypeName));
     BSFixedString_operator_shl(arsError, sbuffer.text ? sbuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_65ce5eb2_operator_call
@@ -6430,12 +6444,14 @@ void BSScriptInternalVirtualMachine_lambda_d269bb3c_operator_call(const StructTa
 
 // @f4 0x14274db70  bsscript/BSScriptInternalVirtualMachine.cpp:7019
 namespace ns_BSScriptInternalVirtualMachine_lambda_313bb608_operator_call {
+struct lambda_313bb608 { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_313bb608_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_313bb608_operator_call(lambda_313bb608* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate struct handle 0x%016I64X loaded from struct handle table - second struct ignored", v2);
@@ -6445,12 +6461,14 @@ void BSScriptInternalVirtualMachine_lambda_313bb608_operator_call(void* apArg1, 
 
 // @f4 0x14274dbd0  bsscript/BSScriptInternalVirtualMachine.cpp:7031
 namespace ns_BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call {
+struct lambda_305d2cc5 { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call(lambda_305d2cc5* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create struct 0x%016I64X", v2);
@@ -6460,12 +6478,14 @@ void BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call(void* apArg1, 
 
 // @f4 0x14274dc30  bsscript/BSScriptInternalVirtualMachine.cpp:7142
 namespace ns_BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call {
+struct lambda_03937cd3 { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call(lambda_03937cd3* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate array handle 0x%016I64X loaded from array handle table - second array ignored", v2);
@@ -6475,12 +6495,14 @@ void BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call(void* apArg1, 
 
 // @f4 0x14274dc90  bsscript/BSScriptInternalVirtualMachine.cpp:7157
 namespace ns_BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call {
+struct lambda_9c72b51f { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call(lambda_9c72b51f* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create array 0x%016I64X", v2);
@@ -6490,12 +6512,14 @@ void BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call(void* apArg1, 
 
 // @f4 0x14274dfa0  bsscript/BSScriptInternalVirtualMachine.cpp:7396
 namespace ns_BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call {
+struct lambda_ece9c0d9 { unsigned __int64* uiscriptHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call(lambda_ece9c0d9* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiscriptHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array 0x%016I64X to save game", v2);
@@ -6505,12 +6529,14 @@ void BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call(void* apArg1, 
 
 // @f4 0x14274e000  bsscript/BSScriptInternalVirtualMachine.cpp:7450
 namespace ns_BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call {
+struct lambda_9455d53f { unsigned __int64* uistructHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call(lambda_9455d53f* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uistructHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Unable to load struct 0x%016I64X from save game", v2);
@@ -6520,12 +6546,14 @@ void BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call(void* apArg1, 
 
 // @f4 0x14274e060  bsscript/BSScriptInternalVirtualMachine.cpp:7462
 namespace ns_BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call {
+struct lambda_fb99de77 { unsigned __int64* uistructHandle; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call(void* apArg1, void* arsError)
+void BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call(lambda_fb99de77* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uistructHandle;
     void* v2 = *(void**)v1;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Struct 0x%016I64X not found on load", v2);
@@ -6634,6 +6662,8 @@ BSContainer::ForEachResult lambda_7749ac3992c77a9bda53d67a638dc77c::operator()(
 
 // @f4 0x14274e200  bsscript/BSScriptInternalVirtualMachine.cpp:7792
 namespace ns_BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call {
+struct lambda_86ddea8a { unsigned int stackID; };   // the members used here
+
 struct Buffer {
     char data[0x400];
     char* text;       // 400
@@ -6643,12 +6673,12 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(Buffer* buffer, 
 void BSFixedString_operator_shl(void* message, const char* text);
 
 // Formats the heading for the value into a buffer and copies its text (empty when none) into the message.
-void BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call(int32_t* value, void* arError)
+void BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call(lambda_86ddea8a* value, void* arError)
 {
     Buffer errorBuffer;
     errorBuffer.text = 0;
     errorBuffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "Failed to load return value for pending latent return to stack %u, replacing with None", *value);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&errorBuffer, "Failed to load return value for pending latent return to stack %u, replacing with None", static_cast<int32_t>(value->stackID));
     BSFixedString_operator_shl(arError, errorBuffer.text ? errorBuffer.text : "");
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_86ddea8a_operator_call
@@ -9567,6 +9597,8 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::Object>, BSTArrayH
 
 // @f4 0x1427513b0  bscore/bstsmallsharedarray.h:201
 namespace ns_BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor {
+struct WriteSingleObjectFunctor { char pad00[0x28]; bool bSuccess; };   // the members used here
+
 extern "C" void BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(void* self, void* item);
 
 struct Cls {
@@ -9575,7 +9607,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, void* arFunctor)
+extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, WriteSingleObjectFunctor* arFunctor)
 {
     void** plist;
     uint32_t ecx = self->count;
@@ -9594,7 +9626,7 @@ extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, 
             void* rdx = plist[uiindex];
             rdx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(rdx) & 0xFFFFFFFFFFFFFFFEULL);
             BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arFunctor, rdx);
-            eax = (static_cast<uint8_t*>(arFunctor)[0x28] != 0) ? 1U : 0U;
+            eax = (arFunctor->bSuccess != 0) ? 1U : 0U;
             ++uiindex;
         } while (uiindex < self->count);
     }
@@ -11874,13 +11906,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2 {
 void BSTSmartPointer_operator_assign_ScriptNode(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -19029,15 +19061,17 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedAr
 
 // @f4 0x142757cc0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSScript_Internal_CodeTasklet_ctor {
+struct BSScrapArray_CodeTasklet { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_BSScript_Internal_CodeTasklet_ctor(void** apThis)
+void** BSScrapArray_BSScript_Internal_CodeTasklet_ctor(BSScrapArray_CodeTasklet* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_BSScript_Internal_CodeTasklet_ctor
 
@@ -19065,15 +19099,17 @@ RecordArray* BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_cto
 
 // @f4 0x142757d40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_ctor {
+struct BSTArray_CodeTasklet { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_ctor(void** apThis)
+void** BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_ctor(BSTArray_CodeTasklet* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_ctor
 
@@ -19591,6 +19627,9 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 
 // @f4 0x142758b60  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_ScriptNode {
+class ScriptNode;
+struct BSTSmartPointer { ScriptNode* pPtr; };   // the members used here
+
 struct TargetObject
 {
     uint8_t unknown000[0x8];
@@ -19601,12 +19640,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_ScriptNode(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_ScriptNode(TargetObject* object, void* aKey, BSTSmartPointer* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ScriptNode
@@ -19744,19 +19783,21 @@ Binding::Binding(void* apNext, void* const* aKey, void* const* aValue)
 
 // @f4 0x1427590c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_Stack {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_Stack(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_Stack(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_Stack

@@ -21,6 +21,11 @@
 #include "shared/Sink.h"
 #include "types/TESActorBaseData.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/TESNPC.h"
 
 // @f4 0x1413f4080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESNPCBindings_lambda_3917b636_operator_call {
@@ -33,9 +38,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSTESNPCBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSTESNPCBindings_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -86,9 +91,9 @@ uint32_t TESNPC_GetUniqueActor(void *object);
 void GameScript_LogFormError_TESForm(void *object, void *data, void *first, uint32_t second,
                    int mode);
 
-uint32_t GameScript_mem_ActorBase_GetUniqueActor(void *first, uint32_t second, void *third) {
+uint32_t GameScript_mem_ActorBase_GetUniqueActor(void *first, uint32_t second, layout::TESNPC* third) {
   uint32_t flags =
-      *reinterpret_cast<uint32_t *>(static_cast<char *>(third) + 0x70);
+      third->actorData.iActorBaseFlags;
   bool enabled = static_cast<bool>((flags >> 5) & 1);
   if (enabled) {
     return TESNPC_GetUniqueActor(third);
@@ -403,10 +408,10 @@ namespace ns_BGSTESNPCBindings_lambda_0ada0e8e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESNPCBindings_lambda_0ada0e8e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSTESNPCBindings_lambda_0ada0e8e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESNPCBindings_lambda_0ada0e8e_operator_call
@@ -415,10 +420,10 @@ bool BGSTESNPCBindings_lambda_0ada0e8e_operator_call(unsigned int* apValue, void
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESNPCBindings_lambda_483c2cf1_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESNPCBindings_lambda_483c2cf1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

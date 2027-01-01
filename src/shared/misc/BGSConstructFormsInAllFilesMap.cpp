@@ -417,19 +417,22 @@ void FlushList(char* self) { char* list = self + 8; { char tmp[8]; BSTScatterTab
 
 // @f4 0x140177370  shared/misc/BGSConstructFormsInAllFilesMap.cpp:351
 namespace ns_BGSConstructCellBlocksMap_GetFormMapFlag {
+struct BGSConstructFormsMap { char pad00[0x30]; unsigned int iFlags; };   // the members used here
+struct BGSConstructCellBlocksMap { char pad00[0x30]; BGSConstructFormsMap* pPersistentCell; };   // the members used here
+
 struct MaskSearch {
   uint32_t mask;
   bool found;
 };
 extern void BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(void *entries, MaskSearch *search);
 // src: reasoned search for any requested flag in the cached entry or collection.
-bool HasAnyRequestedEntryFlag(void *owner, uint32_t aiFlags) {
-  uint8_t *data = static_cast<uint8_t *>(owner);
-  const uint8_t *entry = *reinterpret_cast<const uint8_t *const *>(data + 0x30);
-  if (entry && (*reinterpret_cast<const uint32_t *>(entry + 0x30) & aiFlags))
+bool HasAnyRequestedEntryFlag(BGSConstructCellBlocksMap* owner, uint32_t aiFlags) {
+  BGSConstructCellBlocksMap* data = owner;
+  BGSConstructFormsMap* entry = data->pPersistentCell;
+  if (entry && (entry->iFlags & aiFlags))
     return true;
   MaskSearch search = {aiFlags, false};
-  BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(data + 8, &search);
+  BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(reinterpret_cast<uint8_t*>(data) + 8, &search);
   return search.found;
 }
 }   // namespace ns_BGSConstructCellBlocksMap_GetFormMapFlag
@@ -717,16 +720,16 @@ struct BGSConstructedForms {
     uint8_t unk30[0x8];
 };
 
-extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, void** arFormData)
+extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, ConstructFormData* arFormData)
 {
-    void* obj = *arFormData;
+    void* obj = arFormData->pForm;
     void* result = reinterpret_cast<TESForm*>(obj)->IsReference();
     if (result != nullptr) {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk30, arFormData);
         return;
     }
-    uint8_t* inner = static_cast<uint8_t*>(*arFormData);
-    uint8_t type = *(inner + 0x1a);
+    TESForm* inner = arFormData->pForm;
+    uint8_t type = inner->cFormType;
     if (type == 0x3f || type == 0x4a) {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arFormData);
     } else {
@@ -1773,6 +1776,8 @@ void BGSConstructedForms::ForEach<BSContainer::ForEachResult (const ConstructFor
 
 // @f4 0x14017a0a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_InitReconstructedFormFunctor {
+struct InitReconstructedFormFunctor { bool bStillLoading; };   // the members used here
+
 struct Element
 {
     uint8_t unknown000[0x10];
@@ -1787,7 +1792,7 @@ struct ElementArray
     uint32_t count;
 };
 
-uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array, const uint8_t* functor)
+uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array, const InitReconstructedFormFunctor* functor)
 {
     uint32_t count = array->count;
     Element* last = 0;
@@ -1798,7 +1803,7 @@ uint32_t BSTArray_ForEach_InitReconstructedFormFunctor(const ElementArray* array
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
-        BGSConstructFormsInAllFilesMap_InitConstructedForm(element, *functor);
+        BGSConstructFormsInAllFilesMap_InitConstructedForm(element, functor->bStillLoading);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_InitReconstructedFormFunctor
@@ -4394,6 +4399,17 @@ void BSTScatterTableBase_dtor_BGSConstructFormsMap(Collection* object)
 
 // @f4 0x14017cb40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ConstructFormData {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_ConstructFormData(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -4402,11 +4418,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_ConstructFormData(uint8_t* self)
+void BSTScatterTableBase_dtor_ConstructFormData(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 0x18)) {
@@ -4415,17 +4431,19 @@ void BSTScatterTableBase_dtor_ConstructFormData(uint8_t* self)
             }
             entries += 0x20;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ConstructFormData
@@ -4712,13 +4730,15 @@ unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int6
 
 // @f4 0x14017d290  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1340
 namespace ns_InitReconstructedFormFunctor_operator_call {
+struct InitReconstructedFormFunctor { bool bStillLoading; };   // the members used here
+
 struct Arg;
 void BGSConstructFormsInAllFilesMap_InitConstructedForm(Arg* arg, uint8_t key);
 
 // Hands the argument the captured key; always continues.
-int InitReconstructedFormFunctor_operator_call(const uint8_t* key, Arg* arFormData)
+int InitReconstructedFormFunctor_operator_call(const InitReconstructedFormFunctor* key, Arg* arFormData)
 {
-    BGSConstructFormsInAllFilesMap_InitConstructedForm(arFormData, *key);
+    BGSConstructFormsInAllFilesMap_InitConstructedForm(arFormData, key->bStillLoading);
     return BSContainer::Continue;
 }
 }   // namespace ns_InitReconstructedFormFunctor_operator_call

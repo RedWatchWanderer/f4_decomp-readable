@@ -16,6 +16,7 @@
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
 #include "enums/BSResource.h"
+#include "layout/BSResource_ID.h"
 
 // @f4 0x141ce6100  bsmain/BSTextureArray.cpp:1264
 namespace ns_BSTextureArray_StaticTexture_ctor {
@@ -849,14 +850,14 @@ struct MasterTexture
     void* Lock;
 };
 
-int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, uint32_t* arID)
+int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, layout::BSResource_ID* arID)
 {
     ScopedLock lock(&self->Lock);
 
     KeyCopy keyCopy;
-    keyCopy.unk00 = arID[0];
-    keyCopy.unk04 = arID[1];
-    keyCopy.unk08 = arID[2];
+    keyCopy.unk00 = arID->uiFile;
+    keyCopy.unk04 = arID->uiExt;
+    keyCopy.unk08 = arID->uiDir;
     keyCopy.owner = self;
 
     return BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(self, arID, &keyCopy);

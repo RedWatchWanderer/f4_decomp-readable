@@ -1446,6 +1446,9 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
 
 // @f4 0x1403abf80  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESGrass_RemoveAll {
+class TESGrass;
+struct BSSimpleList_TESGrass { TESGrass* m_item; BSSimpleList_TESGrass* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1460,26 +1463,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESGrass_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESGrass_RemoveAll(BSSimpleList_TESGrass* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESGrass* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESGrass_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESGrass_RemoveAll(reinterpret_cast<BSSimpleList_TESGrass*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESGrass*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESGrass_RemoveAll
 

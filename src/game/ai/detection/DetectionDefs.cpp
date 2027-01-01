@@ -10,6 +10,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
 #include "enums/DETECTION_TYPE.h"
+#include "layout/DetectionLevels.h"
 
 // @f4 0x140f5f440  game/ai/detection/DetectionDefs.cpp:30
 class DetectionLevels {
@@ -47,10 +48,10 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* apSaveGameBuffer)
+extern "C" void DetectionLevels_SaveGame(layout::DetectionLevels* src, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t edi = apSaveGameBuffer->iBufferPosition + 2;
-    uint16_t bp = src[0];
+    uint16_t bp = src->sVisualLevel;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
@@ -58,7 +59,7 @@ extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* apSav
     uint8_t* rax = apSaveGameBuffer->Buffer;
     *reinterpret_cast<uint16_t*>(rax + ecx) = bp;
     apSaveGameBuffer->iBufferPosition = edi;
-    uint16_t si = src[1];
+    uint16_t si = src->sSoundLevel;
     edi += 2;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);

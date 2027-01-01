@@ -21,6 +21,11 @@
 #include "types/HUDPerkVaultBoyData.h"
 #include "enums/BSContainer.h"
 #include "enums/HUDDataClass.h"
+#include "types/HUDModeType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HUDNotificationEvent.h"
 
 // @f4 0x140ae1ff0  game/interface/hud/SendHUDMessage.cpp:210
 namespace ns_SendHUDMessage_PushHudMode {
@@ -74,11 +79,11 @@ extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" char HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetHUDMode(void* arHUDMode, bool aPush)
+extern "C" void SendHUDMessage_SetHUDMode(HUDModeType* arHUDMode, bool aPush)
 {
     void* p = HUDMode_QInvalid();
     void* v = *reinterpret_cast<void**>(p);
-    if (*reinterpret_cast<void**>(arHUDMode) != v) {
+    if (arHUDMode->ModeString.pData != v) {
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aPush, arHUDMode);
     }
 }
@@ -274,7 +279,7 @@ extern "C" void* HUDCRC32_HDT_QUEST_FAILED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
-extern "C" void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(void* self, void* a, void* b);
+extern "C" layout::HUDNotificationEvent* HUDNotificationEvent_ctor_BSFixedString_TESQuest(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -283,8 +288,8 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void SendHUDMessage_DisplayQuestFailed(void* arQuest)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, arQuest);
-    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    layout::HUDNotificationEvent* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, arQuest);
+    if (r->SuppressNotification == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -363,7 +368,7 @@ extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
-extern "C" void* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" layout::HUDNotificationEvent* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -372,8 +377,8 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
-    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    layout::HUDNotificationEvent* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
+    if (r->SuppressNotification == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -392,7 +397,7 @@ extern "C" void* HUDCRC32_HDT_OBJECTIVE_FAILED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
-extern "C" void* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" layout::HUDNotificationEvent* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -401,8 +406,8 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* arObjective)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, arObjective);
-    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    layout::HUDNotificationEvent* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, arObjective);
+    if (r->SuppressNotification == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -486,7 +491,7 @@ void SendHUDMessage_DisplayObjectiveComplete(void* arObjective)
 
 // @f4 0x140ae24f0  game/interface/hud/SendHUDMessage.cpp:382
 namespace ns_SendHUDMessage_ShowDiscoveryNotification {
-extern "C" void* HUDNotificationEvent_ctor_MapMarkerData(void* out, void* a2, void* a3);
+extern "C" layout::HUDNotificationEvent* HUDNotificationEvent_ctor_MapMarkerData(void* out, void* a2, void* a3);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a2);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a2);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -498,8 +503,8 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, void* arXPChangeData)
 {
     uint8_t buf[0x40];
-    void* result = HUDNotificationEvent_ctor_MapMarkerData(buf, arMarkerData, arXPChangeData);
-    if (*(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
+    layout::HUDNotificationEvent* result = HUDNotificationEvent_ctor_MapMarkerData(buf, arMarkerData, arXPChangeData);
+    if (result->SuppressNotification == 0) {
         void* global = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (global == nullptr) {
             global = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -727,16 +732,20 @@ void HUDMenuUtils_WorldPtToScreenPt3(void* arWorldPt, float* arScreenPt)
 }   // namespace ns_HUDMenuUtils_WorldPtToScreenPt3
 
 // @f4 0x140ae2900  bsmain/BSQueuedResourceCollection.h:216
+namespace ns_SendHUDMessage_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool SendHUDMessage_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, key->aeNewPriority);
     }
     return false;
 }
+}   // namespace ns_SendHUDMessage_lambda_3917b636_operator_call
 
 // @f4 0x140ae2950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_4b841932_operator_call {
@@ -795,9 +804,9 @@ extern void* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // a wanted kind
 extern void* HUDCRC32_HDT_OBJECTIVE_FAILED;  // a wanted kind
 
 // src: reasoned name. Whether the held kind is one of the three wanted kinds.
-bool nsHUDNotifications_IsObjectiveNotification(void* const* arType)
+bool nsHUDNotifications_IsObjectiveNotification(const BSFixedString* arType)
 {
-    void* value = *arType;
+    void* value = arType->pData;
     if (value == HUDCRC32_HDT_OBJECTIVE_ADDED || value == HUDCRC32_HDT_OBJECTIVE_COMPLETED || value == HUDCRC32_HDT_OBJECTIVE_FAILED) {
         return true;
     }
@@ -809,8 +818,8 @@ bool nsHUDNotifications_IsObjectiveNotification(void* const* arType)
 namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification {
 extern void *HUDCRC32_HDT_LOCATION_DISCOVERED;
 
-bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *arType) {
-  return *reinterpret_cast<void *const *>(arType) == HUDCRC32_HDT_LOCATION_DISCOVERED;
+bool nsHUDNotifications_IsLocationDiscoveredNotification(const BSFixedString* arType) {
+  return arType->pData == HUDCRC32_HDT_LOCATION_DISCOVERED;
 }
 }   // namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification
 
@@ -1073,12 +1082,12 @@ void SendNotificationEvent(Request* arEvent)
 
 // @f4 0x140ae32b0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1086,12 +1095,12 @@ bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, uint64_t* value
 // @f4 0x140ae3330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

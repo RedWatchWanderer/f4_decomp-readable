@@ -23,6 +23,9 @@
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryTeller.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x1407ecf10  shared/events/BGSStoryEventManager.cpp:34
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -848,12 +851,12 @@ uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t auiIndex, 
 // @f4 0x1407ed900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEventManager_lambda_03687292_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -862,12 +865,12 @@ bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t*
 // @f4 0x1407ed980  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEventManager_lambda_53d88bbd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -966,16 +969,17 @@ void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t f
 
 // @f4 0x1407edc40  bscore/bsstring.h:660
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager {
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(layout::BSStringT_char_DynamicMemoryManagementPol*, uint64_t, uint32_t);
 
 
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(uint64_t self, uint64_t arString)
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(layout::BSStringT_char_DynamicMemoryManagementPol* self, layout::BSStringT_char_DynamicMemoryManagementPol* arString)
 {
-    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arString);
+    self->pString = nullptr;
+    self->sLen = 0;
+    self->sMaxLen = 0;
+    const uint64_t value3 = reinterpret_cast<uint64_t>(arString->pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
 
@@ -1163,23 +1167,25 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_scalar_deleting_dtor(BGSRegiste
 
 // @f4 0x1407ee020  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear {
+struct BSTArray_BGSRegisteredStoryEvent { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(BSTArray_BGSRegisteredStoryEvent* self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  if (*self != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      destination2 = (int64_t *)(*self + 0x10);
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      destination2 = (int64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x10);
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -1196,7 +1202,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *self,
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }

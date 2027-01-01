@@ -2857,6 +2857,9 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
 
 // @f4 0x141b7f910  bsresource/BSResource.cpp:816
 namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor {
+class LocationTraverser;
+struct TraversePrefixFunctor { LocationTraverser* rTraverser; };   // the members used here
+
 const char* BSFixedString_QString(void* p);
 
 class Location
@@ -2880,10 +2883,10 @@ struct GlobalPaths
     uint32_t pad2c;
     Location* sink;       // 0x30
 
-    void BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg);
+    void BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, TraversePrefixFunctor* arg);
 };
 
-void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* apPath, void** arFunctor)
+void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* apPath, TraversePrefixFunctor* arFunctor)
 {
     char cbuffer[0x104];
     int result = 1;
@@ -2891,43 +2894,48 @@ void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunct
         uint64_t* base = (uint64_t*)prefixes;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&base[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = sink->DoTraversePrefix(cbuffer, *arFunctor);
+        result = sink->DoTraversePrefix(cbuffer, arFunctor->rTraverser);
     }
     if (result)
-        sink->DoTraversePrefix(apPath, *arFunctor);
+        sink->DoTraversePrefix(apPath, arFunctor->rTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor
 
 // @f4 0x141b7f9c0  bsresource/BSResource.cpp:589
 namespace ns_BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor {
+class Location;
+class LocationTraverser;
+struct LocationTree { char pad00[0x10]; Location* pLhs; Location* pRhs; };   // the members used here
+struct TraversePrefixFunctor { LocationTraverser* rTraverser; };   // the members used here
+
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(int64_t self,uint64_t apPath,uint64_t *arFunctor)
+uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(LocationTree* self,uint64_t apPath,TraversePrefixFunctor* arFunctor)
 
 {
 
-  int64_t *value1;
+  Location* value1;
 
   uint64_t value2;
 
-  value1 = *(int64_t **)(self + 0x10);
+  value1 = self->pLhs;
 
   value2 = 0;
 
-  if ((value1 != (int64_t *)0x0) &&
+  if ((value1 != 0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(*arFunctor)), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser)), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(self + 0x18);
+  value1 = self->pRhs;
 
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != 0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(*arFunctor));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser));
 
   }
 
@@ -4553,32 +4561,35 @@ void* BSResource_GlobalPaths_DoGetInfo_LocationTraverser(void* object, void* apP
 
 // @f4 0x141b81c80  bsresource/BSResource.cpp:681
 namespace ns_BSResource_LocationTree_DoGetInfo_Location {
+class Location;
+struct LocationTree { char pad00[0x10]; Location* pLhs; Location* pRhs; };   // the members used here
+
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_DoGetInfo_Location(int64_t self,uint64_t apPath,uint64_t arResult,uint64_t arpLocation)
+uint64_t BSResource_LocationTree_DoGetInfo_Location(LocationTree* self,uint64_t apPath,uint64_t arResult,uint64_t arpLocation)
 
 {
 
-  int64_t *value1;
+  Location* value1;
 
   uint64_t value2;
 
   value2 = 0;
 
-  if ((*(int64_t **)(self + 0x10) != (int64_t *)0x0) &&
+  if ((self->pLhs != 0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(self + 0x10) + 0x30)))(), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self->pLhs) + 0x30)))(), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(self + 0x18);
+  value1 = self->pRhs;
 
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != 0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
 
   }
 
@@ -4712,32 +4723,35 @@ void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* apPrefix, void
 
 // @f4 0x141b81f50  bsresource/BSResource.cpp:692
 namespace ns_BSResource_LocationTree_DoTraversePrefix {
+class Location;
+struct LocationTree { char pad00[0x10]; Location* pLhs; Location* pRhs; };   // the members used here
+
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t self,uint64_t apPrefix,uint64_t arTraverser)
+uint64_t BSResource_LocationTree_DoTraversePrefix(LocationTree* self,uint64_t apPrefix,uint64_t arTraverser)
 
 {
 
-  int64_t *value1;
+  Location* value1;
 
   uint64_t value2;
 
   value2 = 0;
 
-  if ((*(int64_t **)(self + 0x10) != (int64_t *)0x0) &&
+  if ((self->pLhs != 0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(self + 0x10) + 0x28)))(), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(self->pLhs) + 0x28)))(), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(self + 0x18);
+  value1 = self->pRhs;
 
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != 0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
 
   }
 

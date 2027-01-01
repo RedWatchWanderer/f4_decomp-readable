@@ -53,9 +53,9 @@ hkSemaphore::~hkSemaphore()
 }   // namespace ns_hkSemaphore_dtor
 
 // @f4 0x1418e72d0  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:108
-void hkSemaphore_acquire_hkWin32Semaphore(void** handleHolder)
+void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore* handleHolder)
 {
-    WaitForSingleObject(*handleHolder, INFINITE);
+    WaitForSingleObject(handleHolder->m_semaphore, INFINITE);
 }
 
 // @f4 0x1418e72f0  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:119

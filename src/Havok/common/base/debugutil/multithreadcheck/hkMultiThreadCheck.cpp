@@ -26,13 +26,15 @@ void hkMultiThreadCheck_disableChecks(FlagsObject* object)
 
 // @f4 0x14175afe0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:322
 namespace ns_hkMultiThreadCheck_enableChecks {
+struct hkMultiThreadCheck { unsigned int m_threadId; char pad04[0x4]; unsigned short m_markCount; };   // the members used here
+
 extern uint64_t hkMultiThreadCheck_m_criticalSection;
 
-void hkMultiThreadCheck_enableChecks(uint32_t *self)
+void hkMultiThreadCheck_enableChecks(hkMultiThreadCheck* self)
 {
-  if (((*(uint16_t *)(self + 2) & 0x8000) != 0) || (hkMultiThreadCheck_m_criticalSection == 0)) {
-    *self = 0xfffffff1;
-    *(uint16_t *)(self + 2) = 0;
+  if (((self->m_markCount & 0x8000) != 0) || (hkMultiThreadCheck_m_criticalSection == 0)) {
+    self->m_threadId = 0xfffffff1;
+    self->m_markCount = 0;
   }
   return;
 }

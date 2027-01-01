@@ -6715,16 +6715,17 @@ public:
     virtual uint64_t getNumThreads() = 0;
 };
 
-void hknpStepInput_calcNumberOfThreads(uint64_t self, uint64_t threadPool)
+void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
 {
     if (!(threadPool == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
-        *reinterpret_cast<uint32_t*>(self + 0x14) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0x10) = (static_cast<uint32_t>(callResult1) + 1);
+        self->m_numSpuThreads = 0;
+        self->m_numCpuThreads = (static_cast<uint32_t>(callResult1) + 1);
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x10) = 1;
+    self->m_numCpuThreads = 1;
+    self->m_numSpuThreads = 0;
     return;
 }
 

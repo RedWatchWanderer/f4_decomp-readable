@@ -27,16 +27,23 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "types/TESActorBaseData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x1405746c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestInstanceText_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSQuestInstanceText_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -442,8 +449,8 @@ void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* apGlobal)
 
 // @f4 0x140575170  shared/tesforms/character/BGSQuestInstanceText.cpp:238
 __int64 TESObjectREFR_IsLeveledCreature();
-__int64 ExtraDataList_GetLevCreaOriginalBase(__int64);
-__int64 ExtraDataList_GetLevCreaTemplate(__int64, int);
+__int64 ExtraDataList_GetLevCreaOriginalBase(ExtraDataList*);
+__int64 ExtraDataList_GetLevCreaTemplate(ExtraDataList*, int);
 bool TESActorBaseData_GetTemplateUseFlag(__int64, int);
 __int64 TESActorBaseData_GetTemplateForm(__int64, int);
 static __forceinline bool Cond_1(uint8_t* p)
@@ -451,16 +458,16 @@ static __forceinline bool Cond_1(uint8_t* p)
     return p == 0 || p[0x1a] != 0x2d;
 }
 
-unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
+unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(layout::TESObjectREFR* arRef)
 {
-    uint8_t* p = *(uint8_t**)(arRef + 0xe0);
+    uint8_t* p = reinterpret_cast<uint8_t*>(arRef->data.pObjectReference);
     if (p[0x1a] != 0x2d)
         return *(uint32_t*)(p + 0x14);
     if ((uint8_t)TESObjectREFR_IsLeveledCreature() != 0)
     {
-        p = (uint8_t*)ExtraDataList_GetLevCreaOriginalBase(*(__int64*)(arRef + 0x100));
+        p = (uint8_t*)ExtraDataList_GetLevCreaOriginalBase(arRef->spExtraList.pPtr);
         if (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), TESActorBaseData::TU_BASEDATA))
-            p = (uint8_t*)ExtraDataList_GetLevCreaTemplate(*(__int64*)(arRef + 0x100), 7);
+            p = (uint8_t*)ExtraDataList_GetLevCreaTemplate(arRef->spExtraList.pPtr, 7);
     }
     while (p != 0 && TESActorBaseData_GetTemplateUseFlag((__int64)(p + 0x68), TESActorBaseData::TU_BASEDATA))
     {
@@ -713,12 +720,12 @@ bool BGSQuestInstanceText_lambda_dc89395f_operator_call(const uint32_t& key, voi
 
 // @f4 0x1405755e0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1266,16 +1273,19 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
 
 // @f4 0x1405764c0  shared/tesforms/character/BGSQuestInstanceText.cpp:281
 namespace ns_QuestInstanceTextFindFunc_operator_call {
+struct QuestInstanceTextFindFunc { unsigned int uiAliasID; char pad04[0x4]; TESForm* pForm; };   // the members used here
+struct StringData { unsigned int uiAliasID; unsigned int uiFullNameFormID; };   // the members used here
+
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-uint32_t QuestInstanceTextFindFunc_operator_call(uint64_t arg1, uint64_t arData)
+uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1, StringData* arData)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData);
+    const uint32_t value1 = arg1->uiAliasID;
+    const uint32_t value2 = arData->uiAliasID;
     if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arData + 0x4);
+        const uint32_t value3 = arData->uiFullNameFormID;
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
+        arg1->pForm = reinterpret_cast<TESForm*>(callResult1);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;

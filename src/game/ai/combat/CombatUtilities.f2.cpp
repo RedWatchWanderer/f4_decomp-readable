@@ -1183,12 +1183,12 @@ struct TESObjectREFR {
     float data_Location_z;
 };
 
-extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, float* arLocation)
+extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, NiPoint3* arLocation)
 {
     if (afTime < fCombatAnticipatedLocationMinTime_uValue_str) {
-        arLocation[0] = apRef->data_Location_x;
-        arLocation[1] = apRef->data_Location_y;
-        arLocation[2] = apRef->data_Location_z;
+        arLocation->x = apRef->data_Location_x;
+        arLocation->y = apRef->data_Location_y;
+        arLocation->z = apRef->data_Location_z;
         return;
     }
     void* rcx = nullptr;

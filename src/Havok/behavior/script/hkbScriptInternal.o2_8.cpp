@@ -2,31 +2,42 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "layout/Method_Array_hksInstruction.h"
+#include "layout/hkbInternal_lua_State.h"
+#include "layout/hks_HksGlobal.h"
+#include "layout/hks_Method.h"
 
 // @f4 0x141a1d050  Havok/script/vm/virtualmachine/kstable/table.cpp:1360
+namespace ns_hkbInternal_hks_HashTable_growArray {
+struct HksGlobal;
+struct HksObject;
+struct HashTable { char pad00[0x28]; HksObject* m_arrayPart; unsigned int m_arraySize; };   // the members used here
+struct lua_State { char pad00[0x10]; HksGlobal* m_global; };   // the members used here
+
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HashTable_growArray(int64_t self,int64_t s,uint32_t arraySize)
+void hkbInternal_hks_HashTable_growArray(HashTable* self,lua_State* s,uint32_t arraySize)
 {
   uint32_t value1;
-  uint64_t value2;
+  HksObject* value2;
   uint64_t memoryNoHeader;
   int64_t value4;
 
-  value1 = *(uint32_t *)(self + 0x30);
-  value2 = *(uint64_t *)(self + 0x28);
+  value1 = self->m_arraySize;
+  value2 = self->m_arrayPart;
   memoryNoHeader = hkbInternal_hks_getMemoryNoHeader((uint64_t)(s), (uint64_t)((uint64_t)arraySize << 4), (uint64_t)(2));
-  *(uint64_t *)(self + 0x28) = memoryNoHeader;
-  *(uint32_t *)(self + 0x30) = arraySize;
+  self->m_arrayPart = reinterpret_cast<HksObject*>(memoryNoHeader);
+  self->m_arraySize = arraySize;
   memset((void *)(memoryNoHeader), (int)(0), (size_t)((uint64_t)arraySize << 4));
   value4 = (uint64_t)value1 << 4;
-  memcpy((void *)(*(uint64_t *)(self + 0x28)), (const void *)(value2), (size_t)(value4));
+  memcpy((void *)(self->m_arrayPart), (const void *)(value2), (size_t)(value4));
   if (value1 != 0) {
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(s + 0x10)), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(s->m_global), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
   }
   return;
 }
+}   // namespace ns_hkbInternal_hks_HashTable_growArray
 
 // @f4 0x141a1d100  Havok/script/vm/virtualmachine/kstable/table.cpp:943
 namespace ns_hkbInternal_hks_HashTable_getNextArray {
@@ -788,19 +799,23 @@ void BytecodeWriter::dumpString(InternString* s)
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpString
 
 // @f4 0x141a1d780  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:231
+namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions {
+struct BytecodeWriter { layout::hkbInternal_lua_State* m_state; };   // the members used here
+
 extern void hkbInternal_hks_BytecodeWriter_dumpSize(uint64_t, uint64_t);
 extern void hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_BytecodeWriter_dumpInstructions(int64_t *self,int64_t fun)
+void hkbInternal_hks_BytecodeWriter_dumpInstructions(BytecodeWriter* self,layout::hks_Method* fun)
 {
-  if (*(int *)(*(int64_t *)(*self + 0x10) + 0x1c0) == 0) {
-    hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction((uint64_t)(self), (uint64_t)(*(uint64_t *)(fun + 0x20)), (uint64_t)(*(uint32_t *)(fun + 0x18)), (uint64_t)(1));
+  if (self->m_state->m_global->m_bytecodeSharingMode == 0) {
+    hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction((uint64_t)(self), (uint64_t)(fun->instructions.data), (uint64_t)(fun->instructions.size), (uint64_t)(1));
     return;
   }
-  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(*(uint32_t *)(fun + 0x18)));
-  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(*(uint64_t *)(fun + 0x20)));
+  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(fun->instructions.size));
+  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(fun->instructions.data));
   return;
 }
+}   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions
 
 // @f4 0x141a1d7f0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:247
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpConstants {

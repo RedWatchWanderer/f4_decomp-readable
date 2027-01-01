@@ -77,6 +77,11 @@
 #include "types/hknpBSWorld.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "shared/CFilter.h"
+#include "layout/BGSProcessContext.h"
+#include "layout/BSAutoLock_BSReadWriteLock.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/hknpMaterialId.h"
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -2433,12 +2438,12 @@ struct R { char pad[4]; uint32_t d; };
 extern "C" R* BGSRangeFormationsSingleton_QFollowerInfo(void*, int*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
-int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* ahActorRight)
+int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
 {
     int v;
-    v = *a;
+    v = a->iBits;
     R* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
-    v = *ahActorRight;
+    v = ahActorRight->iBits;
     R* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     uint32_t ileftGroup = pleft ? pleft->d : 0xffffffffu;
     uint32_t irightGroup = pright ? pright->d : 0xffffffffu;
@@ -2456,10 +2461,10 @@ int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* ahA
 namespace ns_BGSProcedureRange_lambda_544a6126_helper_func_cdecl {
 extern "C" int BGSProcedureRange_lambda_544a6126_operator_call(void*, void*, void*);
 
-int BGSProcedureRange_lambda_544a6126_helper_func_cdecl(int* ahActorLeft, int* ahActorRight)
+int BGSProcedureRange_lambda_544a6126_helper_func_cdecl(layout::BSPointerHandle_Actor* ahActorLeft, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v1 = *ahActorRight;
-    int v2 = *ahActorLeft;
+    int v1 = ahActorRight->iBits;
+    int v2 = ahActorLeft->iBits;
     return BGSProcedureRange_lambda_544a6126_operator_call(0, &v2, &v1);
 }
 }   // namespace ns_BGSProcedureRange_lambda_544a6126_helper_func_cdecl
@@ -3411,7 +3416,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_Actor* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -3421,7 +3426,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -3455,7 +3460,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_Actor* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -3465,7 +3470,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGS
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -3490,13 +3495,13 @@ struct Result {
 extern Result* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*, uint32_t);
 
     struct BGSProcedureBase { char pad[8]; char a;
-    uint32_t GetParam(void** pp, uint32_t auiParamIndex, uint32_t def);
+    uint32_t GetParam(layout::BGSProcessContext* pp, uint32_t auiParamIndex, uint32_t def);
 };
 struct Obj { char pad[0x10]; char b; };
 
-uint32_t BGSProcedureBase::GetParam(void** arContext, uint32_t auiParamIndex, uint32_t aDefault)
+uint32_t BGSProcedureBase::GetParam(layout::BGSProcessContext* arContext, uint32_t auiParamIndex, uint32_t aDefault)
 {
-    Obj* obj = (Obj*)*arContext;
+    Obj* obj = (Obj*)arContext->rParams;
     void* x = *(void**)((char*)obj + 0x10);
     Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)this + 8, auiParamIndex, x, aDefault);
     if (r)
@@ -3623,7 +3628,7 @@ struct Arr {
     uint32_t size;
 };
 
-bool IsInArray_BGSProcedureRange(Arr* arArray, int* arValue)
+bool IsInArray_BGSProcedureRange(Arr* arArray, layout::BSPointerHandle_Actor* arValue)
 {
     int n = (int)arArray->size;
     int found = -1;
@@ -3634,7 +3639,7 @@ bool IsInArray_BGSProcedureRange(Arr* arArray, int* arValue)
     do {
         if (found != -1)
             break;
-        if (arArray->data[idx] == *arValue)
+        if (arArray->data[idx] == static_cast<int>(arValue->iBits))
             found = (int)i;
         ++i;
         ++idx;
@@ -3869,7 +3874,7 @@ struct A {
     uint32_t flags;
 };
 
-bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, uint32_t* out)
+bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, layout::BSPointerHandle_Actor* out)
 {
     uint32_t x = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
@@ -3883,7 +3888,7 @@ bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, 
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, pform);
         result = tmp;
     }
-    *out = result;
+    out->iBits = result;
     return ok;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5
@@ -4315,14 +4320,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, void* first, uint32_t key, layout::BSPointerHandle_Actor* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_RangeFollowerInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Object* object, layout::BSPointerHandle_Actor* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RangeFollowerInfo(object);
@@ -4341,14 +4346,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, void* first, uint32_t key, layout::BSPointerHandle_Actor* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_RangeLeaderInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Object* object, layout::BSPointerHandle_Actor* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RangeLeaderInfo(object);
@@ -4895,7 +4900,7 @@ void* hknpCollisionResult_BodyInfo_ctor(void* object)
 // @f4 0x14001f3b0  bshavok/bhkCollisionFilter.h:86
 // CFilter_ctor: set dword field to value, return self (fluent setter).
 // src: reasoned â€” store then return-this shape.
-int* CFilter_ctor(int* self, int iV) { *self = iV; return self; }
+CFilter* CFilter_ctor(CFilter* self, int iV) { self->uiFilter = iV; return self; }
 
 // @f4 0x14001f3c0  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo {
@@ -5385,10 +5390,12 @@ hknpCollisionResult* hknpCollisionResult_ctor(hknpCollisionResult* state)
 
 // @f4 0x14001fa10  Havok/physics/physics/dynamics/material/hknpMaterialId.h:56
 namespace ns_hknpMaterialId_ctor_hkHandle {
+struct hkHandle_unsigned_short { unsigned short m_value; };   // the members used here
+
 // src: reasoned - copies a 16-bit value and returns the destination address.
-unsigned short* CopyWordValue(unsigned short* destination, const unsigned short* b)
+layout::hknpMaterialId* CopyWordValue(layout::hknpMaterialId* destination, const hkHandle_unsigned_short* b)
 {
-    *destination = *b;
+    destination->m_value = b->m_value;
     return destination;
 }
 }   // namespace ns_hknpMaterialId_ctor_hkHandle
@@ -5582,10 +5589,10 @@ void ConstructIProcedureTreeExecState(IProcedureTreeExecState* object)
 namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_dtor {
 void BSReadWriteLock_UnlockRead(void* apObject);
 
-void BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_dtor(void** apThis)
+void BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_dtor(layout::BSAutoLock_BSReadWriteLock* apThis)
 {
-	if (*apThis)
-		BSReadWriteLock_UnlockRead(*apThis);
+	if (apThis->pLock)
+		BSReadWriteLock_UnlockRead(apThis->pLock);
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_dtor
 
@@ -8104,9 +8111,11 @@ void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* apEntry)
 
 // @f4 0x140022ce0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo {
-void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(void* apEntry)
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
+void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(BSTScatterTableEntry* apEntry)
 {
-    *(void**)((char*)apEntry + 0x10) = nullptr;
+    apEntry->pNext = nullptr;
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo
 
@@ -8411,11 +8420,11 @@ struct Node
     uint64_t next;
 };
 
-void BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator(void* object, Node** aWhere, uint32_t* aKey, uint64_t* aValue)
+void BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator(void* object, Node** aWhere, layout::BSPointerHandle_Actor* aKey, uint64_t* aValue)
 {
     if (*aWhere != nullptr)
     {
-        *aKey = (*aWhere)->value;
+        aKey->iBits = (*aWhere)->value;
         uint64_t next = (*aWhere)->next;
         *aValue = next;
     }
@@ -8505,7 +8514,7 @@ struct HashMap
     HashMapEntry* endMarker;
 };
 
-HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(HashMap* map, HashMapEntry* apTable, uint32_t aHashValue, uint32_t* aKey)
+HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(HashMap* map, HashMapEntry* apTable, uint32_t aHashValue, layout::BSPointerHandle_Actor* aKey)
 {
     HashMapEntry* result = NULL;
     if (apTable != NULL)
@@ -8516,7 +8525,7 @@ HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->key == aKey->iBits)
                 {
                     result = entry;
                     break;
@@ -8781,12 +8790,11 @@ uint32_t MovementParameters::GetClassType()
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle {
 extern "C" uint32_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[][4];
 
-uint32_t* FUN_Unknown(uint32_t* out, const void* apPtr)
+uint32_t* FUN_Unknown(uint32_t* out, const Actor* apPtr)
 {
     *out = 0;
     if (apPtr) {
-        uint32_t flags = *reinterpret_cast<const uint32_t*>(
-            static_cast<const uint8_t*>(apPtr) + 0x28);
+        uint32_t flags = apPtr->m_uiRefCount;
         const uint8_t shifted = static_cast<uint8_t>(flags >> 10);
         if (shifted & 1) {
             const uint32_t index = flags >> 11;

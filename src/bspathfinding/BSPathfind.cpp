@@ -46,6 +46,7 @@
 #include "types/BSTAlignedScrapArrayAllocatorBase.h"
 #include "types/ExpiredNavmeshesReadLock.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase.h"
 
 // @f4 0x14248c370  bspathfinding/BSPathfind.cpp:74
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -3883,36 +3884,40 @@ void BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_dtor(FastNavMes
 
 // @f4 0x142499860  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSTAlignedScrapArrayAllocatorBase_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTAlignedScrapArrayAllocatorBase_dtor(void* self);
 
-extern "C" void BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor(void* self)
+extern "C" void BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor(BSTArray* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint64_t*>(p + 8) != 0) {
+    BSTArray* p = self;
+    if (p->pBuffer != 0) {
         BSTAlignedScrapArrayAllocatorBase_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
+        p->iSize = 0;
     }
-    BSTArrayBase_dtor(p + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(p) + 0x18);
     BSTAlignedScrapArrayAllocatorBase_dtor(self);
 }
 }   // namespace ns_BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor
 
 // @f4 0x1424998a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSTAlignedScrapArrayAllocatorBase_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTAlignedScrapArrayAllocatorBase_dtor(void* self);
 
-extern "C" void BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor(void* self)
+extern "C" void BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor(BSTArray* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint64_t*>(p + 8) != 0) {
+    BSTArray* p = self;
+    if (p->pBuffer != 0) {
         BSTAlignedScrapArrayAllocatorBase_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
+        p->iSize = 0;
     }
-    BSTArrayBase_dtor(p + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(p) + 0x18);
     BSTAlignedScrapArrayAllocatorBase_dtor(self);
 }
 }   // namespace ns_BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_dtor
@@ -5761,18 +5766,18 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathfind_2(TableEntry* apTa
 namespace ns_BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase(const layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -5780,7 +5785,7 @@ bool BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase(const void* table, co
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

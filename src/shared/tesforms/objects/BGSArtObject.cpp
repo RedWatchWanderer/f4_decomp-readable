@@ -900,15 +900,19 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destinat
 
 // @f4 0x1402e6230  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct HandleEntry { RHandleType Handle; BSFixedString Name; unsigned int NextBusy; };   // the members used here
+
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode(void** apThis, void** amHandle, void* amName)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode(HandleEntry* apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *amHandle;
+	apThis->Handle.pEntry = reinterpret_cast<Entry*>(*amHandle);
 	*amHandle = 0;
-	BSFixedString_ctor_3(apThis + 1, amName);
-	*reinterpret_cast<int*>(apThis + 2) = -1;
-	return apThis;
+	BSFixedString_ctor_3(&apThis->Name, amName);
+	apThis->NextBusy = -1;
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode
 
@@ -1379,13 +1383,15 @@ void BSQueuedResourceCollection_DoClearHandles_BSModelDB_1(void* apArg1)
 
 // @f4 0x1402e6b00  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1 {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSModelDB_1(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSModelDB_1(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1
 
@@ -1481,13 +1487,15 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1(Object* object)
 
 // @f4 0x1402e6c00  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1 {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BSModelDB_1(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSModelDB_1(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1
 

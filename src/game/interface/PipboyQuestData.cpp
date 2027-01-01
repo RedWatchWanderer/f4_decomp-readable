@@ -35,16 +35,22 @@
 #include "types/BGSQuestObjective.h"
 #include "enums/BSContainer.h"
 #include "enums/QUEST_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
 
 // @f4 0x140c35000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyQuestData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyQuestData_lambda_3917b636_operator_call
@@ -350,7 +356,7 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
 // @f4 0x140c36480  game/interface/PipboyQuestData.cpp:390
 namespace ns_PipboyQuestData_PopulateObjectivesData {
 extern uint64_t pPlayer_2;
-extern uint64_t TESForm_GetFormByNumericID(uint32_t);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t);
 extern void PipboyQuestData_AddObjectiveToQuest(uint64_t, uint64_t, uint64_t);
 extern uint64_t QuestMenuUtils_IsValidForJournal(uint64_t);
 
@@ -358,12 +364,12 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
 {
   bool value1;
   char validForJournal;
-  int64_t formByNumericID;
+  TESForm* formByNumericID;
   int64_t *value4;
   int64_t *value5;
   int64_t objInst[2];
 
-  formByNumericID = 0;
+  formByNumericID = nullptr;
   if ((aiQuestId == 0) && (aiInstanceId == 0)) {
     value1 = true;
   }
@@ -373,7 +379,7 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     if (formByNumericID == 0) {
       return;
     }
-    if (*(char *)(formByNumericID + 0x1a) != 'P') {
+    if (static_cast<char>(formByNumericID->cFormType) != 'P') {
       return;
     }
   }
@@ -397,7 +403,7 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     objInst[1] = value5[1];
     validForJournal = (char)QuestMenuUtils_IsValidForJournal((uint64_t)(objInst));
     if ((validForJournal != '\0') &&
-       (((*(int64_t *)(objInst[0] + 8) == formByNumericID && ((int)objInst[1] == aiInstanceId)) ||
+       (((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
         ((value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))))) {
       PipboyQuestData_AddObjectiveToQuest((uint64_t)(self), (uint64_t)(objInst), (uint64_t)(apObjectiveArray));
     }
@@ -1190,10 +1196,10 @@ namespace ns_PipboyQuestData_lambda_8e574ebf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestData_lambda_8e574ebf_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyQuestData_lambda_8e574ebf_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyQuestData_lambda_8e574ebf_operator_call
@@ -1203,10 +1209,10 @@ namespace ns_PipboyQuestData_lambda_6b2b2052_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyQuestData_lambda_6b2b2052_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyQuestData_lambda_6b2b2052_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyQuestData_lambda_6b2b2052_operator_call
@@ -2764,9 +2770,9 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 
 // @f4 0x140c3a590  shared/tesforms/character/BGSInstancedQuestObjective.h:60
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSInstancedQuestObjective_QFailed(char* self)
+bool BGSInstancedQuestObjective_QFailed(BGSInstancedQuestObjective* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xC));
+    uint32_t value1 = self->eInstanceState;
     uint32_t value2 = value1 - 4;
     bool value3 = value2 <= 1;
     return value3;
@@ -2966,17 +2972,17 @@ void BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* apTa
 // @f4 0x140c3a7e0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective {
 uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
+uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(uint64_t, layout::BSTScatterTableEntry_BSTTuple_TESQuest*, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(uint64_t self, uint64_t aKey, uint64_t aValue)
+uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
     uint64_t outputValue2;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    layout::BSTScatterTableEntry_BSTTuple_TESQuest* value3 = self->pTable;
     outputValue2 = aValue;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(self, value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective

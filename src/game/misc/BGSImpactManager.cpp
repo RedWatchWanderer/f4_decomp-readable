@@ -26,16 +26,25 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/ModelReferenceEffect.h"
 #include "enums/BSCRC32.h"
+#include "types/BGSImpactData.h"
+#include "types/DECAL_DATA_DATA.h"
+#include "types/DecalData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTList_CollisionSoundHistoryItem.h"
 
 // @f4 0x140d19080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSImpactManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_3917b636_operator_call
@@ -967,10 +976,10 @@ namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_3622c9b0_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSImpactManager_lambda_3622c9b0_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call
@@ -980,10 +989,10 @@ namespace ns_BGSImpactManager_lambda_48435483_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSImpactManager_lambda_48435483_operator_call
@@ -2082,28 +2091,28 @@ void BSTArray_DestructItems_BGSImpactManager()
 }   // namespace ns_BSTArray_DestructItems_BGSImpactManager
 
 // @f4 0x140d1cf50  bscore/bstlist.inl:504
-void* BSTList_End_BGSImpactManager(void* src, void* dst)
+void* BSTList_End_BGSImpactManager(layout::BSTList_CollisionSoundHistoryItem* src, void* dst)
 {
-    *(void**)dst = *(void**)src;
+    *(void**)dst = src->pList;
     return dst;
 }
 
 // @f4 0x140d1cf60  shared/tesforms/gameplay/BGSImpactData.h:156
-float BGSImpactData_GetDecalDepth(const void* self)
+float BGSImpactData_GetDecalDepth(const BGSImpactData* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa8);
+    return self->DData.Data.fDepth;
 }
 
 // @f4 0x140d1cf70  shared/tesforms/gameplay/BGSImpactData.h:152
-float BGSImpactData_GetDecalMaxHeight(const void* self)
+float BGSImpactData_GetDecalMaxHeight(const BGSImpactData* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
+    return self->DData.Data.fDecalMaxHeight;
 }
 
 // @f4 0x140d1cf80  shared/tesforms/gameplay/BGSImpactData.h:148
-float BGSImpactData_GetDecalMinHeight(const void* self)
+float BGSImpactData_GetDecalMinHeight(const BGSImpactData* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
+    return self->DData.Data.fDecalMinHeight;
 }
 
 // @f4 0x140d1cf90  shared/tesforms/gameplay/BGSImpactData.h:197

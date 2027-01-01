@@ -12,6 +12,8 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "types/BGSNumericIDIndex.h"
 #include "shared/NiQuaternion.h"
+#include "layout/BGSSaveGameBuffer.h"
+#include "layout/BGSSaveLoadManager.h"
 
 // @f4 0x140d098b0  game/savegame/buffers/BGSSaveGameBuffer.cpp:25
 namespace ns_BGSSaveGameBuffer_ctor {
@@ -86,22 +88,22 @@ void BGSSaveGameBuffer_GetVersion()
 // @f4 0x140d09960  game/savegame/buffers/BGSSaveGameBuffer.cpp:46
 void SaveGameDataToFileFunction(char*, char*, uint32_t);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
-extern char* pSaveLoadManager;
+extern layout::BGSSaveLoadManager* pSaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_Save(char* self, char* apFile)
+void BGSSaveGameBuffer_Save(layout::BGSSaveGameBuffer* self, char* apFile)
 {
-    SaveGameDataToFileFunction(apFile, (self + 0x14), 4);
-    char* value2 = pSaveLoadManager;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x14));
-    uint8_t value4 = *((value2 + 0x3C));
+    SaveGameDataToFileFunction(apFile, (reinterpret_cast<char*>(self) + 0x14), 4);
+    layout::BGSSaveLoadManager* value2 = pSaveLoadManager;
+    uint32_t value3 = self->iBufferPosition;
+    uint8_t value4 = value2->bSimulatedMode;
     if (value4 != 0) {
         if (value3 != 0) {
             BGSSaveLoadFile_Write(apFile, 0, value3);
         }
         return;
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x8));
+    char* value5 = self->Buffer.pBuffer;
     if (value5 != 0) {
         if (value3 != 0) {
             BGSSaveLoadFile_Write(apFile, value5, value3);
@@ -592,7 +594,7 @@ void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* apD
 namespace ns_BGSSaveGameBuffer_SaveDataToBuffer {
 extern "C" void* memcpy_2(void* dst, const void* src, size_t size);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" uint8_t* pSaveLoadManager;
+extern "C" layout::BGSSaveLoadManager* pSaveLoadManager;
 
 struct BGSSaveGameBuffer {
     uint8_t unk00[8];
@@ -607,7 +609,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, cons
     if (newSize > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, newSize);
     }
-    if (pSaveLoadManager[0x3c] == 0) {
+    if (pSaveLoadManager->bSimulatedMode == 0) {
         memcpy_2(static_cast<uint8_t*>(self->Buffer) + aiPosition, apData, aiSize);
     }
     if (newSize > self->iBufferPosition) {

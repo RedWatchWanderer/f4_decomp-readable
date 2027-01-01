@@ -7,16 +7,23 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "types/CombatAIFormulas.h"
+#include "types/CombatStyleMeleeData.h"
+#include "types/TESCombatStyle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14123df20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Melee_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Melee_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_3917b636_operator_call
@@ -269,7 +276,7 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
 // @f4 0x14123e340  game/ai/combat/CombatAIFormulas_Melee.cpp:173
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatSpecialAttackChanceMin_uValue_str;
 extern float fCombatSpecialAttackChanceMax_uValue_str;
@@ -278,7 +285,7 @@ extern float fCombatSpecialAttackChanceMax_uValue_str;
 // fCombatSpecialAttackChanceMin_uValue_str and fCombatSpecialAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcSpecialAttackChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x6C), fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->MeleeData.fSpecialAttackMult, fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
 }
 
 
@@ -461,10 +468,10 @@ namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call
@@ -473,10 +480,10 @@ bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_e931915b_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Melee_lambda_e931915b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

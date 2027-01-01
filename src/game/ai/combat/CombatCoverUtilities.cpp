@@ -106,16 +106,24 @@
 #include "types/CombatAnimation.h"
 #include "enums/ACTOR_STANCE.h"
 #include "types/CombatPath.h"
+#include "types/CombatCoverData.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatCoverSearch.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatCoverUtilities_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatCoverUtilities_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call
@@ -1138,15 +1146,15 @@ namespace ns_CombatCoverSearchData_CheckUseEdges {
 // Reasoned: whether flags 1 or 4 (at 0x04) are set and the level is at least 5.
 struct CombatCoverSearchData
 {
-    bool CombatCoverSearchData_CheckUseEdges(const int32_t* level) const;
+    bool CombatCoverSearchData_CheckUseEdges(const CombatCoverData* level) const;
 
     uint32_t hActor;
     uint8_t  flags; // 0x04
 };
 
-bool CombatCoverSearchData::CombatCoverSearchData_CheckUseEdges(const int32_t* arCoverData) const
+bool CombatCoverSearchData::CombatCoverSearchData_CheckUseEdges(const CombatCoverData* arCoverData) const
 {
-    if ((flags & 5) && *arCoverData >= 5)
+    if ((flags & 5) && arCoverData->eCoverType >= 5)
         return true;
     return false;
 }
@@ -1842,24 +1850,29 @@ void CombatCoverSearch_dtor(CombatCoverSearch* apArg1)
 
 // @f4 0x14100ad90  game/ai/combat/CombatCoverUtilities.cpp:973
 namespace ns_CombatCoverSearch_StartedSearch {
+struct CombatCoverLocation { char pad00[0x8]; unsigned int m_uiRefCount; };   // the members used here
+struct NiPointer_CombatCoverLocation { CombatCoverLocation* m_pObject; };   // the members used here
+struct CombatCoverSearchResult { char pad00[0x18]; NiPointer_CombatCoverLocation spCoverLocation; };   // the members used here
+struct CombatCoverSearch { char pad00[0x130]; CombatCoverSearchResult* pCoverSearchResult; };   // the members used here
+
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t DeleteThis() = 0;
 };
 
-void CombatCoverSearch_StartedSearch(uint64_t self)
+void CombatCoverSearch_StartedSearch(CombatCoverSearch* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x130);
+    CombatCoverSearchResult* value1 = self->pCoverSearchResult;
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    CombatCoverLocation* value2 = value1->spCoverLocation.m_pObject;
     if (value2 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(value1 + 0x18) = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    value1->spCoverLocation.m_pObject = nullptr;
+    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
         return;
     }
@@ -2083,7 +2096,7 @@ void CombatCoverSearch::CombatCoverSearch_ClearSearchResult()
 // @f4 0x14100b1d0  game/ai/combat/CombatCoverUtilities.cpp:1007
 // CombatCoverSearch_SetRequest: qword setter at far offset 0x138.
 // src: reasoned â€” store via byte arithmetic (Q4).
-void CombatCoverSearch_SetRequest(void* self, long long v) { *(long long*)((char*)self + 0x138) = v; }
+void CombatCoverSearch_SetRequest(layout::CombatCoverSearch* self, long long v) { self->pRequest = reinterpret_cast<const CombatPathingRequest*>(v); }
 
 // @f4 0x14100b1e0  game/ai/combat/CombatCoverUtilities.cpp:1019
 namespace ns_CombatCoverSearch_SetSearchArea {
@@ -5843,9 +5856,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatCoverUtilities_lambda_6a753561_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatCoverUtilities_lambda_6a753561_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -5859,10 +5872,10 @@ namespace ns_CombatCoverUtilities_lambda_eb15547a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatCoverUtilities_lambda_eb15547a_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatCoverUtilities_lambda_eb15547a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_eb15547a_operator_call
@@ -5976,10 +5989,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1410141e0
-int CombatCoverUtilities_lambda_1807c3b3_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatCoverUtilities_lambda_1807c3b3_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -6048,10 +6061,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x1410142b0
-int CombatCoverUtilities_lambda_a9fc9d72_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatCoverUtilities_lambda_a9fc9d72_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
@@ -6722,6 +6735,8 @@ int Find_lambda_796cdce3(SearchArray* arArray, SearchKey* arValue, unsigned int 
 
 // @f4 0x141015650  game/ai/combat/CombatCoverUtilities.cpp:1633
 namespace ns_FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor {
+struct GreaterOrEqualFunctor_float { float Value; };   // the members used here
+
 // src: PC_PDB_2019 0x141015650
 
 struct CombatCoverSearchData {
@@ -6767,7 +6782,7 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
                    uint32_t aeCoverType,
                    uint16_t ausStartIndex,
                    const CoverRange* arCheckHeightFunctor,
-                   const float* arCheckSegmentFunctor,
+                   const GreaterOrEqualFunctor_float* arCheckSegmentFunctor,
                    void* arSegmentArray)
 {
     uint8_t coverHeight = CombatCoverSearchData_GetCoverHeight(arSearchData, aeCoverType);
@@ -6810,7 +6825,7 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
 
     flush:
         if (first != 0xffffu) {
-            if (total >= *arCheckSegmentFunctor) {
+            if (total >= arCheckSegmentFunctor->Value) {
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + first,
                               ausStartIndex + static_cast<uint16_t>(index - 1),
                               aeCoverType, ucminHeight, ucmaxHeight);
@@ -6827,6 +6842,9 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
 
 // @f4 0x141015810  game/ai/combat/CombatCoverUtilities.cpp:1633
 namespace ns_FindCoverSegments_EqualFunctor {
+struct EqualFunctor_unsigned_char { unsigned char Value; };   // the members used here
+struct GreaterOrEqualFunctor_float { float Value; };   // the members used here
+
 // src: PC_PDB_2019 0x141015810
 
 struct CombatCoverSearchData {
@@ -6865,8 +6883,8 @@ static inline Entry* GetEntries(Entry** slot, uint32_t inlineFlag)
 }
 
 void FindCoverSegments_EqualFunctor(CombatCoverSearchData* arSearchData, CoverTable* arHeightArray,
-                   int aeCoverType, uint16_t ausStartIndex, const uint8_t* arCheckHeightFunctor,
-                   const float* arCheckSegmentFunctor, void* arSegmentArray)
+                   int aeCoverType, uint16_t ausStartIndex, const EqualFunctor_unsigned_char* arCheckHeightFunctor,
+                   const GreaterOrEqualFunctor_float* arCheckSegmentFunctor, void* arSegmentArray)
 {
     int type = aeCoverType;
 
@@ -6885,7 +6903,7 @@ void FindCoverSegments_EqualFunctor(CombatCoverSearchData* arSearchData, CoverTa
     }
     if (ok == 0) return;
 
-    if (arHeightArray->minType > *arCheckHeightFunctor || arHeightArray->maxType < *arCheckHeightFunctor)
+    if (arHeightArray->minType > arCheckHeightFunctor->Value || arHeightArray->maxType < arCheckHeightFunctor->Value)
         return;
 
     uint16_t bestIndex = 0xffff;
@@ -6898,7 +6916,7 @@ void FindCoverSegments_EqualFunctor(CombatCoverSearchData* arSearchData, CoverTa
             Entry** slot = &arHeightArray->entries;
             uint32_t inlineFlag = arHeightArray->flags >> 31;
             uint8_t cover = GetEntries(slot, inlineFlag)[i].type;
-            if (cover != 0 && cover == *arCheckHeightFunctor) {
+            if (cover != 0 && cover == arCheckHeightFunctor->Value) {
                 bestIndex = (bestIndex < i) ? bestIndex : i;
                 minType = (minType < cover) ? minType : cover;
                 maxType = (maxType > cover) ? maxType : cover;
@@ -6907,7 +6925,7 @@ void FindCoverSegments_EqualFunctor(CombatCoverSearchData* arSearchData, CoverTa
             }
         }
         if (bestIndex != 0xffff) {
-            if (total >= *arCheckSegmentFunctor)
+            if (total >= arCheckSegmentFunctor->Value)
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + bestIndex,
                               ausStartIndex + static_cast<uint16_t>(i - 1),
                               type, minType, maxType);
@@ -6922,6 +6940,9 @@ void FindCoverSegments_EqualFunctor(CombatCoverSearchData* arSearchData, CoverTa
 
 // @f4 0x1410159c0  game/ai/combat/CombatCoverUtilities.cpp:1633
 namespace ns_FindCoverSegments_GreaterOrEqualFunctor {
+struct GreaterOrEqualFunctor_float { float Value; };   // the members used here
+struct GreaterOrEqualFunctor_unsigned_char { unsigned char Value; };   // the members used here
+
 // src: PC_PDB_2019 0x1410159c0
 
 struct CombatCoverSearchData {
@@ -6956,8 +6977,8 @@ static inline Entry* GetEntries(Entry** slot, uint32_t inlineFlag)
 }
 
 void FindCoverSegments_GreaterOrEqualFunctor(CombatCoverSearchData* arSearchData, CoverList* arHeightArray,
-                   int aeCoverType, uint16_t ausStartIndex, const uint8_t* arCheckHeightFunctor,
-                   const float* arCheckSegmentFunctor, void* arSegmentArray)
+                   int aeCoverType, uint16_t ausStartIndex, const GreaterOrEqualFunctor_unsigned_char* arCheckHeightFunctor,
+                   const GreaterOrEqualFunctor_float* arCheckSegmentFunctor, void* arSegmentArray)
 {
     int type = aeCoverType;
 
@@ -6976,7 +6997,7 @@ void FindCoverSegments_GreaterOrEqualFunctor(CombatCoverSearchData* arSearchData
     }
     if (ok == 0) return;
 
-    if (arHeightArray->qualityLimit < *arCheckHeightFunctor)
+    if (arHeightArray->qualityLimit < arCheckHeightFunctor->Value)
         return;
 
     uint16_t bestIndex = 0xffff;
@@ -6989,7 +7010,7 @@ void FindCoverSegments_GreaterOrEqualFunctor(CombatCoverSearchData* arSearchData
             Entry** slot = &arHeightArray->entries;
             uint32_t inlineFlag = arHeightArray->flags >> 31;
             uint8_t quality = GetEntries(slot, inlineFlag)[i].quality;
-            if (quality != 0 && quality >= *arCheckHeightFunctor) {
+            if (quality != 0 && quality >= arCheckHeightFunctor->Value) {
                 bestIndex = (bestIndex < i) ? bestIndex : i;
                 minQuality = (minQuality < quality) ? minQuality : quality;
                 maxQuality = (maxQuality > quality) ? maxQuality : quality;
@@ -6998,7 +7019,7 @@ void FindCoverSegments_GreaterOrEqualFunctor(CombatCoverSearchData* arSearchData
             }
         }
         if (bestIndex != 0xffff) {
-            if (total >= *arCheckSegmentFunctor)
+            if (total >= arCheckSegmentFunctor->Value)
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + bestIndex,
                               ausStartIndex + static_cast<uint16_t>(i - 1),
                               type, minQuality, maxQuality);
@@ -8668,7 +8689,7 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, uint64_t arRetVal)
+uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, BSNavmeshTriHandle* arRetVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -8678,14 +8699,14 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, uint64_t arRe
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
-        *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
+        arRetVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(reinterpret_cast<uint64_t>(arRetVal) + 0x8);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arRetVal) = 0;
+    arRetVal->pNavMeshInfo = nullptr;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(reinterpret_cast<uint64_t>(arRetVal) + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshTriHandle
@@ -17923,7 +17944,7 @@ namespace ns_CombatPathingSearchArea_CheckLocation_CombatCoverUtilities {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
 uint64_t BSTArray_ForEach_lambda_162f7a33(uint8_t*, uint8_t*);
 
-bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, uint8_t* arLocation)
+bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, NiPoint3* arLocation)
 {
     uint64_t point[2];
     uint64_t h8;
@@ -17931,11 +17952,11 @@ bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, u
     float t1;
     float t2;
     uint64_t r3;
-    t0 = *(float*)(arLocation);
-    t1 = *(float*)(arLocation + 0x4);
+    t0 = arLocation->x;
+    t1 = arLocation->y;
     *(uint8_t*)((uint8_t*)point + 0x2) = (uint8_t)CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
     *(float*)((uint8_t*)point + 0x4) = t0;
-    t2 = *(float*)(arLocation + 0x8);
+    t2 = arLocation->z;
     *(float*)((uint8_t*)point + 0x8) = t1;
     h8 = (uint64_t)(point);
     *(float*)((uint8_t*)point + 0xc) = t2;

@@ -11,6 +11,9 @@
 #include "shared/hkBlockStreamBase.h"
 #include "havok_base.h"
 #include "types/hkBlockStreamAllocator.h"
+#include "layout/hkBlockStreamBase_Stream.h"
+#include "layout/hkBool.h"
+#include "layout/hkInplaceArrayAligned16_Block.h"
 
 // @f4 0x14175dab0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:23
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
@@ -50,11 +53,11 @@ void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* tlAllocator, boo
 extern void hkBlockStreamBase_Stream_clear(void);
 extern void hkBlockStreamBase_Stream_blockAlloc(uint64_t, uint64_t);
 
-void hkBlockStreamBase_Stream_reset(int64_t self,uint64_t tlAllocator)
+void hkBlockStreamBase_Stream_reset(layout::hkBlockStreamBase_Stream* self,uint64_t tlAllocator)
 {
-  if (*(int *)(self + 0x28) != 0) {
-    if (((*(int *)(self + 8) == 0) && (*(int *)(self + 0x28) == 1)) &&
-       (*(char *)(self + 0x18) == '\0')) {
+  if (self->m_blocks.m_size != 0) {
+    if (((self->m_numTotalElements == 0) && (self->m_blocks.m_size == 1)) &&
+       (self->m_partiallyFreed.m_bool == '\0')) {
       return;
     }
     hkBlockStreamBase_Stream_clear();
@@ -183,10 +186,10 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
 // @f4 0x14175dca0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:132
 __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, __int64, __int64);
 
-void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAllocator)
+void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stream* self, __int64 tlAllocator)
 {
     __int64 v1004;
-    __int64 v1005;
+    layout::hkBlockStreamBase_Stream* v1005;
     unsigned int v1006;
     __int64 v1007;
     int v1008;
@@ -199,12 +202,12 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAlloca
     __int64 v1015;
     __int64 v1017;
     __int64 v1018;
-    __int64 v1019;
+    layout::hkBlockStreamBase_Stream* v1019;
     v1004 = (__int64)((__int64)(tlAllocator));
-    v1005 = (__int64)((__int64)(self));
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 24) != (unsigned char)0) {
-        v1006 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 40));
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
+    v1005 = self;
+    if ((unsigned char)self->m_partiallyFreed.m_bool != (unsigned char)0) {
+        v1006 = (unsigned int)(self->m_blocks.m_size);
+        v1007 = (__int64)(self->m_blocks.m_data);
         std::atomic_signal_fence(std::memory_order_seq_cst); v1008 = (unsigned int)((unsigned int)0);
         v1009 = (unsigned int)((unsigned int)0);
         v1010 = (unsigned int)((unsigned int)0);
@@ -232,16 +235,16 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAlloca
                 *(__int64*)((char*)(v1010) + 8) = (__int64)(v1012);
             }
         }
-        v1015 = (__int64)(v1011 - (__int64)*(__int64*)((char*)(v1005) + 32));
-        *(int*)((char*)(v1005) + 8) = (int)(v1009);
+        v1015 = (__int64)(v1011 - (__int64)v1005->m_blocks.m_data);
+        v1005->m_numTotalElements = (int)(v1009);
         v1017 = (__int64)(v1015 >> (unsigned char)3);
-        *(int*)((char*)(v1005) + 40) = (int)((unsigned int)(v1017));
+        v1005->m_blocks.m_size = (int)((unsigned int)(v1017));
         if ((unsigned int)(v1017) == (unsigned int)0) {
             v1018 = (__int64)(v1004);
-            v1019 = (__int64)(v1005);
+            v1019 = v1005;
             hkBlockStreamBase_Stream_blockAlloc((__int64)(v1019), (__int64)(v1018), (__int64)(v1017), (__int64)(v1007));
         }
-        *(unsigned char*)((char*)(v1005) + 24) = (unsigned char)((unsigned char)0);
+        v1005->m_partiallyFreed.m_bool = 0;
     }
     return;
 }
@@ -354,27 +357,27 @@ hkBlockStreamBase::Block* hkBlockStreamBase::Stream::blockAlloc(hkThreadLocalBlo
 // @f4 0x14175e040  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:294
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
-int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
+int64_t hkBlockStreamBase_Stream_popBack(layout::hkBlockStreamBase_Stream* self,uint64_t tlAllocator)
 {
   int64_t value1;
 
   value1 = *(int64_t *)
-           (*(int64_t *)(self + 0x20) + -0x10 + (int64_t)*(int *)(self + 0x28) * 8);
+           (reinterpret_cast<int64_t>(self->m_blocks.m_data) + -0x10 + (int64_t)self->m_blocks.m_size * 8);
   hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(*(uint64_t *)
-                         (*(int64_t *)(self + 0x20) + -8 +
-                         (int64_t)*(int *)(self + 0x28) * 8)));
+                         (reinterpret_cast<int64_t>(self->m_blocks.m_data) + -8 +
+                         (int64_t)self->m_blocks.m_size * 8)));
   *(uint64_t *)(value1 + 8) = 0;
-  *(int *)(self + 0x28) = *(int *)(self + 0x28) + -1;
+  self->m_blocks.m_size = self->m_blocks.m_size + -1;
   return value1;
 }
 
 // @f4 0x14175e090  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:333
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
-void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocator,uint64_t blockPpu,int index)
+void hkBlockStreamBase_Stream_freeBlockWithIndex(layout::hkBlockStreamBase_Stream* self,uint64_t tlAllocator,uint64_t blockPpu,int index)
 {
-  *(uint64_t *)(*(int64_t *)(self + 0x20) + (int64_t)index * 8) = 0;
-  *(uint8_t *)(self + 0x18) = 1;
+  *(uint64_t *)(reinterpret_cast<int64_t>(self->m_blocks.m_data) + (int64_t)index * 8) = 0;
+  self->m_partiallyFreed.m_bool = 1;
   hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
   return;
 }

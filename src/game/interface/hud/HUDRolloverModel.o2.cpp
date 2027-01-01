@@ -25,6 +25,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/GetEventReceivedAction.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSLocalizedString.h"
+#include "layout/AutoLoadDoorRolloverData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140ac7a10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8d2ff190_operator_call {
@@ -12459,10 +12462,10 @@ struct BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct {
     uint8_t unk10;
 };
 
-extern "C" void BSTOptional_AutoLoadDoorRolloverData_SetValue(BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct* self, uint32_t* arValue)
+extern "C" void BSTOptional_AutoLoadDoorRolloverData_SetValue(BSTOptional_AutoLoadDoorRolloverData_SetValue_Struct* self, layout::AutoLoadDoorRolloverData* arValue)
 {
-    uint32_t value = *arValue;
-    uint8_t* p = reinterpret_cast<uint8_t*>(arValue) + 8;
+    uint32_t value = arValue->hAutoLoadDoor.iBits;
+    uint8_t* p = reinterpret_cast<uint8_t*>(&arValue->DoorRolloverText);
     self->unk00 = value;
     if (self->unk10 != 0) {
         BSFixedStringCS_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, p);

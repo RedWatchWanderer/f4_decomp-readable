@@ -9,6 +9,8 @@
 #include "TESObjectREFR.h"
 #include "BSHandleRefObject.h"
 #include "types/BGSSaveLoadGame.h"
+#include "layout/NiNode.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
 
 // @f4 0x140109010  bsresource/bsresourcestreamer.h:365
 // A 64-byte node of the pool; nodes are chained through next.
@@ -838,14 +840,14 @@ void RemoveRegisteredEntry(uint8_t* owner, const void* key)
 }
 
 // @f4 0x140109d10  shared/tesforms/world/TESObjectCELL.h:1272
-extern "C" const uint8_t* TESObjectCELL_Get3D(void* owner);
+extern "C" layout::NiNode* TESObjectCELL_Get3D(void* owner);
 
 // src: reasoned name
 void* GetEntryAtIndex(void* owner, uint32_t aeIndex)
 {
-    const uint8_t* pn = TESObjectCELL_Get3D(owner);
-    if (pn && aeIndex < *reinterpret_cast<const uint16_t*>(pn + 0x132))
-        return (*reinterpret_cast<void* const* const*>(pn + 0x128))[aeIndex];
+    layout::NiNode* pn = TESObjectCELL_Get3D(owner);
+    if (pn && aeIndex < pn->m_kChildren.m_usSize)
+        return reinterpret_cast<void**>(pn->m_kChildren.m_pBase)[aeIndex];
 
     return nullptr;
 }

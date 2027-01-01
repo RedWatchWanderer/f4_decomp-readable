@@ -17,6 +17,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
 
 // @f4 0x1403df160  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
@@ -134,8 +135,8 @@ uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
 
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffc;
+uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const layout::hkPtrAndInt_hkSlot* fields) {
+    return static_cast<uint64_t>(fields->m_ptrAndInt) & 0xfffffffffffffffc;
 }
 
 // @f4 0x1403df290  Havok/physics/physics/collide/query/hknpCollisionResult.inl:120

@@ -103,6 +103,23 @@
 #include "MagicTarget.h"
 #include "types/BGSKeywordForm.h"
 #include "enums/MagicSystem.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CalcEquippedWeightFunctor.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BIPOBJECT.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_BipedAnim.h"
+#include "layout/EquippedItem.h"
+#include "layout/EquippedWeapon.h"
+#include "layout/NiPointer_EquippedItemData.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
+#include "layout/bhkNPCollisionObject.h"
 
 // @f4 0x140dc9270  game/ai/Actor.cpp:19032
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -166,18 +183,20 @@ int Actor_lambda_0b9c2137_operator_call(ResultObject* result, void* apColObj)
 
 // @f4 0x140dc9340  game/ai/Actor.cpp:19278
 namespace ns_Actor_lambda_18c83139_operator_call {
-void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8_t);
+struct lambda_18c83139 { Actor* __this; };   // the members used here
+
+void TaskQueueInterface_QueueReparentWeapon(char*, Actor*, char*, uint32_t, uint8_t);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_18c83139_operator_call(char* self, char* arEquippedWeapon)
+uint32_t Actor_lambda_18c83139_operator_call(lambda_18c83139* self, layout::EquippedWeapon* arEquippedWeapon)
 {
-    char* value1 = *reinterpret_cast<char**>(arEquippedWeapon);
+    TESForm* value1 = arEquippedWeapon->Item.pObject;
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((arEquippedWeapon + 0x18));
-        char* value3 = *reinterpret_cast<char**>(self);
+        uint32_t value2 = arEquippedWeapon->EquipIndex.uiIndex;
+        Actor* value3 = self->__this;
         char* value4 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(value4, value3, value1, value2, 0x0);
+        TaskQueueInterface_QueueReparentWeapon(value4, value3, reinterpret_cast<char*>(value1), value2, 0x0);
     }
     return BSContainer::Continue;
 }
@@ -886,7 +905,7 @@ uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
 namespace ns_Actor_lambda_b5b5fd7d_operator_call {
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 extern unsigned char BSClothExtraData_ExtraDataStr;
-extern void* bhkNPCollisionObject_GetbhkNPCollisionObject(void* input);
+extern layout::bhkNPCollisionObject* bhkNPCollisionObject_GetbhkNPCollisionObject(void* input);
 extern void* bhkNPCollisionObject_GetWorld(void* node);
 extern void hknpBSWorld_markForWrite(void* object);
 extern void hknpBSWorld_unmarkForRead(void* object);
@@ -905,7 +924,7 @@ struct OwnershipHandle
 // src: reasoned name; replaces an ownership handle from an input node and marks the node processed.
 int ReplaceOwnershipHandleFromInput(OwnershipHandle** destination, void* apObj)
 {
-    void* node = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
+    layout::bhkNPCollisionObject* node = bhkNPCollisionObject_GetbhkNPCollisionObject(apObj);
     if (node) {
         void* replacement = bhkNPCollisionObject_GetWorld(node);
         unsigned int mode = 1;
@@ -935,7 +954,7 @@ int ReplaceOwnershipHandleFromInput(OwnershipHandle** destination, void* apObj)
                 hknpBSWorld_unmarkForWrite(replacement);
         }
         bhkNPCollisionObject_ReleaseSystemInstance(node);
-        *reinterpret_cast<unsigned short*>(static_cast<char*>(node) + 0x18) |= 0x80;
+        node->m_uFlags.Flags |= 0x80;
     }
     void* pclothExtraData = NiObjectNET_GetExtraData(apObj, &BSClothExtraData_ExtraDataStr);
     if (pclothExtraData)
@@ -1331,22 +1350,25 @@ int Actor_lambda_4a732a31_operator_call(Object* config, bhkNPCollisionObject* ap
 
 // @f4 0x140dcb5f0  game/ai/Actor.cpp:27578
 namespace ns_Actor_lambda_c3bf1d01_operator_call {
-void TESObjectREFR_InitModHavok(char*, char*, char*, uint32_t);
-void BipedAnim_InitHavok(char*, uint32_t, char*);
+class bhkWorld;
+struct lambda_c3bf1d01 { char pad00[0x8]; bhkWorld** pw; layout::BSTSmartPointer_BipedAnim* spbiped; };   // the members used here
+
+void TESObjectREFR_InitModHavok(char*, NiAVObject*, BGSObjectInstanceExtra*, uint32_t);
+void BipedAnim_InitHavok(layout::BSTSmartPointer_BipedAnim*, uint32_t, NiAVObject*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_lambda_c3bf1d01_operator_call(char* self, char* areBipedObject, char* arBipedObj)
+bool Actor_lambda_c3bf1d01_operator_call(lambda_c3bf1d01* self, char* areBipedObject, layout::BIPOBJECT* arBipedObj)
 {
-    char* value1 = *reinterpret_cast<char**>((arBipedObj + 0x10));
+    BGSObjectInstanceExtra* value1 = arBipedObj->pModExtra;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((self + 0x8));
-        char* value3 = *reinterpret_cast<char**>((arBipedObj + 0x30));
+        char* value2 = reinterpret_cast<char*>(self->pw);
+        NiAVObject* value3 = arBipedObj->spPartClone.m_pObject;
         char* value4 = *reinterpret_cast<char**>(value2);
         TESObjectREFR_InitModHavok(value4, value3, value1, 0);
     }
-    char* value6 = *reinterpret_cast<char**>((arBipedObj + 0x30));
+    NiAVObject* value6 = arBipedObj->spPartClone.m_pObject;
     uint32_t value7 = *reinterpret_cast<uint32_t*>(areBipedObject);
-    char* value8 = *reinterpret_cast<char**>((self + 0x10));
+    layout::BSTSmartPointer_BipedAnim* value8 = self->spbiped;
     BipedAnim_InitHavok(value8, value7, value6);
     return true;
 }
@@ -1383,6 +1405,9 @@ int Actor_lambda_9a100de1_operator_call(void* source, Holder* aspInteraction)
 
 // @f4 0x140dcb690  game/ai/Actor.cpp:27676
 namespace ns_Actor_lambda_9a100de1_helper_func_cdecl {
+struct RefrInteraction { char pad00[0x8]; unsigned int uiRefCount; };   // the members used here
+struct BSTSmartPointer_RefrInteraction { RefrInteraction* pPtr; };   // the members used here
+
 typedef uint64_t code_t(...);
 
 static __forceinline void Help_1(int64_t *& saved)
@@ -1396,7 +1421,7 @@ static __forceinline void Help_1(int64_t *& saved)
     }
 }
 
-uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *aspInteraction)
+uint64_t Actor_lambda_9a100de1_helper_func_cdecl(BSTSmartPointer_RefrInteraction* aspInteraction)
 {
 
   {
@@ -1404,17 +1429,17 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *aspInteraction)
     {
 
 
-      int64_t *saved;
-      int64_t *first;
-      uint64_t *second;
-      first = (int64_t *)*aspInteraction;
-      saved = (int64_t *)*aspInteraction;
-      if (first != (int64_t *)0x0)
+      RefrInteraction* saved;
+      RefrInteraction* first;
+      RefrInteraction* second;
+      first = aspInteraction->pPtr;
+      saved = aspInteraction->pPtr;
+      if (first != 0)
       {
-        _InterlockedIncrement((long *)(first + 1));
+        _InterlockedIncrement((long *)(&first->uiRefCount));
       }
       {
-          int64_t *& saved_in1 = saved;
+          int64_t *& saved_in1 = *reinterpret_cast<int64_t**>(&saved);
           auto t1 = *(code_t **)(*saved_in1 + 0x28);
           (*(t1))(saved_in1);
           if (!(_InterlockedDecrement((long *)(saved_in1 + 1))))
@@ -1423,14 +1448,14 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *aspInteraction)
           }
       }
 
-      second = (uint64_t *)*aspInteraction;
-      if (second != (uint64_t *)0x0)
+      second = aspInteraction->pPtr;
+      if (second != 0)
       {
         int *secondCountAddr;
-        secondCountAddr = (int *)(second + 1);
+        secondCountAddr = (int *)(reinterpret_cast<uint64_t*>(second) + 1);
         if (_InterlockedDecrement((long *)secondCountAddr) == 0)
         {
-          (**(code_t **)*second)(second, 1);
+          (**(code_t **)*reinterpret_cast<uint64_t*>(second))(reinterpret_cast<uint64_t*>(second), 1);
         }
       }
     }
@@ -1845,15 +1870,18 @@ int Actor_lambda_866ea7a0_operator_call(DccTarget* self, void* apMuzzleFlash)
 
 // @f4 0x140dccda0  game/ai/Actor.cpp:30706
 namespace ns_Actor_lambda_23c36457_operator_call {
-void AIProcess_RemoveQueuedItem(char*, char*, uint32_t);
+struct RemoveItemData { char pad00[0x20]; TESBoundObject* pObject; };   // the members used here
+struct lambda_23c36457 { Actor* __this; RemoveItemData* arData; };   // the members used here
+
+void AIProcess_RemoveQueuedItem(AIProcess*, TESBoundObject*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_23c36457_operator_call(char* self, uint32_t auiStackID)
+uint32_t Actor_lambda_23c36457_operator_call(lambda_23c36457* self, uint32_t auiStackID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    char* value2 = *reinterpret_cast<char**>(self);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
+    RemoveItemData* value1 = self->arData;
+    Actor* value2 = self->__this;
+    AIProcess* value3 = value2->pCurrentProcess;
+    TESBoundObject* value4 = value1->pObject;
     AIProcess_RemoveQueuedItem(value3, value4, auiStackID);
     return BSContainer::Continue;
 }
@@ -2283,6 +2311,8 @@ unsigned char GetLifeStateStopsAwakeSound(Actor* arActor, Arg1* arCreatureSounds
 
 // @f4 0x140dcd500  game/ai/Actor.cpp:36803
 namespace ns_Actor_lambda_168a5c8f_operator_call {
+struct lambda_168a5c8f { Actor* __this; };   // the members used here
+
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // src: PDB 1.10.155
@@ -2326,13 +2356,13 @@ extern "C" void ActorEquipManager_EquipObject(void *pManager, void *pActor, BGSO
 extern "C" long _InterlockedDecrement(volatile long *pValue);
 
 // <lambda_168a5c8fba40805c2e3f00e60e57a9cb>::operator()  // src: PDB 1.10.155
-__int64 Actor_lambda_168a5c8f_operator_call(void **apObj, TESBoundObjectView *a2)
+__int64 Actor_lambda_168a5c8f_operator_call(lambda_168a5c8f* apObj, TESBoundObjectView *a2)
 {
 	if (a2 != nullptr && TESContainer_ContainerCanHoldForm(a2) && a2->cFormType != 0x2b)
 	{
 		BGSObjectInstance arObject;
 		BGSObjectInstance_ctor_TESForm(&arObject, a2, nullptr);
-		ActorEquipManager_EquipObject((void *)BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *apObj, &arObject, 0,
+		ActorEquipManager_EquipObject((void *)BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apObj->__this, &arObject, 0,
 			1u, nullptr, true, false, false, true, false);
 		TBO_InstanceData *pPtr = arObject.spInstanceData.pPtr;
 		if (pPtr != nullptr)
@@ -2595,9 +2625,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_lambda_8e1bfec2_operator_call(HandleOwner* owner, void** aHandle)
+bool Actor_lambda_8e1bfec2_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2611,10 +2641,10 @@ namespace ns_Actor_lambda_59a4aa66_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_lambda_59a4aa66_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_lambda_59a4aa66_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_lambda_59a4aa66_operator_call
@@ -2624,10 +2654,10 @@ namespace ns_Actor_lambda_3fef8504_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_lambda_3fef8504_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_lambda_3fef8504_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_lambda_3fef8504_operator_call
@@ -2637,10 +2667,10 @@ namespace ns_Actor_lambda_37523073_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_lambda_37523073_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_lambda_37523073_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_lambda_37523073_operator_call
@@ -2650,10 +2680,10 @@ namespace ns_Actor_lambda_e50f13a3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_lambda_e50f13a3_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_lambda_e50f13a3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_lambda_e50f13a3_operator_call
@@ -2986,20 +3016,23 @@ int Actor_lambda_04f11981_operator_call(void* object, Source* arEquippedItem)
 
 // @f4 0x140dce250  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_800ab743_operator_call {
+struct lambda_5ce2c1dc { Actor* __this; };   // the members used here
+struct lambda_800ab743 { unsigned char* aeFormType; const lambda_5ce2c1dc* arFunctor; };   // the members used here
+
 void Actor_RemoveTorch(char*, uint32_t, uint8_t, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_800ab743_operator_call(char* self, char* arEquippedItem)
+uint32_t Actor_lambda_800ab743_operator_call(lambda_800ab743* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
+    char* value1 = reinterpret_cast<char*>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     uint8_t value3 = *value1;
-    uint8_t value4 = *((value2 + 0x1A));
+    uint8_t value4 = value2->cFormType;
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
-        char* value7 = *reinterpret_cast<char**>(value5);
-        Actor_RemoveTorch(value7, value6, value3, value2);
+        const lambda_5ce2c1dc* value5 = self->arFunctor;
+        uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
+        Actor* value7 = value5->__this;
+        Actor_RemoveTorch(reinterpret_cast<char*>(value7), value6, value3, reinterpret_cast<char*>(value2));
     }
     return BSContainer::Continue;
 }
@@ -3007,22 +3040,25 @@ uint32_t Actor_lambda_800ab743_operator_call(char* self, char* arEquippedItem)
 
 // @f4 0x140dce2b0  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_ff10f3e6_operator_call {
-void TaskQueueInterface_QueueAttachTorch(char*, char*, char*, uint32_t);
+struct lambda_67fe10fa { Actor* __this; };   // the members used here
+struct lambda_ff10f3e6 { unsigned char* aeFormType; const lambda_67fe10fa* arFunctor; };   // the members used here
+
+void TaskQueueInterface_QueueAttachTorch(char*, Actor*, char*, uint32_t);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_ff10f3e6_operator_call(char* self, char* arEquippedItem)
+uint32_t Actor_lambda_ff10f3e6_operator_call(lambda_ff10f3e6* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
+    char* value1 = reinterpret_cast<char*>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     uint8_t value3 = *value1;
-    uint8_t value4 = *((value2 + 0x1A));
+    uint8_t value4 = value2->cFormType;
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
+        const lambda_67fe10fa* value5 = self->arFunctor;
+        uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
         char* value7 = TaskQueueInterface_pInstance;
-        char* value8 = *reinterpret_cast<char**>(value5);
-        TaskQueueInterface_QueueAttachTorch(value7, value8, value2, value6);
+        Actor* value8 = value5->__this;
+        TaskQueueInterface_QueueAttachTorch(value7, value8, reinterpret_cast<char*>(value2), value6);
     }
     return BSContainer::Continue;
 }
@@ -3661,9 +3697,9 @@ extern "C" {
     void EquippedWeaponData_ReleaseSounds(void* param_rcx, uint32_t param_edx);
 }
 
-int32_t Actor_lambda_db9b5a7e_operator_call(void* self, void* arEquippedItem)
+int32_t Actor_lambda_db9b5a7e_operator_call(void* self, layout::EquippedItem* arEquippedItem)
 {
-    void* param_rcx_ptr = *(void**)((uint8_t*)arEquippedItem + 0x20);
+    void* param_rcx_ptr = arEquippedItem->spData.m_pObject;
     EquippedWeaponData_ReleaseSounds(param_rcx_ptr, 0);
     return BSContainer::Continue;
 }
@@ -3671,11 +3707,13 @@ int32_t Actor_lambda_db9b5a7e_operator_call(void* self, void* arEquippedItem)
 
 // @f4 0x140dce970  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_346f0c03_operator_call {
+struct lambda_346f0c03 { CalcEquippedWeightFunctor* arFunctor; };   // the members used here
+
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int CalcEquippedWeightFunctor_operator_call(void*, void*);
-int Actor_lambda_346f0c03_operator_call(void** self, void* arItem) {
+int Actor_lambda_346f0c03_operator_call(lambda_346f0c03* self, void* arItem) {
     if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
-        return CalcEquippedWeightFunctor_operator_call(*self, arItem);
+        return CalcEquippedWeightFunctor_operator_call(self->arFunctor, arItem);
     }
     return BSContainer::Continue;
 }
@@ -3767,21 +3805,24 @@ BSContainer::ForEachResult FindObjRefIDLambda::Actor_lambda_dc0542dd_operator_ca
 
 // @f4 0x140dceb10  game/ai/AIProcess.h:1453
 namespace ns_Actor_lambda_3560a192_operator_call {
-void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8_t);
+struct lambda_f19ded63 { Actor* __this; bool* bweaponDrawn; };   // the members used here
+struct lambda_3560a192 { const lambda_f19ded63* arFunctor; };   // the members used here
+
+void TaskQueueInterface_QueueReparentWeapon(char*, Actor*, char*, uint32_t, uint8_t);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_3560a192_operator_call(char* self, char* arEquippedItem)
+uint32_t Actor_lambda_3560a192_operator_call(lambda_3560a192* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arEquippedItem);
-    char* value2 = *reinterpret_cast<char**>(self);
+    TESForm* value1 = arEquippedItem->Item.pObject;
+    const lambda_f19ded63* value2 = self->arFunctor;
     if (value1 != 0) {
-        char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
-        char* value5 = *reinterpret_cast<char**>(value2);
+        char* value3 = reinterpret_cast<char*>(value2->bweaponDrawn);
+        uint32_t value4 = arEquippedItem->EquipIndex.uiIndex;
+        Actor* value5 = value2->__this;
         uint8_t value6 = *value3;
         char* value7 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(value7, value5, value1, value4, value6);
+        TaskQueueInterface_QueueReparentWeapon(value7, value5, reinterpret_cast<char*>(value1), value4, value6);
     }
     return BSContainer::Continue;
 }
@@ -4170,15 +4211,19 @@ uint32_t Actor_lambda_3b108852_operator_call(Functor* self, Form** arEquippedIte
 
 // @f4 0x140dcf210  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_a1711b5a_operator_call {
+struct lambda_2bf67c7c { bool* aImmediate; };   // the members used here
+struct lambda_fd48fa0c { const lambda_2bf67c7c* arFunctor; };   // the members used here
+struct lambda_a1711b5a { unsigned char* aeFormType; const lambda_fd48fa0c* arFunctor; };   // the members used here
+
 void EquippedWeaponData_ReleaseSounds(uint64_t, uint64_t);
 
-uint64_t Actor_lambda_a1711b5a_operator_call(uint64_t *self,int64_t *arEquippedItem)
+uint64_t Actor_lambda_a1711b5a_operator_call(lambda_a1711b5a* self,layout::EquippedItem* arEquippedItem)
 
 {
 
-  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
+  if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
 
-    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem[4]),(uint64_t)(*(uint8_t *)**(uint64_t **)self[1]));
+    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem->spData.m_pObject),(uint64_t)(*(uint8_t *)self->arFunctor->arFunctor->aImmediate));
 
   }
 
@@ -4189,32 +4234,36 @@ uint64_t Actor_lambda_a1711b5a_operator_call(uint64_t *self,int64_t *arEquippedI
 
 // @f4 0x140dcf270  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_a8ca9de1_operator_call {
+struct lambda_a8ca9de1 { unsigned char* aeFormType; };   // the members used here
+
 uint64_t EquippedWeaponData_StopLoopingFireSounds(uint64_t, uint64_t, uint64_t);
 
-uint32_t Actor_lambda_a8ca9de1_operator_call(uint64_t self, uint64_t arEquippedItem)
+uint32_t Actor_lambda_a8ca9de1_operator_call(lambda_a8ca9de1* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
+    const uint8_t value4 = value2->cFormType;
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
-    EquippedWeaponData_StopLoopingFireSounds(value5, arEquippedItem, value2);
+    EquippedItemData* value5 = arEquippedItem->spData.m_pObject;
+    EquippedWeaponData_StopLoopingFireSounds(reinterpret_cast<uint64_t>(value5), reinterpret_cast<uint64_t>(arEquippedItem), reinterpret_cast<uint64_t>(value2));
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_a8ca9de1_operator_call
 
 // @f4 0x140dcf2c0  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_518907a6_operator_call {
+struct lambda_518907a6 { unsigned char* aeFormType; };   // the members used here
+
 void EquippedWeaponData_ReleaseSounds(uint64_t, uint8_t);
 
-uint64_t Actor_lambda_518907a6_operator_call(uint64_t *self,int64_t *arEquippedItem)
+uint64_t Actor_lambda_518907a6_operator_call(lambda_518907a6* self,layout::EquippedItem* arEquippedItem)
 
 {
-  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
-    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem[4]),(uint8_t)(1));
+  if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
+    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem->spData.m_pObject),(uint8_t)(1));
   }
   return BSContainer::Continue;
 }
@@ -4455,21 +4504,25 @@ unsigned int Actor_lambda_db719a40_operator_call(Object* apThis, Arg1* arEquippe
 
 // @f4 0x140dcf850  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_5231fff4_operator_call {
+struct lambda_95afeccb { Actor* __this; };   // the members used here
+struct lambda_0024e561 { const lambda_95afeccb* arFunctor; };   // the members used here
+struct lambda_5231fff4 { unsigned char* aeFormType; const lambda_0024e561* arFunctor; };   // the members used here
+
 void Actor_GetFireNode(char*, uint32_t, uint8_t, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_5231fff4_operator_call(char* self, char* arEquippedItem)
+uint32_t Actor_lambda_5231fff4_operator_call(lambda_5231fff4* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
+    char* value1 = reinterpret_cast<char*>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     uint8_t value3 = *value1;
-    uint8_t value4 = *((value2 + 0x1A));
+    uint8_t value4 = value2->cFormType;
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
-        char* value7 = *reinterpret_cast<char**>(value5);
-        char* value8 = *reinterpret_cast<char**>(value7);
-        Actor_GetFireNode(value8, value6, value3, value2);
+        const lambda_0024e561* value5 = self->arFunctor;
+        uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
+        const lambda_95afeccb* value7 = value5->arFunctor;
+        Actor* value8 = value7->__this;
+        Actor_GetFireNode(reinterpret_cast<char*>(value8), value6, value3, reinterpret_cast<char*>(value2));
     }
     return BSContainer::Continue;
 }
@@ -4477,26 +4530,28 @@ uint32_t Actor_lambda_5231fff4_operator_call(char* self, char* arEquippedItem)
 
 // @f4 0x140dcf920  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_3b553644_operator_call {
+struct lambda_3b553644 { unsigned char* aeFormType; };   // the members used here
+
 uint64_t AimModel_Update(uint64_t, float, uint64_t);
 
 extern float appTimer_fDelta;
 
-uint32_t Actor_lambda_3b553644_operator_call(uint64_t self, uint64_t arEquippedItem)
+uint32_t Actor_lambda_3b553644_operator_call(lambda_3b553644* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
+    const uint8_t value4 = value2->cFormType;
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x20);
+    EquippedItemData* value5 = arEquippedItem->spData.m_pObject;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value5) + 0x20);
     if (value6 == 0) {
         return BSContainer::Continue;
     }
     const float value7 = appTimer_fDelta;
-    AimModel_Update(value6, value7, value2);
+    AimModel_Update(value6, value7, reinterpret_cast<uint64_t>(value2));
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_3b553644_operator_call
@@ -5825,6 +5880,8 @@ uint32_t Find_Actor_ArrayEqualFunctor(const ReferenceArray* arArray, Reference* 
 
 // @f4 0x140dd16f0  bscore/bstarrayalg.h:220
 namespace ns_Find_Actor_BSScrapArrayAllocator {
+struct BSPointerHandleSmartPointer { Actor* m_pObject; };   // the members used here
+
 // A BSTArray of 64-bit values: the allocator functor's vtable leads the object,
 // followed by the heap allocator (data, capacity) and the element count.
 struct SearchArrayHeader {
@@ -5835,11 +5892,11 @@ struct SearchArray : SearchArrayHeader, BSTArrayHeapAllocator, BSTArrayBase {};
 
 // Finds the first index whose element equals the value, or -1 if absent.
 // src: reasoned name (linear search over a BSTArray of qwords).
-int Find_Actor_BSScrapArrayAllocator(SearchArray* arArray, const uint64_t* arValue) {
+int Find_Actor_BSScrapArrayAllocator(SearchArray* arArray, const BSPointerHandleSmartPointer* arValue) {
     int found = -1;
     const uint32_t count = arArray->size;
     for (uint32_t i = 0; i < count && found == -1; ++i) {
-        if (static_cast<const uint64_t*>(arArray->data)[i] == *arValue) {
+        if (static_cast<const uint64_t*>(arArray->data)[i] == reinterpret_cast<uint64_t>(arValue->m_pObject)) {
             found = static_cast<int>(i);
         }
     }
@@ -15393,6 +15450,9 @@ void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_3c5f421d(const Keyword
 
 // @f4 0x140dd9640  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad {
+class BSScrapArray_BGSKeyword;
+struct lambda_d9bb3bad { BSScrapArray_BGSKeyword* arOutKeywordA; };   // the members used here
+
 extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(void* a, void** b);
 
 struct BGSKeywordForm {
@@ -15402,7 +15462,7 @@ struct BGSKeywordForm {
     uint32_t uiNumKeywords;
 };
 
-extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* self, void** arFunc)
+extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* self, lambda_d9bb3bad* arFunc)
 {
     uint32_t i = 0;
     if (self->uiNumKeywords > 0) {
@@ -15410,7 +15470,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* se
             void* item = self->pKeywordsA[i];
             void* local = item;
             if (item != nullptr) {
-                AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*arFunc, &local);
+                AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
             }
             ++i;
         } while (i < self->uiNumKeywords);
@@ -15418,7 +15478,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* se
     void* result = reinterpret_cast< ::BGSKeywordForm*>(self)->GetDefaultKeyword();
     if (result != nullptr) {
         void* local = result;
-        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*arFunc, &local);
+        AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
     }
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad
@@ -15449,6 +15509,8 @@ void Actor::ForEachMagicCaster()
 
 // @f4 0x140dd9700  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_FinishLoadGameMagicCasterVisitor {
+struct FinishLoadGameMagicCasterVisitor { BGSLoadFormBuffer* pLoadGameBuffer; };   // the members used here
+
 class ActorMagicCaster;
 
 class ActorMagicCaster
@@ -15488,16 +15550,16 @@ struct Actor
 {
     uint8_t unk000[0x3c8];
     ActorMagicCaster* handlers[4];
-    void ForEachMagicCaster(void** event);
+    void ForEachMagicCaster(FinishLoadGameMagicCasterVisitor* event);
 };
 
-void Actor::ForEachMagicCaster(void** visitor)
+void Actor::ForEachMagicCaster(FinishLoadGameMagicCasterVisitor* visitor)
 {
     for (int i = 0; i < 4; ++i)
     {
         ActorMagicCaster* handler = handlers[i];
         if (handler != 0)
-            handler->FinishLoadGame(*visitor);
+            handler->FinishLoadGame(visitor->pLoadGameBuffer);
     }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_FinishLoadGameMagicCasterVisitor
@@ -16329,6 +16391,8 @@ BSContainer::ForEachResult CombatGroup::ForEachTargetT<const lambda_ffaa28360c35
 
 // @f4 0x140dda100  bspathfinding/MovementMessageWarpToMultiple.h:58
 namespace ns_MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter {
+struct OnWarpToMultipleAdapter { Actor* rActor; };   // the members used here
+
 int Actor_OnWarpActor(void* owner, void* item);
 
 struct Rec {
@@ -16343,16 +16407,16 @@ public:
     void* unk18;
     unsigned int LocationsA_iSize;   // +0x20
 
-    void MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter(void** arg);
+    void MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter(OnWarpToMultipleAdapter* arg);
 };
 
-void MovementMessageWarpToMultiple::MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter(void** arFunctor)
+void MovementMessageWarpToMultiple::MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter(OnWarpToMultipleAdapter* arFunctor)
 {
     int ret = 1;
     for (unsigned int i = 0; i < LocationsA_iSize; i++) {
         if (ret != 1)
             break;
-        ret = Actor_OnWarpActor(*arFunctor, &LocationsA_pBuffer[i]);
+        ret = Actor_OnWarpActor(arFunctor->rActor, &LocationsA_pBuffer[i]);
     }
 }
 }   // namespace ns_MovementMessageWarpToMultiple_ForEachWarpMessage_OnWarpToMultipleAdapter

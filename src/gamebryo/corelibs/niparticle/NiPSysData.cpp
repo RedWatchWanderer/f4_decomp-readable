@@ -192,6 +192,8 @@ NiPSysData* NiPSysData_CreateObject()
 
 // @f4 0x141c642b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:49
 namespace ns_NiPSysData_dtor {
+struct NiPSysData { char pad00[0x90]; NiParticleInfo* m_pkParticleInfo; float* m_pfRotationSpeeds; };   // the members used here
+
 extern uint8_t NiPSysData_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -200,17 +202,17 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void NiFree_NiMemoryDefines(uint64_t);
 extern void NiParticlesData_dtor(uint64_t);
 
-void NiPSysData_dtor(uint64_t *self)
+void NiPSysData_dtor(NiPSysData* self)
 {
-  uint64_t value1;
+  NiParticleInfo* value1;
 
-  value1 = self[0x12];
-  *self = reinterpret_cast<uint64_t>(NiPSysData_vftable);
+  value1 = self->m_pkParticleInfo;
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-  NiFree_NiMemoryDefines((uint64_t)(self[0x13]));
+  NiFree_NiMemoryDefines((uint64_t)(self->m_pfRotationSpeeds));
   NiParticlesData_dtor((uint64_t)(self));
   return;
 }

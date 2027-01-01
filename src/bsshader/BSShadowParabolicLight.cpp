@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428dad50  bsshader/BSShadowParabolicLight.cpp:132
 namespace ns_BSShadowParabolicLight_dtor {
@@ -235,10 +236,10 @@ namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue, void** aHandle)
+bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call

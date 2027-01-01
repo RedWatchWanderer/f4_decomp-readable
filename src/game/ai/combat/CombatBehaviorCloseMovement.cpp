@@ -123,6 +123,21 @@
 #include "types/CombatAimController.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/CombatPath.h"
+#include "types/CombatBehaviorThread.h"
+#include "layout/BSFastNavmeshTriLocation.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
+#include "layout/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "layout/CombatPathingSearchPolicyStandard.h"
+#include "layout/CombatTargetLocationSearch.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_CombatPath.h"
+#include "layout/NiPointer_CombatTargetLocationSearch.h"
 
 // @f4 0x1410f71a0  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -152,16 +167,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorCloseMovement_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorCloseMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorCloseMovement_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::CombatBehaviorCloseMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -169,23 +184,27 @@ bool HolderStub::CombatBehaviorCloseMovement_lambda_3763db3e_operator_call(void 
 
 // @f4 0x1410f7200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorCloseMovement_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorCloseMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* CombatBehaviorCloseMovement_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_CombatBehaviorCloseMovement_lambda_3917b636_ctor
 
 // @f4 0x1410f7210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorCloseMovement_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorCloseMovement_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorCloseMovement_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorCloseMovement_lambda_3917b636_operator_call
@@ -1420,15 +1439,18 @@ void CombatBehaviorFallback::CombatBehaviorFallback_LoadGame(BGSLoadFormBuffer* 
 
 // @f4 0x1410f9c20  game/ai/combat/CombatBehaviorCloseMovement.cpp:636
 namespace ns_CombatBehaviorFallbackToRanged_SaveGame {
+struct NiPointer_CombatPath { CombatPath* m_pObject; };   // the members used here
+class CombatBehaviorFallbackToRanged { public: NiPointer_CombatPath spPath; AITimer CheckPathTimer; };   // the members used here
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFallbackToRanged;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
-void CombatBehaviorFallbackToRanged_SaveGame(void* apArg1, void* apSaveGameBuffer)
+void CombatBehaviorFallbackToRanged_SaveGame(CombatBehaviorFallbackToRanged* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, apArg1->spPath.m_pObject);
+    AITimer_SaveGame(&apArg1->CheckPathTimer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFallbackToRanged_SaveGame
 
@@ -1499,6 +1521,8 @@ void CombatBehaviorFallbackToRanged::CombatBehaviorFallbackToRanged_LoadGame(BGS
 
 // @f4 0x1410fa670  game/ai/combat/CombatBehaviorCloseMovement.cpp:779
 namespace ns_CombatBehaviorCircle_SaveGame {
+class CombatBehaviorCircle { public: layout::NiPointer_CombatPath spPath; AITimer CheckPathTimer; };   // the members used here
+
 class BGSSaveFormBuffer;
 class CombatBehaviorCircle;
 extern "C" {
@@ -1506,13 +1530,13 @@ extern "C" {
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
 }
 
-void CombatBehaviorCircle_SaveGame(void* self, void* apSaveGameBuffer) {
-    void* param_rbx = self;
+void CombatBehaviorCircle_SaveGame(CombatBehaviorCircle* self, void* apSaveGameBuffer) {
+    CombatBehaviorCircle* param_rbx = self;
     void* param_rdi = apSaveGameBuffer;
 
-    AITimer_SaveGame((uint8_t*)self + 0x8);
+    AITimer_SaveGame(&self->CheckPathTimer);
 
-    void* arg_rdx = *(void**)(param_rbx);
+    void* arg_rdx = param_rbx->spPath.m_pObject;
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
 }   // namespace ns_CombatBehaviorCircle_SaveGame
@@ -1584,6 +1608,8 @@ void CombatBehaviorCircle::CombatBehaviorCircle_LoadGame(BGSLoadFormBuffer* apLo
 
 // @f4 0x1410fad60  game/ai/combat/CombatBehaviorCloseMovement.cpp:880
 namespace ns_CombatBehaviorBackoff_SaveGame {
+class CombatBehaviorBackoff { public: layout::NiPointer_CombatPath spPath; AITimer CheckPathTimer; };   // the members used here
+
 class BGSSaveFormBuffer;
 class CombatBehaviorBackoff;
 extern "C" {
@@ -1591,13 +1617,13 @@ extern "C" {
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
 }
 
-void CombatBehaviorBackoff_SaveGame(void* self, void* apSaveGameBuffer) {
-    void* param_rbx = self;
+void CombatBehaviorBackoff_SaveGame(CombatBehaviorBackoff* self, void* apSaveGameBuffer) {
+    CombatBehaviorBackoff* param_rbx = self;
     void* param_rdi = apSaveGameBuffer;
 
-    AITimer_SaveGame((uint8_t*)self + 0x8);
+    AITimer_SaveGame(&self->CheckPathTimer);
 
-    void* arg_rdx = *(void**)(param_rbx);
+    void* arg_rdx = param_rbx->spPath.m_pObject;
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
 }   // namespace ns_CombatBehaviorBackoff_SaveGame
@@ -1834,10 +1860,10 @@ namespace ns_CombatBehaviorCloseMovement_lambda_f68005b3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorCloseMovement_lambda_f68005b3_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorCloseMovement_lambda_f68005b3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorCloseMovement_lambda_f68005b3_operator_call
@@ -1847,10 +1873,10 @@ namespace ns_CombatBehaviorCloseMovement_lambda_a1fda9f2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorCloseMovement_lambda_a1fda9f2_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorCloseMovement_lambda_a1fda9f2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorCloseMovement_lambda_a1fda9f2_operator_call
@@ -1979,10 +2005,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1410fc8e0
-int CombatBehaviorCloseMovement_lambda_241d80b5_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorCloseMovement_lambda_241d80b5_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (Reference**)&sppartner.pointer);
@@ -2043,10 +2069,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1410fc9b0
-int CombatBehaviorCloseMovement_lambda_84e43f44_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorCloseMovement_lambda_84e43f44_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (Reference**)&sppartner.pointer);
@@ -2330,20 +2356,20 @@ Iter CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorCircleDista
 // @f4 0x1410fceb0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextCloseMovement {
 uint64_t BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextCloseMovement(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextCloseMovement(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value3 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value5 = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value5) + value9) == 0) {
         return arg2;
     }
@@ -2910,44 +2936,44 @@ namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTa
 
 uint64_t CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation(uint8_t*, uint8_t*, uint8_t*, uint64_t);
 
-uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTargetLocation(uint8_t* apActor, uint8_t* arGoalPolicy, uint8_t* arSearchPolicy, uint8_t* arDestination, uint64_t aParameters)
+uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTargetLocation(uint8_t* apActor, layout::CombatPathingGoalPolicyFindTargetLocation* arGoalPolicy, layout::CombatPathingSearchPolicyStandard* arSearchPolicy, uint8_t* arDestination, uint64_t aParameters)
 {
     uint64_t l58[10];
-    uint64_t v0;
+    layout::CombatTargetLocationSearch* v0;
     float t0;
     float t1;
-    uint64_t t2;
+    BSNavmesh* t2;
     float t3;
     uint16_t t4;
-    uint64_t t5;
+    layout::CombatTargetLocationSearch* t5;
     uint64_t combatPathingGoalPolicyFindTargetLocation;
     uint64_t t7;
     int32_t interlockedDecrement;
     uint64_t t9;
     int32_t interlockedDecrement2;
-    t0 = *(float*)(arGoalPolicy + 0x18);
-    t1 = *(float*)(arGoalPolicy + 0x1c);
-    *(uint64_t*)((uint8_t*)l58 + 0x8) = *(uint64_t*)(arGoalPolicy);
-    t2 = *(uint64_t*)(arGoalPolicy + 0x8);
+    t0 = arGoalPolicy->Goal.Location.x;
+    t1 = arGoalPolicy->Goal.Location.y;
+    *(uint64_t*)((uint8_t*)l58 + 0x8) = reinterpret_cast<uint64_t>(arGoalPolicy->pSearch);
+    t2 = arGoalPolicy->Goal.pNavMesh;
     *(float*)((uint8_t*)l58 + 0x20) = t0;
-    t3 = *(float*)(arGoalPolicy + 0x20);
+    t3 = arGoalPolicy->Goal.Location.z;
     *(float*)((uint8_t*)l58 + 0x24) = t1;
-    *(uint64_t*)((uint8_t*)l58 + 0x10) = t2;
-    t4 = *(uint16_t*)(arGoalPolicy + 0x10);
+    *(uint64_t*)((uint8_t*)l58 + 0x10) = reinterpret_cast<uint64_t>(t2);
+    t4 = arGoalPolicy->Goal.usTriangle;
     *(uint64_t*)(l58) = (uint64_t)0;
     *(float*)((uint8_t*)l58 + 0x28) = t3;
     *(uint16_t*)((uint8_t*)l58 + 0x18) = (uint16_t)t4;
-    t5 = *(uint64_t*)(arGoalPolicy + 0x28);
+    t5 = reinterpret_cast<layout::CombatTargetLocationSearch*>(arGoalPolicy->spTargetLocationSearch.m_pObject);
     if ((t5 != (uint64_t)0)) {
-        _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
+        _InterlockedIncrement((long*)(&t5->m_uiRefCount));
         v0 = t5;
     } else {
-        v0 = (uint64_t)0;
+        v0 = nullptr;
     }
-    *(uint64_t*)((uint8_t*)l58 + 0x30) = v0;
-    *(uint64_t*)((uint8_t*)l58 + 0x38) = *(uint64_t*)(arSearchPolicy);
-    *(uint64_t*)((uint8_t*)l58 + 0x40) = *(uint64_t*)(arSearchPolicy + 0x8);
-    *(uint64_t*)((uint8_t*)l58 + 0x48) = *(uint64_t*)(arSearchPolicy + 0x10);
+    *(uint64_t*)((uint8_t*)l58 + 0x30) = reinterpret_cast<uint64_t>(v0);
+    *(uint64_t*)((uint8_t*)l58 + 0x38) = reinterpret_cast<uint64_t>(arSearchPolicy->pSearch);
+    *(uint64_t*)((uint8_t*)l58 + 0x40) = reinterpret_cast<uint64_t>(arSearchPolicy->pRequest);
+    *(uint64_t*)((uint8_t*)l58 + 0x48) = *(uint64_t*)(reinterpret_cast<uint8_t*>(arSearchPolicy) + 0x10);
     combatPathingGoalPolicyFindTargetLocation = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation(apActor, ((uint8_t*)l58), arDestination, aParameters);
     t7 = *(uint64_t*)((uint8_t*)l58 + 0x30);
     if ((t7 != (uint64_t)0)) {
@@ -4385,45 +4411,52 @@ DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyRetreat(DispatchO
 
 // @f4 0x1410fec10
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement {
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyFindTargetLocation GoalData;   // 0x08
+    layout::CombatPathingSearchPolicyStandard SearchData;   // 0x38
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(uint64_t self, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation* self, CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation* arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    CombatPathingRequest* value1 = arg2->spRequest.pPtr;
+    self->spRequest.pPtr = value1;
+    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
     if (!(value61 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
     }
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value181;
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value261;
-    const uint16_t value341 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value341));
-    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value421;
-    const uint32_t value481 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value481;
-    const uint32_t value541 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value541;
-    const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value601;
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
+    self->GoalData.pSearch = value181;
+    BSNavmesh* value261 = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value261;
+    const uint16_t value341 = arg2->GoalData.Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value341));
+    const uint32_t value421 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value421;
+    const uint32_t value481 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value481;
+    const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
+    CombatTargetLocationSearch* value601 = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    self->GoalData.spTargetLocationSearch.m_pObject = value601;
+    CombatTargetLocationSearch* value681 = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (!(value681 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value681;
-    const uint64_t value851 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value851;
-    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = value931;
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint64_t*>(self + 0x48) = value1011;
-    return self;
+    self->GoalData.spTargetLocationSearch.m_pObject = value681;
+    CombatNavmeshSearch* value851 = arg2->SearchData.pSearch;
+    self->SearchData.pSearch = value851;
+    CombatPathingRequest* value931 = arg2->SearchData.pRequest;
+    self->SearchData.pRequest = value931;
+    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x48);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x48) = value1011;
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement
 
@@ -6532,6 +6565,8 @@ void* CombatApproachTargetPathController_scalar_deleting_dtor(void** self, uint3
 
 // @f4 0x1411003e0
 namespace ns_CombatBehaviorCircleDistant_scalar_deleting_dtor {
+struct CombatBehaviorCircleDistant { layout::NiPointer_CombatPath spPath; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -6546,13 +6581,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* CombatBehaviorCircleDistant_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* CombatBehaviorCircleDistant_scalar_deleting_dtor(CombatBehaviorCircleDistant* self, uint32_t flags) {
+    CombatPath* ref = self->spPath.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -6583,6 +6618,8 @@ void* CombatBehaviorContextCloseMovement_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1411004b0
 namespace ns_CombatBehaviorFallbackToRanged_scalar_deleting_dtor {
+struct CombatBehaviorFallbackToRanged { layout::NiPointer_CombatPath spPath; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -6597,13 +6634,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(CombatBehaviorFallbackToRanged* self, uint32_t flags) {
+    CombatPath* ref = self->spPath.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -7759,13 +7796,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_C
 class CombatBehaviorTreeNodeObjectBase
 {
 public:
-    void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_ConditionalChildSelector(void* node);
+    void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_ConditionalChildSelector(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_ConditionalChildSelector(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_ConditionalChildSelector(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_ConditionalChildSelector
 
@@ -8758,9 +8795,11 @@ void* CombatPathT_GetPathingRequest_CombatBehaviorCloseMovement(Object* obj)
 
 // @f4 0x141103b60  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT { char pad00[0x98]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 // CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat: qword getter at far offset 0x98.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(void* self) { return *(long long*)((char*)self + 0x98); }
+long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(CombatPathT* self) { return reinterpret_cast<long long>(self->spRequest.pPtr); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x141103b70  game/ai/combat/CombatPath.h:275
@@ -8837,9 +8876,11 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 
 // @f4 0x141103bb0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT { char pad00[0x98]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 // CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat: qword getter at far offset 0x98.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(void* self) { return *(long long*)((char*)self + 0x98); }
+CombatPathingRequest* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(CombatPathT* self) { return self->spRequest.pPtr; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x141103bc0  game/ai/combat/CombatPath.h:274
@@ -10461,14 +10502,16 @@ bool __fastcall CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_Com
 
 // @f4 0x141104c90  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT { char pad00[0x98]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(uint8_t* self)
+uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(CombatPathT* self)
 {
-    void* p = *reinterpret_cast<void**>(self + 152);
+    void* p = self->spRequest.pPtr;
     if (p) {
         _InterlockedIncrement(static_cast<long*>(p) + 2);
     }
@@ -10533,10 +10576,10 @@ namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextC
 uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
+uint64_t CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
+    const uint32_t value1 = apThread->uiStackPosition;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value4);
@@ -10555,9 +10598,9 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_Condi
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_SaveGame(void* apUnused, char* apThread, void* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120)));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_SaveGame
 
@@ -10788,6 +10831,8 @@ int CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(Owner* owne
 
 // @f4 0x141104fc0  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT { char pad00[0xb8]; int eInternalState; };   // the members used here
+
 extern "C" {
 void CombatSharedPathT_CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(void* p, void* arg);
@@ -10802,11 +10847,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyRetreat(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyRetreat(CombatPathT* self, void* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(self + 208, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 184) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(reinterpret_cast<uint8_t*>(self) + 208, apSaveGameBuffer);
+    if (self->eInternalState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -10828,6 +10873,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalP
 
 // @f4 0x141105090  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT { char pad00[0x80]; int eInternalState; };   // the members used here
+
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(void* p, void* arg);
@@ -10842,11 +10889,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyRetreat(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyRetreat(CombatPathT* self, void* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(self + 152, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 128) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(reinterpret_cast<uint8_t*>(self) + 152, apSaveGameBuffer);
+    if (self->eInternalState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -10868,6 +10915,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyRetreat(uint8
 
 // @f4 0x141105160  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT_CombatCoveredPath { char pad00[0x40]; int eInternalState; };   // the members used here
+
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(void* p, void* arg);
@@ -10882,11 +10931,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone(CombatPathT_CombatCoveredPath* self, void* apSaveGameBuffer)
 {
     CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(self + 120, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 64) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(reinterpret_cast<uint8_t*>(self) + 120, apSaveGameBuffer);
+    if (self->eInternalState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -10908,6 +10957,8 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyRetreat_Comba
 
 // @f4 0x141105230  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
+struct CombatPathT_CombatPath { char pad00[0x14]; int eState; };   // the members used here
+
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(void* p, void* arg);
@@ -10922,11 +10973,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone(CombatPathT_CombatPath* self, void* apSaveGameBuffer)
 {
     CombatPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(self + 64, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 20) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(reinterpret_cast<uint8_t*>(self) + 64, apSaveGameBuffer);
+    if (self->eState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -11748,10 +11799,10 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChildSelector_Conditi
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Update {
 void CombatBehaviorCircleDistant_Update(void *adjusted);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Update(void *, void *apThread) {
-  char *bytes = static_cast<char *>(apThread);
-  uint32_t offset = *reinterpret_cast<const uint32_t *>(bytes + 0x120);
-  char *base = static_cast<char *>(*reinterpret_cast<void **>(apThread));
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Update(void *, CombatBehaviorThread* apThread) {
+  CombatBehaviorThread* bytes = apThread;
+  uint32_t offset = bytes->uiStackPosition;
+  char *base = reinterpret_cast<char *>(apThread->Stack.pBuffer);
   CombatBehaviorCircleDistant_Update(base + offset);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Update
@@ -11951,13 +12002,13 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 // @f4 0x141105db0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextCloseMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextCloseMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextCloseMovement(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x141105dc0  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextCloseMovement {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextCloseMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextCloseMovement(void* self, void* apNode) { return *(int *)&((fields::CombatBehaviorTreeNode *)apNode)->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextCloseMovement(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextCloseMovement
 
 // @f4 0x141105dd0  game/ai/combat/CombatBehaviorTreeNode.h:89

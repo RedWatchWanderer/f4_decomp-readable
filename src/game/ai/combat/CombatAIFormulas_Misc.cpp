@@ -14,16 +14,23 @@
 #include "types/CombatState.h"
 #include "types/CombatController.h"
 #include "types/CombatAIFormulas.h"
+#include "types/CombatStyleGeneralData.h"
+#include "types/TESCombatStyle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14123eac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Misc_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Misc_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Misc_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Misc_lambda_3917b636_operator_call
@@ -170,7 +177,7 @@ float CombatAIFormulas_CalcPathRefLocationUpdateTime(void* apActor)
 // @f4 0x14123f0e0  game/ai/combat/CombatAIFormulas_Misc.cpp:216
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatAvoidThreatChanceMin_uValue_str;
 extern float fCombatAvoidThreatChanceMax_uValue_str;
@@ -179,14 +186,14 @@ extern float fCombatAvoidThreatChanceMax_uValue_str;
 // fCombatAvoidThreatChanceMin_uValue_str and fCombatAvoidThreatChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcAvoidThreatChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x44), fCombatAvoidThreatChanceMin_uValue_str, fCombatAvoidThreatChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fAvoidThreatChance, fCombatAvoidThreatChanceMin_uValue_str, fCombatAvoidThreatChanceMax_uValue_str);
 }
 
 
 // @f4 0x14123f110  game/ai/combat/CombatAIFormulas_Misc.cpp:227
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatDodgeChanceMin_uValue_str;
 extern float fCombatDodgeChanceMax_uValue_str;
@@ -195,14 +202,14 @@ extern float fCombatDodgeChanceMax_uValue_str;
 // fCombatDodgeChanceMin_uValue_str and fCombatDodgeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcDodgeChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x48), fCombatDodgeChanceMin_uValue_str, fCombatDodgeChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fDodgeThreatChance, fCombatDodgeChanceMin_uValue_str, fCombatDodgeChanceMax_uValue_str);
 }
 
 
 // @f4 0x14123f140  game/ai/combat/CombatAIFormulas_Misc.cpp:238
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatEvadeChanceMin_uValue_str;
 extern float fCombatEvadeChanceMax_uValue_str;
@@ -211,7 +218,7 @@ extern float fCombatEvadeChanceMax_uValue_str;
 // fCombatEvadeChanceMin_uValue_str and fCombatEvadeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcEvadeChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x4C), fCombatEvadeChanceMin_uValue_str, fCombatEvadeChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fEvadeThreatChance, fCombatEvadeChanceMin_uValue_str, fCombatEvadeChanceMax_uValue_str);
 }
 
 
@@ -243,10 +250,10 @@ float Actor::CombatAIFormulas_CalcSearchStartWaitTime()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -255,10 +262,10 @@ namespace ns_CombatAIFormulas_Misc_lambda_df16fad0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Misc_lambda_df16fad0_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Misc_lambda_df16fad0_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Misc_lambda_df16fad0_operator_call

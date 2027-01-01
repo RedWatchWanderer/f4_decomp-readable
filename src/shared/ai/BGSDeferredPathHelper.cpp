@@ -21,6 +21,8 @@
 #include "NiRefObject.h"
 #include "shared/BSPathingSolution.h"
 #include "enums/BSResource.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14000c490  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -50,16 +52,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **item);
+    bool BGSDeferredPathHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::BGSDeferredPathHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -67,11 +69,13 @@ bool HolderStub::BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **arEn
 
 // @f4 0x14000c4f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies a 32-bit value into the destination and returns the destination.
-uint32_t* BGSDeferredPathHelper_lambda_3917b636_ctor(uint32_t* dest, const uint32_t* _AeNewPriority)
+uint32_t* BGSDeferredPathHelper_lambda_3917b636_ctor(lambda_3917b636* dest, const uint32_t* _AeNewPriority)
 {
-    *dest = *_AeNewPriority;
-    return dest;
+    dest->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<uint32_t*>(dest);
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor
 
@@ -2563,9 +2567,12 @@ void BSPathingRequest_SetOrigin(void* p)
 
 // @f4 0x14000f250  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_NiNode {
-void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t apEntry)
+struct StreamRequest;
+struct Streamer { char pad00[0x88498]; StreamRequest* pTombstone; unsigned int TableActive; };   // the members used here
+
+void* BSResource_Streamer_TableFind_NiNode(const Streamer* table, uint64_t apEntry)
 {
-    uint32_t active = *reinterpret_cast<const uint32_t*>(table + 0x884a0);
+    uint32_t active = table->TableActive;
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x1fff;
     void* preq = 0;
     uint32_t count = 0x2000;
@@ -2577,7 +2584,7 @@ void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t apEntr
         void* entry = reinterpret_cast<void* const*>(table)[index];
         if (entry == 0) {
             active = 0;
-        } else if (entry != *reinterpret_cast<void* const*>(table + 0x88498)) {
+        } else if (entry != table->pTombstone) {
             if (*reinterpret_cast<const uint64_t*>(static_cast<const uint8_t*>(entry) + 0x38) == apEntry) {
                 preq = entry;
                 active = 0;

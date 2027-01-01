@@ -4,6 +4,11 @@
 #include <limits.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "layout/hkEnum_ComponentType.h"
+#include "layout/hkEnum_ComponentUsage.h"
+#include "layout/hkFlags_HintFlags.h"
+#include "layout/hkVertexFormat.h"
+#include "layout/hkVertexFormat_Element.h"
 
 // @f4 0x141ac7990  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:18
 namespace ns_hkVertexFormat_Element_getText {
@@ -11,12 +16,12 @@ uint64_t hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, ui
 
 extern unsigned char lambda_1472f570_operator_call_helper[];
 
-void hkVertexFormat_Element_getText(uint64_t self, uint64_t buf)
+void hkVertexFormat_Element_getText(layout::hkVertexFormat_Element* self, uint64_t buf)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x2);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x3);
+    const uint8_t value1 = self->m_numValues;
+    const uint8_t value2 = self->m_dataType.m_storage;
+    const uint8_t value3 = self->m_usage.m_storage;
+    const uint8_t value4 = self->m_subUsage;
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value3)) * 8) + 0x2e08f60);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 8) + 0x2e08f00);
     hkStringBuf_printf(buf, reinterpret_cast<uintptr_t>("%s(%i) %s(%i)"), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
@@ -94,12 +99,12 @@ bool hkVertexFormat::operator==(const hkVertexFormat& rhs) const
 }   // namespace ns_hkVertexFormat_operator_eq
 
 // @f4 0x141ac7aa0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:110
-extern "C" void hkVertexFormat_set(void* dst, void* src)
+extern "C" void hkVertexFormat_set(layout::hkVertexFormat* dst, layout::hkVertexFormat* src)
 {
-    uint8_t* d = reinterpret_cast<uint8_t*>(dst);
-    uint8_t* s = reinterpret_cast<uint8_t*>(src);
-    *reinterpret_cast<uint32_t*>(d + 0x100) = *reinterpret_cast<uint32_t*>(s + 0x100);
-    int64_t count = *reinterpret_cast<int32_t*>(s + 0x100);
+    layout::hkVertexFormat* d = dst;
+    layout::hkVertexFormat* s = src;
+    d->m_numElements = s->m_numElements;
+    int64_t count = s->m_numElements;
     if (count > 0) {
         uint64_t* dp = reinterpret_cast<uint64_t*>(d);
         uint64_t* sp = reinterpret_cast<uint64_t*>(s);
@@ -290,11 +295,11 @@ struct hkVertexFormat {
     int32_t m_numElements;
 };
 
-extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* element)
+extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, layout::hkVertexFormat_Element* element)
 {
     if (self->m_numElements < 0x20) {
-        uint32_t b = element[3];
-        uint32_t a = element[2];
+        uint32_t b = element->m_subUsage;
+        uint32_t a = element->m_usage.m_storage;
         if (hkVertexFormat_findElementIndex(self, a, b) < 0) {
             int64_t idx = self->m_numElements;
             uint64_t value = *reinterpret_cast<uint64_t*>(element);
@@ -306,14 +311,14 @@ extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* element
 }   // namespace ns_hkVertexFormat_addElement_Element
 
 // @f4 0x141ac7cf0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:239
-extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
+extern "C" int32_t hkVertexFormat_calculateSharingType(layout::hkVertexFormat* self)
 {
-    int32_t count = *reinterpret_cast<int32_t*>(self + 0x100);
+    int32_t count = self->m_numElements;
     int32_t result = 0;
     int32_t flagged = result;
     int64_t remaining = count;
     if (count > 0) {
-        uint8_t* p = self + 4;
+        uint8_t* p = reinterpret_cast<uint8_t*>(&self->m_elements[0].m_flags);
         do {
             if ((*p & 8) != 0) {
                 ++flagged;

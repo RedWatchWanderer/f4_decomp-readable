@@ -8,6 +8,9 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_Text_DocView.h"
 #include "enums/Scaleform_Render_Text_StyledText_NewLinePolicy.h"
+#include "layout/Paragraph_CharacterInfo.h"
+#include "layout/Ptr_TextFormat.h"
+#include "layout/Text_DocView.h"
 
 // @f4 0x1422815d0  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat {
@@ -1716,17 +1719,19 @@ void Scaleform_Render_Text_ParagraphFormatter_dtor(ParagraphFormatter* apArg1)
 
 // @f4 0x142282dc0
 namespace ns_Scaleform_Render_Text_RightToLeftIterator_dtor {
+struct RightToLeftIterator { char pad00[0x30]; layout::Paragraph_CharacterInfo PlaceHolder; };   // the members used here
+
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_RightToLeftIterator_dtor(int64_t self)
+void Scaleform_Render_Text_RightToLeftIterator_dtor(RightToLeftIterator* self)
 {
   int *value1;
-  int64_t value2;
+  layout::Text_TextFormat* value2;
 
-  value2 = *(int64_t *)(self + 0x30);
+  value2 = self->PlaceHolder.pFormat.pObject;
   if (value2 != 0) {
-    value1 = (int *)(value2 + 8);
+    value1 = (int *)(reinterpret_cast<int64_t>(value2) + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
@@ -5954,11 +5959,11 @@ unsigned int Scaleform::Render::Text::DocView::GetLinesCount(void)
 extern void Scaleform_Render_Text_DocView_Format(void);
 extern void Scaleform_Render_Text_DocView_GetMaxHScrollValue(uint64_t);
 
-void Scaleform_Render_Text_DocView_GetMaxHScroll(int64_t self)
+void Scaleform_Render_Text_DocView_GetMaxHScroll(layout::Text_DocView* self)
 {
-  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
+  if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
+    self->RTFlags = self->RTFlags & 0xfc;
   }
   Scaleform_Render_Text_DocView_GetMaxHScrollValue((uint64_t)(self));
   return;
@@ -7575,17 +7580,17 @@ Color HighlightInfo::GetTextColor() const
 // @f4 0x14228a6d0  Scaleform/render/text/Text_DocView.cpp:2743
 extern void Scaleform_Render_Text_DocView_Format(void);
 
-float Scaleform_Render_Text_DocView_GetTextHeight(int64_t self)
+float Scaleform_Render_Text_DocView_GetTextHeight(layout::Text_DocView* self)
 {
   float value1;
 
-  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
+  if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
+    self->RTFlags = self->RTFlags & 0xfc;
   }
   value1 = 0.0;
-  if (*(uint32_t *)(self + 0xc4) != 0) {
-    value1 = (float)*(uint32_t *)(self + 0xc4);
+  if (self->TextHeight != 0) {
+    value1 = (float)self->TextHeight;
   }
   return value1;
 }
@@ -7593,17 +7598,17 @@ float Scaleform_Render_Text_DocView_GetTextHeight(int64_t self)
 // @f4 0x14228a7b0  Scaleform/render/text/Text_DocView.cpp:2731
 extern void Scaleform_Render_Text_DocView_Format(void);
 
-float Scaleform_Render_Text_DocView_GetTextWidth(int64_t self)
+float Scaleform_Render_Text_DocView_GetTextWidth(layout::Text_DocView* self)
 {
   float value1;
 
-  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
+  if ((self->RTFlags & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
+    self->RTFlags = self->RTFlags & 0xfc;
   }
   value1 = 0.0;
-  if (*(uint32_t *)(self + 0xc0) != 0) {
-    value1 = (float)*(uint32_t *)(self + 0xc0);
+  if (self->TextWidth != 0) {
+    value1 = (float)self->TextWidth;
   }
   return value1;
 }
@@ -10774,13 +10779,13 @@ namespace Scaleform
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 
-void Scaleform_Render_Text_DocView_SetAutoSizeX(uint8_t* object)
+void Scaleform_Render_Text_DocView_SetAutoSizeX(layout::Text_DocView* object)
 {
-    uint8_t flags = object[0x148];
+    uint8_t flags = object->Flags;
     if ((flags & 1) == 0)
     {
-        object[0x148] = flags | 1;
-        object[0x14b] |= 2;
+        object->Flags = flags | 1;
+        object->RTFlags |= 2;
     }
 }
 

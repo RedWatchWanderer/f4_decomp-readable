@@ -35,6 +35,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiBoolKey.h"
 #include "types/NiFloatKey.h"
+#include "layout/NiBlendInterpolator.h"
 
 // @f4 0x141c5d0f0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:914
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -1313,20 +1314,20 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterCtlr_GetRTTI
 
 // @f4 0x141c5eb30  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:163
-float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
+float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t ucIndex)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1a);
+    const uint8_t value1 = self->m_ucInterpCount;
     if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x1b);
+        const uint8_t value2 = self->m_ucSingleIdx;
         if (!(static_cast<uint8_t>(ucIndex) != value2)) {
-            const float value3 = *reinterpret_cast<const float*>(self + 0x34);
+            const float value3 = self->m_fSingleTime;
             return value3;
         }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
     const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value2 + 0x18);
     return value3;
 }

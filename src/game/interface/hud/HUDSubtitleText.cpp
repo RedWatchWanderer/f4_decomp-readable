@@ -27,6 +27,9 @@
 #include "types/HUDSubtitleDisplayData.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTOptional_HUDSubtitleDisplayData.h"
 
 // @f4 0x140ad5aa0  game/interface/hud/HUDSubtitleText.cpp:144
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
@@ -107,12 +110,12 @@ int GetDefaultFontSize(Host* arTextField)
 // @f4 0x140ad5be0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDSubtitleText_lambda_163d97e3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDSubtitleText_lambda_163d97e3_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDSubtitleText_lambda_163d97e3_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -121,12 +124,12 @@ bool HUDSubtitleText_lambda_163d97e3_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x140ad5c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDSubtitleText_lambda_d050b252_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDSubtitleText_lambda_d050b252_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDSubtitleText_lambda_d050b252_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1157,13 +1160,13 @@ namespace ns_BSTOptional_HUDSubtitleDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDSubtitleDisplayData_dtor(char* self)
+void BSTOptional_HUDSubtitleDisplayData_dtor(layout::BSTOptional_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_dtor
@@ -1370,16 +1373,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_dtor()
 
 // @f4 0x140ad7160
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent {
+struct BSTEventValueData { layout::BSTOptional_HUDSubtitleDisplayData OptionalValue; };   // the members used here
+
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(char* self)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(BSTEventValueData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->OptionalValue.hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->OptionalValue.hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent
@@ -1960,13 +1965,13 @@ namespace ns_BSTOptional_HUDSubtitleDisplayData_ClearValue {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDSubtitleDisplayData_ClearValue(char* self)
+void BSTOptional_HUDSubtitleDisplayData_ClearValue(layout::BSTOptional_HUDSubtitleDisplayData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_ClearValue

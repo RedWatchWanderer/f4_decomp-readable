@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <float.h>
 #include <stdint.h>
+#include "types/MovementAvoidBoxQuery.h"
 
 // @f4 0x14256bbc0  bspathfinding/MovementAvoidBoxQuery.cpp:25
 void BSPathingLocation_Write(void* object, void* target);
@@ -16,12 +17,12 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the object's common part (BSPathingLocation_Write), then its three floats at +0x30, +0x34 and +0x38 to the stream.
-void MovementAvoidBoxQuery_Write(char* object, BSPathingStreamWrite& arStream)
+void MovementAvoidBoxQuery_Write(MovementAvoidBoxQuery* object, BSPathingStreamWrite& arStream)
 {
     BSPathingLocation_Write(object, &arStream);
-    arStream.DoWrite(*reinterpret_cast<float*>(object + 0x30));
-    arStream.DoWrite(*reinterpret_cast<float*>(object + 0x34));
-    arStream.DoWrite(*reinterpret_cast<float*>(object + 0x38));
+    arStream.DoWrite(object->fRadius);
+    arStream.DoWrite(object->fHeightOffset);
+    arStream.DoWrite(object->fZAngle);
 }
 
 // @f4 0x14256bc10  bspathfinding/MovementAvoidBoxQuery.cpp:36

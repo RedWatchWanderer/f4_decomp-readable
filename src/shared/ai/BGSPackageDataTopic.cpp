@@ -14,6 +14,10 @@
 #include "shared/IBSTCreator.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/BGSPackageDataTopic.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1406b2350  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -40,16 +44,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSPackageDataTopic_lambda_3763db3e_operator_call(void **item);
+    bool BGSPackageDataTopic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSPackageDataTopic_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSPackageDataTopic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -353,16 +357,16 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, void* it
 
 // Visitor that queues each visited item with a fixed flag value.
 struct QueueItemVisitor {
-    bool Visit(void* const* item);
+    bool Visit(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* item);
 
     uint32_t flags; // 00
 };
 
 // src: reasoned name (queues one visited item; returns false so the visit continues)
-bool QueueItemVisitor::Visit(void* const* aHandle)
+bool QueueItemVisitor::Visit(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle)
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->queue, *aHandle, flags);
+    if (aHandle->pEntry)
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->queue, aHandle->pEntry, flags);
     return false;
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_56e1480b_operator_call
@@ -370,12 +374,12 @@ bool QueueItemVisitor::Visit(void* const* aHandle)
 // @f4 0x1406b2840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataTopic_lambda_3697b6e7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageDataTopic_lambda_3697b6e7_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSPackageDataTopic_lambda_3697b6e7_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

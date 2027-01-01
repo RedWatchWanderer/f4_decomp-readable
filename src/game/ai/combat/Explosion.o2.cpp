@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "types/ActorCause.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "layout/BSPointerHandle_Explosion.h"
 
 // @f4 0x140facda0  game/ai/combat/Explosion.cpp:2394
 namespace ns_Explosion_Revert {
@@ -199,9 +200,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const layout::BSPointerHandle_Explosion* value)
 {
-	return array->PushBack(*value);
+	return array->PushBack(value->iBits);
 }
 
 // @f4 0x140fb5900  bscore/BSTArray.inl:584

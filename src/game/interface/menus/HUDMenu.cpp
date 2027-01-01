@@ -66,16 +66,22 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "types/HUDMenu.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/Interface3D_Renderer.h"
 
 // @f4 0x141278360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HUDMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool HUDMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_HUDMenu_lambda_3917b636_operator_call
@@ -654,7 +660,7 @@ extern void HUDMenu_OnHUDMessage_SetMode(HUDMenu* thisPtr, const HUDData& arHUDD
 extern const HUDModeType& HUDMode_QPowerArmor();
 extern ColorUpdateEventSource* BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(void* a1, void* a2);
 extern void BSTEventSource_ColorUpdateEvent_Notify(ColorUpdateEventSource* source, const ColorUpdateEvent& event);
-extern void* Interface3D_Renderer_GetByName(const BSFixedString& name);
+extern layout::Interface3D_Renderer* Interface3D_Renderer_GetByName(const BSFixedString& name);
 
 class HUDMenu {
 public:
@@ -682,9 +688,9 @@ bool HUDMenu::OnHUDMessage(const HUDData& arHUDData)
     }
 
     if (messageType == HUDCRC32_HDT_UPDATE_HUD_OPACITY) {
-        void* renderer = Interface3D_Renderer_GetByName(*(const BSFixedString*)(this + 0x48));
+        layout::Interface3D_Renderer* renderer = Interface3D_Renderer_GetByName(*(const BSFixedString*)(this + 0x48));
         if (renderer)
-            *(float*)((uint8_t*)renderer + 0x48) = fHUDOpacity_uValue_str;
+            renderer->OpacityAlpha = fHUDOpacity_uValue_str;
         return true;
     }
 
@@ -714,16 +720,16 @@ void HUDMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x1412796d0  game/interface/menus/HUDMenu.cpp:1008
 namespace ns_HUDMenu_UpdateHUDOpacity {
-char* Interface3D_Renderer_GetByName(char*);
+layout::Interface3D_Renderer* Interface3D_Renderer_GetByName(char*);
 extern float fHUDOpacity_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDMenu_UpdateHUDOpacity(char* self)
 {
-    char* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
+    layout::Interface3D_Renderer* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
     if (pHUDRenderer != 0) {
         float value2 = fHUDOpacity_uValue_str;
-        *reinterpret_cast<float*>((pHUDRenderer + 0x48)) = value2;
+        pHUDRenderer->OpacityAlpha = value2;
     }
 }
 }   // namespace ns_HUDMenu_UpdateHUDOpacity
@@ -3818,10 +3824,10 @@ EventSource* ExitPowerArmor_QEventSource()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, void** appObject)
+bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -3830,10 +3836,10 @@ namespace ns_HUDMenu_lambda_38394bd2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HUDMenu_lambda_38394bd2_operator_call(unsigned int* apValue, void** aHandle)
+bool HUDMenu_lambda_38394bd2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HUDMenu_lambda_38394bd2_operator_call

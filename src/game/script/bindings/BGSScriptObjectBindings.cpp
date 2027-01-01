@@ -21,16 +21,21 @@
 #include "BSScript_IVirtualMachine.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1413d6600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScriptObjectBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSScriptObjectBindings_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call
@@ -2501,10 +2506,10 @@ namespace ns_BGSScriptObjectBindings_lambda_6d93e951_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScriptObjectBindings_lambda_6d93e951_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSScriptObjectBindings_lambda_6d93e951_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSScriptObjectBindings_lambda_6d93e951_operator_call
@@ -2514,10 +2519,10 @@ namespace ns_BGSScriptObjectBindings_lambda_2ceb816e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSScriptObjectBindings_lambda_2ceb816e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSScriptObjectBindings_lambda_2ceb816e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSScriptObjectBindings_lambda_2ceb816e_operator_call
@@ -4295,13 +4300,15 @@ ObjectLatentNativeFunction2::ObjectLatentNativeFunction2(const char* asName, con
 
 // @f4 0x1413e08c0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:215
 namespace ns_GameScript_AnimCallbackMgr_AnimEvent_ctor_uint {
+struct AnimEvent { unsigned int uiFormID; char pad04[0x4]; BSFixedString sEventName; };   // the members used here
+
 void BSFixedString_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_AnimCallbackMgr_AnimEvent_ctor_uint(char* self, uint32_t auiFormID, void* asEventName)
+AnimEvent* GameScript_AnimCallbackMgr_AnimEvent_ctor_uint(AnimEvent* self, uint32_t auiFormID, void* asEventName)
 {
-    *reinterpret_cast<uint32_t*>(self) = auiFormID;
-    BSFixedString_ctor_2((self + 0x8), asEventName);
+    self->uiFormID = auiFormID;
+    BSFixedString_ctor_2((reinterpret_cast<char*>(&self->sEventName)), asEventName);
     return self;
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_AnimEvent_ctor_uint

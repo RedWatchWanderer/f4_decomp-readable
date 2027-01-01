@@ -718,11 +718,11 @@ inline float AxisSqrDistance(float value, const float& lo, const float& hi)
 }
 
 // src: reasoned name (squared distance from a point to an axis-aligned box)
-float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* arAABB, const float* arPoint)
+float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* arAABB, const NiPoint3* arPoint)
 {
-    float fdistanceSquared = AxisSqrDistance(arPoint[0], arAABB->min[0], arAABB->max[0]);
-    fdistanceSquared += AxisSqrDistance(arPoint[1], arAABB->min[1], arAABB->max[1]);
-    fdistanceSquared += AxisSqrDistance(arPoint[2], arAABB->min[2], arAABB->max[2]);
+    float fdistanceSquared = AxisSqrDistance(arPoint->x, arAABB->min[0], arAABB->max[0]);
+    fdistanceSquared += AxisSqrDistance(arPoint->y, arAABB->min[1], arAABB->max[1]);
+    fdistanceSquared += AxisSqrDistance(arPoint->z, arAABB->min[2], arAABB->max[2]);
     return fdistanceSquared;
 }
 
@@ -10489,26 +10489,28 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<Point> >& arShape1, const 
 
 // @f4 0x14092d020  game/ai/combat/CombatMathUtilities.cpp:1611
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_4 {
+struct SweptShape { char pad00[0x30]; NiPoint3 Translation; };   // the members used here
+
 uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(uint64_t, uint64_t);
 
-uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, uint64_t arSweptShape, uint64_t arDirection)
+uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, SweptShape* arSweptShape, NiPoint3* arDirection)
 {
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arg1, (arSweptShape + 4));
-    const float value2 = *reinterpret_cast<const float*>(arSweptShape + 0x30);
-    const float value3 = *reinterpret_cast<const float*>(arDirection + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(arDirection + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(arSweptShape + 0x34);
-    const float value6 = *reinterpret_cast<const float*>(arSweptShape + 0x38);
-    const float value7 = *reinterpret_cast<const float*>(arDirection);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arg1, (reinterpret_cast<uint64_t>(arSweptShape) + 4));
+    const float value2 = arSweptShape->Translation.x;
+    const float value3 = arDirection->y;
+    const float value4 = arDirection->z;
+    const float value5 = arSweptShape->Translation.y;
+    const float value6 = arSweptShape->Translation.z;
+    const float value7 = arDirection->x;
     if (!((((value3 * value5) + (value2 * value7)) + (value4 * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (value2 + value9);
-    const float value11 = *reinterpret_cast<const float*>(arSweptShape + 0x34);
+    const float value11 = arSweptShape->Translation.y;
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + value11);
-    const float value13 = *reinterpret_cast<const float*>(arSweptShape + 0x38);
+    const float value13 = arSweptShape->Translation.z;
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (value13 + value14);
     return arg1;
@@ -11236,26 +11238,28 @@ namespace CombatMathUtilities
 
 // @f4 0x14092e640  game/ai/combat/CombatMathUtilities.cpp:1611
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_4 {
+struct SweptShape { char pad00[0x90]; NiPoint3 Translation; };   // the members used here
+
 uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(uint64_t, uint64_t);
 
-uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, uint64_t arSweptShape, uint64_t arDirection)
+uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, SweptShape* arSweptShape, NiPoint3* arDirection)
 {
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(arg1, (arSweptShape + 16));
-    const float value2 = *reinterpret_cast<const float*>(arSweptShape + 0x90);
-    const float value3 = *reinterpret_cast<const float*>(arDirection + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(arDirection + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(arSweptShape + 0x94);
-    const float value6 = *reinterpret_cast<const float*>(arSweptShape + 0x98);
-    const float value7 = *reinterpret_cast<const float*>(arDirection);
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(arg1, (reinterpret_cast<uint64_t>(arSweptShape) + 16));
+    const float value2 = arSweptShape->Translation.x;
+    const float value3 = arDirection->y;
+    const float value4 = arDirection->z;
+    const float value5 = arSweptShape->Translation.y;
+    const float value6 = arSweptShape->Translation.z;
+    const float value7 = arDirection->x;
     if (!((((value3 * value5) + (value2 * value7)) + (value4 * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (value2 + value9);
-    const float value11 = *reinterpret_cast<const float*>(arSweptShape + 0x94);
+    const float value11 = arSweptShape->Translation.y;
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + value11);
-    const float value13 = *reinterpret_cast<const float*>(arSweptShape + 0x98);
+    const float value13 = arSweptShape->Translation.z;
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (value13 + value14);
     return arg1;

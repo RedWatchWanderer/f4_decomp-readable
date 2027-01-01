@@ -39,6 +39,8 @@
 #include "enums/BSContainer.h"
 #include "enums/Umbra.h"
 #include "enums/Umbra_OcclusionBuffer_VisibilityTestResult.h"
+#include "layout/BSTScatterTableKernel_NiAVObject_NiAVObject.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x1427acf10  bsshader/visibility/BSPrecomputedVisibility.cpp:2082
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -3226,18 +3228,20 @@ void BSPrecomputedVisibility_BackgroundShadowQuery_dtor(BackgroundShadowQuery* o
 
 // @f4 0x1427b4010  bsshader/visibility/BSPrecomputedVisibility.h:76
 namespace ns_BitBuffer_dtor {
+struct BitBuffer { unsigned int* pBuffer; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void BitBuffer_dtor(void** self)
+extern "C" void BitBuffer_dtor(BitBuffer* self)
 {
-    if (*self != nullptr) {
+    if (self->pBuffer != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, *self, 1);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self->pBuffer, 1);
     }
 }
 }   // namespace ns_BitBuffer_dtor
@@ -3572,6 +3576,8 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_dtor(void*
 
 // @f4 0x1427b48e0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor {
+struct PendingDynamicObjectUpdate { layout::NiPointer_NiAVObject spObj; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3586,13 +3592,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor(PendingDynamicObjectUpdate* self, uint32_t flags) {
+    NiAVObject* ref = self->spObj.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4563,9 +4569,9 @@ void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome
 
 // @f4 0x1427b5780  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(layout::BSTScatterTableKernel_NiAVObject_NiAVObject* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -4576,9 +4582,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(vo
 
 // @f4 0x1427b57a0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(layout::BSTScatterTableKernel_NiAVObject_NiAVObject* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -4591,9 +4597,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility_2(
 // @f4 0x1427b57c0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy(layout::BSTScatterTableKernel_NiAVObject_NiAVObject* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTSetKeyValuePolicy
 

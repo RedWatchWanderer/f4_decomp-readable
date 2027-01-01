@@ -34,6 +34,10 @@
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiFrustumPlanes.h"
 #include "enums/BSVisit.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiAlphaProperty.h"
+#include "layout/NiTFlags_unsigned_short_NiProperty.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -60,16 +64,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool GlobalFunc_lambda_3763db3e_operator_call(void **item);
+    bool GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -3766,10 +3770,10 @@ void BSSystemFile_Read(int32_t* out_val) {
 }
 
 // @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29
-void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool bAlpha)
+void NiAlphaProperty_SetAlphaBlending(layout::NiAlphaProperty* alphaProperty, bool bAlpha)
 {
-    char* property = static_cast<char*>(alphaProperty);
-    uint16_t& flags = *reinterpret_cast<uint16_t*>(property + 0x28);
+    layout::NiAlphaProperty* property = alphaProperty;
+    uint16_t& flags = property->m_uFlags.Flags;
     if (bAlpha)
         flags |= 1;
     else
@@ -3909,10 +3913,10 @@ void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* apData)
 }   // namespace ns_BSShaderProperty_SetEffectShaderData
 
 // @f4 0x1401d1ec0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:40
-uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
+uint32_t NiAlphaProperty_SetSrcBlendMode(layout::NiAlphaProperty* self, uint64_t eSrcBlend)
 {
-    *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) & static_cast<uint16_t>(0xffe1));
-    *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) | (static_cast<uint16_t>(eSrcBlend) + static_cast<uint16_t>(eSrcBlend)));
+    self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xffe1));
+    self->m_uFlags.Flags = (self->m_uFlags.Flags | (static_cast<uint16_t>(eSrcBlend) + static_cast<uint16_t>(eSrcBlend)));
     return 0xffe1;
 }
 

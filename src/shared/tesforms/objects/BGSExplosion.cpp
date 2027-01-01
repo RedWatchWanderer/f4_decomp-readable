@@ -15,6 +15,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/Explosion.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -1261,9 +1262,9 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectT
 }
 
 // @f4 0x1402ee360  game/ai/combat/Explosion.h:366
-bool Explosion_IsFlagSet(const void *object, uint32_t mask) {
-  const char *bytes = static_cast<const char *>(object);
-  return (*reinterpret_cast<const uint32_t *>(bytes + 0x5f8) & mask) != 0;
+bool Explosion_IsFlagSet(const layout::Explosion* object, uint32_t mask) {
+  const layout::Explosion* bytes = object;
+  return (bytes->uiFlags & mask) != 0;
 }
 
 // @f4 0x1429c1620  bsanimation/BSSubGraphDataTypes.h:71

@@ -36,16 +36,21 @@
 #include "TESForm.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1410bf510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorController_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorController_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorController_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorController_lambda_3917b636_operator_call
@@ -1917,9 +1922,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorController_lambda_59d9ef57_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorController_lambda_59d9ef57_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1932,10 +1937,10 @@ bool CombatBehaviorController_lambda_59d9ef57_operator_call(HandleOwner* owner, 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorController_lambda_ae229ba8_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorController_lambda_ae229ba8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -2793,19 +2798,21 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorResource(uint64_t ap
 
 // @f4 0x1410c1dc0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread
@@ -3801,7 +3808,7 @@ void* BSTScatterTableEntry_QKey_CombatBehaviorResource(void* value)
 // @f4 0x1410c2c80  game/ai/combat/CombatBehaviorThread.h:61
 // CombatBehaviorThread_QPreviousNode: qword getter at far offset 0x140.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long CombatBehaviorThread_QPreviousNode(void* self) { return *(long long*)((char*)self + 0x140); }
+long long CombatBehaviorThread_QPreviousNode(CombatBehaviorThread* self) { return reinterpret_cast<long long>(self->pPreviousNode); }
 
 // @f4 0x1410c2c90  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_CombatBehaviorResource {

@@ -23,6 +23,7 @@
 #include "types/MovementPlannerAgent.h"
 #include "IMovementState.h"
 #include "shared/BSPathingStreamRead.h"
+#include "layout/VelocityObstacle_ObstaclePolygon.h"
 
 // @f4 0x14253afe0  bspathfinding/MovementPlannerArbiter.cpp:115
 namespace ns_MovementPlannerArbiter_ctor {
@@ -839,9 +840,9 @@ struct TargetObject
     uint8_t unk00[0x18];
 };
 
-extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* self, void* arStage)
+extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* self, BSFixedString* arStage)
 {
-    if (*(void**)arStage == IMovementPlannerAgent_StageString)
+    if (arStage->pData == IMovementPlannerAgent_StageString)
     {
         if (self != nullptr)
         {
@@ -1601,10 +1602,10 @@ extern "C" BSTSmallArray* BSTSmallArray_VelocitySample_10_ctor(BSTSmallArray* se
 void VelocityObstacle_Polygon_ctor_2(void* object, const void* source);
 
 // Copies the source into the object: the common part with VelocityObstacle_Polygon_ctor_2, then the 32-bit value at +0xA0; returns the object.
-char* VelocityObstacle_ObstaclePolygon_ctor_MovementPlannerArbiter(char* object, const char* source)
+layout::VelocityObstacle_ObstaclePolygon* VelocityObstacle_ObstaclePolygon_ctor_MovementPlannerArbiter(layout::VelocityObstacle_ObstaclePolygon* object, const layout::VelocityObstacle_ObstaclePolygon* source)
 {
     VelocityObstacle_Polygon_ctor_2(object, source);
-    *reinterpret_cast<uint32_t*>(object + 0xA0) = *reinterpret_cast<const uint32_t*>(source + 0xA0);
+    object->eType = source->eType;
     return object;
 }
 

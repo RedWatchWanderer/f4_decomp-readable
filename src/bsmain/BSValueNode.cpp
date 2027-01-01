@@ -17,6 +17,7 @@
 #include "types/BSNiNode.h"
 #include "types/NiUpdateData.h"
 #include "NiAVObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
@@ -797,10 +798,10 @@ namespace ns_BSValueNode_lambda_b90ae9b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** aHandle)
+bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSValueNode_lambda_b90ae9b8_operator_call

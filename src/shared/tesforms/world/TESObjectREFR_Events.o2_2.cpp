@@ -15,6 +15,8 @@
 #include "shared/HandleRefObject.h"
 #include "fields/TESHitEvent.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "layout/NiPointer_TESObjectREFR.h"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor {
@@ -1911,34 +1913,47 @@ LockedLists1404481B0::LockedLists1404481B0() : flag(false)
 }   // namespace ns_BSTEventSource_TESHitEvent_ctor
 
 // @f4 0x140448390  shared/tesforms/world/TESObjectREFR_Events.h:149
+namespace ns_HolotapeChatterEvent_ctor {
+struct HolotapeChatterEvent   // the members used here
+{
+    layout::NiPointer_TESObjectREFR spRef;   // 0x00
+    BSFixedString strChatter;   // 0x08
+    float fNumericData;   // 0x10
+    char pad14[0x4];
+    layout::NiPointer_TESObjectREFR spTapeRef;   // 0x18
+    unsigned int uiTapeBaseID;   // 0x20
+    unsigned short usTapeUniqueID;   // 0x24
+};
+
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
 struct InterlockedWord4At28 {
     uint8_t precedingFields[40];
     volatile long value;
 };
 
-uint64_t HolotapeChatterEvent_ctor(uint64_t self, uint64_t aspRef, uint64_t aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
+HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layout::NiPointer_TESObjectREFR* aspRef, layout::NiPointer_TESObjectREFR* aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(aspRef);
-    *reinterpret_cast<uint64_t*>(self) = value101;
-    const uint64_t value221 = *reinterpret_cast<const uint64_t*>(aspRef);
+    TESObjectREFR* value101 = aspRef->m_pObject;
+    self->spRef.m_pObject = value101;
+    TESObjectREFR* value221 = aspRef->m_pObject;
     if (!(value221 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
     }
-    *reinterpret_cast<uint64_t*>(self) = value221;
-    BSFixedString_ctor_char((self + 8), apChatter);
-    *reinterpret_cast<float*>(self + 0x10) = afNumericData;
-    const uint64_t value601 = *reinterpret_cast<const uint64_t*>(aspTapeRef);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value601;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(aspTapeRef);
+    self->spRef.m_pObject = value221;
+    BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->strChatter)), apChatter);
+    self->fNumericData = afNumericData;
+    TESObjectREFR* value601 = aspTapeRef->m_pObject;
+    self->spTapeRef.m_pObject = value601;
+    TESObjectREFR* value671 = aspTapeRef->m_pObject;
     if (!(value671 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value671)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value671;
-    *reinterpret_cast<uint32_t*>(self + 0x20) = static_cast<uint32_t>(auiTapeBaseID);
-    *reinterpret_cast<uint16_t*>(self + 0x24) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
+    self->spTapeRef.m_pObject = value671;
+    self->uiTapeBaseID = static_cast<uint32_t>(auiTapeBaseID);
+    self->usTapeUniqueID = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
     return self;
 }
+}   // namespace ns_HolotapeChatterEvent_ctor
 
 // @f4 0x1404488b0  shared/tesforms/world/TESObjectREFR_Events.h:585
 void HitData_ctor();

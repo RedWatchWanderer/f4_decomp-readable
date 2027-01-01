@@ -71,6 +71,16 @@
 #include "enums/BSVisit.h"
 #include "TESObjectREFR.h"
 #include "types/BSCullingProcess.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSPortal.h"
+#include "types/WaterShaderData.h"
+#include "layout/BSGeometry.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiProperty.h"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -97,16 +107,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESWater_lambda_3763db3e_operator_call(void **item);
+    bool TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESWater_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -147,13 +157,15 @@ unsigned int* TESWater_lambda_3917b636_ctor(unsigned int* self, const unsigned i
 
 // @f4 0x1407db530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWater_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESWater_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -4128,9 +4140,9 @@ public:
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
 
-uint8_t MovePlane(uint64_t apGeometry, uint64_t arPos)
+uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
 {
-    const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
+    const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (!(pprop == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
         const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
@@ -4313,12 +4325,12 @@ int CompareReflectionFaces(const void* left, const void* right)
 // @f4 0x1407e2dd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWater_lambda_e94a87dc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_e94a87dc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESWater_lambda_e94a87dc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4327,12 +4339,12 @@ bool TESWater_lambda_e94a87dc_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x1407e2e50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWater_lambda_e1e839db_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESWater_lambda_e1e839db_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool TESWater_lambda_e1e839db_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6717,10 +6729,13 @@ uint64_t* Object::BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_G
 
 // @f4 0x1407e5390  gamebryo/corelibs/nimain/nitmapbase.inl:148
 namespace ns_NiTMapBase_GetAt_BSPointerHandle {
+class NiTMapItem;
+struct NiTMapBase { char pad00[0x10]; NiTMapItem** m_ppkHashTable; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-uint8_t NiTMapBase_GetAt_BSPointerHandle(int64_t *self,uint32_t *key,uint64_t *val)
+uint8_t NiTMapBase_GetAt_BSPointerHandle(NiTMapBase* self,layout::BSPointerHandle_Actor* key,uint64_t *val)
 {
   uint64_t *value1;
   uint64_t value2;
@@ -6728,16 +6743,16 @@ uint8_t NiTMapBase_GetAt_BSPointerHandle(int64_t *self,uint32_t *key,uint64_t *v
   uint32_t buffer8 [2];
   uint32_t buffer10 [2];
 
-  buffer8[0] = *key;
-  value3 = ((Callback2R)(*(uint64_t *)(*self + 8)))((uint64_t)(self), (uint64_t)(buffer8));
-  value1 = *(uint64_t **)(self[2] + (value3 & 0xffffffff) * 8);
+  buffer8[0] = key->iBits;
+  value3 = ((Callback2R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 8)))((uint64_t)(self), (uint64_t)(buffer8));
+  value1 = *(uint64_t **)(reinterpret_cast<int64_t>(self->m_ppkHashTable) + (value3 & 0xffffffff) * 8);
   while( true ) {
     if (value1 == (uint64_t *)0x0) {
       return (uint8_t)(value3 & 0xffffffffffffff00);
     }
     buffer8[0] = *(uint32_t *)(value1 + 1);
-    buffer10[0] = *key;
-    value3 = ((Callback3R)(*(uint64_t *)(*self + 0x10)))((uint64_t)(self), (uint64_t)(buffer10), (uint64_t)(buffer8));
+    buffer10[0] = key->iBits;
+    value3 = ((Callback3R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 0x10)))((uint64_t)(self), (uint64_t)(buffer10), (uint64_t)(buffer8));
     if ((char)value3 != '\0') break;
     value1 = (uint64_t *)*value1;
   }
@@ -6772,10 +6787,10 @@ struct FreeNodeList {
     TreeNode** buckets;
 };
 
-void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** pos, uint32_t* outKey, void** val)
+void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** pos, layout::BSPointerHandle_Actor* outKey, void** val)
 {
     TreeNode* node = *pos;
-    *outKey = node->key;
+    outKey->iBits = node->key;
     *val = node->value;
 
     TreeNode* next = node->next;
@@ -7105,10 +7120,10 @@ void* BSPortal::QMultiBoundRoomLeft() { return m_value; }
 }   // namespace ns_BSPortal_QMultiBoundRoomLeft
 
 // @f4 0x1407e58c0  bsmain/BSPortal.h:131
-uintptr_t BSPortal_QMultiBoundRoomRight(const void* record)
+BSMultiBoundRoom* BSPortal_QMultiBoundRoomRight(const BSPortal* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+    const BSPortal* data = record;
+    return data->pMultiBoundRoom[1];
 }
 
 // @f4 0x1407e58d0  shared/tesforms/world/TESWaterForm.h:242
@@ -7706,10 +7721,10 @@ float TESWaterForm::TESWaterForm_QUnderwaterFogDistFar()
 }   // namespace ns_TESWaterForm_QUnderwaterFogDistFar
 
 // @f4 0x1407e59a0  shared/tesforms/world/TESWaterForm.h:213
-float TESWaterForm_QUnderwaterFogDistNear(const void* record)
+float TESWaterForm_QUnderwaterFogDistNear(const TESWaterForm* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0xdc);
+    const TESWaterForm* data = record;
+    return data->Data.UnderwaterFogDistNear;
 }
 
 // @f4 0x1407e59b0  bsmain/BSPortalGraph.h:123

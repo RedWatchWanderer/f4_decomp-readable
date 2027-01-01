@@ -39,16 +39,22 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction.h"
 
 // @f4 0x140f1c550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool RefrInteraction_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_3917b636_operator_call
@@ -1959,10 +1965,10 @@ namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, void** aHandle)
+bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call
@@ -1972,10 +1978,10 @@ namespace ns_RefrInteraction_lambda_4384c8c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, void** aHandle)
+bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RefrInteraction_lambda_4384c8c1_operator_call
@@ -2423,18 +2429,18 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry*
 namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0xd8);
+    const layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* base = table;
+    layout::BSTScatterTableEntry_INTERACT_METHOD* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -2442,7 +2448,7 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

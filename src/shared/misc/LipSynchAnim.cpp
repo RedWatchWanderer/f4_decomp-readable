@@ -31,6 +31,7 @@
 #include "types/LipSynchAnim.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x1401d5180  shared/misc/LipSynchAnim.cpp:294
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -212,9 +213,9 @@ bool LipSynchAnim::LipSynchAnim_SaveToFile_char(const char* apFilename, uint32_t
 }   // namespace ns_LipSynchAnim_SaveToFile_char
 
 // @f4 0x1401d5b80  shared/misc/LipSynchAnim.cpp:1580
-bool LipSynchAnim_IsOldVersion(const void* self)
+bool LipSynchAnim_IsOldVersion(const LipSynchAnim* self)
 {
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x2c) != 0x334d4f54u;
+    return self->uiVersionNumber != 0x334d4f54u;
 }
 
 // @f4 0x1401d6480  shared/misc/LipSynchAnim.cpp:1170
@@ -2345,11 +2346,13 @@ void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim_2(void* ap
 
 // @f4 0x1401d8d40  shared/misc/LipSynchAnim.cpp:374
 namespace ns_LipSynchAnimDB_NameContext_ctor {
+struct NameContext { char pad00[0x108]; const char* pName; };   // the members used here
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* LipSynchAnimDB_NameContext_ctor(char* apThis, const char* apNameText)
+void* LipSynchAnimDB_NameContext_ctor(NameContext* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
+	apThis->pName = reinterpret_cast<const char*>(BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\"));
 	return apThis;
 }
 }   // namespace ns_LipSynchAnimDB_NameContext_ctor
@@ -2970,7 +2973,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, uint32_t* arSleeper)
+void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, BSSafeSleep* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -2985,10 +2988,10 @@ void BSResource_REntryCache_AcquireReadCtrl_LipSynchAnim(volatile long* lock, ui
         }
         if (prev < 0)
         {
-            uint32_t n = *arSleeper;
+            uint32_t n = arSleeper->uiCounter;
             if (n < 10000)
             {
-                *arSleeper = n + 1;
+                arSleeper->uiCounter = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }

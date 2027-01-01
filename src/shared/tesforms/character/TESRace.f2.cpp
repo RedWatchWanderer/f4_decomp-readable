@@ -4,13 +4,16 @@
 #include <stdint.h>
 #include <string.h>
 #include "types/TESRace.h"
+#include "types/BGSBodyPart.h"
+#include "types/PART_DATA.h"
+#include "types/RACE_DATA.h"
 
 // @f4 0x140603bd0  shared/tesforms/character/TESRace.cpp:3286
-float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
+float TESRace_GetOnCrippleGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
-    const float fret = *reinterpret_cast<const float*>(self + 0x220);
+    const float fret = self->Data.fOnCrippleGenericDebrisScale;
     if (!(apBodyPart == 0)) {
-        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0xc8);
+        const float fbodyDataRet = apBodyPart->Data.fOnCrippleGenericDebrisScale;
         if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return fbodyDataRet;
         } else {
@@ -22,11 +25,11 @@ float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 }
 
 // @f4 0x140603cf0  shared/tesforms/character/TESRace.cpp:3391
-float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
+float TESRace_GetDismemberGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
-    const float fret = *reinterpret_cast<const float*>(self + 0x240);
+    const float fret = self->Data.fDismemberGenericDebrisScale;
     if (!(apBodyPart == 0)) {
-        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0xb0);
+        const float fbodyDataRet = apBodyPart->Data.fDismemberGenericDebrisScale;
         if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return fbodyDataRet;
         } else {
@@ -38,11 +41,11 @@ float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 }
 
 // @f4 0x140603e10  shared/tesforms/character/TESRace.cpp:3493
-float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
+float TESRace_GetExplosionGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
-    const float fret = *reinterpret_cast<const float*>(self + 0x260);
+    const float fret = self->Data.fExplosionGenericDebrisScale;
     if (!(apBodyPart == 0)) {
-        const float fbodyDataRet = *reinterpret_cast<const float*>(apBodyPart + 0x98);
+        const float fbodyDataRet = apBodyPart->Data.fExplosionGenericDebrisScale;
         if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
             return fbodyDataRet;
         } else {

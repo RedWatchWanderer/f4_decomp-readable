@@ -174,6 +174,9 @@ void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
 
 // @f4 0x142718340  bsscript/BSScriptArray.cpp:138
 namespace ns_BSScript_Array_SaveArray {
+struct BSTArray_Variable { void* pBuffer; char pad08[0x8]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct Array { char pad00[0x18]; BSTArray_Variable ElementsA; };   // the members used here
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -181,7 +184,7 @@ unsigned char BSScript_Variable_WriteVariable(__int64, __int64, __int64);
 void BSScript_ICachedErrorMessage_ctor(__int64);
 void BSScript_ICachedErrorMessage_dtor(__int64);
 
-int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadInterface, __int64 aVM)
+int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInterface, __int64 aVM)
 {
     struct Locals {
         int first;
@@ -203,9 +206,9 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadIn
     bretVal = 1;
     uicurElement.first = value3;
     again:
-    if (value3 < (unsigned int)*(int*)(obj + 0x28)) {
+    if (value3 < (unsigned int)obj->ElementsA.iSize) {
         if (bretVal != 0) {
-            if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + *(__int64*)(obj + 0x18), arStorage, aSaveLoadInterface) != 0) {
+            if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
                 bretVal = 1;
                 goto done;
             }
@@ -214,7 +217,7 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 arStorage, __int64 aSaveLoadIn
         third2 = (__int64)&uicurElement.third;
         bretVal = 0;
         uicurElement.sixth = aSaveLoadInterface;
-        uicurElement.seventh = obj;
+        uicurElement.seventh = reinterpret_cast<__int64>(obj);
         uicurElement.eighth = value4;
         BSScript_ICachedErrorMessage_ctor(third2);
         sixth2 = (__int64)&uicurElement.sixth;

@@ -7,6 +7,7 @@
 #include <atomic>
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "layout/hkStringPtr.h"
 
 // @f4 0x14175b850  Havok/common/base/container/string/hkStringBuf.cpp:38
 namespace ns_hkStringBuf_ctor_char {
@@ -53,12 +54,12 @@ struct hkStringBuf {
 
 void hkStringBuf_operator_assign_char(hkStringBuf* self, uint64_t flags);
 
-hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, uint64_t* s)
+hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, layout::hkStringPtr* s)
 {
     self->m_string_m_data = self + 1;
     self->m_string_m_size = 0;
     self->m_string_m_capacityAndFlags = 0x80000080;
-    uint64_t flags = *s & 0xfffffffffffffffe;
+    uint64_t flags = reinterpret_cast<uint64_t>(s->m_stringAndFlag) & 0xfffffffffffffffe;
     hkStringBuf_operator_assign_char(self, flags);
     return self;
 }

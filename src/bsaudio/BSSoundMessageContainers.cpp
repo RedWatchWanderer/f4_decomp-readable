@@ -175,15 +175,20 @@ void RenderCommandList::PushBack(RenderCommand* apMsg)
 }
 
 // @f4 0x141aee690  bsaudio/BSSoundMessageContainers.cpp:118
+namespace ns_ExchangeQwordPairsAt0And8With0And8 {
+class BSSoundMessage;
+struct SoundMessageList { BSSoundMessage* pHead; BSSoundMessage* pTail; };   // the members used here
+
 // src: REASONED exchanges the two corresponding fields in each record.
-void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* apSwapList) {
-    const uint64_t pnewHead = apSwapList[0];
-    const uint64_t pnewTail = apSwapList[1];
-    apSwapList[0] = first[0];
-    apSwapList[1] = first[1];
-    first[0] = pnewHead;
-    first[1] = pnewTail;
+void ExchangeQwordPairsAt0And8With0And8(SoundMessageList* first, SoundMessageList* apSwapList) {
+    const uint64_t pnewHead = reinterpret_cast<uint64_t>(apSwapList->pHead);
+    const uint64_t pnewTail = reinterpret_cast<uint64_t>(apSwapList->pTail);
+    apSwapList->pHead = first->pHead;
+    apSwapList->pTail = first->pTail;
+    first->pHead = reinterpret_cast<BSSoundMessage*>(pnewHead);
+    first->pTail = reinterpret_cast<BSSoundMessage*>(pnewTail);
 }
+}   // namespace ns_ExchangeQwordPairsAt0And8With0And8
 
 // @f4 0x141aee7c0  bsaudio/BSSoundMessageContainers.cpp:151
 void SoundMessageStack_Clear();

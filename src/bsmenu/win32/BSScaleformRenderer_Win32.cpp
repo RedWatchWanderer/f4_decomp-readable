@@ -16,6 +16,8 @@
 #include "types/ID3D11View.h"
 #include "types/SFRendererInitializedEvent.h"
 #include "enums/Scaleform_Render_ImageFormat.h"
+#include "layout/Ptr_Palette.h"
+#include "layout/Render_ImageData.h"
 
 // @f4 0x14204d5b0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:60
 namespace ns_BSScaleformRenderer_dtor {
@@ -1284,10 +1286,10 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_ImageData_dtor(uint64_t self)
+uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
 {
     const uint64_t callResult1 = Scaleform_Render_ImageData_freePlanes();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    layout::Render_Palette* value2 = self->pPalette.pObject;
     if (value2 == 0) {
         return callResult1;
     }
@@ -1296,7 +1298,7 @@ uint64_t Scaleform_Render_ImageData_dtor(uint64_t self)
         return callResult1;
     }
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(value2);
+    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 

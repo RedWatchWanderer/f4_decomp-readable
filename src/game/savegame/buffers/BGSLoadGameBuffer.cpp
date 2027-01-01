@@ -7,6 +7,8 @@
 #include "NiPoint3A.h"
 #include "shared/NiQuaternion.h"
 #include "types/ScrapHeap.h"
+#include "layout/BGSLoadGameBuffer.h"
+#include "layout/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d069a0  game/savegame/buffers/BGSLoadGameBuffer.cpp:21
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -51,11 +53,11 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
 extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
 extern "C" void BGSLoadGameBuffer_Load_uint(void* self, void* dst, uint32_t size);
 
-extern "C" void BGSLoadGameBuffer_Load(void* self, void* apFile)
+extern "C" void BGSLoadGameBuffer_Load(layout::BGSLoadGameBuffer* self, void* apFile)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    LoadGameDataFromFileFunction(apFile, p + 0x20, 4);
-    uint32_t size = *reinterpret_cast<uint32_t*>(p + 0x20);
+    layout::BGSLoadGameBuffer* p = self;
+    LoadGameDataFromFileFunction(apFile, reinterpret_cast<uint8_t*>(p) + 0x20, 4);
+    uint32_t size = p->iBufferSize;
     BGSLoadGameBuffer_Load_uint(self, apFile, size);
 }
 
@@ -96,16 +98,16 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 
 // @f4 0x140d06af0  game/savegame/buffers/BGSLoadGameBuffer.cpp:62
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, uint32_t aiPosition)
+void BGSLoadGameBuffer_SetBuffer(layout::BGSLoadGameBuffer* self, layout::BGSSaveLoadScrapBuffer* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
-    char* value1 = *reinterpret_cast<char**>(arBuffer);
-    *reinterpret_cast<char**>((self + 0x8)) = value1;
-    char* value2 = *reinterpret_cast<char**>((arBuffer + 0x8));
-    *reinterpret_cast<char**>((self + 0x10)) = value2;
-    char* value3 = *reinterpret_cast<char**>((arBuffer + 0x10));
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = aiSize;
-    *reinterpret_cast<char**>((self + 0x18)) = value3;
-    *reinterpret_cast<uint32_t*>((self + 0x24)) = aiPosition;
+    char* value1 = arBuffer->pBuffer;
+    self->Buffer.pBuffer = reinterpret_cast<char*>(value1);
+    ScrapHeap* value2 = arBuffer->pScrapHeap;
+    self->Buffer.pScrapHeap = value2;
+    char* value3 = *reinterpret_cast<char**>((reinterpret_cast<char*>(arBuffer) + 0x10));
+    self->iBufferSize = aiSize;
+    *reinterpret_cast<char**>((reinterpret_cast<char*>(self) + 0x18)) = value3;
+    self->iBufferPosition = aiPosition;
 }
 
 // @f4 0x140d06b20  game/savegame/buffers/BGSLoadGameBuffer.cpp:73

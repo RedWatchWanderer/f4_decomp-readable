@@ -9,6 +9,7 @@
 #include "shared/CombatObjectBase.h"
 #include "types/CombatController.h"
 #include "types/CombatBlackboard.h"
+#include "layout/BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData.h"
 
 // @f4 0x141083500  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
@@ -100,9 +101,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster
 
@@ -115,17 +116,17 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2
 
 // @f4 0x1410835d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1410835e0  bscore/BSTScatterTable.h:701

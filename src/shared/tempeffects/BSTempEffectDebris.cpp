@@ -14,16 +14,21 @@
 #include "NiAVObject.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 #include "types/NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14072f150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectDebris_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSTempEffectDebris_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -537,12 +542,12 @@ unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const 
 // @f4 0x14072fbf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -551,12 +556,12 @@ bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, uint64_t* a
 // @f4 0x14072fc70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectDebris_lambda_e6675e91_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSTempEffectDebris_lambda_e6675e91_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -850,32 +855,43 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSTempEffectDebris_scalar_deleting_dtor
 
 // @f4 0x1407301a0  bscore/bslist.inl:438
+namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead {
+struct BSListItem_BSTempEffectDebris { char pad00[0x8]; BSListItem_BSTempEffectDebris* m_pkPrev; };   // the members used here
+struct BSPointerListBase_BSTempEffectDebris   // the members used here
+{
+    char pad00[0x8];
+    BSListItem_BSTempEffectDebris* m_pkHead;   // 0x08
+    BSListItem_BSTempEffectDebris* m_pkTail;   // 0x10
+    unsigned int m_uiCount;   // 0x18
+};
+
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t NewItem() = 0;
 };
 
-uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t element)
+uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris* self, uint64_t element)
 {
     const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->NewItem();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
     *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value3;
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(pkNode) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BSListItem_BSTempEffectDebris* value6 = self->m_pkHead;
+    *reinterpret_cast<uint64_t*>(pkNode) = reinterpret_cast<uint64_t>(value6);
+    BSListItem_BSTempEffectDebris* value8 = self->m_pkHead;
     if (!(value8 == 0)) {
-        *reinterpret_cast<uint64_t*>(value8 + 0x8) = pkNode;
-        *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = pkNode;
+        value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
+        self->m_uiCount = (self->m_uiCount + 1);
+        self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
         return pkNode;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = pkNode;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = pkNode;
+    self->m_uiCount = (self->m_uiCount + 1);
+    self->m_pkTail = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
+    self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
     return pkNode;
 }
+}   // namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead
 
 // @f4 0x140730240  bscore/bslist.inl:283
 namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem {

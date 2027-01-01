@@ -45,6 +45,12 @@
 #include "shared/NiColorA.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/NiCollisionObject.h"
+#include "layout/BSFlattenedBoneRef.h"
+#include "layout/NiNode.h"
+#include "layout/NiPointer_BSSubIndexTriShape.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/NiPointer_NiCollisionObject.h"
 
 // @f4 0x1402991b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -1986,7 +1992,7 @@ int Lambda::BSDismemberUtils_lambda_58e31d7c_operator_call(uint32_t value)
 
 // @f4 0x14029db30  shared/tempeffects/BSDismemberUtils.cpp:1217
 namespace ns_BSDismemberUtils_lambda_df3f751e_operator_call {
-extern "C" void* BSFlattenedBoneTree_GetBoneNode_int(void* self, uint32_t id);
+extern "C" layout::NiNode* BSFlattenedBoneTree_GetBoneNode_int(void* self, uint32_t id);
 extern "C" void BSDismemberUtils_lambda_2a0e6c0b_operator_call(void* a, void* b, uint32_t c);
 extern "C" void BSFlattenedBoneTree_ForEachChild(void* self, uint32_t id, void* arg);
 
@@ -1998,8 +2004,8 @@ struct Cls {
 
 extern "C" void BSDismemberUtils_lambda_df3f751e_operator_call(Cls* self, void* arTree, uint32_t aBone)
 {
-    void* p = BSFlattenedBoneTree_GetBoneNode_int(arTree, aBone);
-    if (p != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x100) != nullptr) {
+    layout::NiNode* p = BSFlattenedBoneTree_GetBoneNode_int(arTree, aBone);
+    if (p != nullptr && p->m_spCollisionObject.m_pObject != nullptr) {
         BSDismemberUtils_lambda_2a0e6c0b_operator_call(self->unk00, p, *self->unk08);
     }
     BSFlattenedBoneTree_ForEachChild(arTree, aBone, self->unk10);
@@ -2008,18 +2014,21 @@ extern "C" void BSDismemberUtils_lambda_df3f751e_operator_call(Cls* self, void* 
 
 // @f4 0x14029dbc0  shared/tempeffects/BSDismemberUtils.cpp:1238
 namespace ns_BSDismemberUtils_lambda_b23c6cc7_operator_call {
-uint64_t BSDismemberUtils_lambda_2a0e6c0b_operator_call(uint64_t, uint64_t, uint32_t);
+class lambda_2a0e6c0b;
+struct lambda_b23c6cc7 { lambda_2a0e6c0b* processBone; unsigned int* segmentid; };   // the members used here
 
-uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(uint64_t self, uint64_t apNode)
+uint64_t BSDismemberUtils_lambda_2a0e6c0b_operator_call(lambda_2a0e6c0b*, uint64_t, uint32_t);
+
+uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(lambda_b23c6cc7* self, layout::NiNode* apNode)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apNode + 0x100);
+    NiCollisionObject* value1 = apNode->m_spCollisionObject.m_pObject;
     if (value1 == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->segmentid);
+    lambda_2a0e6c0b* value3 = self->processBone;
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2);
-    BSDismemberUtils_lambda_2a0e6c0b_operator_call(value3, apNode, value4);
+    BSDismemberUtils_lambda_2a0e6c0b_operator_call(value3, reinterpret_cast<uint64_t>(apNode), value4);
     return BSVisit::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_b23c6cc7_operator_call
@@ -2073,6 +2082,8 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dc80  shared/tempeffects/BSDismemberUtils.cpp:1282
 namespace ns_BSDismemberUtils_lambda_c15769e4_operator_call {
+struct lambda_c15769e4 { bool* abRecalculate; Actor** apActor; };   // the members used here
+
 uint64_t BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(uint64_t);
 uint64_t BSDismember_CalculateValidDismembermentLocations_BSGeometry(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_1e)(uint64_t);
@@ -2080,38 +2091,38 @@ typedef uint64_t (*MemberCallback_2f)(uint64_t);
 typedef uint64_t (*MemberCallback_49)(uint64_t);
 uint64_t BSGeometrySegmentSharedData_ClearValidCutOffsets(uint64_t);
 
-uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(uint64_t self, uint64_t arShape)
+uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, layout::NiPointer_BSSubIndexTriShape* arShape)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value101 = reinterpret_cast<uint64_t>(self->abRecalculate);
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value101);
     if (!(value191 == 0)) {
-        const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arShape);
+        BSSubIndexTriShape* value241 = arShape->m_pObject;
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
-        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(value241);
+        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
         if (!(callResult301 == 0)) {
-            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arShape);
+            BSSubIndexTriShape* value411 = arShape->m_pObject;
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
-            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(value411);
+            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult471 + 0x10);
             if (!(value531 == 0)) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
-            const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arShape);
+            BSSubIndexTriShape* value671 = arShape->m_pObject;
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
-            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(value671);
+            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
             const uint64_t value791 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x10);
             if (!(value791 == 0)) {
                 *reinterpret_cast<uint8_t*>(value791 + 0x60) = 0;
             }
         }
     }
-    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value921 = reinterpret_cast<uint64_t>(self->apActor);
     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value921);
     BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(value961);
-    const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(arShape);
+    const uint64_t value1041 = reinterpret_cast<uint64_t>(self->apActor);
+    BSSubIndexTriShape* value1081 = arShape->m_pObject;
     const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(value1041);
-    BSDismember_CalculateValidDismembermentLocations_BSGeometry(value1111, value1081);
+    BSDismember_CalculateValidDismembermentLocations_BSGeometry(value1111, reinterpret_cast<uint64_t>(value1081));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSDismemberUtils_lambda_c15769e4_operator_call
@@ -2158,14 +2169,16 @@ uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dd80  shared/tempeffects/BSDismemberUtils.cpp:1316
 namespace ns_BSDismemberUtils_lambda_97616fed_operator_call {
+struct lambda_97616fed { Actor** apActor; };   // the members used here
+
 extern "C" {
     void BSDismember_CalculateValidDismembermentLocations_BSGeometry(void* param_rcx, void* param_rdx);
 }
 
-int32_t BSDismemberUtils_lambda_97616fed_operator_call(void* self, void* arShape)
+int32_t BSDismemberUtils_lambda_97616fed_operator_call(lambda_97616fed* self, layout::NiPointer_BSSubIndexTriShape* arShape)
 {
-    void* param_rcx_deref_1 = *(void**)self;
-    void* param_rdx_deref = *(void**)arShape;
+    void* param_rcx_deref_1 = self->apActor;
+    void* param_rdx_deref = arShape->m_pObject;
     void* param_rcx_deref_2 = *(void**)param_rcx_deref_1;
 
     BSDismember_CalculateValidDismembermentLocations_BSGeometry(param_rcx_deref_2, param_rdx_deref);
@@ -4362,18 +4375,21 @@ void BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor(LocalS* self)
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor
 
 // @f4 0x14029ff90  bscore/BSTArray.inl:155
+namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor {
+struct BSTArray_ConnectedTRI { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(int64_t self)
+void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_ConnectedTRI* self)
 {
   uint32_t *value1;
   uint64_t value2;
 
-  if (*(int64_t *)(self + 8) != 0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      value1 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x20);
+      value2 = (uint64_t)self->iSize;
       do {
         if (*(int64_t *)(value1 + -4) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
@@ -4385,11 +4401,12 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(int64_t self)
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x18));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
   return;
 }
+}   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor
 
 // @f4 0x1402a0010  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor {
@@ -4795,9 +4812,9 @@ uint64_t BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData(Owner* p) { 
 
 // @f4 0x1402a0590  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_BSSubIndexTriShape_operator_arrow {
-uint64_t NiPointer_BSSubIndexTriShape_operator_arrow(const unsigned char* object)
+BSSubIndexTriShape* NiPointer_BSSubIndexTriShape_operator_arrow(const layout::NiPointer_BSSubIndexTriShape* object)
 {
-    return *reinterpret_cast<const uint64_t*>(object);
+    return object->m_pObject;
 }
 }   // namespace ns_NiPointer_BSSubIndexTriShape_operator_arrow
 
@@ -6361,9 +6378,9 @@ void* BSStringT_char_4096_FixedLengthMemoryManagementPol_QString(LocalS* self)
 // @f4 0x1402a1a30  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:76
 namespace ns_BSFlattenedBoneRef_QValid {
 // src: reasoned - true when the pointer the argument points at is not null.
-bool BSFlattenedBoneRef_QValid(void* const* block)
+bool BSFlattenedBoneRef_QValid(const layout::BSFlattenedBoneRef* block)
 {
-    return block[0] != NULL;
+    return block->spBaseObj.m_pObject != NULL;
 }
 }   // namespace ns_BSFlattenedBoneRef_QValid
 

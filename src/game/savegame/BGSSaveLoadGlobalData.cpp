@@ -33,16 +33,22 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/BSContainer.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "types/ScrapHeap.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGlobalData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadGlobalData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call
@@ -1720,10 +1726,10 @@ namespace ns_BGSSaveLoadGlobalData_lambda_0c791da3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGlobalData_lambda_0c791da3_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadGlobalData_lambda_0c791da3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGlobalData_lambda_0c791da3_operator_call
@@ -1733,10 +1739,10 @@ namespace ns_BGSSaveLoadGlobalData_lambda_44d266a9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGlobalData_lambda_44d266a9_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadGlobalData_lambda_44d266a9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGlobalData_lambda_44d266a9_operator_call
@@ -1755,14 +1761,14 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* handles, void* object, uin
 struct LocalVisitor {
     uint32_t id;
 
-    bool BGSSaveLoadGlobalData_lambda_a500873d_operator_call(void* const* object);
+    bool BGSSaveLoadGlobalData_lambda_a500873d_operator_call(const layout::BSResource_RHandleType_Entry_NiNode* object);
 };
 
-bool LocalVisitor::BGSSaveLoadGlobalData_lambda_a500873d_operator_call(void* const* aHandle)
+bool LocalVisitor::BGSSaveLoadGlobalData_lambda_a500873d_operator_call(const layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -2457,19 +2463,21 @@ Entry* BSTScatterTableBase_ctor_TESGlobal(Entry* entry)
 
 // @f4 0x140ce78c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_TESGlobal(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_TESGlobal(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal

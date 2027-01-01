@@ -11,6 +11,7 @@
 #include "shared/Member38_Object.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSPathingLOSMap.h"
 
 // @f4 0x14251f740  bspathfinding/BSPathingLOSMap.cpp:37
 namespace ns_BSPathingLOSMap_ctor {
@@ -627,11 +628,11 @@ bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned aNavMeshID, unsigned& aRetOff
 
 // @f4 0x14251ff00  bspathfinding/BSPathingLOSMap.cpp:237
 // Raises every non-positive entry of the signed byte table at +0x30 (count at +0x50) to 127.
-void BSPathingLOSMap_ClearUnseenTriangles(char* object)
+void BSPathingLOSMap_ClearUnseenTriangles(BSPathingLOSMap* object)
 {
-    for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(object + 0x50); ++i) {
-        if ((*reinterpret_cast<signed char**>(object + 0x30))[i] <= 0) {
-            (*reinterpret_cast<signed char**>(object + 0x30))[i] = 127;
+    for (uint32_t i = 0; i < object->iTotalTriangleCount; ++i) {
+        if (reinterpret_cast<signed char*>(object->pTriangleScores)[i] <= 0) {
+            reinterpret_cast<signed char*>(object->pTriangleScores)[i] = 127;
         }
     }
 }

@@ -26,6 +26,7 @@
 #include "types/WorldCameraMode.h"
 #include "enums/BSContainer.h"
 #include "types/Sky.h"
+#include "types/BSPortalGraphEntry.h"
 
 // @f4 0x140840b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -78,7 +79,7 @@ bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** aHandl
 namespace ns_WorldCameraMode_ReturnAllToNormal {
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
-extern "C" void* Main_GetCameraPortalGraphEntry(void* self);
+extern "C" BSPortalGraphEntry* Main_GetCameraPortalGraphEntry(void* self);
 extern "C" void* appMain;
 extern "C" uint8_t WorldCameraMode_bSwitchLODImmediately;
 extern "C" uint8_t WorldCameraMode_bUndidCameraMoveTransition;
@@ -96,8 +97,8 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
             WorldCameraMode_UndoCameraMoveTransition();
         }
         BGSTerrainManager_bLockedUpdates = 0;
-        void* obj = Main_GetCameraPortalGraphEntry(appMain);
-        *(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
+        BSPortalGraphEntry* obj = Main_GetCameraPortalGraphEntry(appMain);
+        obj->bEnableAccumulation = true;
         WorldCameraMode_bInMapMode = 0;
     }
 }
@@ -239,7 +240,7 @@ void WorldCameraMode::DoImmediateTransition()
 namespace ns_WorldCameraMode_UndoImmediateTransition {
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
-extern "C" void* Main_GetCameraPortalGraphEntry(void* self);
+extern "C" BSPortalGraphEntry* Main_GetCameraPortalGraphEntry(void* self);
 extern "C" char WorldCameraMode_bInMapMode;
 extern "C" char WorldCameraMode_bSwitchLODImmediately;
 extern "C" char WorldCameraMode_bUndidCameraMoveTransition;
@@ -259,8 +260,8 @@ extern "C" void WorldCameraMode_UndoImmediateTransition()
     }
     void* self = appMain;
     BGSTerrainManager_bLockedUpdates = 0;
-    void* obj = Main_GetCameraPortalGraphEntry(self);
-    *(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
+    BSPortalGraphEntry* obj = Main_GetCameraPortalGraphEntry(self);
+    obj->bEnableAccumulation = true;
     WorldCameraMode_bInMapMode = 0;
 }
 }   // namespace ns_WorldCameraMode_UndoImmediateTransition
@@ -1402,6 +1403,8 @@ void* BSTimer_ctor(BSTimer* apArg1)
 
 // @f4 0x140841d80  game/ai/camera/WorldCameraMode.cpp:109
 namespace ns_CullCellNodeFunctor_operator_call {
+struct CullCellNodeFunctor { bool bCull; };   // the members used here
+
 extern "C" void* TESObjectCELL_Get3D(void* handle);
 extern "C" uint32_t WorldCameraMode_CulledCellNodes;
 
@@ -1412,7 +1415,7 @@ struct Cls_ctx {
     uint16_t unk132;
 };
 
-extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* arCell)
+extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void* arCell)
 {
     uint32_t* table = &WorldCameraMode_CulledCellNodes;
     uint64_t count = 6;
@@ -1423,7 +1426,7 @@ extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* arCell)
             void* pcellNode = ctx->unk128[idx];
             if (pcellNode != nullptr) {
                 void** vtbl = *static_cast<void***>(pcellNode);
-                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(pcellNode, *self);
+                reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x2d])(pcellNode, static_cast<uint8_t>(self->bCull));
             }
         }
         ++table;

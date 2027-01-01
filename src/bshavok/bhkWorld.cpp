@@ -67,6 +67,11 @@
 #include "types/hkMemorySystem.h"
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hknpWorld.h"
+#include "NiPoint3.h"
+#include "types/hknpBSWorld.h"
+#include "layout/BSAutoLock_BSReadWriteLock.h"
+#include "layout/bhkWorld.h"
+#include "layout/hkRefPtr_hknpBSWorld.h"
 
 // @f4 0x141d6c650  bshavok/bhkWorld.cpp:3419
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -163,16 +168,16 @@ class hclBSWorld;
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, void** arReadLock)
+extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, layout::BSAutoLock_BSReadWriteLock* arReadLock)
 {
     void* p = reinterpret_cast<uint8_t*>(self) + 0xA0;
-    if (p != *arReadLock) {
+    if (p != arReadLock->pLock) {
         BSReadWriteLock_LockForRead(p);
-        void* old = *arReadLock;
+        void* old = arReadLock->pLock;
         if (old != nullptr) {
             BSReadWriteLock_UnlockRead(old);
         }
-        *arReadLock = p;
+        arReadLock->pLock = reinterpret_cast<BSReadWriteLock*>(p);
     }
 }
 }   // namespace ns_hclBSWorld_GetReadLock
@@ -1608,7 +1613,7 @@ extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_16_bhkWorld[];
 extern unsigned char fHk2BSScaleSC_bhkWorld[];
 
-void bhkWorld_GetOrigin(__int64 self, __int64 arOrigin)
+void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
 {
     __m128 v1001;
     float v1002;
@@ -1652,7 +1657,7 @@ void bhkWorld_GetOrigin(__int64 self, __int64 arOrigin)
     v1009 = _mm_or_ps(v1008, v1006);
     t5001 = _mm_set_ss(v1002);
     v1010 = _mm_mul_ss(v1009, t5001);
-    _mm_store_ss((float*)((__int64)&*(float*)((char*)((__int64)(arOrigin)))), v1010);
+    _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
     v1012 = _mm_and_ps(v1011, *(__m128*)((char*)((__int64)(self)) + 80));
     v1013 = (__m128)(v1012);
@@ -1663,7 +1668,7 @@ void bhkWorld_GetOrigin(__int64 self, __int64 arOrigin)
     v1018 = _mm_or_ps(v1017, v1015);
     t5002 = _mm_set_ss(v1002);
     v1019 = _mm_mul_ss(v1018, t5002);
-    _mm_store_ss((float*)((__int64)&*(float*)((char*)((__int64)(arOrigin)) + 4)), v1019);
+    _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
     std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)((__int64)(self)) + 80));
     v1022 = (__m128)(v1021);
@@ -1674,13 +1679,15 @@ void bhkWorld_GetOrigin(__int64 self, __int64 arOrigin)
     v1027 = _mm_or_ps(v1026, v1024);
     t5003 = _mm_set_ss(v1002);
     v1028 = _mm_mul_ss(v1027, t5003);
-    _mm_store_ss((float*)((__int64)&*(float*)((char*)((__int64)(arOrigin)) + 8)), v1028);
+    _mm_store_ss((float*)((__int64)&arOrigin->z), v1028);
     return;
 }
 }   // namespace ns_bhkWorld_GetOrigin
 
 // @f4 0x141d6e780  bshavok/bhkWorld.cpp:1652
 namespace ns_bhkWorld_SethkOrigin {
+struct hkVector4f { char pad00[0x10]; };   // the members used here
+
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpWorld_shiftBroadPhase(__int64, __int64, __int64, int);
 void BSReadWriteLock_LockForWrite(__int64);
@@ -1692,45 +1699,45 @@ __declspec(align(16)) struct Frame
     __int64 q[2];
 };
 
-float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
+float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
 {
     Frame effectiveOrigin;
-    __int64 v1007;
+    layout::bhkWorld* v1007;
     unsigned int v1009;
     __int64 v1010;
     unsigned int v1011;
-    __int64 v1012;
+    hknpBSWorld* v1012;
     __int64 v1013;
-    __int64 v1027;
+    hknpBSWorld* v1027;
     __int64 v1028;
     unsigned int v1029;
     __int64 v1030;
     __int64 v1044;
     __m128 v1071;
     float t5001;
-    v1007 = (__int64)((__int64)(self));
+    v1007 = self;
     v1009 = (unsigned int)((int)5433);
     v1010 = (__int64)((__int64)(arOrigin));
     v1011 = (unsigned int)((int)1);
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (v1007 == (__int64)0) goto LocalL;
-        v1012 = (__int64)(*(__int64*)((char*)(v1007) + 96));
+        v1012 = v1007->spWorldNP.m_pntr;
         if (v1012 == (__int64)0) goto LCopy;
-        v1013 = (__int64)(v1012 + (__int64)1752);
+        v1013 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
         BSReadWriteLock_LockForWrite((__int64)(v1013));
         goto LCopy;
     }
     v1011 = (unsigned int)((int)2);
     LocalL:;
-    v1012 = (unsigned int)((unsigned int)0);
+    v1012 = nullptr;
     LCopy:;
-    v1027 = (__int64)(*(__int64*)((char*)(v1007) + 96));
+    v1027 = v1007->spWorldNP.m_pntr;
     v1028 = (__int64)((__int64)&effectiveOrigin);
     v1029 = (unsigned int)((unsigned int)0);
     v1030 = (__int64)(v1010);
     hknpWorld_shiftBroadPhase((__int64)(v1027), (__int64)(v1030), (__int64)(v1028), (int)((int)(v1029)));
     if (v1012 != (__int64)0) {
-        v1044 = (__int64)(v1012 + (__int64)1752);
+        v1044 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
         if (v1011 == (unsigned int)0) {
             BSReadWriteLock_UnlockRead((__int64)(v1044));
             goto LType;
@@ -1739,7 +1746,7 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
     }
     LType:;
     v1071 = (__m128)(*(__m128*)((char*)((__int64)&effectiveOrigin)));
-    *(__m128*)((char*)(v1007) + 80) = (__m128)(v1071);
+    *(__m128*)(&v1007->Origin) = (__m128)(v1071);
     t5001 = _mm_cvtss_f32(v1071);
     return (float)(t5001);
 }
@@ -7251,12 +7258,12 @@ namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld {
 extern void BSReadWriteLock_LockForRead(void* object);
 
 // src: reasoned name; initializes a retained pointer and acquires its non-null object.
-void** InitializeRetainedObjectPointer(void** destination, void* apLock)
+void** InitializeRetainedObjectPointer(layout::BSAutoLock_BSReadWriteLock* destination, void* apLock)
 {
-    *destination = apLock;
+    destination->pLock = reinterpret_cast<BSReadWriteLock*>(apLock);
     if (apLock)
         BSReadWriteLock_LockForRead(apLock);
-    return destination;
+    return reinterpret_cast<void**>(destination);
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld
 
@@ -8659,14 +8666,16 @@ void BSTArray_dtor_hknpBSScaleConvexShapeCommand(void* apArg1)
 
 // @f4 0x141d779f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyMassCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_hknpSetBodyMassCommand(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_hknpSetBodyMassCommand(BSTArray* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8693,14 +8702,16 @@ void BSTArray_dtor_hknpSetBodyPositionCommand(void* array) {
 
 // @f4 0x141d77a70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyTransformCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_hknpSetBodyTransformCommand(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_hknpSetBodyTransformCommand(BSTArray* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8711,14 +8722,16 @@ void BSTArray_dtor_hknpSetBodyTransformCommand(void* array) {
 
 // @f4 0x141d77ab0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyVelocityCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_hknpSetBodyVelocityCommand(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_hknpSetBodyVelocityCommand(BSTArray* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8729,14 +8742,16 @@ void BSTArray_dtor_hknpSetBodyVelocityCommand(void* array) {
 
 // @f4 0x141d77af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AddConstraintImmediateCmd {
+struct BSTArray_AddConstraintImmediateCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_AddConstraintImmediateCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_AddConstraintImmediateCmd(BSTArray_AddConstraintImmediateCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8747,14 +8762,16 @@ void BSTArray_dtor_AddConstraintImmediateCmd(void* array) {
 
 // @f4 0x141d77b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AddDynamicBodyContactCmd {
+struct BSTArray_AddDynamicBodyContactCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_AddDynamicBodyContactCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_AddDynamicBodyContactCmd(BSTArray_AddDynamicBodyContactCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8779,14 +8796,16 @@ void BSTArray_dtor_DeferredHkObjectInteractionsCmd(void* apArg1)
 
 // @f4 0x141d77ba0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd {
+struct BSTArray_HandleBumpedCharacterCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd(BSTArray_HandleBumpedCharacterCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8797,14 +8816,16 @@ void BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array) {
 
 // @f4 0x141d77be0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
+struct BSTArray_HandleBumpedCharacterCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(BSTArray_HandleBumpedCharacterCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8815,14 +8836,16 @@ void BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array)
 
 // @f4 0x141d77c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_SetCharRBLinVelCmd {
+struct BSTArray_SetCharRBLinVelCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_SetCharRBLinVelCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_SetCharRBLinVelCmd(BSTArray_SetCharRBLinVelCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -8857,21 +8880,23 @@ void BSTArray_dtor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(ArrayHeader
 
 // @f4 0x141d77cd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds {
+struct BSTArray_ThreadLocalCharRBDeferredCmds { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(uint64_t);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTAlignedHeapArrayAllocatorBase_dtor(uint64_t);
 
-void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(int64_t *self)
+void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(BSTArray_ThreadLocalCharRBDeferredCmds* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor((uint64_t)(value1));
         value1 = value1 + 0x48;
@@ -8879,9 +8904,9 @@ void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(int64_t
       } while (value2 != 0);
     }
     BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self));
   return;
 }
@@ -8916,14 +8941,16 @@ void BSTArray_dtor_ThreadLocalCommands(BSTArrayHeapAllocator* self)
 
 // @f4 0x141d77db0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_TriggerVolumeEventCmd {
+struct BSTArray_TriggerVolumeEventCmd { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_TriggerVolumeEventCmd(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_dtor_TriggerVolumeEventCmd(BSTArray_TriggerVolumeEventCmd* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -10784,6 +10811,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController(Owned
 
 // @f4 0x141d79870
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld {
+struct BSTScatterTableEntry_hknpBSWorld { char pad00[0x8]; BSTScatterTableEntry_hknpBSWorld* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10798,10 +10827,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld(BSTScatterTableEntry_hknpBSWorld* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -12154,6 +12183,8 @@ void BhkIWorldStepListenerPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x141d7aa00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 typedef uint64_t code_t(...);
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(uint64_t);
@@ -12177,17 +12208,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void BSTArray_Clear_hknpBSScaleConvexShapeCommand(int64_t *self,char abFreeMemory)
+void BSTArray_Clear_hknpBSScaleConvexShapeCommand(BSTArray* self,char abFreeMemory)
 {
 
   int64_t *pl2;
   int64_t *pl3;
   uint64_t u4;
 
-  if (*self != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      pl3 = (int64_t *)(*self + 0x20);
-      u4 = (uint64_t)*(uint32_t *)(self + 2);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      pl3 = (int64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x20);
+      u4 = (uint64_t)self->iSize;
       do {
         pl2 = (int64_t *)*pl3;
         if ((pl2 != (int64_t *)0x0)) {
@@ -12201,7 +12232,7 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(int64_t *self,char abFreeMemor
     if (abFreeMemory != '\0') {
       BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -12209,15 +12240,17 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(int64_t *self,char abFreeMemor
 
 // @f4 0x141d7aab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyMassCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyMassCommand(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_hknpSetBodyMassCommand(BSTArray* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12225,15 +12258,17 @@ void BSTArray_Clear_hknpSetBodyMassCommand(void* array, bool abFreeMemory) {
 
 // @f4 0x141d7aae0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyPositionCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyPositionCommand(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_hknpSetBodyPositionCommand(BSTArray* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12241,15 +12276,17 @@ void BSTArray_Clear_hknpSetBodyPositionCommand(void* array, bool abFreeMemory) {
 
 // @f4 0x141d7ab10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyTransformCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyTransformCommand(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_hknpSetBodyTransformCommand(BSTArray* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12257,15 +12294,17 @@ void BSTArray_Clear_hknpSetBodyTransformCommand(void* array, bool abFreeMemory) 
 
 // @f4 0x141d7ab40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyVelocityCommand {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_hknpSetBodyVelocityCommand(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_hknpSetBodyVelocityCommand(BSTArray* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12273,15 +12312,17 @@ void BSTArray_Clear_hknpSetBodyVelocityCommand(void* array, bool abFreeMemory) {
 
 // @f4 0x141d7ab70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AddConstraintImmediateCmd {
+struct BSTArray_AddConstraintImmediateCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_AddConstraintImmediateCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_AddConstraintImmediateCmd(BSTArray_AddConstraintImmediateCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12289,15 +12330,17 @@ void BSTArray_Clear_AddConstraintImmediateCmd(void* array, bool abFreeMemory) {
 
 // @f4 0x141d7aba0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AddDynamicBodyContactCmd {
+struct BSTArray_AddDynamicBodyContactCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_AddDynamicBodyContactCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_AddDynamicBodyContactCmd(BSTArray_AddDynamicBodyContactCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12381,15 +12424,17 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned cha
 
 // @f4 0x141d7ac80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd {
+struct BSTArray_HandleBumpedCharacterCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(BSTArray_HandleBumpedCharacterCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12397,15 +12442,17 @@ void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array, bo
 
 // @f4 0x141d7acb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
+struct BSTArray_HandleBumpedCharacterCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(BSTArray_HandleBumpedCharacterCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12413,15 +12460,17 @@ void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array
 
 // @f4 0x141d7ace0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SetCharRBLinVelCmd {
+struct BSTArray_SetCharRBLinVelCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_SetCharRBLinVelCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_SetCharRBLinVelCmd(BSTArray_SetCharRBLinVelCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -12546,15 +12595,17 @@ void DeferredPhysicsWorld_ThreadLocalCommandsArray::Clear(bool abFreeMemory)
 
 // @f4 0x141d7ae60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TriggerVolumeEventCmd {
+struct BSTArray_TriggerVolumeEventCmd { void* pBuffer; };   // the members used here
+
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_TriggerVolumeEventCmd(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_Clear_TriggerVolumeEventCmd(BSTArray_TriggerVolumeEventCmd* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }

@@ -22,6 +22,7 @@
 #include "types/BSDFLightShader.h"
 #include "enums/BSGraphics.h"
 #include "types/BSLight.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428c0130  bsshader/shaders/BSDFLightShader.cpp:71
 namespace ns_BSDFLightShader_ctor {
@@ -1166,9 +1167,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSDFLightShader_lambda_c9393e93_operator_call(HandleOwner* owner, void** aHandle)
+bool BSDFLightShader_lambda_c9393e93_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

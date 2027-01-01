@@ -6,16 +6,17 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x142562510  bspathfinding/MovementActorAvoidanceParameters.cpp:27
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
 // Sets the first field to 0x80000000, constructs the array at +0x10 and sets the 32-bit value at +0x18 to 12.
-char* MovementActorAvoidanceParameters_ctor(char* object)
+MovementActorAvoidanceParameters* MovementActorAvoidanceParameters_ctor(MovementActorAvoidanceParameters* object)
 {
     *reinterpret_cast<uint32_t*>(object) = 0x80000000;
-    BSTArrayBase_ctor(object + 0x10);
-    *reinterpret_cast<uint32_t*>(object + 0x18) = 0xC;
+    BSTArrayBase_ctor(reinterpret_cast<char*>(object) + 0x10);
+    object->uiFlags = 0xC;
     return object;
 }
 
@@ -402,10 +403,10 @@ struct BSPathingStreamWrite {
 void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4, then its 32-bit value at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite& arStream)
+void MovementActorAvoidanceParameters_Write(MovementActorAvoidanceParameters* object, BSPathingStreamWrite& arStream)
 {
     BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
-    arStream.DoWrite(*reinterpret_cast<uint32_t*>(object + 0x18));
+    arStream.DoWrite(object->uiFlags);
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Write
 

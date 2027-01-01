@@ -17,6 +17,10 @@
 #include "NiAVObject.h"
 #include "shared/NiRefObj.h"
 #include "types/TESObjectCELL.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiNode.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -43,16 +47,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DebrisRenderer_lambda_3763db3e_operator_call(void **item);
+    bool DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::DebrisRenderer_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1096,16 +1100,16 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisNode(void*, void* apBlock)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode
 
 // @f4 0x140267610  shared/tesforms/world/TESObjectCELL.h:1288
-uint64_t TESObjectCELL_Get3D();
+layout::NiNode* TESObjectCELL_Get3D();
 
 uint64_t TESObjectCELL_DynamicNode()
 {
-    const uint64_t callResult1 = TESObjectCELL_Get3D();
+    layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (!(callResult1 == 0)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x132);
+        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
         if (!(static_cast<uint16_t>(4) >= value2)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x20);
+            layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x20);
             return value4;
         }
         return static_cast<uint64_t>(0);

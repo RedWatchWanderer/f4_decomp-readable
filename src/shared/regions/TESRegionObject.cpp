@@ -12,6 +12,8 @@
 #include "types/TESRegionObjectBase.h"
 #include "types/TESRegionObjectList.h"
 #include "enums/REGION_OBJECT_ID.h"
+#include "layout/TESRegionObject.h"
+#include "layout/TESRegionObject_REGION_OBJECT_DATA.h"
 
 // @f4 0x1402945a0  shared/regions/TESRegionObject.cpp:203
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -223,12 +225,12 @@ extern "C" void TESRegionObject_dtor(TESRegionObject* self)
 namespace ns_TESRegionObject_SetCluster {
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetCluster(uint64_t self, uint64_t acCluster)
+uint8_t TESRegionObject_SetCluster(layout::TESRegionObject* self, uint64_t acCluster)
 {
     if (!(static_cast<uint8_t>(acCluster) > 0x64)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x14);
+        const uint8_t value1 = self->Data.cCluster;
         if (!(static_cast<uint8_t>(acCluster) == value1)) {
-            *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(acCluster);
+            self->Data.cCluster = static_cast<uint8_t>(acCluster);
             TESRegionObject_ConstrainData();
             return 1;
         }
@@ -395,13 +397,13 @@ bool TESRegionObject::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 // @f4 0x140294eb0  shared/regions/TESRegionObject.cpp:333
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
+uint8_t TESRegionObject_SetParentRadius(layout::TESRegionObject* self, uint64_t asParentRadius)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1a);
+    const uint16_t value1 = self->Data.sGenerateNearRadius;
     if (!(static_cast<uint16_t>(asParentRadius) < value1)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x18);
+        const uint16_t value2 = self->Data.sParentRadius;
         if (!(static_cast<uint16_t>(asParentRadius) == value2)) {
-            *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(asParentRadius);
+            self->Data.sParentRadius = static_cast<uint16_t>(asParentRadius);
             TESRegionObject_ConstrainData();
             return 1;
         }
@@ -414,11 +416,11 @@ uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
 namespace ns_TESRegionObject_SetGenerateNearRadius {
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetGenerateNearRadius(uint64_t self, uint64_t asGenerateNearRadius)
+uint8_t TESRegionObject_SetGenerateNearRadius(layout::TESRegionObject* self, uint64_t asGenerateNearRadius)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1a);
+    const uint16_t value1 = self->Data.sGenerateNearRadius;
     if (!(static_cast<uint16_t>(asGenerateNearRadius) == value1)) {
-        *reinterpret_cast<uint16_t*>(self + 0x1a) = static_cast<uint16_t>(asGenerateNearRadius);
+        self->Data.sGenerateNearRadius = static_cast<uint16_t>(asGenerateNearRadius);
         TESRegionObject_ConstrainData();
         return 1;
     }
@@ -850,8 +852,8 @@ float TESRegionObject::GetSizeVariance()
 
 // @f4 0x140295a00  shared/regions/TESRegionObject.h:244
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt38ByFFFFFF(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[14]) & 0xffffff;
+uint32_t MaskDwordAt38ByFFFFFF(const layout::TESRegionObject* fields) {
+    return static_cast<uint32_t>(fields->Data.dVertexColor) & 0xffffff;
 }
 
 // @f4 0x140295a10  shared/regions/TESRegionObject.h:239

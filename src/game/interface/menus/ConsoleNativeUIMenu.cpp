@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "types/UIMessage.h"
 #include "enums/UI_MESSAGE_RESULTS.h"
+#include "types/ConsoleNativeUIMenu.h"
 
 // @f4 0x141263320  game/interface/menus/ConsoleNativeUIMenu.cpp:22
 namespace ns_ConsoleNativeUIMenu_ctor {
@@ -35,11 +36,11 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis)
 
 // @f4 0x141263360  game/interface/menus/ConsoleNativeUIMenu.cpp:31
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
+uint32_t ConsoleNativeUIMenu_ProcessMessage(ConsoleNativeUIMenu* self, UIMessage* arMessage)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arMessage + 0x10));
+    uint32_t value1 = arMessage->eType;
     if (value1 == 5) {
-        uint8_t value2 = *((self + 0xE0));
+        uint8_t value2 = self->bShiftKeyUpDetected;
         if (value2 == 0) {
             char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
             char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
@@ -47,7 +48,7 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
             if (value6 == 6) {
                 uint32_t value7 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
                 if (value7 == 0x10) {
-                    *((self + 0xE0)) = 1;
+                    self->bShiftKeyUpDetected = true;
                     return UIMR_PASS_ON;
                 }
                 return UIMR_HANDLED;

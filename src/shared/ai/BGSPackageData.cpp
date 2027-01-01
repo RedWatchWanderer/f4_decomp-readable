@@ -42,16 +42,22 @@
 #include "types/PackageLocation.h"
 #include "enums/BSContainer.h"
 #include "shared/IAIWorldLocation.h"
+#include "TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1406a93d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSPackageData_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -413,6 +419,8 @@ int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* arBuf)
 
 // @f4 0x1406a97e0  shared/ai/BGSPackageData.cpp:597
 namespace ns_BGSPackageDataFloat_SaveGame {
+class BGSPackageDataFloat { public: char pad00[0x10]; float Data; };   // the members used here
+
 class BGSPackageDataFloat;
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -423,10 +431,10 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void BGSPackageDataFloat_SaveGame(void* src, BGSSaveFormBuffer* apSaveGameBuffer)
+extern "C" void BGSPackageDataFloat_SaveGame(BGSPackageDataFloat* src, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
-    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(src) + 0x10);
+    float value = src->Data;
     if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
@@ -560,9 +568,9 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
     void* obj = TESForm_GetFormByNumericID(self->field10);
     if (obj != nullptr) {
-        void* pref = reinterpret_cast<TESForm*>(obj)->IsReference();
+        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<TESForm*>(obj)->IsReference());
         if (pref != nullptr) {
-            if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pref) + 0x28) & 0x3FF) != 0) {
+            if ((pref->m_uiRefCount & 0x3FF) != 0) {
                 uint32_t out;
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out, pref);
                 self->field10 = out;
@@ -1785,12 +1793,12 @@ void UnitTestBGSPackageDataFactory() {
 // @f4 0x1406aa600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_ab0418bf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1799,12 +1807,12 @@ bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* aHand
 // @f4 0x1406aa680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_7d4d007a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSPackageData_lambda_7d4d007a_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSPackageData_lambda_7d4d007a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2722,22 +2730,24 @@ extern "C" void* BGSPackageDataBool_ctor(BGSPackageDataBool* self)
 
 // @f4 0x1406ab490
 namespace ns_BGSPackageDataFloat_ctor {
+struct BGSPackageDataFloat { char pad00[0x8]; unsigned __int64 NameAndFlags; float Data; };   // the members used here
+
 uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataFloat_vftable[];
 
-uint64_t BGSPackageDataFloat_ctor(uint64_t self)
+BGSPackageDataFloat* BGSPackageDataFloat_ctor(BGSPackageDataFloat* self)
 {
-    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
-    if ((self + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(self) + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    self->NameAndFlags = 1;
+    if ((reinterpret_cast<uint64_t>(self) + 8) == 0) {
+        self->Data = 0.0f;
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
         return self;
     }
-    BSFixedString_ctor((self + 8));
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    BSFixedString_ctor((reinterpret_cast<uint64_t>(self) + 8));
+    self->Data = 0.0f;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
     return self;
 }
@@ -2745,22 +2755,24 @@ uint64_t BGSPackageDataFloat_ctor(uint64_t self)
 
 // @f4 0x1406ab4d0
 namespace ns_BGSPackageDataInt_ctor {
+struct BGSPackageDataInt { char pad00[0x8]; unsigned __int64 NameAndFlags; int Data; };   // the members used here
+
 uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataInt_vftable[];
 
-uint64_t BGSPackageDataInt_ctor(uint64_t self)
+BGSPackageDataInt* BGSPackageDataInt_ctor(BGSPackageDataInt* self)
 {
-    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
-    if ((self + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(self) + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    self->NameAndFlags = 1;
+    if ((reinterpret_cast<uint64_t>(self) + 8) == 0) {
+        self->Data = 0;
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
         return self;
     }
-    BSFixedString_ctor((self + 8));
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    BSFixedString_ctor((reinterpret_cast<uint64_t>(self) + 8));
+    self->Data = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
     return self;
 }
@@ -5162,19 +5174,21 @@ void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource
 
 // @f4 0x1406ad300  shared/ai/BGSNamedPackageData.h:345
 namespace ns_BGSPackageDataBasicTemplate_Copy_int {
+struct BGSPackageDataBasicTemplate_IPackageData { char pad00[0x10]; int Data; };   // the members used here
+
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char BGSPackageDataBasicTemplate_int[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_int(uint64_t self, uint64_t apSource)
+void BGSPackageDataBasicTemplate_Copy_int(BGSPackageDataBasicTemplate_IPackageData* self, uint64_t apSource)
 {
     const uint64_t pvalidSource = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
     if (pvalidSource == 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
+    self->Data = value2;
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int

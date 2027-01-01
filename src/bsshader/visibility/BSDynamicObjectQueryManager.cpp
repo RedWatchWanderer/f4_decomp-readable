@@ -148,14 +148,16 @@ void BSDynamicObjectQueryManager::KillSDM()
 
 // @f4 0x14286e8c0  bsshader/visibility/BSDynamicObjectQueryManager.cpp:546
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer {
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+struct BSTSet_NiAVObject { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(BSTSet_NiAVObject*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraOcclusionBuffer;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(uint64_t aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObject* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0xc);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0x10);
+    const uint32_t value1 = aDynamicObjectsA->uiSize;
+    const uint32_t value2 = aDynamicObjectsA->uiFree;
     if (value1 == value2) {
         return static_cast<uint64_t>(value1);
     }
@@ -168,14 +170,16 @@ uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(uint64_t aDyna
 
 // @f4 0x14286e910  bsshader/visibility/BSDynamicObjectQueryManager.cpp:566
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt {
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+struct BSTSet_NiAVObject { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(BSTSet_NiAVObject*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(uint64_t aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(BSTSet_NiAVObject* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0xc);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0x10);
+    const uint32_t value1 = aDynamicObjectsA->uiSize;
+    const uint32_t value2 = aDynamicObjectsA->uiFree;
     if (value1 == value2) {
         return static_cast<uint64_t>(value1);
     }

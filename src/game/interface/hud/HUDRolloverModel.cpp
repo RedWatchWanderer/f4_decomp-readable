@@ -41,16 +41,27 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UserEvents.h"
 #include "types/MultiActivateManager.h"
+#include "types/BSFixedStringCS.h"
+#include "layout/AutoLoadDoorRolloverData.h"
+#include "layout/BGSLocalizedString.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x140ab6060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDRolloverModel_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -570,12 +581,15 @@ CopiedValue* HUDRolloverModel_lambda_6888dd3e_operator_call(const ValueSourceHol
 
 // @f4 0x140ab88b0  game/interface/hud/HUDRolloverModel.cpp:205
 namespace ns_HUDRolloverModel_lambda_e9b5912b_operator_call {
+class BSTCachedCalculation;
+struct lambda_e9b5912b { BSTCachedCalculation* copyrolloverSuppressed; };   // the members used here
+
 void* __fastcall BSTCachedCalculation_lambda_6888dd3e_operator_call(void* a1);
 
-bool __fastcall HUDRolloverModel_lambda_e9b5912b_operator_call(void** self) {
-    void* pResult = BSTCachedCalculation_lambda_6888dd3e_operator_call(*self);
+bool __fastcall HUDRolloverModel_lambda_e9b5912b_operator_call(lambda_e9b5912b* self) {
+    void* pResult = BSTCachedCalculation_lambda_6888dd3e_operator_call(self->copyrolloverSuppressed);
     if (*(uint8_t*)((uint8_t*)pResult + 1) != 0) {
-        void* pResult2 = BSTCachedCalculation_lambda_6888dd3e_operator_call(*self);
+        void* pResult2 = BSTCachedCalculation_lambda_6888dd3e_operator_call(self->copyrolloverSuppressed);
         if (*(uint8_t*)pResult2 != 0) {
             return true;
         }
@@ -5047,13 +5061,16 @@ CopiedValue* HUDRolloverModel_lambda_28436c97_operator_call(const ValueSourceHol
 
 // @f4 0x140abb980  game/interface/hud/HUDRolloverModel.cpp:432
 namespace ns_HUDRolloverModel_lambda_5a817c84_operator_call {
+class BSTCachedCalculation;
+struct lambda_5a817c84 { BSTCachedCalculation* companionMenuEvent; };   // the members used here
+
 extern "C" uint8_t* BSTCachedCalculation_lambda_28436c97_operator_call(void* self);
 
-extern "C" bool HUDRolloverModel_lambda_5a817c84_operator_call(void** self)
+extern "C" bool HUDRolloverModel_lambda_5a817c84_operator_call(lambda_5a817c84* self)
 {
-    uint8_t* p = BSTCachedCalculation_lambda_28436c97_operator_call(*self);
+    uint8_t* p = BSTCachedCalculation_lambda_28436c97_operator_call(self->companionMenuEvent);
     if (p[1] != 0) {
-        uint8_t* q = BSTCachedCalculation_lambda_28436c97_operator_call(*self);
+        uint8_t* q = BSTCachedCalculation_lambda_28436c97_operator_call(self->companionMenuEvent);
         if (q[0] != 0) {
             return true;
         }
@@ -6850,12 +6867,12 @@ CrosshairMode lambda_8022aa1ecef21b90f81b2e7ef14cf80a::operator()() const
 
 // @f4 0x140abd110  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -6863,12 +6880,12 @@ bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, uint64_t* val
 // @f4 0x140abd190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_92b90809_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6877,12 +6894,12 @@ bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* aHa
 // @f4 0x140abd210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_c4c4193c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6891,12 +6908,12 @@ bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* aHa
 // @f4 0x140abd290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_06bcbbef_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6904,12 +6921,12 @@ bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* aHa
 
 // @f4 0x140abd310  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
+bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -13161,10 +13178,10 @@ OptionalString* BSTOptional_BGSLocalizedString_operator_assign(OptionalString* s
 namespace ns_AutoLoadDoorRolloverData_operator_assign {
 void BSFixedStringCS_operator_assign(void* apThis, void* apOther);
 
-char* AutoLoadDoorRolloverData_operator_assign(char* apThis, char* apOther)
+layout::AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_operator_assign(layout::AutoLoadDoorRolloverData* apThis, layout::AutoLoadDoorRolloverData* apOther)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(apOther);
-	BSFixedStringCS_operator_assign(apThis + 8, apOther + 8);
+	apThis->hAutoLoadDoor.iBits = apOther->hAutoLoadDoor.iBits;
+	BSFixedStringCS_operator_assign(&apThis->DoorRolloverText.StringData, &apOther->DoorRolloverText.StringData);
 	return apThis;
 }
 }   // namespace ns_AutoLoadDoorRolloverData_operator_assign

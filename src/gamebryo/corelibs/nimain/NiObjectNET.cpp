@@ -20,6 +20,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiTimeController.h"
 #include "NiExtraData.h"
+#include "layout/NiPointer_NiTimeController.h"
 
 // @f4 0x141b974b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:347
 namespace ns_NiObjectNET_LoadBinary {
@@ -762,26 +763,30 @@ void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* pkControl)
 }   // namespace ns_NiObjectNET_SetControllers
 
 // @f4 0x141b97d20  gamebryo/corelibs/nimain/NiObjectNET.cpp:324
+namespace ns_NiObjectNET_RemoveAllControllers {
+struct NiObjectNET { char pad00[0x18]; layout::NiPointer_NiTimeController m_spControllers; };   // the members used here
+
 class DispatchInterface141b97d20_1d {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void DeleteThis() = 0;
 };
 
-void NiObjectNET_RemoveAllControllers(uint64_t self)
+void NiObjectNET_RemoveAllControllers(NiObjectNET* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    NiTimeController* value1 = self->m_spControllers.m_pObject;
     if (value1 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    self->m_spControllers.m_pObject = nullptr;
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return;
     }
     reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->DeleteThis();
     return;
 }
+}   // namespace ns_NiObjectNET_RemoveAllControllers
 
 // @f4 0x141b97d50  gamebryo/corelibs/nimain/NiObjectNET.cpp:128
 namespace ns_NiObjectNET_InsertExtraData {

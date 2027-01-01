@@ -83,6 +83,13 @@
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 #include "enums/Rumble.h"
 #include "types/TESActorBaseData.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
@@ -1453,21 +1460,21 @@ namespace ns_Script_SetTalkingActivatorActorFunction {
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSTalkingActivator_SetTempRef(uint64_t, uint64_t);
 
-uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
+uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t apCompiledParams, layout::TESObjectREFR* apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
     uint64_t pactor;
     pactor = 0;
-    Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pactor));
+    Script_ParseParameters(apParameters, apCompiledParams, auiOffset, reinterpret_cast<uint64_t>(apRefObject), apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pactor));
     if (apRefObject == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apRefObject + 0xe0);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
+    TESBoundObject* value3 = apRefObject->data.pObjectReference;
+    const uint8_t value4 = value3->cFormType;
     if (value4 != 0x1c) {
         return 1;
     }
     const uint64_t value5 = pactor;
-    BGSTalkingActivator_SetTempRef(value3, value5);
+    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), value5);
     return 1;
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
@@ -14489,12 +14496,12 @@ uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective*
 // @f4 0x140513520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_lambda_1293eaea_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_lambda_1293eaea_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -14519,12 +14526,12 @@ bool TESScriptFunctions_lambda_091a4ce6_operator_call(const uint32_t& key, void*
 // @f4 0x140513620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -14533,12 +14540,12 @@ bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, uint64_t* a
 // @f4 0x1405136a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -14547,12 +14554,12 @@ bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, uint64_t* a
 // @f4 0x140513720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_lambda_ff7d348b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_lambda_ff7d348b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

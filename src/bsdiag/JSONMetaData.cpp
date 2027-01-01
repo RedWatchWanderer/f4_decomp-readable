@@ -16,6 +16,7 @@
 #include "shared/TreeBlock.h"
 #include "enums/Json.h"
 #include "enums/BGSJSONUtil_DataType.h"
+#include "layout/BSTBTreePolicy_Value_Value.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -2000,22 +2001,24 @@ void BSTBTreePolicy_ClearImpl_Json(void* self, bool abFreeMemory)
 
 // @f4 0x142971380  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_Json {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_Json(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_Json(layout::BSTBTreePolicy_Value_Value* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_Value_Value* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_Json
@@ -2035,22 +2038,25 @@ void BSTBTreePolicy_MoveToNode_Json(uint64_t* apDestNode, uint32_t auiDestIndex,
 }   // namespace ns_BSTBTreePolicy_MoveToNode_Json
 
 // @f4 0x142971450  bscore/bstbtree.h:1100
+namespace ns_BSTBTreePolicy_NewNode_Json {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_Json(void* pool)
+void* BSTBTreePolicy_NewNode_Json(layout::BSTBTreePolicy_Value_Value* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
     return presult;
 }
+}   // namespace ns_BSTBTreePolicy_NewNode_Json
 
 // @f4 0x1429714b0  bscore/bstbtree.h:347
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_Json {

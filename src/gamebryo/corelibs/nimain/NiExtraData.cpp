@@ -452,9 +452,9 @@ bool NiExtraData_IsCloneable(const BSConnectPoint::ChildOrigin*)
 }   // namespace ns_NiExtraData_IsCloneable
 
 // @f4 0x141b966f0  gamebryo/corelibs/nimain/NiExtraData.cpp:303
-void NiExtraData_ClearName(void* rcx)
+void NiExtraData_ClearName(NiExtraData* rcx)
 {
-    *(void* *)&((fields::NiExtraData *)rcx)->m_kName_pData = nullptr;
+    rcx->m_kName.pData = nullptr;
 }
 
 // @f4 0x141b96910  gamebryo/corelibs/nimain/NiExtraData.cpp:66

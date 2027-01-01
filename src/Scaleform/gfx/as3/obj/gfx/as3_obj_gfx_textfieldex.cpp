@@ -30,6 +30,13 @@
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "layout/AS3_DefArgs1_InteractiveObject.h"
+#include "layout/AS3_DefArgs1_TextField.h"
+#include "layout/MovieImpl.h"
+#include "layout/Ptr_DocView.h"
+#include "layout/TextField.h"
+#include "layout/Text_DocView.h"
+#include "layout/fl_display_DisplayObject.h"
 
 // @f4 0x142406380  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
@@ -5196,10 +5203,10 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_text_TextField(Record* self, uint64_t vm, uint64_t second, int argc, uint64_t argv, uint64_t* da) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_text_TextField(Record* self, uint64_t vm, uint64_t second, int argc, uint64_t argv, layout::AS3_DefArgs1_TextField* da) {
     self->first = vm;
     self->second = second;
-    self->third = *da;
+    self->third = reinterpret_cast<uint64_t>(da->_0);
     if (argc != 0) {
         Result result;
         result.flags = 0;
@@ -5404,6 +5411,8 @@ template UnboxArgV1<unsigned long, unsigned long>::UnboxArgV1(VM& vm, Value& res
 
 // @f4 0x14240cca0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_DisplayObject {
+struct DefArgs1_DisplayObject { layout::fl_display_DisplayObject* _0; };   // the members used here
+
 // Record written by the lookup call: a flags word and a value pointer.
 struct LookupRecord {
     uint32_t flags;
@@ -5427,11 +5436,11 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(LookupRecord* record);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LookupRecord* record);
 
 // Stores the two pointers, loads the source value, and when enabled runs the lookup and its follow-up.
-Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_DisplayObject(Holder* object, void* vm, void* result, int argc, void* argv, void** da) {
+Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_DisplayObject(Holder* object, void* vm, void* result, int argc, void* argv, DefArgs1_DisplayObject* da) {
     object->field_00 = vm;
     object->field_08 = result;
     object->field_10 = 0;
-    object->field_18 = *da;
+    object->field_18 = da->_0;
     if (argc != 0) {
         LookupRecord record;
         record.flags = 0;
@@ -5475,11 +5484,11 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(LookupRecord* record);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LookupRecord* record);
 
 // Stores the two pointers, loads the source value, and when enabled runs the lookup and its follow-up.
-Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_InteractiveObject(Holder* object, void* vm, void* result, int argc, void* argv, void** da) {
+Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_InteractiveObject(Holder* object, void* vm, void* result, int argc, void* argv, layout::AS3_DefArgs1_InteractiveObject* da) {
     object->field_00 = vm;
     object->field_08 = result;
     object->field_10 = 0;
-    object->field_18 = *da;
+    object->field_18 = da->_0;
     if (argc != 0) {
         LookupRecord record;
         record.flags = 0;
@@ -5523,11 +5532,11 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(LookupRecord* record);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LookupRecord* record);
 
 // Stores the two pointers, loads the source value, and when enabled runs the lookup and its follow-up.
-Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_TextField(Holder* object, void* vm, void* result, int argc, void* argv, void** da) {
+Holder* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_TextField(Holder* object, void* vm, void* result, int argc, void* argv, layout::AS3_DefArgs1_TextField* da) {
     object->field_00 = vm;
     object->field_08 = result;
     object->field_10 = 0;
-    object->field_18 = *da;
+    object->field_18 = da->_0;
     if (argc != 0) {
         LookupRecord record;
         record.flags = 0;
@@ -5572,6 +5581,8 @@ Obj* Scaleform_GFx_AS3_UnboxArgV1_ctor_DisplayObject_double(Obj* self, void* vm,
 
 // @f4 0x14240cf50  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_DisplayObject_bool {
+struct DefArgs1_bool { bool _0; };   // the members used here
+
 extern "C" uint8_t Scaleform_GFx_AS3_Value_Convert2Boolean(void* self);
 
 struct Cls {
@@ -5581,12 +5592,12 @@ struct Cls {
     uint8_t unk18;
 };
 
-extern "C" Cls* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_DisplayObject(Cls* self, void* vm, void* result, uint32_t argc, void* argv, uint8_t* da)
+extern "C" Cls* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_DisplayObject(Cls* self, void* vm, void* result, uint32_t argc, void* argv, DefArgs1_bool* da)
 {
     self->unk00 = vm;
     self->unk08 = result;
     self->unk10 = nullptr;
-    self->unk18 = *da;
+    self->unk18 = static_cast<uint8_t>(da->_0);
     if (argc != 0) {
         self->unk18 = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
     }
@@ -6088,12 +6099,12 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_InteractiveObject(ScriptResult* result, void* vm, void* name, int argc, void* argv, void** da)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_InteractiveObject(ScriptResult* result, void* vm, void* name, int argc, void* argv, layout::AS3_DefArgs1_InteractiveObject* da)
 {
     result->owner = vm;
     result->name = name;
     result->resolved = 0;
-    result->handle = *da;
+    result->handle = da->_0;
     if (argc != 0) {
         ScriptValue value;
         value.flags = 0;
@@ -6133,12 +6144,12 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_text_TextField(ScriptResult* result, void* vm, void* name, int argc, void* argv, void** da)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_text_TextField(ScriptResult* result, void* vm, void* name, int argc, void* argv, layout::AS3_DefArgs1_TextField* da)
 {
     result->owner = vm;
     result->name = name;
     result->resolved = 0;
-    result->handle = *da;
+    result->handle = da->_0;
     if (argc != 0) {
         ScriptValue value;
         value.flags = 0;
@@ -7004,6 +7015,8 @@ template UnboxArgV2<Value, bool, unsigned long>::UnboxArgV2(VM& vm, Value& resul
 
 // @f4 0x14240dfb0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_DisplayObject_double {
+struct VM { char pad00[0xa8]; bool HandleException; };   // the members used here
+
 struct Value {
     uint8_t unk00[0x20];
 };
@@ -7023,18 +7036,18 @@ struct Result {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(Result* result, uint64_t vm, uint64_t b, uint32_t count,
+Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(Result* result, VM* vm, uint64_t b, uint32_t count,
                                 Value* argv, uint64_t* da)
 {
     uint32_t scratch;
     result->value08 = b;
-    result->value00 = vm;
+    result->value00 = reinterpret_cast<uint64_t>(vm);
     result->value10 = 0;
     result->value18 = da[0];
     if (count != 0)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &result->value18);
     result->value20 = da[1];
-    if (*(uint8_t*)(vm + 0xa8) == 0 && count > 1)
+    if (vm->HandleException == 0 && count > 1)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &result->value20);
     return result;
 }
@@ -8082,6 +8095,9 @@ extern "C" Obj* Scaleform_GFx_AS3_UnboxArgV3_ctor_DisplayObjectContainer(Obj* se
 
 // @f4 0x14240e730  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_InteractiveObject {
+struct DefArgs3 { char pad00[0x10]; bool _2; };   // the members used here
+struct VM { char pad00[0xa8]; bool HandleException; };   // the members used here
+
 // Base setup shared by the object's constructor.  src: reasoned name
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_InteractiveObject(void* self, void* arg2, void* arg3, uint32_t mode, void* arg5, void* arg6);
 
@@ -8095,13 +8111,13 @@ struct Configured {
 };
 
 // Copies the source flags into the object and optionally re-evaluates them.  src: reasoned name
-Configured* Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_InteractiveObject(Configured* self, void* vm, void* result, uint32_t argc,
-                          void* argv, void* da)
+Configured* Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_InteractiveObject(Configured* self, VM* vm, void* result, uint32_t argc,
+                          void* argv, DefArgs3* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_InteractiveObject(self, vm, result, argc, argv, da);
 
-    self->state28 = *(uint8_t*)((char*)da + 0x10);
-    if (*(uint8_t*)((char*)vm + 0xa8) == 0 && argc > 2)
+    self->state28 = static_cast<uint8_t>(da->_2);
+    if (vm->HandleException == 0 && argc > 2)
         self->state28 = Scaleform_GFx_AS3_Value_Convert2Boolean((char*)argv + 0x40);
     return self;
 }
@@ -13750,18 +13766,18 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_TextField_ClearImageSubstitutor(uint64_t self)
+void Scaleform_GFx_TextField_ClearImageSubstitutor(layout::TextField* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
+    layout::Text_DocView* value1 = self->pDocument.pObject;
+    layout::DocView_ImageSubstitutor* value2 = value1->pImageSubstitutor;
     if (value2 == 0) {
-        *reinterpret_cast<uint64_t*>(value1 + 0x30) = 0;
+        value1->pImageSubstitutor = nullptr;
         return;
     }
-    Scaleform_ArrayDataBase_dtor_DocView(value2);
+    Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(value2));
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value4)->Free(value2);
-    *reinterpret_cast<uint64_t*>(value1 + 0x30) = 0;
+    reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
+    value1->pImageSubstitutor = nullptr;
     return;
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearImageSubstitutor
@@ -14116,9 +14132,9 @@ void *Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_GetEventClass(const void *o
 }
 
 // @f4 0x142412a90  Scaleform/gfx/GFx_PlayerImpl.h:1134
-uint32_t Scaleform_GFx_MovieImpl_GetFocusGroupCount(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x2f50);
+uint32_t Scaleform_GFx_MovieImpl_GetFocusGroupCount(const layout::MovieImpl* object) {
+  const layout::MovieImpl* bytes = object;
+  return bytes->FocusGroupsCnt;
 }
 
 // @f4 0x142412aa0  Scaleform/gfx/ime/GFx_IMEManager.h:124

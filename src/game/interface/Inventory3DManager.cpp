@@ -73,6 +73,19 @@
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
 #include "enums/BS_TASK_STATE.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ScrapHeap.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTArray_LoadedInventoryModel.h"
+#include "layout/BSTSmartPointer_TESForm.h"
+#include "layout/Inventory3DManager.h"
+#include "layout/NiPointer_NewInventoryMenuItemLoadTask.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -85,9 +98,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Inventory3DManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool Inventory3DManager_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1448,15 +1461,15 @@ struct CountPlain
 
 extern Matrix3 NiMatrix3_IDENTITY;
 
-Matrix3* Inventory3DManager_GetModelRotation(void* self, Matrix3* result)
+Matrix3* Inventory3DManager_GetModelRotation(layout::Inventory3DManager* self, Matrix3* result)
 {
     CountPlain* plain = (CountPlain*)((uint8_t*)self + 0x40);
     CountHolder* count = (CountHolder*)((uint8_t*)self + 0x40);
     const Matrix3* matrix;
-    if (*(void**)((uint8_t*)self + 0xa8) == 0 && plain->value != 0 && *((uint8_t*)self + 0x138) == 0)
+    if (self->spLoadTask.m_pObject == 0 && plain->value != 0 && self->bQueueShowItem == 0)
     {
         unsigned int index = (unsigned int)count->value - 1;
-        uint8_t* data = *(uint8_t**)((uint8_t*)self + 0x30);
+        uint8_t* data = reinterpret_cast<uint8_t*>(self->LoadedModelsA.pBuffer);
         uint8_t* element = data + (uint64_t)index * 0xa0;
         void* model = *(void**)(element + 0x10);
         matrix = (const Matrix3*)((uint8_t*)model + 0x70);
@@ -1815,8 +1828,8 @@ void Inventory3DManager::StartMouseRotation()
 
 // @f4 0x14128b830  game/interface/Inventory3DManager.cpp:886
 // src: REASONED sets the field to the observed constant.
-void SetByteAt139To0(uint8_t* fields) {
-    fields[313] = 0x0;
+void SetByteAt139To0(layout::Inventory3DManager* fields) {
+    fields->bMouseRotation = false;
 }
 
 // @f4 0x14128b840  game/interface/Inventory3DManager.cpp:1033
@@ -2313,20 +2326,20 @@ extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* self)
 }   // namespace ns_Inventory3DManager_ClearModel
 
 // @f4 0x14128c750  game/interface/Inventory3DManager.cpp:1366
-void BGSInventoryItem_ShareWith(char*, char*);
+void BGSInventoryItem_ShareWith(BGSInventoryItem*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Inventory3DManager_QueueLoad3D(char* self, char* arItem, uint32_t auiItemExtraIndex, char* apItemBaseOverride)
+void Inventory3DManager_QueueLoad3D(layout::Inventory3DManager* self, BGSInventoryItem* arItem, uint32_t auiItemExtraIndex, char* apItemBaseOverride)
 {
-    BGSInventoryItem_ShareWith(arItem, (self + 0xC8));
-    *reinterpret_cast<uint32_t*>((self + 0xD8)) = auiItemExtraIndex;
+    BGSInventoryItem_ShareWith(arItem, (reinterpret_cast<char*>(&self->QueuedDisplayItem)));
+    self->uiItemExtraIndex = auiItemExtraIndex;
     if (apItemBaseOverride != 0) {
-        *reinterpret_cast<char**>((self + 0xE0)) = apItemBaseOverride;
+        self->pItemBase = reinterpret_cast<TESForm*>(apItemBaseOverride);
     } else {
-        char* value2 = *reinterpret_cast<char**>(arItem);
-        *reinterpret_cast<char**>((self + 0xE0)) = value2;
+        TESBoundObject* value2 = arItem->pObject;
+        self->pItemBase = reinterpret_cast<TESForm*>(value2);
     }
-    *((self + 0x138)) = 1;
+    self->bQueueShowItem = true;
 }
 
 // @f4 0x14128c7d0  game/interface/Inventory3DManager.cpp:851
@@ -2730,9 +2743,9 @@ addToTable:
 
 // @f4 0x14128edb0  game/interface/Inventory3DManager.cpp:153
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, char* arspObj, char* apParent)
+uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    char* v2 = *reinterpret_cast<char**>(arspObj);
+    NiAVObject* v2 = arspObj->m_pObject;
     reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
     return 1;
 }
@@ -3067,9 +3080,9 @@ add_entry:
 
 // @f4 0x14128f170  game/interface/Inventory3DManager.cpp:615
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, char* arspObj, char* apParent)
+uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    char* v2 = *reinterpret_cast<char**>(arspObj);
+    NiAVObject* v2 = arspObj->m_pObject;
     reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
     return 1;
 }
@@ -3525,36 +3538,40 @@ namespace ns_Inventory3DManager_lambda_5e612388_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Inventory3DManager_lambda_5e612388_operator_call(unsigned int* apValue, void** aHandle)
+bool Inventory3DManager_lambda_5e612388_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Inventory3DManager_lambda_5e612388_operator_call
 
 // @f4 0x14128ff30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_713cfb1c_operator_call {
+struct lambda_713cfb1c { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool Inventory3DManager_lambda_713cfb1c_operator_call(unsigned int* apValue, void** aHandle)
+bool Inventory3DManager_lambda_713cfb1c_operator_call(lambda_713cfb1c* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Inventory3DManager_lambda_713cfb1c_operator_call
 
 // @f4 0x14128ffb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_fc345401_operator_call {
+struct lambda_fc345401 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Inventory3DManager_lambda_fc345401_operator_call(unsigned int* apValue, void** aHandle)
+bool Inventory3DManager_lambda_fc345401_operator_call(lambda_fc345401* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Inventory3DManager_lambda_fc345401_operator_call
@@ -3570,9 +3587,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Inventory3DManager_lambda_ece5f08e_operator_call(HandleOwner* owner, void** aHandle)
+bool Inventory3DManager_lambda_ece5f08e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -3586,10 +3603,10 @@ namespace ns_Inventory3DManager_lambda_3fbd210b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Inventory3DManager_lambda_3fbd210b_operator_call(unsigned int* apValue, void** aHandle)
+bool Inventory3DManager_lambda_3fbd210b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Inventory3DManager_lambda_3fbd210b_operator_call
@@ -6244,19 +6261,21 @@ Entry* BSTScatterTableBase_ctor_NiAVObject_NiNode(Entry* entry)
 
 // @f4 0x141292dd0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_NiPointer(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_NiPointer(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer
@@ -6316,17 +6335,17 @@ extern "C" bool TESForm_IsCreated(void* obj);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* mgr, void* obj);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-extern "C" void** BSTSmartPointer_ctor_Inventory3DManager(void** self, void* apRhs)
+extern "C" void** BSTSmartPointer_ctor_Inventory3DManager(layout::BSTSmartPointer_TESForm* self, TESForm* apRhs)
 {
-    *self = apRhs;
+    self->pPtr = apRhs;
     if (apRhs != nullptr) {
         if (TESForm_IsCreated(apRhs)) {
-            if (*(reinterpret_cast<uint8_t*>(apRhs) + 0x1A) == 0x30) {
+            if (apRhs->cFormType == 0x30) {
                 BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apRhs);
             }
         }
     }
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSTSmartPointer_ctor_Inventory3DManager
 
@@ -6354,15 +6373,19 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1(Object* desti
 
 // @f4 0x141293060  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData {
+class Entry_BSShaderData;
+struct RHandleType { Entry_BSShaderData* pEntry; };   // the members used here
+struct HandleEntry { RHandleType Handle; BSFixedString Name; unsigned int NextBusy; };   // the members used here
+
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData(void** apThis, void** amHandle, void* amName)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData(HandleEntry* apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *amHandle;
+	apThis->Handle.pEntry = reinterpret_cast<Entry_BSShaderData*>(*amHandle);
 	*amHandle = 0;
-	BSFixedString_ctor_3(apThis + 1, amName);
-	*reinterpret_cast<int*>(apThis + 2) = -1;
-	return apThis;
+	BSFixedString_ctor_3(&apThis->Name, amName);
+	apThis->NextBusy = -1;
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData
 
@@ -6390,15 +6413,19 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1(Object* destin
 
 // @f4 0x1412930f0  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct HandleEntry { RHandleType Handle; BSFixedString Name; unsigned int NextBusy; };   // the members used here
+
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture(void** apThis, void** amHandle, void* amName)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture(HandleEntry* apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *amHandle;
+	apThis->Handle.pEntry = reinterpret_cast<Entry*>(*amHandle);
 	*amHandle = 0;
-	BSFixedString_ctor_3(apThis + 1, amName);
-	*reinterpret_cast<int*>(apThis + 2) = -1;
-	return apThis;
+	BSFixedString_ctor_3(&apThis->Name, amName);
+	apThis->NextBusy = -1;
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture
 
@@ -7885,25 +7912,29 @@ void BSQueuedResourceCollection_DoClearHandles_BSTextureDB_1(void* apArg1)
 
 // @f4 0x141294fb0  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1 {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1
 
 // @f4 0x141294fd0  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1 {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1
 
@@ -8619,9 +8650,9 @@ unsigned int BSTInterpolator_QFinished(UnkObject* self) {
 
 // @f4 0x141295800  game/interface/Inventory3DManager.h:122
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_QInputEnabled(char* self)
+uint32_t Inventory3DManager_QInputEnabled(layout::Inventory3DManager* self)
 {
-    uint8_t value1 = *((self + 0xE8));
+    uint8_t value1 = self->DisableInputUserCount;
     bool value2 = value1 == 0;
     return value2;
 }

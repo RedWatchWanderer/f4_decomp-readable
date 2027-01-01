@@ -11,6 +11,7 @@
 #include "types/BGSDistantObjectBlock.h"
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BSBitFieldHeapAllocator.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407cb1a0  shared/distantterrain/BGSTerrainVisibilityData.cpp:21
 void* BGSTerrainVisibilityData_ctor_BSBitField(void** self, void* pVisibilityBits) { *self = pVisibilityBits; return self; }
@@ -220,12 +221,12 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(BGSTerrainNod
 // @f4 0x1407cb4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

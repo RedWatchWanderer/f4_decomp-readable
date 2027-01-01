@@ -18,6 +18,7 @@
 #include "types/BSUtilities.h"
 #include "types/NiRTTI.h"
 #include "enums/BSVisit.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c938f0  bsmain/BSUtilities.cpp:54
 namespace ns_BSUtilities_SetAlwaysDraw {
@@ -482,21 +483,21 @@ struct ComponentPair
 extern "C" ComponentPair uiaxisTable[];
 
 // src: reasoned name — rotates the two components named by the table entry.
-void BSUtilities_RotateVector(float* arVector, float afAngle, uint32_t auiAxis)
+void BSUtilities_RotateVector(NiPoint3* arVector, float afAngle, uint32_t auiAxis)
 {
     float sine = sinf(afAngle);
     float cosine = cosf(afAngle);
 
     float tempVector[3];
-    tempVector[0] = arVector[0];
-    tempVector[1] = arVector[1];
-    tempVector[2] = arVector[2];
+    tempVector[0] = arVector->x;
+    tempVector[1] = arVector->y;
+    tempVector[2] = arVector->z;
 
     int32_t first = uiaxisTable[auiAxis].m_iFirst;
     int32_t second = uiaxisTable[auiAxis].m_iSecond;
 
-    arVector[first] = tempVector[first] * cosine - tempVector[second] * sine;
-    arVector[second] = tempVector[second] * cosine + tempVector[first] * sine;
+    reinterpret_cast<float*>(arVector)[first] = tempVector[first] * cosine - tempVector[second] * sine;
+    reinterpret_cast<float*>(arVector)[second] = tempVector[second] * cosine + tempVector[first] * sine;
 }
 }   // namespace ns_BSUtilities_RotateVector
 
@@ -781,6 +782,8 @@ void* BSUtilities_lambda_0df06984_ctor(void** self, void* value) { *self = value
 
 // @f4 0x141c95340  bsmain/BSUtilities.cpp:558
 namespace ns_BSUtilities_lambda_0df06984_operator_call {
+struct lambda_0df06984 { BSFlattenedBoneTree** pretVal; };   // the members used here
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -790,9 +793,9 @@ public:
 
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 
-uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj)
+uint32_t BSUtilities_lambda_0df06984_operator_call(lambda_0df06984* self, uint64_t apObj)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pretVal);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     if (value2 != 0) {
         return BSVisit::Continue;
@@ -804,7 +807,7 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj
     if (callResult1 != reinterpret_cast<uintptr_t>(BSFlattenedBoneTree_ms_RTTI)) {
         return BSVisit::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(self->pretVal);
     *reinterpret_cast<uint64_t*>(value5) = apObj;
     return BSVisit::Continue;
 }

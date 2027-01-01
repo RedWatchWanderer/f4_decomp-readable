@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include "enums/Scaleform_Render_RBGenericImpl.h"
 #include "enums/Scaleform_Render_RBGenericImpl_RenderBufferManager_ReserveSpaceResult.h"
+#include "layout/Render_Size_unsigned_long.h"
 
 // @f4 0x14233cc70  Scaleform/render/Render_BufferGeneric.cpp:89
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor {
@@ -571,8 +572,8 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(RenderTarget* record)
 
 // @f4 0x14233d130  Scaleform/render/render_types2d.h:90
 // src: REASONED returns the low 32 bits of the product of the two components.
-uint32_t MultiplyTwoComponents(const uint32_t* components) {
-    return components[1] * components[0];
+uint32_t MultiplyTwoComponents(const layout::Render_Size_unsigned_long* components) {
+    return components->Height * components->Width;
 }
 
 // @f4 0x14233d140  Scaleform/render/Render_BufferGeneric.cpp:124

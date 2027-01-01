@@ -24,16 +24,22 @@
 #include "NiPoint3.h"
 #include "types/RunAnimationsParams.h"
 #include "types/bhkWorld.h"
+#include "shared/BSEventFlag.h"
+#include "types/Main.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/TES.h"
 
 // @f4 0x140cbc160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool JobListManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool JobListManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_JobListManager_lambda_3917b636_operator_call
@@ -929,7 +935,7 @@ void JobListManager_MiddleHighProcessLists()
 // @f4 0x140cbda00  game/misc/JobListManager.cpp:1010
 namespace ns_JobListManager_LowProcessLists {
 extern "C" {
-    extern uint8_t* appMain;
+    extern Main* appMain;
     extern uint32_t Main_iSceneIsComplex;
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_UpdateLowList(void* rcx);
@@ -937,14 +943,14 @@ extern "C" {
 
 extern "C" void JobListManager_LowProcessLists(void)
 {
-    uint8_t* base = appMain;
+    Main* base = appMain;
 
-    if (base[0x1d0] != 0)
+    if (base->bInMenuMode != 0)
     {
         return;
     }
 
-    if (base[0x2a] != 0)
+    if (base->bFreezeTime != 0)
     {
         return;
     }
@@ -962,7 +968,7 @@ extern "C" void JobListManager_LowProcessLists(void)
 // @f4 0x140cbda40  game/misc/JobListManager.cpp:1019
 namespace ns_JobListManager_ProcessListsHelper {
 extern "C" {
-    extern uint8_t* appMain;
+    extern Main* appMain;
     extern uint32_t Main_iSceneIsComplex;
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_UpdateLowListHelp(void* rcx);
@@ -970,14 +976,14 @@ extern "C" {
 
 extern "C" void JobListManager_ProcessListsHelper(void)
 {
-    uint8_t* base = appMain;
+    Main* base = appMain;
 
-    if (base[0x1d0] != 0)
+    if (base->bInMenuMode != 0)
     {
         return;
     }
 
-    if (base[0x2a] != 0)
+    if (base->bFreezeTime != 0)
     {
         return;
     }
@@ -1004,7 +1010,7 @@ void JobListManager_ProcessListsRemoveStaleHandles()
 // @f4 0x140cbdaa0  game/misc/JobListManager.cpp:1035
 namespace ns_JobListManager_LowMovementMessages {
 extern "C" {
-    extern uint8_t* appMain;
+    extern Main* appMain;
     extern uint32_t Main_iSceneIsComplex;
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_LowMovementMessages(void* rcx);
@@ -1012,14 +1018,14 @@ extern "C" {
 
 extern "C" void JobListManager_LowMovementMessages(void)
 {
-    uint8_t* base = appMain;
+    Main* base = appMain;
 
-    if (base[0x1d0] != 0)
+    if (base->bInMenuMode != 0)
     {
         return;
     }
 
-    if (base[0x2a] != 0)
+    if (base->bFreezeTime != 0)
     {
         return;
     }
@@ -1654,7 +1660,7 @@ extern "C" void BSJobs_JobList_Submit(void* self, uint32_t a, uint32_t b);
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern "C" float bhkWorld_fPhysicsUpdateTimeS;
-extern "C" void* tes_2;
+extern "C" layout::TES* tes_2;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern "C" void* JobListManager_pPostPhysicsUpdateJobList;
 
@@ -1663,7 +1669,7 @@ extern "C" void JobListManager_lambda_1677db30_helper_func_cdecl()
     BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface);
     BGSWaterCollisionManager_Update(bhkWorld_fPhysicsUpdateTimeS);
 
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes_2) + 0x58);
+    void* cell = tes_2->pInteriorCell;
     void* world;
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
@@ -1885,21 +1891,24 @@ void JobListManager_ManagerJLPtrArray::BSTArray_JobListManager_ManagerJL_BSTArra
 
 // @f4 0x140cbf760  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_JobListManager {
+struct ManagerJL { char pad00[0x8]; BSEventFlag JobsDone; };   // the members used here
+struct unique_ptr_ManagerJL { ManagerJL* _Myptr; };   // the members used here
+
 void BSJobs_JobList_dtor(char*);
 void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, char*, uint32_t);
+void MemoryManager_Deallocate(char*, void*, uint32_t);
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_dtor_JobListManager(char* self)
+void std_unique_ptr_dtor_JobListManager(unique_ptr_ManagerJL* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    ManagerJL* value1 = self->_Myptr;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
+        char* value2 = reinterpret_cast<char*>(value1->JobsDone.hEvent);
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
-        BSJobs_JobList_dtor(value1);
+        BSJobs_JobList_dtor(reinterpret_cast<char*>(value1));
         uint32_t value5 = MemoryManager_Instance_uiinitFence;
         if (value5 != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -11,6 +11,7 @@
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142833a40  bsshader/ImageSpaceEffectVatsTarget.cpp:32
 struct Object
@@ -245,10 +246,10 @@ unsigned int* ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor(unsigned int* self
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call(unsigned int* apValue, void** appObject)
+bool ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

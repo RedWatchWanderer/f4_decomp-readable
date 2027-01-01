@@ -3618,22 +3618,27 @@ void hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize(hkArray<hkD
 }   // namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1417f9df0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap {
+struct PatchInfo;
+struct hkArray_PatchInfo { const PatchInfo** m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap(hkArray_PatchInfo* self,hkArray_PatchInfo* a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = reinterpret_cast<uint64_t>(self->m_data);
+  self->m_data = a->m_data;
+  a->m_data = reinterpret_cast<const PatchInfo**>(value2);
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap
 
 // @f4 0x1417f9e20  Havok/common/serialize/version/hkVersionPatchManager.cpp:566
 namespace ns_HeapArray_UidItem_top {

@@ -19,6 +19,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
+#include "layout/Template_Item.h"
 
 // @f4 0x140050470  shared/formcomponents/BGSMod_Template.cpp:468
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -481,12 +482,12 @@ struct EntryTable {
     void** entries;
 };
 
-void* LookupElement(void* self)
+void* LookupElement(layout::Template_Item* self)
 {
     void* result = 0;
-    EntryTable* table = *(EntryTable**)((char*)self + 0x20);
+    EntryTable* table = reinterpret_cast<EntryTable*>(self->pParentTemplate);
     if (table) {
-        unsigned short index = *(unsigned short*)((char*)self + 0x30);
+        unsigned short index = self->usParent;
         if (index != 0xffff)
             result = table->entries[index];
     }

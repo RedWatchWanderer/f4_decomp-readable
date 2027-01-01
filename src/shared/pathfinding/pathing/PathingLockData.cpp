@@ -22,16 +22,22 @@
 #include "shared/ScatterEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData.h"
 
 // @f4 0x140779c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool PathingLockData_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -366,12 +372,12 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
 // @f4 0x14077a2e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_e0750475_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -380,12 +386,12 @@ bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x14077a360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_c8071656_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingLockData_lambda_c8071656_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool PathingLockData_lambda_c8071656_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -460,12 +466,12 @@ bool PathingLockData_lambda_b8eaf45b_helper_func_cdecl(void* const& aHandle)
 namespace ns_BSTScatterTableBase_KillTable_BSPathingLockData {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSPathingLockData(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData* self, VisitFn aFunctor, bool abFreeMemory)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -475,15 +481,15 @@ void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn aFuncto
             entries += 0x18;
         }
         if (abFreeMemory) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingLockData
 
@@ -572,16 +578,16 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* en
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_PathingLockData(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_BSPathingLockData(char* map);
+void BSTScatterTableBase_Rehash_BSPathingLockData(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
     BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_PathingLockData(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_PathingLockData(reinterpret_cast<char*>(map), map->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_BSPathingLockData(map);
     }
@@ -712,12 +718,12 @@ AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTS
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_BSPathingLockData(char* map)
+void BSTScatterTableBase_dtor_BSPathingLockData(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingLockData* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -728,16 +734,16 @@ void BSTScatterTableBase_dtor_BSPathingLockData(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 

@@ -19,6 +19,7 @@
 #include "havok_base.h"
 #include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
 #include "types/NiControllerSequence.h"
+#include "BSFixedString.h"
 
 // @f4 0x14080ae50  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:28
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -589,16 +590,16 @@ struct ScatterTableU64V32 {
 
 // src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
 // the key up; when it is there, copies its value out and returns true.
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, const uint64_t* key, uint32_t* value)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, const BSFixedString* key, uint32_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key->pData), 0);
     ScatterEntryU64V32* found = 0;
     if (table->entries) {
         ScatterEntryU64V32* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = entry;
                     break;
                 }

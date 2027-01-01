@@ -1933,6 +1933,8 @@ bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBounds
 
 // @f4 0x142513770  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle {
+struct NavMeshBoundsTriangle { unsigned short Vertices[3]; };   // the members used here
+
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -1941,15 +1943,15 @@ struct BSPathingStreamWrite {
     virtual void Unused4();
     virtual void Unused5();
     virtual void WriteUInt16(uint16_t value);
-    bool Write(const uint16_t* values);
+    bool Write(const NavMeshBoundsTriangle* values);
 };
 
 // Writes the three 16-bit values to the stream (its seventh virtual function); answers true.
-bool BSPathingStreamWrite::Write(const uint16_t* arVal)
+bool BSPathingStreamWrite::Write(const NavMeshBoundsTriangle* arVal)
 {
-    WriteUInt16(arVal[0]);
-    WriteUInt16(arVal[1]);
-    WriteUInt16(arVal[2]);
+    WriteUInt16(arVal->Vertices[0]);
+    WriteUInt16(arVal->Vertices[1]);
+    WriteUInt16(arVal->Vertices[2]);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle
@@ -2590,6 +2592,8 @@ bool BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_SetSize(PointerArr
 
 // @f4 0x142513fb0  bspathfinding/bspathingstream.h:64
 namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write {
+struct NavMeshBoundsTriangle { unsigned short Vertices[3]; };   // the members used here
+
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -2601,11 +2605,11 @@ struct BSPathingStreamWrite {
 };
 
 // Sends each of the three 16-bit values through the stream's seventh virtual function; answers true.
-bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write(BSPathingStreamWrite* arStream, const uint16_t* arVal)
+bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write(BSPathingStreamWrite* arStream, const NavMeshBoundsTriangle* arVal)
 {
-    arStream->DoWrite(arVal[0]);
-    arStream->DoWrite(arVal[1]);
-    arStream->DoWrite(arVal[2]);
+    arStream->DoWrite(arVal->Vertices[0]);
+    arStream->DoWrite(arVal->Vertices[1]);
+    arStream->DoWrite(arVal->Vertices[2]);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write

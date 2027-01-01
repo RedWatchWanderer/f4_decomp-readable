@@ -19,6 +19,9 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include "types/PathingTaskData.h"
+#include "shared/BSEventFlag.h"
+#include "types/PathManagerMessage.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x1424a6aa0  bspathfinding/BSPathManager.cpp:900
 namespace ns_PathManagerMessage_ctor {
@@ -66,11 +69,11 @@ void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
 namespace ns_PathManagerMessage_operator_assign {
 void BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(void*, void*);
 
-void* PathManagerMessage_operator_assign(void* apArg1, void* aMsg)
+void* PathManagerMessage_operator_assign(PathManagerMessage* apArg1, PathManagerMessage* aMsg)
 {
     BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(apArg1, aMsg);
-    int32_t value = *(int32_t*)((uint8_t*)aMsg + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = aMsg->msgType;
+    apArg1->msgType = value;
     return apArg1;
 }
 }   // namespace ns_PathManagerMessage_operator_assign
@@ -572,14 +575,18 @@ void BSTScatterTableKernel_NoOpFunctor_PathingTaskData()
 }
 
 // @f4 0x1424ab600  bspathfinding/BSPathManager.cpp:346
-void PathManagerServer_OpenAttach(void *object) {
-  char *bytes = static_cast<char *>(object);
-  if (bytes[0x74] == 0) {
-    HANDLE event = *reinterpret_cast<HANDLE *>(bytes + 0x68);
+namespace ns_PathManagerServer_OpenAttach {
+struct PathManagerServer { char pad00[0x68]; BSEventFlag WorkComplete; char pad70[0x4]; bool bOpen; };   // the members used here
+
+void PathManagerServer_OpenAttach(PathManagerServer* object) {
+  PathManagerServer* bytes = object;
+  if (bytes->bOpen == 0) {
+    HANDLE event = *reinterpret_cast<HANDLE *>(&bytes->WorkComplete);
     ResetEvent(event);
-    bytes[0x74] = 1;
+    bytes->bOpen = true;
   }
 }
+}   // namespace ns_PathManagerServer_OpenAttach
 
 // @f4 0x1424ab650  bssystem/BSTMessageQueue.h:298
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop {
@@ -1352,7 +1359,7 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
 
 // @f4 0x1424ac4e0  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void* self);
+extern "C" layout::NiPointer_NiAVObject* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* self, void* ptr);
 
 struct Cls {
@@ -1360,20 +1367,20 @@ struct Cls {
     void* unk_2c80;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls* self, void** aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls* self, layout::NiPointer_NiAVObject* aMessage)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x1a00);
-    void* rdx = rax;
+    layout::NiPointer_NiAVObject* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x1a00);
+    layout::NiPointer_NiAVObject* rdx = rax;
     bool bresult = (rax != nullptr);
     if (bresult) {
         if (rax != nullptr) {
-            void* val = *aMessage;
-            *reinterpret_cast<void**>(rdx) = val;
-            void* val2 = *aMessage;
+            void* val = aMessage->m_pObject;
+            rdx->m_pObject = reinterpret_cast<NiAVObject*>(val);
+            void* val2 = aMessage->m_pObject;
             if (val2 != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(val2)->refCount);
             }
-            *reinterpret_cast<void**>(rdx) = val2;
+            rdx->m_pObject = reinterpret_cast<NiAVObject*>(val2);
         } else {
             rdx = nullptr;
         }

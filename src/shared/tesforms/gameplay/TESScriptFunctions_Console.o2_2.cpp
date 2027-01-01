@@ -40,6 +40,20 @@
 #include "enums/BSContainer.h"
 #include "shared/BSSystemFile.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/NiTexture.h"
+#include "types/OBJ_TREE.h"
+#include "types/UI.h"
+#include "layout/BSGraphics_RenderTargetManager.h"
+#include "layout/BSGraphics_Texture.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSScript_PropertyTypeInfo.h"
+#include "layout/BSScript_Variable.h"
+#include "layout/BSShaderAccumulator.h"
+#include "layout/BSTArray_BSPointerHandle_TESObjectREFR.h"
+#include "layout/NiPointer_ActorKnowledge.h"
+#include "layout/NiPointer_NiTexture.h"
+#include "layout/ProcessLists.h"
+#include "layout/TESObjectTREE.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -2019,9 +2033,9 @@ struct Record
 };
 
 // src: reasoned - compares the record's value with the supplied value.
-bool RecordValueEquals(const void*, const Record* record, const unsigned int* value)
+bool RecordValueEquals(const void*, const Record* record, const layout::BSPointerHandle_TESObjectREFR* value)
 {
-    return *value == record->value;
+    return value->iBits == record->value;
 }
 
 // @f4 0x14054ba10  VC/functional:514
@@ -2094,9 +2108,9 @@ extern "C" {
     void ActorKnowledge_ClearDetectionState(void* param);
 }
 
-int32_t ClearDetectionStateFunctor_operator_call(void* param_rdi, void* param_rsi, void** arspKnowledge)
+int32_t ClearDetectionStateFunctor_operator_call(void* param_rdi, void* param_rsi, layout::NiPointer_ActorKnowledge* arspKnowledge)
 {
-    ActorKnowledge_ClearDetectionState(*arspKnowledge);
+    ActorKnowledge_ClearDetectionState(arspKnowledge->m_pObject);
     return BSContainer::Continue;
 }
 
@@ -2713,6 +2727,8 @@ void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
 
 // @f4 0x14054c790
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET {
+struct BSTScatterTableEntry_char { char pad00[0x10]; BSTScatterTableEntry_char* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2727,10 +2743,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(BSTScatterTableEntry_char* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -2817,6 +2833,8 @@ ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_PropertyGro
 
 // @f4 0x14054c8e0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_NiTexture {
+struct Entry { char pad00[0x20]; layout::NiPointer_NiTexture Data; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2832,14 +2850,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSResource_Entry_scalar_deleting_dtor_NiTexture(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[4]);
+void* BSResource_Entry_scalar_deleting_dtor_NiTexture(Entry* self, uint32_t flags) {
+    NiTexture* ref = self->Data.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     BSResource_EntryBase_dtor(self);
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5452,13 +5470,15 @@ void BSQueuedResourceCollection_DoClearHandles_BShkbHkxDB(void *object) {
 
 // @f4 0x14054ea70  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB
 
@@ -5704,13 +5724,15 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
 
 // @f4 0x14054ee40  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BShkbHkxDB {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BShkbHkxDB(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BShkbHkxDB(BSQueuedResourceCollection* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
+	apThis->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BShkbHkxDB
 
@@ -5757,10 +5779,10 @@ void Variable::BSScript_Variable_FromFloat(float afValue)
 namespace ns_BSScript_Variable_FromInt {
 int BSScript_TypeInfo_GetRawType(void*);
 
-void BSScript_Variable_FromInt(void* apArg1, uint32_t aiValue)
+void BSScript_Variable_FromInt(layout::BSScript_Variable* apArg1, uint32_t aiValue)
 {
     if (BSScript_TypeInfo_GetRawType(apArg1) == BSScript::TypeInfo_RawType::INT) {
-        *(uint64_t*)((uint8_t*)apArg1 + 8) = aiValue;
+        apArg1->uiValue = aiValue;
     }
 }
 }   // namespace ns_BSScript_Variable_FromInt
@@ -5850,10 +5872,10 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 }
 
 // @f4 0x14054f040  bscore/BSTArray.inl:546
-uint64_t BSTArray_GetLast_BSPointerHandle(uint64_t self)
+uint64_t BSTArray_GetLast_BSPointerHandle(layout::BSTArray_BSPointerHandle_TESObjectREFR* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value1 = self->iSize;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 4);
 }
 
@@ -6178,9 +6200,9 @@ Object* Object::Console_GetTargetREFR()
 // @f4 0x14054f220  bsgraphics/win32/BSGraphicsRenderer.inl:1499
 // Reads a byte field from an object. // src: reasoned name
 
-unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, void* apTexture)
+unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, layout::BSGraphics_Texture* apTexture)
 {
-    return *(unsigned char*)((char*)apTexture + 0x3d);
+    return apTexture->uiDegradeLevel;
 }
 
 // @f4 0x14054f230  shared/water/TESWater.h:541
@@ -6542,9 +6564,9 @@ IUIMessageData* IUIMessageData_QData_TESScriptFunctions_Console_2(IUIMessageData
 
 // @f4 0x14054f950  bsgraphics/BSGraphicsRenderTargetManager.h:167
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xF9C.
-float BSGraphics_RenderTargetManager_QDecreaseSpeed(void* object)
+float BSGraphics_RenderTargetManager_QDecreaseSpeed(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0xF9C);
+    return object->fRatioDecreasePerSeconds;
 }
 
 // @f4 0x14054f960  bscore/BSTObjectArena.h:157
@@ -6670,23 +6692,23 @@ uint8_t LocalMapRenderer_QFogOfWarEnabled()
 
 // @f4 0x14054fa20  bsgraphics/BSGraphicsRenderTargetManager.h:147
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xF8C.
-float BSGraphics_RenderTargetManager_QGetDynamicHeightRatio(void* object)
+float BSGraphics_RenderTargetManager_QGetDynamicHeightRatio(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0xF8C);
+    return object->fDynamicHeightRatio;
 }
 
 // @f4 0x14054fa30  bsgraphics/BSGraphicsRenderTargetManager.h:138
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xF88.
-float BSGraphics_RenderTargetManager_QGetDynamicWidthRatio(void* object)
+float BSGraphics_RenderTargetManager_QGetDynamicWidthRatio(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0xF88);
+    return object->fDynamicWidthRatio;
 }
 
 // @f4 0x14054fa40  bsgraphics/BSGraphicsRenderTargetManager.h:162
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xFA5.
-uint8_t BSGraphics_RenderTargetManager_QGetFreezeDynamicResolution(void* object)
+uint8_t BSGraphics_RenderTargetManager_QGetFreezeDynamicResolution(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *(static_cast<char*>(object) + 0xFA5);
+    return object->bFreezeResolution;
 }
 
 // @f4 0x14054fa50  bsscript/BSScriptObjectTypeInfo.h:474
@@ -6723,9 +6745,9 @@ int FacialBoneRegion::QID() { return uiID; }
 
 // @f4 0x14054fa80  bsgraphics/BSGraphicsRenderTargetManager.h:166
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xF98.
-float BSGraphics_RenderTargetManager_QIncreaseSpeed(void* object)
+float BSGraphics_RenderTargetManager_QIncreaseSpeed(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0xF98);
+    return object->fRatioIncreasePerSeconds;
 }
 
 // @f4 0x14054fa90  shared/events/BGSMiscEvents.h:112
@@ -7070,8 +7092,8 @@ void* BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager()
 
 // @f4 0x14054fcb0  bsscript/BSScriptPropertyTypeInfo.h:115
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt30DiffersWithFFFFFFFF(const uint32_t* fields) {
-    return fields[12] != 0xffffffff;
+bool DwordAt30DiffersWithFFFFFFFF(const layout::BSScript_PropertyTypeInfo* fields) {
+    return fields->uiAutoVarIndex != 0xffffffff;
 }
 
 // @f4 0x14054fcc0  game/ai/camera/PlayerCamera.h:162
@@ -7149,16 +7171,16 @@ int BSResourceNiBinaryStream::QLastError() { return eLastError; }
 
 // @f4 0x14054fd80  shared/tesforms/objects/TESObjectTREE.h:71
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x100.
-float TESObjectTREE_QLeafAmplitude(void* object)
+float TESObjectTREE_QLeafAmplitude(layout::TESObjectTREE* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x100);
+    return object->Data.fLeafAmplitude;
 }
 
 // @f4 0x14054fd90  shared/tesforms/objects/TESObjectTREE.h:73
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x104.
-float TESObjectTREE_QLeafFrequency(void* object)
+float TESObjectTREE_QLeafFrequency(layout::TESObjectTREE* object)
 {
-    return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x104);
+    return object->Data.fLeafFrequency;
 }
 
 // @f4 0x14054fda0  bscore/bsstring.h:514
@@ -7201,9 +7223,9 @@ uint16_t ReadWordAt40A(const uint16_t* fields) {
 
 // @f4 0x14054fe20  bsmenu/UI.h:209
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x248.
-uint8_t UI_QMenuSystemVisible(void* object)
+uint8_t UI_QMenuSystemVisible(UI* object)
 {
-    return *(static_cast<char*>(object) + 0x248);
+    return object->bMenuSystemVisible;
 }
 
 // @f4 0x14054fe30  bsscript/BSScriptObjectTypeInfo.h:466
@@ -7257,9 +7279,9 @@ uint32_t MaskWordAt10EBy1(const uint16_t* fields) {
 
 // @f4 0x14054fed0  bsgraphics/BSGraphicsRenderTargetManager.h:173
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xFA6.
-uint8_t BSGraphics_RenderTargetManager_QOnlyIncreaseWhenMoving(void* object)
+uint8_t BSGraphics_RenderTargetManager_QOnlyIncreaseWhenMoving(layout::BSGraphics_RenderTargetManager* object)
 {
-    return *(static_cast<char*>(object) + 0xFA6);
+    return object->bUpdateResolutionOnlyWhenMoving;
 }
 
 // @f4 0x14054fee0  bsshader/ShadowSceneNode.h:417
@@ -7309,9 +7331,9 @@ extern "C" uint64_t* BSScript_ObjectTypeInfo_QProperties(BSScript_ObjectTypeInfo
 
 // @f4 0x14054ff40  bsshader/BSShaderAccumulator.h:147
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xC4.
-uint8_t BSShaderAccumulator_QRenderDecals(void* object)
+uint8_t BSShaderAccumulator_QRenderDecals(layout::BSShaderAccumulator* object)
 {
-    return *(static_cast<char*>(object) + 0xC4);
+    return object->bRenderDecals;
 }
 
 // @f4 0x14054ff50  gamebryo/corelibs/nimain/NiTexture.h:136
@@ -7330,23 +7352,23 @@ void *NiTexture_QRendererTexture(ObjectWithPointer38 *object) { return object->p
 
 // @f4 0x14054ff60  game/ai/ProcessLists.h:238
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x216.
-uint8_t ProcessLists_QRunAnimations(void* object)
+uint8_t ProcessLists_QRunAnimations(layout::ProcessLists* object)
 {
-    return *(static_cast<char*>(object) + 0x216);
+    return object->bRunAnimations;
 }
 
 // @f4 0x14054ff70  game/ai/ProcessLists.h:237
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x215.
-uint8_t ProcessLists_QRunMovement(void* object)
+uint8_t ProcessLists_QRunMovement(layout::ProcessLists* object)
 {
-    return *(static_cast<char*>(object) + 0x215);
+    return object->bRunMovement;
 }
 
 // @f4 0x14054ff80  game/ai/ProcessLists.h:236
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x214.
-uint8_t ProcessLists_QRunSchedules(void* object)
+uint8_t ProcessLists_QRunSchedules(layout::ProcessLists* object)
 {
-    return *(static_cast<char*>(object) + 0x214);
+    return object->bRunSchedules;
 }
 
 // @f4 0x14054ff90  game/interface/menus/Console.h:68
@@ -7448,20 +7470,22 @@ unsigned __int64 ObjectTypeInfo::QStaticFunctions()
 
 // @f4 0x140550060  bscore/bsstring.h:698
 namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString {
+struct BSStringT_char { char pad00[0x200]; char* pString; };   // the members used here
 
-uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t self)
+uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(BSStringT_char* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x200);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pString);
     return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140550080  bscore/bsstring.h:698
 namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString {
+struct BSStringT_char { char pad00[0x400]; char* pString; };   // the members used here
 
-uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t self)
+uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(BSStringT_char* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x400);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pString);
     return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString

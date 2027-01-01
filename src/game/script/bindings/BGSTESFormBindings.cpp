@@ -24,6 +24,9 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
+#include "TESForm.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1413edcc0  bsmain/BSModelDB.h:365
 TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -320,12 +323,15 @@ void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, TESForm* apS
 
 // @f4 0x1413ee210  game/script/bindings/BGSTESFormBindings.cpp:120
 namespace ns_BGSTESFormBindings_lambda_29ca3d0a_operator_call {
+class BSTObjectArena_BGSKeyword;
+struct lambda_29ca3d0a { BSTObjectArena_BGSKeyword* keywords; };   // the members used here
+
 extern "C" void* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 
-extern "C" void* BGSTESFormBindings_lambda_29ca3d0a_operator_call(void* self, void* unused, void* apForm)
+extern "C" void* BGSTESFormBindings_lambda_29ca3d0a_operator_call(lambda_29ca3d0a* self, void* unused, TESForm* apForm)
 {
-    if (apForm != nullptr && *(reinterpret_cast<uint8_t*>(apForm) + 0x1A) == 4) {
-        void* vtable = *reinterpret_cast<void**>(self);
+    if (apForm != nullptr && apForm->cFormType == 4) {
+        void* vtable = self->keywords;
         void* ptr = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(vtable);
         if (ptr != nullptr) {
             *reinterpret_cast<void**>(ptr) = apForm;
@@ -714,10 +720,10 @@ namespace ns_BGSTESFormBindings_lambda_248a8acf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFormBindings_lambda_248a8acf_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSTESFormBindings_lambda_248a8acf_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFormBindings_lambda_248a8acf_operator_call
@@ -727,10 +733,10 @@ namespace ns_BGSTESFormBindings_lambda_c8254ab0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESFormBindings_lambda_c8254ab0_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSTESFormBindings_lambda_c8254ab0_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESFormBindings_lambda_c8254ab0_operator_call
@@ -800,16 +806,18 @@ bool BGSTESFormBindings_lambda_4a03e9ba_helper_func_cdecl(void* entry)
 
 // @f4 0x1413eeb30  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword {
+struct BSTObjectArena_BGSKeyword { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(char* self, char* aP0)
+uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(BSTObjectArena_BGSKeyword* self, char* aP0)
 {
     char* result1 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = aP0;
     }
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x38));
+    uint32_t value2 = self->Size;
     uint32_t value3 = value2 - 1;
     return value3;
 }
@@ -817,6 +825,9 @@ uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(ch
 
 // @f4 0x1413eeb60  shared/tesforms/gameplay/BGSListForm.h:130
 namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a {
+class BSTObjectArena_BGSKeyword;
+struct lambda_29ca3d0a { BSTObjectArena_BGSKeyword* keywords; };   // the members used here
+
 extern "C" void* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
@@ -841,7 +852,7 @@ struct List {
     uint32_t unk10;
 };
 
-extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, void** arFunc)
+extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, lambda_29ca3d0a* arFunc)
 {
     uint32_t i = 0;
     if (self->ArrayOfForms_iSize > 0) {
@@ -849,7 +860,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             void** arr = self->ArrayOfForms_pBuffer;
             Sub* sub = static_cast<Sub*>(arr[i]);
             if (sub != nullptr && sub->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*arFunc);
+                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;
                 }
@@ -865,7 +876,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             uint32_t id = l->unk00[j];
             Sub* sub = static_cast<Sub*>(TESForm_GetFormByNumericID(id));
             if (sub != nullptr && sub->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*arFunc);
+                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;
                 }

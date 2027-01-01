@@ -36,16 +36,20 @@
 #include "enums/BSPlatform_Logger.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14129fe90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MainMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MainMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MainMenu_lambda_3917b636_operator_call
@@ -890,20 +894,23 @@ void MainMenu_LoadSavesCB(bool abOperationResult)
 
 // @f4 0x1412a2770  game/interface/menus/MainMenu.cpp:2527
 namespace ns_MainMenu_SaveSettings_Derived {
+struct BSTOptional_DifficultyLevel { char pad00[0x4]; bool hasValue; char pad05[0x3]; };   // the members used here
+struct MainMenu { char pad00[0x1f8]; BSTOptional_DifficultyLevel CurrentDisplayDifficultyLevel; };   // the members used here
+
 void PlayerCharacter_SetDifficultyLevel(char*, uint32_t, uint32_t, uint32_t);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_SaveSettings_Derived(char* self)
+void MainMenu_SaveSettings_Derived(MainMenu* self)
 {
-    uint8_t value1 = *((self + 0x1FC));
+    uint8_t value1 = self->CurrentDisplayDifficultyLevel.hasValue;
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x1F8));
+        uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
         char* value3 = pPlayer_2;
         PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
-        uint8_t value5 = *((self + 0x1FC));
+        uint8_t value5 = self->CurrentDisplayDifficultyLevel.hasValue;
         if (value5 != 0) {
-            *((self + 0x1FC)) = 0;
+            self->CurrentDisplayDifficultyLevel.hasValue = false;
         }
     }
 }
@@ -2371,9 +2378,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MainMenu_lambda_f8de4c7a_operator_call(HandleOwner* owner, void** aHandle)
+bool MainMenu_lambda_f8de4c7a_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);

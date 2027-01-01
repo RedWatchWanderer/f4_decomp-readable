@@ -9,6 +9,9 @@
 #include "shared/BSPathingRequest.h"
 #include "TESObjectREFR.h"
 #include "enums/BSCRC32.h"
+#include "BSPathingLocation.h"
+#include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
+#include "layout/PathingRequestSafeStraightLine.h"
 
 // @f4 0x1407985f0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:25
 namespace ns_PathingRequestSafeStraightLine_ctor {
@@ -36,13 +39,13 @@ class PathingRequestSafeStraightLine;
 extern "C" void PathingRequestClosePoint_ctor_2(void* self);
 extern "C" void* PathingRequestSafeStraightLine_vftable;
 
-extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraightLine* self, void* aRequest)
+extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraightLine* self, layout::PathingRequestSafeStraightLine* aRequest)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t* q = reinterpret_cast<uint8_t*>(aRequest);
+    layout::PathingRequestSafeStraightLine* q = aRequest;
     PathingRequestClosePoint_ctor_2(self);
     *reinterpret_cast<void**>(p) = &PathingRequestSafeStraightLine_vftable;
-    *reinterpret_cast<void**>(p + 0x188) = *reinterpret_cast<void**>(q + 0x188);
+    *reinterpret_cast<void**>(p + 0x188) = q->pTarget;
     return self;
 }
 }   // namespace ns_PathingRequestSafeStraightLine_ctor_2
@@ -436,12 +439,12 @@ struct PathingRequestClosePoint_scalar_deleting_dtor_Ref {
     volatile long refCount;
 };
 
-extern "C" void* PathingRequestSafeStraightLine_scalar_deleting_dtor(void* self, uint32_t flags)
+extern "C" void* PathingRequestSafeStraightLine_scalar_deleting_dtor(layout::PathingRequestSafeStraightLine* self, uint32_t flags)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x148);
+    layout::PathingRequestSafeStraightLine* p = self;
+    BSPathingLocation_dtor(&p->MinDistLoc);
 
-    PathingRequestClosePoint_scalar_deleting_dtor_Ref* ref = *reinterpret_cast<PathingRequestClosePoint_scalar_deleting_dtor_Ref**>(p + 0x140);
+    PathingRequestClosePoint_scalar_deleting_dtor_Ref* ref = reinterpret_cast<PathingRequestClosePoint_scalar_deleting_dtor_Ref*>(p->spValidGoalFunc.pPtr);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             typedef void (*ReleaseFn)(PathingRequestClosePoint_scalar_deleting_dtor_Ref*, int);

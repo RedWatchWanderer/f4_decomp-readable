@@ -6,6 +6,10 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BSFixedStringCS.h"
+#include "layout/HUDNotificationEvent.h"
 
 // @f4 0x140b37b50  game/interface/menus/HUDTypes.cpp:56
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
@@ -17,12 +21,12 @@ struct Cls {
     bool field_09;
 };
 
-extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, void* arEvent)
+extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, layout::HUDNotificationEvent* arEvent)
 {
-    BSFixedStringCS_ctor_2(self, static_cast<uint8_t*>(arEvent) + 8);
-    self->field_08 = *static_cast<void**>(arEvent) != HUDCRC32_HDT_OBJECTIVE_ADDED;
-    if (*static_cast<void**>(arEvent) == HUDCRC32_HDT_OBJECTIVE_ADDED &&
-        (static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(arEvent) + 0x18))[0x20] & 1) > 0) {
+    BSFixedStringCS_ctor_2(self, &arEvent->MessageTitle);
+    self->field_08 = arEvent->MessageType.pData != HUDCRC32_HDT_OBJECTIVE_ADDED;
+    if (arEvent->MessageType.pData == HUDCRC32_HDT_OBJECTIVE_ADDED &&
+        (*reinterpret_cast<uint8_t*>(&arEvent->pObjective->uiFlags) & 1) > 0) {
         self->field_09 = true;
         return self;
     }

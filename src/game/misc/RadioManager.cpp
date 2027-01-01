@@ -63,6 +63,10 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSHandleRefObject.h"
 #include "enums/BSPathing_DOOR_LOCK_DISPOSITION.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140cc0a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_3917b636_operator_call {
@@ -75,9 +79,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool RadioManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool RadioManager_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -322,18 +326,20 @@ void RadioManager_TunePlayerRadio(float afFreq, bool apArg2)
 
 // @f4 0x140cc1a60  game/misc/RadioManager.cpp:2175
 namespace ns_RadioManager_QCurrentPlayerFreq {
+struct ReceiverData { char pad00[0x4c]; float fCurrFreq; };   // the members used here
+
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockRead(void* lock);
-extern "C" void* pPipboyReceiver;
+extern "C" ReceiverData* pPipboyReceiver;
 extern "C" uint8_t RadioStateLock;
 
 extern "C" float RadioManager_QCurrentPlayerFreq()
 {
     BSReadWriteLock_LockForRead(&RadioStateLock);
-    void* p = pPipboyReceiver;
+    ReceiverData* p = pPipboyReceiver;
     float result;
     if (p != nullptr) {
-        result = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(p) + 0x4C);
+        result = p->fCurrFreq;
     } else {
         result = 0.0f;
     }
@@ -375,17 +381,19 @@ bool RadioManager_IsPlayerInOuterRange(float afTestFreq)
 
 // @f4 0x140cc1cf0  game/misc/RadioManager.cpp:2222
 namespace ns_RadioManager_QPlayerRadioEnabled {
+struct ReceiverData { char pad00[0x5c]; bool bEnabled; };   // the members used here
+
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 extern "C" void* RadioStateLock;
-extern "C" void* pPipboyReceiver;
+extern "C" ReceiverData* pPipboyReceiver;
 
 extern "C" bool RadioManager_QPlayerRadioEnabled()
 {
     BSReadWriteLock_LockForRead(&RadioStateLock);
-    void* p = pPipboyReceiver;
+    ReceiverData* p = pPipboyReceiver;
     bool result;
-    if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x5c) != 0) {
+    if (p != nullptr && p->bEnabled != 0) {
         result = true;
     } else {
         result = false;
@@ -1610,11 +1618,13 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
 
 // @f4 0x140cc4910  game/misc/RadioManager.cpp:411
 namespace ns_GetActiveReceivers {
+struct BSScrapArray { char pad00[0x18]; unsigned int iSize; };   // the members used here
+
 void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(char*, void*);
 extern char ReceiverMap_at_8[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GetActiveReceivers(char* arTransData, char* arRcvrA)
+uint32_t GetActiveReceivers(char* arTransData, BSScrapArray* arRcvrA)
 {
     struct Local20 {
         char* f0;
@@ -1622,9 +1632,9 @@ uint32_t GetActiveReceivers(char* arTransData, char* arRcvrA)
     };
     Local20 out1;
     out1.f0 = arTransData;
-    out1.f8 = arRcvrA;
+    out1.f8 = reinterpret_cast<char*>(arRcvrA);
     BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(ReceiverMap_at_8, &out1);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arRcvrA + 0x18));
+    uint32_t value2 = arRcvrA->iSize;
     bool value3 = value2 > 0;
     return value3;
 }
@@ -1775,18 +1785,22 @@ ReceiverData* GetFirstActiveReceiver(ObjectRefHandle ahTransRef)
 
 // @f4 0x140cc4af0  game/misc/RadioManager.cpp:432
 namespace ns_RadioManager_lambda_5d8f05d7_operator_call {
+struct ReceiverData;
+struct TransmitterData;
+struct lambda_5d8f05d7 { TransmitterData** ptransData; ReceiverData** pretval; };   // the members used here
+
 uint64_t ReceiverData_ActivelyReceives(uint64_t, uint64_t);
 
-bool RadioManager_lambda_5d8f05d7_operator_call(uint64_t *self,uint64_t argument2,uint64_t apRcvrData)
+bool RadioManager_lambda_5d8f05d7_operator_call(lambda_5d8f05d7* self,uint64_t argument2,uint64_t apRcvrData)
 
 {
   char activelyReceives;
 
-  activelyReceives = (char)(ReceiverData_ActivelyReceives((uint64_t)(apRcvrData),(uint64_t)(*(uint64_t *)*self)));
+  activelyReceives = (char)(ReceiverData_ActivelyReceives((uint64_t)(apRcvrData),(uint64_t)(*(uint64_t *)self->ptransData)));
   if (activelyReceives != '\0') {
-    *(uint64_t *)self[1] = apRcvrData;
+    *(uint64_t *)self->pretval = apRcvrData;
   }
-  return *(int64_t *)self[1] == 0;
+  return *(int64_t *)self->pretval == 0;
 }
 }   // namespace ns_RadioManager_lambda_5d8f05d7_operator_call
 
@@ -2939,10 +2953,10 @@ namespace ns_RadioManager_lambda_a048067f_helper_func_cdecl {
 void RadioManager_lambda_a048067f_operator_call(uint32_t, uint32_t*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void RadioManager_lambda_a048067f_helper_func_cdecl(char* ahTransRef, void* apTransData)
+void RadioManager_lambda_a048067f_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahTransRef);
+    uint32_t value1 = ahTransRef->iBits;
     out1 = value1;
     RadioManager_lambda_a048067f_operator_call(0, &out1, apTransData);
 }
@@ -3662,16 +3676,18 @@ int RadioManager_lambda_4ff32c8f_helper_func_cdecl()
 
 // @f4 0x140cc7900  game/misc/RadioManager.cpp:1713
 namespace ns_RadioManager_lambda_5013f851_operator_call {
+struct lambda_5013f851 { TESObjectREFR* arTransmitterRef; };   // the members used here
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void RegisterRadioTransmitterImpl(void* self, uint32_t a, void* b, uint32_t c);
 
-extern "C" int RadioManager_lambda_5013f851_operator_call(void* self, void* aRepeaterHndl)
+extern "C" int RadioManager_lambda_5013f851_operator_call(lambda_5013f851* self, void* aRepeaterHndl)
 {
     void* sprepeaterRef = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aRepeaterHndl, &sprepeaterRef);
     void* ptr = sprepeaterRef;
     if (ptr != nullptr) {
-        void* r8 = *reinterpret_cast<void**>(self);
+        void* r8 = self->arTransmitterRef;
         RegisterRadioTransmitterImpl(ptr, 0, r8, 0);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
@@ -3704,9 +3720,9 @@ namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
 
-extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(void* self)
+extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* self)
 {
-    uint32_t value = *static_cast<uint32_t*>(self);
+    uint32_t value = self->iBits;
     void* result = nullptr;
     uint32_t key = value;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&key, &result);
@@ -3852,14 +3868,16 @@ int32_t WriteFloat(Context* self, float ffreq)
 
 // @f4 0x140cc7da0  game/misc/RadioManager.cpp:2163
 namespace ns_RadioManager_lambda_593b10fd_operator_call {
+struct lambda_593b10fd { unsigned int* auiSceneID; };   // the members used here
+
 extern "C" void BSCRC32_GenerateCRC_2(void* self, uint32_t a, uint32_t b);
 extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(void* self, void* a, void* b, void* c, void* d);
 extern "C" void StaticObjectCache_SceneChannel_32_Release(void* a, void* b);
 extern "C" void* SceneChannelCache_2;
 
-extern "C" uint32_t RadioManager_lambda_593b10fd_operator_call(void** self, uint32_t a, uint8_t* r8)
+extern "C" uint32_t RadioManager_lambda_593b10fd_operator_call(lambda_593b10fd* self, uint32_t a, uint8_t* r8)
 {
-    void* rbx = *self;
+    void* rbx = self->auiSceneID;
     void* local50 = nullptr;
     uint8_t* rdi = r8 + 8;
     uint32_t edx = *reinterpret_cast<uint32_t*>(rbx);
@@ -3886,10 +3904,10 @@ namespace ns_RadioManager_lambda_298336ac_helper_func_cdecl {
 void RadioManager_lambda_298336ac_operator_call(uint32_t, uint32_t*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void RadioManager_lambda_298336ac_helper_func_cdecl(char* ahTransRef, void* apTransData)
+void RadioManager_lambda_298336ac_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahTransRef, void* apTransData)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahTransRef);
+    uint32_t value1 = ahTransRef->iBits;
     out1 = value1;
     RadioManager_lambda_298336ac_operator_call(0, &out1, apTransData);
 }
@@ -4187,20 +4205,22 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_0eebc84f_oper
 
 // @f4 0x140cc8440  game/misc/RadioManager.cpp:2322
 namespace ns_RadioManager_lambda_140beac6_operator_call {
+struct lambda_140beac6 { layout::BSPointerHandle_TESObjectREFR* ahTransRef; };   // the members used here
+
 // src: PC_PDB_2019 0x140cc8440 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t SceneChannelCache_2[];
 void BSTScatterTableBase_ConditionalRemoveImpl_SceneChannel(uint8_t*, uint8_t*);
 void StaticObjectCache_SceneChannel_32_Release(uint8_t*, uint8_t*);
 
-uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, uint64_t apChannel, uint64_t arbRemoveChannel)
+uint32_t RadioManager_lambda_140beac6_operator_call(lambda_140beac6* self, uint64_t a1, uint64_t apChannel, uint64_t arbRemoveChannel)
 {
     uint8_t* a2_in = (uint8_t*)apChannel;
     uint64_t l28[4];
     uint8_t h8;
     uint64_t t0;
     apChannel = (uint64_t)a2_in;
-    *(uint64_t*)(l28) = *(uint64_t*)(self);
+    *(uint64_t*)(l28) = reinterpret_cast<uint64_t>(self->ahTransRef);
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
     h8 = (uint8_t)0x0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)(uint8_t*)&apChannel;
@@ -4596,10 +4616,10 @@ namespace ns_RadioManager_lambda_cc24b6d2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool RadioManager_lambda_cc24b6d2_operator_call(unsigned int* apValue, void** aHandle)
+bool RadioManager_lambda_cc24b6d2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RadioManager_lambda_cc24b6d2_operator_call
@@ -4609,10 +4629,10 @@ namespace ns_RadioManager_lambda_5b38cf02_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool RadioManager_lambda_5b38cf02_operator_call(unsigned int* apValue, void** aHandle)
+bool RadioManager_lambda_5b38cf02_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RadioManager_lambda_5b38cf02_operator_call
@@ -4622,10 +4642,10 @@ namespace ns_RadioManager_lambda_7b7881b3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RadioManager_lambda_7b7881b3_operator_call(unsigned int* apValue, void** aHandle)
+bool RadioManager_lambda_7b7881b3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RadioManager_lambda_7b7881b3_operator_call
@@ -4836,7 +4856,7 @@ struct ScatterTable
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
     if (apTable) {
@@ -4844,7 +4864,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->key == arKey->iBits) {
                     removed = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
@@ -4900,7 +4920,7 @@ struct Table {
 };
 
 // Removes the entry for the key from the slot array and reports its value.
-bool BSTScatterTableKernel_ConditionalRemoveAt_Handles(Table* table, Entry* apTable, uint32_t auiHashValue, const uint32_t* arKey, Value** arFunctor)
+bool BSTScatterTableKernel_ConditionalRemoveAt_Handles(Table* table, Entry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, Value** arFunctor)
 {
     bool found = false;
     if (apTable)
@@ -4909,7 +4929,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Handles(Table* table, Entry* apTa
         Entry* entry = &apTable[index];
         if (entry->next)
         {
-            uint32_t wanted = *arKey;
+            uint32_t wanted = arKey->iBits;
             Entry* prev = 0;
             do
             {
@@ -7260,7 +7280,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RadioManager(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_RadioManager(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -7270,7 +7290,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager(TableHeader* table, TableEntry* ap
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -7304,7 +7324,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RadioManager_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_RadioManager_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -7314,7 +7334,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_2(TableHeader* table, TableEntry* 
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -7348,7 +7368,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RadioManager_3(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_RadioManager_3(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -7358,7 +7378,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_3(TableHeader* table, TableEntry* 
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -7436,7 +7456,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RadioManager_5(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_RadioManager_5(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -7446,7 +7466,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_5(TableHeader* table, TableEntry* 
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -9011,14 +9031,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_RadioManager(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_RadioManager(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_RangeInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_RadioManager(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_RadioManager(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_RadioManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RangeInfo(object);
@@ -9037,14 +9057,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_RadioManager_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_RadioManager_2(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_ReceiverData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_RadioManager_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_RadioManager_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_RadioManager_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_ReceiverData(object);
@@ -9063,14 +9083,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_RadioManager_3(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_RadioManager_3(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_RadioManager_3(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_RadioManager_3(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_RadioManager_3(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData(object);
@@ -9089,14 +9109,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_RadioManager_4(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_RadioManager_4(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_TransmitterData(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_RadioManager_4(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_RadioManager_4(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_RadioManager_4(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_TransmitterData(object);
@@ -9115,14 +9135,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_RadioManager_5(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_RadioManager_5(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_Handles(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_RadioManager_5(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_RadioManager_5(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_RadioManager_5(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_Handles(object);
@@ -10637,6 +10657,17 @@ void BSTScatterTableBase_dtor_uint_SceneChannel(Collection* object)
 
 // @f4 0x140ccebd0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_float_int {
+struct BSTScatterTableEntry_float;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_float* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10652,10 +10683,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_float_int(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_float_int(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -10664,14 +10695,16 @@ void BSTScatterTableBase_dtor_float_int(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_float_int
 
@@ -11454,6 +11487,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SceneChannel_BSTScatterTableDefa
 
 // @f4 0x140ccfc70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_float_int {
+struct BSTScatterTableEntry_float { char pad00[0x8]; BSTScatterTableEntry_float* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11468,10 +11503,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_float_int(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_float_int(BSTScatterTableEntry_float* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -11511,6 +11546,8 @@ Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_RangeInfo(uint32_t fla
 
 // @f4 0x140ccfd10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ReceiverData {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11525,10 +11562,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ReceiverData(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_ReceiverData(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -11536,6 +11573,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ReceiverData(void** self, uint32
 
 // @f4 0x140ccfd60
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_RepeaterData {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11550,10 +11589,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_RepeaterData(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_RepeaterData(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -13882,10 +13921,10 @@ struct HashTable
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_RangeInfo(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_RangeInfo(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -13895,7 +13934,7 @@ bool BSTScatterTableBase_GetAtImpl_RangeInfo(HashTable* table, const uint32_t* a
         {
             do
             {
-                if (bucket->key == *aKey)
+                if (bucket->key == aKey->iBits)
                 {
                     found = bucket;
                     break;
@@ -14087,11 +14126,11 @@ static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t has
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_Handles(HashTable* table, const uint32_t* aKey, Handles* aValue)
+bool BSTScatterTableBase_GetAtImpl_Handles(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey, Handles* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    HashEntry* entry = Find(table, table->entries, hash, aKey);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
+    HashEntry* entry = Find(table, table->entries, hash, reinterpret_cast<const uint32_t*>(aKey));
     bool found = entry ? true : false;
     if (found)
         *aValue = entry->value;
@@ -15323,7 +15362,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_TransmitterData(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_QContainsKey_TransmitterData(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -15331,7 +15370,7 @@ bool BSTScatterTableKernel_QContainsKey_TransmitterData(HashTable* table, HashEn
         entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -15365,16 +15404,16 @@ struct HashTable
     HashEntry* entries;   // 0x20
 };
 
-bool BSTScatterTableBase_QContainsKeyImpl_TransmitterData(HashTable* table, const unsigned int* aKey)
+bool BSTScatterTableBase_QContainsKeyImpl_TransmitterData(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }

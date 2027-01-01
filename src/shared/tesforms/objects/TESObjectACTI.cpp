@@ -84,6 +84,8 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_RadioReceiverData.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_TESCondition.h"
 
 // @f4 0x1403278f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -5504,9 +5506,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI(layout::BSTScatterTableKernel_unsigned_int_RadioReceiverData* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI
 
@@ -5519,9 +5521,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_2(layout::BSTScatterTableKernel_unsigned_int_RadioReceiverData* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_2
 
@@ -5534,9 +5536,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_3(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_3(layout::BSTScatterTableKernel_unsigned_int_TESCondition* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_3
 
@@ -5549,14 +5551,16 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_4(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_4(layout::BSTScatterTableKernel_unsigned_int_TESCondition* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_4
 
 // @f4 0x14032c600  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_5 {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry18
 {
 	void* pA;
@@ -5564,14 +5568,16 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_5(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_5(BSTScatterTableKernel* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_5
 
 // @f4 0x14032c620  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_6 {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry18
 {
 	void* pA;
@@ -5579,24 +5585,24 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_6(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_6(BSTScatterTableKernel* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESObjectACTI_6
 
 // @f4 0x14032c640  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs(layout::BSTScatterTableKernel_unsigned_int_RadioReceiverData* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x14032c650  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESCondition(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_TESCondition(layout::BSTScatterTableKernel_unsigned_int_TESCondition* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x14032c660  bscore/BSTScatterTable.h:213

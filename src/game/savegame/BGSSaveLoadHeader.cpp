@@ -13,16 +13,22 @@
 #include "shared/NiRefObj.h"
 #include "enums/BSGraphics.h"
 #include "enums/UI_SCREENSHOT_TYPE.h"
+#include "types/BGSSaveLoadFileEntry.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140ce8ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadHeader_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call
@@ -312,10 +318,10 @@ namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_3c80042a_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadHeader_lambda_3c80042a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call
@@ -325,10 +331,10 @@ namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadHeader_lambda_656f2fe7_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadHeader_lambda_656f2fe7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call
@@ -432,15 +438,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetPlayTime(char* self, char* apString)
+void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((self + 0x20));
+    char* value2 = self->pPlayTime;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((self + 0x20)) = apString;
+    self->pPlayTime = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
@@ -452,15 +458,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetPlayerName(char* self, char* apString)
+void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    char* value2 = self->pPlayerName;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((self + 0x8)) = apString;
+    self->pPlayerName = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
@@ -472,15 +478,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetRaceName(char* self, char* apString)
+void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((self + 0x28));
+    char* value2 = self->pRaceName;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((self + 0x28)) = apString;
+    self->pRaceName = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 

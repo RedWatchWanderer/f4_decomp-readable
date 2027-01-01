@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "NiAVObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x140ce8940  game/savegame/BGSSaveLoadGlobalFunc.cpp:19
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* self, const char* str);
@@ -49,10 +50,10 @@ namespace ns_BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call

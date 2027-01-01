@@ -7,6 +7,8 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "types/AnimationGraph.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140f8c370  game/ai/animation/AnimationGraph.cpp:20
 namespace ns_AnimationGraph_ctor {
@@ -95,9 +97,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, void** handle)
+bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -110,10 +112,10 @@ namespace ns_AnimationGraph_lambda_7bf5cd20_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationGraph_lambda_7bf5cd20_operator_call(unsigned int* apValue, void** aHandle)
+bool AnimationGraph_lambda_7bf5cd20_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationGraph_lambda_7bf5cd20_operator_call

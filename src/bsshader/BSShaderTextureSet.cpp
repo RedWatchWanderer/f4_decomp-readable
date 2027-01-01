@@ -14,6 +14,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiStream.h"
 #include "types/BSTextureSet.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1427bcd50  bsshader/BSShaderTextureSet.cpp:32
 namespace ns_BSTextureSet_LoadBinary {
@@ -731,10 +732,10 @@ unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

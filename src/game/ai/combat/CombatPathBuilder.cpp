@@ -58,6 +58,15 @@
 #include "enums/RAYCAST_REQUEST_TYPE.h"
 #include "types/CombatNavmeshSearch.h"
 #include "enums/RAYCASTPATH_RESULT.h"
+#include "layout/BSPathingSolution.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_BSPathingNode_BSScrapArrayAllocator.h"
+#include "layout/BSTSmartPointer_BSPathingSolution.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatMathUtilities_GenericShape.h"
+#include "layout/CombatPathBuilder.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -113,9 +122,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatPathBuilder_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatPathBuilder_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -226,13 +235,13 @@ typedef bool (*CombatPathBuilder_lambda_1d2006d3_operator_call_Test)(unsigned ch
 
 extern CombatPathBuilder_lambda_1d2006d3_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, unsigned char* arShape)
+int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, layout::CombatMathUtilities_GenericShape* arShape)
 {
-    if (arShape[3] & 0x80)
+    if (arShape->pBuffer[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
-        if (result != (unsigned char)(arShape[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->pBuffer[2]][other[2]](reinterpret_cast<unsigned char*>(arShape), other);
+        if (result != (unsigned char)(arShape->pBuffer[3] & 1))
             return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -2122,15 +2131,15 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 // @f4 0x1411e50e0  game/ai/combat/CombatPathBuilder.cpp:643
 namespace ns_CombatPathBuilder_GetTargetRadius {
 
-float CombatPathBuilder_GetTargetRadius(uint64_t self)
+float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xad);
+    layout::BSPathingSolution* value1 = self->spSolution.pPtr;
+    const uint8_t value2 = value1->bRequestGoalUnused;
     if (!(value2 == 0)) {
         const float value3 = 10.0f;
         return value3;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->spRequest.pPtr);
     const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
     return value4;
 }
@@ -2168,18 +2177,18 @@ float CombatPathBuilder::GetTargetHeight() const
 }   // namespace ns_CombatPathBuilder_GetTargetHeight
 
 // @f4 0x1411e5140  game/ai/combat/CombatPathBuilder.cpp:552
-uint32_t CombatPathBuilder_AdvanceStage(uint64_t self)
+uint32_t CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x48);
+    const uint32_t value1 = self->eState;
     if (!(value1 <= 1)) {
         if (!(value1 != 2)) {
-            *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+            self->eState = 0;
             return value1;
         }
         return value1;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = (*reinterpret_cast<const uint32_t*>(self + 0x4c) + 1);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+    self->uiStage = (self->uiStage + 1);
+    self->eState = 0;
     return value1;
 }
 
@@ -3636,10 +3645,10 @@ namespace ns_CombatPathBuilder_lambda_a99c5b84_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathBuilder_lambda_a99c5b84_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathBuilder_lambda_a99c5b84_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathBuilder_lambda_a99c5b84_operator_call
@@ -3649,10 +3658,10 @@ namespace ns_CombatPathBuilder_lambda_08499a81_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathBuilder_lambda_08499a81_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathBuilder_lambda_08499a81_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathBuilder_lambda_08499a81_operator_call
@@ -6036,29 +6045,33 @@ PointerListB* BSScrapArray_BSNavmeshEdgeLocation_ctor(PointerListB* self)
 
 // @f4 0x1411ea3f0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSNavmesh {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_ctor_BSNavmesh(void** apThis)
+void** BSScrapArray_ctor_BSNavmesh(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSNavmesh
 
 // @f4 0x1411ea420  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSPathingNode_ctor_CombatPathBuilder {
+struct BSScrapArray_BSPathingNode { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_BSPathingNode_ctor_CombatPathBuilder(void** apThis)
+void** BSScrapArray_BSPathingNode_ctor_CombatPathBuilder(BSScrapArray_BSPathingNode* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_BSPathingNode_ctor_CombatPathBuilder
 
@@ -6152,15 +6165,17 @@ void* BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x1411ea560  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_CombatPathBuilder {
+struct BSTArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(void** apThis)
+void** BSTArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(BSTArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_ctor_CombatPathBuilder
 
@@ -6168,13 +6183,13 @@ void** BSTArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder {
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder(void** apThis)
+void** BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder
 
@@ -7385,7 +7400,7 @@ void BSTArray_Clear_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_B
 void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_t self,char abFreeMemory)
+void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,char abFreeMemory)
 
 {
 
@@ -7393,13 +7408,13 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_
 
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
 
-    if (*(uint32_t *)(self + 0x18) != 0) {
+    if (self->iSize != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+      value2 = (uint64_t)self->iSize;
 
       do {
 
@@ -7419,7 +7434,7 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_
 
     }
 
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
 
   }
 

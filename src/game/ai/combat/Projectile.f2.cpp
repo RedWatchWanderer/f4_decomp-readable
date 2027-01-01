@@ -45,6 +45,7 @@
 #include "types/BGSImpactManager.h"
 #include "types/MagicCaster.h"
 #include "types/BSTempEffectParticle.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x140fcc3b0  game/ai/combat/Projectile.cpp:1867
 namespace ns_Projectile_Update {
@@ -782,10 +783,10 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
 // @f4 0x140fd3b20  game/ai/combat/Projectile.cpp:5569
 extern unsigned char ProjectilePowerStr[];
 extern unsigned char ProjectilePowerStrFloat[];
-unsigned char BShkbAnimationGraph_SetVariableImpl_float(__int64, __int64, float);
-void BShkbAnimationGraph_SetVariableImpl_int(__int64, __int64, int);
+unsigned char BShkbAnimationGraph_SetVariableImpl_float(BShkbAnimationGraph*, __int64, float);
+void BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, __int64, int);
 
-unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 obj2)
+unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::BSTSmartPointer_BShkbAnimationGraph* obj2)
 {
     __int64 ptr;
     __int64 ptr2;
@@ -793,7 +794,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
     float f2;
     float f3;
     float f4;
-    BShkbAnimationGraph_SetVariableImpl_int(*(__int64*)obj2, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
+    BShkbAnimationGraph_SetVariableImpl_int(obj2->pPtr, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
     ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
     if (ptr != 0) {
         ptr2 = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
@@ -816,7 +817,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
     }
     f3 = *(float *)&((fields::Projectile *)obj)->eCastingSource;
     done2:
-    BShkbAnimationGraph_SetVariableImpl_float(*(__int64*)obj2, (__int64)ProjectilePowerStrFloat, f3);
+    BShkbAnimationGraph_SetVariableImpl_float(obj2->pPtr, (__int64)ProjectilePowerStrFloat, f3);
     return 1;
 }
 

@@ -16,6 +16,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "types/BSNavmeshWaypoint.h"
+#include "layout/BSPointerHandle_Actor.h"
 
 // @f4 0x140018810  shared/ai/BGSProcedureRange.cpp:1895
 namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint {
@@ -435,9 +436,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const layout::BSPointerHandle_Actor* value)
 {
-	return array->PushBack(*value);
+	return array->PushBack(value->iBits);
 }
 
 // @f4 0x1400241b0  bscore/BSTArray.inl:1486

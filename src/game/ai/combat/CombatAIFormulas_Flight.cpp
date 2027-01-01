@@ -6,16 +6,23 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "types/CombatAIFormulas.h"
+#include "types/CombatStyleFlightData.h"
+#include "types/TESCombatStyle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14123d2a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Flight_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Flight_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Flight_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Flight_lambda_3917b636_operator_call
@@ -67,7 +74,7 @@ float CombatAIFormulas_CalcOrbitTime()
 }   // namespace ns_CombatAIFormulas_CalcOrbitTime
 
 // @f4 0x14123d380  game/ai/combat/CombatAIFormulas_Flight.cpp:51
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatDiveBombChanceMin_uValue_str;
 extern float fCombatDiveBombChanceMax_uValue_str;
@@ -76,13 +83,13 @@ extern float fCombatDiveBombChanceMax_uValue_str;
 // fCombatDiveBombChanceMin_uValue_str and fCombatDiveBombChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcDiveBombChance(void* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC4), fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fDiveBombChance, fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
 }
 
 // @f4 0x14123d3b0  game/ai/combat/CombatAIFormulas_Flight.cpp:62
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatHoverChanceMin_uValue_str;
 extern float fCombatHoverChanceMax_uValue_str;
@@ -91,13 +98,13 @@ extern float fCombatHoverChanceMax_uValue_str;
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcHoverChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC0), fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fHoverChance, fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
 }
 
 
 // @f4 0x14123d3e0  game/ai/combat/CombatAIFormulas_Flight.cpp:73
 namespace ns_CombatAIFormulas_CalcHoverTime {
-extern "C" void* Actor_GetCombatStyle();
+extern "C" TESCombatStyle* Actor_GetCombatStyle();
 extern "C" float CombatAIFormulas_Interpolate(float a, float b, float t);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatHoverTimeMax_uValue_str;
@@ -105,8 +112,8 @@ extern "C" float fCombatHoverTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcHoverTime()
 {
-    void* pcombatStyle = Actor_GetCombatStyle();
-    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xCC);
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    float t = pcombatStyle->FlightData.fHoverTimeMult;
     float fmaxtime = CombatAIFormulas_Interpolate(t, fCombatHoverTimeMin_uValue_str, fCombatHoverTimeMax_uValue_str);
     return BSRandom_Float(fCombatHoverTimeMin_uValue_str, fmaxtime);
 }
@@ -114,7 +121,7 @@ extern "C" float CombatAIFormulas_CalcHoverTime()
 
 // @f4 0x14123d420  game/ai/combat/CombatAIFormulas_Flight.cpp:85
 namespace ns_CombatAIFormulas_CalcHoverStrafeTime {
-extern "C" void* Actor_GetCombatStyle();
+extern "C" TESCombatStyle* Actor_GetCombatStyle();
 extern "C" float CombatAIFormulas_Interpolate(float a, float b, float t);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatHoverStrafeTimeMax_uValue_str;
@@ -122,15 +129,15 @@ extern "C" float fCombatHoverStrafeTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcHoverStrafeTime()
 {
-    void* pcombatStyle = Actor_GetCombatStyle();
-    float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xCC);
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    float t = pcombatStyle->FlightData.fHoverTimeMult;
     float fmaxtime = CombatAIFormulas_Interpolate(t, fCombatHoverStrafeTimeMin_uValue_str, fCombatHoverStrafeTimeMax_uValue_str);
     return BSRandom_Float(fCombatHoverStrafeTimeMin_uValue_str, fmaxtime);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverStrafeTime
 
 // @f4 0x14123d460  game/ai/combat/CombatAIFormulas_Flight.cpp:97
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatGroundAttackChanceMin_uValue_str;
 extern float fCombatGroundAttackChanceMax_uValue_str;
@@ -139,12 +146,12 @@ extern float fCombatGroundAttackChanceMax_uValue_str;
 // fCombatGroundAttackChanceMin_uValue_str and fCombatGroundAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcGroundAttackChance(void* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC8), fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fGroundAttackChance, fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
 }
 
 // @f4 0x14123d490  game/ai/combat/CombatAIFormulas_Flight.cpp:108
 namespace ns_CombatAIFormulas_CalcGroundAttackTime {
-extern "C" void* Actor_GetCombatStyle();
+extern "C" TESCombatStyle* Actor_GetCombatStyle();
 extern "C" float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatGroundAttackTimeMax_uValue_str;
@@ -152,8 +159,8 @@ extern "C" float fCombatGroundAttackTimeMin_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 {
-    void* pcombatStyle = Actor_GetCombatStyle();
-    float xmm0 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0xd0);
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    float xmm0 = pcombatStyle->FlightData.fGroundAttackTimeMult;
     float fmaxtime = CombatAIFormulas_Interpolate(xmm0, fCombatGroundAttackTimeMin_uValue_str, fCombatGroundAttackTimeMax_uValue_str);
     return BSRandom_Float(fCombatGroundAttackTimeMin_uValue_str, fmaxtime);
 }
@@ -162,7 +169,7 @@ extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 // @f4 0x14123d4d0  game/ai/combat/CombatAIFormulas_Flight.cpp:120
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatPerchAttackChanceMin_uValue_str;
 extern float fCombatPerchAttackChanceMax_uValue_str;
@@ -171,7 +178,7 @@ extern float fCombatPerchAttackChanceMax_uValue_str;
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcPerchAttackChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xD4), fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fPerchAttackChance, fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
 }
 
 
@@ -201,7 +208,7 @@ float CombatAIFormulas_CalcPerchAttackTime()
 // @f4 0x14123d540  game/ai/combat/CombatAIFormulas_Flight.cpp:143
 
 class Actor;
-char* Actor_GetCombatStyle(void* object);
+TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlyingAttackChanceMin_uValue_str;
 extern float fCombatFlyingAttackChanceMax_uValue_str;
@@ -210,7 +217,7 @@ extern float fCombatFlyingAttackChanceMax_uValue_str;
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 {
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xDC), fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fFlyingAttackChance, fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
 }
 
 
@@ -218,10 +225,10 @@ float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -230,10 +237,10 @@ namespace ns_CombatAIFormulas_Flight_lambda_a982ae81_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Flight_lambda_a982ae81_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Flight_lambda_a982ae81_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Flight_lambda_a982ae81_operator_call

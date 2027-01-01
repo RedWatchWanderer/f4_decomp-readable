@@ -68,6 +68,12 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "Actor.h"
 #include "enums/BSContainer.h"
+#include "layout/BSSimpleList_TESObjectREFR.h"
+#include "layout/BSTHashMapBase_int_TESObjectCELL.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/NiTMapBase_DFALL_NiTMapItem_TESFile.h"
+#include "layout/TESObjectREFR.h"
+#include "layout/TESWorldSpace.h"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -1211,10 +1217,10 @@ bool TESWorldSpace::GetHasBorderRegion() const
 }   // namespace ns_TESWorldSpace_GetHasBorderRegion
 
 // @f4 0x140493220  shared/tesforms/world/TESWorldSpace.cpp:2459
-void TESWorldSpace_SetHasBorderRegion(void* worldSpace, bool enabled)
+void TESWorldSpace_SetHasBorderRegion(layout::TESWorldSpace* worldSpace, bool enabled)
 {
-    char* record = static_cast<char*>(worldSpace);
-    uint8_t& flags = *reinterpret_cast<uint8_t*>(record + 0x88);
+    layout::TESWorldSpace* record = worldSpace;
+    uint8_t& flags = record->cFlags;
     if (enabled)
         flags |= 4;
     else
@@ -1416,8 +1422,8 @@ void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
 
 // @f4 0x140493370  shared/tesforms/world/TESWorldSpace.cpp:2546
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAt88By7(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[136]) >> 0x7;
+uint32_t ShiftRightByteAt88By7(const layout::TESWorldSpace* fields) {
+    return static_cast<uint32_t>(fields->cFlags) >> 0x7;
 }
 
 // @f4 0x140493390  shared/tesforms/world/TESWorldSpace.cpp:2553
@@ -1486,9 +1492,9 @@ float TESWorldSpace::GetDefaultLandHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultLandHeight
 
 // @f4 0x1404933f0  shared/tesforms/world/TESWorldSpace.cpp:2297
-void TESWorldSpace_SetDefaultLandHeight(void* self, float value)
+void TESWorldSpace_SetDefaultLandHeight(layout::TESWorldSpace* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x218) = value;
+    self->fDefaultLandHeight = value;
 }
 
 // @f4 0x140493400  shared/tesforms/world/TESWorldSpace.cpp:2304
@@ -1547,9 +1553,9 @@ float TESWorldSpace::GetDefaultWaterHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultWaterHeight
 
 // @f4 0x140493440  shared/tesforms/world/TESWorldSpace.cpp:2315
-void TESWorldSpace_SetDefaultWaterHeight(void* self, float value)
+void TESWorldSpace_SetDefaultWaterHeight(layout::TESWorldSpace* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x21c) = value;
+    self->fDefaultWaterHeight = value;
 }
 
 // @f4 0x140493450  shared/tesforms/world/TESWorldSpace.cpp:2322
@@ -1558,9 +1564,9 @@ extern void *TESWorldSpace_GetLocation(void *object);
 extern void *BGSLocation_GetEncounterZone(void *source, bool create);
 // src: reasoned — uses cached data or requests a creatable fallback from the
 // object.
-void *ResolveCachedOrCreatedData(void *object) {
+void *ResolveCachedOrCreatedData(layout::TESWorldSpace* object) {
   void *pzone =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(object) + 0x228);
+      object->pEncounterZone;
   if (!pzone) {
     void *ploc = TESWorldSpace_GetLocation(object);
     if (ploc)
@@ -2965,13 +2971,13 @@ extern void TESObjectCELL_AddReference_TESObjectCELL_Reference(void *owner, void
 inline bool IsReferenceOwnerLocked(uint32_t flags) { return (flags >> 14) & 1; }
 // src: reasoned — updates reference ownership unless its ownership flag is
 // locked.
-void UpdateUnlockedReferenceOwner(void *context, void *apRef) {
+void UpdateUnlockedReferenceOwner(void *context, layout::TESObjectREFR* apRef) {
   if (apRef) {
-    uint8_t *data = static_cast<uint8_t *>(apRef);
+    layout::TESObjectREFR* data = apRef;
     if (!IsReferenceOwnerLocked(
-            *reinterpret_cast<const uint32_t *>(data + 0x10))) {
+            data->iFormFlags)) {
       void *pcell = TESWorldSpace_CreatePersistentCell(context);
-      void *current = ExtraDataList_GetPersistentCell(*reinterpret_cast<void **>(data + 0x100));
+      void *current = ExtraDataList_GetPersistentCell(data->spExtraList.pPtr);
       if (current != pcell)
         TESObjectCELL_AddReference_TESObjectCELL_Reference(pcell, apRef, false);
     }
@@ -3362,7 +3368,7 @@ struct CellMapEntry
 struct TESWorldSpace
 {
 	void* TESWorldSpace_GetLocation();
-	void* TESWorldSpace_GetLocationForWorldCoord(const float* a_pos);
+	void* TESWorldSpace_GetLocationForWorldCoord(const NiPoint3* a_pos);
 
 	uint64_t unk000;  // 000
 	uint64_t SourceFiles;  // 008
@@ -3418,10 +3424,10 @@ static inline int FloorToInt(float a_value)
 	return (int)truncated;
 }
 
-void* TESWorldSpace::TESWorldSpace_GetLocationForWorldCoord(const float* aCoord)
+void* TESWorldSpace::TESWorldSpace_GetLocationForWorldCoord(const NiPoint3* aCoord)
 {
-	int cellX = FloorToInt(aCoord[0]) >> 12;
-	int cellY = FloorToInt(aCoord[1]) >> 12;
+	int cellX = FloorToInt(aCoord->x) >> 12;
+	int cellY = FloorToInt(aCoord->y) >> 12;
 	uint32_t key = (uint32_t)(cellX << 16) | (uint16_t)cellY;
 
 	uint32_t hash;
@@ -4579,18 +4585,18 @@ void BSSimpleList_TESObjectREFR_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,uint64_t *apList)
+uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,layout::BSSimpleList_TESObjectREFR* apList)
 
 {
-  int64_t value1;
-  int64_t value2;
+  layout::BSSimpleList_TESObjectREFR* value1;
+  layout::BSSimpleList_TESObjectREFR* value2;
 
-  if (apList != (uint64_t *)0x0) {
-    value1 = apList[1];
+  if (apList != 0) {
+    value1 = apList->m_pkNext;
     while (value1 != 0) {
-      value1 = *(int64_t *)(apList[1] + 8);
-      *(uint64_t *)(apList[1] + 8) = 0;
-      value2 = apList[1];
+      value1 = apList->m_pkNext->m_pkNext;
+      apList->m_pkNext->m_pkNext = nullptr;
+      value2 = apList->m_pkNext;
       if (value2 != 0) {
         BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4598,9 +4604,9 @@ uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t para
         }
         MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
       }
-      apList[1] = value1;
+      apList->m_pkNext = value1;
     }
-    *apList = 0;
+    apList->m_item = nullptr;
     BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -7587,11 +7593,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_TESWorldSpace[];
 
-uint64_t NiTMapBase_dtor_TESWorldSpace(uint64_t self)
+uint64_t NiTMapBase_dtor_TESWorldSpace(layout::NiTMapBase_DFALL_NiTMapItem_TESFile* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_TESWorldSpace);
     NiTMapBase_RemoveAll_TESWorldSpace();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_TESWorldSpace
@@ -8450,10 +8456,10 @@ void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
 void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWorldSpaceOFFSET_DATA; REASONED destroys the object and conditionally releases its storage.
-void* DeleteNiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWorldSpaceOFFSET_DATA(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_TESWorldSpace;
+void* DeleteNiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWorldSpaceOFFSET_DATA(layout::NiTMapBase_DFALL_NiTMapItem_TESFile* object, uint32_t flags) {
+    *reinterpret_cast<const void* const**>(object) = NiTMapBase_vftable_TESWorldSpace;
     NiTMapBase_RemoveAll_TESWorldSpace(object);
-    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9708,9 +9714,9 @@ bool NiTMapBase_IsKeysEqual_TESWorldSpace(const void* context, const void* key1,
 }
 
 // @f4 0x14049d5e0  gamebryo/corelibs/nimain/nitmapbase.inl:171
-unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(char* apThis, unsigned __int64 key)
+unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(layout::NiTMapBase_DFALL_NiTMapItem_TESFile* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % apThis->m_uiHashSize);
 }
 
 // @f4 0x14049d5f0  gamebryo/corelibs/nimain/nitmap.inl:26
@@ -9886,9 +9892,9 @@ void* BSTScatterTableEntry_QKey_uint_BGSLocation(void* self) { return self; }
 
 // @f4 0x14049d730  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_TESObjectCELL(const int* bounds)
+int BSTHashMapBase_QSize_TESObjectCELL(const layout::BSTHashMapBase_int_TESObjectCELL* bounds)
 {
-    return bounds[3] - bounds[4];
+    return static_cast<int>(bounds->uiSize) - static_cast<int>(bounds->uiFree);
 }
 
 // @f4 0x14049d740  bscore/bsthashmap.h:309
@@ -11274,12 +11280,12 @@ CellMap::table_type::ConstIterator CellMap::begin() const
 }   // namespace ns_BSTHashMapBase_begin_TESWorldSpace_2
 
 // @f4 0x14049e910  bscore/bsthashmap.h:362
-void** BSTHashMapBase_end_TESWorldSpace(char* apThis, void** apOut)
+void** BSTHashMapBase_end_TESWorldSpace(layout::BSTHashMapBase_int_TESObjectCELL* apThis, void** apOut)
 {
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
+	layout::BSTScatterTableEntry_int* pBase = apThis->pTable;
 	if (pBase)
 	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
+		char* pEnd = reinterpret_cast<char*>(pBase) + apThis->uiSize * 24ull;
 		apOut[0] = pEnd;
 		apOut[1] = pEnd;
 		return apOut;
@@ -11290,12 +11296,12 @@ void** BSTHashMapBase_end_TESWorldSpace(char* apThis, void** apOut)
 }
 
 // @f4 0x14049e940  bscore/bsthashmap.h:370
-void** BSTHashMapBase_end_TESWorldSpace_2(char* apThis, void** apOut)
+void** BSTHashMapBase_end_TESWorldSpace_2(layout::BSTHashMapBase_int_TESObjectCELL* apThis, void** apOut)
 {
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
+	layout::BSTScatterTableEntry_int* pBase = apThis->pTable;
 	if (pBase)
 	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
+		char* pEnd = reinterpret_cast<char*>(pBase) + apThis->uiSize * 24ull;
 		apOut[0] = pEnd;
 		apOut[1] = pEnd;
 		return apOut;

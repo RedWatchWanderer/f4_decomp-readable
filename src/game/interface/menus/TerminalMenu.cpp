@@ -59,16 +59,30 @@
 #include "enums/UserEvents.h"
 #include "enums/WARNING_TYPES.h"
 #include "types/BGSEntryPoint.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/HackingGame_WordMapping.h"
 
 // @f4 0x140bc6cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_3917b636_operator_call
@@ -1704,34 +1718,45 @@ char const* TerminalMenuUtils::GetLoginScreenText()
 }   // namespace ns_TerminalMenuUtils_GetLoginScreenText
 
 // @f4 0x140bcb980  game/interface/menus/TerminalMenu.cpp:319
-void ExtraDataList_GetUniqueID(char*, char*, char*);
-char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
+namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call {
+class BGSNote;
+struct lambda_0be2aa1e   // the members used here
+{
+    BGSNote** pterminalHolotape;   // 0x00
+    unsigned short* arusCurrentHolotapeRefID;   // 0x08
+    unsigned int* aruiCurrentHolotapeBaseID;   // 0x10
+    layout::BSPointerHandle_TESObjectREFR* arhHolotapeOriginalRef;   // 0x18
+};
+
+void ExtraDataList_GetUniqueID(ExtraDataList*, char*, char*);
+char* ExtraDataList_GetOriginalReference(ExtraDataList*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* self, char* arItem)
+uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(lambda_0be2aa1e* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>(arItem);
+    TESBoundObject* value1 = arItem->pObject;
     if (value1 != 0) {
-        uint8_t value2 = *((value1 + 0x1A));
+        uint8_t value2 = value1->cFormType;
         if (value2 == 0x32) {
-            char* value3 = *reinterpret_cast<char**>(self);
-            *reinterpret_cast<char**>(value3) = value1;
-            char* value4 = *reinterpret_cast<char**>((arItem + 0x8));
-            char* value5 = *reinterpret_cast<char**>((self + 0x10));
-            char* value6 = *reinterpret_cast<char**>((value4 + 0x18));
-            char* value7 = *reinterpret_cast<char**>((self + 0x8));
+            char* value3 = reinterpret_cast<char*>(self->pterminalHolotape);
+            *reinterpret_cast<char**>(value3) = reinterpret_cast<char*>(value1);
+            layout::BGSInventoryItem_Stack* value4 = arItem->spStackData.pPtr;
+            char* value5 = reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID);
+            ExtraDataList* value6 = value4->spExtra.pPtr;
+            char* value7 = reinterpret_cast<char*>(self->arusCurrentHolotapeRefID);
             ExtraDataList_GetUniqueID(value6, value7, value5);
-            char* value9 = *reinterpret_cast<char**>((arItem + 0x8));
-            char* value10 = *reinterpret_cast<char**>((value9 + 0x18));
+            layout::BGSInventoryItem_Stack* value9 = arItem->spStackData.pPtr;
+            ExtraDataList* value10 = value9->spExtra.pPtr;
             char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-            char* value12 = *reinterpret_cast<char**>((self + 0x18));
+            layout::BSPointerHandle_TESObjectREFR* value12 = self->arhHolotapeOriginalRef;
             uint32_t value13 = *reinterpret_cast<uint32_t*>(result11);
-            *reinterpret_cast<uint32_t*>(value12) = value13;
+            value12->iBits = value13;
         }
     }
     return 0;
 }
+}   // namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call
 
 // @f4 0x140bcb9f0  game/interface/menus/TerminalMenu.cpp:337
 namespace ns_TerminalMenuUtils_GetCurrentHolotape {
@@ -2252,9 +2277,9 @@ namespace ns_TerminalMenu_lambda_2ad3bb42_operator_call {
 // TerminalMenu_lambda_2ad3bb42_operator_call: 8 bytes.
 // Difference of two 32-bit fields (byte offset 8) held in two pointers;
 // the first argument is not read by the body.
-int TerminalMenu_lambda_2ad3bb42_operator_call(void* a, int* arLhs, int* arRhs)
+int TerminalMenu_lambda_2ad3bb42_operator_call(void* a, layout::HackingGame_WordMapping* arLhs, layout::HackingGame_WordMapping* arRhs)
 {
-    return arLhs[2] - arRhs[2];
+    return static_cast<int>(arLhs->uiPosition) - static_cast<int>(arRhs->uiPosition);
 }
 }   // namespace ns_TerminalMenu_lambda_2ad3bb42_operator_call
 
@@ -2831,10 +2856,10 @@ namespace ns_TerminalMenu_lambda_945222f2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_945222f2_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_945222f2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_945222f2_operator_call
@@ -2844,10 +2869,10 @@ namespace ns_TerminalMenu_lambda_d9eb3889_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_d9eb3889_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_d9eb3889_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_d9eb3889_operator_call
@@ -2857,10 +2882,10 @@ namespace ns_TerminalMenu_lambda_4fb03977_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_4fb03977_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_4fb03977_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_4fb03977_operator_call
@@ -2870,10 +2895,10 @@ namespace ns_TerminalMenu_lambda_71be0456_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_71be0456_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_71be0456_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_71be0456_operator_call
@@ -2883,10 +2908,10 @@ namespace ns_TerminalMenu_lambda_58351bc3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TerminalMenu_lambda_58351bc3_operator_call(unsigned int* apValue, void** aHandle)
+bool TerminalMenu_lambda_58351bc3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TerminalMenu_lambda_58351bc3_operator_call
@@ -3375,6 +3400,8 @@ uint32_t PointerPairArray::BSTArray_Add_TerminalMenu(void* aP0, void* aP1)
 
 // @f4 0x140bcf2d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64 {
+struct BSTArray_WordBucket { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -3387,8 +3414,8 @@ struct Functor {
     void* m_o08;
 };
 
-uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(void* self, uint64_t aP0) {
-    uint32_t cap = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 8);
+uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(BSTArray_WordBucket* self, uint64_t aP0) {
+    uint32_t cap = self->iAllocSize;
 
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -3404,7 +3431,7 @@ uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int6
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (iindex != static_cast<uint32_t>(-1)) {
-        char* data = *reinterpret_cast<char**>(self);
+        char* data = reinterpret_cast<char*>(self->pBuffer);
         char* elem = data + static_cast<uint64_t>(iindex) * 0x20;
         if (elem != nullptr) {
             *reinterpret_cast<uint64_t*>(elem) = aP0;
@@ -5946,18 +5973,20 @@ extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(Cls* self
 
 // @f4 0x140bd1ea0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add {
+struct BSTObjectArena_BSFixedStringCS { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 uint64_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(uint64_t self, uint64_t arElem)
+uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_BSFixedStringCS* self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value2 = self->Size;
         return (value2 - 1);
     }
     BSFixedStringCS_ctor_2(callResult1, arElem);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value3 = self->Size;
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
@@ -6231,12 +6260,15 @@ void BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeM
 }   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bd2280  bscore/BSTArray.inl:1188
+namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear {
+struct BSTArray_WordBucket { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_WordBucket* self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -6244,10 +6276,10 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *self,c
   uint64_t value3;
   int64_t *value4;
 
-  if (*self != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value4 = (int64_t *)(*self + 8);
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      value4 = (int64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 8);
+      value2 = (uint64_t)self->iSize;
       do {
         value1 = *value4;
         if (value1 != 0) {
@@ -6271,10 +6303,11 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *self,c
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
+}   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bd2340  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Clear {
@@ -7196,11 +7229,12 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(UnkObj
 
 // @f4 0x140bd2e90  bscore/bsstring.h:698
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
+struct BSStringT_char { char pad00[0x18]; char* pString; };   // the members used here
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(char* self)
+char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
+    char* value1 = self->pString;
     char* value2 = value1 != 0 ? value1 : "";
     return value2;
 }

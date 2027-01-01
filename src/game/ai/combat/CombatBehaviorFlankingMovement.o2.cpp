@@ -71,6 +71,16 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/CombatBehaviorStack.h"
+#include "types/CombatBehaviorThread.h"
+#include "layout/BSFastNavmeshTriLocation.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatFlankingSearchData.h"
+#include "layout/CombatNavmeshSearch.h"
+#include "layout/CombatPathingGoalPolicyDistract.h"
+#include "layout/CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract.h"
+#include "layout/NiPointer_CombatFlankingSearchData.h"
 
 // @f4 0x14112aff0  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel {
@@ -838,34 +848,36 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 
 // @f4 0x14112bd60  game/ai/combat/combatpathingrequestgeneric.inl:14
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract {
+struct CombatPathingSearchPolicyDistract { char pad00[0x58]; };   // the members used here
+
 // src: PC_PDB_2019 0x14112bd60 (declaration types; members are read and written at byte offsets)
 
 void CombatPathingSearchPolicyFlank_operator_assign(uint8_t*, uint8_t*);
 void CombatPathingRequest_CopyTo(uint8_t*, uint8_t*);
 
-void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(uint8_t* self, uint8_t* apRequest)
+void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(layout::CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract* self, uint8_t* apRequest)
 {
-    uint64_t v0;
+    layout::CombatFlankingSearchData* v0;
     uint64_t t0;
-    uint64_t t1;
+    layout::CombatFlankingSearchData* t1;
     int32_t interlockedDecrement;
-    CombatPathingRequest_CopyTo(self, apRequest);
-    *(uint64_t*)(apRequest + 0x168) = *(uint64_t*)(self + 0x168);
-    *(uint64_t*)(apRequest + 0x170) = *(uint64_t*)(self + 0x170);
-    *(uint16_t*)(apRequest + 0x178) = (uint16_t)*(uint16_t*)(self + 0x178);
-    *(uint32_t*)(apRequest + 0x180) = *(uint32_t*)(self + 0x180);
-    *(uint32_t*)(apRequest + 0x184) = *(uint32_t*)(self + 0x184);
-    *(uint32_t*)(apRequest + 0x188) = *(uint32_t*)(self + 0x188);
+    CombatPathingRequest_CopyTo(reinterpret_cast<uint8_t*>(self), apRequest);
+    *(uint64_t*)(apRequest + 0x168) = reinterpret_cast<uint64_t>(self->GoalData.pSearch);
+    *(uint64_t*)(apRequest + 0x170) = reinterpret_cast<uint64_t>(self->GoalData.Goal.pNavMesh);
+    *(uint16_t*)(apRequest + 0x178) = (uint16_t)self->GoalData.Goal.usTriangle;
+    *(uint32_t*)(apRequest + 0x180) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x);
+    *(uint32_t*)(apRequest + 0x184) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y);
+    *(uint32_t*)(apRequest + 0x188) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z);
     t0 = ((uint64_t*)(apRequest + 0x190))[0];
-    t1 = *(uint64_t*)(self + 0x190);
-    if ((t0 != t1)) {
+    t1 = self->GoalData.spSearchData.m_pObject;
+    if ((t0 != reinterpret_cast<uint64_t>(t1))) {
         if ((t1 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            _InterlockedIncrement((long*)(&t1->m_uiRefCount));
             v0 = t1;
         } else {
-            v0 = (uint64_t)0;
+            v0 = nullptr;
         }
-        *(uint64_t*)(apRequest + 0x190) = v0;
+        *(uint64_t*)(apRequest + 0x190) = reinterpret_cast<uint64_t>(v0);
         if ((t0 != (uint64_t)0)) {
             interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
             if ((interlockedDecrement == 0)) {
@@ -873,7 +885,7 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(uint8_t*
             }
         }
     }
-    CombatPathingSearchPolicyFlank_operator_assign((apRequest + 0x198), (self + 0x198));
+    CombatPathingSearchPolicyFlank_operator_assign((apRequest + 0x198), (reinterpret_cast<uint8_t*>(&self->SearchData)));
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract
 
@@ -3514,14 +3526,14 @@ extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
 
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
-uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyDistract(uint8_t *self)
+uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyDistract(layout::CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract* self)
 {
     uint32_t home_8;
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) == 0)) {
-        if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) != 0)) {
+    if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) == 0)) {
+        if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
                 CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
                 BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
@@ -9643,10 +9655,10 @@ struct Cls {
     uint32_t offset120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_SaveGame(Cls* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = *reinterpret_cast<uint8_t**>(apThread);
-    uint8_t* p = base + *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 0x10));
@@ -9663,10 +9675,10 @@ struct Cls {
     uint32_t offset;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_SaveGame(Cls* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = *reinterpret_cast<uint8_t**>(apThread);
-    uint8_t* p = base + *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 0x10));
@@ -9707,10 +9719,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame {
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame(void* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
-    uint8_t* obj = (*reinterpret_cast<uint8_t**>(apThread)) + offset;
+    uint32_t offset = apThread->uiStackPosition;
+    uint8_t* obj = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer) + offset;
     AITimer_SaveGame(obj + 8, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj + 0x10));
@@ -11689,6 +11701,16 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPol
 
 // @f4 0x141139700  game/ai/combat/CombatTunnelPath.inl:20
 namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup {
+struct CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract   // the members used here
+{
+    layout::CombatNavmeshSearch* pSearch;   // 0x00
+    char pad08[0x10];
+    layout::NiPointer_CombatFlankingSearchData spSearchData;   // 0x18
+    char pad20[0x38];
+    float fTunnelCost;   // 0x58
+    bool bTunneled;   // 0x5c
+};
+
 // src: PC_PDB_2019 0x141139700 (declaration types; members are read and written at byte offsets)
 
 extern float fCombatFlankingGoalAngleNear_uValue_str;
@@ -11696,20 +11718,20 @@ float CombatTunnelPathController_CalculateTunnelCost(uint8_t*);
 void CombatFlankingSearchData_Setup(uint8_t*, uint8_t*, uint8_t*);
 void CombatPathingSearchPolicyFlank_Setup(uint8_t*, uint8_t*);
 
-void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup(uint8_t* self, uint8_t* apSearch)
+void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract* self, uint8_t* apSearch)
 {
-    uint64_t t0;
-    uint64_t t1;
+    layout::CombatNavmeshSearch* t0;
+    CombatPathingRequest* t1;
     float calculateTunnelCost;
-    CombatPathingSearchPolicyFlank_Setup(self, apSearch);
-    CombatFlankingSearchData_Setup((uint8_t*)*(uint64_t*)(self + 0x18), (uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x168) + (uint64_t)0x18), (uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x170) + (uint64_t)0x58));
-    CombatPathingSearchPolicyFlank_Setup(self, apSearch);
-    *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x18) + 0x44) = fCombatFlankingGoalAngleNear_uValue_str;
-    t0 = *(uint64_t*)(self);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x170);
+    CombatPathingSearchPolicyFlank_Setup(reinterpret_cast<uint8_t*>(self), apSearch);
+    CombatFlankingSearchData_Setup((uint8_t*)self->spSearchData.m_pObject, (uint8_t*)(reinterpret_cast<uint64_t>(self->pSearch->pBuilder) + (uint64_t)0x18), (uint8_t*)(reinterpret_cast<uint64_t>(self->pSearch->spRequest.pPtr) + (uint64_t)0x58));
+    CombatPathingSearchPolicyFlank_Setup(reinterpret_cast<uint8_t*>(self), apSearch);
+    self->spSearchData.m_pObject->fGoalAngle = fCombatFlankingGoalAngleNear_uValue_str;
+    t0 = self->pSearch;
+    t1 = t0->spRequest.pPtr;
     calculateTunnelCost = CombatTunnelPathController_CalculateTunnelCost((uint8_t*)t1);
-    *(uint8_t*)(self + 0x5c) = (uint8_t)0x0;
-    *(float*)(self + 0x58) = calculateTunnelCost;
+    self->bTunneled = false;
+    self->fTunnelCost = calculateTunnelCost;
 }
 }   // namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup
 

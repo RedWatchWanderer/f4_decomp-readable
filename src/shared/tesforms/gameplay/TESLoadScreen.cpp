@@ -19,6 +19,7 @@
 #include "types/TESModel.h"
 #include "shared/BGSLocalizedString.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x1404df740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLoadScreen_lambda_3917b636_operator_call {
@@ -557,19 +558,23 @@ bool TESLoadScreen::TESLoadScreen_IsDefaultLoadScreen() const
 }   // namespace ns_TESLoadScreen_IsDefaultLoadScreen
 
 // @f4 0x1404dff70  shared/tesforms/gameplay/TESLoadScreen.cpp:234
+namespace ns_GetSupportedNestedFormComponent {
+struct LoadNIFData { TESBoundObject* pLoadNIF; };   // the members used here
+struct TESLoadScreen { char pad00[0x28]; LoadNIFData* pLoadNIFData; };   // the members used here
+
 // src: reasoned — locates the shared component of the two supported form types.
-void *GetSupportedNestedFormComponent(const void *object) {
-  void **holder = *reinterpret_cast<void **const *>(
-      static_cast<const uint8_t *>(object) + 0x28);
-  if (holder && *holder) {
-    uint8_t *form = static_cast<uint8_t *>(*holder);
-    if (form[0x1A] == 36)
-      return form + 0x68;
-    if (form[0x1A] == 37)
-      return form + 0x68;
+void *GetSupportedNestedFormComponent(const TESLoadScreen* object) {
+  LoadNIFData* holder = object->pLoadNIFData;
+  if (holder && holder->pLoadNIF) {
+    TESBoundObject* form = holder->pLoadNIF;
+    if (form->cFormType == 36)
+      return reinterpret_cast<uint8_t*>(form) + 0x68;
+    if (form->cFormType == 37)
+      return reinterpret_cast<uint8_t*>(form) + 0x68;
   }
   return 0;
 }
+}   // namespace ns_GetSupportedNestedFormComponent
 
 // @f4 0x1404dffa0  shared/tesforms/gameplay/TESLoadScreen.cpp:212
 struct TESLoadScreen;

@@ -103,6 +103,21 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESFullName.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/QueuedFile.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSAwakeSoundData.h"
+#include "types/ExtraCreatureAwakeSound.h"
+#include "types/ExtraLevCreaModifier.h"
+#include "types/ExtraMagicCaster.h"
+#include "types/ExtraModRank.h"
+#include "types/ExtraPackageData.h"
+#include "types/ExtraRagDollData.h"
+#include "types/ExtraTextDisplayData.h"
+#include "types/REFR_LOCK.h"
+#include "types/RagDollData.h"
+#include "types/TESQuest.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/NiPointer_QueuedFile.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -1025,10 +1040,10 @@ uint16_t Actor_GetLevel(void* manager);
 }
 
 // src: reasoned name
-int GetAdjustedLevel(const uint8_t* data, void* apOwner)
+int GetAdjustedLevel(const REFR_LOCK* data, void* apOwner)
 {
-    int level = data[0];
-    if (static_cast<uint8_t>(level) != iLockLevelMaxImpossible_uValue_str && (data[0x10] & 4)) {
+    int level = data->cBaseLevel;
+    if (static_cast<uint8_t>(level) != iLockLevelMaxImpossible_uValue_str && (static_cast<uint8_t>(data->cFlags) & 4)) {
         uint16_t referenceLevel;
         if (apOwner)
             referenceLevel = TESObjectREFR_GetCalcLevel_bool(apOwner, 0);
@@ -1832,9 +1847,11 @@ ExtraRank* ExtraRank_ctor(ExtraRank* self, int aiRank)
 
 // @f4 0x1400b86a0  shared/extradata/ExtraDataObjects.cpp:1091
 namespace ns_ExtraRank_CompareImpl {
-bool ExtraRank_CompareImpl(char* apA, char* arCompare)
+struct ExtraRank { char pad00[0x18]; int iRank; };   // the members used here
+
+bool ExtraRank_CompareImpl(ExtraRank* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != apA->iRank;
 }
 }   // namespace ns_ExtraRank_CompareImpl
 
@@ -2773,9 +2790,9 @@ ExtraRagDollData* ExtraRagDollData_ctor(ExtraRagDollData* self) {
 extern "C" bool RagDollData_Compare(const void* left, const void* right);
 
 // src: reasoned name
-bool CompareOptionalEntries(const void* const* left, const void* const* arCompare)
+bool CompareOptionalEntries(const ExtraRagDollData* left, const void* const* arCompare)
 {
-    const void* leftEntry = left[3];
+    const void* leftEntry = left->pRagDollData;
     if (!leftEntry) {
         if (arCompare[3] != leftEntry) {
             return true;
@@ -5507,9 +5524,9 @@ int ExtraLevCreaModifier::GetAllBelowForce() {
 }   // namespace ns_ExtraLevCreaModifier_GetAllBelowForce
 
 // @f4 0x1400bc3e0  shared/extradata/ExtraDataObjects.cpp:2625
-bool ExtraLevCreaModifier_CompareImpl(char* apA, char* arCompare)
+bool ExtraLevCreaModifier_CompareImpl(ExtraLevCreaModifier* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != apA->eModifier;
 }
 
 // @f4 0x1400bc3f0  shared/extradata/ExtraDataObjects.cpp:2678
@@ -6651,13 +6668,13 @@ void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer* buffer, const void* data, uint
 }
 
 // src: reasoned name
-void SaveFloatAndField(const void* object, SaveBuffer* apSaveGameBuffer)
+void SaveFloatAndField(const ExtraCreatureAwakeSound* object, SaveBuffer* apSaveGameBuffer)
 {
-    const uint8_t* fields = static_cast<const uint8_t*>(object);
+    const ExtraCreatureAwakeSound* fields = object;
     uint8_t* storage = reinterpret_cast<uint8_t*>(apSaveGameBuffer);
     uint32_t& offset = *reinterpret_cast<uint32_t*>(storage + 0x14);
     const uint32_t end = offset + 4;
-    const float value = *reinterpret_cast<const float*>(fields + 0x24);
+    const float value = fields->Data.fVolume;
 
     if (end > *reinterpret_cast<const uint32_t*>(storage + 0x10))
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
@@ -6665,7 +6682,7 @@ void SaveFloatAndField(const void* object, SaveBuffer* apSaveGameBuffer)
     uint8_t* data = *reinterpret_cast<uint8_t**>(storage + 0x08);
     *reinterpret_cast<float*>(data + offset) = value;
     offset = end;
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, fields + 0x28, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, reinterpret_cast<const uint8_t*>(fields) + 0x28, 4, 4, 0);
 }
 
 // @f4 0x1400bd210  shared/extradata/ExtraDataObjects.cpp:3065
@@ -6692,19 +6709,19 @@ void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer
 // @f4 0x1400bd260  shared/extradata/ExtraDataObjects.cpp:3075
 
 // src: reasoned name from the float tolerance and value comparison.
-bool DifferInFloatOrValue(const void* left, const void* arCompare)
+bool DifferInFloatOrValue(const ExtraCreatureAwakeSound* left, const void* arCompare)
 {
-    const uint8_t* lhs = static_cast<const uint8_t*>(left);
+    const ExtraCreatureAwakeSound* lhs = left;
     const uint8_t* rhs = static_cast<const uint8_t*>(arCompare);
     const float rightValue = *reinterpret_cast<const float*>(rhs + 0x24);
-    const float leftValue = *reinterpret_cast<const float*>(lhs + 0x24);
+    const float leftValue = lhs->Data.fVolume;
 
     const bool withinTolerance = leftValue > rightValue
         ? !(leftValue - rightValue >= 0.001f)
         : !(rightValue - leftValue >= 0.001f);
 
     if (withinTolerance &&
-        *reinterpret_cast<const uint32_t*>(lhs + 0x28) ==
+        static_cast<uint32_t>(lhs->Data.eState) ==
         *reinterpret_cast<const uint32_t*>(rhs + 0x28))
         return false;
 
@@ -8026,12 +8043,12 @@ extern const uintptr_t BSExtraData_vftable[];
 }
 
 // src: reasoned name from ExtraPackageData and BSExtraData vtables
-void DestroyExtraPackageData(void* self)
+void DestroyExtraPackageData(ExtraPackageData* self)
 {
-    const uintptr_t** vtable = static_cast<const uintptr_t**>(self);
+    const uintptr_t** vtable = reinterpret_cast<const uintptr_t**>(self);
     *vtable = ExtraPackageData_vftable;
 
-    void* packageData = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x18);
+    void* packageData = self->pActorPackageData;
     if (packageData) {
         typedef void* (*DeletingDestructor)(void*, uint32_t);
         DeletingDestructor destroy = (*static_cast<DeletingDestructor**>(packageData))[0];
@@ -10006,9 +10023,9 @@ bool ExtraCellGodRays::ExtraSceneData_CompareImpl(const BSExtraData& arCompare) 
 }   // namespace ns_ExtraSceneData_CompareImpl
 
 // @f4 0x1400c0910  shared/extradata/ExtraDataObjects.cpp:4508
-bool ExtraModRank_CompareImpl(char* apA, char* arCompare)
+bool ExtraModRank_CompareImpl(ExtraModRank* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != static_cast<int>(apA->uiRank);
 }
 
 // @f4 0x1400c0920  shared/extradata/ExtraDataObjects.cpp:4622
@@ -10168,15 +10185,14 @@ namespace ns_ExtraTextDisplayData_SetCustomName_char {
 extern "C" void BSFixedStringCS_operator_shl(void* storage, const char* text);
 
 // src: reasoned name
-void InitializeTextIfEmpty(void* self, const char* apName)
+void InitializeTextIfEmpty(ExtraTextDisplayData* self, const char* apName)
 {
-    uint8_t* object = static_cast<uint8_t*>(self);
-    if (*reinterpret_cast<const uint64_t*>(object + 0x20) == 0 &&
-        *reinterpret_cast<const uint64_t*>(object + 0x28) == 0) {
-        BSFixedStringCS_operator_shl(object + 0x18, apName);
-        *reinterpret_cast<uint16_t*>(object + 0x40) =
-            static_cast<uint16_t>(strlen(apName));
-        *reinterpret_cast<int32_t*>(object + 0x30) = -2;
+    ExtraTextDisplayData* object = self;
+    if (object->pDisplayNameText == 0 &&
+        object->pOwnerQuest == 0) {
+        BSFixedStringCS_operator_shl(&object->DisplayName, apName);
+        object->usCustomNameLength = static_cast<uint16_t>(strlen(apName));
+        object->uiOwnerInstance = -2;
     }
 }
 }   // namespace ns_ExtraTextDisplayData_SetCustomName_char
@@ -10189,11 +10205,11 @@ void BSFixedStringCS_operator_assign(__int64, __int64);
 __declspec(noalias) __int64 BSFixedStringCS_QString(__int64);
 unsigned int BSFixedStringCS_QLength(__int64);
 
-struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(__int64 self, __int64 arDisplayData)
+struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(ExtraTextDisplayData* self, ExtraTextDisplayData* arDisplayData)
 {
     U_lframe lframe;
-    __int64 v1004;
-    __int64 v1005;
+    ExtraTextDisplayData* v1004;
+    ExtraTextDisplayData* v1005;
     __int64 v1006;
     __int64 v1007;
     unsigned short v1021;
@@ -10210,20 +10226,20 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     unsigned int v1056;
     __int64 v1070;
     __int64 v1071;
-    v1004 = (__int64)((__int64)(arDisplayData));
-    v1005 = (__int64)((__int64)(self));
-    if ((__int64)*(__int64*)((char*)((__int64)(arDisplayData)) + 32) == (__int64)0) {
-        if ((__int64)*(__int64*)((char*)((__int64)(arDisplayData)) + 40) == (__int64)0) {
-            if ((int)*(int*)((char*)((__int64)(arDisplayData)) + 48) == (int)(-2)) {
+    v1004 = arDisplayData;
+    v1005 = self;
+    if ((__int64)arDisplayData->pDisplayNameText == (__int64)0) {
+        if ((__int64)arDisplayData->pOwnerQuest == (__int64)0) {
+            if ((int)arDisplayData->uiOwnerInstance == (int)(-2)) {
                 v1006 = (__int64)((__int64)(arDisplayData) + (__int64)24);
                 v1007 = (__int64)((__int64)(self) + (__int64)24);
                 BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
-                v1021 = (unsigned int)(*(unsigned short*)((char*)(v1004) + 64));
-                *(unsigned short*)((char*)(v1005) + 64) = (unsigned short)((unsigned short)(v1021));
-                if ((__int64)*(__int64*)((char*)(v1005) + 32) == (__int64)0) {
-                    if ((__int64)*(__int64*)((char*)(v1005) + 40) == (__int64)0) {
-                        if ((int)*(int*)((char*)(v1005) + 48) == (int)(-2)) {
-                            v1022 = (__int64)(v1005 + (__int64)24);
+                v1021 = (unsigned int)(v1004->usCustomNameLength);
+                v1005->usCustomNameLength = (unsigned short)((unsigned short)(v1021));
+                if ((__int64)v1005->pDisplayNameText == (__int64)0) {
+                    if ((__int64)v1005->pOwnerQuest == (__int64)0) {
+                        if ((int)v1005->uiOwnerInstance == (int)(-2)) {
+                            v1022 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
                             length = (int)BSFixedStringCS_QLength((__int64)(v1022));
                             v1036 = (unsigned int)((unsigned short)(v1021));
                             if (length > v1036) {
@@ -10231,7 +10247,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
                                 if ((unsigned short)(v1021) < (unsigned short)(v1037)) {
                                     v1037 = (unsigned int)((unsigned short)(v1021));
                                 }
-                                v1038 = (__int64)(v1005 + (__int64)24);
+                                v1038 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
                                 v1039 = (unsigned int)(v1037);
                                 string = (__int64)BSFixedStringCS_QString((__int64)(v1038));
                                 v1053 = (__int64)(v1039 + (__int64)1);
@@ -10240,7 +10256,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
                                 v1056 = (unsigned int)((unsigned int)(v1039));
                                 imp_strncpy_s((__int64)(v1054), (__int64)(v1053), (__int64)(v1055), (int)((int)(v1056)));
                                 v1070 = (__int64)((__int64)&lframe);
-                                v1071 = (__int64)(v1005 + (__int64)24);
+                                v1071 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
                                 *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)((unsigned char)0);
                                 BSFixedStringCS_operator_shl((__int64)(v1071), (__int64)(v1070));
                             }
@@ -10302,10 +10318,10 @@ struct Array {
 struct ExtraTextDisplayData {
     uint8_t pad0[0x38];
     Array* pTextPairA;
-    void* GetTextPairValue(void** key);
+    void* GetTextPairValue(BSFixedString* key);
 };
 
-void* ExtraTextDisplayData::GetTextPairValue(void** arString)
+void* ExtraTextDisplayData::GetTextPairValue(BSFixedString* arString)
 {
     void* result = 0;
     Array* arr = pTextPairA;
@@ -10313,7 +10329,7 @@ void* ExtraTextDisplayData::GetTextPairValue(void** arString)
         Item* it = arr->size == 0 ? 0 : arr->data;
         Item* last = arr->size == 0 ? 0 : arr->data + arr->size;
         for (; it != last; ++it) {
-            if (it->key == (uint64_t)*arString) {
+            if (it->key == (uint64_t)arString->pData) {
                 result = it->value;
                 break;
             }
@@ -12599,7 +12615,7 @@ struct ExtraGroupConstraint
 };
 
 ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, int aiConstraintType,
-                                         const uint32_t* ahEntityB, const void* arAttachNodeNameA,
+                                         const layout::BSPointerHandle_TESObjectREFR* ahEntityB, const void* arAttachNodeNameA,
                                          const void* arAttachNodeNameB,
                                          const NiPoint3& arConstraintOffsetA,
                                          const NiPoint3& arConstraintOffsetB,
@@ -12610,7 +12626,7 @@ ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, in
     object->pNext = 0;
     object->usFlags = 0;
     object->vtable = &ExtraGroupConstraint_vftable;
-    object->hEntityB = *ahEntityB;
+    object->hEntityB = ahEntityB->iBits;
 
     BSFixedString_ctor_2(&object->AttachNodeNameA, arAttachNodeNameA);
     BSFixedString_ctor_2(&object->AttachNodeNameB, arAttachNodeNameB);
@@ -13253,12 +13269,12 @@ struct ExtraScriptedAnimDependence {
     uint64_t pNext;
     uint64_t unk10;
     EntryArray DependentManagerA;
-    void AddScriptedDependentManager(uint32_t* key);
+    void AddScriptedDependentManager(layout::BSPointerHandle_TESObjectREFR* key);
 };
 
 void BSTArray_Add_BSPointerHandle_int(EntryArray* array, uint32_t* key, int flags);
 
-void ExtraScriptedAnimDependence::AddScriptedDependentManager(uint32_t* arHandle)
+void ExtraScriptedAnimDependence::AddScriptedDependentManager(layout::BSPointerHandle_TESObjectREFR* arHandle)
 {
     EntryArray* array = &DependentManagerA;
     uint32_t count = array->count;
@@ -13267,14 +13283,14 @@ void ExtraScriptedAnimDependence::AddScriptedDependentManager(uint32_t* arHandle
     while (i < count) {
         if (found != 0xffffffff)
             break;
-        if (*arHandle == array->entries[i].key)
+        if (arHandle->iBits == array->entries[i].key)
             found = i;
         ++i;
     }
     if (found != 0xffffffff) {
         ++array->entries[found].count;
     } else {
-        uint32_t localKey = *arHandle;
+        uint32_t localKey = arHandle->iBits;
         BSTArray_Add_BSPointerHandle_int(array, &localKey, 1);
     }
 }
@@ -13393,6 +13409,8 @@ ExtraRaceData::ExtraRaceData() : BSExtraData(0xb1), m18(0) {}
 
 // @f4 0x1400c4ae0  shared/extradata/ExtraDataObjects.cpp:5572
 namespace ns_ExtraRaceData_dtor {
+struct ExtraRaceData { char pad00[0x18]; layout::NiPointer_QueuedFile spPreloadedRaceData; };   // the members used here
+
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
@@ -13411,19 +13429,19 @@ public:
 extern unsigned char ExtraRaceData_vftable[];
 extern unsigned char BSExtraData_vftable[];
 
-void ExtraRaceData_dtor(uint64_t self)
+void ExtraRaceData_dtor(ExtraRaceData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraRaceData_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    QueuedFile* value231 = self->spPreloadedRaceData.m_pObject;
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+        self->spPreloadedRaceData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    QueuedFile* value561 = self->spPreloadedRaceData.m_pObject;
     if (!(value561 == 0)) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (!(atomicValue651 != 0)) {
@@ -13443,15 +13461,15 @@ extern unsigned char BSExtraData_vftable[];
 extern unsigned char ExtraMagicCaster_vftable_BSExtraData[];
 extern unsigned char ExtraMagicCaster_vftable_MagicCaster[];
 
-uint64_t ExtraMagicCaster_ctor(uint64_t self)
+ExtraMagicCaster* ExtraMagicCaster_ctor(ExtraMagicCaster* self)
 {
-    *reinterpret_cast<uint8_t*>(self + 0x12) = 0x31;
+    self->cEtype = 0x31;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSExtraData_vftable);
-    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>((self + 0x18) - 0x8) = static_cast<uint16_t>(0);
-    MagicCaster_ctor((self + 0x18));
+    self->pNext = nullptr;
+    self->usFlags = 0;
+    MagicCaster_ctor((reinterpret_cast<uint64_t>(self) + 0x18));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_BSExtraData);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_MagicCaster);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x18) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_MagicCaster);
     return self;
 }
 }   // namespace ns_ExtraMagicCaster_ctor
@@ -14296,6 +14314,10 @@ ExtraPowerArmorPreload::ExtraPowerArmorPreload() : BSExtraData(0xcd), m18(0), m2
 
 // @f4 0x1400c5eb0  shared/extradata/ExtraDataObjects.cpp:5306
 namespace ns_ExtraPowerArmorPreload_dtor {
+class QueuedFile;
+struct NiPointer_QueuedFile { QueuedFile* m_pObject; };   // the members used here
+struct ExtraPowerArmorPreload { char pad00[0x18]; NiPointer_QueuedFile spPreloadedPowerArmorData; };   // the members used here
+
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
@@ -14314,19 +14336,19 @@ public:
 extern unsigned char ExtraPowerArmorPreload_vftable[];
 extern unsigned char BSExtraData_vftable[];
 
-void ExtraPowerArmorPreload_dtor(uint64_t self)
+void ExtraPowerArmorPreload_dtor(ExtraPowerArmorPreload* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraPowerArmorPreload_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    QueuedFile* value231 = self->spPreloadedPowerArmorData.m_pObject;
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+        self->spPreloadedPowerArmorData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    QueuedFile* value561 = self->spPreloadedPowerArmorData.m_pObject;
     if (!(value561 == 0)) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (!(atomicValue651 != 0)) {

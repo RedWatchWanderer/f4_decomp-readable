@@ -21,6 +21,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1412ad040  game/interface/menus/MessageBoxMenu.cpp:53
 // src: modding community (BSReadWriteLock)
@@ -703,10 +704,10 @@ namespace ns_MessageBoxMenu_lambda_3330387d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, void** aHandle)
+bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MessageBoxMenu_lambda_3330387d_operator_call

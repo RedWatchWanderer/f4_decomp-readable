@@ -18,6 +18,7 @@
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "types/TESRegionData.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 
 // @f4 0x140292180  shared/regions/TESRegionList.cpp:43
 namespace ns_TESRegionList_ctor {
@@ -363,11 +364,11 @@ namespace ns_TESRegionList_Find_BSStringT {
 class TESRegionList;
 extern "C" void* TESRegionList_Find_char(void* self, const char* s);
 
-void* TESRegionList_Find_BSStringT(TESRegionList* self, const char** apName)
+void* TESRegionList_Find_BSStringT(TESRegionList* self, const layout::BSStringT_char_DynamicMemoryManagementPol* apName)
 {
     if (!apName)
         return nullptr;
-    const char* r = *apName;
+    const char* r = apName->pString;
     const char* s = r ? r : "";
     return TESRegionList_Find_char(self, s);
 }

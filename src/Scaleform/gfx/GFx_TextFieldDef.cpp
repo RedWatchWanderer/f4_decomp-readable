@@ -1243,16 +1243,20 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef
 
 // @f4 0x1422f78a0  Scaleform/kernel/sf_allocator.h:326
-void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *p,uint32_t *source)
+namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2 {
+struct KeyMapEntry { int Action; unsigned int KeyCode; unsigned int SpecKeysPressed; int mState; };   // the members used here
+
+void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *p,KeyMapEntry* source)
 {
   if (p != (uint32_t *)0x0) {
-    *p = *source;
-    p[1] = source[1];
-    p[2] = source[2];
-    p[3] = source[3];
+    *p = source->Action;
+    p[1] = source->KeyCode;
+    p[2] = source->SpecKeysPressed;
+    p[3] = source->mState;
   }
   return;
 }
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2
 
 // @f4 0x1422f78c0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)

@@ -804,28 +804,34 @@ DoubleList* std_list_ctor(DoubleList* self)
 
 // @f4 0x140272b20  VC/map:92
 namespace ns_std_map_ctor_char_double {
+struct _Tree_node;
+struct map_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
-void* std_map_ctor_char_double(void* apArg1)
+void* std_map_ctor_char_double(map_char* apArg1)
 {
-    *(void**)((uint8_t*)apArg1 + 0) = nullptr;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    apArg1->_Myhead = nullptr;
+    apArg1->_Mysize = 0;
     void* result = std_Tree_alloc_Buyheadnode_char_double(apArg1);
-    *(void**)apArg1 = result;
+    apArg1->_Myhead = reinterpret_cast<_Tree_node*>(result);
     return apArg1;
 }
 }   // namespace ns_std_map_ctor_char_double
 
 // @f4 0x140272b50  VC/map:92
 namespace ns_std_map_ctor_long {
+struct _Tree_node;
+struct map_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
-void* std_map_ctor_long(void* apArg1)
+void* std_map_ctor_long(map_char* apArg1)
 {
-    *(void**)((uint8_t*)apArg1 + 0) = nullptr;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    apArg1->_Myhead = nullptr;
+    apArg1->_Mysize = 0;
     void* result = std_Tree_alloc_Buyheadnode_long(apArg1);
-    *(void**)apArg1 = result;
+    apArg1->_Myhead = reinterpret_cast<_Tree_node*>(result);
     return apArg1;
 }
 }   // namespace ns_std_map_ctor_long
@@ -1720,31 +1726,34 @@ extern "C" void std_Tree_clear_long(List* self)
 
 // @f4 0x140273a30  VC/list:1470
 namespace ns_std_list_clear {
+struct _List_node { _List_node* _Next; _List_node* _Prev; };   // the members used here
+struct list { _List_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void std_list_clear(int64_t *self)
+void std_list_clear(list* self)
 
 {
-  int64_t *destination1;
-  int64_t *value2;
+  _List_node* destination1;
+  _List_node* value2;
 
-  destination1 = (int64_t *)*self;
-  value2 = (int64_t *)*destination1;
-  *destination1 = (int64_t)destination1;
-  *(int64_t *)(*self + 8) = *self;
-  self[1] = 0;
-  if (value2 != (int64_t *)*self) {
+  destination1 = self->_Myhead;
+  value2 = destination1->_Next;
+  destination1->_Next = destination1;
+  self->_Myhead->_Prev = self->_Myhead;
+  self->_Mysize = 0;
+  if (reinterpret_cast<int64_t*>(value2) != (int64_t *)self->_Myhead) {
     do {
-      destination1 = (int64_t *)*value2;
+      destination1 = value2->_Next;
       if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
       }
       MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
       value2 = destination1;
-    } while (destination1 != (int64_t *)*self);
+    } while (reinterpret_cast<int64_t*>(destination1) != (int64_t *)self->_Myhead);
   }
   return;
 }

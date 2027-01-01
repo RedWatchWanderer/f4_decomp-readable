@@ -58,16 +58,26 @@
 #include "types/IMovementSelectIdle.h"
 #include "types/TESShout.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "layout/AIProcess.h"
+#include "layout/ActorMovementData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/HighProcessData.h"
+#include "layout/MovementData.h"
+#include "layout/MovementTweenerOutputData.h"
 
 // @f4 0x140e34a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_High_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_High_lambda_3917b636_operator_call(lambda_3917b636* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AIProcess_High_lambda_3917b636_operator_call
@@ -1256,19 +1266,23 @@ uint16_t AIProcess_GetTryTalkAmount_Owner::AIProcess_GetTryTalkAmount() const
 }
 
 // @f4 0x140e36080  game/ai/AIProcess_High.cpp:2286
-void AIProcess_SetLastSeenLocation(uint64_t self, uint64_t loc)
+namespace ns_AIProcess_SetLastSeenLocation {
+struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; HighProcessData* pHigh; };   // the members used here
+
+void AIProcess_SetLastSeenLocation(AIProcess* self, uint64_t loc)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(loc);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint32_t*>(value3 + 0xe8) = value2;
+        MiddleHighProcessData* value3 = self->pMiddleHigh;
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.x) = value2;
         const uint32_t value5 = *reinterpret_cast<const uint32_t*>(loc + 0x4);
-        *reinterpret_cast<uint32_t*>(value3 + 0xec) = value5;
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.y) = value5;
         const uint32_t value7 = *reinterpret_cast<const uint32_t*>(loc + 0x8);
-        *reinterpret_cast<uint32_t*>(value3 + 0xf0) = value7;
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.z) = value7;
     }
 }
+}   // namespace ns_AIProcess_SetLastSeenLocation
 
 // @f4 0x140e360b0  game/ai/AIProcess_High.cpp:2292
 
@@ -3473,12 +3487,12 @@ float ReadOptionalFloatAt10Offset3F8(const float* const* pointers) {
 }
 
 // @f4 0x140e398e0  game/ai/AIProcess_High.cpp:3827
-void AIProcess_ModAwarePlayerTimer(uint64_t self, float afTimer)
+void AIProcess_ModAwarePlayerTimer(layout::AIProcess* self, float afTimer)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (!(value1 == 0)) {
-        const float value2 = *reinterpret_cast<const float*>(value1 + 0x3f8);
-        *reinterpret_cast<float*>(value1 + 0x3f8) = (afTimer + value2);
+        const float value2 = value1->fAwarePlayerTimer;
+        value1->fAwarePlayerTimer = (afTimer + value2);
     }
 }
 
@@ -4830,28 +4844,38 @@ void AIProcess_ClearGreetingInfoData_Owner::AIProcess_ClearGreetingInfoData()
 
 // @f4 0x140e39fd0  game/ai/AIProcess_High.cpp:4046
 namespace ns_AIProcess_SetupNewPackage {
-uint64_t AIProcess_SetCurrentActionComplete(uint64_t, uint32_t);
-uint64_t AIProcess_SetTargetActivated(uint64_t, uint32_t);
-uint64_t AIProcess_SetPackageIdleDone(uint64_t, uint32_t);
-uint64_t AIProcess_SetPackageDoneOnce(uint64_t, uint32_t);
-uint64_t AIProcess_SetFollowTarget(uint64_t, uint64_t);
-uint64_t AIProcess_SetEscortingPlayer(uint64_t, uint32_t);
-uint64_t AIProcess_ClearTarget(uint64_t);
-uint64_t AIProcess_ClearAcquireList(uint64_t);
-uint64_t MiddleHighUtil_ClearReservation(uint64_t, uint64_t);
+class TESBoundObject;
+struct AIProcess   // the members used here
+{
+    char pad00[0x8];
+    MiddleHighProcessData* pMiddleHigh;   // 0x08
+    HighProcessData* pHigh;   // 0x10
+    char pad18[0x90];
+    TESBoundObject* pItemBeingUsed;   // 0xa8
+};
+
+uint64_t AIProcess_SetCurrentActionComplete(AIProcess*, uint32_t);
+uint64_t AIProcess_SetTargetActivated(AIProcess*, uint32_t);
+uint64_t AIProcess_SetPackageIdleDone(AIProcess*, uint32_t);
+uint64_t AIProcess_SetPackageDoneOnce(AIProcess*, uint32_t);
+uint64_t AIProcess_SetFollowTarget(AIProcess*, uint64_t);
+uint64_t AIProcess_SetEscortingPlayer(AIProcess*, uint32_t);
+uint64_t AIProcess_ClearTarget(AIProcess*);
+uint64_t AIProcess_ClearAcquireList(AIProcess*);
+uint64_t MiddleHighUtil_ClearReservation(AIProcess*, MiddleHighProcessData*);
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void AIProcess_SetupNewPackage(uint64_t self)
+void AIProcess_SetupNewPackage(AIProcess* self)
 {
     uint32_t outputValue1;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0xa8) = static_cast<uint64_t>(0);
+    MiddleHighProcessData* value101 = self->pMiddleHigh;
+    self->pItemBeingUsed = nullptr;
     if (!(value101 == 0)) {
-        *reinterpret_cast<uint16_t*>(value101 + 0x494) = static_cast<uint16_t>(2);
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        value101->iAnimActionSuccess = 2;
+        HighProcessData* value471 = self->pHigh;
         if (!(value471 == 0)) {
-            *reinterpret_cast<uint8_t*>(value471 + 0x577) = static_cast<uint8_t>(0);
+            value471->bContinuingPackageforPC = false;
         }
         AIProcess_SetCurrentActionComplete(self, 0);
         AIProcess_SetTargetActivated(self, 0);
@@ -4863,28 +4887,28 @@ void AIProcess_SetupNewPackage(uint64_t self)
         AIProcess_SetEscortingPlayer(self, 0);
         AIProcess_ClearTarget(self);
         AIProcess_ClearAcquireList(self);
-        const uint64_t value1521 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        MiddleHighProcessData* value1521 = self->pMiddleHigh;
         MiddleHighUtil_ClearReservation(self, value1521);
-        const uint64_t value1641 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint64_t*>(value1641 + 0x3b0) = static_cast<uint64_t>(0);
+        MiddleHighProcessData* value1641 = self->pMiddleHigh;
+        value1641->pCurrentIdle = nullptr;
     }
-    const uint64_t value1751 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1751 = self->pHigh;
     if (!(value1751 == 0)) {
-        *reinterpret_cast<uint8_t*>(value1751 + 0x578) = static_cast<uint8_t>(0);
-        const uint64_t value1911 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint32_t*>(value1911 + 0x450) = 0;
-        const uint64_t value2011 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint32_t*>(value2011 + 0x37c) = 0;
-        const uint64_t value2111 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint8_t*>(value2111 + 0x579) = static_cast<uint8_t>(0);
-        const uint64_t value2221 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint32_t*>(value2221 + 0x3a4) = 0;
-        const uint64_t value2321 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint8_t*>(value2321 + 0x573) = static_cast<uint8_t>(0);
-        const uint64_t value2431 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint8_t*>(value2431 + 0x58b) = static_cast<uint8_t>(0);
-        const uint64_t value2541 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint8_t*>(value2541 + 0x588) = static_cast<uint8_t>(0);
+        value1751->bActivateAnim = false;
+        HighProcessData* value1911 = self->pHigh;
+        *reinterpret_cast<uint32_t*>(&value1911->fScriptPackageEndTime) = 0;
+        HighProcessData* value2011 = self->pHigh;
+        *reinterpret_cast<uint32_t*>(&value2011->fUseItemTimer) = 0;
+        HighProcessData* value2111 = self->pHigh;
+        value2111->bStop = false;
+        HighProcessData* value2221 = self->pHigh;
+        *reinterpret_cast<uint32_t*>(&value2221->fEvaluateAcquireTimer) = 0;
+        HighProcessData* value2321 = self->pHigh;
+        value2321->bWeaponAlertDrawn = false;
+        HighProcessData* value2431 = self->pHigh;
+        value2431->bFistsDrawn = false;
+        HighProcessData* value2541 = self->pHigh;
+        value2541->bProcedureDoesEquip = false;
     }
 }
 }   // namespace ns_AIProcess_SetupNewPackage
@@ -7831,14 +7855,16 @@ void AIProcess::FinishDying(Actor* apActor)
 
 // @f4 0x140e3c0d0  game/ai/AIProcess_High.cpp:639
 namespace ns_AIProcess_GetWaitingForVoice {
+class AIProcess { public: char pad00[0x10]; HighProcessData* pHigh; };   // the members used here
+
 class AIProcess;
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" bool BSSoundHandle_IsReady(void* self);
 extern "C" uint8_t BSSoundHandle_NullHandle;
 
-extern "C" bool AIProcess_GetWaitingForVoice(void* self)
+extern "C" bool AIProcess_GetWaitingForVoice(AIProcess* self)
 {
-    uint8_t* obj = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10));
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self->pHigh);
     if (obj != nullptr) {
         obj += 0x3CC;
     } else {
@@ -8570,21 +8596,23 @@ void AIProcess::DisableLookAt(Actor& arActor)
 
 // @f4 0x140e3c660  game/ai/AIProcess_High.cpp:8817
 namespace ns_AIProcess_SetHeadTrackPathingFaceTarget {
+struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; };   // the members used here
+
 uint64_t Actor_SetLookAtTarget_NiPoint3(uint64_t, uint64_t, float, float, float);
 
 
-uint64_t AIProcess_SetHeadTrackPathingFaceTarget(uint64_t self, uint64_t arActor, uint64_t arTarget)
+uint64_t AIProcess_SetHeadTrackPathingFaceTarget(AIProcess* self, uint64_t arActor, uint64_t arTarget)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    MiddleHighProcessData* value1 = self->pMiddleHigh;
     if (value1 == 0) {
         return arActor;
     }
     const float value2 = 1.0f;
     const float value3 = 1.17549435e-38f;
     Actor_SetLookAtTarget_NiPoint3(arActor, arTarget, value3, value2, value2);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint8_t*>(value5 + 0x4bb) = 1;
-    return value5;
+    MiddleHighProcessData* value5 = self->pMiddleHigh;
+    value5->bUsingPathingFaceTargetWhileTrackingOutOfRange = true;
+    return reinterpret_cast<uint64_t>(value5);
 }
 }   // namespace ns_AIProcess_SetHeadTrackPathingFaceTarget
 
@@ -8928,14 +8956,14 @@ extern "C" void AIProcess_SaveWeaponLastPos(AIProcess* self, uint32_t aEquipInde
 namespace ns_AIProcess_GetWeaponLastPos {
 extern unsigned char NiPoint3_ZERO[];
 
-uint64_t AIProcess_GetWeaponLastPos(uint64_t self, uint64_t aEquipIndex)
+uint64_t AIProcess_GetWeaponLastPos(layout::AIProcess* self, uint64_t aEquipIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (!(value1 == 0)) {
         if (!(static_cast<uint32_t>(aEquipIndex) == 0)) {
-            return (value1 + 0x3ac);
+            return (reinterpret_cast<uint64_t>(&value1->LeftWeaponLastPos));
         }
-        return (value1 + 0x3b8);
+        return (reinterpret_cast<uint64_t>(&value1->RightWeaponLastPos));
     }
     return reinterpret_cast<uintptr_t>(NiPoint3_ZERO);
 }
@@ -9151,12 +9179,12 @@ namespace ns_AIProcess_GetDoorActivated {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (reads a 32-bit value from a member object, or a global default when the member is null)
-uint32_t* AIProcess_GetHighRefHandle(void* self, uint32_t* out)
+uint32_t* AIProcess_GetHighRefHandle(layout::AIProcess* self, uint32_t* out)
 {
-    char* member = *(char**)((char*)self + 0x10);
+    HighProcessData* member = self->pHigh;
     uint32_t* value;
     if (member) {
-        value = (uint32_t*)(member + 0x178);
+        value = (uint32_t*)(reinterpret_cast<char*>(member) + 0x178);
     } else {
         value = &BSUntypedPointerHandle_21_5_hNull;
     }
@@ -12363,11 +12391,11 @@ float ReadOptionalFloatAt10Offset494(const float* const* pointers) {
 }
 
 // @f4 0x140e43ed0  game/ai/AIProcess_High.cpp:8054
-void AIProcess_SetSceneHeadTrackTimer(uint64_t self, float afTime)
+void AIProcess_SetSceneHeadTrackTimer(layout::AIProcess* self, float afTime)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (!(value1 == 0)) {
-        *reinterpret_cast<float*>(value1 + 0x494) = afTime;
+        value1->fSceneHeadTrackTimer = afTime;
     }
 }
 
@@ -12779,26 +12807,26 @@ bool AIProcess::DoesFadeProhibitAction()
 // @f4 0x140e44b20  game/ai/AIProcess_High.cpp:8424
 namespace ns_AIProcess_FadeIn {
 
-void AIProcess_FadeIn(uint64_t self, uint64_t arg2, uint64_t abTeleport)
+void AIProcess_FadeIn(layout::AIProcess* self, uint64_t arg2, uint64_t abTeleport)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x220);
+    const uint32_t value2 = value1->eFadeState;
     if ((value2 - 5) <= 1) {
         return;
     }
     const float value3 = 1.0f;
-    *reinterpret_cast<uint32_t*>(value1 + 0x220) = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    *reinterpret_cast<uint64_t*>(value5 + 0x228) = static_cast<uint64_t>(0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const float value8 = *reinterpret_cast<const float*>(value7 + 0x224);
+    value1->eFadeState = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
+    HighProcessData* value5 = self->pHigh;
+    value5->pTeleportFadeRef = nullptr;
+    HighProcessData* value7 = self->pHigh;
+    const float value8 = value7->fFadeAlpha;
     if (value3 > value8) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value7 + 0x224) = 0;
+    value7->fFadeAlpha = 0.0f;
     return;
 }
 }   // namespace ns_AIProcess_FadeIn
@@ -13293,13 +13321,15 @@ void AIProcess::SetActionHeadTrackTarget(Actor* apForActor, TESObjectREFR* apRef
 
 // @f4 0x140e452b0  game/ai/AIProcess_High.cpp:8855
 namespace ns_AIProcess_SetScriptHeadTrackTarget {
-uint64_t AIProcess_ClearAllHeadTrackTargets();
-uint64_t AIProcess_GetFaceAnimationData(uint64_t, uint64_t);
-uint64_t SetHeadTrackTargetUtil(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
+struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; HighProcessData* pHigh; };   // the members used here
 
-void AIProcess_SetScriptHeadTrackTarget(uint64_t self, uint64_t apForActor, uint64_t apRef)
+uint64_t AIProcess_ClearAllHeadTrackTargets();
+uint64_t AIProcess_GetFaceAnimationData(AIProcess*, uint64_t);
+uint64_t SetHeadTrackTargetUtil(HighProcessData*, MiddleHighProcessData*, uint64_t, uint32_t, uint64_t, uint64_t);
+
+void AIProcess_SetScriptHeadTrackTarget(AIProcess* self, uint64_t apForActor, uint64_t apRef)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (value1 == 0) {
         return;
     }
@@ -13308,8 +13338,8 @@ void AIProcess_SetScriptHeadTrackTarget(uint64_t self, uint64_t apForActor, uint
     }
     AIProcess_ClearAllHeadTrackTargets();
     const uint64_t callResult2 = AIProcess_GetFaceAnimationData(self, apForActor);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    MiddleHighProcessData* value4 = self->pMiddleHigh;
+    HighProcessData* value5 = self->pHigh;
     SetHeadTrackTargetUtil(value5, value4, apForActor, 4, apRef, callResult2);
     return;
 }
@@ -13735,13 +13765,13 @@ void AIProcess::AIProcess_SetHeadTrackOffsetTimer(float afTime)
 namespace ns_AIProcess_ModDetectionModifierTimer {
 extern float appTimer_fDelta;
 
-void AIProcess_ModDetectionModifierTimer(uint64_t self)
+void AIProcess_ModDetectionModifierTimer(layout::AIProcess* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (!(value1 == 0)) {
-        const float value2 = *reinterpret_cast<const float*>(value1 + 0x48c);
+        const float value2 = value1->fDetectionModifierTimer;
         const float value3 = appTimer_fDelta;
-        *reinterpret_cast<float*>(value1 + 0x48c) = (value2 - value3);
+        value1->fDetectionModifierTimer = (value2 - value3);
     }
 }
 }   // namespace ns_AIProcess_ModDetectionModifierTimer
@@ -14141,9 +14171,9 @@ namespace ns_AIProcess_GetLastHeadTrackTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (reads a 32-bit value from a member at +0x270 of the object at +0x10, or a global default, into an out-parameter)
-uint32_t* AIProcess_GetHighRefHandle(void* self, uint32_t* out)
+uint32_t* AIProcess_GetHighRefHandle(layout::AIProcess* self, uint32_t* out)
 {
-    void* owner = *(void**)((char*)self + 0x10);
+    void* owner = self->pHigh;
     uint32_t* source;
     if (owner) {
         source = (uint32_t*)((char*)owner + 0x270);
@@ -14881,19 +14911,19 @@ void AIProcess::SetPathLookAtTarget(BSPointerHandle<TESObjectREFR> ahRef)
 namespace ns_AIProcess_ClearPathLookTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void AIProcess_ClearPathLookTarget(uint64_t self, uint64_t ahRef)
+void AIProcess_ClearPathLookTarget(layout::AIProcess* self, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    layout::HighProcessData* value1 = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(ahRef);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x274);
+    const uint32_t value2 = ahRef->iBits;
+    const uint32_t value3 = value1->hPathLookAtTarget.iBits;
     if (value3 != value2) {
         return;
     }
     const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(value1 + 0x274) = value4;
+    value1->hPathLookAtTarget.iBits = value4;
     return;
 }
 }   // namespace ns_AIProcess_ClearPathLookTarget
@@ -15619,9 +15649,8 @@ extern void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void *compone
 extern uint8_t FixedStrings_strMovementDirection;
 
 // src: reasoned update of a reference property from its active motion state.
-void UpdateReferenceMotionPoint(const void *capture, void *reference) {
-  if (*reinterpret_cast<void *const *>(
-          static_cast<const uint8_t *>(capture) + 0x10)) {
+void UpdateReferenceMotionPoint(const layout::AIProcess* capture, void *reference) {
+  if (capture->pHigh) {
     uint8_t *data = static_cast<uint8_t *>(reference);
     void *motion = data + 0x128;
     uint32_t mode = (*reinterpret_cast<const uint32_t *>(
@@ -16054,13 +16083,13 @@ float ReadOptionalFloatAt10Offset53C(const float* const* pointers) {
 // name: clamp >= 0 store
 
 // src: reasoned name (stores a clamped-to-nonnegative float into a node's field when the node exists)
-void SetNonNegativeFloat(void* self, float value)
+void SetNonNegativeFloat(layout::AIProcess* self, float value)
 {
-    void* node = *(void**)((char*)self + 0x10);
+    HighProcessData* node = self->pHigh;
     if (node) {
         if (!(value > 0.0f))
             value = 0.0f;
-        *(float*)((char*)node + 0x53c) = value;
+        node->fAbsorbVisualTimer = value;
     }
 }
 
@@ -18925,6 +18954,10 @@ NiPoint3* AIProcess::AIProcess_QPathingDesiredRotationSpeed() const
 
 // @f4 0x140e48e50  game/ai/AIProcess_High.cpp:10768
 namespace ns_AIProcess_QPathingIdleSelectionEnums {
+struct CurrentState { int eFromSpeed; int eFromDirection; };   // the members used here
+struct DesiredState { int eToSpeed; int eToDirection; };   // the members used here
+struct IdleSelectionData { CurrentState FromState; DesiredState ToState; };   // the members used here
+
 struct HighProcessData {
     uint8_t unk000[0x110];
     uint32_t PathingIdleSelectionEnums_FromState_eFromSpeed;
@@ -18939,15 +18972,15 @@ struct AIProcess {
     HighProcessData* pHigh;
 };
 
-extern "C" bool AIProcess_QPathingIdleSelectionEnums(const AIProcess* self, uint32_t* arOutIdleEnums)
+extern "C" bool AIProcess_QPathingIdleSelectionEnums(const AIProcess* self, IdleSelectionData* arOutIdleEnums)
 {
     HighProcessData* sub = self->pHigh;
     bool result = sub != nullptr;
     if (sub != nullptr) {
-        arOutIdleEnums[0] = sub->PathingIdleSelectionEnums_FromState_eFromSpeed;
-        arOutIdleEnums[1] = sub->PathingIdleSelectionEnums_FromState_eFromDirection;
-        arOutIdleEnums[2] = sub->PathingIdleSelectionEnums_ToState_eToSpeed;
-        arOutIdleEnums[3] = sub->PathingIdleSelectionEnums_ToState_eToDirection;
+        arOutIdleEnums->FromState.eFromSpeed = sub->PathingIdleSelectionEnums_FromState_eFromSpeed;
+        arOutIdleEnums->FromState.eFromDirection = sub->PathingIdleSelectionEnums_FromState_eFromDirection;
+        arOutIdleEnums->ToState.eToSpeed = sub->PathingIdleSelectionEnums_ToState_eToSpeed;
+        arOutIdleEnums->ToState.eToDirection = sub->PathingIdleSelectionEnums_ToState_eToDirection;
     }
     return result;
 }
@@ -19068,30 +19101,30 @@ static_assert(sizeof(ActorMovementData)==80,"Actor movement layout");
 }   // namespace ns_AIProcess_GetMovementOutputData
 
 // @f4 0x140e49390  game/ai/AIProcess_High.cpp:18765
-void AIProcess_SetMovementOutputData(uint64_t self, uint64_t arOutputData)
+void AIProcess_SetMovementOutputData(layout::AIProcess* self, uint64_t arOutputData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    layout::HighProcessData* value1 = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
     if (value1 == 0) {
         return;
     }
     const __m128 value2 = _mm_load_ps(reinterpret_cast<const float*>(arOutputData));
-    _mm_store_ps(reinterpret_cast<float*>(value1 + 0x120), value2);
+    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x120), value2);
     const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(arOutputData + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(value1 + 0x130), value4);
+    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x130), value4);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x20);
-    *reinterpret_cast<uint32_t*>(value1 + 0x140) = value6;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.HandlerData.fMovementSpeed) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x30);
-    *reinterpret_cast<uint32_t*>(value1 + 0x150) = value8;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.x) = value8;
     const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x34);
-    *reinterpret_cast<uint32_t*>(value1 + 0x154) = value10;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.y) = value10;
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x38);
-    *reinterpret_cast<uint32_t*>(value1 + 0x158) = value12;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.z) = value12;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x3c);
-    *reinterpret_cast<uint32_t*>(value1 + 0x15c) = value14;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.x) = value14;
     const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x40);
-    *reinterpret_cast<uint32_t*>(value1 + 0x160) = value16;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.y) = value16;
     const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x44);
-    *reinterpret_cast<uint32_t*>(value1 + 0x164) = value18;
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.z) = value18;
     return;
 }
 
@@ -19592,22 +19625,26 @@ uint64_t AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t
 
 // @f4 0x140e4b330  game/ai/AIProcess_High.cpp:3117
 namespace ns_AIProcess_SetFurnitureSubgraph {
+struct BSTArray { void* pBuffer; char pad08[0x10]; };   // the members used here
+struct MiddleHighProcessData { char pad00[0x2b8]; BSTArray SubGraphHandleA; };   // the members used here
+struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; };   // the members used here
+
 uint64_t BSTArray_CopyTo_SubgraphHandle_16(uint64_t, uint64_t);
 uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 
-uint64_t AIProcess_SetFurnitureSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewFurnitureSubgraphHandle)
+uint64_t AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t arNewFurnitureSubgraphHandle)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    MiddleHighProcessData* value131 = self->pMiddleHigh;
     if (value131 == 0) {
         return arActorC;
     } else {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x2b8);
+        const uint64_t value281 = reinterpret_cast<uint64_t>(value131->SubGraphHandleA.pBuffer);
         const uint32_t value351 = *reinterpret_cast<const uint32_t*>(value281 + 0xb8);
         if (!(value351 == 0)) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value281 + 0xa0), 1);
         }
-        const uint64_t value621 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value621 + 0x2b8);
+        MiddleHighProcessData* value621 = self->pMiddleHigh;
+        const uint64_t value691 = reinterpret_cast<uint64_t>(value621->SubGraphHandleA.pBuffer);
         const uint64_t callResult831 = BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (value691 + 0xa0));
         return callResult831;
     }
@@ -19873,17 +19910,17 @@ Part* AIProcess::AIProcess_QKnowledgeArray()
 }   // namespace ns_AIProcess_QKnowledgeArray
 
 // @f4 0x140e4ba80  game/ai/AIProcess_High.cpp:1975
-void AIProcess_UpdateHitReactionTimer(uint64_t self, float afDelta)
+void AIProcess_UpdateHitReactionTimer(layout::AIProcess* self, float afDelta)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    HighProcessData* value1 = self->pHigh;
     if (value1 == 0) {
         return;
     }
-    const float value2 = *reinterpret_cast<const float*>(value1 + 0x540);
+    const float value2 = value1->fHitReactionTimer;
     if (!(value2 >= _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x540) = (value2 - afDelta);
+    value1->fHitReactionTimer = (value2 - afDelta);
     return;
 }
 

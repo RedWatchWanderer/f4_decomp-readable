@@ -17,6 +17,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "fields/hkaMirroredSkeleton.h"
 #include "types/hkaMirroredSkeleton.h"
+#include "layout/hkStringPtr.h"
 
 // @f4 0x141986bf0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:20
 namespace ns_hkaMirroredSkeleton_ctor {
@@ -270,15 +271,15 @@ void hkaMirroredSkeleton::setPartitionPairMap(int partitionPairMap, int numParti
 
 // @f4 0x141987640  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:174
 // src: PC_PDB_2019 0x141987640
-unsigned int hkaMirroredSkeleton_getPartitionPair(void* self, short index) {
-    if (index < 0) return 0xFFFFFFFF; unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_partitionPairMap; return table[index];
+unsigned int hkaMirroredSkeleton_getPartitionPair(hkaMirroredSkeleton* self, short index) {
+    if (index < 0) return 0xFFFFFFFF; unsigned short* table = reinterpret_cast<unsigned short*>(self->m_partitionPairMap); return table[index];
 }
 
 // @f4 0x141987660  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:223
-void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
+void hkaMirroredSkeleton_setBonePair(hkaMirroredSkeleton* self,short bi,short bj)
 {
-  *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bi * 2) = bj;
-  *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bj * 2) = bi;
+  *(short *)(reinterpret_cast<int64_t>(self->m_bonePairMap) + (int64_t)bi * 2) = bj;
+  *(short *)(reinterpret_cast<int64_t>(self->m_bonePairMap) + (int64_t)bj * 2) = bi;
   return;
 }
 
@@ -302,20 +303,22 @@ void hkaMirroredSkeleton::setBonePairMap(int bonePairMap, int numBonePairMap)
 
 // @f4 0x1419876b0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:184
 // src: PC_PDB_2019 0x1419876b0
-unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
+unsigned int hkaMirroredSkeleton_getBonePair(hkaMirroredSkeleton* self, short index) {
     if (index < 0) return 0xFFFFFFFF;
-    unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap;
+    unsigned short* table = reinterpret_cast<unsigned short*>(self->m_bonePairMap);
     return table[index];
 }
 
 // @f4 0x1419876d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:230
 namespace ns_hkaMirroredSkeleton_setAnnotationPair {
+struct Annotation { char pad00[0x8]; layout::hkStringPtr m_text; };   // the members used here
+
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint64_t, uint64_t, uint64_t);
 
-void hkaMirroredSkeleton_setAnnotationPair(int64_t self,int64_t ai,int64_t aj)
+void hkaMirroredSkeleton_setAnnotationPair(int64_t self,Annotation* ai,Annotation* aj)
 {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(*(uint64_t *)(ai + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(aj + 8) & 0xfffffffffffffffe));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(*(uint64_t *)(aj + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(ai + 8) & 0xfffffffffffffffe));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe), (uint64_t)(reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(reinterpret_cast<uint64_t>(aj->m_text.m_stringAndFlag) & 0xfffffffffffffffe), (uint64_t)(reinterpret_cast<uint64_t>(ai->m_text.m_stringAndFlag) & 0xfffffffffffffffe));
   return;
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationPair

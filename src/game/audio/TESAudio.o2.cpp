@@ -24,6 +24,8 @@
 
 // @f4 0x140c9e080  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
+struct RepeaterData { char pad00[0x4]; BSSoundHandle CurrSound; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -32,20 +34,20 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(char* apPtr)
+void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(RepeaterData* apPtr)
 {
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            uint32_t value2 = *reinterpret_cast<uint32_t*>((apPtr + 0x4));
+            uint32_t value2 = apPtr->CurrSound.iSoundID;
             if (value2 != 0xFFFFFFFF) {
-                BSSoundHandle_FadeOutAndRelease((apPtr + 0x4), 0x1F4);
+                BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&apPtr->CurrSound)), 0x1F4);
             }
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(apPtr), false);
         }
     }
 }
@@ -682,16 +684,18 @@ Iterator Array::BSTArray_RemoveFast_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTAr
 
 // @f4 0x140c9e7e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTSmartPointerIntrusiveRefCount_uint {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_TESAudio(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_TESAudio(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x8);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTSmartPointerIntrusiveRefCount_uint

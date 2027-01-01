@@ -7,6 +7,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "types/Scaleform_DoubleFormatter.h"
 #include "types/Scaleform_LongFormatter.h"
+#include "layout/StringDataPtr.h"
 
 // @f4 0x1421b4d60  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_StringDataPtr {
@@ -944,14 +945,19 @@ Object* Scaleform_HashSetBase_ctor_StringDataPtr(Object* apArg1)
 }   // namespace ns_Scaleform_HashSetBase_ctor_StringDataPtr
 
 // @f4 0x1421b52a0  Scaleform/kernel/sf_hash.h:1234
-uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_t *self,uint32_t *key,uint64_t next)
+namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64 {
+struct HashNode_int { int First; char pad04[0x4]; layout::StringDataPtr Second; };   // the members used here
+struct HashsetCachedNodeEntry { __int64 NextInChain; char pad08[0x8]; HashNode_int Value; };   // the members used here
+
+uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(HashsetCachedNodeEntry* self,HashNode_int* key,uint64_t next)
 {
-  *self = next;
-  *(uint32_t *)(self + 2) = *key;
-  self[3] = *(uint64_t *)(key + 2);
-  self[4] = *(uint64_t *)(key + 4);
-  return self;
+  self->NextInChain = next;
+  self->Value.First = key->First;
+  self->Value.Second.pStr = key->Second.pStr;
+  self->Value.Second.Size = key->Second.Size;
+  return reinterpret_cast<uint64_t*>(self);
 }
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64
 
 // @f4 0x1421b52c0  Scaleform/kernel/sf_hash.h:1236
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef {
@@ -2840,6 +2846,8 @@ StrFormatter* Scaleform_StrFormatter_ctor_char(StrFormatter* apThis, const char*
 
 // @f4 0x1421b5e20  Scaleform/kernel/SF_MsgFormat.cpp:91
 namespace ns_Scaleform_SwitchFormatter_ctor {
+struct ValueType { int Value; };   // the members used here
+
 extern uint8_t Scaleform_SwitchFormatter_vftable;
 
 struct SwitchFormatter
@@ -2852,12 +2860,12 @@ struct SwitchFormatter
     uint64_t slots[5];
 };
 
-SwitchFormatter* Scaleform_SwitchFormatter_ctor(SwitchFormatter* object, void* f, uint32_t* v)
+SwitchFormatter* Scaleform_SwitchFormatter_ctor(SwitchFormatter* object, void* f, ValueType* v)
 {
     object->pParentFmt = f;
     object->IsConverted = 0;
     object->vtable = &Scaleform_SwitchFormatter_vftable;
-    object->Value = *v;
+    object->Value = static_cast<uint32_t>(v->Value);
     for (uint32_t i = 0; i < 5; ++i)
         object->slots[i] = 0;
     return object;

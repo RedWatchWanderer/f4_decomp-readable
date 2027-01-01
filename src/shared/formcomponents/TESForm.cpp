@@ -36,6 +36,8 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BIPED_MODEL.h"
 
 // @f4 0x140151af0  shared/formcomponents/TESForm.cpp:386
 namespace ns_IFormFactory_dtor {
@@ -3542,8 +3544,8 @@ bool TESForm::SetInGameFormFlags(uint16_t ausFlags, bool abBool)
 
 // @f4 0x1401547d0  shared/formcomponents/TESForm.cpp:3932
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt14ByFFFFFF(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[5]) & 0xffffff;
+uint32_t MaskDwordAt14ByFFFFFF(const TESForm* fields) {
+    return static_cast<uint32_t>(fields->iFormID) & 0xffffff;
 }
 
 // @f4 0x1401547e0  shared/formcomponents/TESForm.cpp:3940
@@ -3830,7 +3832,7 @@ void TESForm::FreeFormBuffer()
 }   // namespace ns_TESForm_FreeFormBuffer
 
 // @f4 0x140154e40  shared/formcomponents/TESForm.cpp:6473
-extern "C" void* BGSBipedObjectForm_GetFormAsBipedObject(void* obj);
+extern "C" BGSBipedObjectForm* BGSBipedObjectForm_GetFormAsBipedObject(void* obj);
 
 struct Cls;
 
@@ -3845,9 +3847,9 @@ struct Cls {
 
 extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
 {
-    void* pform = BGSBipedObjectForm_GetFormAsBipedObject(self);
+    BGSBipedObjectForm* pform = BGSBipedObjectForm_GetFormAsBipedObject(self);
     if (pform != nullptr) {
-        return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pform) + 8);
+        return pform->bipedModelData.iBipedObjectSlots;
     }
     uint32_t uiretVal = self->vtable->GetSomething(self);
     if (uiretVal == 0xFFFFFFFFU) {
@@ -5268,16 +5270,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = nd;
                     break;
                 }
@@ -6940,16 +6942,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

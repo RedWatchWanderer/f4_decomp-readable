@@ -22,23 +22,24 @@
 #include "enums/BSContainer.h"
 #include "TESForm.h"
 #include "types/TESImageSpaceModifier.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x140396300  shared/tesforms/world/ImageSpaceModifierInstance.cpp:37
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
-uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t self)
+uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x24);
+    const uint32_t value1 = self->uiFlags;
     if (!((static_cast<uint8_t>((value1 >> 3)) & 1) == 0)) {
         const float value2 = appTimer_fRealTimeDelta;
-        const float value3 = *reinterpret_cast<const float*>(self + 0x20);
-        *reinterpret_cast<float*>(self + 0x20) = (value2 + value3);
+        const float value3 = self->fAge;
+        self->fAge = (value2 + value3);
         return (value1 >> 3);
     }
     const float value2 = appTimer_fDelta;
-    const float value3 = *reinterpret_cast<const float*>(self + 0x20);
-    *reinterpret_cast<float*>(self + 0x20) = (value2 + value3);
+    const float value3 = self->fAge;
+    self->fAge = (value2 + value3);
     return (value1 >> 3);
 }
 
@@ -1407,6 +1408,8 @@ ImageSpaceModifierInstance::ImageSpaceModifierInstance(float afStrength, NiAVObj
 
 // @f4 0x1403981b0  shared/tesforms/world/ImageSpaceModifierInstance.h:53
 namespace ns_ImageSpaceModifierInstance_dtor {
+struct ImageSpaceModifierInstance { char pad00[0x18]; layout::NiPointer_NiAVObject spTarget; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1426,19 +1429,19 @@ extern unsigned char ImageSpaceModifierInstance_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
+uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceModifierInstance_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    NiAVObject* value231 = self->spTarget.m_pObject;
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+        self->spTarget.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    NiAVObject* value521 = self->spTarget.m_pObject;
     if (!(value521 == 0)) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {

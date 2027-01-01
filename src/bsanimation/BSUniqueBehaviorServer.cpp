@@ -33,6 +33,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/ProcessResult.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_hkbBehaviorGraph.h"
 
 // @f4 0x141717820  bsanimation/BSUniqueBehaviorServer.cpp:159
 namespace ns_UniqueBehaviorServer_InitSDM {
@@ -134,10 +136,10 @@ namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSUniqueBehaviorServer_lambda_e8565f38_operator_call(unsigned int* apValue, void** aHandle)
+bool BSUniqueBehaviorServer_lambda_e8565f38_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call
@@ -1101,13 +1103,13 @@ BehaviorGraphObjectQueue::BehaviorGraphObjectQueue() {
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount(layout::BSTLocklessQueue_PtrMultiProdCons_hkbBehaviorGraph* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount
@@ -2946,13 +2948,13 @@ void BSTObjectArena<BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCou
 // @f4 0x141719e10  bscore/bstlocklessqueue.h:202
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_BSTSmartPointerHavokRefCount(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_BSTSmartPointerHavokRefCount(layout::BSTLocklessQueue_PtrMultiProdCons_hkbBehaviorGraph* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 
 // @f4 0x141719e50  bscore/BSTObjectArena.h:346

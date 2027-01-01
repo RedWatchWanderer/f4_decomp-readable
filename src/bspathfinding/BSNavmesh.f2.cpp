@@ -1457,13 +1457,13 @@ struct Grid
     float originX;
     float originY;
 
-    void BSNavmeshGrid_GetGridRowAndColumn(const float* aLoc, int* apRetRow, int* apRetCol) const;
+    void BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow, int* apRetCol) const;
 };
 
-void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* aLoc, int* apRetRow, int* apRetCol) const
+void Grid::BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow, int* apRetCol) const
 {
-    float nx = (aLoc[0] - originX) / cellW;
-    float ny = (aLoc[1] - originY) / cellH;
+    float nx = (aLoc->x - originX) / cellW;
+    float ny = (aLoc->y - originY) / cellH;
     int x = (int)(float)floor(nx);
     int cx = count - 1;
     if (x <= count - 1)
@@ -1481,9 +1481,9 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* aLoc, int* apRetRow, i
 extern const float real_7f7fffff;  // a float constant
 
 // Answers true unless the 32-bit mode in the first field is 0 and the float at +0xC equals real_7f7fffff.
-bool BSNavmeshGrid_IsValid(const char* object)
+bool BSNavmeshGrid_IsValid(const BSNavmeshGrid* object)
 {
-    if (*reinterpret_cast<const uint32_t*>(object) == 0 && real_7f7fffff == *reinterpret_cast<const float*>(object + 0xC)) {
+    if (object->iGridSize == 0 && real_7f7fffff == object->GridBoundsMin.x) {
         return false;
     }
     return true;

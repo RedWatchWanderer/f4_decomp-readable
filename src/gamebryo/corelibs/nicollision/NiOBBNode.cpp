@@ -14,6 +14,7 @@
 #include "fields/NiOBBox.h"
 #include "types/NiOBBRoot.h"
 #include "types/NiPick.h"
+#include "types/NiOBBNode.h"
 
 // @f4 0x141c03560  gamebryo/corelibs/nicollision/NiOBBNode.cpp:74
 class DispatchInterface_27 {
@@ -29,15 +30,15 @@ public:
 
 extern unsigned char NiOBBNode_vftable[];
 
-uint64_t NiOBBNode_dtor(uint64_t self)
+uint64_t NiOBBNode_dtor(NiOBBNode* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
+    NiOBBNode* value2 = self->m_pLeft;
     if (value2 == 0) {
         return reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value2)->Invoke(1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    NiOBBNode* value5 = self->m_pRight;
     if (value5 == 0) {
         return callResult1;
     }

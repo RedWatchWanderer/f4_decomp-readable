@@ -26,6 +26,8 @@
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140306cf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -52,16 +54,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSTerminal_lambda_3763db3e_operator_call(void **item);
+    bool BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1161,25 +1163,29 @@ int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* arItem)
 
 // @f4 0x140308720  shared/tesforms/objects/BGSTerminal.cpp:136
 namespace ns_BGSTerminal_lambda_9ea1470d_operator_call {
+class BGSTerminal;
+struct MenuItem { char pad00[0x18]; TESCondition Conditions; char pad20[0x2]; unsigned char ucFlags; };   // the members used here
+struct lambda_9ea1470d { BGSTerminal* __this; unsigned int* itempint; unsigned int* iindex; };   // the members used here
+
 uint64_t TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(uint64_t, uint64_t, uint64_t);
 void TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(uint64_t, uint64_t, uint64_t);
 void TESCondition_InitItem(uint64_t, uint64_t);
 
-uint64_t BGSTerminal_lambda_9ea1470d_operator_call(uint64_t *self,int64_t arItem)
+uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuItem* arItem)
 
 {
   char bGSTerminal;
 
-  if ((*(uint8_t *)(arItem + 0x22) & 4) != 0) {
-    bGSTerminal = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(arItem + 0x10),(uint64_t)(self[1]),(uint64_t)(*self)));
+  if ((arItem->ucFlags & 4) != 0) {
+    bGSTerminal = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this)));
     if (bGSTerminal == '\0') goto finish;
   }
-  if ((*(uint8_t *)(arItem + 0x22) & 0x20) != 0) {
-    TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(arItem + 0x10),(uint64_t)(self[1]),(uint64_t)(*self));
+  if ((arItem->ucFlags & 0x20) != 0) {
+    TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this));
   }
 finish:
-  TESCondition_InitItem((uint64_t)(arItem + 0x18),(uint64_t)(*self));
-  *(int *)self[2] = *(int *)self[2] + 1;
+  TESCondition_InitItem((uint64_t)(&arItem->Conditions),(uint64_t)(self->__this));
+  *(int *)self->iindex = *(int *)self->iindex + 1;
   return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
@@ -1605,22 +1611,24 @@ BodyTextItem* BodyTextItem::BGSTerminal_BodyTextItem_ctor_2()
 
 // @f4 0x140308e60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor {
+struct BSTArray_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BodyTextItem* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -1629,9 +1637,9 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -2113,20 +2121,22 @@ uint32_t BGSTerminal_MenuItemArray::AddUninitialized()
 
 // @f4 0x140309540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear {
+struct BSTArray_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BodyTextItem* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -2137,7 +2147,7 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *self
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -2145,21 +2155,23 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *self
 
 // @f4 0x1403095c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear {
+struct BSTArray_MenuItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BGSTerminal_MenuItem_ClearExistingResult(uint64_t);
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_MenuItem* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BGSTerminal_MenuItem_ClearExistingResult((uint64_t)(value1));
         TESCondition_dtor((uint64_t)(value1 + 0x18));
@@ -2172,7 +2184,7 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *self,cha
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }

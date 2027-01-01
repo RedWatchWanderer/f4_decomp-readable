@@ -20,6 +20,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiPSysColliderManager.h"
 #include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c79bc0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:182
 struct CloneContext;
@@ -108,15 +109,15 @@ struct Cls {
     uint8_t unk48[0x358];
 };
 
-extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* kStream)
+extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 {
     NiPSysCollider_SaveBinary(self);
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->unk40));
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(kStream) + 0x3a0);
+    layout::NiBinaryStream* rbx = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn30>(vtbl2[0x30 / 8])(rbx, reinterpret_cast<uint8_t*>(self) + 0x48, 4);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
+    rbx->m_uiAbsoluteCurrentPos += result;
 }
 
 // @f4 0x141c79d80  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215

@@ -8,16 +8,22 @@
 #include "shared/ManagedObject.h"
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_TESObjectREFR.h"
 
 // @f4 0x1412c57a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call
@@ -43,19 +49,24 @@ bool BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call(void* context, M
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call
 
 // @f4 0x1412c5840  game/script/BGSGameScriptArgumentHelpers.cpp:22
+namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer {
+class IVirtualMachine;
+struct SingleObjectRefrHandleArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachine* rVM; };   // the members used here
+
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
+SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    char* value1 = *reinterpret_cast<char**>(apArg);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(apArg);
+    TESObjectREFR* value1 = apArg->m_pObject;
+    self->pArg.m_pObject = value1;
+    TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
     }
-    *reinterpret_cast<char**>(self) = value2;
-    *reinterpret_cast<char**>((self + 0x8)) = arVM;
+    self->pArg.m_pObject = value2;
+    self->rVM = reinterpret_cast<IVirtualMachine*>(arVM);
     return self;
 }
+}   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer
 
 // @f4 0x1412c5870  game/script/BGSGameScriptArgumentHelpers.cpp:31
 struct RefObj {
@@ -190,35 +201,45 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 }   // namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call
 
 // @f4 0x1412c5950  game/script/BGSGameScriptArgumentHelpers.cpp:52
+namespace ns_GameScript_SingleActorArgument_ctor_NiPointer {
+class IVirtualMachine;
+struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachine* rVM; };   // the members used here
+
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
+SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(SingleActorArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
-    char* value1 = *reinterpret_cast<char**>(apArg);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(apArg);
+    TESObjectREFR* value1 = apArg->m_pObject;
+    self->pArg.m_pObject = value1;
+    TESObjectREFR* value2 = apArg->m_pObject;
     if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
     }
-    *reinterpret_cast<char**>(self) = value2;
-    *reinterpret_cast<char**>((self + 0x8)) = arVM;
+    self->pArg.m_pObject = value2;
+    self->rVM = reinterpret_cast<IVirtualMachine*>(arVM);
     return self;
 }
+}   // namespace ns_GameScript_SingleActorArgument_ctor_NiPointer
 
 // @f4 0x1412c5980  game/script/BGSGameScriptArgumentHelpers.cpp:61
+namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers {
+class IVirtualMachine;
+struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachine* rVM; };   // the members used here
+
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* self, char* aOther)
+SingleActorArgument* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(SingleActorArgument* self, SingleActorArgument* aOther)
 {
-    char* value1 = *reinterpret_cast<char**>(aOther);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(aOther);
+    TESObjectREFR* value1 = aOther->pArg.m_pObject;
+    self->pArg.m_pObject = value1;
+    TESObjectREFR* value2 = aOther->pArg.m_pObject;
     if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
     }
-    *reinterpret_cast<char**>(self) = value2;
-    char* value4 = *reinterpret_cast<char**>((aOther + 0x8));
-    *reinterpret_cast<char**>((self + 0x8)) = value4;
+    self->pArg.m_pObject = value2;
+    IVirtualMachine* value4 = aOther->rVM;
+    self->rVM = value4;
     return self;
 }
+}   // namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers
 
 // @f4 0x1412c59b0  game/script/BGSGameScriptArgumentHelpers.cpp:69
 namespace ns_GameScript_SingleActorArgument_operator_call {
@@ -339,10 +360,10 @@ namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call
@@ -352,10 +373,10 @@ namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call

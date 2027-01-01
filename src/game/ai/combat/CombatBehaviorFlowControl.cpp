@@ -24,16 +24,23 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CombatBehaviorSpawnParallel.h"
+#include "AITimer.h"
+#include "types/CombatBehaviorDynamicConditionalNode.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1410c35e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call
@@ -128,13 +135,15 @@ void CombatBehaviorSequence::Update()
 
 // @f4 0x1410c37b0  game/ai/combat/CombatBehaviorFlowControl.cpp:54
 namespace ns_CombatBehaviorSequence_LoadGame {
+struct CombatBehaviorSequence { unsigned int uiCurrentChild; };   // the members used here
+
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 extern uint32_t CombatBehaviorTreeNode_FindChildIndex(uint64_t, uint64_t);
 extern void BSFixedString_ctor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void CombatBehaviorSequence_LoadGame(uint32_t *self,uint64_t apLoadGameBuffer)
+void CombatBehaviorSequence_LoadGame(CombatBehaviorSequence* self,uint64_t apLoadGameBuffer)
 {
   uint64_t value1;
   uint32_t childIndex;
@@ -146,7 +155,7 @@ void CombatBehaviorSequence_LoadGame(uint32_t *self,uint64_t apLoadGameBuffer)
   BSFixedString_ctor((uint64_t)(buffer8));
   BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(apLoadGameBuffer), (uint64_t)(buffer8));
   childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
-  *self = childIndex;
+  self->uiCurrentChild = childIndex;
   BSFixedString_dtor((uint64_t)(buffer8));
   return;
 }
@@ -270,6 +279,8 @@ void PriorityChildSelector_Validate(void* apNode)
 
 // @f4 0x1410c3af0  game/ai/combat/CombatBehaviorFlowControl.cpp:172
 namespace ns_RandomChanceChildSelector_SaveGame {
+struct RandomChanceChildSelector { unsigned int uiSelectedChildren; };   // the members used here
+
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 struct BGSSaveFormBuffer {
@@ -279,10 +290,10 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, BGSSaveFormBuffer* apSaveGameBuffer)
+extern "C" void RandomChanceChildSelector_SaveGame(RandomChanceChildSelector* value, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t val = *value;
+    uint32_t val = value->uiSelectedChildren;
     if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
@@ -320,6 +331,8 @@ void RandomChanceChildSelector_Validate(void* apNode)
 
 // @f4 0x1410c3d70  game/ai/combat/CombatBehaviorFlowControl.cpp:242
 namespace ns_WeightedRandomChildSelector_SaveGame {
+struct WeightedRandomChildSelector { unsigned int uiSelectedChildren; };   // the members used here
+
 class BGSSaveFormBuffer
 {
 public:
@@ -332,9 +345,9 @@ public:
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 
 // Appends a 32-bit value, growing the buffer when it is full.
-void WeightedRandomChildSelector_SaveGame(const uint32_t* value, BGSSaveFormBuffer* apSaveGameBuffer)
+void WeightedRandomChildSelector_SaveGame(const WeightedRandomChildSelector* value, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    uint32_t v = *value;
+    uint32_t v = value->uiSelectedChildren;
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     if (newSize > apSaveGameBuffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
@@ -1244,9 +1257,9 @@ void CombatBehaviorThread_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void CombatBehaviorDynamicConditionalNode_dtor(void* apArg1)
+void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalNode* apArg1)
 {
-    void* arg1 = *(void**)apArg1;
+    void* arg1 = apArg1->pChildThread;
     if (arg1 != 0)
     {
         CombatBehaviorThread_dtor(arg1);
@@ -1438,13 +1451,13 @@ extern "C" {
     void CombatBehaviorThread_Save(void* param1, void* param2);
 }
 
-void CombatBehaviorDynamicConditionalNode_SaveGame(void* self, void* apSaveGameBuffer) {
-    void* param_rbx = self;
+void CombatBehaviorDynamicConditionalNode_SaveGame(CombatBehaviorDynamicConditionalNode* self, void* apSaveGameBuffer) {
+    CombatBehaviorDynamicConditionalNode* param_rbx = self;
     void* param_rdi = apSaveGameBuffer;
 
-    AITimer_SaveGame((uint8_t*)self + 0x8);
+    AITimer_SaveGame(&self->UpdateTimer);
 
-    void* arg_rdx = *(void**)(param_rbx);
+    void* arg_rdx = param_rbx->pChildThread;
     CombatBehaviorThread_Save(param_rdi, arg_rdx);
 }
 
@@ -1757,10 +1770,10 @@ namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call
@@ -1769,10 +1782,10 @@ bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apVal
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

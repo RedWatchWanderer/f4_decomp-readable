@@ -12,6 +12,7 @@
 #include "NiPoint4.h"
 #include "shared/Writer.h"
 #include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141b8f880  gamebryo/corelibs/nimain/NiPoint3.cpp:140
 namespace ns_NiPoint3_TransformPoint {
@@ -157,17 +158,17 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPoint3_SaveBinary(uint64_t self, uint64_t stream)
+uint64_t NiPoint3_SaveBinary(uint64_t self, NiStream* stream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* value5 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(self + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    value5->m_uiAbsoluteCurrentPos = (value5->m_uiAbsoluteCurrentPos + callResult2);
+    layout::NiBinaryStream* value9 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->Invoke(self + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
+    value9->m_uiAbsoluteCurrentPos = (value9->m_uiAbsoluteCurrentPos + callResult3);
     return callResult3;
 }
 

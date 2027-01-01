@@ -53,6 +53,8 @@
 #include "types/BGSEntryPoint.h"
 #include "enums/UserEvents.h"
 #include "enums/AttackBlockHandler_POWER_ATTACK_STATE.h"
+#include "types/bhkCharacterController.h"
+#include "layout/ButtonEvent.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -1678,7 +1680,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // Actor and weapon-state probes used to decide whether the jump is instant.
 // src: reasoned name
-extern "C" void* Actor_GetCharController(void* player);
+extern "C" bhkCharacterController* Actor_GetCharController(void* player);
 extern "C" bool Actor_IsOnMount(void* player);
 extern "C" bool ActorState_DoGetMoveModeBits(void* subobject, uint32_t mask);
 extern "C" void Actor_Jump(void* player, float value);
@@ -1700,8 +1702,8 @@ void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
     float height = apEvent->fValue;
 
     if (height != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
-        void* pcharController = Actor_GetCharController(pPlayer_2);
-        bool skipAnimation = ((*(uint32_t*)((char*)pcharController + 0x300) >> 10) & 1) ? true : false;
+        bhkCharacterController* pcharController = Actor_GetCharController(pPlayer_2);
+        bool skipAnimation = ((pcharController->iFlags >> 10) & 1) ? true : false;
         if ((pcharController != 0 && skipAnimation)
             || Actor_IsOnMount(pPlayer_2)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
@@ -2628,20 +2630,25 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
 }   // namespace ns_TogglePOVHandler_HandleEvent
 
 // @f4 0x140f4a510  game/ai/movement/PlayerControls.cpp:2146
-__m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
+namespace ns_ToggleRunHandler_HandleEvent {
+struct PlayerControlsData { char pad00[0x45]; bool bRunning; };   // the members used here
+struct ToggleRunHandler { char pad00[0x10]; PlayerControlsData* rData; };   // the members used here
+
+__m128 ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
 {
-    const float value31 = *reinterpret_cast<const float*>(apEvent + 0x38);
+    const float value31 = apEvent->fValue;
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
-        const float value91 = *reinterpret_cast<const float*>(apEvent + 0x3c);
+        const float value91 = apEvent->fHeldDownSecs;
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
-            const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-            const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value151 + 0x45);
-            *reinterpret_cast<uint8_t*>(value151 + 0x45) = static_cast<uint8_t>(value191 == 0);
+            PlayerControlsData* value151 = self->rData;
+            const uint8_t value191 = value151->bRunning;
+            value151->bRunning = static_cast<uint8_t>(value191 == 0);
         }
     }
-    *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 2;
+    apEvent->eHandled = 2;
     return _mm_setzero_ps();
 }
+}   // namespace ns_ToggleRunHandler_HandleEvent
 
 // @f4 0x140f4a540  game/ai/movement/PlayerControls.cpp:1502
 namespace ns_AttackBlockHandler_HandleLeftAttackEvent {

@@ -13,6 +13,8 @@
 #include "shared/ScriptObjectRef.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1413bf3f0  game/script/bindings/BGSEnchantmentItemBindings.cpp:20
 // src: STRING "Enchantment" (the script object type name it passes); reasoned name. It forwards the type id 0x18 and
@@ -36,10 +38,10 @@ namespace ns_BGSEnchantmentItemBindings_lambda_375af456_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSEnchantmentItemBindings_lambda_375af456_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSEnchantmentItemBindings_lambda_375af456_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_375af456_operator_call
@@ -49,10 +51,10 @@ namespace ns_BGSEnchantmentItemBindings_lambda_dffa382e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSEnchantmentItemBindings_lambda_dffa382e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSEnchantmentItemBindings_lambda_dffa382e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_dffa382e_operator_call

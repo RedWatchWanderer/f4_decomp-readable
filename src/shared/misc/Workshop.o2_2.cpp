@@ -73,6 +73,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "layout/NiNode.h"
+#include "layout/NiTObjectArray_NiAVObject.h"
+#include "layout/PowerUtils_GridAdjacencyMapNode.h"
 
 // @f4 0x1402451d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -7532,16 +7535,16 @@ void PairedSlots::BSTBTreePolicy_ShiftLeft_TESObjectREFR(uint32_t a_index, uint3
 }
 
 // @f4 0x14024d650  shared/tesforms/world/TESObjectCELL.h:1286
-uint64_t TESObjectCELL_Get3D();
+layout::NiNode* TESObjectCELL_Get3D();
 
 uint64_t TESObjectCELL_StaticNode()
 {
-    const uint64_t callResult1 = TESObjectCELL_Get3D();
+    layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (!(callResult1 == 0)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x132);
+        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
         if (!(static_cast<uint16_t>(3) >= value2)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x18);
+            layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x18);
             return value4;
         }
         return static_cast<uint64_t>(0);
@@ -9077,9 +9080,9 @@ namespace ns_std_Func_impl_Do_call_lambda_e0e04721 {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* _V0)
+extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, layout::PowerUtils_GridAdjacencyMapNode* _V0)
 {
-    void* obj = TESForm_GetFormByNumericID(*_V0);
+    void* obj = TESForm_GetFormByNumericID(_V0->uiFormID);
     if (obj != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);

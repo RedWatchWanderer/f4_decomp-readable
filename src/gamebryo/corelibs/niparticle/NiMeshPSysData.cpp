@@ -19,6 +19,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x141c66140  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:183
 namespace ns_NiMeshPSysData_CreateClone {
@@ -331,6 +332,8 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
 
 // @f4 0x141c664e0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:259
 namespace ns_NiMeshPSysData_LinkObject {
+struct NiMeshPSysData { char pad00[0xb0]; layout::NiPointer_NiNode m_spParticleMeshes; };   // the members used here
+
 uint64_t NiPSysData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -343,18 +346,18 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
+uint64_t NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
 {
     NiPSysData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
-    if (value291 == callResult241) {
+    NiNode* value291 = self->m_spParticleMeshes.m_pObject;
+    if (reinterpret_cast<uint64_t>(value291) == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0xb0) = callResult241;
+        self->m_spParticleMeshes.m_pObject = reinterpret_cast<NiNode*>(callResult241);
         if (value291 == 0) {
             return callResult241;
         } else {

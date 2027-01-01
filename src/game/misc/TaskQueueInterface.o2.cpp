@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <cstring>
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140d5fdd0  game/misc/TaskQueueInterface.cpp:2480
 // The object that owns the receiver.  src: reasoned name
@@ -44,12 +45,12 @@ typedef bool (*ReceiveFn)(void* receiver, void* message);
 // Hands a message to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
-void SendMessage(void* holder, uint32_t* ahRef)
+void SendMessage(void* holder, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     EngineMessage task;
     memset(&task, 0, sizeof(task));
     task.type = 0x88;
-    task.value = *ahRef;
+    task.value = ahRef->iBits;
 
     if (TaskQueueInterface_bActive != 0) {
         uint32_t owner = TaskQueueInterface_ThreadID;

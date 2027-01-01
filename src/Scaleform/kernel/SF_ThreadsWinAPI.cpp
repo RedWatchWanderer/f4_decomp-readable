@@ -6,6 +6,8 @@
 #include <string.h>
 #include "shared/AllocInfo.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/MutexImpl.h"
+#include "layout/Mutex_AreadyLockedAcquireInterface.h"
 
 // @f4 0x14203e6d0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread {
@@ -728,10 +730,10 @@ namespace ns_Scaleform_MutexImpl_dtor {
 extern uint8_t Scaleform_AcquireInterface_vftable[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
-void Scaleform_MutexImpl_dtor(uint64_t *self)
+void Scaleform_MutexImpl_dtor(layout::MutexImpl* self)
 {
-  CloseHandle((void *)(*self));
-  self[2] = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
+  CloseHandle((void *)(self->hMutexOrSemaphore));
+  *reinterpret_cast<uint64_t*>(&self->AreadyLockedAcquire) = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
   return;
 }
 }   // namespace ns_Scaleform_MutexImpl_dtor
@@ -1234,16 +1236,19 @@ void Scaleform_HashSetBase_Clear_Thread(Object* object)
 
 // @f4 0x14203f5b0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:220
 namespace ns_Scaleform_Mutex_DoLock {
+struct MutexImpl { void* hMutexOrSemaphore; };   // the members used here
+struct Mutex { char pad00[0x20]; MutexImpl* pImpl; };   // the members used here
+
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
-void Scaleform_Mutex_DoLock(int64_t self)
+void Scaleform_Mutex_DoLock(Mutex* self)
 {
   int *value1;
-  uint64_t *value2;
+  MutexImpl* value2;
   int value3;
 
-  value2 = *(uint64_t **)(self + 0x20);
-  value3 = WaitForSingleObject((void *)(*value2), (uint32_t)(0xffffffff));
+  value2 = self->pImpl;
+  value3 = WaitForSingleObject((void *)(value2->hMutexOrSemaphore), (uint32_t)(0xffffffff));
   if (value3 == 0) {
     value1 = (int *)((int64_t)value2 + 0xc);
     *value1 = *value1 + 1;
@@ -1256,13 +1261,13 @@ void Scaleform_Mutex_DoLock(int64_t self)
 namespace ns_Scaleform_MutexImpl_DoLock {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
-void Scaleform_MutexImpl_DoLock(uint64_t *self)
+void Scaleform_MutexImpl_DoLock(layout::MutexImpl* self)
 {
   int value1;
 
-  value1 = WaitForSingleObject((void *)(*self), (uint32_t)(0xffffffff));
+  value1 = WaitForSingleObject((void *)(self->hMutexOrSemaphore), (uint32_t)(0xffffffff));
   if (value1 == 0) {
-    *(int *)((int64_t)self + 0xc) = *(int *)((int64_t)self + 0xc) + 1;
+    self->LockCount = self->LockCount + 1;
   }
   return;
 }
@@ -2320,17 +2325,20 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_Release() {
 
 // @f4 0x14203fe20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:372
 namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent {
+struct EventPoolEntry { void* hEvent; EventPoolEntry* pNext; EventPoolEntry* pPrev; };   // the members used here
+struct WaitConditionImpl { char pad00[0x28]; EventPoolEntry* pFreeEventList; };   // the members used here
+
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 
-void Scaleform_WaitConditionImpl_ReleaseEvent(int64_t self,uint64_t *pevent)
+void Scaleform_WaitConditionImpl_ReleaseEvent(WaitConditionImpl* self,EventPoolEntry* pevent)
 {
-  uint64_t value1;
+  EventPoolEntry* value1;
 
-  ResetEvent((void *)(*pevent));
-  value1 = *(uint64_t *)(self + 0x28);
-  pevent[2] = 0;
-  pevent[1] = value1;
-  *(uint64_t **)(self + 0x28) = pevent;
+  ResetEvent((void *)(pevent->hEvent));
+  value1 = self->pFreeEventList;
+  pevent->pPrev = nullptr;
+  pevent->pNext = value1;
+  self->pFreeEventList = pevent;
   return;
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent

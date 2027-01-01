@@ -15,16 +15,23 @@
 #include "types/Script.h"
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
+#include "ScriptLocals.h"
+#include "types/ScriptEffect.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c7eaf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ScriptEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_3917b636_operator_call
@@ -149,31 +156,31 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-void Script_RunScriptEffectFinish(char*, char*, char*);
-void ScriptLocals_dtor(char*);
+void Script_RunScriptEffectFinish(Script*, char*, ScriptLocals*);
+void ScriptLocals_dtor(ScriptLocals*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScriptEffect_Finish(char* self)
+void ScriptEffect_Finish(ScriptEffect* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x98));
+    Script* value1 = self->pScript;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((self + 0x58));
+        MagicTarget* value2 = self->pTarget;
         if (value2 != 0) {
-            char* value4 = *reinterpret_cast<char**>((self + 0xA0));
+            ScriptLocals* value4 = self->pEffectLocals;
             char* result5 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
-            char* value6 = *reinterpret_cast<char**>((self + 0x98));
+            Script* value6 = self->pScript;
             Script_RunScriptEffectFinish(value6, result5, value4);
         }
     }
-    char* value8 = *reinterpret_cast<char**>((self + 0xA0));
+    ScriptLocals* value8 = self->pEffectLocals;
     if (value8 != 0) {
         ScriptLocals_dtor(value8);
         int value10 = MemoryManager_Instance_uiinitFence;
         if (value10 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value8, false);
-        *reinterpret_cast<char**>((self + 0xA0)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value8), false);
+        self->pEffectLocals = nullptr;
     }
 }
 }   // namespace ns_ScriptEffect_Finish
@@ -362,10 +369,10 @@ namespace ns_ScriptEffect_lambda_fcb2d004_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_fcb2d004_operator_call(unsigned int* apValue, void** aHandle)
+bool ScriptEffect_lambda_fcb2d004_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_fcb2d004_operator_call
@@ -375,10 +382,10 @@ namespace ns_ScriptEffect_lambda_37e0beb8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_37e0beb8_operator_call(unsigned int* apValue, void** aHandle)
+bool ScriptEffect_lambda_37e0beb8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_37e0beb8_operator_call
@@ -388,10 +395,10 @@ namespace ns_ScriptEffect_lambda_075645f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ScriptEffect_lambda_075645f5_operator_call(unsigned int* apValue, void** aHandle)
+bool ScriptEffect_lambda_075645f5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ScriptEffect_lambda_075645f5_operator_call
@@ -603,19 +610,21 @@ TargetObject* BSPointerHandleSmartPointer_ctor_Explosion(TargetObject* self, voi
 
 // @f4 0x140c7f4f0  game/magic/ScriptEffect.cpp:194
 namespace ns_ScriptedRefEffect_ctor {
+struct ScriptedRefEffect { char pad00[0x98]; Script* pScript; ScriptLocals* pEffectLocals; };   // the members used here
+
 void ActiveEffect_ctor();
 char* EffectItem_GetScript(char*);
 extern char ScriptEffect_vftable[];
 extern char ScriptedRefEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* ScriptedRefEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
+ScriptedRefEffect* ScriptedRefEffect_ctor(ScriptedRefEffect* self, char* apCaster, char* apSpell, char* apEffect)
 {
     ActiveEffect_ctor();
     *reinterpret_cast<char**>(self) = ScriptEffect_vftable;
     char* result2 = EffectItem_GetScript(apEffect);
-    *reinterpret_cast<char**>((self + 0x98)) = result2;
-    *reinterpret_cast<char**>((self + 0xA0)) = 0;
+    self->pScript = reinterpret_cast<Script*>(result2);
+    self->pEffectLocals = nullptr;
     *reinterpret_cast<char**>(self) = ScriptedRefEffect_vftable;
     return self;
 }

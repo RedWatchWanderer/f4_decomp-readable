@@ -69,6 +69,11 @@
 #include "enums/PROCESS_TYPE.h"
 #include "enums/VOICE_STATE.h"
 #include "types/hknpCharacterState.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x140f673a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -84,14 +89,14 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* handles, void* object, uin
 struct LocalVisitor {
     uint32_t id;
 
-    bool AnimationEventHandlers_lambda_3917b636_operator_call(void* const* object);
+    bool AnimationEventHandlers_lambda_3917b636_operator_call(const layout::BSResource_RHandleType_Entry_NiNode* object);
 };
 
-bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* const* aHandle)
+bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(const layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -5802,15 +5807,17 @@ bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& arActor, const B
 
 // @f4 0x140f6e060  game/ai/animation/AnimationEventHandlers.cpp:3023
 namespace ns_EnableCharacterPitchHandler_executeHandler {
-uint64_t Actor_GetCharController(uint64_t);
+struct bhkCharacterController { char pad00[0x300]; unsigned int iFlags; };   // the members used here
+
+bhkCharacterController* Actor_GetCharController(uint64_t);
 
 uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t pcon = Actor_GetCharController(arActor);
+    bhkCharacterController* pcon = Actor_GetCharController(arActor);
     if (pcon == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(pcon + 0x300) = (*reinterpret_cast<const uint32_t*>(pcon + 0x300) | 0x2000000);
+    pcon->iFlags = (pcon->iFlags | 0x2000000);
     return 1;
 }
 }   // namespace ns_EnableCharacterPitchHandler_executeHandler
@@ -7093,14 +7100,14 @@ void** BSAnimationGraphEventUtils_QStateExitPayload(void* object);
 void Actor_SetGunState(void* target, int mode, bool flag);
 
 // Notifies the target with a flag saying which of the object's two handles the argument matched; always true.
-bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, void** handle)
+bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, BSFixedString* handle)
 {
     void* first = *BSAnimationGraphEventUtils_QStateEnterPayload(object);
-    if (*handle == first) {
+    if (handle->pData == first) {
         Actor_SetGunState(target, GUN_STATE_RELAXED, true);
     } else {
         void* second = *BSAnimationGraphEventUtils_QStateExitPayload(first);
-        if (*handle == second) {
+        if (handle->pData == second) {
             Actor_SetGunState(target, GUN_STATE_RELAXED, false);
         }
     }
@@ -7140,11 +7147,11 @@ extern void** BSAnimationGraphEventUtils_QStateEnterPayload();
 extern void** BSAnimationGraphEventUtils_QStateExitPayload();
 extern void Actor_SetGunState(void* object, unsigned int flag, bool enabled);
 // src: reasoned name; toggles object flag 5 for paired interned-string events.
-bool HandlePairedObjectFlagEvent(void* handler, void* arActor, void* const* arPayload)
+bool HandlePairedObjectFlagEvent(void* handler, void* arActor, const BSFixedString* arPayload)
 {
-    if (*arPayload == *BSAnimationGraphEventUtils_QStateEnterPayload())
+    if (arPayload->pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
         Actor_SetGunState(arActor, GUN_STATE_READY, true);
-    else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload())
+    else if (arPayload->pData == *BSAnimationGraphEventUtils_QStateExitPayload())
         Actor_SetGunState(arActor, GUN_STATE_READY, false);
     return true;
 }
@@ -7157,19 +7164,19 @@ void* BSAnimationGraphEventUtils_QStateEnterPayload();
 void* BSAnimationGraphEventUtils_QStateExitPayload();
 void Actor_SetGunState(void* object, int flags, bool value);
 
-bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused, void* arActor, uint64_t* arPayload)
+bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused, void* arActor, BSFixedString* arPayload)
 {
     (void)unused;
     uint64_t* first = (uint64_t*)BSAnimationGraphEventUtils_QStateEnterPayload();
     uint64_t value = *first;
-    if (*arPayload == value)
+    if (reinterpret_cast<uint64_t>(arPayload->pData) == value)
     {
         Actor_SetGunState(arActor, 2, true);
     }
     else
     {
         uint64_t* second = (uint64_t*)BSAnimationGraphEventUtils_QStateExitPayload();
-        if (*arPayload == *second)
+        if (reinterpret_cast<uint64_t>(arPayload->pData) == *second)
         {
             Actor_SetGunState(arActor, 2, false);
         }
@@ -7202,12 +7209,12 @@ extern "C" void** BSAnimationGraphEventUtils_QStateExitPayload(void* a1);
 
 // Selects the flag from the current pointer and applies it.
 // src: reasoned name
-bool SneakStateChangeHandler_executeHandler(SneakStateChangeHandler* self, Actor& arActor, void** arPayload)
+bool SneakStateChangeHandler_executeHandler(SneakStateChangeHandler* self, Actor& arActor, BSFixedString* arPayload)
 {
     void* p = *BSAnimationGraphEventUtils_QStateEnterPayload(self);
-    if (*arPayload == p)
+    if (arPayload->pData == p)
         ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, true);
-    else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload(p))
+    else if (arPayload->pData == *BSAnimationGraphEventUtils_QStateExitPayload(p))
         ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, false);
 
     return true;
@@ -10394,9 +10401,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, void** aHandle)
+bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -10410,10 +10417,10 @@ namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue, void** aHandle)
+bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call
@@ -10423,10 +10430,10 @@ namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue, void** aHandle)
+bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call
@@ -10435,10 +10442,10 @@ bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -10447,10 +10454,10 @@ namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue, void** aHandle)
+bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call
@@ -11573,13 +11580,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
     while (bresult == 0)

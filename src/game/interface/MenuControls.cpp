@@ -40,16 +40,23 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/DIRECTION_VAL.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1412a7a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MenuControls_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuControls_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_3917b636_operator_call
@@ -160,13 +167,13 @@ MenuControls::MenuControls() throw()
 
 // @f4 0x1412a7bf0  game/interface/MenuControls.cpp:753
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool MenuControls_IsScreenshotQueued(char* self)
+bool MenuControls_IsScreenshotQueued(MenuControls* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x58));
+    ScreenshotHandler* value1 = self->pScreenshotHandler;
     if (value1 != 0) {
-        uint8_t value2 = *((value1 + 0x10));
+        uint8_t value2 = value1->bScreenshotQueued;
         if (value2 != 0) {
-            *((value1 + 0x10)) = 0;
+            value1->bScreenshotQueued = false;
             return true;
         }
         return false;
@@ -176,13 +183,13 @@ bool MenuControls_IsScreenshotQueued(char* self)
 
 // @f4 0x1412a7c10  game/interface/MenuControls.cpp:766
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool MenuControls_IsMultiScreenshotQueued(char* self)
+bool MenuControls_IsMultiScreenshotQueued(MenuControls* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x58));
+    ScreenshotHandler* value1 = self->pScreenshotHandler;
     if (value1 != 0) {
-        uint8_t value2 = *((value1 + 0x11));
+        uint8_t value2 = value1->bMultiScreenshotQueued;
         if (value2 != 0) {
-            *((value1 + 0x11)) = 0;
+            value1->bMultiScreenshotQueued = false;
             return true;
         }
         return false;
@@ -709,10 +716,10 @@ namespace ns_MenuControls_lambda_ea821aea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_ea821aea_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuControls_lambda_ea821aea_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_ea821aea_operator_call
@@ -722,10 +729,10 @@ namespace ns_MenuControls_lambda_619b2b47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_619b2b47_operator_call
@@ -734,10 +741,10 @@ bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, void** aH
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_0b8d429f_operator_call(unsigned int* apValue, void** appObject)
+bool MenuControls_lambda_0b8d429f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -746,10 +753,10 @@ namespace ns_MenuControls_lambda_dd88321a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_dd88321a_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuControls_lambda_dd88321a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_dd88321a_operator_call
@@ -759,10 +766,10 @@ namespace ns_MenuControls_lambda_21809fd9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuControls_lambda_21809fd9_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuControls_lambda_21809fd9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuControls_lambda_21809fd9_operator_call
@@ -2368,20 +2375,22 @@ Pair3* BSTValueEventSink_BlockPipboyOpeningEvent_CopyEventData(Holder* holder, P
 
 // @f4 0x1412aa9b0  game/interface/MenuControls.cpp:318
 namespace ns_DisconnectHandler_HandleEvent {
+struct DeviceConnectEvent { char pad00[0x24]; int eHandled; bool bConnected; };   // the members used here
+
 struct DisconnectHandler;
 extern "C" void UI_UpdateControllerType(void* self);
 extern "C" void UIUtils_UpdateGamepadDependentButtonCodes(uint8_t value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, uint8_t* apEvent)
+extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, DeviceConnectEvent* apEvent)
 {
     UI_UpdateControllerType(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    uint8_t bconnected = apEvent[0x28];
+    uint8_t bconnected = apEvent->bConnected;
     UIUtils_UpdateGamepadDependentButtonCodes(bconnected);
     uint8_t* target = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_ControlMap);
     target[0x141] = bconnected;
-    *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 1;
+    apEvent->eHandled = 1;
 }
 }   // namespace ns_DisconnectHandler_HandleEvent
 
@@ -2584,7 +2593,7 @@ extern "C" {
 }
 
 // src: PDB 1.10.155 PipboyHandler::IsValidPipboyOpenEvent
-bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEventName)
+bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const BSFixedString* arEventName)
 {
     int guard = UserEvents_QPipboy_local_static_guard;
     if ((guard & 1) == 0)
@@ -2593,7 +2602,7 @@ bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEv
         BSFixedString_ctor_char(&UserEvents_QPipboy_PipboyStr, "Pipboy");
         atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
     }
-    if (*arEventName != UserEvents_QPipboy_PipboyStr)
+    if (reinterpret_cast<unsigned __int64>(arEventName->pData) != UserEvents_QPipboy_PipboyStr)
     {
         int guard2 = UserEvents_QQuickStats_local_static_guard;
         if ((guard2 & 1) == 0)
@@ -2602,15 +2611,15 @@ bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEv
             BSFixedString_ctor_char(&UserEvents_QQuickStats_QuickStatsStr, "QuickStats");
             atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
         }
-        if (*arEventName != UserEvents_QQuickStats_QuickStatsStr)
+        if (reinterpret_cast<unsigned __int64>(arEventName->pData) != UserEvents_QQuickStats_QuickStatsStr)
         {
-            if (*arEventName != *UserEvents_QQuickInventory())
+            if (reinterpret_cast<unsigned __int64>(arEventName->pData) != *UserEvents_QQuickInventory())
             {
-                if (*arEventName != *UserEvents_QQuickData())
+                if (reinterpret_cast<unsigned __int64>(arEventName->pData) != *UserEvents_QQuickData())
                 {
-                    if (*arEventName != *UserEvents_QQuickMap())
+                    if (reinterpret_cast<unsigned __int64>(arEventName->pData) != *UserEvents_QQuickMap())
                     {
-                        if (*arEventName != *UserEvents_QQuickRadio())
+                        if (reinterpret_cast<unsigned __int64>(arEventName->pData) != *UserEvents_QQuickRadio())
                             return false;
                     }
                 }

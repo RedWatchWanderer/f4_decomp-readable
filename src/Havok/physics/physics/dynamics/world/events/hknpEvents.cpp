@@ -85,23 +85,26 @@ void hknpUnaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t o
 
 // @f4 0x1418eee90  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:39
 namespace ns_hknpBinaryBodyDebugEvent_printCommand {
+struct hknpBodyId { unsigned int m_value; };   // the members used here
+struct hknpBinaryBodyDebugEvent { char pad00[0x8]; hknpBodyId m_bodyIds[2]; char m_debugText[128]; };   // the members used here
+
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpBinaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t out)
+void hknpBinaryBodyDebugEvent_printCommand(hknpBinaryBodyDebugEvent* self,uint64_t world,uint64_t out)
 {
   uint32_t value1;
   uint32_t value2;
   uint64_t value3;
 
-  value1 = *(uint32_t *)(self + 0xc);
-  value2 = *(uint32_t *)(self + 8);
+  value1 = self->m_bodyIds[1].m_value;
+  value2 = self->m_bodyIds[0].m_value;
   value3 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("BinaryBodyDebugEvent id[0]="));
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value2));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(", id[1]="));
   value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value1));
   hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(": "));
-  hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)(self + 0x10));
+  hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)(&self->m_debugText[0]));
   return;
 }
 }   // namespace ns_hknpBinaryBodyDebugEvent_printCommand

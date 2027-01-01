@@ -26,16 +26,21 @@
 #include "types/NiControllerManager.h"
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14129bef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockpickingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool LockpickingMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_LockpickingMenu_lambda_3917b636_operator_call
@@ -637,21 +642,21 @@ NiPoint3 LockpickingMenu::GetLockCenterOffset()
 // @f4 0x14129d7e0  game/interface/menus/LockpickingMenu.cpp:883
 namespace ns_LockpickingMenu_ResetLock {
 void LockpickingMenu_PlayPickIntroAnimation(float);
-void LockpickingMenu_UpdateAnimations(char*);
-void LockpickingMenu_RotateLockpickModel(char*, float);
-void LockpickingMenu_SendLockInfoToMenu(char*);
+void LockpickingMenu_UpdateAnimations(LockpickingMenu*);
+void LockpickingMenu_RotateLockpickModel(LockpickingMenu*, float);
+void LockpickingMenu_SendLockInfoToMenu(LockpickingMenu*);
 extern float real_42c80000;
 extern float LockpickingMenu_fPickHealth_S;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LockpickingMenu_ResetLock(char* self)
+void LockpickingMenu_ResetLock(LockpickingMenu* self)
 {
     float value1 = real_42c80000;
     LockpickingMenu_fPickHealth_S = value1;
-    *((self + 0x1B2)) = 0;
+    self->bTurningLock = false;
     LockpickingMenu_PlayPickIntroAnimation(value1);
     LockpickingMenu_UpdateAnimations(self);
-    float value4 = *reinterpret_cast<float*>((self + 0x188));
+    float value4 = self->fPickAngle;
     LockpickingMenu_RotateLockpickModel(self, value4);
     LockpickingMenu_SendLockInfoToMenu(self);
 }
@@ -1050,10 +1055,10 @@ namespace ns_LockpickingMenu_lambda_5e52271f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void** aHandle)
+bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_LockpickingMenu_lambda_5e52271f_operator_call
@@ -1062,10 +1067,10 @@ bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void**
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool LockpickingMenu_lambda_3e70bee1_operator_call(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_3e70bee1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

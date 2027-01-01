@@ -4388,6 +4388,9 @@ NiColor BSFaceGenUtils::GetBlendedSkinTone(const TESNPC& arNPC1, const TESNPC& a
 
 // @f4 0x140692d30  facegen/matrixvt.hpp:83
 namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenUtils {
+struct vector_float { float* _Myfirst; float* _Mylast; float* _Myend; };   // the members used here
+struct FR2MatrixVTC_float { vector_float data; unsigned int nrows; unsigned int ncols; };   // the members used here
+
 extern __declspec(thread) uint32_t etMemContextS;
 void std_vector_float_std_allocator_float_resize(uint8_t *, uint64_t);
 
@@ -4398,20 +4401,20 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * FR2MatrixVTC_float_ctor_BSFaceGenUtils(uint8_t *self,uint8_t *m)
+uint8_t * FR2MatrixVTC_float_ctor_BSFaceGenUtils(FR2MatrixVTC_float* self,FR2MatrixVTC_float* m)
 {
 
-    *(uint64_t *)self = 0;
-    *(uint64_t *)(self + 8) = 0;
-    *(uint64_t *)(self + 0x10) = 0;
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(m + 0x18);
-    *(uint32_t *)(self + 0x1c) = *(uint32_t *)(m + 0x1c);
+    self->data._Myfirst = nullptr;
+    self->data._Mylast = nullptr;
+    self->data._Myend = nullptr;
+    self->nrows = m->nrows;
+    self->ncols = m->ncols;
     MemoryContextScope ctx0(0x4d);
-    std_vector_float_std_allocator_float_resize(self, (uint64_t)(uint32_t)(*(int *)(self + 0x1c) * *(int *)(self + 0x18)));
-    if (((*(int64_t *)(self + 8) - *(int64_t *)self & 0xfffffffffffffffcU) != 0) && ((*(int64_t *)(m + 8) - *(int64_t *)m & 0xfffffffffffffffcU) != 0)) {
-        memcpy((void *)(*(int64_t *)self),(const void *)(*(int64_t *)m), (uint64_t)(uint32_t)(*(int *)(self + 0x1c) * *(int *)(self + 0x18)) << 2);
+    std_vector_float_std_allocator_float_resize(reinterpret_cast<uint8_t*>(self), (uint64_t)(uint32_t)(static_cast<int>(self->ncols) * static_cast<int>(self->nrows)));
+    if (((reinterpret_cast<int64_t>(self->data._Mylast) - reinterpret_cast<int64_t>(self->data._Myfirst) & 0xfffffffffffffffcU) != 0) && ((reinterpret_cast<int64_t>(m->data._Mylast) - reinterpret_cast<int64_t>(m->data._Myfirst) & 0xfffffffffffffffcU) != 0)) {
+        memcpy((void *)(self->data._Myfirst),(const void *)(m->data._Myfirst), (uint64_t)(uint32_t)(static_cast<int>(self->ncols) * static_cast<int>(self->nrows)) << 2);
     }
-    return self;
+    return reinterpret_cast<uint8_t*>(self);
 }
 }   // namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenUtils
 

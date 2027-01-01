@@ -17,16 +17,23 @@
 #include "types/TESPackage.h"
 #include "types/ActorPackageData.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "ActorPackage.h"
+#include "types/PACKAGE_DATA.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140e21680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorPackage_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_3917b636_operator_call
@@ -574,17 +581,17 @@ void ActorPackage_Revert(void)
 }   // namespace ns_ActorPackage_Revert
 
 // @f4 0x140e223c0  game/ai/ActorPackage.cpp:194
-uint64_t TESPackage_QMaxSpeed(uint64_t);
+uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
-uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
+uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value2;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value1 + 0x28);
-    *reinterpret_cast<uint16_t*>(self + 0x28) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
+    TESPackage* value1 = self->pPackage;
+    const uint32_t value2 = value1->PackData.iPackFlags;
+    self->iModifiedPackageFlag = value2;
+    const uint16_t value4 = value1->PackData.iFOBehaviorFlags;
+    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value4));
     const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
-    *reinterpret_cast<uint8_t*>(self + 0x2b) = static_cast<uint8_t>(callResult1);
+    self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
 
@@ -735,10 +742,10 @@ namespace ns_ActorPackage_lambda_9bfaca6e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_9bfaca6e_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorPackage_lambda_9bfaca6e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_9bfaca6e_operator_call
@@ -748,10 +755,10 @@ namespace ns_ActorPackage_lambda_e07cc133_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackage_lambda_e07cc133_operator_call(unsigned int* apValue, void** aHandle)
+bool ActorPackage_lambda_e07cc133_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ActorPackage_lambda_e07cc133_operator_call

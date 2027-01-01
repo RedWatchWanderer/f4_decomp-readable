@@ -11,6 +11,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
+#include "BSPathingLocation.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x140798bc0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:24
 namespace ns_PathingRequestStopMoving_ctor {
@@ -383,21 +385,21 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 // @f4 0x1407990a0  bspathfinding/BSPathingGoal.h:107
 extern float real_7f7fffff;
 
-void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius, uint64_t aeType)
+void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afRadius, uint64_t aeType)
 {
-    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfc);
-    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | static_cast<uint8_t>(aeType));
+    self->Location.uiClientData = (self->Location.uiClientData & 0xfc);
+    self->Location.uiClientData = (self->Location.uiClientData | static_cast<uint8_t>(aeType));
     if (!(static_cast<uint32_t>(aeType) == 0)) {
         if (!(!(afRadius > _mm_cvtss_f32(_mm_setzero_ps())))) {
-            *reinterpret_cast<float*>(self + 0x44) = afRadius;
+            self->fGoalRadius = afRadius;
             return;
         }
         const float value3 = real_7f7fffff;
-        *reinterpret_cast<float*>(self + 0x44) = value3;
+        self->fGoalRadius = value3;
         return;
     }
     const float value3 = real_7f7fffff;
-    *reinterpret_cast<float*>(self + 0x44) = value3;
+    self->fGoalRadius = value3;
     return;
 }
 

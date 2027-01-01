@@ -20,13 +20,13 @@ extern uint8_t hkBsdSocket_vftable[];
 extern void hkSocket_ctor(void);
 extern void hkBsdSocket_createSocket(uint64_t, uint64_t);
 
-uint64_t * hkBsdSocket_ctor(uint64_t *self,unsigned __int64 s)
+hkBsdSocket* hkBsdSocket_ctor(hkBsdSocket* self,unsigned __int64 s)
 {
   uint8_t buffer8 [8];
 
   hkSocket_ctor();
-  self[8] = s;
-  *self = reinterpret_cast<uint64_t>(hkBsdSocket_vftable);
+  self->m_socket = s;
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(hkBsdSocket_vftable);
   if (s == -1) {
     hkBsdSocket_createSocket((uint64_t)(self), (uint64_t)(buffer8));
   }

@@ -70,6 +70,13 @@
 #include "types/ActionInput.h"
 #include "types/MagicItem.h"
 #include "enums/ActorValue_AVType.h"
+#include "layout/ActorValueInfo.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
 
 // @f4 0x140df6010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -82,9 +89,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_ActorValueOwner_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool Actor_ActorValueOwner_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -978,18 +985,18 @@ void Actor_DeleteModifiers(char* self, char* arInfo)
 }   // namespace ns_Actor_DeleteModifiers
 
 // @f4 0x140df7510  game/ai/Actor_ActorValueOwner.cpp:2014
-void AIProcess_ClearCachedActorValues(char*);
+void AIProcess_ClearCachedActorValues(AIProcess*);
 void ActorValueStorage_ClearBaseValues(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearCachedActorValues(char* self, uint8_t abResetBaseValues)
+void Actor_ClearCachedActorValues(Actor* self, uint8_t abResetBaseValues)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
         AIProcess_ClearCachedActorValues(value1);
     }
     if (abResetBaseValues != 0) {
-        ActorValueStorage_ClearBaseValues((self + 0x338));
+        ActorValueStorage_ClearBaseValues((reinterpret_cast<char*>(&self->AVStorage)));
     }
 }
 
@@ -1463,7 +1470,7 @@ namespace ns_Actor_WardPowerModifiedCallback {
 uint8_t * BSTSingletonImplicit_ActorValue_QInstance();
 bool MagicItem_HasActorValueEffect(uint8_t *, uint8_t *);
 void AccumulatingValueModifierEffect_BeginHold(uint8_t *);
-uint8_t * ActiveEffect_QEffectSetting(uint8_t *);
+layout::EffectSetting* ActiveEffect_QEffectSetting(uint8_t *);
 void MagicCaster_InterruptCast(uint8_t *, bool);
 void Actor_SetWardState(uint8_t *, uint64_t);
 
@@ -1512,8 +1519,8 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                 if (it != end) {
                     do {
                         if (((uint8_t *)*it != (uint8_t *)0x0)) {
-                            uint8_t *effectSetting = ActiveEffect_QEffectSetting((uint8_t *)*it);
-                            if (*(int *)(effectSetting + 0xd0) == 0x20) {
+                            layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting((uint8_t *)*it);
+                            if (effectSetting->data.eArchetype == 0x20) {
                                 uint8_t *this_00 = (uint8_t *)*it;
                                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                                 if (*(int64_t *)(this_00 + 0x98) == *(int64_t *)(instance + 0x270)) {
@@ -2125,23 +2132,23 @@ float Actor::GetActorValueUncached(const ActorValueInfo& arInfo) const
 }   // namespace ns_Actor_GetActorValueUncached
 
 // @f4 0x140df9000  game/ai/Actor_ActorValueOwner.cpp:199
-uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
+uint64_t CachedValues_SetPermanentActorValueDirty(CachedValues*, layout::ActorValueInfo*);
 uint64_t CachedValues_SetActorValueDirty(uint64_t);
 
-void Actor_SetCachedActorValueDirty(uint64_t self, uint64_t arInfo)
+void Actor_SetCachedActorValueDirty(Actor* self, layout::ActorValueInfo* arInfo)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+    AIProcess* value131 = self->pCurrentProcess;
     if (!(value131 == 0)) {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x58);
+        CachedValues* value281 = value131->pCachedValues;
         if (!(value281 == 0)) {
-            const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
+            const uint32_t value371 = arInfo->uFlags;
             if (!((static_cast<uint8_t>((value371 >> 4)) & 1) == 0)) {
-                CachedValues_SetActorValueDirty(value281);
+                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(value281));
             }
-            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
+            const uint32_t value551 = arInfo->uFlags;
             if (!((static_cast<uint8_t>((value551 >> 5)) & 1) == 0)) {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x300);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value681 + 0x58);
+                AIProcess* value681 = self->pCurrentProcess;
+                CachedValues* value781 = value681->pCachedValues;
                 CachedValues_SetPermanentActorValueDirty(value781, arInfo);
             }
         }
@@ -2469,7 +2476,7 @@ void DragonSoulGained_NotifyOfDragonSoulGained()
 namespace ns_SetCachedValueFlag {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-void SetCachedValueFlag(int64_t arActor,int64_t arInfo,char abSet)
+void SetCachedValueFlag(Actor* arActor,int64_t arInfo,char abSet)
 
 {
 
@@ -2477,7 +2484,7 @@ void SetCachedValueFlag(int64_t arActor,int64_t arInfo,char abSet)
 
   int64_t instance;
 
-  value1 = *(int64_t *)(arActor + 0x300);
+  value1 = reinterpret_cast<int64_t>(arActor->pCurrentProcess);
 
   if (value1 != 0) {
 
@@ -3444,28 +3451,31 @@ int Actor_ActorValueOwner_lambda_41b1ae8c_operator_call(Node* object, void* arAc
 
 // @f4 0x140dfa0b0  game/ai/Actor_ActorValueOwner.cpp:2027
 namespace ns_Actor_ActorValueOwner_lambda_14b1c3db_operator_call {
-uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t, uint64_t);
-uint64_t CachedValues_SetActorValueDirty(uint64_t, uint64_t);
-uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
+struct ActorValueInfo { char pad00[0x16c]; unsigned int uFlags; };   // the members used here
+struct lambda_14b1c3db { Actor* __this; };   // the members used here
 
-uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(uint64_t self, uint64_t arInfo)
+uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t, ActorValueInfo*);
+uint64_t CachedValues_SetActorValueDirty(CachedValues*, ActorValueInfo*);
+uint64_t CachedValues_SetPermanentActorValueDirty(CachedValues*, ActorValueInfo*);
+
+uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(lambda_14b1c3db* self, ActorValueInfo* arInfo)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
+    const uint32_t value101 = arInfo->uFlags;
     if (!((static_cast<uint8_t>((value101 >> 15)) & 1) == 0)) {
-        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value291 + 0x300);
+        Actor* value291 = self->__this;
+        AIProcess* value321 = value291->pCurrentProcess;
         if (!(value321 == 0)) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value321 + 0x58);
+            CachedValues* value441 = value321->pCachedValues;
             if (!(value441 == 0)) {
                 CachedValues_SetActorValueDirty(value441, arInfo);
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self);
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value611 + 0x300);
-                const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value671 + 0x58);
+                Actor* value611 = self->__this;
+                AIProcess* value671 = value611->pCurrentProcess;
+                CachedValues* value741 = value671->pCachedValues;
                 CachedValues_SetPermanentActorValueDirty(value741, arInfo);
             }
         }
-        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(self);
-        ActorValueStorage_RemoveBaseActorValue((value831 + 0x338), arInfo);
+        Actor* value831 = self->__this;
+        ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(&value831->AVStorage)), arInfo);
     }
     return BSContainer::Continue;
 }
@@ -3473,27 +3483,30 @@ uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(uint64_t self, uint
 
 // @f4 0x140dfa140  game/ai/Actor_ActorValueOwner.cpp:2055
 namespace ns_Actor_ActorValueOwner_lambda_2af2606a_operator_call {
-uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t);
-uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
-uint64_t CachedValues_SetActorValueDirty(uint64_t, uint64_t);
+struct ActorValueInfo { char pad00[0x16c]; unsigned int uFlags; };   // the members used here
+struct lambda_2af2606a { Actor* __this; };   // the members used here
 
-uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t self, uint64_t arInfo)
+uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t);
+uint64_t CachedValues_SetPermanentActorValueDirty(CachedValues*, ActorValueInfo*);
+uint64_t CachedValues_SetActorValueDirty(CachedValues*, ActorValueInfo*);
+
+uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* self, ActorValueInfo* arInfo)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    ActorValueStorage_RemoveBaseActorValue((value131 + 0x338));
-    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value311 + 0x300);
+    Actor* value131 = self->__this;
+    ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(value131) + 0x338));
+    Actor* value311 = self->__this;
+    AIProcess* value341 = value311->pCurrentProcess;
     if (!(value341 == 0)) {
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value341 + 0x58);
+        CachedValues* value461 = value341->pCachedValues;
         if (!(value461 == 0)) {
-            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
+            const uint32_t value551 = arInfo->uFlags;
             if (!((static_cast<uint8_t>((value551 >> 4)) & 1) == 0)) {
                 CachedValues_SetActorValueDirty(value461, arInfo);
             }
-            const uint32_t value761 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
+            const uint32_t value761 = arInfo->uFlags;
             if (!((static_cast<uint8_t>((value761 >> 5)) & 1) == 0)) {
-                const uint64_t value891 = *reinterpret_cast<const uint64_t*>(value311 + 0x300);
-                const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value891 + 0x58);
+                AIProcess* value891 = value311->pCurrentProcess;
+                CachedValues* value991 = value891->pCachedValues;
                 CachedValues_SetPermanentActorValueDirty(value991, arInfo);
             }
         }
@@ -3506,10 +3519,10 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t self, uint
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -3518,10 +3531,10 @@ namespace ns_Actor_ActorValueOwner_lambda_22a3eb46_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_22a3eb46_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_ActorValueOwner_lambda_22a3eb46_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_22a3eb46_operator_call
@@ -3531,10 +3544,10 @@ namespace ns_Actor_ActorValueOwner_lambda_789c3fc2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_789c3fc2_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_ActorValueOwner_lambda_789c3fc2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_789c3fc2_operator_call
@@ -5134,17 +5147,17 @@ void BSTEventSource_DragonSoulGained_Event_dtor(Object* object) {
 
 // @f4 0x140dfbcb0  game/ai/Actor_ActorValueOwner.cpp:1806
 namespace ns_HoldWardSpellsActiveEffectVisitor_operator_call {
-extern "C" void* ActiveEffect_QEffectSetting(void* self);
+extern "C" layout::EffectSetting* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void AccumulatingValueModifierEffect_BeginHold(void* self);
 
-extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, void** arspEffect)
+extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    void* p = *arspEffect;
+    void* p = arspEffect->pPtr;
     if (p != nullptr) {
-        void* r = ActiveEffect_QEffectSetting(p);
-        if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r) + 0xd0) == 0x20) {
-            void* peffect = *arspEffect;
+        layout::EffectSetting* r = ActiveEffect_QEffectSetting(p);
+        if (r->data.eArchetype == 0x20) {
+            void* peffect = arspEffect->pPtr;
             void* s = BSTSingletonImplicit_ActorValue_QInstance();
             void* t = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(s) + 0x270);
             if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(peffect) + 0x98) == t) {

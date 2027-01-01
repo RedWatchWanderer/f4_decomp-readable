@@ -43,13 +43,13 @@ extern void hknpStreamContactJacobianUtil_setSurfaceVelocity(uint64_t, uint64_t,
 extern void hknpStreamContactJacobianUtil_calculateContactPointsPosition(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpSurfaceVelocityModifier_postContactJacobianReused(uint64_t self,uint64_t tl,uint64_t solverInfo,int64_t cdBodyA, int64_t cdBodyB,uint64_t cache,uint64_t jac)
+void hknpSurfaceVelocityModifier_postContactJacobianReused(uint64_t self,uint64_t tl,uint64_t solverInfo,hknpCdBodyBase* cdBodyA, hknpCdBodyBase* cdBodyB,uint64_t cache,uint64_t jac)
 {
   uint8_t buffer128 [16];
   uint8_t buffer118 [16];
   uint8_t buffer108 [256];
 
-  hknpStreamContactJacobianUtil_calculateContactPointsPosition((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(*(uint64_t *)(cdBodyA + 0x10)), (uint64_t)(*(uint64_t *)(cdBodyB + 0x10)), (uint64_t)(buffer108));
+  hknpStreamContactJacobianUtil_calculateContactPointsPosition((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(cdBodyA->m_motion), (uint64_t)(cdBodyB->m_motion), (uint64_t)(buffer108));
   computeSurfaceVelocity((uint64_t)(tl), (uint64_t)(solverInfo), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(buffer108), (uint64_t)(buffer128), (uint64_t)(buffer118));
   hknpStreamContactJacobianUtil_setSurfaceVelocity((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(buffer128), (uint64_t)(buffer118));
   return;

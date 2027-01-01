@@ -17,6 +17,7 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/AS3_Traits.h"
 
 // @f4 0x142402180  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits {
@@ -4384,12 +4385,15 @@ void ContextMenu::builtInItemsSet() const
 
 // @f4 0x142405aa0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:285
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet {
+struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct Keyboard { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+
 extern "C" void Scaleform_GFx_KeyboardState_GetKeyModifiers(void* self, uint8_t* out);
 
-extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet(void* self, uint8_t* out)
+extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet(Keyboard* self, uint8_t* out)
 {
-    void* a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28);
-    void* b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x80);
+    layout::AS3_Traits* a = self->pTraits.pObject;
+    void* b = a->pVM;
     void* c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x2D0);
     uint8_t* d = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x10)) + 0x2230;
     uint8_t result;

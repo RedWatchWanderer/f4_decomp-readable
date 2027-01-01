@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "types/BGSLocationRefType.h"
 #include "BaseFormComponent.h"
+#include "types/BGSForcedLocRefType.h"
 
 // @f4 0x140049d80  shared/formcomponents/BGSForcedLocRefType.cpp:33
 namespace ns_BGSForcedLocRefType_ctor {
@@ -27,9 +28,9 @@ BGSForcedLocRefType* BGSForcedLocRefType_ctor(BGSForcedLocRefType* self)
 }   // namespace ns_BGSForcedLocRefType_ctor
 
 // @f4 0x140049da0  shared/formcomponents/BGSForcedLocRefType.cpp:40
-void BGSForcedLocRefType_InitializeDataComponent(void* rcx)
+void BGSForcedLocRefType_InitializeDataComponent(BGSForcedLocRefType* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->pForcedType = 0;
 }
 
 // @f4 0x140049db0  shared/formcomponents/BGSForcedLocRefType.cpp:48

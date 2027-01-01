@@ -75,17 +75,17 @@ Object* UseItemCommand_ctor(Object* apThis)
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_asUInt(uint64_t);
 
-uint64_t UseItemCommand_Init(uint64_t self, uint64_t arParams)
+uint64_t UseItemCommand_Init(UseItemCommand* self, uint64_t arParams)
 {
     const uint64_t callResult1 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult2 = Json_Value_asUInt(callResult1);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = static_cast<uint32_t>(callResult2);
+    self->uiItemHandleId = static_cast<uint32_t>(callResult2);
     const uint64_t callResult3 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
     const uint64_t callResult4 = Json_Value_asUInt(callResult3);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = static_cast<uint32_t>(callResult4);
+    self->uiStackId = static_cast<uint32_t>(callResult4);
     const uint64_t callResult5 = Json_Value_operator_index_uint_jsoncpp(arParams, 2);
     const uint64_t callResult6 = Json_Value_asUInt(callResult5);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = static_cast<uint32_t>(callResult6);
+    self->uiInventoryVersion = static_cast<uint32_t>(callResult6);
     return callResult6;
 }
 

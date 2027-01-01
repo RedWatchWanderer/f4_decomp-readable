@@ -10,6 +10,7 @@
 #include "shared/RenderTargetManager.h"
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142876370  bsshader/shaders/BSDFCompositeShader.cpp:125
 namespace ns_BSDFCompositeShader_dtor {
@@ -1434,10 +1435,10 @@ unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, void** appObject)
+bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

@@ -2,19 +2,24 @@
 #include "f4_common.h"
 
 // @f4 0x141c076a0  gamebryo/corelibs/nicollision/NiSegment.cpp:27
-extern "C" bool NiSegment_operator_eq(const float* self, const float* kSegment)
+namespace ns_NiSegment_operator_eq {
+struct NiPoint3 { float x; float y; float z; };   // the members used here
+struct NiSegment { NiPoint3 m_kOrigin; NiPoint3 m_kDirection; };   // the members used here
+
+extern "C" bool NiSegment_operator_eq(const NiSegment* self, const NiSegment* kSegment)
 {
-    if (self[0] == kSegment[0] &&
-        self[1] == kSegment[1] &&
-        self[2] == kSegment[2] &&
-        self[3] == kSegment[3] &&
-        self[4] == kSegment[4] &&
-        self[5] == kSegment[5])
+    if (self->m_kOrigin.x == kSegment->m_kOrigin.x &&
+        self->m_kOrigin.y == kSegment->m_kOrigin.y &&
+        self->m_kOrigin.z == kSegment->m_kOrigin.z &&
+        self->m_kDirection.x == kSegment->m_kDirection.x &&
+        self->m_kDirection.y == kSegment->m_kDirection.y &&
+        self->m_kDirection.z == kSegment->m_kDirection.z)
     {
         return true;
     }
     return false;
 }
+}   // namespace ns_NiSegment_operator_eq
 
 // @f4 0x141c076f0  gamebryo/corelibs/nicollision/NiSegment.cpp:33
 class NiPoint3 {

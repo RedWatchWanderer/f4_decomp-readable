@@ -556,9 +556,9 @@ void hknpActionManagerEx::unsubscribeFromWorld() {
 // @f4 0x1414d58a0  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:152
 namespace ns_hknpActionManagerEx_onPreCollide {
 
-void hknpActionManagerEx_onPreCollide(hknpActionManager* manager, void*, const float* stepInput)
+void hknpActionManagerEx_onPreCollide(hknpActionManager* manager, void*, const hknpStepInput* stepInput)
 {
-    manager->applyActions(*stepInput);
+    manager->applyActions(stepInput->m_deltaTime);
 }
 }   // namespace ns_hknpActionManagerEx_onPreCollide
 

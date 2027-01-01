@@ -57,6 +57,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSAnimationGraphVariableCache.h"
 #include "enums/BSContainer.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1403df4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -3610,18 +3611,20 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, Block* b
 
 // @f4 0x1403e4cc0  shared/tesforms/world/TESObjectCELL_Reference.cpp:2013
 namespace ns_TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl {
+struct BSTTuple { layout::BSPointerHandle_TESObjectREFR First; unsigned int Second; };   // the members used here
+
 uint64_t TESObjectCELL_Reference_lambda_929c5b2e_operator_call(uint32_t, uint64_t, uint32_t);
 
-uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(uint64_t aRefData, uint64_t aOpFlags)
+uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(BSTTuple* aRefData, uint64_t aOpFlags)
 {
     struct LocalHelperState1 {
         uint32_t value1;
         uint32_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aRefData);
+    const uint32_t value1 = aRefData->First.iBits;
     localState1.value1 = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aRefData + 0x4);
+    const uint32_t value3 = aRefData->Second;
     localState1.value2 = value3;
     const uint64_t callResult1 = TESObjectCELL_Reference_lambda_929c5b2e_operator_call(0, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aOpFlags));
     return callResult1;
@@ -5507,14 +5510,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(object);
@@ -5533,14 +5536,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_3(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_3(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(object);
@@ -5559,14 +5562,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_NiPointer_BSMultiBoundNode(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_4(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_4(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_NiPointer_BSMultiBoundNode(object);
@@ -5640,6 +5643,9 @@ Obj* BSTArray_ctor_QueuedNodeAttaches(Obj* self)
 
 // @f4 0x1403e71d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:160
 namespace ns_BSChildLockExtra_AutoLock_ctor {
+class BSChildLockExtra;
+struct AutoLock { BSChildLockExtra* pLock; };   // the members used here
+
 // The type info for the lookup.  src: data in the executable
 extern "C" char NodeChildLockTag[];
 
@@ -5656,21 +5662,21 @@ struct NiNode {
 };
 
 // Looks the object up when the high flag is set.  src: reasoned name
-void** BSChildLockExtra_AutoLock_ctor(void** out, NiNode& arNode)
+void** BSChildLockExtra_AutoLock_ctor(AutoLock* out, NiNode& arNode)
 {
-    *out = 0;
+    out->pLock = nullptr;
 
     uint8_t bit = (uint8_t)(arNode.m_uFlags >> 47) & 1;
     if (bit)
     {
         void* r = NiObjectNET_GetExtraData(&arNode, NodeChildLockTag);
-        *out = r;
+        out->pLock = reinterpret_cast<BSChildLockExtra*>(r);
 
         if (r)
             BSSpinLock_Lock((char*)r + 0x18, 0);
     }
 
-    return out;
+    return reinterpret_cast<void**>(out);
 }
 }   // namespace ns_BSChildLockExtra_AutoLock_ctor
 
@@ -9282,9 +9288,9 @@ struct BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object
     unsigned int uiField08;  // 08
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode(BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object* apObject, const unsigned int* aValue)
+void BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode(BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object* apObject, const layout::BSPointerHandle_TESObjectREFR* aValue)
 {
-    apObject->uiField08 = *aValue;
+    apObject->uiField08 = aValue->iBits;
 }
 
 // @f4 0x1403ead50  bscore/BSTScatterTable.h:1617
@@ -9309,9 +9315,9 @@ struct Self {
 };
 
 // src: reasoned - field accessor at offset 0x8
-void BSTScatterTableEntry_SetValue_BSMultiBoundNode_BSPointerHandle(Self* self, const int* aValue)
+void BSTScatterTableEntry_SetValue_BSMultiBoundNode_BSPointerHandle(Self* self, const layout::BSPointerHandle_TESObjectREFR* aValue)
 {
-    self->value = *aValue;
+    self->value = static_cast<int>(aValue->iBits);
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSMultiBoundNode_BSPointerHandle
 

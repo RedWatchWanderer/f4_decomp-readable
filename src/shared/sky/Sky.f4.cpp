@@ -555,6 +555,9 @@ void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
 
 // @f4 0x140650f20  shared/sky/Sky.cpp:3582
 namespace ns_Sky_UpdateWindowReflections {
+class TESObjectCELL;
+struct TES { char pad00[0x58]; TESObjectCELL* pInteriorCell; };   // the members used here
+
 // Files the allocations made while it lives under a memory context, and restores the previous one.
 class MemoryContextScope
 {
@@ -643,7 +646,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 extern SettingT<GameSettingCollection> fSecondsBetweenWindowUpdate;
 extern char* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern bool bdoneUpdating;
-extern char* tes_2;
+extern TES* tes_2;
 
 class Sky
 {
@@ -731,7 +734,7 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
         {
             fWindowReflectionTimer = 0.0f;
             const SKY_MODE eOldMode = eMode;
-            if (tes_2 && *reinterpret_cast<void**>(tes_2 + 0x58))
+            if (tes_2 && tes_2->pInteriorCell)
             {
                 eMode = SM_FULL;
                 UpdateColors();
@@ -752,7 +755,7 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
                 NiColor kClearColor = SkyColor[8] * 0.5f;
                 BSGraphics_gRenderer.SetClearColor(kClearColor.r, kClearColor.g, kClearColor.b, 1.0f);
             }
-            if (tes_2 && *reinterpret_cast<void**>(tes_2 + 0x58))
+            if (tes_2 && tes_2->pInteriorCell)
             {
                 eMode = eOldMode;
                 Update(0.0f);

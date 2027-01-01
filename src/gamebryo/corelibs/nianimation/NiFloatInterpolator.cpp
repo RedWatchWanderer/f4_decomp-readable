@@ -29,6 +29,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiPointer_NiFloatData.h"
 
 // @f4 0x141c1dbf0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:230
 namespace ns_NiFloatInterpolator_CopyMembers {
@@ -70,6 +72,9 @@ void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* pkDest, NiCloningProc
 }   // namespace ns_NiFloatInterpolator_CopyMembers
 
 // @f4 0x141c1dc50  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:245
+namespace ns_NiFloatInterpolator_LoadBinary {
+struct NiFloatInterpolator { char pad00[0x20]; layout::NiPointer_NiFloatData m_spFloatData; };   // the members used here
+
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface141c1dc50_31 {
 public:
@@ -80,7 +85,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
-uint64_t NiStream_ResolveLinkID(uint64_t);
+uint64_t NiStream_ResolveLinkID(NiStream*);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -91,21 +96,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(self + 0x18, 4);
-    *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
+    layout::NiBinaryStream* value261 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(reinterpret_cast<uint64_t>(self) + 0x18, 4);
+    value261->m_uiAbsoluteCurrentPos = (value261->m_uiAbsoluteCurrentPos + callResult491);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value641 == callResult591) {
+    NiFloatData* value641 = self->m_spFloatData.m_pObject;
+    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
         return callResult591;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x20) = callResult591;
+        self->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult591);
         if (value641 == 0) {
             return callResult591;
         } else {
@@ -120,6 +125,7 @@ uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
         }
     }
 }
+}   // namespace ns_NiFloatInterpolator_LoadBinary
 
 // @f4 0x141c1dcd0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:253
 void NiKeyBasedInterpolator_LinkObject();
@@ -670,6 +676,8 @@ void CreateNS_NiFloatInterpolator_Create(void)
 
 // @f4 0x141c1e330
 namespace ns_NiFloatInterpolator_dtor {
+struct NiFloatInterpolator { char pad00[0x20]; layout::NiPointer_NiFloatData m_spFloatData; };   // the members used here
+
 struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -679,9 +687,9 @@ struct NiRefObject
 
 void NiKeyBasedInterpolator_dtor(void* apThis);
 
-void NiFloatInterpolator_dtor(char* apThis)
+void NiFloatInterpolator_dtor(NiFloatInterpolator* apThis)
 {
-	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x20);
+	NiRefObject* pObject = reinterpret_cast<NiRefObject*>(apThis->m_spFloatData.m_pObject);
 	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiKeyBasedInterpolator_dtor(apThis);

@@ -32,6 +32,11 @@
 #include "enums/BSContainer.h"
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_Actor.h"
 
 // @f4 0x1412509a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -52,16 +57,16 @@ PairB220* ThirdPersonState_lambda_3763db3e_ctor(PairB220* self, void* first, voi
 extern char BSTSmartPointerPrivate_IfHelperDummy[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, char* arEntry)
+bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, layout::HandleListHead_HandleList* arEntry)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = value2 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
-    char* value4 = *reinterpret_cast<char**>(arEntry);
+    layout::BSResource_Entry_NiNode* value4 = arEntry->hHandle.pEntry;
     char* value5 = value4 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
     if (value5 == value3) {
         char* value6 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<char**>(value6) = arEntry;
+        *reinterpret_cast<char**>(value6) = reinterpret_cast<char*>(arEntry);
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x8));
     char* value9 = *reinterpret_cast<char**>(value8);
@@ -88,9 +93,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ThirdPersonState_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool ThirdPersonState_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -329,24 +334,36 @@ void ThirdPersonState::Init3D(void* ar3DRoot)
 
 // @f4 0x141251d90  game/ai/camera/ThirdPersonState.cpp:237
 namespace ns_ThirdPersonState_InitTransition {
+struct ThirdPersonState   // the members used here
+{
+    char pad00[0x60];
+    NiPoint3 TargetShoulderOffset;   // 0x60
+    NiPoint3 CurrentShoulderOffset;   // 0x6c
+    char pad78[0x70];
+    float fTargetZoomOffset;   // 0xe8
+    float fCurrentZoomOffset;   // 0xec
+    char padf0[0xc];
+    float fSavedZoomOffset;   // 0xfc
+};
+
 extern float fMinCurrentZoom_G_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ThirdPersonState_InitTransition(char* self, bool abDolly)
+void ThirdPersonState_InitTransition(ThirdPersonState* self, bool abDolly)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x60));
-    *reinterpret_cast<uint32_t*>((self + 0x6C)) = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x64));
-    *reinterpret_cast<uint32_t*>((self + 0x70)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x68));
-    *reinterpret_cast<uint32_t*>((self + 0x74)) = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0xFC));
-    *reinterpret_cast<uint32_t*>((self + 0xE8)) = value4;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.x);
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.x) = value1;
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.y);
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.y) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.z);
+    *reinterpret_cast<uint32_t*>(&self->CurrentShoulderOffset.z) = value3;
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->fSavedZoomOffset);
+    *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = value4;
     float value5 = fMinCurrentZoom_G_uValue_str;
-    *reinterpret_cast<float*>((self + 0xEC)) = value5;
+    self->fCurrentZoomOffset = value5;
     if (abDolly == 0) {
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0xEC));
-        *reinterpret_cast<uint32_t*>((self + 0xE8)) = value6;
+        uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->fCurrentZoomOffset);
+        *reinterpret_cast<uint32_t*>(&self->fTargetZoomOffset) = value6;
     }
 }
 }   // namespace ns_ThirdPersonState_InitTransition
@@ -1534,6 +1551,8 @@ void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* 
 
 // @f4 0x1412539b0  game/ai/camera/ThirdPersonState.cpp:1382
 namespace ns_ThirdPersonState_Set1stPersonSittingValues {
+struct ThirdPersonState { char pad00[0xc0]; NiPoint2 FreeRotation; };   // the members used here
+
 typedef int (*GetPlayerMode)(void* component);
 typedef float (*GetPlayerAngle)(void* player);
 
@@ -1548,7 +1567,7 @@ void PlayerCamera_SetSittingRotationPitch(void* camera, float relativeAngle, flo
 bool PlayerCamera_QCameraEquals(void* camera, uint32_t state);
 
 // src: REASONED wraps the relative player angle before applying it to the current camera state.
-void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
+void ApplyWrappedPlayerCameraAngle(const ThirdPersonState* state) {
     void* modeComponent = pPlayer_2 + 0x128;
     auto modeMethods = *static_cast<GetPlayerMode**>(modeComponent);
     if (modeMethods[36](modeComponent) != 3 || !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0)) {
@@ -1556,7 +1575,7 @@ void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
     }
     auto playerMethods = *reinterpret_cast<GetPlayerAngle**>(pPlayer_2);
     const float playerAngle = playerMethods[199](pPlayer_2);
-    float fheading = *reinterpret_cast<const float*>(state + 0xC0) - playerAngle;
+    float fheading = state->FreeRotation.x - playerAngle;
     const float otherAngle = Actor_GetLooking(pPlayer_2);
     const float limit = DEG_180_ThirdPersonState;
     if (fheading > limit) {
@@ -1671,17 +1690,17 @@ struct Vtbl {
     bool (*unk8a8)(void* self);
 };
 
-extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, void** arspTarget)
+extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, layout::NiPointer_Actor* arspTarget)
 {
-    void* obj = *arspTarget;
+    void* obj = arspTarget->m_pObject;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
     if (vtbl->unk8a8(obj)) {
         return self->fCurrentYaw;
     }
-    if (Actor_UseScreenSpaceMovement(*arspTarget) && self->uiID != 5) {
+    if (Actor_UseScreenSpaceMovement(arspTarget->m_pObject) && self->uiID != 5) {
         return 0.0f;
     }
-    void* obj2 = *arspTarget;
+    void* obj2 = arspTarget->m_pObject;
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(obj2);
     return reinterpret_cast<float(*)(void*)>(vtbl2->unk638)(obj2);
 }
@@ -1718,10 +1737,10 @@ namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ThirdPersonState_lambda_d0e9b8da_operator_call(unsigned int* apValue, void** aHandle)
+bool ThirdPersonState_lambda_d0e9b8da_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call
@@ -1731,10 +1750,10 @@ namespace ns_ThirdPersonState_lambda_a873896e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ThirdPersonState_lambda_a873896e_operator_call(unsigned int* apValue, void** aHandle)
+bool ThirdPersonState_lambda_a873896e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ThirdPersonState_lambda_a873896e_operator_call

@@ -35,21 +35,25 @@ void Scaleform_RefCountNTSImplCore_dtor(void* self)
 
 // @f4 0x14210eaf0  Scaleform/kernel/SF_RefCount.cpp:107
 namespace ns_Scaleform_RefCountWeakSupportImpl_dtor {
+struct RefCountWeakSupportImpl;
+struct WeakPtrProxy { int RefCount; char pad04[0x4]; RefCountWeakSupportImpl* pObject; };   // the members used here
+struct RefCountWeakSupportImpl { char pad00[0x10]; WeakPtrProxy* pWeakProxy; };   // the members used here
+
 extern uint8_t* Scaleform_RefCountNTSImplCore_vftable;
 extern uint8_t Scaleform_RefCountWeakSupportImpl_vftable;
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountWeakSupportImpl_dtor(uint8_t *self)
+void Scaleform_RefCountWeakSupportImpl_dtor(RefCountWeakSupportImpl* self)
 {
-    int *v1;
+    WeakPtrProxy* v1;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_RefCountWeakSupportImpl_vftable);
-    if (*(int64_t *)(self + 0x10) != 0) {
-        *(uint64_t *)(*(int64_t *)(self + 0x10) + 8) = 0;
-        v1 = *(int **)(self + 0x10);
-        *v1 = *v1 + -1;
-        if (*v1 == 0) {
-            ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(v1);
+    if (self->pWeakProxy != 0) {
+        self->pWeakProxy->pObject = nullptr;
+        v1 = self->pWeakProxy;
+        v1->RefCount = v1->RefCount + -1;
+        if (v1->RefCount == 0) {
+            ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<int*>(v1));
             *(uint8_t ***)self = &Scaleform_RefCountNTSImplCore_vftable;
             return;
         }

@@ -101,16 +101,24 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/hknpCollisionQueryType.h"
 #include "enums/COL_LAYER.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "layout/EquippedItem.h"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatUtilities_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatUtilities_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatUtilities_lambda_3917b636_operator_call
@@ -3286,13 +3294,13 @@ struct CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner {
     float position[4];
 };
 
-float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner* self, const float* other)
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner* self, const NiPoint3* other)
 {
     __m128 a = _mm_load_ps(self->position);
     __m128 delta;
-    delta.m128_f32[0] = other[0];
-    delta.m128_f32[1] = other[1];
-    delta.m128_f32[2] = other[2];
+    delta.m128_f32[0] = other->x;
+    delta.m128_f32[1] = other->y;
+    delta.m128_f32[2] = other->z;
     __m128 d = _mm_sub_ps(a, delta);
     __m128 sq = _mm_mul_ps(d, d);
     __m128 t = _mm_shuffle_ps(sq, sq, 0x99);
@@ -4844,18 +4852,18 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 }   // namespace ns_CombatUtilities_IsOffensiveItem
 
 // @f4 0x1410b8260  game/ai/combat/CombatUtilities.cpp:3193
-uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
+uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arItem);
-    const uint8_t value31 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
+    TESForm* value1 = arItem->pObject;
+    const uint8_t value31 = value1->cFormType;
     if (!(value31 != 0x2b)) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arItem + 0x8);
+        TBO_InstanceData* value91 = arItem->spInstanceData.pPtr;
         if (!(value91 == 0)) {
-            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(value91 + 0x110);
+            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(value1 + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {
@@ -6032,9 +6040,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatUtilities_lambda_bb16ea95_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatUtilities_lambda_bb16ea95_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -6048,10 +6056,10 @@ namespace ns_CombatUtilities_lambda_2d362a1e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatUtilities_lambda_2d362a1e_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatUtilities_lambda_2d362a1e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatUtilities_lambda_2d362a1e_operator_call
@@ -6061,10 +6069,10 @@ namespace ns_CombatUtilities_lambda_0be706ab_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatUtilities_lambda_0be706ab_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatUtilities_lambda_0be706ab_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatUtilities_lambda_0be706ab_operator_call
@@ -6366,10 +6374,10 @@ struct Cls {
     float* unk10;
 };
 
-extern "C" int CombatUtilities_lambda_a25b16e5_operator_call(Cls* self, void** param)
+extern "C" int CombatUtilities_lambda_a25b16e5_operator_call(Cls* self, layout::EquippedItem* param)
 {
-    uint8_t* rax = static_cast<uint8_t*>(*param);
-    if (rax[0x1a] == 0x2b && rax[0x2cf] != 8) {
+    TESForm* rax = param->Item.pObject;
+    if (rax->cFormType == 0x2b && reinterpret_cast<uint8_t*>(rax)[0x2cf] != 8) {
         void** p = self->unk08;
         void* rcx = *p;
         uint64_t local = 0;
@@ -9427,13 +9435,13 @@ struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
     uint8_t unk_field_2;
 };
 
-extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor(CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* self, uint8_t* arg)
+extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor(CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* self, TESObjectREFR* arg)
 {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0x10000;
     self->unk14 = 0;
-    void* pass = (arg[0x1A] == 0x41) ? arg : nullptr;
+    void* pass = (arg->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(arg) : nullptr;
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;
 }

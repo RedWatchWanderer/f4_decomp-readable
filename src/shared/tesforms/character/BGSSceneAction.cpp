@@ -26,6 +26,7 @@
 #include "types/BGSScene.h"
 #include "types/BSInputEnableLayer.h"
 #include "shared/BGSSceneAction.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x140597410  shared/tesforms/character/BGSSceneAction.cpp:29
 namespace ns_BGSSceneAction_CreateAction {
@@ -662,12 +663,12 @@ int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* apAlias)
 // @f4 0x140597a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneAction_lambda_8aa6c39b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSSceneAction_lambda_8aa6c39b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSSceneAction_lambda_8aa6c39b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

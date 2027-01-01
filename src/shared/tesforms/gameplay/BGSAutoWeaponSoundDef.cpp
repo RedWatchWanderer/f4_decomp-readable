@@ -22,6 +22,8 @@
 #include "shared/BSISoundDescriptor.h"
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSResource_ID.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor.h"
 
 // @f4 0x1402cb2f0  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:47
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -489,7 +491,11 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 }   // namespace ns_BGSAutoWeaponSoundDef_DoGetMultiResolves
 
 // @f4 0x1402cbb40  bscore/BSTArray.inl:1352
-void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount,uint32_t *aP0)
+namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
+struct BSTArray_RateOfFireData { void* pBuffer; };   // the members used here
+struct RateOfFireData { unsigned int uiFireRate; layout::BSResource_ID FileID; };   // the members used here
+
+void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(BSTArray_RateOfFireData* self,uint64_t aiStartIndex,uint32_t aiCount,RateOfFireData* aP0)
 
 {
 
@@ -499,7 +505,7 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStar
 
   uint64_t value3;
 
-  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + *self);
+  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
 
   if (aiCount != 0) {
 
@@ -511,13 +517,13 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStar
 
       if (destination1 != (uint32_t *)0x0) {
 
-        *destination1 = *aP0;
+        *destination1 = aP0->uiFireRate;
 
-        destination2[-2] = aP0[1];
+        destination2[-2] = aP0->FileID.uiFile;
 
-        destination2[-1] = aP0[2];
+        destination2[-1] = aP0->FileID.uiExt;
 
-        *destination2 = aP0[3];
+        *destination2 = aP0->FileID.uiDir;
 
       }
 
@@ -534,16 +540,17 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStar
   return;
 
 }
+}   // namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef
 
 // @f4 0x1402cbb90  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BGSSoundDescriptor(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BGSSoundDescriptor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -553,15 +560,15 @@ void BSTScatterTableBase_KillTable_BGSSoundDescriptor(void* self, VisitFn fn, bo
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0xd8) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x1402cbc20  bscore/BSTScatterTable.h:438
@@ -1993,17 +2000,17 @@ namespace ns_BSTScatterTableBase_Rehash_BGSSoundDescriptor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BGSSoundDescriptor(void* self)
+void BSTScatterTableBase_Rehash_BGSSoundDescriptor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0xd8);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x8;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0xd8) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BGSSoundDescriptor*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -2020,7 +2027,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);

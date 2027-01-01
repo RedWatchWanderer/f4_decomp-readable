@@ -25,6 +25,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BSGeometry.h"
+#include "layout/NiPointer_BSGeometry.h"
 
 // @f4 0x1409be340  game/ai/EyeTracking.cpp:194
 namespace ns_GetEyeWorldSpaceTransforms {
@@ -514,7 +515,7 @@ extern "C" uint8_t EyesTracking;
 extern "C" volatile long EyeTrackingLock_2;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
 
-extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** aspGeometry)
+extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, layout::NiPointer_BSGeometry* aspGeometry)
 {
     BSSpinLock_Lock(const_cast<long*>(&EyeTrackingLock_2), 0);
     uint32_t count = uiCurrentNumberTracking;
@@ -525,7 +526,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** 
             if (*table == auiHandle) {
                 uint8_t* base = &EyesTracking;
                 void** slot = reinterpret_cast<void**>(base + static_cast<uint64_t>(idx) * 8);
-                void* newPtr = *aspGeometry;
+                void* newPtr = aspGeometry->m_pObject;
                 void* oldPtr = *slot;
                 if (oldPtr != newPtr) {
                     if (newPtr != nullptr) {

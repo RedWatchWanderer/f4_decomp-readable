@@ -5,6 +5,9 @@
 #include <emmintrin.h>
 #include "shared/hkBitFieldStorage.h"
 #include "enums/hkbNodeType.h"
+#include "layout/hkArray_Partition.h"
+#include "layout/hkArray_hkaBone.h"
+#include "layout/hkaSkeleton.h"
 
 // @f4 0x142020580  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:630
 namespace ns_hkbCpuUtils_canModifyOnSpu {
@@ -225,12 +228,12 @@ int hkbCpuUtils::computeSpuBytesForBehavior(hkbBehaviorGraph const& behavior)
 }   // namespace ns_hkbCpuUtils_computeSpuBytesForBehavior
 
 // @f4 0x142020df0  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1128
-int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton)
+int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(layout::hkaSkeleton* animationSkeleton)
 {
   return (uint64_t)
-         ((*(int *)(animationSkeleton + 0x30) * 0x10 + 0x8fU & 0xffffff80) +
-         ((*(int *)(animationSkeleton + 0x30) * 2 + 0x7fU & 0xffffff80) + 0x40) * 2) +
-         ((uint64_t)*(uint32_t *)(animationSkeleton + 0x80) * 2 + 0x7f & 0xffffffffffffff80);
+         ((animationSkeleton->m_bones.m_size * 0x10 + 0x8fU & 0xffffff80) +
+         ((animationSkeleton->m_bones.m_size * 2 + 0x7fU & 0xffffff80) + 0x40) * 2) +
+         ((uint64_t)static_cast<uint32_t>(animationSkeleton->m_partitions.m_size) * 2 + 0x7f & 0xffffffffffffff80);
 }
 
 // @f4 0x142020e30  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1148

@@ -19,16 +19,24 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/Counted.h"
 #include "enums/BSContainer.h"
+#include "types/BGSProjectileData.h"
+#include "types/MuzzleFlash.h"
+#include "layout/BGSProjectile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140fc6da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MuzzleFlash_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_3917b636_operator_call
@@ -426,15 +434,15 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
 }   // namespace ns_MuzzleFlash_Update
 
 // @f4 0x140fc7920  game/ai/combat/MuzzleFlash.cpp:268
-__m128 MuzzleFlash_Enable(uint64_t self)
+__m128 MuzzleFlash_Enable(MuzzleFlash* self)
 {
-    const float value1 = *reinterpret_cast<const float*>(self + 0x4);
+    const float value1 = self->fEnableTimer;
     if (!(!(_mm_cvtss_f32(_mm_setzero_ps()) >= value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-        *reinterpret_cast<uint8_t*>(self) = 1;
-        *reinterpret_cast<uint8_t*>(self + 0x2) = 1;
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0xf8);
-        *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
+        layout::BGSProjectile* value2 = reinterpret_cast<layout::BGSProjectile*>(self->pProjectile);
+        self->bEnabled = true;
+        self->bUpdateLight = true;
+        const uint32_t value5 = *reinterpret_cast<uint32_t*>(&value2->Data.fMuzzleFlashDuration);
+        *reinterpret_cast<uint32_t*>(&self->fDurationTimer) = value5;
         return _mm_setzero_ps();
     }
     return _mm_setzero_ps();
@@ -589,7 +597,11 @@ void MuzzleFlash::UpdateLight(bool abPlayerAdjust)
 
 // @f4 0x140fc7b00  game/ai/combat/MuzzleFlash.cpp:329
 namespace ns_MuzzleFlash_DetachLight {
-uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
+struct NiLight { char pad00[0x8]; unsigned int m_uiRefCount; };   // the members used here
+struct NiPointer_NiLight { NiLight* m_pObject; };   // the members used here
+struct MuzzleFlash { char pad00[0x20]; NiPointer_NiLight spLight; };   // the members used here
+
+uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, NiLight*);
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -598,20 +610,20 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void MuzzleFlash_DetachLight(uint64_t self)
+void MuzzleFlash_DetachLight(MuzzleFlash* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    NiLight* value1 = self->spLight.m_pObject;
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = BSShaderManager_St;
     ShadowSceneNode_RemoveLight_NiLight(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    NiLight* value4 = self->spLight.m_pObject;
     if (value4 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    self->spLight.m_pObject = nullptr;
+    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value4->m_uiRefCount)->fetch_sub(1) - 1);
     if (atomicValue6 != 0) {
         return;
     }
@@ -651,10 +663,10 @@ namespace ns_MuzzleFlash_lambda_52853042_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_52853042_operator_call(unsigned int* apValue, void** aHandle)
+bool MuzzleFlash_lambda_52853042_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_52853042_operator_call
@@ -664,10 +676,10 @@ namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MuzzleFlash_lambda_72c0b50a_operator_call(unsigned int* apValue, void** aHandle)
+bool MuzzleFlash_lambda_72c0b50a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call

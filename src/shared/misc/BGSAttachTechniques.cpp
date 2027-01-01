@@ -42,6 +42,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/BGSKeyword.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x140171220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -1936,15 +1937,16 @@ BSVisit::BSVisitControl BGSParticleArrayAttach::AttachNodeVisitor::operator()(Ni
 
 // @f4 0x140173fe0  shared/misc/BGSAttachTechniques.cpp:144
 namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call {
+struct AttachTechniqueKeywordFinder { char pad00[0x100]; char* pResult; unsigned int uiLen; };   // the members used here
 
-uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(uint64_t arg1, uint64_t apKeyword)
+uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(AttachTechniqueKeywordFinder* arg1, uint64_t apKeyword)
 {
     const uint64_t pname = reinterpret_cast<uint64_t>(reinterpret_cast<BGSKeyword*>(apKeyword)->GetFormEditorID());
     if (!(pname == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arg1 + 0x108);
+        const uint32_t value331 = arg1->uiLen;
         const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
         if (!(callResult461 != 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x100) = pname;
+            arg1->pResult = reinterpret_cast<char*>(pname);
             return callResult461;
         } else {
             return BSContainer::Continue;
@@ -2169,13 +2171,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_NiAVObject_scalar_deleting_dtor(layout::NiPointer_NiAVObject* self, uint32_t flags) {
+    NiAVObject* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

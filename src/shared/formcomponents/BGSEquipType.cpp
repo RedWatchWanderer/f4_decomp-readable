@@ -13,6 +13,8 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "types/BGSEquipType.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BSTSmartPointer_TBO_InstanceData.h"
 
 // @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
@@ -45,7 +47,7 @@ void BGSEquipType_ClearDataComponent()
 // @f4 0x14013f3f0  shared/formcomponents/BGSEquipType.cpp:71
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
-extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t index);
 
 struct Cls_14013f3f0 {
     uint8_t unk00[8];
@@ -60,8 +62,8 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     uint32_t index = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
     void* file = TESForm_GetFile(arg, -1);
     TESForm_AddCompileIndex(&index, file);
-    void* result = TESForm_GetFormByNumericID(index);
-    if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x7c) {
+    TESForm* result = TESForm_GetFormByNumericID(index);
+    if (result != nullptr && result->cFormType == 0x7c) {
         self->unk08 = result;
         return;
     }
@@ -252,14 +254,14 @@ namespace ns_BGSEquipType_GetEquipSlotIndex {
 extern uint64_t BGSEquipType_GetFormAsEquipType(uint64_t);
 extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
-uint64_t BGSEquipType_GetEquipSlotIndex(uint64_t *arObject,int64_t apEquipSlot)
+uint64_t BGSEquipType_GetEquipSlotIndex(layout::BGSObjectInstance* arObject,int64_t apEquipSlot)
 {
   int64_t *formAsEquipType;
   int64_t value2;
   uint64_t value3;
 
-  value3 = arObject[1];
-  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(*arObject));
+  value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
+  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
   if (formAsEquipType != (int64_t *)0x0) {
     value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {

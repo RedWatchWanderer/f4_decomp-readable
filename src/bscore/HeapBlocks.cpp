@@ -7,14 +7,15 @@
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
+#include "types/HeapBlock.h"
 
 // @f4 0x141b1f5f0  bscore/HeapBlocks.cpp:25
 // src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
+void InitializeFieldsFromArgumentAt0And10And18And8(HeapBlock* fields, uint64_t value) {
+    fields->uiMemSize = value;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(fields) + 16) = 0;
+    fields->pNextFree = nullptr;
+    fields->pPrevious = nullptr;
 }
 
 // @f4 0x141b1f610  bscore/HeapBlocks.cpp:43

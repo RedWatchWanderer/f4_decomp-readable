@@ -12,6 +12,8 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/TableEntry.h"
+#include "BSFixedString.h"
+#include "layout/BSFixedString.h"
 
 // @f4 0x1409fb9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ToggleRadioStationCommand_lambda_3917b636_operator_call {
@@ -396,7 +398,7 @@ bool ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl(void* aHandle) 
 
 // @f4 0x1409fc210  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
+                   const layout::BSFixedString* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
     if (table != NULL) {
@@ -404,9 +406,9 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue
         unsigned long long idx = (unsigned long long)(m & want);
         BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
         if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
+            layout::BSStringPool_Entry* key = keyp->pData;
             do {
-                if (nd->key == key) {
+                if (nd->key == reinterpret_cast<unsigned long long>(key)) {
                     hit = nd;
                     break;
                 }
@@ -592,10 +594,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_PipboyValue(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_PipboyValue(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -604,7 +606,7 @@ bool BSTScatterTableBase_GetAtImpl_PipboyValue(HashTable *table, const void **aK
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }

@@ -42,6 +42,7 @@
 #include "types/BGSSoundTagSet.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_Mod.h"
 
 // @f4 0x140344340  shared/tesforms/objects/TESObjectMISC.cpp:57
 namespace ns_TESObjectMISC_ctor {
@@ -2218,8 +2219,8 @@ unsigned ConcreteObjectFormFactory<TESObjectMISC, 35, 7, 1>::GetObjectType() con
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectType
 
 // @f4 0x140345dd0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(layout::BSTScatterTableKernel_unsigned_int_Mod* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2230,8 +2231,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
 }
 
 // @f4 0x140345df0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(layout::BSTScatterTableKernel_unsigned_int_Mod* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2243,9 +2244,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
 
 // @f4 0x140345e10  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMod(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSMod(layout::BSTScatterTableKernel_unsigned_int_Mod* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x140345e20  bscore/BSTScatterTable.h:701

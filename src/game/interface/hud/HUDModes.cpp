@@ -19,10 +19,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool ContainsHUDMode(PointerArray* array, void** key) {
+bool ContainsHUDMode(PointerArray* array, HUDModeType* key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+        if (static_cast<void**>(array->allocator.data)[i] == key->ModeString.pData) {
             index = i;
         }
     }

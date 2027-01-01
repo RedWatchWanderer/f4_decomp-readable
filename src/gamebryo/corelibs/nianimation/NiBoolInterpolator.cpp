@@ -13,6 +13,10 @@
 #include "types/NiBoolData.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiBoolKey.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiBoolInterpolator.h"
+#include "layout/NiPointer_NiBoolData.h"
 
 // @f4 0x141c33e70  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:234
 namespace ns_NiBoolInterpolator_CopyMembers {
@@ -64,7 +68,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
-uint64_t NiStream_ResolveLinkID(uint64_t);
+uint64_t NiStream_ResolveLinkID(NiStream*);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -75,21 +79,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiBoolInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface_31*>(value261)->Invoke(self + 0x18, 1);
-    *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
+    layout::NiBinaryStream* value261 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult491 = reinterpret_cast<DispatchInterface_31*>(value261)->Invoke(reinterpret_cast<uint64_t>(self) + 0x18, 1);
+    value261->m_uiAbsoluteCurrentPos = (value261->m_uiAbsoluteCurrentPos + callResult491);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value641 == callResult591) {
+    NiBoolData* value641 = self->m_spBoolData.m_pObject;
+    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
         return callResult591;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x20) = callResult591;
+        self->m_spBoolData.m_pObject = reinterpret_cast<NiBoolData*>(callResult591);
         if (value641 == 0) {
             return callResult591;
         } else {
@@ -382,21 +386,21 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
+void NiBoolInterpolator_SetPoseValue(layout::NiBoolInterpolator* self, uint8_t bPoseValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    NiBoolData* value1 = self->m_spBoolData.m_pObject;
     if (value1 == 0) {
-        *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
+        self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    self->m_spBoolData.m_pObject = nullptr;
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
-        *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
+        self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
     reinterpret_cast<DispatchInterface_2a*>(value1)->DeleteThis();
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
+    self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
     return;
 }
 
@@ -817,14 +821,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiBoolInterpolator_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[4]);
+void* NiBoolInterpolator_scalar_deleting_dtor(layout::NiBoolInterpolator* self, uint32_t flags) {
+    NiBoolData* ref = self->m_spBoolData.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiKeyBasedInterpolator_dtor(self);
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

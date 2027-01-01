@@ -27,6 +27,9 @@
 #include "enums/BSContainer.h"
 #include "types/BSShaderManager.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -56,16 +59,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool Precipitation_lambda_3763db3e_operator_call(void **item);
+    bool Precipitation_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::Precipitation_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::Precipitation_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -1080,12 +1083,12 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
 
 // @f4 0x14064a830  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Precipitation_lambda_cd9b7838_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool Precipitation_lambda_cd9b7838_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -2041,33 +2044,44 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t abF
 
 // @f4 0x14064b600  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage {
-uint64_t BSCullingGroup_CullerArenaAlloc_Deallocate(uint64_t);
+struct Page { char pad00[0x3a70]; Page* pNext; };   // the members used here
+struct BSTObjectArena_BSCuller   // the members used here
+{
+    Page* pHead;   // 0x00
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+};
 
-uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(uint64_t self, uint64_t abFreeMemory)
+uint64_t BSCullingGroup_CullerArenaAlloc_Deallocate(void*);
+
+uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(BSTObjectArena_BSCuller* self, uint64_t abFreeMemory)
 {
     uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x3a70);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    Page* value131 = self->pHead;
+    Page* value161 = value131->pNext;
+    Page* value231 = self->pCurr;
     if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = self;
-        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+        self->ppTail = reinterpret_cast<Page**>(self);
+        self->pCurrAddPos = nullptr;
+        self->pCurrHeadPos = nullptr;
+        self->pCurr = nullptr;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 0x28) = value161;
+        self->pCurrHeadPos = reinterpret_cast<char*>(value161);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
-        *reinterpret_cast<uint64_t*>(self) = value161;
+        self->pHead = value161;
         result = callResult571;
     } else {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        *reinterpret_cast<uint64_t*>(value131 + 0x3a70) = value761;
-        const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self);
-        *reinterpret_cast<uint64_t*>(self) = value161;
-        *reinterpret_cast<uint64_t*>(self + 0x18) = value871;
-        result = value871;
+        Page* value761 = self->pAvail;
+        value131->pNext = value761;
+        Page* value871 = self->pHead;
+        self->pHead = value161;
+        self->pAvail = value871;
+        result = reinterpret_cast<uint64_t>(value871);
     }
     return result;
 }

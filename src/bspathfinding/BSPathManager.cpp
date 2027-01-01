@@ -30,6 +30,7 @@
 #include "types/PathingTaskData.h"
 #include "enums/BSContainer.h"
 #include "enums/PathManagerImpl_PATH_MANAGER_STATE.h"
+#include "layout/BSJobs_JobList.h"
 
 // @f4 0x1424a4370  bspathfinding/BSPathManager.cpp:1984
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -1455,38 +1456,45 @@ void PathManagerImpl::TaskUnlock() {
 
 // @f4 0x1424a8610  bspathfinding/BSPathManager.cpp:1106
 namespace ns_BSPathManager_lambda_86052b62_operator_call {
+struct BSTSmartPointer_PathingTaskData { PathingTaskData* pPtr; };   // the members used here
+struct lambda_86052b62   // the members used here
+{
+    unsigned int* jobsSubmitted;   // 0x00
+    layout::BSJobs_JobList** apPhysicsPathingJobList;   // 0x08
+};
+
 uint64_t BSJobs_JobList_AddJob(uint64_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 
-uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t self, uint64_t arg2, uint64_t aspTaskData)
+uint32_t BSPathManager_lambda_86052b62_operator_call(lambda_86052b62* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTaskData);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
+    PathingTaskData* value1 = aspTaskData->pPtr;
+    const uint8_t value2 = value1->bWaitingForRayCasts;
     if (value2 != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3);
-        *reinterpret_cast<uint8_t*>(value1 + 0x6d) = static_cast<uint8_t>(value4 == 0);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aspTaskData);
+        value1->bFirstOfJobBatch = static_cast<uint8_t>(value4 == 0);
+        const uint64_t value6 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
+        const uint64_t value7 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value10 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
         *reinterpret_cast<uint32_t*>(value10) = (*reinterpret_cast<const uint32_t*>(value10) + 1);
         return BSContainer::Continue;
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1 + 0x69);
+    const uint8_t value3 = value1->bWaitingForHavokPath;
     if (value3 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
-    *reinterpret_cast<uint8_t*>(value1 + 0x6d) = static_cast<uint8_t>(value5 == 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(aspTaskData);
+    value1->bFirstOfJobBatch = static_cast<uint8_t>(value5 == 0);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
+    const uint64_t value8 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value11 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
     *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
     return BSContainer::Continue;
 }
@@ -1560,27 +1568,33 @@ int BSPathManager_lambda_51e1baeb_operator_call(void*, void*, TimedOwner** aspTa
 }   // namespace ns_BSPathManager_lambda_51e1baeb_operator_call
 
 // @f4 0x1424a8740  bspathfinding/BSPathManager.cpp:1131
-uint64_t PathManagerServer_AttachTask(uint64_t, uint64_t);
+namespace ns_BSPathManager_lambda_0e022c9f_operator_call {
+class PathManagerImpl;
+struct BSTSmartPointer_PathingTaskData { PathingTaskData* pPtr; };   // the members used here
+struct lambda_0e022c9f { PathManagerImpl* __this; };   // the members used here
 
-uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t self, uint64_t arg2, uint64_t aspTaskData)
+uint64_t PathManagerServer_AttachTask(uint64_t, BSTSmartPointer_PathingTaskData*);
+
+uint32_t BSPathManager_lambda_0e022c9f_operator_call(lambda_0e022c9f* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTaskData);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
+    PathingTaskData* value1 = aspTaskData->pPtr;
+    const uint8_t value2 = value1->bWaitingForRayCasts;
     if (value2 != 0) {
         return 1;
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1 + 0x69);
+    const uint8_t value3 = value1->bWaitingForHavokPath;
     if (value3 != 0) {
         return 1;
     }
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x6c);
+    const uint8_t value4 = value1->bAttachFailed;
     if (value4 == 0) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
-    PathManagerServer_AttachTask(value5, aspTaskData);
+    PathManagerImpl* value5 = self->__this;
+    PathManagerServer_AttachTask(reinterpret_cast<uint64_t>(value5), aspTaskData);
     return 1;
 }
+}   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call
 
 // @f4 0x1424a8770  bscore/BSCRC32.h:107
 extern "C" {
@@ -2883,21 +2897,23 @@ void BSRayCastPathRequestPtrArray::BSTArray_BSRayCastPathRequest_BSTArrayHeapAll
 
 // @f4 0x1424a99f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor {
+struct BSTArray_PathManagerMessage { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManagerMessage* self)
 
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)*self;
+  value1 = (uint64_t *)self->pBuffer;
   if (value1 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*value1));
         value1 = value1 + 2;
@@ -2905,9 +2921,9 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }

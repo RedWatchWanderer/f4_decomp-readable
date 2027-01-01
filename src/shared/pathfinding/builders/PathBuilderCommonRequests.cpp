@@ -568,6 +568,8 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* aspRetSo
 
 // @f4 0x14079a2b0  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:57
 namespace ns_PathBuilderStopMovingPath_BuildPath {
+struct BSTSmartPointer_PathingRequestStopMoving { PathingRequestStopMoving* pPtr; };   // the members used here
+
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 
@@ -575,9 +577,9 @@ struct PathBuilderStopMovingPath {
     RefCounted* ptr;
 };
 
-extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, void* arg, void* aspRetSolution)
+extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, BSTSmartPointer_PathingRequestStopMoving* arg, void* aspRetSolution)
 {
-    RefCounted* rbx = *static_cast<RefCounted**>(arg);
+    RefCounted* rbx = reinterpret_cast<RefCounted*>(arg->pPtr);
     RefCounted* local = rbx;
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);

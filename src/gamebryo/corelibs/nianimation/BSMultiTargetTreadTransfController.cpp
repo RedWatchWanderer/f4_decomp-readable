@@ -17,6 +17,7 @@
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
 #include "types/NiBlendInterpolator.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c1a730  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:73
 void NiInterpController_LoadBinary();
@@ -583,17 +584,17 @@ struct BSMultiTargetTreadTransfController
 	char pad52[6];
 	LinkAVObj** pLinksA; // 0x58
 
-	uint16_t BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* key);
+	uint16_t BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const BSFixedString* key);
 };
 
 extern uint16_t NiInterpController_INVALID_INDEX;   // invalid index
 
-uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const uint64_t* arName)
+uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_GetInterpolatorIndexFx(const BSFixedString* arName)
 {
 	for (uint16_t us = 0; (int)us < (int)usNumInterps; ++us)
 	{
 		NiAVObject* t = pLinksA[us]->target;
-		if (t && t->m_kName == *arName)
+		if (t && t->m_kName == reinterpret_cast<uint64_t>(arName->pData))
 			return us;
 	}
 	return NiInterpController_INVALID_INDEX;

@@ -55,16 +55,21 @@
 #include "enums/ACTOR_LOS_LOCATION.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140fef050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAimController_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAimController_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAimController_lambda_3917b636_operator_call
@@ -91,16 +96,18 @@ bool CombatAimController_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x140fef280  game/ai/combat/CombatAimController.cpp:143
 namespace ns_CombatAimController_dtor {
+struct CombatAimController { char pad00[0x10]; CombatController* pCombatController; };   // the members used here
+
 extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* ptr, void* self);
 extern "C" void CombatObjectBase_dtor(void* self);
 
-extern "C" void CombatAimController_dtor(void* self)
+extern "C" void CombatAimController_dtor(CombatAimController* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    CombatAimController* p = self;
     *reinterpret_cast<void**>(p) = &CombatAimController_vftable;
-    void* field = *reinterpret_cast<void**>(p + 0x10);
+    void* field = p->pCombatController;
     if (field != nullptr) {
         CombatController_RemoveAimController(field, self);
     }
@@ -2321,15 +2328,15 @@ void FlagWordOwner::Apply()
 extern void ActorUtils_ApplyActorRotation(uint64_t, uint64_t);
 extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t apActor, uint64_t aEquipIndex, uint64_t arStance, float *arActorLocation, uint64_t arActorRotation, uint64_t arAimAngles, float *arFireLocation)
+uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t apActor, uint64_t aEquipIndex, uint64_t arStance, NiPoint3* arActorLocation, uint64_t arActorRotation, uint64_t arAimAngles, NiPoint3* arFireLocation)
 {
   uint32_t calculateFireLocationOffset;
 
   calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
-  *arFireLocation = *arActorLocation + *arFireLocation;
-  arFireLocation[1] = arActorLocation[1] + arFireLocation[1];
-  arFireLocation[2] = arActorLocation[2] + arFireLocation[2];
+  arFireLocation->x = arActorLocation->x + arFireLocation->x;
+  arFireLocation->y = arActorLocation->y + arFireLocation->y;
+  arFireLocation->z = arActorLocation->z + arFireLocation->z;
   return calculateFireLocationOffset;
 }
 
@@ -3585,9 +3592,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatAimController_lambda_ae9ef768_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatAimController_lambda_ae9ef768_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -3609,9 +3616,9 @@ struct ResHandle {
 	unsigned int pEntry;
 };
 
-bool CombatAimController_lambda_412b460f_operator_call(ResHandle *aHandle, void **a2)
+bool CombatAimController_lambda_412b460f_operator_call(ResHandle *aHandle, layout::BSResource_RHandleType_Entry_CpuBuffer* a2)
 {
-	void *entry = *a2;
+	void *entry = a2->pEntry;
 	if (entry) {
 		char *streamer = (char *)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200;
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(streamer, entry, aHandle->pEntry);
@@ -3625,10 +3632,10 @@ namespace ns_CombatAimController_lambda_ac41a58d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAimController_lambda_ac41a58d_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAimController_lambda_ac41a58d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAimController_lambda_ac41a58d_operator_call
@@ -5270,16 +5277,18 @@ void BSTTupleNiPoint3NiPoint3Array::BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArray
 
 // @f4 0x140ff7ad0
 namespace ns_CombatMatchTargetAimController_dtor {
+struct CombatMatchTargetAimController { char pad00[0x10]; CombatController* pCombatController; };   // the members used here
+
 extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* ptr, void* self);
 extern "C" void CombatObjectBase_dtor(void* self);
 
-extern "C" void CombatMatchTargetAimController_dtor(void* self)
+extern "C" void CombatMatchTargetAimController_dtor(CombatMatchTargetAimController* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    CombatMatchTargetAimController* p = self;
     *reinterpret_cast<void**>(p) = &CombatAimController_vftable;
-    void* field = *reinterpret_cast<void**>(p + 0x10);
+    void* field = p->pCombatController;
     if (field != nullptr) {
         CombatController_RemoveAimController(field, self);
     }
@@ -5290,16 +5299,18 @@ extern "C" void CombatMatchTargetAimController_dtor(void* self)
 
 // @f4 0x140ff7b10
 namespace ns_CombatMeleeAimController_dtor {
+struct CombatMeleeAimController { char pad00[0x10]; CombatController* pCombatController; };   // the members used here
+
 extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* ptr, void* self);
 extern "C" void CombatObjectBase_dtor(void* self);
 
-extern "C" void CombatMeleeAimController_dtor(void* self)
+extern "C" void CombatMeleeAimController_dtor(CombatMeleeAimController* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    CombatMeleeAimController* p = self;
     *reinterpret_cast<void**>(p) = &CombatAimController_vftable;
-    void* field = *reinterpret_cast<void**>(p + 0x10);
+    void* field = p->pCombatController;
     if (field != nullptr) {
         CombatController_RemoveAimController(field, self);
     }
@@ -5428,16 +5439,18 @@ CombatProjectileDebugData::~CombatProjectileDebugData()
 
 // @f4 0x140ff7c30
 namespace ns_CombatTrackTargetAimController_dtor {
+struct CombatTrackTargetAimController { char pad00[0x10]; CombatController* pCombatController; };   // the members used here
+
 extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* ptr, void* self);
 extern "C" void CombatObjectBase_dtor(void* self);
 
-extern "C" void CombatTrackTargetAimController_dtor(void* self)
+extern "C" void CombatTrackTargetAimController_dtor(CombatTrackTargetAimController* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    CombatTrackTargetAimController* p = self;
     *reinterpret_cast<void**>(p) = &CombatAimController_vftable;
-    void* field = *reinterpret_cast<void**>(p + 0x10);
+    void* field = p->pCombatController;
     if (field != nullptr) {
         CombatController_RemoveAimController(field, self);
     }

@@ -13,8 +13,14 @@
 #include "shared/Member18_Object.h"
 #include "types/ScrapHeap.h"
 #include "enums/VelocityObstacle_ObstaclePolygon_VO_TYPE.h"
+#include "types/BSFastNavmeshVertHandle.h"
+#include "types/BSNavmesh.h"
+#include "layout/VelocityObstacle_ObstaclePolygon.h"
 
 // @f4 0x142563220  bspathfinding/VelocityObstacle.cpp:48
+namespace ns_VelocityObstacle_MovingSphere_Write {
+struct MovingSphere { NiPoint3 Center; float fRadius; NiPoint3 Velocity; };   // the members used here
+
 class DispatchInterface142563220_1a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -51,23 +57,24 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t VelocityObstacle_MovingSphere_Write(uint64_t self, uint64_t arStream)
+uint64_t VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStream)
 {
-    const float value1 = *reinterpret_cast<const float*>(self);
+    const float value1 = self->Center.x;
     reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(value1);
-    const float value5 = *reinterpret_cast<const float*>(self + 0x4);
+    const float value5 = self->Center.y;
     reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(value5);
-    const float value8 = *reinterpret_cast<const float*>(self + 0x8);
+    const float value8 = self->Center.z;
     reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(value8);
-    const float value11 = *reinterpret_cast<const float*>(self + 0xc);
+    const float value11 = self->fRadius;
     reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(value11);
-    const float value14 = *reinterpret_cast<const float*>(self + 0x10);
+    const float value14 = self->Velocity.x;
     reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(value14);
-    const float value17 = *reinterpret_cast<const float*>(self + 0x14);
+    const float value17 = self->Velocity.y;
     reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(value17);
-    const float value20 = *reinterpret_cast<const float*>(self + 0x18);
+    const float value20 = self->Velocity.z;
     return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
 }
+}   // namespace ns_VelocityObstacle_MovingSphere_Write
 
 // @f4 0x1425632b0  bspathfinding/VelocityObstacle.cpp:58
 class DispatchInterface1425632b0_19 {
@@ -703,10 +710,10 @@ struct BSPathingStreamWrite {
 
 // Runs VelocityObstacle_Polygon_Write for the object and the target, then hands the object's 32-bit value at +0xA0 to the target's
 // fifth virtual function.
-void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite& arStream)
+void VelocityObstacle_ObstaclePolygon_Write(layout::VelocityObstacle_ObstaclePolygon* object, BSPathingStreamWrite& arStream)
 {
     VelocityObstacle_Polygon_Write(object, &arStream);
-    arStream.DoWrite(*reinterpret_cast<uint32_t*>(object + 0xA0));
+    arStream.DoWrite(static_cast<uint32_t>(object->eType));
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_Write
 
@@ -722,12 +729,12 @@ struct Stream {
 void VelocityObstacle_Polygon_Read(void* object, Stream* stream);
 
 // Reads the object's common part (VelocityObstacle_Polygon_Read), then its 32-bit value at +0xA0 from the stream.
-void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream* arStream)
+void VelocityObstacle_ObstaclePolygon_Read(layout::VelocityObstacle_ObstaclePolygon* object, Stream* arStream)
 {
     VelocityObstacle_Polygon_Read(object, arStream);
     uint32_t value;
     arStream->DoRead(&value);
-    *reinterpret_cast<uint32_t*>(object + 0xA0) = value;
+    object->eType = value;
 }
 
 // @f4 0x1425641c0  bspathfinding/VelocityObstacle.cpp:603
@@ -2046,28 +2053,30 @@ bool ReserveInlineArrayForCByteEntries_142567340(uint8_t* fields, uint32_t aiRes
 
 // @f4 0x142567380  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert {
+struct BSTArray_BSFastNavmeshVertHandle { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 __int64 BSTArrayBase_InsertUninitialized(__int64, __int64, __int64, int, int, int);
 
-__int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(__int64 obj, int aiIndex, __int64 aValue)
+__int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(BSTArray_BSFastNavmeshVertHandle* obj, int aiIndex, BSFastNavmeshVertHandle* aValue)
 {
     struct Locals {
         __int64 first;
         __int64 second;
     } locals;
     __int64 ptr;
-    unsigned int value2 = *(int*)(obj + 0x10);
-    __int64 value3 = *(__int64*)(obj + 8);
-    locals.second = obj;
+    unsigned int value2 = obj->uiAllocSize;
+    __int64 value3 = reinterpret_cast<__int64>(obj->pBuffer);
+    locals.second = reinterpret_cast<__int64>(obj);
     __int64 value4 = (__int64)&locals;
-    __int64 value5 = obj + 24;
+    __int64 value5 = reinterpret_cast<__int64>(obj) + 24;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     __int64 result = BSTArrayBase_InsertUninitialized(value5, value4, value3, value2, (unsigned int)aiIndex, 16);
     if ((unsigned char)result != 0) {
-        ptr = ((__int64)(unsigned int)aiIndex << 4) + *(__int64*)(obj + 8);
+        ptr = ((__int64)(unsigned int)aiIndex << 4) + reinterpret_cast<__int64>(obj->pBuffer);
         if (ptr != 0) {
-            *(__int64*)ptr = *(__int64*)aValue;
-            *(unsigned short*)(ptr + 8) = (unsigned short)(unsigned int)*(unsigned short*)(aValue + 8);
+            *(__int64*)ptr = reinterpret_cast<__int64>(aValue->pNavMesh);
+            *(unsigned short*)(ptr + 8) = (unsigned short)(unsigned int)aValue->usVertex;
         }
     }
     return result;

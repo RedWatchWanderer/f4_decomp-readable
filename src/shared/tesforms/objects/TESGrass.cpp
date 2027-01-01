@@ -8,6 +8,8 @@
 #include "Setting.h"
 #include "fields/TESGrass.h"
 #include "enums/TESGrass_GRASS_WATER_STATE.h"
+#include "layout/TESGrass.h"
+#include "layout/TESGrass_GRASS_DATA.h"
 
 // @f4 0x14031a7b0  shared/tesforms/objects/TESGrass.cpp:37
 namespace ns_TESGrass_ctor {
@@ -848,8 +850,8 @@ unsigned char TESGrass_GetDensity(void* self, void* a2)
 
 // @f4 0x14031aff0  shared/tesforms/objects/TESGrass.h:123
 // src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt9C(const uint16_t* fields) {
-    return fields[78];
+uint16_t ReadWordAt9C(const layout::TESGrass* fields) {
+    return fields->Data.sDistanceFromWaterLevel;
 }
 
 // @f4 0x14031b000  shared/tesforms/objects/TESGrass.h:167
@@ -1107,9 +1109,9 @@ float TESGrass_GetWavePeriod(const TESGrass* self) { return self->Data_fWavePeri
 }   // namespace ns_TESGrass_GetWavePeriod
 
 // @f4 0x14031b120  shared/tesforms/objects/TESGrass.h:127
-void TESGrass_SetDistanceFromWaterLevel(void* self, uint16_t value)
+void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t value)
 {
-    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x9c) = value;
+    self->Data.sDistanceFromWaterLevel = value;
 }
 
 // @f4 0x14031b130  shared/tesforms/objects/TESGrass.h:168

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <float.h>
+#include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c25d40  gamebryo/corelibs/nianimation/NiVisController.cpp:70
 extern "C" {
@@ -431,6 +432,8 @@ void CreateNS_NiVisController_Create(void)
 
 // @f4 0x141c26090
 namespace ns_NiBoolInterpController_dtor {
+struct NiBoolInterpController { char pad00[0x48]; layout::NiPointer_NiInterpolator m_spInterpolator; };   // the members used here
+
 struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -440,9 +443,9 @@ struct NiRefObject
 
 void NiTimeController_dtor(void* apThis);
 
-void NiBoolInterpController_dtor(char* apThis)
+void NiBoolInterpController_dtor(NiBoolInterpController* apThis)
 {
-	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x48);
+	NiRefObject* pObject = reinterpret_cast<NiRefObject*>(apThis->m_spInterpolator.m_pObject);
 	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiTimeController_dtor(apThis);
@@ -451,6 +454,8 @@ void NiBoolInterpController_dtor(char* apThis)
 
 // @f4 0x141c260c0
 namespace ns_NiVisController_dtor {
+struct NiVisController { char pad00[0x48]; layout::NiPointer_NiInterpolator m_spInterpolator; };   // the members used here
+
 struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -460,9 +465,9 @@ struct NiRefObject
 
 void NiTimeController_dtor(void* apThis);
 
-void NiVisController_dtor(char* apThis)
+void NiVisController_dtor(NiVisController* apThis)
 {
-	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x48);
+	NiRefObject* pObject = reinterpret_cast<NiRefObject*>(apThis->m_spInterpolator.m_pObject);
 	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiTimeController_dtor(apThis);

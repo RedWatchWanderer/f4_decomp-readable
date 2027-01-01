@@ -25,13 +25,17 @@
 
 // @f4 0x14055ef40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPartData_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, Entry* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPartData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSBodyPartData_lambda_3917b636_operator_call(lambda_3917b636* key, RHandleType* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -846,13 +850,16 @@ void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, ui
 
 // @f4 0x14055fa30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPartData_lambda_be26e286_operator_call {
+class Entry_BSAnimationDBData;
+struct RHandleType { Entry_BSAnimationDBData* pEntry; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPartData_lambda_be26e286_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSBodyPartData_lambda_be26e286_operator_call(uint32_t* key, RHandleType* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

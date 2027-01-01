@@ -84,6 +84,11 @@
 #include "shared/CombatPathingGoalPolicyWithdraw.h"
 #include "enums/BSCRC32.h"
 #include "types/CombatPath.h"
+#include "types/CombatBlackboardFlag.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatNavmeshSearch.h"
 
 // @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -760,20 +765,22 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector(
 
 // @f4 0x14086f110  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter {
+struct CombatBehaviorTreeNodeObject1_CombatBehaviorIdle { char pad00[0x28]; float Data1; };   // the members used here
+
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
-uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(uint64_t self, uint64_t apThread)
+uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle* self, layout::CombatBehaviorThread* apThread)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0xc);
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(apThread, (value1 + 8));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apThread + 0xc);
-    *reinterpret_cast<uint32_t*>(apThread + 0xc) = (value1 + 8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apThread);
+    const uint32_t value1 = apThread->Stack.uiSize;
+    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
+    const uint32_t value3 = apThread->Stack.uiSize;
+    apThread->Stack.uiSize = (value1 + 8);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
         return callResult1;
     }
-    const float value6 = *reinterpret_cast<const float*>(self + 0x28);
+    const float value6 = self->Data1;
     const uint64_t callResult2 = CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
     return callResult2;
 }
@@ -781,21 +788,28 @@ uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(uint64_t s
 
 // @f4 0x14086f160  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
-uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t, uint64_t, uint32_t);
-
-uint64_t CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(uint64_t self, uint64_t apThread)
+struct CombatBehaviorTreeNodeObject2_CombatBehaviorSetBlackboardFlag   // the members used here
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0xc);
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(apThread, (value1 + 4));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apThread + 0xc);
-    *reinterpret_cast<uint32_t*>(apThread + 0xc) = (value1 + 4);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apThread);
+    char pad00[0x28];
+    CombatBlackboardFlag* Data1;   // 0x28
+    bool Data2;   // 0x30
+};
+
+uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t, CombatBlackboardFlag*, uint32_t);
+
+uint64_t CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatBehaviorTreeNodeObject2_CombatBehaviorSetBlackboardFlag* self, layout::CombatBehaviorThread* apThread)
+{
+    const uint32_t value1 = apThread->Stack.uiSize;
+    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 4));
+    const uint32_t value3 = apThread->Stack.uiSize;
+    apThread->Stack.uiSize = (value1 + 4);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
         return callResult1;
     }
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(self + 0x30);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint8_t value6 = self->Data2;
+    CombatBlackboardFlag* value7 = self->Data1;
     const uint64_t callResult2 = CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
     return callResult2;
 }
@@ -1984,13 +1998,13 @@ public:
     virtual void slot00();
     virtual void slot01();
     virtual void slot02();
-    virtual void ShrinkChildCount(void* node);
+    virtual void ShrinkChildCount(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::ShrinkChildCount(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::ShrinkChildCount(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -8;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -8;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_RandomChanceChildSelector
 
@@ -2315,9 +2329,9 @@ void CombatBehaviorTreeNodeObjectBase::Exit(CombatBehaviorThread* apThread)
 // Virtual slot 3 of the combat idle behavior node
 // (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorIdle, from the game's own type information).
 // Lowers the 32-bit state word at offset 0xC of the node's state by 8.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Exit(void* a, int* b)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Exit(void* a, layout::CombatBehaviorThread* b)
 {
-    b[3] -= 8;
+    b->Stack.uiSize -= 8;
 }
 
 // @f4 0x1408700d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -4793,9 +4807,9 @@ Item28* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetLast(Item28Arr
 
 // @f4 0x140872920  game/ai/combat/CombatDefs.h:41
 // Returns the bits of *value that are also set in mask.
-unsigned int CombatFlagsT_int_GetMasked(const unsigned int* value, unsigned int aMask)
+unsigned int CombatFlagsT_int_GetMasked(const layout::CombatFlagsT_int* value, unsigned int aMask)
 {
-    return *value & aMask;
+    return value->Flags & aMask;
 }
 
 // @f4 0x140872930  game/ai/ActorState.h:56
@@ -8056,12 +8070,14 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathi
 
 // @f4 0x140876e70  bscore/BSSpinLock.h:156
 namespace ns_BSSpinLock_IsLockedByUs {
+struct BSSpinLock { unsigned int OwningThread; };   // the members used here
+
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: reasoned name. Whether the recorded thread id is the calling thread's.
-bool BSSpinLock_IsLockedByUs(const uint32_t* threadId)
+bool BSSpinLock_IsLockedByUs(const BSSpinLock* threadId)
 {
-    return *threadId == GetCurrentThreadId();
+    return threadId->OwningThread == GetCurrentThreadId();
 }
 }   // namespace ns_BSSpinLock_IsLockedByUs
 
@@ -10635,9 +10651,9 @@ void* CombatPathingGoalPolicy_QBuilder(char** apThis)
 }
 
 // @f4 0x140878fe0  game/ai/combat/CombatPathingPolicy.h:98
-void* CombatPathingSearchPolicy_QBuilder(char** apThis)
+void* CombatPathingSearchPolicy_QBuilder(CombatPathingSearchPolicy* apThis)
 {
-	return *reinterpret_cast<void**>(*apThis + 0x168);
+	return (reinterpret_cast<layout::CombatNavmeshSearch*>(apThis->pSearch))->pBuilder;
 }
 
 // @f4 0x140878ff0  game/ai/combat/CombatPath.h:97

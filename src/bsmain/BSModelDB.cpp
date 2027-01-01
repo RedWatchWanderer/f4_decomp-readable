@@ -23,6 +23,10 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x141c8d6b0  bsmain/BSModelDB.cpp:41
 namespace ns_BSModelDB_NameContext_ctor {
@@ -727,6 +731,8 @@ bool BSModelDB_GetCached(const char* apNameText, BSResource::RHandleType& arResu
 
 // @f4 0x141c8e310  bsmain/BSModelDB.cpp:520
 namespace ns_BSModelDB_AddModel {
+struct Entry { char pad00[0x20]; layout::NiPointer_NiNode Data; };   // the members used here
+
 namespace BSResource {
 struct EntryBase;
 class EntryDBBaseUtil;
@@ -741,11 +747,11 @@ public:
 }
 
 extern int64_t BSTSingletonSDMBase_pinstanceS_BSModelDB;
-uint8_t * BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(uint8_t *, uint8_t *);
+uint8_t * BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(uint8_t *, Entry*);
 
 uint64_t BSResource_ID_ctor_char_BSResourceID(uint8_t *, char *);
 
-uint8_t * BSResource_REntryCache_AcquireFresh_NiNode(uint8_t *, uint8_t *);
+Entry* BSResource_REntryCache_AcquireFresh_NiNode(uint8_t *, uint8_t *);
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v2, int64_t * v3)
 {
@@ -756,12 +762,12 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2, int64_t * v3)
     return count;
 }
 
-void BSModelDB_AddModel(const char* apNameText,uint8_t *arModel, uint8_t *arResult)
+void BSModelDB_AddModel(const char* apNameText,layout::NiPointer_NiNode* arModel, uint8_t *arResult)
 {
     int64_t *v1;
-    int64_t *v2;
-    int64_t *v3;
-    uint8_t *niNode;
+    NiNode* v2;
+    NiNode* v3;
+    Entry* niNode;
     uint8_t NameID[16];
     struct { char f0 [264]; char *f1; } ctx;
 
@@ -770,16 +776,16 @@ void BSModelDB_AddModel(const char* apNameText,uint8_t *arModel, uint8_t *arResu
         BSResource_ID_ctor_char_BSResourceID(NameID,ctx.f1);
         niNode = BSResource_REntryCache_AcquireFresh_NiNode((uint8_t *)(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x180),NameID);
         BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult,niNode);
-        v2 = *(int64_t **)(niNode + 0x20);
-        v3 = *(int64_t **)arModel;
+        v2 = niNode->Data.m_pObject;
+        v3 = arModel->m_pObject;
         if (v2 != v3) {
-            if (v3 != (int64_t *)0x0) {
-                _InterlockedIncrement((long *)&*(int *)(v3 + 1));
+            if (v3 != 0) {
+                _InterlockedIncrement((long *)&v3->m_uiRefCount);
             }
-            *(int64_t **)(niNode + 0x20) = v3;
-            if (v2 != (int64_t *)0x0) {
-                v1 = v2 + 1;
-                decref_21(v1, v2, v3);
+            niNode->Data.m_pObject = v3;
+            if (v2 != 0) {
+                v1 = reinterpret_cast<int64_t*>(v2) + 1;
+                decref_21(v1, reinterpret_cast<int64_t*>(v2), reinterpret_cast<int64_t*>(v3));
             }
         }
         BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase *)(niNode));
@@ -1019,12 +1025,12 @@ PairB220* BSModelDB_lambda_cd7f0ba8_ctor(PairB220* self, void* first, void* seco
 namespace ns_BSModelDB_lambda_cd7f0ba8_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-extern "C" bool BSModelDB_lambda_cd7f0ba8_operator_call(void** self, void** arEntry)
+extern "C" bool BSModelDB_lambda_cd7f0ba8_operator_call(void** self, layout::HandleListHead_HandleList* arEntry)
 {
     void* a = *self;
     void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*arEntry == nullptr) ? nullptr : fn;
+    void* r9 = (arEntry->hHandle.pEntry == nullptr) ? nullptr : fn;
     if (r9 == r8) {
         void** slot = reinterpret_cast<void**>(self[1]);
         *slot = arEntry;
@@ -1135,10 +1141,10 @@ namespace ns_BSModelDB_lambda_632a5948_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSModelDB_lambda_632a5948_operator_call(unsigned int* apValue, void** aHandle)
+bool BSModelDB_lambda_632a5948_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSModelDB_lambda_632a5948_operator_call
@@ -1187,10 +1193,10 @@ bool BSModelDB_lambda_01b159ed_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, void** appObject)
+bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -1224,11 +1230,13 @@ bool BSModelDB_lambda_1b5e23ef_helper_func_cdecl(void* aHandle)
 
 // @f4 0x141c8ef50  bsresource/BSResourceEntryDB.h:1147
 namespace ns_BSModelDB_lambda_cdbd77e4_operator_call {
+struct lambda_cdbd77e4 { char pad00[0x8]; layout::BSResource_RHandleType_Entry_NiNode* h; };   // the members used here
+
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* first, void* second);
 
-uint32_t BSModelDB_lambda_cdbd77e4_operator_call(void* self, void* aKey, void* apEntry)
+uint32_t BSModelDB_lambda_cdbd77e4_operator_call(lambda_cdbd77e4* self, void* aKey, void* apEntry)
 {
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(*(void**)((uint8_t*)self + 8), apEntry);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(self->h, apEntry);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSModelDB_lambda_cdbd77e4_operator_call

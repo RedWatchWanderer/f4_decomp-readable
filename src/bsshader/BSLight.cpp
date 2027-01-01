@@ -25,6 +25,7 @@
 #include "shared/BSShader.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x14285a930  bsshader/BSLight.cpp:93
 namespace ns_BSLight_ctor {
@@ -461,10 +462,10 @@ namespace ns_BSLight_lambda_3aef1a35_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLight_lambda_3aef1a35_operator_call(unsigned int* apValue, void** aHandle)
+bool BSLight_lambda_3aef1a35_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSLight_lambda_3aef1a35_operator_call
@@ -1082,31 +1083,41 @@ void EntryListOwner::NiTPointerListBase_DeleteItem_BSFadeNode(ListEntry* pkItem)
 }   // namespace ns_NiTPointerListBase_DeleteItem_BSFadeNode
 
 // @f4 0x14285f0e0  bsshader/BSLight.h:144
-void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(uint64_t self, uint64_t arIter)
+namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DetachFence {
+struct AntiBloatAllocator { unsigned int m_uiCount; };   // the members used here
+struct NiTListItem { NiTListItem* m_pkNext; NiTListItem* m_pkPrev; };   // the members used here
+struct FadeNodeListT   // the members used here
+{
+    NiTListItem* m_pkHead;   // 0x00
+    NiTListItem* m_pkTail;   // 0x08
+    AntiBloatAllocator m_kAllocator;   // 0x10
+};
+
+void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_t arIter)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 != value61)) {
+    NiTListItem* value61 = self->m_pkHead;
+    if (!(value1 != reinterpret_cast<uint64_t>(value61))) {
         const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1);
         *reinterpret_cast<uint64_t*>(arIter) = value111;
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value171);
-        *reinterpret_cast<uint64_t*>(self) = value201;
+        NiTListItem* value171 = self->m_pkHead;
+        NiTListItem* value201 = value171->m_pkNext;
+        self->m_pkHead = value201;
         if (!(value201 == 0)) {
-            *reinterpret_cast<uint64_t*>(value201 + 0x8) = static_cast<uint64_t>(0);
+            value201->m_pkPrev = nullptr;
         } else {
-            *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+            self->m_pkTail = nullptr;
         }
     } else {
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        if (!(value1 != value491)) {
+        NiTListItem* value491 = self->m_pkTail;
+        if (!(value1 != reinterpret_cast<uint64_t>(value491))) {
             *reinterpret_cast<uint64_t*>(arIter) = static_cast<uint64_t>(0);
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = value601;
+            self->m_pkTail = reinterpret_cast<NiTListItem*>(value601);
             if (!(value601 == 0)) {
                 *reinterpret_cast<uint64_t*>(value601) = static_cast<uint64_t>(0);
             } else {
-                *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+                self->m_pkHead = nullptr;
             }
         } else {
             const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
@@ -1120,8 +1131,9 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(uint64_t self, uint64_t arIt
             }
         }
     }
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) - 1);
+    self->m_kAllocator.m_uiCount = (self->m_kAllocator.m_uiCount - 1);
 }
+}   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DetachFence
 
 // @f4 0x14285f160  gamebryo/corelibs/nimain/nitpointerlistbase.inl:333
 namespace ns_NiTPointerListBase_FindPos {

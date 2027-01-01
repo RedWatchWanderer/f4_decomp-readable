@@ -502,6 +502,9 @@ void* AnimationSpeedInformation_dtor(AnimationSpeedInformation* owner)
 
 // @f4 0x1416ebd40  bsanimation/AnimationSpeedInformation.cpp:343
 namespace ns_AnimationSpeedInformation_GetContourForStateMachine {
+class AnimationSpeedContour;
+struct BSTSmartPointer_AnimationSpeedContour { AnimationSpeedContour* pPtr; };   // the members used here
+
 struct AnimationSpeedInformation
 {
     uint64_t unk00;
@@ -510,25 +513,25 @@ struct AnimationSpeedInformation
     uint64_t SpeedCountours_pTerminator;
     uint64_t unk20;
     void*    SpeedCountours_pTable;
-    bool GetContourForStateMachine(void** key, void** out);
+    bool GetContourForStateMachine(BSFixedString* key, BSTSmartPointer_AnimationSpeedContour* out);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, int zero);
 bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(AnimationSpeedInformation* container, void* unk, uint32_t count, void* key, void* out);
 
-bool AnimationSpeedInformation::GetContourForStateMachine(void** arBehaviorPrependedStateMachineNameC, void** aspSpeedContour)
+bool AnimationSpeedInformation::GetContourForStateMachine(BSFixedString* arBehaviorPrependedStateMachineNameC, BSTSmartPointer_AnimationSpeedContour* aspSpeedContour)
 {
-    void** keyArg = arBehaviorPrependedStateMachineNameC;
-    void* keyValue = *arBehaviorPrependedStateMachineNameC;
+    BSFixedString* keyArg = arBehaviorPrependedStateMachineNameC;
+    void* keyValue = arBehaviorPrependedStateMachineNameC->pData;
     AnimationSpeedInformation* base = (AnimationSpeedInformation*)((uint8_t*)this + 8);
-    void** outArg = aspSpeedContour;
+    BSTSmartPointer_AnimationSpeedContour* outArg = aspSpeedContour;
 
     uint32_t count;
     BSCRC32_GenerateCRC_uint64(&count, keyValue, 0);
 
     if (BSTScatterTableKernel_GetAt_AnimationSpeedInformation(base, (void*)base->unk20, count, keyArg, outArg))
     {
-        if (*outArg != 0)
+        if (outArg->pPtr != 0)
             return true;
     }
 
@@ -1037,16 +1040,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
         if (nd && nd->next) {
             do {
-                if (nd->key == *key) {
+                if (nd->key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = nd;
                     break;
                 }
@@ -1703,6 +1706,9 @@ RecordArray* BSTArray_ctor_AnimationSpeedInformation(RecordArray* self)
 
 // @f4 0x1416ed5f0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
+class AnimationSpeedContour;
+struct BSTSmartPointer_AnimationSpeedContour { AnimationSpeedContour* pPtr; };   // the members used here
+
 extern "C" void BSFixedString_ctor_2(void* self);
 
 struct Cls {
@@ -1715,11 +1721,11 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Cls* self, void* aKey, void** aValue)
+extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Cls* self, void* aKey, BSTSmartPointer_AnimationSpeedContour* aValue)
 {
     BSFixedString_ctor_2(self);
-    self->ref = *aValue;
-    void* p = *aValue;
+    self->ref = aValue->pPtr;
+    void* p = aValue->pPtr;
     if (p != nullptr) {
         _InterlockedIncrement(&static_cast<RefCounted*>(p)->refCount);
     }

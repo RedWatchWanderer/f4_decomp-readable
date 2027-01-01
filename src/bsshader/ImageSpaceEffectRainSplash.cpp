@@ -8,6 +8,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceEffectRainSplash.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x14287c900  bsshader/ImageSpaceEffectRainSplash.cpp:81
 namespace ns_ImageSpaceEffectRainSplash_Setup {
@@ -167,10 +168,10 @@ namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apValue, void** aHandle)
+bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call

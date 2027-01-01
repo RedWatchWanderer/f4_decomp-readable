@@ -36,6 +36,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "types/NiVisibleArray.h"
 #include "types/BSCullingProcess.h"
+#include "layout/BSTScatterTableKernel_NiAVObject_bool.h"
 
 // @f4 0x141ccb850  bsmain/BSCullingProcess.cpp:1119
 namespace ns_CullingJob_QBatchEnabled {
@@ -3434,6 +3435,8 @@ RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42
 
 // @f4 0x141cd0500
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool {
+struct BSTScatterTableEntry_NiAVObject { char pad00[0x10]; BSTScatterTableEntry_NiAVObject* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3448,10 +3451,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(BSTScatterTableEntry_NiAVObject* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5318,8 +5321,8 @@ const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
 
 // @f4 0x141cd26d0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(layout::BSTScatterTableKernel_NiAVObject_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -5331,8 +5334,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
 // @f4 0x141cd26f0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(layout::BSTScatterTableKernel_NiAVObject_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -5345,9 +5348,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 // @f4 0x141cd2710  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(layout::BSTScatterTableKernel_NiAVObject_bool* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool
 
@@ -5859,9 +5862,9 @@ uint8_t BSCuller::QEndGroupingAlphas(uint32_t auiObj)
 // @f4 0x141cd2c10  bsmain/BSCullingProcess.h:129
 namespace ns_BSCuller_QIgnorePrecull {
 // src: reasoned name; reads the object's byte-valued state flag.
-unsigned int GetObjectByteStateFlag(void* object)
+unsigned int GetObjectByteStateFlag(BSCuller* object)
 {
-    return *(static_cast<unsigned char*>(object) + 0x3a6f);
+    return static_cast<unsigned char>(object->bIgnorePrecull);
 }
 }   // namespace ns_BSCuller_QIgnorePrecull
 
@@ -6219,39 +6222,52 @@ void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool
 
 // @f4 0x141cd2ec0  bscore/BSTObjectArena.h:105
-uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, uint64_t);
+namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage {
+struct Page { char pad00[0x3a70]; Page* pNext; };   // the members used here
+struct BSTObjectArena_BSCuller   // the members used here
+{
+    Page* pHead;   // 0x00
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+};
+
+uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, void*);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
-uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(uint64_t self, uint64_t abFreeMemory)
+uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTObjectArena_BSCuller* self, uint64_t abFreeMemory)
 {
     uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x3a70);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    Page* value131 = self->pHead;
+    Page* value161 = value131->pNext;
+    Page* value231 = self->pCurr;
     if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = self;
-        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+        self->ppTail = reinterpret_cast<Page**>(self);
+        self->pCurrAddPos = nullptr;
+        self->pCurrHeadPos = nullptr;
+        self->pCurr = nullptr;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 0x28) = value161;
+        self->pCurrHeadPos = reinterpret_cast<char*>(value161);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
         const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
-        *reinterpret_cast<uint64_t*>(self) = value161;
+        self->pHead = value161;
         result = callResult671;
     } else {
-        const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        *reinterpret_cast<uint64_t*>(value131 + 0x3a70) = value861;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
-        *reinterpret_cast<uint64_t*>(self) = value161;
-        *reinterpret_cast<uint64_t*>(self + 0x18) = value971;
-        result = value971;
+        Page* value861 = self->pAvail;
+        value131->pNext = value861;
+        Page* value971 = self->pHead;
+        self->pHead = value161;
+        self->pAvail = value971;
+        result = reinterpret_cast<uint64_t>(value971);
     }
     return result;
 }
+}   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage
 
 // @f4 0x141cd2f40  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CullingJob {

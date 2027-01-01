@@ -42,6 +42,8 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/CameraCollisionRigImpl_SAMPLE_STATE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/CameraCollisionRig.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140822cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CameraCaster_lambda_3917b636_operator_call {
@@ -91,7 +93,7 @@ int CameraCaster_GetCollisionGroup()
 }
 
 // @f4 0x1408245c0  shared/camera/CameraCaster.cpp:709
-void* CameraCollisionRig_ctor(void** self) { *self = NULL; return self; }
+void* CameraCollisionRig_ctor(CameraCollisionRig* self) { self->pImpl = 0; return self; }
 
 // @f4 0x1408245e0  shared/camera/CameraCaster.cpp:713
 namespace ns_CameraCollisionRig_dtor {
@@ -1965,7 +1967,7 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* selection
 uint32_t* Actor_GetInteractionHandle(TESObjectREFR* reference, uint32_t* handle);
 
 // src: PC_PDB_2019 0x1408266d0
-void GetCameraTargets(ObjectHandle* hrCameraTarget, uint32_t* hrCameraTargetFurniture)
+void GetCameraTargets(ObjectHandle* hrCameraTarget, layout::BSPointerHandle_TESObjectREFR* hrCameraTargetFurniture)
 {
     bool controlled = BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1;
     bool hasKind = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc);
@@ -1997,7 +1999,7 @@ void GetCameraTargets(ObjectHandle* hrCameraTarget, uint32_t* hrCameraTargetFurn
         }
     } else {
         uint32_t handle;
-        *hrCameraTargetFurniture = *Actor_GetInteractionHandle(pPlayer_2, &handle);
+        hrCameraTargetFurniture->iBits = *Actor_GetInteractionHandle(pPlayer_2, &handle);
     }
     spcameraTarget.Release();
 }

@@ -29,16 +29,22 @@
 #include "BSScript_IVirtualMachine.h"
 #include "types/GameScript_Internal_LOSEventData.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call
@@ -1134,15 +1140,17 @@ bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, voi
 
 // @f4 0x1413321b0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:297
 namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call {
+struct lambda_4713f507 { unsigned char* uctype; };   // the members used here
+
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,uint64_t arsError)
+void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(lambda_4713f507* self,uint64_t arsError)
 
 {
   uint8_t sbuffer [1024];
 
-  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*(uint8_t *)*self));
+  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*(uint8_t *)self->uctype));
   BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(sbuffer));
   return;
 }
@@ -1150,12 +1158,14 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,u
 
 // @f4 0x141332210  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:367
 namespace ns_BGSGameScriptLOSEventHandler_lambda_89635543_operator_call {
+struct lambda_89635543 { unsigned __int64* uiobjectID; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BGSGameScriptLOSEventHandler_lambda_89635543_operator_call(void* apArg1, void* arsError)
+void BGSGameScriptLOSEventHandler_lambda_89635543_operator_call(lambda_89635543* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->uiobjectID;
     void* v2 = *(void**)v1;
     char sbuffer[1024];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding LOS event registration", v2);
@@ -1455,6 +1465,8 @@ Result* BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call(Wrapper* obje
 
 // @f4 0x1413329b0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:881
 namespace ns_BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call {
+struct lambda_072ca50f { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -1474,10 +1486,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const lambda_072ca50f* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sLOS Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sLOS Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call
@@ -1582,9 +1594,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* owner, void** handle)
+bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1597,10 +1609,10 @@ namespace ns_BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call
@@ -2824,15 +2836,15 @@ struct LOSDirectEventData {
     BSFixedString value;
 };
 
-LOSDirectEventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(LOSDirectEventData* self, void** apObject, void* aViewer, void* aTarget,
+LOSDirectEventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(LOSDirectEventData* self, layout::BSTSmartPointer_Object* apObject, void* aViewer, void* aTarget,
                          uint32_t aeEventType, const BSFixedString* asViewerNode, const BSFixedString* asTargetNode)
 {
     uint32_t* p = (uint32_t*)self + 2;
     *p = 0;
     self->vtable = &GameScript_Internal_LOSEventData_vftable;
-    self->pObject = *apObject;
-    if (*apObject)
-        BSScript_Object_IncRef(*apObject);
+    self->pObject = apObject->pPtr;
+    if (apObject->pPtr)
+        BSScript_Object_IncRef(apObject->pPtr);
     self->eEventType = aeEventType;
     self->ViewerHandle = aViewer;
     self->vtable = &GameScript_Internal_LOSDirectEventData_vftable;
@@ -3123,6 +3135,8 @@ uint64_t GameScript_Internal_LOSDirectEventData_dtor(uint64_t self)
 
 // @f4 0x141334d50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:62
 namespace ns_GameScript_Internal_LOSEventData_dtor {
+struct LOSEventData { char pad00[0x10]; layout::BSTSmartPointer_Object pObject; };   // the members used here
+
 extern uint8_t GameScript_Internal_LOSEventData_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3131,13 +3145,13 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSScript_Object_dtor(uint64_t);
 extern uint32_t BSScript_Object_DecRef(uint64_t);
 
-void GameScript_Internal_LOSEventData_dtor(uint64_t *self)
+void GameScript_Internal_LOSEventData_dtor(LOSEventData* self)
 {
-  int64_t value1;
+  layout::BSScript_Object* value1;
   int decRef;
 
-  value1 = self[2];
-  *self = reinterpret_cast<uint64_t>(GameScript_Internal_LOSEventData_vftable);
+  value1 = self->pObject.pPtr;
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(GameScript_Internal_LOSEventData_vftable);
   if (value1 != 0) {
     decRef = BSScript_Object_DecRef((uint64_t)(value1));
     if (decRef == 0) {
@@ -3188,14 +3202,14 @@ uint32_t BSScript_Object_DecRef(char*);
 void BSScript_Object_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* self, char* apRhs)
+layout::BSTSmartPointer_Object* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(layout::BSTSmartPointer_Object* self, char* apRhs)
 {
-    char* ptmp = *reinterpret_cast<char**>(self);
+    char* ptmp = reinterpret_cast<char*>(self->pPtr);
     if (apRhs != ptmp) {
         if (apRhs != 0) {
             BSScript_Object_IncRef(apRhs);
         }
-        *reinterpret_cast<char**>(self) = apRhs;
+        self->pPtr = reinterpret_cast<layout::BSScript_Object*>(apRhs);
         if (ptmp != 0) {
             uint32_t result3 = BSScript_Object_DecRef(ptmp);
             if (result3 == 0) {

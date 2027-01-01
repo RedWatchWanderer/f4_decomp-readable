@@ -99,16 +99,19 @@
 #include "enums/Setting_SETTING_TYPE.h"
 #include "enums/UserEvents.h"
 #include "types/hknpCharacterState.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -10844,16 +10847,16 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
 // @f4 0x1404faeb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:7847
 namespace ns_Script_EvaluatePackageFunction {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-uint64_t Actor_EvaluatePackage(uint64_t, uint32_t, uint32_t);
+uint64_t Actor_EvaluatePackage(Actor*, uint32_t, uint32_t);
 
 extern unsigned char Actor_RTTI_Type_Descriptor[];
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 
 uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    const uint64_t pactor = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
+    Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (!(pactor == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pactor + 0x10);
+        const uint32_t value2 = pactor->iFormFlags;
         if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
             if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
                 Actor_EvaluatePackage(pactor, 0, 0);
@@ -10870,16 +10873,16 @@ uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompile
 // @f4 0x1404faf10  shared/tesforms/gameplay/TESScriptFunctions.cpp:7830
 namespace ns_Script_ResetAIFunction {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-uint64_t Actor_EvaluatePackage(uint64_t, uint32_t, uint8_t);
+uint64_t Actor_EvaluatePackage(Actor*, uint32_t, uint8_t);
 
 extern unsigned char Actor_RTTI_Type_Descriptor[];
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 
 uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    const uint64_t pactor = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
+    Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (!(pactor == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pactor + 0x10);
+        const uint32_t value2 = pactor->iFormFlags;
         if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
             if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
                 Actor_EvaluatePackage(pactor, 0, 1);

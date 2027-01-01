@@ -39,6 +39,14 @@
 #include "types/NiUpdateData.h"
 #include "types/NiProperty.h"
 #include "types/NiShadeProperty.h"
+#include "NiBound.h"
+#include "types/BSShaderProperty.h"
+#include "layout/BSGeometry.h"
+#include "layout/NiAVObject.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiPointer_Instance.h"
+#include "layout/NiPointer_NiProperty.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x141bb0890  gamebryo/corelibs/nimain/BSGeometry.cpp:244
 // src: PC_PDB_2019 0x141bb0890 (declaration types; members are read and written at byte offsets)
@@ -94,8 +102,8 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 
 // @f4 0x141bb0980  gamebryo/corelibs/nimain/BSGeometry.cpp:350
 uint64_t NiAVObject_LoadBinary();
-uint64_t NiBound_LoadBinary(uint64_t, uint64_t);
-uint64_t NiStream_ReadLinkID(uint64_t);
+uint64_t NiBound_LoadBinary(uint64_t, NiStream*);
+uint64_t NiStream_ReadLinkID(NiStream*);
 class DispatchInterface141bb0980_56 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -106,16 +114,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSGeometry_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiAVObject_LoadBinary();
     NiBound_LoadBinary(self + 0x120, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0980_56*>(value6)->Invoke(self + 0x150, 8);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult6);
+    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult6);
     return callResult6;
 }
 
@@ -373,7 +381,7 @@ bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& kStream)
 
 // @f4 0x141bb0b20  gamebryo/corelibs/nimain/BSGeometry.cpp:416
 uint64_t NiAVObject_SaveBinary();
-uint64_t NiBound_SaveBinary(uint64_t, uint64_t);
+uint64_t NiBound_SaveBinary(uint64_t, NiStream*);
 class DispatchInterface141bb0b20_31 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -430,19 +438,19 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
-    NiBound_SaveBinary(self + 0x120, kStream);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x140);
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(value4);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x138);
-    reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(value7);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x130);
-    reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(value10);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(self + 0x150, 8);
-    *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult6);
+    NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
+    layout::BSSkin_Instance* value4 = self->spSkinInstance.m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value4));
+    NiProperty* value7 = self->spProperties[1].m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
+    NiProperty* value10 = self->spProperties[0].m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value10));
+    layout::NiBinaryStream* value12 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(reinterpret_cast<uint64_t>(self) + 0x150, 8);
+    value12->m_uiAbsoluteCurrentPos = (value12->m_uiAbsoluteCurrentPos + callResult6);
     return callResult6;
 }
 
@@ -1903,24 +1911,24 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 // name: set/clear bit at +0x30
 
 // src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
-void SetFlagBit64(void* object, uint32_t aiFlag, bool abSetFlag)
+void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
 {
     uint64_t uimask = static_cast<uint64_t>(1) << aiFlag;
     if (abSetFlag) {
-        *(uint64_t*)((char*)object + 0x30) |= uimask;
+        object->ulFlags |= uimask;
     } else {
         *(uint64_t*)((char*)object + 0x30) &= ~uimask;
     }
 }
 
 // @f4 0x141bb1960  gamebryo/corelibs/nimain/NiAVObject.inl:199
-uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
+uint64_t NiAVObject_SetHasPropController(layout::NiAVObject* self, uint64_t abCtrlr)
 {
     if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x400000000000ULL);
+        self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000000ULL);
         return 0x400000000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xffffbfffffffffffULL);
+    self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xffffbfffffffffffULL);
     return 0xffffbfffffffffffULL;
 }
 

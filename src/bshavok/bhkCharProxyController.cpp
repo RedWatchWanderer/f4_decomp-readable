@@ -25,6 +25,10 @@
 #include "shared/CFilter.h"
 #include "types/hknpEventType.h"
 #include "types/hkCommand.h"
+#include "layout/bhkCharProxyControllerCinfo.h"
+#include "layout/hkRefPtr_hkReferencedObject.h"
+#include "layout/hknpBSWorld.h"
+#include "layout/hknpCharacterProxyCinfo.h"
 
 // @f4 0x141dc27e0  bshavok/bhkCharProxyController.cpp:72
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -96,25 +100,25 @@ void bhkCharProxyControllerCinfo_dtor(bhkCharProxyControllerCinfo* apThis)
 
 // @f4 0x141dc2890  bshavok/bhkCharProxyController.cpp:89
 namespace ns_bhkCharProxyControllerCinfo_GetKeepDistanceImpl {
-float bhkCharProxyControllerCinfo_GetKeepDistanceImpl(const void* self)
+float bhkCharProxyControllerCinfo_GetKeepDistanceImpl(const layout::bhkCharProxyControllerCinfo* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x11c);
+    return self->ProxyInfo.m_keepDistance;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_GetKeepDistanceImpl
 
 // @f4 0x141dc28a0  bshavok/bhkCharProxyController.cpp:92
 namespace ns_bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl {
-float bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl(const void* self)
+float bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl(const layout::bhkCharProxyControllerCinfo* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x120);
+    return self->ProxyInfo.m_contactAngleSensitivity;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl
 
 // @f4 0x141dc28b0  bshavok/bhkCharProxyController.cpp:95
 namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl {
-void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, float afAngleSensitivity)
+void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(layout::bhkCharProxyControllerCinfo* self, float afAngleSensitivity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x120) = afAngleSensitivity;
+    self->ProxyInfo.m_contactAngleSensitivity = afAngleSensitivity;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl
 
@@ -3455,6 +3459,8 @@ uint32_t BSTArray_Add_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, con
 
 // @f4 0x141dc7590  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_DeferredHkObjectInteractionsCmd {
+struct BSTArray_DeferredHkObjectInteractionsCmd { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 // src: PC_PDB_2019 0x141dc7590 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -3462,19 +3468,19 @@ extern uint8_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(uint8_t*, uint8_t*);
 
-uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(uint8_t* self, uint8_t* aValue)
+uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(BSTArray_DeferredHkObjectInteractionsCmd* self, uint8_t* aValue)
 {
     uint64_t l18[2];
     uint32_t t0;
     uint32_t iindex;
-    t0 = *(uint32_t*)(self + 0x8);
+    t0 = self->iAllocSize;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = (uint64_t)self;
     *(uint64_t*)(l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     iindex = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
     *(uint64_t*)(l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
     if ((iindex != 0xffffffffu)) {
-        if (((*(uint64_t*)(self) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
-            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(*(uint64_t*)(self) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)), aValue);
+        if (((reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0)) {
+            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)), aValue);
         }
     }
     return iindex;
@@ -3794,7 +3800,7 @@ public:
     void CheckSupport(const hkVector4f& arDirection, hknpCharacterSurfaceInfo& arGround);
 };
 
-extern "C" void* bhkCharacterProxy_GethknpBSWorld(void* self);
+extern "C" layout::hknpBSWorld* bhkCharacterProxy_GethknpBSWorld(void* self);
 extern "C" void hknpBSWorld_markForRead(void* world);
 extern "C" void hknpBSWorld_unmarkForRead(void* world);
 extern "C" void hknpBSWorld_unmarkForWrite(void* world);
@@ -3810,9 +3816,9 @@ void bhkCharacterProxy::CheckSupport(const hkVector4f& arDirection, hknpCharacte
     char* self = (char*)this;
     void* sub = *(void**)(self + 0x10);
     if (sub == nullptr) return;
-    void* owner = bhkCharacterProxy_GethknpBSWorld(self);
+    layout::hknpBSWorld* owner = bhkCharacterProxy_GethknpBSWorld(self);
     void* userData;
-    if (owner != nullptr) userData = *(void**)((char*)owner + 0x6d0);
+    if (owner != nullptr) userData = owner->m_userData;
     else userData = nullptr;
     int state = 0;
     void* world;
@@ -4010,14 +4016,16 @@ hknpBodyId bhkCharacterProxyOwner::GethkBodyId() const
 
 // @f4 0x141dc7b50  bshavok/bhkCharacterProxy.h:248
 namespace ns_bhkCharacterProxy_GethkLinearVelocity {
+struct bhkCharacterProxy { char pad00[0x10]; layout::hkRefPtr_hkReferencedObject spProxyNP; };   // the members used here
+
 extern char g_vectorfConstants_2_m128_f32_0;  // the default value
 
 // Returns the part at +0xA0 of the object's target (+0x10), or the default g_vectorfConstants_2_m128_f32_0 without a target.
-char* bhkCharacterProxy_GethkLinearVelocity(const char* object)
+char* bhkCharacterProxy_GethkLinearVelocity(const bhkCharacterProxy* object)
 {
-    char* pp = *reinterpret_cast<char* const*>(object + 0x10);
+    hkReferencedObject* pp = object->spProxyNP.m_pntr;
     if (pp) {
-        return pp + 0xA0;
+        return reinterpret_cast<char*>(pp) + 0xA0;
     }
     return &g_vectorfConstants_2_m128_f32_0;
 }

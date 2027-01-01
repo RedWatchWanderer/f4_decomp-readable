@@ -1194,6 +1194,9 @@ ResourceKey* Scaleform_GFx_ResourceKey_ctor_2(ResourceKey* apArg1)
 
 // @f4 0x142127130  Scaleform/gfx/GFx_Resource.cpp:77
 namespace ns_Scaleform_GFx_ResourceLib_ctor {
+class ResourceWeakLib;
+struct ResourceLib { char pad00[0x10]; ResourceWeakLib* pWeakLib; };   // the members used here
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x142127130 (declaration types; members are read and written at byte offsets)
@@ -1201,7 +1204,7 @@ namespace ns_Scaleform_GFx_ResourceLib_ctor {
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t Scaleform_GFx_ResourceLib_vftable[];
-uint8_t* Scaleform_GFx_ResourceWeakLib_ctor(uint8_t*, uint8_t*);
+uint8_t* Scaleform_GFx_ResourceWeakLib_ctor(uint8_t*, ResourceLib*);
 
 struct Vol_8_uint32_t
 {
@@ -1221,7 +1224,7 @@ struct Vol_20_uint8_t
     uint8_t volatile f;
 };
 
-uint64_t Scaleform_GFx_ResourceLib_ctor(uint8_t* self, bool debug)
+uint64_t Scaleform_GFx_ResourceLib_ctor(ResourceLib* self, bool debug)
 {
     uint64_t t0;
     uint64_t t1;
@@ -1239,10 +1242,10 @@ uint64_t Scaleform_GFx_ResourceLib_ctor(uint8_t* self, bool debug)
     t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
     if ((r2 != (uint64_t)0)) {
         r4 = Scaleform_GFx_ResourceWeakLib_ctor((uint8_t*)r2, self);
-        *(uint64_t*)(self + 0x10) = (uint64_t)r4;
+        self->pWeakLib = reinterpret_cast<ResourceWeakLib*>(r4);
         return (uint64_t)self;
     } else {
-        *(uint64_t*)(self + 0x10) = (uint64_t)0;
+        self->pWeakLib = 0;
         return (uint64_t)self;
     }
 }
@@ -3555,44 +3558,57 @@ bool Scaleform::GFx::ResourceLib::ResourceSlot::IsResolved() const
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_IsResolved
 
 // @f4 0x142128d60  Scaleform/kernel/sf_array.h:503
+namespace ns_Scaleform_ArrayBase_PushBack_Resource {
+class Resource;
+struct Ptr_Resource { Resource* pObject; };   // the members used here
+struct ArrayData { Ptr_Resource* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct ArrayBase { ArrayData Data; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_Resource(int64_t *self,int64_t *val)
+void Scaleform_ArrayBase_PushBack_Resource(ArrayBase* self,Ptr_Resource* val)
 {
   int *value1;
   int64_t *value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value2 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
+  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
   if (value2 != (int64_t *)0x0) {
-    if (*val != 0) {
-      value1 = (int *)(*val + 8);
+    if (val->pObject != 0) {
+      value1 = (int *)(reinterpret_cast<int64_t>(val->pObject) + 8);
 _InterlockedExchangeAdd((long *)(value1), 1);
     }
-    *value2 = *val;
+    *value2 = reinterpret_cast<int64_t>(val->pObject);
   }
   return;
 }
+}   // namespace ns_Scaleform_ArrayBase_PushBack_Resource
 
 // @f4 0x142128dc0  Scaleform/kernel/sf_array.h:242
+namespace ns_Scaleform_ArrayData_PushBack_Resource {
+class Resource;
+struct Ptr_Resource { Resource* pObject; };   // the members used here
+struct ArrayData { Ptr_Resource* Data; unsigned __int64 Size; };   // the members used here
+
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_Resource(int64_t *self,int64_t *val)
+void Scaleform_ArrayData_PushBack_Resource(ArrayData* self,Ptr_Resource* val)
 {
   int *value1;
   int64_t *value2;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
-  value2 = (int64_t *)(*self + (self[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
+  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
   if (value2 != (int64_t *)0x0) {
-    if (*val != 0) {
-      value1 = (int *)(*val + 8);
+    if (val->pObject != 0) {
+      value1 = (int *)(reinterpret_cast<int64_t>(val->pObject) + 8);
 _InterlockedExchangeAdd((long *)(value1), 1);
     }
-    *value2 = *val;
+    *value2 = reinterpret_cast<int64_t>(val->pObject);
   }
   return;
 }
+}   // namespace ns_Scaleform_ArrayData_PushBack_Resource
 
 // @f4 0x142128e20  Scaleform/gfx/GFx_Resource.cpp:37
 namespace ns_Scaleform_GFx_Resource_Release {

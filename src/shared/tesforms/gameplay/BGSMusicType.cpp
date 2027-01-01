@@ -14,6 +14,7 @@
 #include "shared/TESModel.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "layout/BSIMusicType.h"
 
 // @f4 0x1404bb220  shared/tesforms/gameplay/BGSMusicType.cpp:60
 namespace ns_BGSMusicType_DoUpdate {
@@ -1349,20 +1350,20 @@ unsigned char BSIMusicType::QCycleTracks() const
 
 // @f4 0x1404bc500  bsmusic/BSIMusicType.h:111
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith4(const uint32_t* fields) {
-    return fields[18] == 0x4;
+bool DwordAt48EqualsWith4(const layout::BSIMusicType* fields) {
+    return fields->eTypeStatus == 0x4;
 }
 
 // @f4 0x1404bc510  bsmusic/BSIMusicType.h:110
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith3(const uint32_t* fields) {
-    return fields[18] == 0x3;
+bool DwordAt48EqualsWith3(const layout::BSIMusicType* fields) {
+    return fields->eTypeStatus == 0x3;
 }
 
 // @f4 0x1404bc520  bsmusic/BSIMusicType.h:109
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith2(const uint32_t* fields) {
-    return fields[18] == 0x2;
+bool DwordAt48EqualsWith2(const layout::BSIMusicType* fields) {
+    return fields->eTypeStatus == 0x2;
 }
 
 // @f4 0x1404bc530  bsmusic/BSIMusicType.h:113

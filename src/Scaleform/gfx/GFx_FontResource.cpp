@@ -15,6 +15,12 @@
 #include "shared/RefCounted.h"
 #include "shared/Resource.h"
 #include "enums/Scaleform_GFx_ResourceKey_KeyType.h"
+#include "layout/HashNode_ResourceId_ResourcePtr_ImageResource.h"
+#include "layout/HashsetCachedNodeEntry_HashNode_ResourceId.h"
+#include "layout/Ptr_ShapeDataBase.h"
+#include "layout/Render_Rect_float.h"
+#include "layout/ResourceId.h"
+#include "layout/ResourcePtr_ImageResource.h"
 
 // @f4 0x142303650  Scaleform/kernel/SF_RefCount.h:438
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -3623,97 +3629,105 @@ uint64_t Scaleform_HashNode_ctor_GFx_FontResource(uint64_t self, uint64_t src)
 }
 
 // @f4 0x1423061d0  Scaleform/kernel/sf_hash.h:1148
+namespace ns_Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef {
+struct NodeRef { const layout::ResourceId* pFirst; const layout::ResourcePtr_ImageResource* pSecond; };   // the members used here
+
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
+uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef(layout::HashNode_ResourceId_ResourcePtr_ImageResource* self, NodeRef* src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
-    *reinterpret_cast<uint32_t*>(self) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
+    const layout::ResourceId* value1 = src->pFirst;
+    const uint32_t value2 = value1->Id;
+    self->First.Id = value2;
+    const layout::ResourcePtr_ImageResource* value4 = src->pSecond;
+    const uint32_t value5 = value4->HType;
+    self->Second.HType = value5;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value4) + 0x8);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = value7;
     if (value5 != 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     if (value7 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     Scaleform_GFx_Resource_AddRef(value7, value5, value2);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef
 
 // @f4 0x1423062c0  Scaleform/kernel/sf_hash.h:1234
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
-uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_int64(uint64_t self, uint64_t key, uint64_t next)
+uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_int64(layout::HashsetCachedNodeEntry_HashNode_ResourceId* self, layout::HashNode_ResourceId_ResourcePtr_ImageResource* key, uint64_t next)
 {
-    *reinterpret_cast<uint64_t*>(self) = next;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(key);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(key + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(key + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value6;
+    self->NextInChain = next;
+    const uint32_t value2 = key->First.Id;
+    self->Value.First.Id = value2;
+    const uint32_t value4 = key->Second.HType;
+    self->Value.Second.HType = value4;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(key) + 0x10);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = value6;
     if (value4 != 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     if (value6 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     Scaleform_GFx_Resource_AddRef(value6);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 
 // @f4 0x142306300  Scaleform/kernel/sf_hash.h:1236
+namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef {
+struct NodeRef { const layout::ResourceId* pFirst; const layout::ResourcePtr_ImageResource* pSecond; };   // the members used here
+
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef(uint64_t self, uint64_t keyRef, uint64_t next)
+uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef(layout::HashsetCachedNodeEntry_HashNode_ResourceId* self, NodeRef* keyRef, uint64_t next)
 {
-    *reinterpret_cast<uint64_t*>(self) = next;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(keyRef);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(keyRef + 0x8);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value8;
+    self->NextInChain = next;
+    const layout::ResourceId* value2 = keyRef->pFirst;
+    const uint32_t value3 = value2->Id;
+    self->Value.First.Id = value3;
+    const layout::ResourcePtr_ImageResource* value5 = keyRef->pSecond;
+    const uint32_t value6 = value5->HType;
+    self->Value.Second.HType = value6;
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value5) + 0x8);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = value8;
     if (value6 != 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     if (value8 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     Scaleform_GFx_Resource_AddRef(value8, value6, value3);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef
 
 // @f4 0x142306340  Scaleform/kernel/sf_hash.h:1232
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
-uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageResource(uint64_t self, uint64_t e)
+uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageResource(layout::HashsetCachedNodeEntry_HashNode_ResourceId* self, layout::HashsetCachedNodeEntry_HashNode_ResourceId* e)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(e);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(e + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(e + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(e + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value7;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(e + 0x20);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value9;
+    const uint64_t value1 = e->NextInChain;
+    self->NextInChain = value1;
+    const uint64_t value3 = e->HashValue;
+    self->HashValue = value3;
+    const uint32_t value5 = e->Value.First.Id;
+    self->Value.First.Id = value5;
+    const uint32_t value7 = e->Value.Second.HType;
+    self->Value.Second.HType = value7;
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(e) + 0x20);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = value9;
     if (value7 != 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     if (value9 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
     Scaleform_GFx_Resource_AddRef(value9);
-    return self;
+    return reinterpret_cast<uint64_t>(self);
 }
 
 // @f4 0x142306420  Scaleform/kernel/SF_RefCount.h:402
@@ -6363,14 +6377,14 @@ void* Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayUnsafeLH_POD(T* self
 }   // namespace ns_Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayUnsafeLH_POD
 
 // @f4 0x142308370
-uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(void*);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
+void* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(layout::Ptr_ShapeDataBase* arg1, uint32_t arg2)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    layout::ShapeDataBase* value131 = arg1->pObject;
     if (!(value131 == 0)) {
-        Scaleform_RefCountImpl_Release(value131);
+        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(value131));
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         operator_delete_BGSAIWorldLocation(arg1);
@@ -7623,20 +7637,23 @@ void ScrollView::Scaleform_Render_ShapeDataPacked_ClosePath(ShapePosInfo* pos) {
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_ClosePath
 
 // @f4 0x1423099d0  Scaleform/render/render_shapedatapacked.h:234
+namespace ns_Scaleform_Render_ShapeDataPackedEncoder_ClosePath {
+struct ShapePosInfo { char pad00[0x4]; int StartX; int StartY; int LastX; int LastY; };   // the members used here
+
 void Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD(uint64_t, uint32_t);
 void Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD(uint64_t, uint32_t);
 void Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD(uint64_t, uint32_t, uint32_t);
 
-void Scaleform_Render_ShapeDataPackedEncoder_ClosePath(uint64_t self,int64_t pos)
+void Scaleform_Render_ShapeDataPackedEncoder_ClosePath(uint64_t self,ShapePosInfo* pos)
 
 {
   int value1;
   int value2;
 
-  if ((*(int *)(pos + 0xc) != *(int *)(pos + 4)) ||
-     (*(int *)(pos + 0x10) != *(int *)(pos + 8))) {
-    value2 = *(int *)(pos + 4) - *(int *)(pos + 0xc);
-    value1 = *(int *)(pos + 8) - *(int *)(pos + 0x10);
+  if ((pos->LastX != pos->StartX) ||
+     (pos->LastY != pos->StartY)) {
+    value2 = pos->StartX - pos->LastX;
+    value1 = pos->StartY - pos->LastY;
     if (value1 == 0) {
       Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD((uint64_t)(self),(uint32_t)(value2));
     }
@@ -7646,11 +7663,12 @@ void Scaleform_Render_ShapeDataPackedEncoder_ClosePath(uint64_t self,int64_t pos
     else {
       Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD((uint64_t)(self),(uint32_t)(value2),(uint32_t)(value1));
     }
-    *(int *)(pos + 0xc) = *(int *)(pos + 0xc) + value2;
-    *(int *)(pos + 0x10) = *(int *)(pos + 0x10) + value1;
+    pos->LastX = pos->LastX + value2;
+    pos->LastY = pos->LastY + value1;
   }
   return;
 }
+}   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_ClosePath
 
 // @f4 0x142309aa0  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Construct_ShapeDataBase {
@@ -8515,17 +8533,17 @@ struct Src
     int16_t d;   // 0x12
 };
 struct F4 { float w, x, y, z; };
-float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD(Src* src, float* r)
+layout::Render_Rect_float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD(Src* src, layout::Render_Rect_float* r)
 {
     F4 f;
     f.w = (float)src->a;
     f.x = (float)src->b;
     f.y = (float)src->c;
     f.z = (float)src->d;
-    r[0] = f.w;
-    r[1] = f.x;
-    r[2] = f.y;
-    r[3] = f.z;
+    r->x1 = f.w;
+    r->y1 = f.x;
+    r->x2 = f.y;
+    r->y2 = f.z;
     return r;
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD
@@ -8542,17 +8560,17 @@ struct Src
     int16_t d;   // 0x12
 };
 struct F4 { float w, x, y, z; };
-float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD(Src* src, float* r)
+layout::Render_Rect_float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD(Src* src, layout::Render_Rect_float* r)
 {
     F4 f;
     f.w = (float)src->a;
     f.x = (float)src->b;
     f.y = (float)src->c;
     f.z = (float)src->d;
-    r[0] = f.w;
-    r[1] = f.x;
-    r[2] = f.y;
-    r[3] = f.z;
+    r->x1 = f.w;
+    r->y1 = f.x;
+    r->x2 = f.y;
+    r->y2 = f.z;
     return r;
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD
@@ -10761,9 +10779,9 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_GFxSystemFontResourceKey_GetPtr(const Objec
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_GFxSystemFontResourceKey_GetPtr
 
 // @f4 0x14230be30  Scaleform/kernel/SF_RefCount.h:530
-__int64 Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_GetPtr(const __int64* value)
+layout::ShapeDataBase* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_GetPtr(const layout::Ptr_ShapeDataBase* value)
 {
-    return *value;
+    return value->pObject;
 }
 
 // @f4 0x14230be40  Scaleform/kernel/SF_RefCount.h:530

@@ -7,6 +7,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/hkFixedArray.h"
 #include "havok_base.h"
+#include "layout/hkFreeList_Block.h"
 
 // @f4 0x1419e8d00  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:97
 namespace ns_hkFreeList_ctor {
@@ -571,12 +572,12 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 }
 
 // @f4 0x1419e93c0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:175
-int hkFreeList_calcNumBlocks(uint64_t *blocks)
+int hkFreeList_calcNumBlocks(layout::hkFreeList_Block* blocks)
 {
   int value1;
 
   value1 = 0;
-  for (; blocks != (uint64_t *)0x0; blocks = (uint64_t *)*blocks) {
+  for (; blocks != 0; blocks = blocks->m_next) {
     value1 = value1 + 1;
   }
   return value1;
@@ -811,13 +812,13 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 }   // namespace ns_hkFreeList_calcTotalNumElements
 
 // @f4 0x1419e96d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:486
-int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
+int64_t hkFreeList_calcTotalNumElements(layout::hkFreeList_Block* cur)
 {
   int64_t value1;
 
   value1 = 0;
-  for (; cur != (uint64_t *)0x0; cur = (uint64_t *)*cur) {
-    value1 = value1 + cur[3];
+  for (; cur != 0; cur = cur->m_next) {
+    value1 = value1 + cur->m_numElements;
   }
   return value1;
 }

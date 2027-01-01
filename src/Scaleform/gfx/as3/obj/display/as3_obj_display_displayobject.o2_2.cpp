@@ -18,6 +18,8 @@
 #include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
+#include "layout/AS3_SPtr_DisplayObject.h"
+#include "layout/ASString.h"
 
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -9694,25 +9696,25 @@ struct SimpleButton
     uint64_t pReleaseProxy;
     uint64_t pContextMenu;
     uintptr_t boundObject;
-    void overStateGet(uintptr_t* slot);
+    void overStateGet(layout::AS3_SPtr_DisplayObject* slot);
 };
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted*);
 
-void SimpleButton::overStateGet(uintptr_t* result)
+void SimpleButton::overStateGet(layout::AS3_SPtr_DisplayObject* result)
 {
-    uintptr_t* p = result;
+    layout::AS3_SPtr_DisplayObject* p = result;
     uintptr_t* dest = &boundObject;
-    if (dest == p)
+    if (dest == reinterpret_cast<uintptr_t*>(p))
         return;
 
     RefObject* current = (RefObject*)*dest;
     if (current)
         current->counter = (current->counter + 1) & 0x8fbfffff;
 
-    uintptr_t incoming = *p;
+    layout::fl_display_DisplayObject* incoming = p->pObject;
     if (incoming) {
-        if (incoming & 1) {
-            *p = incoming - 1;
+        if (reinterpret_cast<uintptr_t>(incoming) & 1) {
+            p->pObject = reinterpret_cast<layout::fl_display_DisplayObject*>(reinterpret_cast<uintptr_t>(incoming) - 1);
         } else {
             RefObject* old = (RefObject*)incoming;
             uint32_t count = old->counter;
@@ -9722,7 +9724,7 @@ void SimpleButton::overStateGet(uintptr_t* result)
             }
         }
     }
-    *result = *dest;
+    result->pObject = reinterpret_cast<layout::fl_display_DisplayObject*>(*dest);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_overStateGet_SPtr
 
@@ -11278,16 +11280,16 @@ struct Stage {
     Traits* holder;
     uint8_t unk30[0x30];
     CounterOwner* counterOwner;
-    void removeEventListener(void* data, uint64_t* observed, void* userData, bool flag);
+    void removeEventListener(void* data, layout::ASString* observed, void* userData, bool flag);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(Stage* context, void* data, uint64_t* observed, void* userData, bool flag);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(Stage* context, void* data, layout::ASString* observed, void* userData, bool flag);
 
-void Stage::removeEventListener(void* result, uint64_t* type, void* listener, bool useCapture)
+void Stage::removeEventListener(void* result, layout::ASString* type, void* listener, bool useCapture)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(this, result, type, listener, useCapture);
 
-    if (*type == holder->link->watched->value)
+    if (reinterpret_cast<uint64_t>(type->pNode) == holder->link->watched->value)
         --counterOwner->counter;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_removeEventListener

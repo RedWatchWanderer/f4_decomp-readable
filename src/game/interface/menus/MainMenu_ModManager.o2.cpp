@@ -10,6 +10,8 @@
 #include "enums/BSContainer.h"
 #include "enums/PluginsFile.h"
 #include "shared/BSSystemFile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140b74050  game/interface/menus/MainMenu_ModManager.cpp:3669
 namespace ns_ModManager_FixModDependencies {
@@ -214,6 +216,9 @@ void FixModDependencies()
 
 // @f4 0x140b74250  game/interface/menus/MainMenu_ModManager.cpp:3675
 namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call {
+struct BSTArray_TESFile { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct lambda_62b8d407 { BSTArray_TESFile* modfileA; };   // the members used here
+
 // src: PC_PDB_2019 0x140b74250 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -225,7 +230,7 @@ uint8_t* TESDataHandler_GetListFile(uint8_t*, uint8_t*);
 uint8_t* BSFixedString_QString(uint8_t*);
 void TESFile_SetChecked(uint8_t*, bool);
 
-uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64_t arFilename)
+uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(lambda_62b8d407* self, uint64_t arFilename)
 {
     uint64_t l18[2];
     uint64_t t0;
@@ -233,7 +238,7 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64
     uint8_t* listFile;
     bool checkMastersPresent;
     bool checked;
-    uint64_t t5;
+    BSTArray_TESFile* t5;
     uint32_t t6;
     uint32_t addUninitialized;
     t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -247,14 +252,14 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64
                 TESFile_SetChecked(listFile, false);
             }
         }
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
-        t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x8);
+        t5 = self->modfileA;
+        t6 = t5->iAllocSize;
         *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
+        *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t5);
+        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t5) + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
         if ((addUninitialized != 0xffffffffu)) {
-            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
+            if (((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;
@@ -584,9 +589,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, void** aHandle)
+bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -600,10 +605,10 @@ namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, void** aHandle)
+bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call

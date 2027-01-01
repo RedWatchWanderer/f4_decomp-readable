@@ -19,6 +19,8 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiTimeController.h"
+#include "layout/NiPointer_NiTimeController.h"
+#include "layout/NiTimeController.h"
 
 // @f4 0x141ba6410  gamebryo/corelibs/nimain/NiTimeController.cpp:425
 namespace ns_NiTimeController_CopyMembers {
@@ -274,15 +276,15 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
+uint64_t NiTimeController_LinkObject(layout::NiTimeController* self, uint64_t kStream)
 {
     const uint64_t callResult191 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value241 == callResult191)) {
+    layout::NiTimeController* value241 = reinterpret_cast<layout::NiTimeController*>(self->m_spNext.m_pObject);
+    if (!(reinterpret_cast<uint64_t>(value241) == callResult191)) {
         if (!(callResult191 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x40) = callResult191;
+        self->m_spNext.m_pObject = reinterpret_cast<NiTimeController*>(reinterpret_cast<layout::NiTimeController*>(callResult191));
         if (!(value241 == 0)) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue511 != 0)) {
@@ -292,7 +294,7 @@ uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
         }
     }
     const uint64_t callResult661 = NiStream_GetObjectFromLinkID(kStream);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = callResult661;
+    self->m_pkTarget = reinterpret_cast<NiObjectNET*>(callResult661);
     return callResult661;
 }
 

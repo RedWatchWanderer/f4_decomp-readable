@@ -28,6 +28,9 @@
 #include "types/BSTriShape.h"
 #include "NiTransform.h"
 #include "types/NiTimeController.h"
+#include "types/NiProperty.h"
+#include "types/NiUpdateData.h"
+#include "layout/NiPointer_NiProperty.h"
 
 // @f4 0x141c56ec0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:402
 namespace ns_NiParticleSystem_CreateClone {
@@ -607,27 +610,31 @@ void NiParticleSystem::InitializeNewParticle(uint16_t usNewParticle, NiPoint3* a
 }   // namespace ns_NiParticleSystem_InitializeNewParticle
 
 // @f4 0x141c57c30  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:259
-uint64_t NiParticleSystem_UpdateSystemTransform(uint64_t, uint64_t);
-uint64_t BSGeometry_UpdateDownwardPass(uint64_t, uint64_t, uint32_t);
+namespace ns_NiParticleSystem_UpdateDownwardPass {
+struct NiParticleSystem { char pad00[0x130]; layout::NiPointer_NiProperty spProperties[2]; };   // the members used here
 
-uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t self, uint64_t UpdateData, uint32_t uFlags)
+uint64_t NiParticleSystem_UpdateSystemTransform(NiParticleSystem*, NiUpdateData*);
+uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
+
+uint64_t NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
-    const uint32_t value181 = *reinterpret_cast<const uint32_t*>(UpdateData + 0x10);
+    const uint32_t value181 = UpdateData->Flags;
     if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
-        *reinterpret_cast<uint32_t*>(UpdateData + 0x10) = (value181 | (1u << 16));
+        UpdateData->Flags = (value181 | (1u << 16));
     } else {
         NiParticleSystem_UpdateSystemTransform(self, UpdateData);
-        BSGeometry_UpdateDownwardPass(self, UpdateData, uFlags);
+        BSGeometry_UpdateDownwardPass(reinterpret_cast<uint64_t>(self), UpdateData, uFlags);
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(self + 0x138);
+    NiProperty* value661 = self->spProperties[1].m_pObject;
     if (!(value661 == 0)) {
-        const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value661 + 0x30);
+        const uint64_t value881 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value661) + 0x30);
         if (!((value881 & 0x4000000000000000ULL) <= 0)) {
-            *reinterpret_cast<uint32_t*>(UpdateData + 0x10) = (*reinterpret_cast<const uint32_t*>(UpdateData + 0x10) | 0x200000);
+            UpdateData->Flags = (UpdateData->Flags | 0x200000);
         }
     }
-    return value661;
+    return reinterpret_cast<uint64_t>(value661);
 }
+}   // namespace ns_NiParticleSystem_UpdateDownwardPass
 
 // @f4 0x141c57cb0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:279
 namespace ns_NiParticleSystem_UpdateSelectedDownwardPass {

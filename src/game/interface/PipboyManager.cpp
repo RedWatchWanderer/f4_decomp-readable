@@ -56,16 +56,27 @@
 #include "types/NiNode.h"
 #include "types/PlayerCharacter.h"
 #include "enums/PipboyManager_LOWER_REASON.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/ButtonEvent.h"
+#include "layout/Interface3D_Renderer.h"
+#include "layout/PipboyManager.h"
 
 // @f4 0x140c1ecc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyManager_lambda_3917b636_operator_call
@@ -477,7 +488,7 @@ void BSFixedString_ctor_char(char*, const char*);
 void atexit_atonexit(char*);
 void BSFixedString_operator_assign(char*, char*);
 void PlayerCamera_StartPipboyMode(char*, uint32_t);
-void PipboyManager_StartAnimationGraphListening(char*);
+void PipboyManager_StartAnimationGraphListening(layout::PipboyManager*);
 void TaskQueueInterface_QueueShowPipboy(char*, uint32_t);
 extern char atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened[];
 extern char strpipboyOpened[];
@@ -486,7 +497,7 @@ extern char* TaskQueueInterface_pInstance;
 extern uint32_t S3_PipboyManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
+void PipboyManager_PlayPipboyOpenAnim(layout::PipboyManager* self, char* arMenuToOpen)
 {
     uint32_t value1 = S3_PipboyManager;
     if ((value1 & 1) == 0) {
@@ -495,13 +506,13 @@ void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
         BSFixedString_ctor_char(strpipboyOpened, "pipboyOpened");
         atexit_atonexit(atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened);
     }
-    uint8_t value6 = *((self + 0x1C6));
+    uint8_t value6 = self->bPipboyOpening;
     if (value6 == 0) {
-        *((self + 0x1C6)) = 1;
-        BSFixedString_operator_assign((self + 0x190), arMenuToOpen);
+        self->bPipboyOpening = true;
+        BSFixedString_operator_assign((reinterpret_cast<char*>(&self->strMenuToOpen)), arMenuToOpen);
         char* value8 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         PlayerCamera_StartPipboyMode(value8, 0);
-        BSFixedString_operator_assign((self + 0x198), strpipboyOpened);
+        BSFixedString_operator_assign((reinterpret_cast<char*>(&self->strOpenAnimEvent)), strpipboyOpened);
         PipboyManager_StartAnimationGraphListening(self);
         char* value12 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueShowPipboy(value12, DO_ACTION_PIPBOY);
@@ -1685,7 +1696,7 @@ bool PipboyManager::QPipboyActive() {
 
 // @f4 0x140c20040  game/interface/PipboyManager.cpp:677
 namespace ns_PipboyManager_PlayItemAnimOnClose {
-uint8_t AIProcess_FindSpecialIdletoPlay(char*, char*, uint32_t, char*, uint64_t);
+uint8_t AIProcess_FindSpecialIdletoPlay(char*, char*, uint32_t, TESBoundObject*, uint64_t);
 void BGSObjectInstance_ctor_TESForm(void*, char*, uint32_t);
 void ActorEquipManager_EquipObject(char*, char*, void*, uint32_t, uint32_t, uint64_t, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -1693,23 +1704,23 @@ extern char* StimpakObject_pForm;
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_PlayItemAnimOnClose(char* self)
+void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
 {
     struct Local60 {
         uint64_t f0;
         char* f8;
     };
     Local60 out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x1B0));
+    TESBoundObject* value1 = self->pItemAnimOnClose;
     if (value1 != 0) {
         char* value2 = pPlayer_2;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
         uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, DO_ACTION_ACTIVATE, value1, 0x0);
         if (result4 == 0) {
-            char* value5 = *reinterpret_cast<char**>((self + 0x1B0));
+            TESBoundObject* value5 = self->pItemAnimOnClose;
             char* value6 = StimpakObject_pForm;
-            if (value5 != value6) {
-                BGSObjectInstance_ctor_TESForm(&out1, value5, 0);
+            if (reinterpret_cast<char*>(value5) != value6) {
+                BGSObjectInstance_ctor_TESForm(&out1, reinterpret_cast<char*>(value5), 0);
                 char* value8 = pPlayer_2;
                 char* value9 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                 ActorEquipManager_EquipObject(value9, value8, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
@@ -1722,7 +1733,7 @@ void PipboyManager_PlayItemAnimOnClose(char* self)
                     }
                 }
             }
-            *reinterpret_cast<char**>((self + 0x1B0)) = 0;
+            self->pItemAnimOnClose = nullptr;
         }
     }
 }
@@ -1871,17 +1882,17 @@ namespace ns_PipboyManager_HandleEvent_ButtonEvent {
 typedef uint64_t (*MemberCallback_1d)(uint64_t);
 typedef uint64_t (*MemberCallback_3e)(uint64_t, uint64_t);
 
-uint64_t PipboyManager_HandleEvent(uint64_t self, uint64_t apEvent)
+uint64_t PipboyManager_HandleEvent(uint64_t self, layout::ButtonEvent* apEvent)
 {
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     const uint64_t callResult291 = (*reinterpret_cast<const MemberCallback_1d*>(value151 + 0x8))((self + 0x38));
     if (!(static_cast<uint8_t>(callResult291) == 0)) {
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-        return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(self + 0x38, apEvent);
+        return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(self + 0x38, reinterpret_cast<uint64_t>(apEvent));
     } else {
         const uint8_t value661 = *reinterpret_cast<const uint8_t*>(self + 0x1bc);
         if (!(value661 == 0)) {
-            *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 2;
+            apEvent->eHandled = 2;
         }
         return callResult291;
     }
@@ -1911,17 +1922,17 @@ void PipboyManager_EnableRenderer(void*, bool abEnable)
 // @f4 0x140c20630  game/interface/PipboyManager.cpp:896
 namespace ns_PipboyManager_GetRendererEnabled {
 uint64_t InterfaceStrings_QPipboyMenu();
-uint64_t Interface3D_Renderer_GetByName(uint64_t);
+layout::Interface3D_Renderer* Interface3D_Renderer_GetByName(uint64_t);
 
 uint64_t PipboyManager_GetRendererEnabled()
 {
     const uint64_t callResult1 = InterfaceStrings_QPipboyMenu();
-    const uint64_t prenderer = Interface3D_Renderer_GetByName(callResult1);
+    layout::Interface3D_Renderer* prenderer = Interface3D_Renderer_GetByName(callResult1);
     if (!(prenderer == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(prenderer + 0x4c);
+        const uint8_t value3 = prenderer->bEnabled;
         return static_cast<uint64_t>(static_cast<uint32_t>(value3));
     }
-    return prenderer;
+    return reinterpret_cast<uint64_t>(prenderer);
 }
 }   // namespace ns_PipboyManager_GetRendererEnabled
 
@@ -3167,9 +3178,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PipboyManager_lambda_a789c17c_operator_call(HandleOwner* owner, void** aHandle)
+bool PipboyManager_lambda_a789c17c_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -3183,10 +3194,10 @@ namespace ns_PipboyManager_lambda_6763a719_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyManager_lambda_6763a719_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyManager_lambda_6763a719_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyManager_lambda_6763a719_operator_call
@@ -3196,10 +3207,10 @@ namespace ns_PipboyManager_lambda_b33b5000_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyManager_lambda_b33b5000_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyManager_lambda_b33b5000_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyManager_lambda_b33b5000_operator_call
@@ -3209,10 +3220,10 @@ namespace ns_PipboyManager_lambda_99c9ba37_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyManager_lambda_99c9ba37_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyManager_lambda_99c9ba37_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyManager_lambda_99c9ba37_operator_call
@@ -3222,10 +3233,10 @@ namespace ns_PipboyManager_lambda_13444106_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyManager_lambda_13444106_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyManager_lambda_13444106_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyManager_lambda_13444106_operator_call

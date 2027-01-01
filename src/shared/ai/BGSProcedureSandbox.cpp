@@ -48,6 +48,13 @@
 #include "enums/BSContainer.h"
 #include "enums/BGSSandbox_ACTIVITY.h"
 #include "enums/PROCESS_TYPE.h"
+#include "types/SandBoxTarget.h"
+#include "layout/BSPathingStart.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1406f2fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -74,16 +81,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureSandbox_lambda_3763db3e_operator_call(void **item);
+    bool BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSProcedureSandbox_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -98,13 +105,15 @@ unsigned int* BGSProcedureSandbox_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x1406f3040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureSandbox_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSandbox_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureSandbox_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -373,30 +382,34 @@ void RegisterProcedureSandboxFactory() // src: RTTI
 
 // @f4 0x1406f4490  shared/ai/BGSProcedureSandbox.cpp:3681
 namespace ns_BGSProcedureSandboxExecState_CleanUp {
-uint64_t BGSSceneFillerSingleton_UnRegisterSceneFiller(uint64_t, uint64_t);
+class AIProcess;
+struct Actor { char pad00[0x300]; AIProcess* pCurrentProcess; };   // the members used here
+struct BGSProcedureCleanUpContext { Actor* rActor; };   // the members used here
+
+uint64_t BGSSceneFillerSingleton_UnRegisterSceneFiller(uint64_t, Actor*);
 class IProcedureTreeExecState {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t CleanUp(uint64_t) = 0;
 };
-uint64_t AIProcess_SetSandboxLocation(uint64_t, uint32_t);
+uint64_t AIProcess_SetSandboxLocation(AIProcess*, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
-uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, uint64_t arContext)
+uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, BGSProcedureCleanUpContext* arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
+    Actor* value1 = arContext->rActor;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
     const uint64_t callResult1 = BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
     const uint64_t value4 = reinterpret_cast<uint64_t>(self->pProcedureExecState);
     if (value4 == 0) {
         return callResult1;
     }
-    reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(arContext);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x300);
+    reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(reinterpret_cast<uint64_t>(arContext));
+    Actor* value7 = arContext->rActor;
+    AIProcess* value8 = value7->pCurrentProcess;
     if (value8 == 0) {
-        return value7;
+        return reinterpret_cast<uint64_t>(value7);
     }
     const uint64_t callResult3 = AIProcess_SetSandboxLocation(value8, 0);
     return callResult3;
@@ -1682,14 +1695,16 @@ bool IsTargetRefAllowed(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition
 
 // @f4 0x1406fb070  shared/ai/BGSProcedureSandbox.cpp:1460
 namespace ns_BGSProcedureSandbox_lambda_b3b0934e_operator_call {
-uint64_t IsTargetRefAllowed(uint64_t, uint64_t, uint32_t);
+struct lambda_b3b0934e { bool* bresult; TESObjectREFR* apRef; };   // the members used here
 
-uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(uint64_t self, uint64_t pforEachForm)
+uint64_t IsTargetRefAllowed(TESObjectREFR*, uint64_t, uint32_t);
+
+uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(lambda_b3b0934e* self, uint64_t pforEachForm)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    TESObjectREFR* value1 = self->apRef;
     const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->bresult);
         *reinterpret_cast<uint8_t*>(value3) = 1;
         return BSContainer::Stop;
     }
@@ -1779,12 +1794,12 @@ void DestroyNamedEntry() {
 // @f4 0x1406fb7e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureSandbox_lambda_2a29c028_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSandbox_lambda_2a29c028_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSProcedureSandbox_lambda_2a29c028_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1793,12 +1808,12 @@ bool BGSProcedureSandbox_lambda_2a29c028_operator_call(uint32_t* key, uint64_t* 
 // @f4 0x1406fb860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureSandbox_lambda_3c48fb1f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureSandbox_lambda_3c48fb1f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSProcedureSandbox_lambda_3c48fb1f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2103,6 +2118,8 @@ template unsigned Find<SandBoxTarget, Equal, BSTArrayHeapAllocator, SandBoxTarge
 
 // @f4 0x1406fbdd0  bscore/bstarrayalg.h:220
 namespace ns_Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget {
+struct SandBoxTarget { layout::BSPointerHandle_TESObjectREFR hTarget; int eProcedure; };   // the members used here
+
 struct Entry
 {
     uint32_t first;
@@ -2117,7 +2134,7 @@ struct Object
     uint32_t count;
 };
 
-int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(Object* arArray, const uint32_t* arValue)
+int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(Object* arArray, const SandBoxTarget* arValue)
 {
     int found = -1;
     uint32_t index = 0;
@@ -2129,7 +2146,7 @@ int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(Object* arArray, cons
             if (found != -1)
                 break;
             Entry* entries = arArray->entries;
-            if (entries[index].first == arValue[0] && entries[index].second == arValue[1])
+            if (entries[index].first == arValue->hTarget.iBits && entries[index].second == static_cast<uint32_t>(arValue->eProcedure))
                 found = (int)index;
             ++index;
         } while (index < count);
@@ -3638,9 +3655,9 @@ uint32_t BGSProcedureSandboxExecState::GetSandboxProcedure() const
 // @f4 0x1406fd1e0  shared/ai/BGSProcedureSandbox.h:126
 // Returns the 32-bit value stored at offset 4 of the object.
 // src: reasoned name from the field read
-int SandBoxTarget_GetSandboxProcedure(int* object)
+int SandBoxTarget_GetSandboxProcedure(SandBoxTarget* object)
 {
-    return object[1];
+    return object->eProcedure;
 }
 
 // @f4 0x1406fd1f0  shared/ai/BGSProcedureSandbox.h:125
@@ -4174,9 +4191,9 @@ int BSTBinaryHeap_QSizeImpl(int* object)
 
 // @f4 0x1406fd7b0  bspathfinding/BSPathingStart.h:87
 // Returns the float at offset 0x30 of the object, the twelfth float slot.
-float BSPathingStart_QTangent(float* fields)
+float BSPathingStart_QTangent(layout::BSPathingStart* fields)
 {
-    return fields[12];
+    return fields->Tangent;
 }
 
 // @f4 0x1406fd7c0  bspathfinding/BSPathingStart.h:91
@@ -4258,9 +4275,9 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_QType
 
 // @f4 0x1406fd800  shared/ai/BGSProcedureSandbox.h:298
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0xEA.
-uint8_t BGSProcedureSandboxExecState_QUseOwnedOnly(void* object)
+uint8_t BGSProcedureSandboxExecState_QUseOwnedOnly(BGSProcedureSandboxExecState* object)
 {
-    return *(static_cast<char*>(object) + 0xEA);
+    return object->bUseOwnedOnly;
 }
 
 // @f4 0x1406fd810  bscore/BSTArray.inl:1146

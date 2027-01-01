@@ -55,6 +55,12 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/Attachment_Mod.h"
+#include "layout/BGSMod_ObjectIndexData.h"
+#include "layout/BGSObjectInstanceExtra.h"
+#include "layout/BGSTypedKeywordValueArray.h"
+#include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x14003b520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -493,13 +499,13 @@ void* BGSObjectInstanceExtra_MakeCopy(BSExtraData* arCopy)
 
 // @f4 0x14003ca20  shared/extradata/BGSObjectInstanceExtra.cpp:607
 namespace ns_BGSObjectInstanceExtra_GetModFromID {
-extern "C" void* TESForm_GetFormByNumericID();
+extern "C" TESForm* TESForm_GetFormByNumericID();
 
 void* BGSObjectInstanceExtra_GetModFromID()
 {
     void* pretval = nullptr;
-    void* pform = TESForm_GetFormByNumericID();
-    if (pform && *(uint8_t*)((char*)pform + 0x1a) == 0x90)
+    TESForm* pform = TESForm_GetFormByNumericID();
+    if (pform && pform->cFormType == 0x90)
         pretval = pform;
     return pretval;
 }
@@ -1327,12 +1333,12 @@ saveModCount:
 namespace ns_BGSObjectInstanceExtra_CreateBaseInstanceData {
 extern "C" void TESBoundObject_ApplyMods_BGSObjectInstanceExtra(void* recipient, void* context, const void* self);
 
-void DispatchIfValid(const void* self, void* apObject, void* arpInstanceData) // src: target disassembly
+void DispatchIfValid(const layout::BGSObjectInstanceExtra* self, void* apObject, void* arpInstanceData) // src: target disassembly
 {
     if (apObject != 0) {
-        const uint8_t* fields = static_cast<const uint8_t*>(self);
-        if (*reinterpret_cast<void* const*>(fields + 0x18) != 0 ||
-            *reinterpret_cast<const uint16_t*>(fields + 0x20) != 0xffff) {
+        const layout::BGSObjectInstanceExtra* fields = self;
+        if (fields->pValues != 0 ||
+            fields->usItemIndex != 0xffff) {
             TESBoundObject_ApplyMods_BGSObjectInstanceExtra(apObject, arpInstanceData, self);
         }
     }
@@ -1343,10 +1349,10 @@ void DispatchIfValid(const void* self, void* apObject, void* arpInstanceData) //
 namespace ns_BGSObjectInstanceExtra_CompareForUI {
 extern bool CommonCompare(const void* left, const void* right, uint32_t flags, void* context);
 // src: RTTI for BGSObjectInstanceExtra, reasoned comparison of equal extra-data types.
-bool CompareObjectInstanceExtra(const void* left, const void* apCompare)
+bool CompareObjectInstanceExtra(const layout::BGSObjectInstanceExtra* left, const BSExtraData* apCompare)
 {
-    if (apCompare && *(static_cast<const uint8_t*>(apCompare) + 0x12) ==
-                     *(static_cast<const uint8_t*>(left) + 0x12)) {
+    if (apCompare && apCompare->cEtype ==
+                     left->cEtype) {
         return CommonCompare(left, apCompare, 0, 0);
     }
     return true;
@@ -2154,27 +2160,29 @@ int BGSObjectInstanceExtra_lambda_fec9d5bb_operator_call(CallbackOwner* self, vo
 
 // @f4 0x14003e900  shared/extradata/BGSObjectInstanceExtra.cpp:898
 namespace ns_BGSObjectInstanceExtra_lambda_400aa30d_operator_call {
-uint64_t TESForm_GetFormByNumericID(uint32_t);
+struct lambda_400aa30d { bool* abIgnoreCollections; unsigned int* uiresult; };   // the members used here
 
-uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(uint64_t self, uint64_t arData)
+TESForm* TESForm_GetFormByNumericID(uint32_t);
+
+uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(lambda_400aa30d* self, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arData);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint32_t value1 = arData->uiObjectID;
+    TESForm* callResult1 = TESForm_GetFormByNumericID(value1);
     if (!(callResult1 == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
+        const uint8_t value3 = callResult1->cFormType;
         if (!(value3 != 0x90)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+            const uint64_t value4 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
             if (!(value5 == 0)) {
-                const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
+                const uint32_t value6 = callResult1->iFormFlags;
                 if (!((static_cast<uint8_t>((value6 >> 7)) & 1) != 0)) {
-                    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                    const uint64_t value7 = reinterpret_cast<uint64_t>(self->uiresult);
                     *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
                     return 1;
                 }
                 return 1;
             }
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value6 = reinterpret_cast<uint64_t>(self->uiresult);
             *reinterpret_cast<uint32_t*>(value6) = (*reinterpret_cast<const uint32_t*>(value6) + 1);
             return 1;
         }
@@ -2993,15 +3001,15 @@ int BGSObjectInstanceExtra_lambda_04d658ad_operator_call(W* self)
 
 // @f4 0x14003f450  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSObjectInstanceExtra_lambda_89d22ce3_operator_call {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 extern "C" int BGSMod_Attachment_Mod_Queue_BGSMod_Object(void*, void*, void*, uint32_t);
 struct Ctx { void* f0; void* f8; void* f10; void* f18; };
 struct S { Ctx* ctx; };
 struct Arg { uint32_t id; };
 int BGSObjectInstanceExtra_lambda_89d22ce3_operator_call(S* self, Arg* arData)
 {
-    void* p = TESForm_GetFormByNumericID(arData->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90) {
+    TESForm* p = TESForm_GetFormByNumericID(arData->id);
+    if (p && p->cFormType == 0x90) {
         Ctx* c = self->ctx;
         void* counter = c->f0;
         int r = BGSMod_Attachment_Mod_Queue_BGSMod_Object(p, c->f8, c->f10, *(uint8_t*)c->f18);
@@ -3013,15 +3021,15 @@ int BGSObjectInstanceExtra_lambda_89d22ce3_operator_call(S* self, Arg* arData)
 
 // @f4 0x14003f4b0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSObjectInstanceExtra_lambda_01bd8345_operator_call {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 extern "C" int BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(void*, void*, void*, uint32_t);
 struct Ctx { void* f0; void* f8; void* f10; void* f18; };
 struct S { Ctx* ctx; };
 struct Arg { uint32_t id; };
 int BGSObjectInstanceExtra_lambda_01bd8345_operator_call(S* self, Arg* arData)
 {
-    void* p = TESForm_GetFormByNumericID(arData->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90) {
+    TESForm* p = TESForm_GetFormByNumericID(arData->id);
+    if (p && p->cFormType == 0x90) {
         Ctx* c = self->ctx;
         void* counter = c->f0;
         int r = BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(p, c->f8, c->f10, *(uint8_t*)c->f18);
@@ -3033,14 +3041,14 @@ int BGSObjectInstanceExtra_lambda_01bd8345_operator_call(S* self, Arg* arData)
 
 // @f4 0x14003f510  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSObjectInstanceExtra_lambda_5bf1ea7d_operator_call {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" int BGSObjectInstanceExtra_lambda_d88ac1c4_operator_call(void*, void*, void*);
 struct Arg { uint32_t id; };
 struct S { void* field0; };
 int BGSObjectInstanceExtra_lambda_5bf1ea7d_operator_call(S* self, Arg* arData)
 {
-    void* p = TESForm_GetFormByNumericID(arData->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90)
+    TESForm* p = TESForm_GetFormByNumericID(arData->id);
+    if (p && p->cFormType == 0x90)
         return BGSObjectInstanceExtra_lambda_d88ac1c4_operator_call(self->field0, p, arData);
     return 1;
 }
@@ -3048,14 +3056,14 @@ int BGSObjectInstanceExtra_lambda_5bf1ea7d_operator_call(S* self, Arg* arData)
 
 // @f4 0x14003f570  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSObjectInstanceExtra_lambda_69012f56_operator_call {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" int BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(void*, void*, void*);
 struct Arg { uint32_t id; };
 struct S { void* field0; };
 int BGSObjectInstanceExtra_lambda_69012f56_operator_call(S* self, Arg* arData)
 {
-    void* p = TESForm_GetFormByNumericID(arData->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90)
+    TESForm* p = TESForm_GetFormByNumericID(arData->id);
+    if (p && p->cFormType == 0x90)
         return BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(self->field0, p, arData);
     return 1;
 }
@@ -3075,14 +3083,14 @@ public:
     virtual const char* GetFullName() = 0;
 };
 
-extern "C" unsigned char* TESForm_GetFormByNumericID(uint32_t formId);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
-int FUN_Unknown(uint32_t*** context, const uint32_t* arData)
+int FUN_Unknown(uint32_t*** context, const layout::BGSMod_ObjectIndexData* arData)
 {
-    unsigned char* form = TESForm_GetFormByNumericID(*arData);
-    if (form && form[0x1a] == 0x90) {
+    TESForm* form = TESForm_GetFormByNumericID(arData->uiObjectID);
+    if (form && form->cFormType == 0x90) {
         uint32_t** counter = *context;
-        const char* name = reinterpret_cast<TESModel*>(form + 0x48)->GetFullName();
+        const char* name = reinterpret_cast<TESModel*>(reinterpret_cast<unsigned char*>(form) + 0x48)->GetFullName();
         if (name && *name)
             ++**counter;
     }
@@ -3123,9 +3131,9 @@ struct Self {
     Inner* inner;
 };
 
-int BGSObjectInstanceExtra_lambda_16ba4b32_operator_call(Self* self, uint32_t* arData)
+int BGSObjectInstanceExtra_lambda_16ba4b32_operator_call(Self* self, layout::BGSMod_ObjectIndexData* arData)
 {
-    Obj1* obj = (Obj1*)TESForm_GetFormByNumericID(*arData);
+    Obj1* obj = (Obj1*)TESForm_GetFormByNumericID(arData->uiObjectID);
     if (obj && obj->flag1a == 0x90) {
         Inner* in = self->inner;
         void* p2 = obj->sub.GetModel();
@@ -3139,14 +3147,14 @@ int BGSObjectInstanceExtra_lambda_16ba4b32_operator_call(Self* self, uint32_t* a
 
 // @f4 0x14003f6b0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSObjectInstanceExtra_lambda_cf4c8134_operator_call {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" int BGSObjectInstanceExtra_lambda_66d0205d_operator_call(void*, void*, void*);
 struct Arg { uint32_t id; };
 struct S { void* field0; };
 int BGSObjectInstanceExtra_lambda_cf4c8134_operator_call(S* self, Arg* arData)
 {
-    void* p = TESForm_GetFormByNumericID(arData->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90)
+    TESForm* p = TESForm_GetFormByNumericID(arData->id);
+    if (p && p->cFormType == 0x90)
         return BGSObjectInstanceExtra_lambda_66d0205d_operator_call(self->field0, p, arData);
     return 1;
 }
@@ -4371,6 +4379,16 @@ void BSFadeNode::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection&
 
 // @f4 0x1400404c0  shared/tesforms/character/BGSKeyword.h:474
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596 {
+class BGSAttachParentArray;
+class BSTScrapHashMap_BGSKeyword;
+struct BSScrapArray_BGSKeyword { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct lambda_c646a596   // the members used here
+{
+    BSScrapArray_BGSKeyword* parentA;   // 0x00
+    const BGSAttachParentArray** pcurrarray;   // 0x08
+    BSTScrapHashMap_BGSKeyword* ownermap;   // 0x10
+};
+
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 __int64 BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(__int64, __int64, int, __int64, __int64, __int64);
@@ -4380,19 +4398,19 @@ __int64 BGSKeyword_GetTypedKeywordByIndex(int, int);
 void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 self, __int64 aFunc)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTypedKeywordValueArray* self, lambda_c646a596* aFunc)
 {
     __int64 lframe[2];
     unsigned int i;
     __int64 v1013;
     __int64 v1014;
-    __int64 v1015;
+    layout::BGSTypedKeywordValue* v1015;
     unsigned int v1016;
     unsigned int v1017;
     __int64 typedKeywordByIndex;
     __int64 v1031;
     __int64 v_lh3;
-    __int64 v1032;
+    BSScrapArray_BGSKeyword* v1032;
     __int64 v1033;
     unsigned int v1034;
     unsigned int v1035;
@@ -4405,7 +4423,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 self, __
     __int64 v1054;
     __int64 v1055;
     unsigned int parentGroupNumber;
-    __int64 v1069;
+    BSTScrapHashMap_BGSKeyword* v1069;
     __int64 v1070;
     __int64 v1071;
     unsigned int v1072;
@@ -4431,47 +4449,47 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 self, __
     i = (unsigned int)((unsigned int)0);
     ;
     ;
-    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 8) > (unsigned int)(i)) {
+    if ((unsigned int)self->uiSize > (unsigned int)(i)) {
         v1013 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
         v1014 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
         do {
-            v1015 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(self)))))));
+            v1015 = self->pArray;
             v1016 = (unsigned int)((int)2);
             v1017 = (unsigned int)(*(unsigned short*)((char*)(v1015) + (unsigned __int64)(i)*2));
             typedKeywordByIndex = (__int64)BGSKeyword_GetTypedKeywordByIndex((int)((int)(v1016)), (int)((int)(v1017)));
             v1031 = (__int64)(typedKeywordByIndex);
             v_lh3 = (__int64)(typedKeywordByIndex);
             if (typedKeywordByIndex != (__int64)0) {
-                v1032 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc)))))));
+                v1032 = aFunc->parentA;
                 v1033 = (__int64)((__int64)&lframe);
                 v1034 = (unsigned int)((int)8);
-                v1035 = (unsigned int)(((int*)(v1032))[4]);
-                v1036 = (__int64)(v1032 + (__int64)24);
+                v1035 = (unsigned int)(static_cast<int>(v1032->uiAllocSize));
+                v1036 = (__int64)(reinterpret_cast<__int64>(v1032) + (__int64)24);
                 lframe[0] = (__int64)(v1014);
                 lframe[1] = (__int64)(v1032);
                 addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(v1034)));
                 lframe[0] = (__int64)(v1013);
                 if (addUninitialized != (unsigned int)(-1)) {
                     v1050 = (unsigned int)(addUninitialized);
-                    v1051 = (__int64)(((__int64*)(v1032))[1]);
+                    v1051 = (__int64)(v1032->pBuffer);
                     t10 = (__int64)(v1050 << (int)3);
                     v1052 = (__int64)(v1051 + t10);
                     if (v1052 != (__int64)0) {
                         *(__int64*)((char*)(v1052)) = (__int64)(v1031);
                     }
                 }
-                v1053 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 8));
+                v1053 = (__int64)(aFunc->pcurrarray);
                 v1054 = (__int64)(*(__int64*)((char*)(v1053)));
                 if (v1054 != (__int64)0) {
                     v1055 = (__int64)(v1031);
                     parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber((__int64)(v1054), (__int64)(v1055));
                     if (parentGroupNumber != (unsigned int)0) {
-                        v1069 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 16));
-                        v1070 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 8));
+                        v1069 = aFunc->ownermap;
+                        v1070 = (__int64)(aFunc->pcurrarray);
                         v1071 = (__int64)((__int64)&v_lh2);
                         v1072 = (unsigned int)((unsigned int)0);
                         v1073 = (__int64)(v1031);
-                        v1074 = (__int64)(v1069 + (__int64)8);
+                        v1074 = (__int64)(reinterpret_cast<__int64>(v1069) + (__int64)8);
                         BSCRC32_GenerateCRC_uint64((__int64)(v1071), (__int64)(v1073), (int)((int)(v1072)));
                         v1088 = (unsigned int)(v_lh2);
                         v1089 = (__int64)(((__int64*)(v1074))[4]);
@@ -4496,7 +4514,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 self, __
                 }
             }
             i++;
-        } while ((unsigned int)(i) < (unsigned int)*(int*)((char*)(((__int64)((__int64)((__int64)(self))))) + 8));
+        } while ((unsigned int)(i) < (unsigned int)self->uiSize);
     }
     return;
 }
@@ -7067,10 +7085,10 @@ template class BSTScrapHashMap<BGSKeyword*, const BGSAttachParentArray*>;
 // @f4 0x140042450  gamebryo/corelibs/nimain/nismartpointer.h:36
 namespace ns_NiPointer_NiAVObject_ctor {
 // Clears the pointer the object holds and hands it back.
-void** NiPointer_NiAVObject_ctor(void** self)
+void** NiPointer_NiAVObject_ctor(layout::NiPointer_NiAVObject* self)
 {
-    *self = 0;
-    return self;
+    self->m_pObject = nullptr;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_NiPointer_NiAVObject_ctor
 
@@ -7732,10 +7750,12 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BGSKeyword()
 
 // @f4 0x140042b60  bscore/BSTArray.inl:1595
 namespace ns_BSTArrayConstIterator_BGSMod_Attachment_Mod_operator_ne {
+struct BSTArrayConstIterator_Mod { const layout::Attachment_Mod** pCurrent; };   // the members used here
+
 // True when the two objects hold different pointers.
-bool BSTArrayConstIterator_BGSMod_Attachment_Mod_operator_ne(void** self, void** aCIt)
+bool BSTArrayConstIterator_BGSMod_Attachment_Mod_operator_ne(BSTArrayConstIterator_Mod* self, BSTArrayConstIterator_Mod* aCIt)
 {
-    return *self != *aCIt;
+    return self->pCurrent != aCIt->pCurrent;
 }
 }   // namespace ns_BSTArrayConstIterator_BGSMod_Attachment_Mod_operator_ne
 
@@ -7791,17 +7811,21 @@ uint64_t* Object::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_operator_i
 
 // @f4 0x140042bb0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra {
-void** BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra(void** apThis, unsigned int aiIndex)
+struct BSTArray_Mod { char pad00[0x8]; void* pBuffer; };   // the members used here
+
+void** BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra(BSTArray_Mod* apThis, unsigned int aiIndex)
 {
-	return reinterpret_cast<void**>(apThis[1]) + aiIndex;
+	return reinterpret_cast<void**>(apThis->pBuffer) + aiIndex;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra
 
 // @f4 0x140042bc0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra_2 {
-void** BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra_2(void** apThis, unsigned int aiIndex)
+struct BSTArray_Mod { char pad00[0x8]; void* pBuffer; };   // the members used here
+
+void** BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra_2(BSTArray_Mod* apThis, unsigned int aiIndex)
 {
-	return reinterpret_cast<void**>(apThis[1]) + aiIndex;
+	return reinterpret_cast<void**>(apThis->pBuffer) + aiIndex;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_operator_index_BGSObjectInstanceExtra_2
 
@@ -8371,13 +8395,15 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra(void
 
 // @f4 0x140043240  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSMod_Container_BSScrapArrayAllocator_Clear {
+struct BSTArray_Container { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSScrapArrayAllocator_Deallocate(void* p);
 
-void BSTArray_BGSMod_Container_BSScrapArrayAllocator_Clear(void* self, bool abFreeMemory)
+void BSTArray_BGSMod_Container_BSScrapArrayAllocator_Clear(BSTArray_Container* self, bool abFreeMemory)
 {
-    if (*(void**)((char*)self + 8)) {
+    if (self->pBuffer) {
         if (abFreeMemory) BSScrapArrayAllocator_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x18) = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BGSMod_Container_BSScrapArrayAllocator_Clear
@@ -8411,26 +8437,30 @@ void BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_BGSObjectInstanc
 
 // @f4 0x1400432a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSScrapArrayAllocator_Deallocate(void* p);
 
-void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra(void* self, bool abFreeMemory)
+void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra(BSTArray* self, bool abFreeMemory)
 {
-    if (*(void**)((char*)self + 8)) {
+    if (self->pBuffer) {
         if (abFreeMemory) BSScrapArrayAllocator_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x18) = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra
 
 // @f4 0x1400432d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ModDamageData_BSScrapArrayAllocator_Clear {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern "C" void BSScrapArrayAllocator_Deallocate(void* p);
 
-void BSTArray_ModDamageData_BSScrapArrayAllocator_Clear(void* self, bool abFreeMemory)
+void BSTArray_ModDamageData_BSScrapArrayAllocator_Clear(BSTArray* self, bool abFreeMemory)
 {
-    if (*(void**)((char*)self + 8)) {
+    if (self->pBuffer) {
         if (abFreeMemory) BSScrapArrayAllocator_Deallocate(self);
-        *(uint32_t*)((char*)self + 0x18) = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_ModDamageData_BSScrapArrayAllocator_Clear
@@ -8670,9 +8700,9 @@ bool BGSBodyPart::BGSBodyPart_GetPartType()
 // @f4 0x140043840  bssystem/BSTSmartPointer.h:76
 namespace ns_BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr {
 // Returns the pointer held at the start of the object.
-void* BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr(void** object)
+void* BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr(layout::BSTSmartPointer_TBO_InstanceData* object)
 {
-    return *object;
+    return object->pPtr;
 }
 }   // namespace ns_BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr
 
@@ -9462,10 +9492,12 @@ uint64_t GetSecondaryRuntimeFlag14(const RuntimeFlagOwner* object)
 
 // @f4 0x140043d60  bsmain/bsdatabuffer.h:118
 namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_QTotalSize {
+struct BSTDataBuffer { char pad00[0x8]; unsigned int uiSize; };   // the members used here
+
 // Returns the 32-bit value stored after the first pointer in the object.
-int BSTDataBuffer_1_BSDataBufferHeapAllocator_QTotalSize(int* object)
+int BSTDataBuffer_1_BSDataBufferHeapAllocator_QTotalSize(BSTDataBuffer* object)
 {
-    return object[2];
+    return object->uiSize;
 }
 }   // namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_QTotalSize
 

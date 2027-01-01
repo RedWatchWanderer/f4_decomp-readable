@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
+#include "types/ContainerItemExtra.h"
 
 // @f4 0x14007e920  shared/extradata/ContainerItemExtra.cpp:38
 struct SE920 { uint64_t z0, z8; float f10; };
@@ -114,9 +115,9 @@ void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* apCopy)
 }
 
 // @f4 0x14007eb30  shared/extradata/ContainerItemExtra.cpp:210
-void* ContainerItemExtra_GetOwnerForm(void** slot)
+void* ContainerItemExtra_GetOwnerForm(ContainerItemExtra* slot)
 {
-    return *slot;
+    return slot->pOwnerForm;
 }
 
 // @f4 0x14007eb40  shared/extradata/ContainerItemExtra.cpp:217

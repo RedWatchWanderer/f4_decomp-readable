@@ -24,16 +24,28 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
 #include "enums/INVENTORY_EVENT.h"
+#include "types/EnchantmentItem.h"
+#include "types/EquippedItem.h"
+#include "types/EquippedWeapon.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
+#include "layout/EquippedItem.h"
 
 // @f4 0x140d22510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool EnhanceWeaponEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call
@@ -94,9 +106,9 @@ struct EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct {
     uint8_t* unk10;
 };
 
-extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct* self, void* arEquippedWeapon)
+extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct* self, EquippedWeapon* arEquippedWeapon)
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arEquippedWeapon) + 0x18);
+    uint32_t id = arEquippedWeapon->EquipIndex.uiIndex;
     void* result = Actor_GetCurrentWeaponEnchantment(*reinterpret_cast<void**>(self->unk08), id);
     *self->unk00 = (result != nullptr);
     *self->unk10 = 1;
@@ -325,10 +337,10 @@ namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, void** aHandle)
+bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call
@@ -338,10 +350,10 @@ namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, void** aHandle)
+bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call
@@ -351,10 +363,10 @@ namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, void** aHandle)
+bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call
@@ -557,24 +569,27 @@ bool EnhanceWeaponEffect_lambda_b872efcb_operator_call(ResultState* state, Looku
 
 // @f4 0x140d22d30  game/ai/AIProcess.h:1453
 namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call {
+struct lambda_83504d80 { Actor** ptargetActor; EnchantmentItem** penchantment; };   // the members used here
+struct lambda_b87a6658 { const lambda_83504d80* arFunctor; };   // the members used here
+
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 void Actor_SetCurrentWeaponEnchantment(uint64_t, uint64_t, uint64_t);
 uint64_t Actor_GetMagicCastingSource_BGSEquipIndex(uint64_t, uint64_t);
 void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 
-uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *self,int64_t arEquippedItem)
+uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(lambda_b87a6658* self,EquippedItem* arEquippedItem)
 
 {
-  uint64_t *value1;
+  const lambda_83504d80* value1;
   uint32_t bGSEquipIndex;
   int64_t currentWeaponEnchantment;
 
-  value1 = (uint64_t *)*self;
-  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
-  if (currentWeaponEnchantment == *(int64_t *)value1[1]) {
-    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(0),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
-    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18))));
-    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)*value1),(uint64_t)(bGSEquipIndex),(uint64_t)(0));
+  value1 = self->arFunctor;
+  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+  if (currentWeaponEnchantment == *(int64_t *)value1->penchantment) {
+    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
+    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(bGSEquipIndex),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -584,7 +599,7 @@ uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *self,int64_t
 namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 
-bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,int64_t arEquippedItem)
+bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,EquippedItem* arEquippedItem)
 
 {
 
@@ -592,7 +607,7 @@ bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,int64_t ar
 
   self = (uint64_t *)*self;
 
-  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)self[1]),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
+  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)self[1]),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
 
   *(bool *)*self = currentWeaponEnchantment == 0;
 
@@ -627,19 +642,23 @@ uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form**
 
 // @f4 0x140d22e70  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call {
+struct lambda_af7db0ed { bool* ballEnchanted; Actor** pcasterActor; bool* bfound; };   // the members used here
+struct lambda_b872efcb { const lambda_af7db0ed* arFunctor; };   // the members used here
+struct lambda_56082231 { unsigned char* aeFormType; const lambda_b872efcb* arFunctor; };   // the members used here
+
 extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
-int EnhanceWeaponEffect_lambda_56082231_operator_call(uint64_t *self,int64_t *arEquippedItem)
+int EnhanceWeaponEffect_lambda_56082231_operator_call(lambda_56082231* self,layout::EquippedItem* arEquippedItem)
 {
-  uint64_t *value1;
+  const lambda_af7db0ed* value1;
   int64_t currentWeaponEnchantment;
 
-  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
-    value1 = *(uint64_t **)self[1];
-    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1[1]), (uint32_t)((int)arEquippedItem[3]));
-    *(bool *)*value1 = currentWeaponEnchantment != 0;
-    *(uint8_t *)value1[2] = 1;
-    return *(char *)*value1 != '\0';
+  if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
+    value1 = self->arFunctor->arFunctor;
+    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->pcasterActor), (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
+    *(bool *)value1->ballEnchanted = currentWeaponEnchantment != 0;
+    *(uint8_t *)value1->bfound = 1;
+    return *(char *)value1->ballEnchanted != '\0';
   }
   return true;
 }
@@ -1795,20 +1814,20 @@ void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_va
 
 // @f4 0x140d23c50  game/magic/EnhanceWeaponEffect.cpp:258
 namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment {
-uint64_t ActiveEffect_QEffectSetting(uint64_t);
+layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 
 uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
-    const uint64_t callResult91 = ActiveEffect_QEffectSetting(self);
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(callResult91 + 0x78);
+    layout::EffectSetting* callResult91 = ActiveEffect_QEffectSetting(self);
+    TESForm* value141 = callResult91->data.pAssociatedForm;
     if (!(value141 == 0)) {
-        const uint64_t callResult241 = ActiveEffect_QEffectSetting(self);
-        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x78);
-        const uint8_t value331 = *reinterpret_cast<const uint8_t*>(value291 + 0x1a);
+        layout::EffectSetting* callResult241 = ActiveEffect_QEffectSetting(self);
+        TESForm* value291 = callResult241->data.pAssociatedForm;
+        const uint8_t value331 = value291->cFormType;
         if (!(value331 != 0x18)) {
-            const uint64_t callResult421 = ActiveEffect_QEffectSetting(self);
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x78);
-            return value471;
+            layout::EffectSetting* callResult421 = ActiveEffect_QEffectSetting(self);
+            TESForm* value471 = callResult421->data.pAssociatedForm;
+            return reinterpret_cast<uint64_t>(value471);
         } else {
             return static_cast<uint64_t>(0);
         }

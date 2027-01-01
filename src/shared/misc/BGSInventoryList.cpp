@@ -40,6 +40,14 @@
 #include "types/ScrapHeap.h"
 #include "shared/Form.h"
 #include "enums/BSContainer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/EnchantmentItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_BGSInventoryItem.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1401aafd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -66,16 +74,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryList_lambda_3763db3e_operator_call(void **item);
+    bool BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSInventoryList_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1444,12 +1452,12 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
 // @f4 0x1401adbc0  shared/misc/BGSInventoryList.cpp:122
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);
 
-extern "C" int BGSInventoryList_lambda_ed0f6f7e_operator_call(int** self, uint8_t* obj)
+extern "C" int BGSInventoryList_lambda_ed0f6f7e_operator_call(int** self, layout::BGSInventoryItem_Stack* obj)
 {
-    bool result = ExtraDataList_HasQuestObjectAlias(*reinterpret_cast<void**>(obj + 0x18));
+    bool result = ExtraDataList_HasQuestObjectAlias(obj->spExtra.pPtr);
     if (result) {
         int* target = *self;
-        *target += *reinterpret_cast<int*>(obj + 0x20);
+        *target += obj->uiCount;
     }
     return 1;
 }
@@ -1463,11 +1471,11 @@ struct BGSInventoryList_lambda_c1fb6ff5_operator_call_Struct {
     uint8_t* unk08;
 };
 
-extern "C" int BGSInventoryList_lambda_c1fb6ff5_operator_call(BGSInventoryList_lambda_c1fb6ff5_operator_call_Struct* self, uint64_t* arItem)
+extern "C" int BGSInventoryList_lambda_c1fb6ff5_operator_call(BGSInventoryList_lambda_c1fb6ff5_operator_call_Struct* self, BGSInventoryItem* arItem)
 {
     uint64_t* ptr = self->unk00;
     uint64_t value = *ptr;
-    if (*arItem == value) {
+    if (reinterpret_cast<uint64_t>(arItem->pObject) == value) {
         uint8_t* flag = self->unk08;
         BGSInventoryItem_SetEquipStateLocked(arItem, *flag);
         return BSContainer::Stop;
@@ -1852,9 +1860,9 @@ struct BGSInventoryList_lambda_85cc04d3_operator_call_Struct {
     uint64_t unk10;
 };
 
-extern "C" bool BGSInventoryList_lambda_85cc04d3_operator_call(BGSInventoryList_lambda_85cc04d3_operator_call_Struct* self, uint64_t* arItem)
+extern "C" bool BGSInventoryList_lambda_85cc04d3_operator_call(BGSInventoryList_lambda_85cc04d3_operator_call_Struct* self, BGSInventoryItem* arItem)
 {
-    if (*arItem == self->unk10) {
+    if (reinterpret_cast<uint64_t>(arItem->pObject) == self->unk10) {
         uint64_t result = BGSInventoryItem_GetDisplayFullName_uint(arItem, self->unk08);
         *self->unk00 = result;
     }
@@ -1884,14 +1892,16 @@ uint32_t UpdateMatchingPointer(const ConditionalPointerUpdate *capture,
 
 // @f4 0x1401ae310  shared/misc/BGSInventoryList.cpp:794
 namespace ns_BGSInventoryList_lambda_6314cda7_operator_call {
+struct lambda_6314cda7 { TESBoundObject** apTargetObj; EnchantmentItem** apEnchantment; };   // the members used here
+
 extern "C" void BGSInventoryItem_Enchant(void* self, void* value);
 
-extern "C" int BGSInventoryList_lambda_6314cda7_operator_call(void** self, void** arItem)
+extern "C" int BGSInventoryList_lambda_6314cda7_operator_call(lambda_6314cda7* self, BGSInventoryItem* arItem)
 {
-    void* value = *self;
+    void* value = self->apTargetObj;
     void* expected = *reinterpret_cast<void**>(value);
-    if (*arItem == expected) {
-        void* arg = *reinterpret_cast<void**>(self[1]);
+    if (arItem->pObject == expected) {
+        void* arg = *reinterpret_cast<void**>(self->apEnchantment);
         BGSInventoryItem_Enchant(arItem, arg);
         return BSContainer::Stop;
     }
@@ -1905,7 +1915,7 @@ typedef bool (*ItemFilter)(void* item, void* data);
 void BGSInventoryItem_FindAndWriteStackData(void** item, void* a, void* b, uint32_t flags, uint32_t* id);
 
 struct ItemVisitor {
-    uint32_t BGSInventoryList_lambda_e0581ae2_operator_call(void** item);
+    uint32_t BGSInventoryList_lambda_e0581ae2_operator_call(BGSInventoryItem* item);
 
     ItemFilter* filter;
     void** data;
@@ -1916,11 +1926,11 @@ struct ItemVisitor {
 };
 
 // Applies BGSInventoryItem_FindAndWriteStackData to items passing the filter.
-uint32_t ItemVisitor::BGSInventoryList_lambda_e0581ae2_operator_call(void** arItem) {
+uint32_t ItemVisitor::BGSInventoryList_lambda_e0581ae2_operator_call(BGSInventoryItem* arItem) {
     uint32_t eresult = BSContainer::Continue;
-    if (!*filter || (*filter)(*arItem, *data)) {
+    if (!*filter || (*filter)(arItem->pObject, *data)) {
         uint32_t current = *id;
-        BGSInventoryItem_FindAndWriteStackData(arItem, a, b, 0, &current);
+        BGSInventoryItem_FindAndWriteStackData(reinterpret_cast<void**>(arItem), a, b, 0, &current);
         if (!*keepGoing) {
             eresult = BSContainer::Stop;
         }
@@ -4064,6 +4074,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_BGSInventoryList_InventoryWeight
 
 // @f4 0x1401afb70  bscore/BSTArray.h:688
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor {
+struct SaveGameFunctor { BGSSaveFormBuffer* pSaveGameBuffer; };   // the members used here
+
 struct Elem
 {
     void BGSInventoryItem_SaveGame(void* arg) throw();
@@ -4080,15 +4092,15 @@ struct Holder
     Elem* begin() const { return size == 0 ? 0 : data; }
     Elem* end() const { return size == 0 ? 0 : data + size; }
 
-    int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor(void** arg);
+    int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor(SaveGameFunctor* arg);
 };
 
-int Holder::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor(void** functor)
+int Holder::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor(SaveGameFunctor* functor)
 {
     Elem* it = begin();
     Elem* last = end();
     for (; it != last; ++it)
-        it->BGSInventoryItem_SaveGame(*functor);
+        it->BGSInventoryItem_SaveGame(functor->pSaveGameBuffer);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunctor
@@ -5711,14 +5723,14 @@ extern "C" uint64_t* BSTArray_end_BGSInventoryListEvent(SourceStruct* self, uint
 }
 
 // @f4 0x1401b1270  bscore/BSTArray.inl:308
-uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end(layout::BSTArray_BGSInventoryItem* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = arg1->iSize;
     if (!(value1 != 0)) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) << 4) + value2);
     return arg2;
 }

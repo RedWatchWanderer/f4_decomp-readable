@@ -125,15 +125,15 @@ extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(const BGSTopicSubtypeUnion*
 }   // namespace ns_BGSTopicSubtypeUnion_QTopicSpecific
 
 // @f4 0x1405a0f50  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:56
-uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
+uint32_t BGSTopicSubtypeUnion_SetTopic(BGSTopicSubtypeUnion* self, TESTopic* apTopic)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
+    self->eMode = 0;
     if (apTopic == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x4) = 0;
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x4) = 0;
         return 0;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apTopic + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value2;
+    const uint32_t value2 = apTopic->iFormID;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x4) = value2;
     return value2;
 }
 

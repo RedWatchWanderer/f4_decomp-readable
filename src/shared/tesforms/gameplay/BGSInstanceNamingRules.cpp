@@ -1145,20 +1145,22 @@ extern "C" int32_t BGSInstanceNamingRules_lambda_76c3c6ee_operator_call(Source* 
 
 // @f4 0x1402d36c0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:78
 namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_operator_call {
+struct RuleSet { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,int64_t *arRuleSet)
+uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,RuleSet* arRuleSet)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *arRuleSet;
+  value1 = reinterpret_cast<int64_t>(arRuleSet->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(arRuleSet + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(arRuleSet + 2);
+    if (arRuleSet->iSize != 0) {
+      value2 = (uint64_t)arRuleSet->iSize;
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -1167,7 +1169,7 @@ uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,int6
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(arRuleSet));
-    *(uint32_t *)(arRuleSet + 2) = 0;
+    arRuleSet->iSize = 0;
   }
   return BSContainer::Continue;
 }
@@ -2664,22 +2666,24 @@ void BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_dtor(Arr* self)
 
 // @f4 0x1402d5320  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor {
+struct BSTArray_RuleData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(BSTArray_RuleData* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -2688,9 +2692,9 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }

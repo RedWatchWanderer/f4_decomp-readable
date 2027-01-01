@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "layout/Render_ArrayPaged_VertexType.h"
 
 // @f4 0x1424764d0  Scaleform/render/Render_GlyphFitter.cpp:34
 namespace ns_Scaleform_Render_GlyphFitter_ctor {
@@ -117,9 +118,9 @@ QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* 
 }
 
 // @f4 0x1424765c0  Scaleform/render/render_containers.h:230
-uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint64_t self, uint64_t i)
+uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t i)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->Pages);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((i >> 4) * 8));
     return value2 + (static_cast<uint64_t>((static_cast<uint32_t>(i) & 15)) * 4);
 }
@@ -198,9 +199,9 @@ uint32_t* Scaleform_Render_ArrayPaged_Back_VertexType(SegmentedStack* stack)
 }
 
 // @f4 0x142476680  Scaleform/render/render_containers.h:194
-void Scaleform_Render_ArrayPaged_Clear(void* rcx)
+void Scaleform_Render_ArrayPaged_Clear(layout::Render_ArrayPaged_VertexType* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->Size = 0;
 }
 
 // @f4 0x142476690  Scaleform/render/Render_GlyphFitter.cpp:39
@@ -658,21 +659,21 @@ void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* 
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType
 
 // @f4 0x142476c20  Scaleform/render/render_containers.h:204
-uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(uint64_t, uint64_t);
+uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType*, uint64_t);
 
-uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t self, uint64_t val)
+uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t val)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value151 = self->Size;
+    const uint64_t value291 = self->NumPages;
     if (!((value151 >> 4) < value291)) {
         Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(self, (value151 >> 4));
     }
-    const uint32_t value431 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint32_t value431 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x8);
+    const uint64_t value461 = reinterpret_cast<uint64_t>(self->Pages);
     const uint32_t value501 = *reinterpret_cast<const uint32_t*>(val);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value461 + ((value151 >> 4) * 8));
     *reinterpret_cast<uint32_t*>(value521 + (static_cast<uint64_t>((value431 & 15)) * 4)) = value501;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = (*reinterpret_cast<const uint64_t*>(self + 0x8) + 1);
+    self->Size = (self->Size + 1);
     return value501;
 }
 

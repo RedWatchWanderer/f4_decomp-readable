@@ -31,6 +31,12 @@
 #include "types/BSImagespaceShaderFullScreenColor.h"
 #include "shared/NiTMallocInterface.h"
 #include "enums/BSGraphics.h"
+#include "types/ImageSpaceData.h"
+#include "types/ImageSpaceModData.h"
+#include "layout/BSGraphics_ShaderMacro.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/ImageSpaceManager.h"
+#include "layout/NiPointer_BSTriShape.h"
 
 // @f4 0x1427d9950  bsshader/ImageSpaceManager.cpp:152
 namespace ns_ImageSpaceManager_ctor {
@@ -714,25 +720,25 @@ uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 extern unsigned char ImageSpaceManager_kBaseDataLock[];
 
-uint64_t ImageSpaceManager_ResetToBaseData(uint64_t self)
+uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
-    ImageSpaceData_ClearModData(self + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
+    const ImageSpaceBaseData* value3 = self->pOverRideBaseData;
     if (value3 != 0) {
-        const uint64_t callResult3 = ImageSpaceData_SetBaseData(self + 0x80, value3);
-        const uint64_t callResult4 = ImageSpaceData_ClearModData(self + 0x80);
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x1a8);
-        *reinterpret_cast<uint32_t*>(self + 0x124) = value6;
-        *reinterpret_cast<uint8_t*>(self + 0x1b6) = 0;
+        const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value3));
+        const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
+        const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
+        *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value6;
+        self->UseBokehDepthOfField = false;
         return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t callResult3 = ImageSpaceData_SetBaseData(self + 0x80, value4);
-    const uint64_t callResult4 = ImageSpaceData_ClearModData(self + 0x80);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x1a8);
-    *reinterpret_cast<uint32_t*>(self + 0x124) = value7;
-    *reinterpret_cast<uint8_t*>(self + 0x1b6) = 0;
+    const ImageSpaceBaseData* value4 = self->pBaseData;
+    const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value4));
+    const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
+    const uint32_t value7 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
+    *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value7;
+    self->UseBokehDepthOfField = false;
     return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
 }
 
@@ -2334,9 +2340,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceManager_lambda_f9c7a5c4_operator_call(HandleOwner* owner, void** aHandle)
+bool ImageSpaceManager_lambda_f9c7a5c4_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -18339,7 +18345,7 @@ namespace ns_BSImagespaceShaderCopy_CopyRenderTarget {
 
 extern __declspec(thread) uint8_t BSGraphics_pCurContext[];
 extern uint64_t BSGraphics_pDefaultContext;
-extern uint64_t ImageSpaceManager_pInstance;
+extern layout::ImageSpaceManager* ImageSpaceManager_pInstance;
 extern uint8_t BSGraphics_gRenderTargetManager[];
 extern uint8_t BSGraphics_gRenderer[];
 bool BSBatchRenderer_BeginPass(uint32_t, uint8_t*);
@@ -18359,7 +18365,7 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
     BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(BSGraphics_gRenderTargetManager);
     BSBatchRenderer_BeginPass(0, self);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, aSrc, false);
-    BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(BSGraphics_gRenderer, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)ImageSpaceManager_pInstance + 0x28) + 0x148), 0, *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)ImageSpaceManager_pInstance + 0x28) + 0x160));
+    BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(BSGraphics_gRenderer, (uint8_t*)ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->pRendererData, 0, ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->TriangleCount);
     if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
         v0 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
@@ -18394,6 +18400,9 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
 
 // @f4 0x142801e40  bsgraphics/win32/BSGraphicsRenderer.inl:1694
 namespace ns_BSGraphics_Renderer_FlushConstantGroup {
+struct ID3D11Buffer;
+struct ConstantGroup { ID3D11Buffer* pBuffer; };   // the members used here
+
 uint64_t BSGraphics_CheckCurrentThread();
 class DispatchInterface_66 {
 public:
@@ -18436,20 +18445,20 @@ public:
 
 extern __declspec(thread) uint64_t BSGraphics_pContext;
 
-void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, uint64_t apConstantGroup1, uint64_t apConstantGroup2)
+void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, ConstantGroup* apConstantGroup1, ConstantGroup* apConstantGroup2)
 {
     BSGraphics_CheckCurrentThread();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(apConstantGroup1);
+    ID3D11Buffer* value261 = apConstantGroup1->pBuffer;
     if (!(value261 == 0)) {
         const uint64_t value611 = BSGraphics_pContext;
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(value261, 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(value261), 0);
     }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(apConstantGroup2);
+    ID3D11Buffer* value711 = apConstantGroup2->pBuffer;
     if (!(value711 == 0)) {
         const uint64_t value951 = BSGraphics_pContext;
         const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(value711, 0);
+        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(value711), 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_FlushConstantGroup
@@ -19592,7 +19601,7 @@ namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros {
 struct BSImagespaceShaderDepthOfFieldSplitScreen {
     char m_pad[1];
 };
-void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros
 
 // @f4 0x142802b80  bsshader/shaders/BSImagespaceShaderDepthOfField.h:168
@@ -19649,7 +19658,7 @@ namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros {
 struct BSImagespaceShaderDoubleVision {
     char m_pad[1];
 };
-void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros
 
 // @f4 0x142802c00  bsshader/shaders/BSImagespaceShaderCopy.h:259
@@ -19683,18 +19692,18 @@ namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros {
 struct BSImagespaceShaderFXAA {
     char m_pad[1];
 };
-void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
 // @f4 0x142802c40  bsshader/shaders/BSImagespaceShaderFullScreenColor.h:47
-void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142802c50  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:39
 namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {
 struct BSImagespaceShaderGammaCorrect {
     char m_pad[1];
 };
-void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros
 
 // @f4 0x142802c60  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:144
@@ -20168,7 +20177,7 @@ namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros {
 struct BSImagespaceShaderHUDGlass {
     char m_pad[1];
 };
-void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros
 
 // @f4 0x1428031f0  bsshader/shaders/BSImagespaceShaderHUDGlass.h:118

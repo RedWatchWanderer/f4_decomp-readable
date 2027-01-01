@@ -42,6 +42,11 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/TESObjectCELL.h"
+#include "types/BGSTerrainNode.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BGSBttDB_DBTraits_ArgsType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -1097,12 +1102,12 @@ void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *aType) {
 // @f4 0x1407b14d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDistantTreeBlock_lambda_077a64ac_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSDistantTreeBlock_lambda_077a64ac_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSDistantTreeBlock_lambda_077a64ac_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1111,12 +1116,12 @@ bool BGSDistantTreeBlock_lambda_077a64ac_operator_call(uint32_t* key, uint64_t* 
 // @f4 0x1407b1550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDistantTreeBlock_lambda_6449f72f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSDistantTreeBlock_lambda_6449f72f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSDistantTreeBlock_lambda_6449f72f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2386,30 +2391,39 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 
 // @f4 0x1407b2990  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft {
+struct StreamRequest   // the members used here
+{
+    char pad00[0x10];
+    StreamRequest* pLeft;   // 0x10
+    StreamRequest* pRight;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 ParentAndBlack;   // 0x28
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, uintptr_t* apNode) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(apNode[2]);
-    const uintptr_t oldParentAndColor = apNode[5];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(apNode);
-    apNode[5] = (apNode[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apNode) {
+    StreamRequest* pivot = apNode->pLeft;
+    const uintptr_t oldParentAndColor = apNode->ParentAndBlack;
+    StreamRequest* moved = pivot->pRight;
+    pivot->pRight = apNode;
+    apNode->ParentAndBlack = (apNode->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    apNode[2] = moved;
+    apNode->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(apNode);
+        StreamRequest* child = moved;
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(apNode);
+    StreamRequest* replacement = pivot;
+    StreamRequest* original = apNode;
     if (!parent) {
-        *arpTreeRoot = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[5] = (pivot[5] & 1) | oldParent;
+    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft
 
@@ -3061,43 +3075,49 @@ EntryTable::EntryTable() throw()
 
 // @f4 0x1407b36a0  bsresource/BSResourceEntryDB.h:436
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType {
+struct CArgs { layout::BGSBttDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 uint64_t BSFixedString_ctor_2(uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(CArgs* self, uint64_t aNameText, layout::BGSBttDB_DBTraits_ArgsType* arUserArgs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arUserArgs);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arUserArgs + 0x8);
-    *reinterpret_cast<uint32_t*>((self + 16) - 0x8) = value3;
-    BSFixedString_ctor_2((self + 16));
-    return self;
+    BGSTerrainNode* value1 = arUserArgs->pNode;
+    self->UserArgs.pNode = value1;
+    const uint32_t value3 = arUserArgs->uiLevel;
+    self->UserArgs.uiLevel = value3;
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->NameText)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType
 
 // @f4 0x1407b36d0  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock {
+struct CArgs { layout::BGSBttDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock(uint64_t self, uint64_t arRhs)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock(CArgs* self, CArgs* arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arRhs + 16) - 0x8);
-    *reinterpret_cast<uint32_t*>((self + 16) - 0x8) = value3;
-    BSFixedString_ctor_2((self + 16), (arRhs + 16));
-    return self;
+    BGSTerrainNode* value1 = arRhs->UserArgs.pNode;
+    self->UserArgs.pNode = value1;
+    const uint32_t value3 = arRhs->UserArgs.uiLevel;
+    self->UserArgs.uiLevel = value3;
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->NameText)), (reinterpret_cast<uint64_t>(&arRhs->NameText)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock
 
 // @f4 0x1407b3700  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock_2 {
+struct CArgs { layout::BGSBttDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 void BSFixedString_ctor(void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock_2(void* apArg1)
+void* BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock_2(CArgs* apArg1)
 {
-    *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
-    *(int*)((uint8_t*)apArg1 + 8) = 0;
-    BSFixedString_ctor((uint8_t*)apArg1 + 0x10);
+    apArg1->UserArgs.pNode = nullptr;
+    apArg1->UserArgs.uiLevel = 0;
+    BSFixedString_ctor(&apArg1->NameText);
     return apArg1;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock_2
@@ -4193,7 +4213,7 @@ inline uint32_t AtomicCompareExchange(volatile uint32_t* target, volatile uint32
 
 // Takes a shared (read) hold on a reader-writer lock word: the high bit marks a writer, the low bits count readers.
 // While a writer holds it, yields with Sleep(0) for the first 10000 tries and Sleep(1) after that.
-void BSResource_REntryCache_AcquireReadCtrl_BGSDistantTreeBlock(volatile uint32_t* lockWord, uint32_t* arSleeper)
+void BSResource_REntryCache_AcquireReadCtrl_BGSDistantTreeBlock(volatile uint32_t* lockWord, BSSafeSleep* arSleeper)
 {
     uint32_t oldCount = *lockWord & 0x7fffffff;
     uint32_t previous;
@@ -4201,9 +4221,9 @@ void BSResource_REntryCache_AcquireReadCtrl_BGSDistantTreeBlock(volatile uint32_
     {
         if (previous & 0x80000000)
         {
-            if (*arSleeper < 10000)
+            if (arSleeper->uiCounter < 10000)
             {
-                ++*arSleeper;
+                ++arSleeper->uiCounter;
                 Sleep(0);
             }
             else
@@ -7443,7 +7463,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantTreeBlock(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantTreeBlock(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -7451,8 +7471,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantTreeBlock(LockV
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

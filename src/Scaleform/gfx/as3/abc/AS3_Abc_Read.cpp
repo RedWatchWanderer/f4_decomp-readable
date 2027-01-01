@@ -3,6 +3,9 @@
 #include <new>
 #include <atomic>
 #include <intrin.h>
+#include "layout/ArrayData_StringView.h"
+#include "layout/ArrayLH_StringView.h"
+#include "layout/StringDataPtr.h"
 
 // @f4 0x1421b1130  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_ClassInfo {
@@ -3310,22 +3313,26 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *t, StaticInf
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo
 
 // @f4 0x1421b3970  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:451
+namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo {
+struct ConstPool { char pad00[0x40]; layout::ArrayLH_StringView ConstStr; };   // the members used here
+struct MetadataInfo { layout::StringDataPtr Name; };   // the members used here
+
 extern "C" int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(__int64);
 extern "C" void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(__int64, __int64);
 extern "C" __int64 Scaleform_ArrayBase_PushDefault(__int64);
 extern "C" int Scaleform_ArrayDataBase_Reserve_Item(__int64, __int64, __int64);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __int64 cp, __int64 obj)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, ConstPool* cp, MetadataInfo* obj)
 {
     struct { __int64 q[2]; } lframe;
 
     __int64 v1008;
-    __int64 v1010;
+    ConstPool* v1010;
     __int64 v1011;
     __int64 v1012;
     unsigned int v1017;
     __int64 v1026;
-    __int64 v1027;
+    layout::Abc_StringView* v1027;
 
     __int64 v1029;
     __int64 v1043;
@@ -3350,32 +3357,32 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __in
     __int64 t17;
     __int64 t3;
     v1008 = (__int64)((__int64)(self) + (__int64)8);
-    __int64 v1009;
-    v1009 = (__int64)((__int64)(obj));
-    v1010 = (__int64)((__int64)(cp));
+    MetadataInfo* v1009;
+    v1009 = obj;
+    v1010 = cp;
     v1011 = (__int64)(v1008);
     v1012 = (unsigned int)((unsigned int)0);
     v1017 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1011));
     __int64 v1028;
     if (v1017 == (unsigned int)0) {
-        *(__int64*)((char*)(v1009)) = (__int64)(v1012);
-        *(__int64*)((char*)(v1009) + 8) = (__int64)(v1012);
+        v1009->Name.pStr = reinterpret_cast<const char*>((__int64)(v1012));
+        v1009->Name.Size = (__int64)(v1012);
     } else {
         v1026 = (unsigned int)(v1017);
-        v1027 = (__int64)(*(__int64*)((char*)(v1010) + 64));
+        v1027 = v1010->ConstStr.Data.Data;
         v1028 = (__int64)((__int64)&lframe);
         t3 = (__int64)(v1026 << (int)3);
-        v1029 = (__int64)(v1027 + t3);
+        v1029 = (__int64)(reinterpret_cast<__int64>(v1027) + t3);
         Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((__int64)(v1029), (__int64)(v1028));
         v1043 = lframe.q[0];
         v1044 = lframe.q[1];
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        *(__int64*)((char*)(v1009)) = (__int64)(v1043);
-        *(__int64*)((char*)(v1009) + 8) = (__int64)(v1044);
+        v1009->Name.pStr = reinterpret_cast<const char*>((__int64)(v1043));
+        v1009->Name.Size = (__int64)(v1044);
     }
     v1045 = (__int64)(v1008);
     v1050 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1045));
-    v1059 = (__int64)(v1009 + (__int64)16);
+    v1059 = (__int64)(reinterpret_cast<__int64>(v1009) + (__int64)16);
     v1060 = true;
     v1062 = (unsigned int)(v1050);
     v1061 = (__int64)((int)(v1050));
@@ -3422,6 +3429,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __in
     }
     return v1060;
 }
+}   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo
 
 // @f4 0x1421b3c30  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:130
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Multiname {

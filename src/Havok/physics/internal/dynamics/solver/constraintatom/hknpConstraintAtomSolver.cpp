@@ -16,16 +16,21 @@
 #include "types/hkSecondaryCommandDispatcher.h"
 #include "types/hknpIdxRange.h"
 #include "types/hkpSolverElemTemp.h"
+#include "layout/hkHandle_unsigned_int_hknpConstraintIdDiscriminant.h"
+#include "layout/hkPadSpu_hknpWorld.h"
+#include "layout/hknpConstraintManager.h"
+#include "layout/hknpSimulationThreadContext.h"
+#include "layout/hknpWorld.h"
 
 // @f4 0x1417a0db0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:41
 extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 
-void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
+void hknpConstraintAtomSolver_setupConstraints(uint64_t self,layout::hknpSimulationThreadContext* tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
 {
-  int64_t world;
+  layout::hknpWorld* world;
 
-  world = *tl;
-  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(world), (uint64_t)(world + 0x330), (uint64_t)(*(uint64_t *)(world + 0x128)), (uint32_t)(*(int *)(world + 0x148) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
+  world = reinterpret_cast<layout::hknpWorld*>(tl->m_world.m_storage);
+  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(world), (uint64_t)(&world->m_solverInfo), (uint64_t)(world->m_constraintManager.m_constraintBuffer), (uint32_t)(static_cast<int>(world->m_constraintManager.m_peakConstraintId.m_value) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
   return;
 }
 

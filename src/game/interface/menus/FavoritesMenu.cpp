@@ -53,16 +53,24 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BGSInventoryListEvent.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/PipboyPrimitiveValue_unsigned_int.h"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool FavoritesMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool FavoritesMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_FavoritesMenu_lambda_3917b636_operator_call
@@ -835,7 +843,7 @@ public:
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern unsigned __int64 PipboyInventoryData_HandleIDKeySC;
 struct Owner;
-void* ScatterTableFindValue(Owner*, const unsigned __int64&);
+layout::PipboyPrimitiveValue_unsigned_int* ScatterTableFindValue(Owner*, const unsigned __int64&);
 
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> UIStacks;
 struct SetQuickkeyCapture {
@@ -870,9 +878,9 @@ void FavoritesManager::SetQuickkeyItem(const InventoryInterface::Handle& arHandl
     const PipboyObject* quickkeyEntry = GetQuickkeyInvEntry(aQuickkeyIdx);
     bool cleared = false;
     if (quickkeyEntry) {
-        void* member = ScatterTableFindValue(
+        layout::PipboyPrimitiveValue_unsigned_int* member = ScatterTableFindValue(
             reinterpret_cast<Owner*>(const_cast<PipboyObject*>(quickkeyEntry)), PipboyInventoryData_HandleIDKeySC);
-        unsigned handleID = *reinterpret_cast<unsigned*>(static_cast<char*>(member) + 0x18);
+        unsigned handleID = member->Value;
         const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
         unsigned short stackIndex = 0;
         if (item) {
@@ -2253,9 +2261,9 @@ struct Cls {
     uint8_t* unk18;
 };
 
-extern "C" bool FavoritesMenu_lambda_7ef4ad81_operator_call(Cls* self, void* arStack)
+extern "C" bool FavoritesMenu_lambda_7ef4ad81_operator_call(Cls* self, layout::BGSInventoryItem_Stack* arStack)
 {
-    char result = ExtraDataList_GetQuickkeyIndex(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arStack) + 0x18));
+    char result = ExtraDataList_GetQuickkeyIndex(arStack->spExtra.pPtr);
     int v = static_cast<int>(result);
     if (v == *self->unk00) {
         BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->unk08, *self->unk10, 0xfe);
@@ -2656,9 +2664,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool FavoritesMenu_lambda_f02355a9_operator_call(HandleOwner* owner, void** aHandle)
+bool FavoritesMenu_lambda_f02355a9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2672,10 +2680,10 @@ namespace ns_FavoritesMenu_lambda_d0059939_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool FavoritesMenu_lambda_d0059939_operator_call(unsigned int* apValue, void** aHandle)
+bool FavoritesMenu_lambda_d0059939_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_FavoritesMenu_lambda_d0059939_operator_call
@@ -2685,10 +2693,10 @@ namespace ns_FavoritesMenu_lambda_88ae3bb1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool FavoritesMenu_lambda_88ae3bb1_operator_call(unsigned int* apValue, void** aHandle)
+bool FavoritesMenu_lambda_88ae3bb1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_FavoritesMenu_lambda_88ae3bb1_operator_call

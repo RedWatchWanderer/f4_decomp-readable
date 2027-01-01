@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include "types/NiRTTI.h"
 #include "types/BSPSysSubTexModifier.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiStream.h"
 
 // @f4 0x141cfdb20  bsmain/BSPSysSubTexModifier.cpp:103
 struct CopyableRecord
@@ -104,57 +106,57 @@ typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
 void NiPSysModifier_SaveBinary();
 
-void BSPSysSubTexModifier_SaveBinary(int64_t self,int64_t kStream)
+void BSPSysSubTexModifier_SaveBinary(int64_t self,layout::NiStream* kStream)
 
 {
 
-  int64_t *value1;
+  layout::NiBinaryStream* value1;
 
   int64_t value2;
 
   NiPSysModifier_SaveBinary();
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback6*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
 
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback7*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
 
   return;
 

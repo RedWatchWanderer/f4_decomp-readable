@@ -847,9 +847,9 @@ extern void* IMovementHandlerAgent_StageString;  // the interface id this handle
 
 // src: RTTI (slot 3 of the vtables of MovementHandlerAgentAnimationDriven and other movement handler agents); the
 // function's name is not known. Returns the handler's interface at +0x18 when asked for the id IMovementHandlerAgent_StageString.
-void* MovementHandlerAgent_GetPipelineStageInterface(MovementHandlerAgentAnimationDriven* object, void* const* arStage)
+void* MovementHandlerAgent_GetPipelineStageInterface(MovementHandlerAgentAnimationDriven* object, const BSFixedString* arStage)
 {
-    if (*arStage == IMovementHandlerAgent_StageString && object) {
+    if (arStage->pData == IMovementHandlerAgent_StageString && object) {
         return reinterpret_cast<char*>(object) + 0x18;
     }
     return 0;
@@ -1061,13 +1061,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)

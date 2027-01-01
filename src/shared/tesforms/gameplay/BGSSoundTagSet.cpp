@@ -22,6 +22,7 @@
 #include "MemoryManager.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BGSSoundDescriptorForm.h"
 
 // @f4 0x1402deb70  shared/tesforms/gameplay/BGSSoundTagSet.cpp:26
 namespace ns_BGSSoundTagSet_ctor {
@@ -1021,16 +1022,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_BGSSoundTagSet(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BGSSoundTagSet(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BGSSoundTagSet(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_BGSSoundTagSet(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
@@ -1820,10 +1821,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BGSSoundDescriptorForm(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BGSSoundDescriptorForm(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1832,7 +1833,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BGSSoundDescriptorForm(HashTabl
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -1969,8 +1970,8 @@ Node* BSTScatterTableKernel_GetOccupied_BSFixedString_BGSSoundDescriptorForm(Nod
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e0440  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet(layout::BSTScatterTableKernel_BSFixedString_BGSSoundDescriptorForm* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1982,8 +1983,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet(void* rcx, 
 
 // @f4 0x1402e0460  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2(layout::BSTScatterTableKernel_BSFixedString_BGSSoundDescriptorForm* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1996,9 +1997,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2(void* rcx
 
 // @f4 0x1402e0480  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorForm(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorForm(layout::BSTScatterTableKernel_BSFixedString_BGSSoundDescriptorForm* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1402e0490  bscore/BSTScatterTable.h:701

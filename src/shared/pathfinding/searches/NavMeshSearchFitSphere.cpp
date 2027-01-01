@@ -3159,11 +3159,13 @@ void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned 
 
 // @f4 0x140789120  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap {
+struct BSTArray_BSFastNavmeshTriLocation { void* pBuffer; };   // the members used here
+
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* out, uint32_t size);
 
-extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(void* self, uint32_t aiIndex1, uint32_t aiIndex2)
+extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(BSTArray_BSFastNavmeshTriLocation* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    uint8_t* base = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* base = reinterpret_cast<uint8_t*>(self->pBuffer);
     uint8_t* dest = base + (static_cast<uint64_t>(aiIndex1) << 5);
     uint8_t* src = base + (static_cast<uint64_t>(aiIndex2) << 5);
     uint8_t out[0x20];

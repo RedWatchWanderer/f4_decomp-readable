@@ -28,16 +28,21 @@
 #include "types/BGSNumericIDIndex.h"
 #include "enums/BSContainer.h"
 #include "enums/BSStorageDefs.h"
+#include "types/TESQuest.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1405f8d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestStage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESQuestStage_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -592,7 +597,7 @@ extern uint64_t TESForm_GetFile(uint64_t, uint32_t);
 extern void TESForm_AddCompileIndex(uint64_t, uint64_t);
 extern void TESCondition_InitItem(void);
 
-void TESQuestStageItem_InitItem(int64_t self,int64_t apOwner,uint64_t apItem)
+void TESQuestStageItem_InitItem(TESQuestStageItem* self,int64_t apOwner,uint64_t apItem)
 {
   uint64_t value1;
   int buffer8 [2];
@@ -600,15 +605,15 @@ void TESQuestStageItem_InitItem(int64_t self,int64_t apOwner,uint64_t apItem)
   if (self != 0) {
     TESCondition_InitItem();
   }
-  buffer8[0] = *(int *)(self + 8);
-  *(int64_t *)&((fields::TESQuestStageItem *)self)->m_pOwner = apOwner;
-  *(uint64_t *)&((fields::TESQuestStageItem *)self)->pOwningStage = apItem;
+  buffer8[0] = *(int *)(reinterpret_cast<int64_t>(self) + 8);
+  self->m_pOwner = reinterpret_cast<TESQuest*>(apOwner);
+  self->pOwningStage = reinterpret_cast<TESQuestStage*>(apItem);
   if ((buffer8[0] != 0) && (apOwner != 0)) {
     value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
     TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
     value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), (int)(0));
-    *(uint64_t *)&((fields::TESQuestStageItem *)self)->m_pNextQuest = value1;
+    self->m_pNextQuest = reinterpret_cast<TESQuest*>(value1);
   }
   return;
 }
@@ -901,12 +906,12 @@ extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* a
 // @f4 0x1405f9a30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestStage_lambda_f11da5da_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESQuestStage_lambda_f11da5da_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESQuestStage_lambda_f11da5da_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1438,17 +1443,20 @@ Obj* BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1405fa340  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback {
+class IEventCallbackFactory;
+struct ConcreteEventCallbackFactory { char pad00[0x8]; char pType[80]; IEventCallbackFactory* pNext; };   // the members used here
+
 uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
 
 extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback(uint64_t self, uint64_t apType)
+uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback(ConcreteEventCallbackFactory* self, uint64_t apType)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    self->pNext = nullptr;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback);
-    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((self + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(apType), static_cast<size_t>(0x4f)));
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
-    return self;
+    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(&self->pType), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(apType), static_cast<size_t>(0x4f)));
+    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(reinterpret_cast<uint64_t>(self));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback
 

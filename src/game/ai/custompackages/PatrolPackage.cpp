@@ -28,6 +28,12 @@
 #include "types/BGSKeyword.h"
 #include "enums/PTYPE.h"
 #include "types/PatrolActorPackageData.h"
+#include "types/ActorPackageLoadFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f57380  bsmain/BSModelDB.h:365
 TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -47,16 +53,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PatrolPackage_lambda_3763db3e_operator_call(void **item);
+    bool PatrolPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -72,13 +78,15 @@ Self* PatrolPackage_lambda_3917b636_ctor(Self* self, Self* other) {
 
 // @f4 0x140f573f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PatrolPackage_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PatrolPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PatrolPackage_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PatrolPackage_lambda_3917b636_operator_call
@@ -585,9 +593,9 @@ struct PatrolActorPackageData {
 };
 
 // Loads the fixed fields and the trailing array.  src: reasoned name
-void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCustomLoadGameBuffer)
+void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    void* apLoadGameBuffer = *apCustomLoadGameBuffer;
+    void* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->eState, 4, 4);
     self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : ::PatrolActorPackageData::PATROL_STATE_INIT;
@@ -1133,10 +1141,10 @@ namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PatrolPackage_lambda_f0dfc6ba_operator_call(unsigned int* apValue, void** aHandle)
+bool PatrolPackage_lambda_f0dfc6ba_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call
@@ -1146,10 +1154,10 @@ namespace ns_PatrolPackage_lambda_84e7187a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PatrolPackage_lambda_84e7187a_operator_call(unsigned int* apValue, void** aHandle)
+bool PatrolPackage_lambda_84e7187a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PatrolPackage_lambda_84e7187a_operator_call

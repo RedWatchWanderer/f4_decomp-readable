@@ -6,6 +6,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSGrassShaderProperty.h"
 #include "types/NiStream.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142825580  bsshader/shaders/BSGrassShaderProperty.cpp:166
 struct Object;
@@ -193,10 +194,10 @@ namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSGrassShaderProperty_lambda_62f22f16_operator_call(unsigned int* apValue, void** aHandle)
+bool BSGrassShaderProperty_lambda_62f22f16_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call

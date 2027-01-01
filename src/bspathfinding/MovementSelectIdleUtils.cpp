@@ -485,10 +485,10 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the object's member at +0xD0 (the stream's first virtual function) and its 32-bit value at +0xD8.
-void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& arStream)
+void IdleResultMovementData_Write(IdleResultMovementData* object, BSPathingStreamWrite& arStream)
 {
-    arStream.Write(object + 0xD0);
-    arStream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
+    arStream.Write(reinterpret_cast<char*>(&object->DynamicAnimationFilename));
+    arStream.WriteValue(object->IdleFormID);
 }
 
 // @f4 0x1424f4570  bspathfinding/MovementSelectIdleUtils.cpp:94

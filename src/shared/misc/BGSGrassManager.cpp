@@ -51,6 +51,10 @@
 #include "BSFixedString.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/BSMultiStreamInstanceTriShape.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14018f7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -2567,22 +2571,24 @@ GrassType::~GrassType() {
 
 // @f4 0x140195670  bsresource/BSResourceLooseFiles.h:47
 namespace ns_BSResource_LooseFileLocation_dtor {
+struct LooseFileLocation { char pad00[0x8]; bool bMounted; char pad09[0x7]; BSFixedString Prefix; };   // the members used here
+
 uint64_t BSFixedString_dtor(uint64_t);
 extern uint64_t (*lambda_b53adc36_operator_call_data)(uint64_t);
 
 extern unsigned char BSResource_LooseFileLocation_vftable[];
 extern unsigned char BSResource_Location_vftable[];
 
-uint64_t BSResource_LooseFileLocation_dtor(uint64_t self)
+uint64_t BSResource_LooseFileLocation_dtor(LooseFileLocation* self)
 {
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
-    BSFixedString_dtor((self + 16));
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(&self->Prefix)) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
+    BSFixedString_dtor((reinterpret_cast<uint64_t>(&self->Prefix)));
+    const uint8_t value3 = self->bMounted;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     if (value3 == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
-    return lambda_b53adc36_operator_call_data(self);
+    return lambda_b53adc36_operator_call_data(reinterpret_cast<uint64_t>(self));
 }
 }   // namespace ns_BSResource_LooseFileLocation_dtor
 
@@ -5506,7 +5512,7 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_NiNode();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BSModelDB_char(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
+int BSResource_EntryDBBase_Request_BSModelDB_char(Container* container, void* apNameText, void* arNameID, layout::BSResource_RHandleType_Entry_NiNode* arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
     if (abCreateIfNotExist) {
@@ -5525,9 +5531,9 @@ int BSResource_EntryDBBase_Request_BSModelDB_char(Container* container, void* ap
     }
     if (!item)
         return BSResource::EC_NOT_EXIST;
-    if (*arResult == item)
+    if (arResult->pEntry == item)
         BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, 0);
-    return BSResource_EntryDBBase_RequestEntry_BSModelDB(container, apNameText, item, arResult, aPriority, arUserArgs);
+    return BSResource_EntryDBBase_RequestEntry_BSModelDB(container, apNameText, item, reinterpret_cast<void**>(arResult), aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSModelDB_char
 
@@ -5801,9 +5807,9 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetEmitColor(const NiPoi
 }   // namespace ns_BSLightingShaderProperty_SetEmitColor
 
 // @f4 0x1401989d0  bsshader/shaders/BSLightingShaderProperty.h:520
-void BSLightingShaderProperty_SetEmitColorScale(void* self, float afScale)
+void BSLightingShaderProperty_SetEmitColorScale(BSLightingShaderProperty* self, float afScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc8) = afScale;
+    self->fEmitColorScale = afScale;
 }
 
 // @f4 0x1401989e0  bsshader/BSShaderProperty.h:368
@@ -5829,9 +5835,9 @@ void BSResource_StreamerTraits_StreamRequest_SetKey(uint64_t self, uint64_t aStr
 }
 
 // @f4 0x140198a20  bsmain/BSMultiStreamInstanceTriShape.h:115
-void BSMultiStreamInstanceTriShape_SetMaxFar(void* self, float afFar)
+void BSMultiStreamInstanceTriShape_SetMaxFar(BSMultiStreamInstanceTriShape* self, float afFar)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = afFar;
+    self->fMaxFar = afFar;
 }
 
 // @f4 0x140198a30  gamebryo/corelibs/nimain/NiMatrix3.inl:168
@@ -5913,9 +5919,9 @@ void BSTScatterTableEntry_SetValue_GrassType(Object* obj, void** aValue)
 }   // namespace ns_BSTScatterTableEntry_SetValue_GrassType
 
 // @f4 0x140198a90  bsshader/shaders/BSGrassShaderProperty.h:58
-void BSGrassShaderProperty_SetWavePeriod(void* self, float afWavePeriod)
+void BSGrassShaderProperty_SetWavePeriod(BSGrassShaderProperty* self, float afWavePeriod)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf4) = afWavePeriod;
+    self->fWavePeriod = afWavePeriod;
 }
 
 // @f4 0x140198aa0  bsmain/BSMultiStreamInstanceTriShape.h:145
@@ -5936,7 +5942,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -5944,8 +5950,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode(LockVal* lockVal, 
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

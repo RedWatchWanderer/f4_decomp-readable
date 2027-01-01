@@ -1323,7 +1323,7 @@ struct Ctx {
     void* unk18;
 };
 
-extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* arBone)
+extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObject* obj, Inner* arBone)
 {
     if (obj != nullptr) {
         void* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
@@ -1338,7 +1338,7 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj
                 NiNode_ForEachChild_lambda_c6a322de(pnode, &ctx);
             }
         }
-        void* pparent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28);
+        void* pparent = obj->m_pkParent;
         if (pparent != nullptr) {
             reinterpret_cast<NiNode*>(pparent)->DetachChild(reinterpret_cast<NiAVObject*>(obj));
         }

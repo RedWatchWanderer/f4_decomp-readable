@@ -22,6 +22,8 @@
 #include "enums/BSContainer.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSTSmartPointer_Object.h"
+#include "layout/BSTSmartPointer_TargetList.h"
 
 // @f4 0x142795360  bsscript/BSScriptInternalEventRelay.cpp:221
 namespace ns_BSScript_Internal_EventRelay_RemoveAllRelays {
@@ -34,9 +36,9 @@ void BSScript_Object_IncRef(void*);
 int BSScript_Object_DecRef(void*);
 __declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_TargetList(void*, void*);
 
-void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, void* apDestObj)
+void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, layout::BSTSmartPointer_Object* apDestObj)
 {
-    void* p = *(void**)apDestObj;
+    void* p = apDestObj->pPtr;
     if (p != 0)
     {
         BSScript_Object_IncRef(p);
@@ -2146,12 +2148,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_EventRelay(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_EventRelay(TargetObject* object, void* aKey, layout::BSTSmartPointer_TargetList* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_EventRelay
@@ -2233,6 +2235,8 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_dtor()
 
 // @f4 0x142798040
 namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor {
+struct RemoveObjectFunctor { layout::BSTSmartPointer_Object pTargetObj; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2242,9 +2246,9 @@ int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
 
 // Releases the held object (BSScript_Object_DecRef); when that was the last reference, destroys it (BSScript_Object_dtor) and frees it on the engine heap.
-void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(void** holder)
+void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(RemoveObjectFunctor* holder)
 {
-    void* object = *holder;
+    void* object = holder->pTargetObj.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2596,14 +2600,14 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_EventRelay(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_EventRelay(TargetObject* apEntry, void* apNext, void* aKey, layout::BSTSmartPointer_TargetList* aValue)
 {
     if (apEntry == NULL)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_EventRelay
@@ -2653,17 +2657,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_TargetList(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_TargetList(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

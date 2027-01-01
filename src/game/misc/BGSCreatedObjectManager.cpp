@@ -31,6 +31,9 @@
 #include "types/EffectItem.h"
 #include "types/EffectSetting.h"
 #include "enums/BSContainer.h"
+#include "types/MagicItem.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140d139b0  game/misc/BGSCreatedObjectManager.cpp:146
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -1363,9 +1366,11 @@ bool Object::CreatedEnchantmentFinder(const void* apEnchantment)
 
 // @f4 0x140d15980  game/misc/BGSCreatedObjectManager.cpp:139
 namespace ns_CreatedAlchemyItemFinder {
-bool CreatedAlchemyItemFinder(const unsigned __int64* arMagicItemData, unsigned __int64 apAlchItem)
+struct CreatedMagicItemData { MagicItem* pCreatedItem; };   // the members used here
+
+bool CreatedAlchemyItemFinder(const CreatedMagicItemData* arMagicItemData, unsigned __int64 apAlchItem)
 {
-    return *arMagicItemData == apAlchItem;
+    return reinterpret_cast<unsigned __int64>(arMagicItemData->pCreatedItem) == apAlchItem;
 }
 }   // namespace ns_CreatedAlchemyItemFinder
 
@@ -1646,10 +1651,10 @@ namespace ns_BGSCreatedObjectManager_lambda_e468f44f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSCreatedObjectManager_lambda_e468f44f_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSCreatedObjectManager_lambda_e468f44f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSCreatedObjectManager_lambda_e468f44f_operator_call
@@ -1659,10 +1664,10 @@ namespace ns_BGSCreatedObjectManager_lambda_71d0c5a9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSCreatedObjectManager_lambda_71d0c5a9_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSCreatedObjectManager_lambda_71d0c5a9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSCreatedObjectManager_lambda_71d0c5a9_operator_call
@@ -2799,6 +2804,17 @@ void BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_BGSCreatedObjectManager(BSTA
 
 // @f4 0x140d174c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSCreatedObjectManager {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BGSCreatedObjectManager(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2807,11 +2823,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BGSCreatedObjectManager(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSCreatedObjectManager(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -2820,17 +2836,19 @@ void BSTScatterTableBase_dtor_BGSCreatedObjectManager(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSCreatedObjectManager
@@ -2891,31 +2909,34 @@ void BSTScatterTableBase_dtor_MagicItem_BSTSetKeyValuePolicy(Container* containe
 
 // @f4 0x140d17730  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AlchemyItem {
+struct AlchemyItem { char pad00[0x1a]; unsigned char cFormType; };   // the members used here
+struct BSTSmartPointer_AlchemyItem { AlchemyItem* pPtr; };   // the members used here
+
 uint8_t TESForm_IsCreated(char*);
-void BGSCreatedObjectManager_IncrementRef(char*, char*);
-void BGSCreatedObjectManager_DecrementRef(char*, char*);
+void BGSCreatedObjectManager_IncrementRef(char*, AlchemyItem*);
+void BGSCreatedObjectManager_DecrementRef(char*, AlchemyItem*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_AlchemyItem(char* self, char* apRhs)
+BSTSmartPointer_AlchemyItem* BSTSmartPointer_operator_assign_AlchemyItem(BSTSmartPointer_AlchemyItem* self, AlchemyItem* apRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    AlchemyItem* value1 = self->pPtr;
     if (apRhs != value1) {
         if (apRhs != 0) {
-            uint8_t result2 = TESForm_IsCreated(apRhs);
+            uint8_t result2 = TESForm_IsCreated(reinterpret_cast<char*>(apRhs));
             if (result2 != 0) {
-                uint8_t value3 = *((apRhs + 0x1A));
+                uint8_t value3 = apRhs->cFormType;
                 if (value3 == 0x30) {
                     char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                     BGSCreatedObjectManager_IncrementRef(value4, apRhs);
                 }
             }
         }
-        *reinterpret_cast<char**>(self) = apRhs;
+        self->pPtr = apRhs;
         if (value1 != 0) {
-            uint8_t result8 = TESForm_IsCreated(value1);
+            uint8_t result8 = TESForm_IsCreated(reinterpret_cast<char*>(value1));
             if (result8 != 0) {
-                uint8_t value9 = *((value1 + 0x1A));
+                uint8_t value9 = value1->cFormType;
                 if (value9 == 0x30) {
                     char* value10 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
                     BGSCreatedObjectManager_DecrementRef(value10, value1);
@@ -2948,6 +2969,8 @@ extern "C" int32_t BSTSetBase_SetForEachShimFunctor_FreeFunc_operator_call(void*
 
 // @f4 0x140d17930  game/misc/BGSCreatedObjectManager.cpp:45
 namespace ns_FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemData {
+struct CreatedMagicItemData { MagicItem* pCreatedItem; };   // the members used here
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void TESDataHandler_ReleaseForm(void* self, void* ptr);
 
@@ -2955,16 +2978,16 @@ struct Cls {
     void* unk00;
 };
 
-extern "C" int FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemData(Cls* self, void** arData)
+extern "C" int FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemData(Cls* self, CreatedMagicItemData* arData)
 {
-    void* obj = *arData;
-    void** saved = arData;
+    void* obj = arData->pCreatedItem;
+    CreatedMagicItemData* saved = arData;
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj);
     if (obj != nullptr) {
         typedef void (*Fn)(void*, int);
         delete reinterpret_cast<TESForm*>(obj);
     }
-    *saved = nullptr;
+    saved->pCreatedItem = nullptr;
     return BSContainer::Continue;
 }
 }   // namespace ns_FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemData
@@ -3503,10 +3526,12 @@ void *BSTScatterTableKernel_HashToEntry_MagicItem(const void *object, void *apTa
 
 // @f4 0x140d18330  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager
 

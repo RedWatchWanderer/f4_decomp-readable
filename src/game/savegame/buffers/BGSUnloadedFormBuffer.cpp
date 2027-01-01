@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "types/BGSSaveLoadFile.h"
+#include "layout/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d0a930  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:23
 enum SIZE_TYPE {
@@ -257,7 +258,7 @@ void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
 }
 
 // @f4 0x140d0b0f0  game/savegame/buffers/BGSSaveLoadBuffer.h:83
-__int64 BGSSaveLoadScrapBuffer_QBufferPtr(const __int64* value)
+__int64 BGSSaveLoadScrapBuffer_QBufferPtr(const layout::BGSSaveLoadScrapBuffer* value)
 {
-    return *value;
+    return reinterpret_cast<__int64>(value->pBuffer);
 }

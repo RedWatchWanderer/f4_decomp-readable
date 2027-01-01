@@ -36,6 +36,18 @@
 #include "types/NavMesh.h"
 #include "types/MemoryManager.h"
 #include "enums/BSContainer.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/DynamicNavmesh.h"
+#include "types/GridCell.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/TESObjectCELL.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArrayIterator_NavmeshReplacementRecord.h"
+#include "layout/BSTScatterTableKernel_unsigned_short_unsigned_short.h"
+#include "layout/BSTSmartPointer_BuildTask.h"
+#include "layout/BSTSmartPointer_NavMesh.h"
 
 // @f4 0x1424d6bb0  bspathfinding/BSDynamicNavmesh.cpp:651
 // rewrite: vol (insights L0646)
@@ -125,13 +137,13 @@ void TimedOwner::DynamicNavmesh_RemoveNavmeshesForCreatedObjects()
 }
 
 // @f4 0x1424d7f40  bspathfinding/BSDynamicNavmesh.cpp:746
-void DynamicNavmesh_Update(char* object);
+void DynamicNavmesh_Update(DynamicNavmesh* object);
 
 // Sets the flag at offset 0x9C, clears the 32-bit value at offset 0x98 and continues in DynamicNavmesh_Update.
-void DynamicNavmesh_ForceUpdate(char* object)
+void DynamicNavmesh_ForceUpdate(DynamicNavmesh* object)
 {
-    object[0x9C] = 1;
-    *reinterpret_cast<unsigned int*>(object + 0x98) = 0;
+    object->bNeedsBuild = true;
+    object->LastModificationTime = 0.0f;
     DynamicNavmesh_Update(object);
 }
 
@@ -761,13 +773,15 @@ void GatherOpenEdges_BSTSmartPointer(const Unknown_NavMeshPtr& arspNavmesh, Unkn
 
 // @f4 0x1424df6b0  bspathfinding/BSDynamicNavmesh.cpp:335
 namespace ns_PartitionNavmeshInCells {
+struct BSScrapArray { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 extern unsigned char tes_2[];
-__int64 TES_GetSkyCell(__int64);
-__int64 GridCellArray_Get(__int64, int, int);
+TESObjectCELL* TES_GetSkyCell(__int64);
+GridCell* GridCellArray_Get(__int64, int, int);
 __int64 NavMesh_GetParentCell(__int64);
 __int64 MemoryManager_GetThreadScrapHeap(__int64);
 void MemoryManager_UpdateInitState(__int64, __int64);
@@ -794,12 +808,12 @@ struct HeapPair {
     HeapPair(void* h) : heap(h), z(0) {}
 };
 
-void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
+void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScrapArray* arOutNewNavmeshesA)
 {
     struct { __int64 q[12]; } lframe;
     unsigned int v1007;
-    __int64 v1008;
-    __int64 v1009;
+    layout::BSTSmartPointer_NavMesh* v1008;
+    BSScrapArray* v1009;
     __int64 v1010;
     __int64 v1012;
     unsigned int v1013;
@@ -807,9 +821,9 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
-    __int64 v1032;
+    NavMesh* v1030;
+    NavMesh* v1031;
+    NavMesh* v1032;
     __int64 parentCell;
     __int64 pparentCell;
     __int64 v1046;
@@ -830,22 +844,22 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
     unsigned int v1100;
     unsigned int v1101;
     __int64 v1102;
-    __int64 get;
-    __int64 v1116;
+    GridCell* get;
+    TESObjectCELL* v1116;
     __int64 v1117;
     unsigned int v1122;
     __int64 v1131;
-    __int64 skyCell;
+    TESObjectCELL* skyCell;
     __int64 v1145;
-    __int64 v1146;
+    TESObjectCELL* v1146;
     __int64 v1162;
     __int64 t6;
     __int64 t9;
     int t11;
     unsigned char t14;
-    v1007 = (unsigned int)(*(int*)((char*)((__int64)(arOutNewNavmeshesA)) + 16));
-    v1008 = (__int64)((__int64)(arspNavmesh));
-    v1009 = (__int64)((__int64)(arOutNewNavmeshesA));
+    v1007 = (unsigned int)(static_cast<int>(arOutNewNavmeshesA->uiAllocSize));
+    v1008 = arspNavmesh;
+    v1009 = arOutNewNavmeshesA;
     v1010 = (__int64)((__int64)(arOutNewNavmeshesA) + (__int64)24);
     new ((AllocFunctor*)&lframe) AllocFunctor((void*)arOutNewNavmeshesA);
     v1012 = (__int64)((__int64)&lframe);
@@ -853,20 +867,20 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
     addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1012), (int)((int)(v1007)), (int)((int)(v1013)));
     if (addUninitialized != (unsigned int)(-1)) {
         v1027 = (unsigned int)(addUninitialized);
-        v1028 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+        v1028 = (__int64)(v1009->pBuffer);
         t6 = (__int64)(v1027 << (int)3);
         v1029 = (__int64)(v1028 + t6);
         if (v1029 != (__int64)0) {
-            v1030 = (__int64)(*(__int64*)((char*)(v1008)));
+            v1030 = v1008->pPtr;
             *(__int64*)((char*)(v1029)) = (__int64)(v1030);
-            v1031 = (__int64)(*(__int64*)((char*)(v1008)));
+            v1031 = v1008->pPtr;
             if (v1031 != (__int64)0) {
-                t9 = (__int64)((__int64)&*(int*)((char*)(v1031) + 48));
+                t9 = (__int64)((__int64)&v1031->uiRefCount);
                 t11 = (int)_InterlockedIncrement((long*)(t9));
             }
         }
     }
-    v1032 = (__int64)(*(__int64*)((char*)(v1008)));
+    v1032 = v1008->pPtr;
     parentCell = (__int64)NavMesh_GetParentCell((__int64)(v1032));
     pparentCell = (__int64)(parentCell);
     if (parentCell != (__int64)0) {
@@ -909,10 +923,10 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
                                 v1100 = (unsigned int)(v1099);
                                 v1101 = (unsigned int)(v1098);
                                 v1102 = (__int64)(v1095);
-                                get = (__int64)GridCellArray_Get((__int64)(v1102), (int)((int)(v1101)), (int)((int)(v1100)));
-                                v1116 = (__int64)(*(__int64*)((char*)(get)));
+                                get = GridCellArray_Get((__int64)(v1102), (int)((int)(v1101)), (int)((int)(v1100)));
+                                v1116 = get->pCell;
                                 if (v1116 != (__int64)0) {
-                                    if ((unsigned char)*(unsigned char*)((char*)(v1116) + 68) == (unsigned char)8) {
+                                    if ((unsigned char)v1116->cCellState == (unsigned char)8) {
                                         v1117 = (__int64)((__int64)&lframe + (__int64)16);
                                         v1122 = (int)BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1117), (__int64)(v1116));
                                         v1097 = (unsigned int)(v1122);
@@ -928,11 +942,11 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
                     if (v1097 != (unsigned int)1) goto LCopy;
                 }
                 v1131 = (__int64)(v1077);
-                skyCell = (__int64)TES_GetSkyCell((__int64)(v1131));
+                skyCell = TES_GetSkyCell((__int64)(v1131));
                 if (skyCell != (__int64)0) {
-                    if ((unsigned char)*(unsigned char*)((char*)(skyCell) + 68) == (unsigned char)8) {
+                    if ((unsigned char)skyCell->cCellState == (unsigned char)8) {
                         v1145 = (__int64)((__int64)&lframe + (__int64)16);
-                        v1146 = (__int64)(skyCell);
+                        v1146 = skyCell;
                         BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1145), (__int64)(v1146));
                     }
                 }
@@ -948,7 +962,7 @@ void PartitionNavmeshInCells(__int64 arspNavmesh, __int64 arOutNewNavmeshesA)
 
 // @f4 0x1424e01c0  bspathfinding/BSDynamicNavmesh.cpp:494
 namespace ns_SwapNavmesh {
-extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
+extern "C" BSNavmeshInfo* BSNavmesh_QNavmeshInfo(void* self);
 extern "C" void NavMeshObstacleManager_RemoveTasksForNavmesh(void* a, void* b);
 extern "C" void* BSNavmesh_QParentCell(void* self);
 extern "C" void* PathingCell_GetCell(void* self);
@@ -971,9 +985,9 @@ struct RefCounted {
 
 extern "C" void SwapNavmesh(Cls* self, void* arg)
 {
-    void* navmeshInfo = BSNavmesh_QNavmeshInfo(&self->unk28);
+    BSNavmeshInfo* navmeshInfo = BSNavmesh_QNavmeshInfo(&self->unk28);
     NavMeshObstacleManager_RemoveTasksForNavmesh(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, navmeshInfo);
-    uint32_t ebp = *reinterpret_cast<uint32_t*>(navmeshInfo);
+    uint32_t ebp = navmeshInfo->NavMeshID;
     void* rax = BSNavmesh_QParentCell(&self->unk28);
     void* rcx = *reinterpret_cast<void**>(rax);
     void* pparentCell = PathingCell_GetCell(rcx);
@@ -1202,9 +1216,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSDynamicNavmesh_lambda_e9cf34b3_operator_call(HandleOwner* owner, void** aHandle)
+bool BSDynamicNavmesh_lambda_e9cf34b3_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1218,10 +1232,10 @@ namespace ns_BSDynamicNavmesh_lambda_f46ba3a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDynamicNavmesh_lambda_f46ba3a2_operator_call(unsigned int* apValue, void** aHandle)
+bool BSDynamicNavmesh_lambda_f46ba3a2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSDynamicNavmesh_lambda_f46ba3a2_operator_call
@@ -1231,10 +1245,10 @@ namespace ns_BSDynamicNavmesh_lambda_9f90dfd4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDynamicNavmesh_lambda_9f90dfd4_operator_call(unsigned int* apValue, void** aHandle)
+bool BSDynamicNavmesh_lambda_9f90dfd4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSDynamicNavmesh_lambda_9f90dfd4_operator_call
@@ -2082,18 +2096,18 @@ void BSTSmartPointerPrivate_IfHelperDummy();
 typedef void (*TestFunction)();
 
 // The "safe bool" conversion of a handle: BSTSmartPointerPrivate_IfHelperDummy when the handle's pointer is set, otherwise null.
-TestFunction BSTSmartPointer_operator_cast_void_cdecl_void_DynamicNavmesh(void** handle)
+TestFunction BSTSmartPointer_operator_cast_void_cdecl_void_DynamicNavmesh(layout::BSTSmartPointer_BuildTask* handle)
 {
-    if (*handle == 0) {
+    if (handle->pPtr == 0) {
         return 0;
     }
     return &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
 // @f4 0x1424e42a0  bssystem/BSTSmartPointer.h:255
-__int64 BSTSmartPointer_operator_arrow_DynamicNavmesh(const __int64* value)
+layout::DynamicNavmesh_BuildTask* BSTSmartPointer_operator_arrow_DynamicNavmesh(const layout::BSTSmartPointer_BuildTask* value)
 {
-    return *value;
+    return value->pPtr;
 }
 
 // @f4 0x1424e42b0  bscore/BSTArray.inl:1602
@@ -2155,9 +2169,9 @@ uint64_t BSTArrayIterator_DynamicNavmesh_NavmeshPartition_operator_mul(const Obj
 }   // namespace ns_BSTArrayIterator_DynamicNavmesh_NavmeshPartition_operator_mul
 
 // @f4 0x1424e4320  bscore/BSTArray.inl:1707
-__int64 BSTArrayIterator_operator_mul_NavmeshReplacementRecord(const __int64* value)
+__int64 BSTArrayIterator_operator_mul_NavmeshReplacementRecord(const layout::BSTArrayIterator_NavmeshReplacementRecord* value)
 {
-    return *value;
+    return reinterpret_cast<__int64>(value->pCurrent);
 }
 
 // @f4 0x1424e4330  bscore/BSTArray.inl:1707
@@ -3544,15 +3558,15 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort(HashTa
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort
 
 // @f4 0x1424e5a20  bssystem/BSTSmartPointer.h:76
-__int64 BSTSmartPointer_GetPtr_DynamicNavmesh(const __int64* value)
+layout::DynamicNavmesh_BuildTask* BSTSmartPointer_GetPtr_DynamicNavmesh(const layout::BSTSmartPointer_BuildTask* value)
 {
-    return *value;
+    return value->pPtr;
 }
 
 // @f4 0x1424e5a30  bssystem/BSTSmartPointer.h:76
-__int64 BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_GetPtr(const __int64* value)
+NavMesh* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_GetPtr(const layout::BSTSmartPointer_NavMesh* value)
 {
-    return *value;
+    return value->pPtr;
 }
 
 // @f4 0x1424e5a40  bspathfinding/BSNavmesh.h:454
@@ -3570,9 +3584,9 @@ void* BSNavmesh::GetVertexArray() {
 }   // namespace ns_BSNavmesh_GetVertexArray
 
 // @f4 0x1424e5a50  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(layout::BSTScatterTableKernel_unsigned_short_unsigned_short* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -3582,9 +3596,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx
 }
 
 // @f4 0x1424e5a70  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(layout::BSTScatterTableKernel_unsigned_short_unsigned_short* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -3595,9 +3609,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* r
 
 // @f4 0x1424e5a90  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh(layout::BSTScatterTableKernel_unsigned_short_unsigned_short* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1424e5aa0  bscore/BSTArray.inl:1486
@@ -3734,9 +3748,9 @@ bool NiAVObject::BSTObjectArena_QEmpty_NavMesh()
 }   // namespace ns_BSTObjectArena_QEmpty_NavMesh
 
 // @f4 0x1424e5c30  shared/pathfinding/obstacle/NavMeshObstacleManager.h:119
-bool NavMeshObstacleManager_QIsPaused(const void* self)
+bool NavMeshObstacleManager_QIsPaused(const NavMeshObstacleManager* self)
 {
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x2a8) == 0x3u;
+    return self->eState == 0x3u;
 }
 
 // @f4 0x1424e5c40  bscore/BSTScatterTable.h:163
@@ -3947,9 +3961,9 @@ struct Container {
     uint32_t size;
 };
 
-extern "C" void** BSTArray_RemoveAt_DynamicNavmesh(Container* self, void** result, void** aWhere)
+extern "C" void** BSTArray_RemoveAt_DynamicNavmesh(Container* self, void** result, layout::BSTArrayIterator_NavmeshReplacementRecord* aWhere)
 {
-    intptr_t diff = reinterpret_cast<intptr_t>(*aWhere)
+    intptr_t diff = reinterpret_cast<intptr_t>(aWhere->pCurrent)
                   - reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(self));
     int64_t quotient = diff / 48;
     uint32_t index = static_cast<uint32_t>(quotient);
@@ -4005,9 +4019,9 @@ struct Container {
     uint32_t size;
 };
 
-extern "C" void** BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_BSTArrayIterator(Container* self, void** result, void** aWhere)
+extern "C" void** BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_BSTArrayIterator(Container* self, void** result, layout::BSTArrayIterator_NavmeshReplacementRecord* aWhere)
 {
-    intptr_t diff = reinterpret_cast<intptr_t>(*aWhere)
+    intptr_t diff = reinterpret_cast<intptr_t>(aWhere->pCurrent)
                   - reinterpret_cast<intptr_t>(*reinterpret_cast<uint8_t**>(self));
     int64_t quotient = diff / 48;
     uint32_t index = static_cast<uint32_t>(quotient);
@@ -4024,16 +4038,18 @@ extern "C" void** BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacem
 
 // @f4 0x1424e6140  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_uint {
+struct BSTArray_NavmeshReplacementRecord { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_BuildThread(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_uint(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_uint(BSTArray_NavmeshReplacementRecord* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray_NavmeshReplacementRecord* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_BuildThread(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x30);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x30);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_uint
@@ -4093,16 +4109,18 @@ OperationIterator OperationArray::RemoveFast(OperationIterator aWhere)
 
 // @f4 0x1424e6250  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveFast_uint {
+struct BSTArray_OperationRecord { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_OperationRecord(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveFast(BSTArray_OperationRecord* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray_OperationRecord* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_OperationRecord(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0xc0);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0xc0);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveFast_uint
@@ -4462,6 +4480,8 @@ template bool BSTArray<NiPointer<BSNavmeshObstacleData> , BSTArrayHeapAllocator>
 
 // @f4 0x1424e68a0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_Swap_DynamicNavmesh {
+struct BSTArray { char pad00[0x8]; void* pBuffer; };   // the members used here
+
 struct Item {
     char bytes[0x38];
 };
@@ -4469,9 +4489,9 @@ struct Item {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Swaps two 0x38-byte items of the array whose storage is at +0x8, through a scratch item on the stack.
-void BSTArray_Swap_DynamicNavmesh(char* array, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_Swap_DynamicNavmesh(BSTArray* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    Item* items = *reinterpret_cast<Item**>(array + 8);
+    Item* items = reinterpret_cast<Item*>(array->pBuffer);
     char scratch[0x38];
     BSTArrayInternal_SwapElements(&items[aiIndex1], &items[aiIndex2], scratch, 0x38);
 }

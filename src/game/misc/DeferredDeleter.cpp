@@ -35,16 +35,42 @@
 #include "types/IDDQueueCollection.h"
 #include "types/TESBoundObject.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NiAVObject.h"
+#include "types/BSCloneReserver.h"
+#include "types/BipedAnim.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_BSAnimationGraphManager.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_BSCloneReserver.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_BipedAnim.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_MovieResource.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_NiAVObject.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_QueuedFile.h"
+#include "layout/BSTLocklessQueue_PtrMultiProdCons_TESBoundObject.h"
+#include "layout/BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaHeapAlloc.h"
+#include "layout/BSTObjectArena_BSTempEffect.h"
+#include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
+#include "layout/BSTSmartPointer_BipedAnim.h"
+#include "layout/NiPointer_BSCloneReserver.h"
+#include "layout/NiPointer_BSTempEffect.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/NiPointer_QueuedFile.h"
+#include "layout/QueuedFile.h"
 
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool DeferredDeleter_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_3917b636_operator_call
@@ -329,8 +355,8 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_NiAVObject(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_NiAVObject(void* aspActor3D) {
-    if (*(uint64_t*)aspActor3D != 0) {
+void DeferredDeleter_Add_NiAVObject(layout::NiPointer_NiAVObject* aspActor3D) {
+    if (aspActor3D->m_pObject != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy;
         uint64_t target_rcx = base + 8;
@@ -348,8 +374,8 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BSTempEffect(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BSTempEffect(void* aspEffect) {
-    if (*(uint64_t*)aspEffect != 0) {
+void DeferredDeleter_Add_BSTempEffect(layout::NiPointer_BSTempEffect* aspEffect) {
+    if (aspEffect->m_pObject != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
         uint64_t target_rcx = base + 8;
@@ -367,8 +393,8 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BipedAnim(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BipedAnim(void* aspBiped) {
-    if (*(uint64_t*)aspBiped != 0) {
+void DeferredDeleter_Add_BipedAnim(layout::BSTSmartPointer_BipedAnim* aspBiped) {
+    if (aspBiped->pPtr != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_BipedAnimQueuePolicy;
         uint64_t target_rcx = base + 8;
@@ -386,8 +412,8 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_QueuedFile(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_QueuedFile(void* aspQueuedFile) {
-    if (*(uint64_t*)aspQueuedFile != 0) {
+void DeferredDeleter_Add_QueuedFile(layout::NiPointer_QueuedFile* aspQueuedFile) {
+    if (aspQueuedFile->m_pObject != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy;
         uint64_t target_rcx = base + 8;
@@ -405,8 +431,8 @@ extern "C" {
     extern void IDDQueueCollection_AddToQueue_BSCloneReserver(uint64_t rcx, uint64_t rdx, uint64_t r8);
 }
 
-void DeferredDeleter_Add_BSCloneReserver(void* aspCloneReserver) {
-    if (*(uint64_t*)aspCloneReserver != 0) {
+void DeferredDeleter_Add_BSCloneReserver(layout::NiPointer_BSCloneReserver* aspCloneReserver) {
+    if (aspCloneReserver->m_pObject != 0) {
         uint64_t base = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
         uint64_t r8 = BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
         uint64_t target_rcx = base + 8;
@@ -449,10 +475,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 void IDDQueueCollection_AddToQueue_MovieResource(HandleList** list, void** entry, void* context);
 
 // Hands a non-empty entry over to the global owner's list.
-void DeferredDeleter_Add_MovieResource(void** arResource)
+void DeferredDeleter_Add_MovieResource(MovieResource* arResource)
 {
-    if (*arResource)
-        IDDQueueCollection_AddToQueue_MovieResource(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->list, arResource, BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy);
+    if (arResource->pTextureSet)
+        IDDQueueCollection_AddToQueue_MovieResource(&BSTSingletonSDMBase_pinstanceS_DDQueueCollection->list, reinterpret_cast<void**>(arResource), BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy);
 }
 }   // namespace ns_DeferredDeleter_Add_MovieResource
 
@@ -1201,10 +1227,10 @@ namespace ns_DeferredDeleter_lambda_aa039f3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_aa039f3f_operator_call(unsigned int* apValue, void** aHandle)
+bool DeferredDeleter_lambda_aa039f3f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_aa039f3f_operator_call
@@ -1214,10 +1240,10 @@ namespace ns_DeferredDeleter_lambda_e8cc98c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DeferredDeleter_lambda_e8cc98c1_operator_call(unsigned int* apValue, void** aHandle)
+bool DeferredDeleter_lambda_e8cc98c1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DeferredDeleter_lambda_e8cc98c1_operator_call
@@ -3439,13 +3465,13 @@ template ProcessQueuePolicyBase<TempEffectQueuePolicy>::ProcessQueuePolicyBase()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_ctor {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_ctor(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_ctor(layout::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_ctor
@@ -3525,13 +3551,13 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSPointerHandle_TESObjectREFR_BSUnt
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationGraphManager {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationGraphManager(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationGraphManager(layout::BSTLocklessQueue_PtrMultiProdCons_BSAnimationGraphManager* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSAnimationGraphManager
@@ -3570,13 +3596,13 @@ CounterTable* CounterTable::BSTLocklessQueue_PtrMultiProdCons_ctor_BipedAnim()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_ctor {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_ctor(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_ctor(layout::BSTLocklessQueue_PtrMultiProdCons_BSCloneReserver* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_ctor
@@ -3641,13 +3667,13 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_ctor {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_ctor(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_ctor(layout::BSTLocklessQueue_PtrMultiProdCons_NiAVObject* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_ctor
@@ -3656,13 +3682,13 @@ void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_ctor(void* ap
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_ctor {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_ctor(void* apArg1)
+void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_ctor(layout::BSTLocklessQueue_PtrMultiProdCons_QueuedFile* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
     return apArg1;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_ctor
@@ -7160,13 +7186,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSCloneReserver_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSCloneReserver_scalar_deleting_dtor(layout::NiPointer_BSCloneReserver* self, uint32_t flags) {
+    BSCloneReserver* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -7316,17 +7342,19 @@ uint32_t BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add(char* sel
 
 // @f4 0x140d2b720  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add {
+struct BSTObjectArena_MuzzleFlash { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
+uint32_t BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena_MuzzleFlash* self, char* arElem)
 {
     char* result1 = BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
         char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value3 = self->Size;
     uint32_t value4 = value3 - 1;
     return value4;
 }
@@ -7362,14 +7390,14 @@ namespace ns_BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHa
 char* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(char* self, char* arElem)
+uint32_t BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaHeapAlloc* self, layout::BSPointerHandle_TESObjectREFR* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc();
     if (result1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(arElem);
+        uint32_t value2 = arElem->iBits;
         *reinterpret_cast<uint32_t*>(result1) = value2;
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value3 = self->Size;
     uint32_t value4 = value3 - 1;
     return value4;
 }
@@ -7377,21 +7405,23 @@ uint32_t BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle
 
 // @f4 0x140d2b7c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSAnimationGraphManager {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_Reserve_BSAnimationGraphManager();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BSAnimationGraphManager(char* self, char* arElem)
+uint32_t BSTObjectArena_Add_BSAnimationGraphManager(BSTObjectArena* self, layout::BSTSmartPointer_BSAnimationGraphManager* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSAnimationGraphManager();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        BSAnimationGraphManager* value2 = arElem->pPtr;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        BSAnimationGraphManager* value3 = arElem->pPtr;
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value6 = self->Size;
     uint32_t value7 = value6 - 1;
     return value7;
 }
@@ -7399,21 +7429,23 @@ uint32_t BSTObjectArena_Add_BSAnimationGraphManager(char* self, char* arElem)
 
 // @f4 0x140d2b800  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BipedAnim {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_Reserve_BipedAnim();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BipedAnim(char* self, char* arElem)
+uint32_t BSTObjectArena_Add_BipedAnim(BSTObjectArena* self, layout::BSTSmartPointer_BipedAnim* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BipedAnim();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        BipedAnim* value2 = arElem->pPtr;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        BipedAnim* value3 = arElem->pPtr;
         if (value3 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value6 = self->Size;
     uint32_t value7 = value6 - 1;
     return value7;
 }
@@ -7421,22 +7453,24 @@ uint32_t BSTObjectArena_Add_BipedAnim(char* self, char* arElem)
 
 // @f4 0x140d2b840  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_Reserve_BSCloneReserver();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
+uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena* self, layout::NiPointer_BSCloneReserver* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSCloneReserver();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        BSCloneReserver* value2 = arElem->m_pObject;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        BSCloneReserver* value3 = arElem->m_pObject;
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->m_uiRefCount));
         }
-        *reinterpret_cast<char**>(result1) = value3;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value5 = self->Size;
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -7446,66 +7480,72 @@ uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Ad
 char* BSTObjectArena_Reserve_BSTempEffect();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
+uint32_t BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add(layout::BSTObjectArena_BSTempEffect* self, layout::NiPointer_BSTempEffect* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSTempEffect();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        BSTempEffect* value2 = arElem->m_pObject;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        BSTempEffect* value3 = arElem->m_pObject;
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->m_uiRefCount));
         }
-        *reinterpret_cast<char**>(result1) = value3;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value5 = self->Size;
     uint32_t value6 = value5 - 1;
     return value6;
 }
 
 // @f4 0x140d2b8c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
+uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena* self, layout::NiPointer_NiAVObject* arElem)
 {
     char* result1 = BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        NiAVObject* value2 = arElem->m_pObject;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        NiAVObject* value3 = arElem->m_pObject;
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->m_uiRefCount));
         }
-        *reinterpret_cast<char**>(result1) = value3;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value5 = self->Size;
     uint32_t value6 = value5 - 1;
     return value6;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b900  bscore/BSTObjectArena.h:176
+namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add {
+struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
+uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena* self, layout::NiPointer_QueuedFile* arElem)
 {
     char* result1 = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        layout::QueuedFile* value2 = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        layout::QueuedFile* value3 = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x30)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->iRefCount));
         }
-        *reinterpret_cast<char**>(result1) = value3;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
+    uint32_t value5 = self->Size;
     uint32_t value6 = value5 - 1;
     return value6;
 }
+}   // namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b940  bssystem/IDeferredDeleter.h:541
 namespace ns_CleanupQueue_Add_Actor3DQueuePolicy {
@@ -8931,16 +8971,16 @@ bool MovieObjQueue::AllocAndProduce(MovieResource const& apObj) {
 
 // @f4 0x140d2c6c0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR_4096 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* self);
+extern "C" layout::BSPointerHandle_TESObjectREFR* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* self, void* param);
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR(void* self, uint32_t* apObj)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR(void* self, layout::BSPointerHandle_TESObjectREFR* apObj)
 {
-    void* result = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0xa200);
+    layout::BSPointerHandle_TESObjectREFR* result = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0xa200);
     if (result == nullptr) {
         return false;
     }
-    *(uint32_t*)result = *apObj;
+    result->iBits = apObj->iBits;
     BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0x2000, result);
     return true;
 }
@@ -8954,16 +8994,16 @@ struct ValueQueueOwner {
     uint8_t pool[0x100];   // 0x700
 };
 
-uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* pool);
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* queue, uint32_t* node);
+layout::BSPointerHandle_TESObjectREFR* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* pool);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* queue, layout::BSPointerHandle_TESObjectREFR* node);
 
 // src: reasoned name (takes a node from the pool, stores the value in it and queues it; false when the pool is empty)
-bool QueueValue(ValueQueueOwner* owner, const uint32_t* apObj)
+bool QueueValue(ValueQueueOwner* owner, const layout::BSPointerHandle_TESObjectREFR* apObj)
 {
-    uint32_t* node = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->pool);
+    layout::BSPointerHandle_TESObjectREFR* node = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->pool);
     if (!node)
         return false;
-    *node = *apObj;
+    node->iBits = apObj->iBits;
     BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->queue, node);
     return true;
 }
@@ -9216,7 +9256,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, 
 
 // @f4 0x140d2ca10  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(void* self);
+extern "C" layout::NiPointer_NiAVObject* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* self, void* item);
 
 struct Cls {
@@ -9224,19 +9264,19 @@ struct Cls {
     uint8_t unk200[0x600];
 };
 
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* self, void** apObj)
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* self, layout::NiPointer_NiAVObject* apObj)
 {
-    void* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(reinterpret_cast<uint8_t*>(self) + 0x800);
+    layout::NiPointer_NiAVObject* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(reinterpret_cast<uint8_t*>(self) + 0x800);
     if (pallocedObj == nullptr) {
         return false;
     }
-    void* old = *reinterpret_cast<void**>(pallocedObj);
-    void* nw = *apObj;
+    void* old = pallocedObj->m_pObject;
+    void* nw = apObj->m_pObject;
     if (old != nw) {
         if (nw != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
         }
-        *reinterpret_cast<void**>(pallocedObj) = nw;
+        pallocedObj->m_pObject = reinterpret_cast<NiAVObject*>(nw);
         if (old != nullptr) {
             reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
@@ -9464,7 +9504,7 @@ int CleanupQueue_CleanNextItem_QueuedFileQueuePolicy(Object* apArg1)
 // @f4 0x140d2cf00  bssystem/IDeferredDeleter.h:634
 namespace ns_CleanupQueue_CleanNextItem_ReferenceQueuePolicy {
 struct DshRing;
-void* RingQueuePop(DshRing* ring) throw();
+layout::BSPointerHandle_TESObjectREFR* RingQueuePop(DshRing* ring) throw();
 
 struct Table;
 struct Pool;
@@ -9508,11 +9548,11 @@ bool Manager::CleanupQueue_CleanNextItem_ReferenceQueuePolicy()
     bool result = QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR((Source*)source, &topItem);
     if (result && !ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem((Table*)table, &topItem))
     {
-        uint32_t* entry = (uint32_t*)RingQueuePop((DshRing*)ring);
+        layout::BSPointerHandle_TESObjectREFR* entry = RingQueuePop((DshRing*)ring);
         if (entry)
         {
-            *entry = topItem;
-            BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128((Sink*)sink, entry);
+            entry->iBits = topItem;
+            BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128((Sink*)sink, reinterpret_cast<uint32_t*>(entry));
         }
         else
         {
@@ -10712,13 +10752,13 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Clear {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Clear(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Clear(layout::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Clear
 
@@ -10791,26 +10831,26 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectREFR_BSUnt
 // @f4 0x140d2e520  bscore/bstlocklessqueue.h:202
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager(layout::BSTLocklessQueue_PtrMultiProdCons_BSAnimationGraphManager* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 
 // @f4 0x140d2e560  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim(layout::BSTLocklessQueue_PtrMultiProdCons_BipedAnim* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim
 
@@ -10818,13 +10858,13 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim(void* apArg1)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Clear {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Clear(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Clear(layout::BSTLocklessQueue_PtrMultiProdCons_BSCloneReserver* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Clear
 
@@ -10876,13 +10916,13 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Clear
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Clear {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Clear(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Clear(layout::BSTLocklessQueue_PtrMultiProdCons_NiAVObject* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Clear
 
@@ -10890,13 +10930,13 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Clear(void* ap
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Clear {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Clear(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Clear(layout::BSTLocklessQueue_PtrMultiProdCons_QueuedFile* apArg1)
 {
     memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    apArg1->uiQueueStart = 0;
+    apArg1->uiQueueEnd = 0;
+    apArg1->uiQueueFetched = 0;
+    apArg1->uiQueueAlloced = 0;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Clear
 
@@ -11533,9 +11573,9 @@ void* CleanupQueue_GetName_TempEffectQueuePolicy()
 // @f4 0x140d2ef40  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_GetNumElements {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
+int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 127) >= (from & 127)) {
         return (to & 127) - (from & 127);
     }
@@ -11545,9 +11585,9 @@ int MeasureRingDistance128At400And500(const int* fields) {
 
 // @f4 0x140d2ef60  bscore/bstlocklessqueue.h:211
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance64At200And300(const int* fields) {
-    const int to = fields[192];
-    const int from = fields[128];
+int MeasureRingDistance64At200And300(const layout::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 63) >= (from & 63)) {
         return (to & 63) - (from & 63);
     }
@@ -11556,9 +11596,9 @@ int MeasureRingDistance64At200And300(const int* fields) {
 
 // @f4 0x140d2ef80  bscore/bstlocklessqueue.h:211
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance8At80And180(const int* fields) {
-    const int to = fields[96];
-    const int from = fields[32];
+int MeasureRingDistance8At80And180(const layout::BSTLocklessQueue_PtrMultiProdCons_MovieResource* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 7) >= (from & 7)) {
         return (to & 7) - (from & 7);
     }
@@ -11618,9 +11658,9 @@ __int64 __fastcall BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSTSmartPoin
 // @f4 0x140d2f010  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BipedAnim {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
+int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiProdCons_BipedAnim* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 127) >= (from & 127)) {
         return (to & 127) - (from & 127);
     }
@@ -11631,9 +11671,9 @@ int MeasureRingDistance128At400And500(const int* fields) {
 // @f4 0x140d2f030  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSCloneReserver {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
+int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiProdCons_BSCloneReserver* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 127) >= (from & 127)) {
         return (to & 127) - (from & 127);
     }
@@ -11670,9 +11710,9 @@ int MeasureRingDistance32At100And200(const int* fields) {
 // @f4 0x140d2f0a0  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_NiAVObject {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
+int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiProdCons_NiAVObject* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 127) >= (from & 127)) {
         return (to & 127) - (from & 127);
     }
@@ -11683,9 +11723,9 @@ int MeasureRingDistance128At400And500(const int* fields) {
 // @f4 0x140d2f0c0  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_QueuedFile {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
+int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiProdCons_QueuedFile* fields) {
+    const int to = fields->uiQueueEnd;
+    const int from = fields->uiQueueStart;
     if ((to & 127) >= (from & 127)) {
         return (to & 127) - (from & 127);
     }

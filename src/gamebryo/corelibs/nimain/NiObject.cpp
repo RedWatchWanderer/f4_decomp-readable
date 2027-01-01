@@ -579,9 +579,9 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char NiObject_vftable[];
 
-uint64_t NiObject_ctor(uint64_t self)
+NiObject* NiObject_ctor(NiObject* self)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->m_uiRefCount = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiObject_vftable);

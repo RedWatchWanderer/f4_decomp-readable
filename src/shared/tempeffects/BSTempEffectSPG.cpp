@@ -32,16 +32,23 @@
 #include "types/NiCamera.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "types/Sky.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_BSGeometry.h"
 
 // @f4 0x140737170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectSPG_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSTempEffectSPG_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -664,28 +671,35 @@ void BSTempEffectSPG::FinishLoadGame(BGSLoadGameBuffer*)
 
 // @f4 0x140737940  shared/tempeffects/BSTempEffectSPG.cpp:144
 namespace ns_BSTempEffectSPG_CreateGeometry {
-uint64_t Sky_GetInstance();
-uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(uint64_t, float, float, uint64_t);
+struct BSTempEffectSPG   // the members used here
+{
+    char pad00[0x30];
+    BGSShaderParticleGeometryData* pSPGData;   // 0x30
+    layout::NiPointer_BSGeometry spGeometry;   // 0x38
+};
+
+Sky* Sky_GetInstance();
+uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShaderParticleGeometryData*, float, float, uint64_t);
 
 extern float fPrecipWindMult_uValue_str;
 
-void BSTempEffectSPG_CreateGeometry(uint64_t self)
+void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    BGSShaderParticleGeometryData* value1 = self->pSPGData;
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    BSGeometry* value2 = self->spGeometry.m_pObject;
     if (value2 != 0) {
         return;
     }
-    const uint64_t callResult1 = Sky_GetInstance();
-    const float value4 = *reinterpret_cast<const float*>(callResult1 + 0x320);
-    const uint64_t callResult2 = Sky_GetInstance();
+    Sky* callResult1 = Sky_GetInstance();
+    const float value4 = callResult1->fWindAngle;
+    Sky* callResult2 = Sky_GetInstance();
     const float value6 = fPrecipWindMult_uValue_str;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    const float value8 = *reinterpret_cast<const float*>(callResult2 + 0x31c);
-    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, self + 0x38);
+    BGSShaderParticleGeometryData* value7 = self->pSPGData;
+    const float value8 = callResult2->fWindSpeed;
+    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, reinterpret_cast<uint64_t>(&self->spGeometry));
     return;
 }
 }   // namespace ns_BSTempEffectSPG_CreateGeometry
@@ -882,12 +896,12 @@ void BSTempEffectSPG::KeepVisible()
 // @f4 0x140737a80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_100d128d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectSPG_lambda_100d128d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSTempEffectSPG_lambda_100d128d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -896,12 +910,12 @@ bool BSTempEffectSPG_lambda_100d128d_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x140737b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_6084ec76_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectSPG_lambda_6084ec76_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BSTempEffectSPG_lambda_6084ec76_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

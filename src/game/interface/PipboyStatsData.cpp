@@ -35,16 +35,27 @@
 #include "enums/PlayerActiveEffectChanged.h"
 #include "enums/PipboyInventoryData_ITEM_ICON_ID.h"
 #include "types/ActiveEffect.h"
+#include "Actor.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
+#include "layout/PipboyPrimitiveValue_unsigned_int.h"
 
 // @f4 0x140c40510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatsData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyStatsData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyStatsData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyStatsData_lambda_3917b636_operator_call
@@ -665,6 +676,8 @@ int PipboyStatsData::ProcessEvent(const ConditionBoyEvent& arEvent, void* source
 
 // @f4 0x140c40fa0  game/interface/PipboyStatsData.cpp:518
 namespace ns_PipboyStatsData_ProcessEvent_ActorItemEquipped {
+struct Event { const TESBoundObject* pItem; const Actor* pEquipper; };   // the members used here
+
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -682,13 +695,13 @@ extern unsigned char pPlayer_2[];
 __int64 TESObjectREFR_GetInventoryObjectCount(__int64, __int64);
 void PipboyDataGroup_LockDataGroup(__int64);
 void PipboyDataGroup_UnlockDataGroup(__int64);
-__int64 PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(__int64, __int64);
+layout::PipboyPrimitiveValue_unsigned_int* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(__int64, __int64);
 
-int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent, __int64 a2)
+int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent, __int64 a2)
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
+    const TESBoundObject* v1006;
     __int64 v1007;
     unsigned int v1008;
     unsigned char isStimpak;
@@ -703,21 +716,21 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
     __int64 v1045;
     __int64 v1058;
     unsigned int v1059;
-    __int64 pipboyInventoryData;
+    layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
     __int64 v1073;
-    __int64 v1074;
+    layout::PipboyPrimitiveValue_unsigned_int* v1074;
     __int64 v1088;
     unsigned int v1104;
     unsigned int v1106;
     v1004 = (__int64)((__int64)(*(__int64*)pPlayer_2));
     v1005 = (__int64)((__int64)(self));
-    if ((__int64)*(__int64*)((char*)((__int64)(arEvent)) + 8) == v1004) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(arEvent))));
+    if ((__int64)arEvent->pEquipper == v1004) {
+        v1006 = arEvent->pItem;
         if (v1006 != (__int64)0) {
             v1007 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
             if (v1007 != (__int64)0) {
                 v1008 = (unsigned int)(*(int*)((char*)(v1007) + 20));
-                if ((int)*(int*)((char*)(v1006) + 20) == (int)(v1008)) {
+                if ((int)v1006->iFormID == (int)(v1008)) {
                     isStimpak = (unsigned char)((unsigned char)1);
                     v1010 = (unsigned int)((unsigned int)0);
                     goto LocalL;
@@ -728,7 +741,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
             LocalL:;
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1010 != (__int64)0) {
                 v1010 = (unsigned int)(*(int*)((char*)(v1010) + 20));
-                if ((int)*(int*)((char*)(v1006) + 20) == (int)((unsigned int)(v1010))) {
+                if ((int)v1006->iFormID == (int)((unsigned int)(v1010))) {
                     v1011 = (unsigned char)((unsigned char)1);
                     goto LCopy;
                 }
@@ -755,11 +768,11 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
             }
             v1058 = (__int64)(*(__int64*)((char*)(v1005) + 16));
             v1059 = (unsigned int)((unsigned int)(inventoryObjectCount) + (unsigned int)(-1));
-            pipboyInventoryData = (__int64)PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
-            if ((int)*(int*)((char*)(pipboyInventoryData) + 24) != (int)(v1059)) {
+            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
+            if ((int)pipboyInventoryData->Value != (int)(v1059)) {
                 v1073 = (__int64)(*(__int64*)((char*)(pipboyInventoryData)));
-                v1074 = (__int64)(pipboyInventoryData);
-                *(int*)((char*)(pipboyInventoryData) + 24) = (int)(v1059);
+                v1074 = pipboyInventoryData;
+                pipboyInventoryData->Value = (int)(v1059);
                 ((vc0*)(v1074))->OnValueChanged();
             }
             v1088 = (__int64)(v1005 + (__int64)(-184));
@@ -948,23 +961,26 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
 
 // @f4 0x140c411b0  game/interface/PipboyStatsData.cpp:433
 namespace ns_PipboyStatsData_PopulateActiveEffectsFunctor_operator_call {
-uint32_t nsPipboyStatsData_GetEffectIconID(char*);
-char* ActiveEffect_QEffectSetting(char*);
+class PipboyStatsData;
+struct PopulateActiveEffectsFunctor { PipboyStatsData* rStatsData; };   // the members used here
+
+uint32_t nsPipboyStatsData_GetEffectIconID(layout::BSTSmartPointer_ActiveEffect*);
+layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 void PipboyStatsData_AddEffect(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(char* arg0, char* arspEffect)
+uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(PopulateActiveEffectsFunctor* arg0, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
     uint32_t result1 = nsPipboyStatsData_GetEffectIconID(arspEffect);
-    char* value2 = *reinterpret_cast<char**>(arspEffect);
+    ActiveEffect* value2 = arspEffect->pPtr;
     if (value2 != 0) {
-        char* result3 = ActiveEffect_QEffectSetting(value2);
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((result3 + 0x70));
+        layout::EffectSetting* result3 = ActiveEffect_QEffectSetting(value2);
+        uint32_t value4 = result3->data.iFlags;
         uint32_t value5 = value4 >> 0xf;
         if ((value5 & 1) == 0) {
             if (result1 != 0x3B) {
-                char* value6 = *reinterpret_cast<char**>(arg0);
-                PipboyStatsData_AddEffect(value6, arspEffect, value5);
+                PipboyStatsData* value6 = arg0->rStatsData;
+                PipboyStatsData_AddEffect(reinterpret_cast<char*>(value6), reinterpret_cast<char*>(arspEffect), value5);
             }
         }
     }
@@ -1850,10 +1866,10 @@ namespace ns_PipboyStatsData_lambda_b5d03d07_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyStatsData_lambda_b5d03d07_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyStatsData_lambda_b5d03d07_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyStatsData_lambda_b5d03d07_operator_call
@@ -1863,10 +1879,10 @@ namespace ns_PipboyStatsData_lambda_688a8905_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyStatsData_lambda_688a8905_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyStatsData_lambda_688a8905_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyStatsData_lambda_688a8905_operator_call
@@ -1876,10 +1892,10 @@ namespace ns_PipboyStatsData_lambda_86d537a9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyStatsData_lambda_86d537a9_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyStatsData_lambda_86d537a9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyStatsData_lambda_86d537a9_operator_call
@@ -2522,16 +2538,16 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_PipboyStatsData(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_PipboyStatsData(Node* buckets, uint32_t hash, const layout::BSTSmartPointer_ActiveEffect* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_PipboyStatsData(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+bool Map::BSTScatterTableKernel_GetAt_PipboyStatsData(Node* apTable, uint32_t auiHashValue, const layout::BSTSmartPointer_ActiveEffect* aKey, uint64_t* aValue) {
     Node* found = 0;
     if (apTable) {
         Node* nd = &apTable[(capacity - 1) & auiHashValue];
         if (nd && nd->next) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->key == reinterpret_cast<uint64_t>(aKey->pPtr)) {
                     found = nd;
                     break;
                 }
@@ -3150,16 +3166,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_ActiveEffect(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_ActiveEffect(HashMap* map, const layout::BSTSmartPointer_ActiveEffect* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pPtr), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pPtr)) {
                     found = entry;
                     break;
                 }

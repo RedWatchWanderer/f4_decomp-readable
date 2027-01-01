@@ -9,6 +9,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 #include "NiAVObject.h"
+#include "types/NiPSysVortexFieldModifier.h"
 
 // @f4 0x141c7baf0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:200
 namespace ns_NiPSysVortexFieldModifier_CreateClone {
@@ -244,16 +245,16 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-uint64_t NiPSysVortexFieldModifier_ctor(uint64_t self)
+NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor(NiPSysVortexFieldModifier* self)
 {
     NiPSysFieldModifier_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysVortexFieldModifier_vftable);
     const float value3 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(self + 0x50) = value3;
+    self->m_kDirection.x = value3;
     const float value5 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(self + 0x54) = value5;
+    self->m_kDirection.y = value5;
     const float value7 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(self + 0x58) = value7;
+    self->m_kDirection.z = value7;
     return self;
 }
 

@@ -27,16 +27,21 @@
 #include "types/BSEffectShaderData.h"
 #include "types/TESEffectShader.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c7ff10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ShaderReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ShaderReferenceEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call
@@ -1898,9 +1903,9 @@ extern void* FixedStrings_strHeadMagicNode;
 extern void* FixedStrings_strLeftMagicNode;
 extern void* FixedStrings_strRightMagicNode;
 
-bool MagicNodeFilterFunction(void* const* arNodeName)
+bool MagicNodeFilterFunction(const BSFixedString* arNodeName)
 {
-    void* value = *arNodeName;
+    void* value = arNodeName->pData;
     if (value == FixedStrings_strHeadMagicNode || value == FixedStrings_strLeftMagicNode || value == FixedStrings_strRightMagicNode) {
         return true;
     }
@@ -1915,12 +1920,12 @@ extern "C" void* FixedStrings_strHeadMagicNode;
 extern "C" void* FixedStrings_strLeftMagicNode;
 extern "C" void* FixedStrings_strRightMagicNode;
 
-extern "C" bool CombinedNodeFilterFunction(void* arNodeName)
+extern "C" bool CombinedNodeFilterFunction(BSFixedString* arNodeName)
 {
     if (WeaponUtils_IsWeaponAttachBone(arNodeName)) {
         return true;
     }
-    void* v = *reinterpret_cast<void**>(arNodeName);
+    void* v = arNodeName->pData;
     if (v == FixedStrings_strHeadMagicNode || v == FixedStrings_strLeftMagicNode || v == FixedStrings_strRightMagicNode) {
         return true;
     }
@@ -1932,10 +1937,10 @@ extern "C" bool CombinedNodeFilterFunction(void* arNodeName)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ShaderReferenceEffect_lambda_ac39cb0b_operator_call(unsigned int* apValue, void** appObject)
+bool ShaderReferenceEffect_lambda_ac39cb0b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -1950,9 +1955,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ShaderReferenceEffect_lambda_8a093397_operator_call(HandleOwner* owner, void** aHandle)
+bool ShaderReferenceEffect_lambda_8a093397_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1966,10 +1971,10 @@ namespace ns_ShaderReferenceEffect_lambda_ff347edb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ShaderReferenceEffect_lambda_ff347edb_operator_call(unsigned int* apValue, void** aHandle)
+bool ShaderReferenceEffect_lambda_ff347edb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ShaderReferenceEffect_lambda_ff347edb_operator_call

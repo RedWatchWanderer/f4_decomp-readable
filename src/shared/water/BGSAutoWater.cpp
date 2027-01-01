@@ -12,6 +12,9 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "NiRefObject.h"
+#include "NiPoint3.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407d1020  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -230,12 +233,12 @@ CloneResult Owner::BGSAutoWater_CloneWaterRipples()
 // @f4 0x1407d1de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAutoWater_lambda_4f536c80_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -244,12 +247,12 @@ bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, uint64_t* aHandle
 // @f4 0x1407d1e60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAutoWater_lambda_6cce5e85_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAutoWater_lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSAutoWater_lambda_6cce5e85_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -600,7 +603,7 @@ struct AreaRect {
 struct BoundBuilder {
     BSTArrayHeapAllocator allocator;   // 00
     BSTArrayBase base;                 // 10
-    void AddPoint(const float* point);
+    void AddPoint(const NiPoint3* point);
 };
 
 extern float fInclusiveSpanC;  // the margin around a point
@@ -610,16 +613,16 @@ void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the
 // src: reasoned name (adds a point to a set of areas; the real name is not known yet).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
-void BoundBuilder::AddPoint(const float* arWaterPoint)
+void BoundBuilder::AddPoint(const NiPoint3* arWaterPoint)
 {
     AreaRect* it = !base.size ? NULL : static_cast<AreaRect*>(allocator.data);
     for (; it != (!base.size ? NULL : static_cast<AreaRect*>(allocator.data) + base.size); ++it) {
-        if (arWaterPoint[0] > it->maxX || !(arWaterPoint[0] >= it->minX) || arWaterPoint[1] > it->maxY || !(arWaterPoint[1] >= it->minY)) {
+        if (arWaterPoint->x > it->maxX || !(arWaterPoint->x >= it->minX) || arWaterPoint->y > it->maxY || !(arWaterPoint->y >= it->minY)) {
             continue;
         }
         const float margin = fInclusiveSpanC;
-        const float x = arWaterPoint[0];
-        const float y = arWaterPoint[1];
+        const float x = arWaterPoint->x;
+        const float y = arWaterPoint->y;
         const float maxX = x + margin;
         const float minX = x - margin;
         const float maxY = y + margin;
@@ -645,8 +648,8 @@ void BoundBuilder::AddPoint(const float* arWaterPoint)
         }
         return;
     }
-    const AreaRect around(arWaterPoint[0] - fInclusiveSpanC, arWaterPoint[1] - fInclusiveSpanC, arWaterPoint[0] + fInclusiveSpanC,
-                          arWaterPoint[1] + fInclusiveSpanC);
+    const AreaRect around(arWaterPoint->x - fInclusiveSpanC, arWaterPoint->y - fInclusiveSpanC, arWaterPoint->x + fInclusiveSpanC,
+                          arWaterPoint->y + fInclusiveSpanC);
     const uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator),
                                                        allocator.capacity, sizeof(AreaRect));
     new (&static_cast<AreaRect*>(allocator.data)[index]) AreaRect(around);

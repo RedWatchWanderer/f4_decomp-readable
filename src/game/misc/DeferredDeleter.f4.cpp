@@ -34,6 +34,7 @@
 #include "types/MovieResource.h"
 #include "types/BaseExtraList.h"
 #include "enums/MODEL_STATE.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140d24b50  game/misc/DeferredDeleter.cpp:614
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -5181,8 +5182,8 @@ void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const MovieResourc
 }   // namespace ns_QueueWithOverflow_MovieResource_4_Push
 
 // @f4 0x140d33b70  bssystem/IDeferredDeleter.h:275
-extern uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr);
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr, uint32_t* a_val);
+extern layout::BSPointerHandle_TESObjectREFR* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr, layout::BSPointerHandle_TESObjectREFR* a_val);
 extern uint32_t* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(void* a_ptr);
 
 struct LockGuard_140d33b70 {
@@ -5198,14 +5199,14 @@ struct LockGuard_140d33b70 {
 };
 
 struct Obj_140d33b70 {
-    void QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* a_val);
+    void QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* a_val);
 };
 
-void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* a_val) {
+void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* a_val) {
     char* self = reinterpret_cast<char*>(this);
-    uint32_t* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0xa200);
+    layout::BSPointerHandle_TESObjectREFR* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0xa200);
     if (slot) {
-        *slot = *a_val;
+        slot->iBits = a_val->iBits;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0x2000, slot);
         return;
     }
@@ -5213,7 +5214,7 @@ void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* 
     LockGuard_140d33b70 lock(reinterpret_cast<BSSpinLock*>(self + 0x12400));
     uint32_t* fallback = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(self + 0x12408);
     if (fallback) {
-        *fallback = *a_val;
+        *fallback = a_val->iBits;
     }
 }
 

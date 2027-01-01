@@ -50,9 +50,9 @@ Object* hkClass_ctor(Object* apThis, unsigned __int64 className, unsigned __int6
 
 // @f4 0x1414ff3b0  Havok/common/base/reflection/hkClass.cpp:63
 namespace ns_hkClass_getName {
-__int64 hkClass_getName(const __int64* value)
+__int64 hkClass_getName(const hkClass* value)
 {
-    return *value;
+    return reinterpret_cast<__int64>(value->m_name);
 }
 }   // namespace ns_hkClass_getName
 

@@ -20,6 +20,9 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/LOCK_LEVEL.h"
+#include "types/TESActorBase.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -46,16 +49,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DoorLock_lambda_3763db3e_operator_call(void **item);
+    bool DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::DoorLock_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -409,12 +412,15 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
 
 // @f4 0x14030acc0  shared/tesforms/objects/DoorLock.cpp:437
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
+ActorLockData* InitializeFields0And8And10And18And20(ActorLockData* fields) {
+    fields->pActorBase = nullptr;
+    fields->pKey1 = nullptr;
+    fields->pKey2 = nullptr;
+    fields->pOtherKeysA = nullptr;
+    fields->cOtherKeyCount = 0;
+    fields->bHasLockPick = false;
+    fields->bIsAlarmed = false;
+    fields->bIsGuard = false;
     return fields;
 }
 

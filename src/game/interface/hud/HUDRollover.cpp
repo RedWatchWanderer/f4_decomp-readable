@@ -27,6 +27,8 @@
 #include "types/ShowRolloverParameters.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140ab19d0  game/interface/hud/HUDRollover.cpp:101
 namespace ns_HUDRollover_ShowRollover {
@@ -448,12 +450,12 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
 // @f4 0x140ab2050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRollover_lambda_d48d8aa4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRollover_lambda_d48d8aa4_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDRollover_lambda_d48d8aa4_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -462,12 +464,12 @@ bool HUDRollover_lambda_d48d8aa4_operator_call(uint32_t* key, uint64_t* aHandle)
 // @f4 0x140ab20d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRollover_lambda_ff59eef2_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRollover_lambda_ff59eef2_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDRollover_lambda_ff59eef2_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2125,30 +2127,32 @@ void ShowRolloverParameters_dtor(ShowRolloverParameters* record)
 
 // @f4 0x140ab3e40  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_ShowRolloverParameters_operator_assign {
+struct BSTOptional_ShowRolloverParameters { char pad00[0x28]; bool hasValue; };   // the members used here
+
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t ShowRolloverParameters_ctor_HUDRollover();
 uint64_t ShowRolloverParameters_operator_assign();
 
-uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t self, uint64_t arRHS)
+BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_assign(BSTOptional_ShowRolloverParameters* self, BSTOptional_ShowRolloverParameters* arRHS)
 {
-    uint64_t result;
+    BSTOptional_ShowRolloverParameters* result;
     if (!(arRHS == self)) {
-        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(arRHS + 0x28);
+        const uint8_t value141 = arRHS->hasValue;
         if (!(value141 == 0)) {
-            const uint8_t value201 = *reinterpret_cast<const uint8_t*>(self + 0x28);
+            const uint8_t value201 = self->hasValue;
             if (!(value201 == 0)) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
-                *reinterpret_cast<uint8_t*>(self + 0x28) = 1;
+                self->hasValue = true;
             }
         } else {
-            const uint8_t value581 = *reinterpret_cast<const uint8_t*>(self + 0x28);
+            const uint8_t value581 = self->hasValue;
             if (!(value581 == 0)) {
-                BSFixedString_dtor((self + 16));
-                BSFixedString_dtor(self + 0x8);
-                BSFixedString_dtor(self);
-                *reinterpret_cast<uint8_t*>(self + 0x28) = 0;
+                BSFixedString_dtor((reinterpret_cast<uint64_t>(self) + 16));
+                BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x8);
+                BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
+                self->hasValue = false;
             }
         }
     }

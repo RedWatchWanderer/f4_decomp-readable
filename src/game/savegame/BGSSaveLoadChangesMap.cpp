@@ -14,6 +14,7 @@
 #include "shared/HashMap.h"
 #include "shared/BGSChangeFlags.h"
 #include "types/BGSFormChanges.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140cd7f70  game/savegame/BGSSaveLoadChangesMap.cpp:17
 namespace ns_BGSSaveLoadChangesMap_ctor {
@@ -567,10 +568,10 @@ namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call
@@ -795,6 +796,17 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel(Obj
 
 // @f4 0x140cd9320  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BGSFormChanges {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -803,11 +815,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_uint_BGSFormChanges(uint8_t* self)
+void BSTScatterTableBase_dtor_uint_BGSFormChanges(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -816,17 +828,19 @@ void BSTScatterTableBase_dtor_uint_BGSFormChanges(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BGSFormChanges
@@ -1102,6 +1116,8 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSFormChanges(unsigned int* ring
 
 // @f4 0x140cd97c0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry20
 {
 	void* pA;
@@ -1110,11 +1126,11 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSFormChanges(char* apThis, Entry20* apTable)
+void BSTScatterTableKernel_InitializeTable_BGSFormChanges(BSTScatterTableKernel* apThis, Entry20* apTable)
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges

@@ -18,6 +18,12 @@
 #include "shared/LuaState.h"
 #include "shared/Local.h"
 #include "enums/hkbInternal_hks.h"
+#include "layout/hkbInternal_HksObject.h"
+#include "layout/hkbInternal_lua_State.h"
+#include "layout/hks_ApiStack.h"
+#include "layout/hks_CompilerToken.h"
+#include "layout/hks_GarbageCollector.h"
+#include "layout/hks_HksGlobal.h"
 
 // @f4 0x141a39940  Havok/script/vm/virtualmachine/lib/lib-debug.cpp:278
 namespace ns_hkbInternal_hks_debug_getmetatable {
@@ -1176,12 +1182,12 @@ namespace ns_hkbInternal_hks_io_write_file {
 extern uint64_t hkbInternal_luaL_checkudata(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_write_file(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_io_write_file(int64_t s)
+void hkbInternal_hks_io_write_file(layout::hkbInternal_lua_State* s)
 {
   uint64_t *checkudata;
 
   checkudata = (uint64_t *)hkbInternal_luaL_checkudata((uint64_t)(s), (uint64_t)(1), (uint64_t)("FILE*"));
-  hkbInternal_hks_write_file((uint64_t)(s), (uint64_t)(*checkudata), (uint64_t)(2), (uint64_t)((*(int64_t *)(s + 0x48) - *(int64_t *)(s + 0x50)) >> 4));
+  hkbInternal_hks_write_file((uint64_t)(s), (uint64_t)(*checkudata), (uint64_t)(2), (uint64_t)((reinterpret_cast<int64_t>(s->m_apistack.top) - reinterpret_cast<int64_t>(s->m_apistack.base)) >> 4));
   return;
 }
 }   // namespace ns_hkbInternal_hks_io_write_file
@@ -5903,7 +5909,10 @@ int64_t hkbInternal_hks_findRPrevious(int64_t start,int64_t current)
 }
 
 // @f4 0x141a3fb90  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:378
-uint32_t hkbInternal_hks_check_capture(int *rgs,int num)
+namespace ns_hkbInternal_hks_check_capture {
+struct rg_state { int op; int value; char pad08[0x8]; rg_state* out0; };   // the members used here
+
+uint32_t hkbInternal_hks_check_capture(rg_state* rgs,int num)
 {
   uint32_t value1;
   uint32_t value2;
@@ -5911,20 +5920,21 @@ uint32_t hkbInternal_hks_check_capture(int *rgs,int num)
   value1 = 0;
   value2 = 0;
   do {
-    if (rgs == (int *)0x0) {
+    if (rgs == 0) {
 finish:
       return value2 & value1;
     }
-    if ((*rgs == 0x11e) && (rgs[1] == num)) {
+    if ((rgs->op == 0x11e) && (rgs->value == num)) {
       value1 = 1;
     }
-    if ((*rgs == 0x11f) && (rgs[1] == num)) {
+    if ((rgs->op == 0x11f) && (rgs->value == num)) {
       value2 = 1;
       goto finish;
     }
-    rgs = *(int **)(rgs + 4);
+    rgs = rgs->out0;
   } while( true );
 }
+}   // namespace ns_hkbInternal_hks_check_capture
 
 // @f4 0x141a3fbe0  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:406
 void hkbInternal_hks_patchout_handling(int64_t *list,uint64_t out,int64_t out0,int64_t out1)
@@ -8422,12 +8432,12 @@ int table_maxn(lua_State* s)
 namespace ns_hkbInternal_hks_swap {
 extern void hkbInternal_hks_obj_rawseti(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_swap(int64_t s,uint32_t i,uint32_t j)
+void hkbInternal_hks_swap(layout::hkbInternal_lua_State* s,uint32_t i,uint32_t j)
 {
-  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(*(uint64_t *)(s + 0x50)), (uint64_t)(i), (uint64_t)(*(int64_t *)(s + 0x48) + -0x10));
-  *(int64_t *)(s + 0x48) = *(int64_t *)(s + 0x48) + -0x10;
-  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(*(uint64_t *)(s + 0x50)), (uint64_t)(j), (uint64_t)(*(int64_t *)(s + 0x48) + -0x10));
-  *(int64_t *)(s + 0x48) = *(int64_t *)(s + 0x48) + -0x10;
+  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(s->m_apistack.base), (uint64_t)(i), (uint64_t)(reinterpret_cast<int64_t>(s->m_apistack.top) + -0x10));
+  s->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(s->m_apistack.top) + -0x10);
+  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(s->m_apistack.base), (uint64_t)(j), (uint64_t)(reinterpret_cast<int64_t>(s->m_apistack.top) + -0x10));
+  s->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(s->m_apistack.top) + -0x10);
   return;
 }
 }   // namespace ns_hkbInternal_hks_swap
@@ -20562,21 +20572,33 @@ extern "C" void hkbInternal_hks_HksDynamicDestructVector_dtor_Method(LocalHksDyn
 
 // @f4 0x141a49950  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:769
 namespace ns_hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor {
+struct Statement;
+struct Node { char pad00[0x1960]; Statement* m_buffer; Node* m_nextNode; };   // the members used here
+struct HksDynamicDestructVector_Statement   // the members used here
+{
+    layout::hkbInternal_lua_State* m_state;   // 0x00
+    char pad08[0x1978];
+    Node* m_firstNode;   // 0x1980
+    char pad1988[0x8];
+    Statement* m_bufferCurrentPlace;   // 0x1990
+    Statement* m_bufferNextPlace;   // 0x1998
+};
+
 void hkbInternal_hks_MemoryManager_release(__int64, __int64, int, int);
 
-void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(__int64 obj)
+void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(HksDynamicDestructVector_Statement* obj)
 {
-    __int64 ptr;
+    Node* ptr;
     __int64 cursor;
     __int64 ptr2;
     __int64 ptr3;
     __int64 ptr4;
-    __int64 ptr5;
-    __int64 ptr6;
-    __int64 ptr7;
-    if (*(__int64*)(obj + 0x1990) != 0) {
-        ptr = *(__int64*)(obj + 0x1980);
-        cursor = *(__int64*)(ptr + 0x1960);
+    Node* ptr5;
+    layout::hkbInternal_lua_State* ptr6;
+    Node* ptr7;
+    if (obj->m_bufferCurrentPlace != 0) {
+        ptr = obj->m_firstNode;
+        cursor = reinterpret_cast<__int64>(ptr->m_buffer);
         if (cursor != 0) {
             again:
             ptr2 = *(__int64*)((char*)*(__int64*)(cursor + 0x620) + 0x608);
@@ -20588,29 +20610,29 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor(__int64 obj)
                     ptr2 = ptr4;
                 } while (ptr4 != 0);
             }
-            if (cursor == *(__int64*)(ptr + 0x1960) + 4872) {
-                ptr = *(__int64*)(ptr + 0x1968);
+            if (cursor == reinterpret_cast<__int64>(ptr->m_buffer) + 4872) {
+                ptr = ptr->m_nextNode;
                 if (ptr != 0) {
-                    cursor = *(__int64*)(ptr + 0x1960);
+                    cursor = reinterpret_cast<__int64>(ptr->m_buffer);
                     goto done;
                 }
                 cursor = 0;
-                ptr = 0;
+                ptr = nullptr;
                 goto done;
             }
             cursor += 1624;
             done:
-            if (cursor != *(__int64*)(obj + 0x1998)) {
+            if (cursor != reinterpret_cast<__int64>(obj->m_bufferNextPlace)) {
                 if (cursor != 0) goto again;
             }
         }
     }
-    ptr5 = *(__int64*)((char*)*(__int64*)(obj + 0x1980) + 0x1968);
+    ptr5 = obj->m_firstNode->m_nextNode;
     if (ptr5 != 0) {
         do {
-            ptr6 = *(__int64*)obj;
-            ptr7 = *(__int64*)(ptr5 + 0x1968);
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(ptr6 + 0x10), ptr5, 6520, hkbInternal::hks::Alloc_Dynamic_Buffer);
+            ptr6 = obj->m_state;
+            ptr7 = ptr5->m_nextNode;
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(ptr6->m_global), reinterpret_cast<__int64>(ptr5), 6520, hkbInternal::hks::Alloc_Dynamic_Buffer);
             ptr5 = ptr7;
         } while (ptr7 != 0);
     }
@@ -21133,59 +21155,71 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_LoopState(hkbInternal::hks::V
 
 // @f4 0x141a4a020  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:769
 namespace ns_hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription {
+class UpvalueDescription;
+struct Node { char pad00[0x80]; UpvalueDescription* m_buffer; Node* m_nextNode; };   // the members used here
+struct HksDynamicDestructVector_UpvalueDescription   // the members used here
+{
+    layout::hkbInternal_lua_State* m_state;   // 0x00
+    char pad08[0x98];
+    Node* m_firstNode;   // 0xa0
+    char pada8[0x8];
+    UpvalueDescription* m_bufferCurrentPlace;   // 0xb0
+    UpvalueDescription* m_bufferNextPlace;   // 0xb8
+};
+
 void hkbInternal_hks_MemoryManager_release(__int64, __int64, int, int);
 
-void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(__int64 self)
+void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(HksDynamicDestructVector_UpvalueDescription* self)
 {
-    __int64 v1003;
-    __int64 v1004;
+    HksDynamicDestructVector_UpvalueDescription* v1003;
+    Node* v1004;
     __int64 v1005;
-    __int64 v1006;
+    UpvalueDescription* v1006;
     __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1010;
-    __int64 v1011;
+    Node* v1008;
+    Node* v1009;
+    layout::hkbInternal_lua_State* v1010;
+    Node* v1011;
     unsigned int v1012;
-    __int64 v1013;
+    layout::hks_HksGlobal* v1013;
     unsigned int v1014;
-    v1003 = (__int64)((__int64)(self));
-    if ((__int64)*(__int64*)((char*)((__int64)(self)) + 176) != (__int64)0) {
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 160));
-        v1005 = (__int64)(*(__int64*)((char*)(v1004) + 128));
+    v1003 = self;
+    if ((__int64)self->m_bufferCurrentPlace != (__int64)0) {
+        v1004 = self->m_firstNode;
+        v1005 = (__int64)(v1004->m_buffer);
         if (v1005 != (__int64)0) {
             LocalL:;
-            v1006 = (__int64)(*(__int64*)((char*)(v1004) + 128));
-            v1007 = (__int64)(v1006 + (__int64)112);
+            v1006 = v1004->m_buffer;
+            v1007 = (__int64)(reinterpret_cast<__int64>(v1006) + (__int64)112);
             if (v1005 == v1007) {
-                v1004 = (__int64)(*(__int64*)((char*)(v1004) + 136));
+                v1004 = v1004->m_nextNode;
                 if (v1004 != (__int64)0) {
-                    v1005 = (__int64)(*(__int64*)((char*)(v1004) + 128));
+                    v1005 = (__int64)(v1004->m_buffer);
                     goto LCopy;
                 }
                 std::atomic_signal_fence(std::memory_order_seq_cst);
                 v1005 = (unsigned int)((unsigned int)0);
-                v1004 = (unsigned int)((unsigned int)0);
+                v1004 = nullptr;
                 goto LCopy;
             }
             v1005 = (__int64)(v1005 + (__int64)16);
             LCopy:;
-            if (v1005 != (__int64)*(__int64*)((char*)(v1003) + 184)) {
+            if (v1005 != (__int64)v1003->m_bufferNextPlace) {
                 if (v1005 != (__int64)0) goto LocalL;
             }
         }
     }
-    v1008 = (__int64)(*(__int64*)((char*)(v1003) + 160));
-    v1009 = (__int64)(*(__int64*)((char*)(v1008) + 136));
+    v1008 = v1003->m_firstNode;
+    v1009 = v1008->m_nextNode;
     if (v1009 != (__int64)0) {
         do {
-            v1010 = (__int64)(*(__int64*)((char*)(v1003)));
-            v1011 = (__int64)(*(__int64*)((char*)(v1009) + 136));
+            v1010 = v1003->m_state;
+            v1011 = v1009->m_nextNode;
             v1012 = (unsigned int)((int)33);
-            v1013 = (__int64)(*(__int64*)((char*)(v1010) + 16));
+            v1013 = v1010->m_global;
             v1014 = (unsigned int)(v1012 + (unsigned int)119);
             hkbInternal_hks_MemoryManager_release((__int64)(v1013), (__int64)(v1009), (int)((int)(v1014)), (int)((int)(v1012)));
-            v1009 = (__int64)(v1011);
+            v1009 = v1011;
         } while (v1011 != (__int64)0);
     }
     return;
@@ -22053,9 +22087,9 @@ CopyObject* hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign(CopyObj
 
 // @f4 0x141a4ae00  Havok/script/vm/virtualmachine/compiler/CompilerLexer.h:134
 // Compare the token's leading integer identifier to the supplied value.
-bool hkbInternal_hks_CompilerToken_operator_eq(const int* token, int other)
+bool hkbInternal_hks_CompilerToken_operator_eq(const layout::hks_CompilerToken* token, int other)
 {
-    return *token == other;
+    return token->m_id == other;
 }
 
 // @f4 0x141a4ae10  Havok/script/vm/luaplus/LuaObject.inl:83
@@ -23901,31 +23935,36 @@ namespace ns_hkbInternal_hks_callCFunction {
 typedef void (*Callback1V)(uint64_t);
 extern void hkbInternal_hksi_luaL_error(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_callCFunction(int64_t s,int64_t cc)
+void hkbInternal_hks_callCFunction(layout::hkbInternal_lua_State* s,int64_t cc)
 {
   uint64_t value1;
 
   value1 = *(uint64_t *)(cc + 0x10);
-  *(int *)(s + 0x98) = *(int *)(s + 0x98) + 1;
-  if (0x80 < *(int *)(s + 0x98)) {
+  s->m_numberOfCCalls = s->m_numberOfCCalls + 1;
+  if (0x80 < s->m_numberOfCCalls) {
     hkbInternal_hksi_luaL_error((uint64_t)(s), (uint64_t)("C stack overflow: too many (%d) nested C function calls.\n"), (uint64_t)(0x80));
   }
   ((Callback1V)(value1))((uint64_t)(s));
-  *(int *)(s + 0x98) = *(int *)(s + 0x98) + -1;
+  s->m_numberOfCCalls = s->m_numberOfCCalls + -1;
   return;
 }
 }   // namespace ns_hkbInternal_hks_callCFunction
 
 // @f4 0x141a4cdc0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:103
-uint64_t hkbInternal_hks_HksStaticVector_canPush(int64_t self)
+namespace ns_hkbInternal_hks_HksStaticVector_canPush {
+struct Entry;
+struct HksStaticVector_Entry { char pad00[0x168]; Entry* m_data; Entry* m_currentPosition; };   // the members used here
+
+uint64_t hkbInternal_hks_HksStaticVector_canPush(HksStaticVector_Entry* self)
 {
-  if ((*(uint64_t *)(self + 0x170) < *(uint64_t *)(self + 0x168)) ||
-     ((uint32_t)((int64_t)(*(uint64_t *)(self + 0x170) - *(uint64_t *)(self + 0x168)) / 0x18) <
+  if ((reinterpret_cast<uint64_t>(self->m_currentPosition) < reinterpret_cast<uint64_t>(self->m_data)) ||
+     ((uint32_t)((int64_t)(reinterpret_cast<uint64_t>(self->m_currentPosition) - reinterpret_cast<uint64_t>(self->m_data)) / 0x18) <
       0xe)) {
     return 1;
   }
   return 0;
 }
+}   // namespace ns_hkbInternal_hks_HksStaticVector_canPush
 
 // @f4 0x141a4ce00  Havok/script/vm/virtualmachine/hksstruct.inl:26
 namespace ns_hkbInternal_hks_StructSlot_checkAssignmentType {
@@ -25789,9 +25828,9 @@ void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context,
 extern unsigned char hkbInternal_hks_s_compilerTypeName_2[];
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
-__int64 hkbInternal_hks_HashTable_Create(__int64, int, int);
+__int64 hkbInternal_hks_HashTable_Create(layout::hkbInternal_lua_State*, int, int);
 
-__int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, __int64 obj2, int value, int value2, __int64 obj3)
+__int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout::hkbInternal_lua_State* obj2, int value, int value2, layout::hkbInternal_HksObject* obj3)
 {
     struct Locals {
         int first;
@@ -25799,21 +25838,21 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, __int64
         __int64 third;
     } locals;
     __int64 ptr;
-    __int64 ptr2;
+    layout::hks_HksGlobal* ptr2;
     __int64 ptr3;
     __int64 value3;
     __int64 result = *(__int64*)(obj + 0x28);
     if (result == 0) {
         ptr = *(__int64*)(obj + 0x18);
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(obj2, (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)*(int*)obj3 & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(obj2), (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)((unsigned int)obj3->t & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
         }
         result = hkbInternal_hks_HashTable_Create(obj2, (unsigned int)value, (unsigned int)value2);
         locals.first = 5;
         *(__int64*)(obj + 0x28) = result;
-        ptr2 = *(__int64*)(obj2 + 0x10);
+        ptr2 = obj2->m_global;
         locals.third = result;
-        ptr3 = ptr2 + 88;
+        ptr3 = reinterpret_cast<__int64>(&ptr2->m_collector);
         value3 = result;
         if (*(int*)(ptr3 + 0x60) == 1) {
             hkbInternal_hks_GarbageCollector_writeBarrier(ptr3, obj, (__int64)&locals);
@@ -25928,9 +25967,9 @@ HashTable* StructInst::ensureBackTableForNumberInsert(lua_State* s, unsigned int
 namespace ns_hkbInternal_hks_StructInst_ensureBackTableForStringInsert {
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
-__int64 hkbInternal_hks_HashTable_Create(__int64, int, int);
+__int64 hkbInternal_hks_HashTable_Create(layout::hkbInternal_lua_State*, int, int);
 
-__int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, __int64 s, unsigned int arraySize, unsigned int hashSize, __int64 key)
+__int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, layout::hkbInternal_lua_State* s, unsigned int arraySize, unsigned int hashSize, __int64 key)
 {
     struct Locals {
         int first;
@@ -25938,21 +25977,21 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, _
         __int64 third;
     } tk;
     __int64 ptr;
-    __int64 ptr2;
+    layout::hks_HksGlobal* ptr2;
     __int64 ptr3;
     __int64 value4;
     __int64 result = *(__int64*)(obj + 0x28);
     if (result == 0) {
         ptr = *(__int64*)(obj + 0x18);
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(s, (__int64)"Key '%s' is not defined on instances of structure '%s'.", key + 20, *(__int64*)(ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(s), (__int64)"Key '%s' is not defined on instances of structure '%s'.", key + 20, *(__int64*)(ptr + 0x18) + 20);
         }
         result = hkbInternal_hks_HashTable_Create(s, (unsigned int)arraySize, (unsigned int)hashSize);
         tk.first = 5;
         *(__int64*)(obj + 0x28) = result;
-        ptr2 = *(__int64*)(s + 0x10);
+        ptr2 = s->m_global;
         tk.third = result;
-        ptr3 = ptr2 + 88;
+        ptr3 = reinterpret_cast<__int64>(&ptr2->m_collector);
         value4 = result;
         if (*(int*)(ptr3 + 0x60) == 1) {
             hkbInternal_hks_GarbageCollector_writeBarrier(ptr3, obj, (__int64)&tk);

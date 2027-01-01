@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/NiCamera.h"
+#include "layout/BSTArray_CameraStateData.h"
 
 // @f4 0x141d21220  bsgraphics/BSGraphicsState.cpp:108
 namespace ns_BSGraphics_State_ctor {
@@ -266,19 +267,21 @@ void BSGraphics::State::SetCameraData(const NiCamera* apCamera, bool aAddJitter,
 
 // @f4 0x141d21650  bsgraphics/BSGraphicsState.cpp:158
 namespace ns_BSGraphics_State_CacheCameraData {
+struct State { char pad00[0x140]; layout::BSTArray_CameraStateData kCameraDataCacheA; };   // the members used here
+
 extern void BSGraphics_State_BuildCameraStateData(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t BSGraphics_State_FindCameraStateData(void);
 extern uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(uint64_t);
 
-void BSGraphics_State_CacheCameraData(int64_t self,uint64_t apCamera,bool aAddJitter)
+void BSGraphics_State_CacheCameraData(State* self,uint64_t apCamera,bool aAddJitter)
 {
   uint32_t add;
   int64_t value2;
 
   value2 = BSGraphics_State_FindCameraStateData();
   if (value2 == 0) {
-    add = (uint32_t)(BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add((uint64_t)(self + 0x140)));
-    value2 = (uint64_t)add * 0x250 + *(int64_t *)(self + 0x140);
+    add = (uint32_t)(BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add((uint64_t)(&self->kCameraDataCacheA)));
+    value2 = (uint64_t)add * 0x250 + reinterpret_cast<int64_t>(self->kCameraDataCacheA.pBuffer);
   }
   BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), (uint64_t)(apCamera), (uint64_t)(aAddJitter));
   return;
@@ -1279,9 +1282,9 @@ inline __int64 ehdtor(__int64 a0)
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
-int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
+int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArray_CameraStateData* self)
 {
-    __int64 v1002;
+    layout::BSTArray_CameraStateData* v1002;
     __int64 v1003;
     __int64 v1004;
     unsigned int v1005;
@@ -1295,13 +1298,13 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
     __int64 v1025;
     __int64 v1026;
     unsigned int v1027;
-    v1002 = (__int64)((__int64)(self));
+    v1002 = self;
     v1003 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     {
         LFrame lframe(v1003, (__int64)(self));
         v1004 = (__int64)((__int64)(self) + (__int64)16);
         v1005 = (unsigned int)((int)592);
-        v1006 = (unsigned int)(*(int*)((char*)(v1002) + 8));
+        v1006 = (unsigned int)(static_cast<int>(v1002->iAllocSize));
         v1007 = (__int64)((__int64)&lframe);
         iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(v1007), (int)((int)(v1006)), (int)((int)(v1005)));
         v1021 = (unsigned int)(iindex);
@@ -1309,7 +1312,7 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
     if (iindex != (unsigned int)(-1)) {
         v1022 = (unsigned int)(v1021);
         v1023 = (__int64)(v1022 * (__int64)592);
-        v1024 = (__int64)(v1023 + (__int64)*(__int64*)((char*)(v1002)));
+        v1024 = (__int64)(v1023 + (__int64)v1002->pBuffer);
         if (v1024 != (__int64)0) {
             v1025 = (unsigned int)((unsigned int)0);
             *(int*)((char*)(v1024)) = (int)((unsigned int)(v1025));
@@ -1423,14 +1426,14 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 }
 
 // @f4 0x141d239f0  bscore/BSTArray.inl:308
-uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::BSTArray_CameraStateData* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = arg1->iSize;
     if (!(value1 != 0)) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x250) + value2);
     return arg2;
 }

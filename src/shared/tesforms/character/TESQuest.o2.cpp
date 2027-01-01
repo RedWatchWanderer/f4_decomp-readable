@@ -56,6 +56,12 @@
 #include "types/BGSQuestObjective.h"
 #include "enums/BSContainer.h"
 #include "types/TESQuest.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLocationReferenceIDArray.h"
+#include "layout/BGSRefAlias.h"
+#include "layout/BGSRefAlias_GenericFillData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTArray_unsigned_int.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -2197,20 +2203,24 @@ BSContainer::ForEachResult (CheckUnloadedRefsFunctor::*const pUse)(TESForm*) = &
 }   // namespace ns_CheckUnloadedRefsFunctor_operator_call
 
 // @f4 0x1405f05c0  shared/tesforms/character/TESQuest.cpp:7865
+namespace ns_FindForceIntoFunc_operator_call {
+struct FindForceIntoFunc { bool bFound; char pad01[0x3]; unsigned int uiSearchID; };   // the members used here
+
 uint64_t BGSBaseAlias_QForceToAlias(uint64_t);
 
-bool FindForceIntoFunc_operator_call(uint64_t arg1, uint64_t arg2)
+bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
     if (!(arg2 == 0)) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+        const uint32_t value221 = arg1->uiSearchID;
         if (!(static_cast<uint32_t>(callResult171) != value221)) {
-            *reinterpret_cast<uint8_t*>(arg1) = 1;
+            arg1->bFound = true;
         }
     }
-    const uint8_t value321 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value321 = arg1->bFound;
     return value321 == static_cast<uint8_t>(0);
 }
+}   // namespace ns_FindForceIntoFunc_operator_call
 
 // @f4 0x1405f0620  shared/tesforms/character/TESQuest.cpp:2359
 namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call {
@@ -3608,24 +3618,26 @@ uint32_t BSTArray_TESTopic_BSTArrayHeapAllocator_Add(PointerArray* array, void* 
 
 // @f4 0x1405f1830  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add {
+struct BSTArray_BGSLocationReferenceIDArray { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 uint8_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(uint8_t *, uint8_t *);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
-uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(uint8_t *self, uint8_t *aValue)
+uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(BSTArray_BGSLocationReferenceIDArray* self, BGSLocationReferenceIDArray* aValue)
 {
     uint32_t addUninitialized;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    m_s18.f1 = self;
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x20);
+    m_s18.f1 = reinterpret_cast<uint8_t*>(self);
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x20 + *(int64_t *)self), v2 != (uint64_t *)0x0)) {
-        *v2 = *(uint64_t *)aValue;
-        BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(aValue + 8));
+    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != (uint64_t *)0x0)) {
+        *v2 = reinterpret_cast<uint64_t>(aValue->pLocation);
+        BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(&aValue->ReferenceIDArray));
     }
     return addUninitialized;
 }
@@ -4204,12 +4216,12 @@ struct TESQuest
     uint64_t pTextGlobalA;
     uint32_t uiTotalRefsAliased;
     uint32_t unk2B4;
-    bool AddUniqueAliasedRefAt(uint32_t index, uint32_t* value);
+    bool AddUniqueAliasedRefAt(uint32_t index, layout::BSPointerHandle_TESObjectREFR* value);
 };
 
-void BSTArray_Add_BSPointerHandle_4(Record* record, uint32_t* value);
+void BSTArray_Add_BSPointerHandle_4(Record* record, layout::BSPointerHandle_TESObjectREFR* value);
 
-bool TESQuest::AddUniqueAliasedRefAt(uint32_t auiAliasIndex, uint32_t* ahRef)
+bool TESQuest::AddUniqueAliasedRefAt(uint32_t auiAliasIndex, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     Record* record = &hAliasedHandlesA_pBuffer[auiAliasIndex];
     uint32_t count = record->count;
@@ -4220,7 +4232,7 @@ bool TESQuest::AddUniqueAliasedRefAt(uint32_t auiAliasIndex, uint32_t* ahRef)
         uint32_t* entries = (record->flags & 0x80000000)
             ? (uint32_t*)&record->data
             : record->data;
-        if (entries[i] == *ahRef)
+        if (entries[i] == ahRef->iBits)
             found = i;
     }
 
@@ -4997,20 +5009,22 @@ void BSTTupleTESFileUintArray::Clear(bool abFreeMemory)
 
 // @f4 0x1405f2b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear {
+struct BSTArray_BGSLocationReferenceIDArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(BSTArray_BGSLocationReferenceIDArray* self,char abFreeMemory)
 
 {
   int64_t *value1;
   uint64_t value2;
 
-  if (*self != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value1 = (int64_t *)(*self + 8);
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      value1 = (int64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 8);
+      value2 = (uint64_t)self->iSize;
       do {
         if (*value1 != 0) {
           BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -5025,7 +5039,7 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(int64_t *s
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -5848,14 +5862,14 @@ void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 extern "C" long _InterlockedDecrement(long* value);
 
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(uint32_t* aHandle)
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(layout::BSPointerHandle_TESObjectREFR* aHandle)
 {
-    if (*aHandle == 0)
+    if (aHandle->iBits == 0)
         return;
 
     BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lock);
 
-    uint32_t id = *aHandle;
+    uint32_t id = aHandle->iBits;
     uint32_t index = id & 0x1FFFFF;
     HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[index];
 
@@ -5886,7 +5900,7 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQues
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead = index;
     }
 
-    *aHandle = 0;
+    aHandle->iBits = 0;
     BSReadWriteLock_UnlockWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lock);
 }
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest
@@ -6415,10 +6429,13 @@ void* ConcreteFormFactory_TESQuest_80_GetFormName(UnkObject* self) {
 
 // @f4 0x1405f3f10  bscore/BSTArray.inl:865
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_GetIndex {
-int64_t BSTArray_BGSScene_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
+struct BSTArrayIterator_BGSScene { BGSScene** pCurrent; };   // the members used here
+struct BSTArray_BGSScene { void* pBuffer; };   // the members used here
+
+int64_t BSTArray_BGSScene_BSTArrayHeapAllocator_GetIndex(BSTArray_BGSScene* rcx, BSTArrayIterator_BGSScene* aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
-    int64_t b = *reinterpret_cast<int64_t*>(rcx);
+    int64_t a = reinterpret_cast<int64_t>(aWhere->pCurrent);
+    int64_t b = reinterpret_cast<int64_t>(rcx->pBuffer);
     return (a - b) >> 3;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_GetIndex
@@ -8115,9 +8132,9 @@ int32_t BGSRefAlias_QClosestToAlias_Value::BGSRefAlias_QClosestToAlias() const
 // @f4 0x1405f5750  shared/tesforms/character/BGSRefAlias.h:465
 namespace ns_BGSRefAlias_QConditionalFillData_TESQuest {
 // src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(uint16_t* fields) {
-    if (fields[16] == 0x0) {
-        return fields + 20;
+uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(layout::BGSRefAlias* fields) {
+    if (fields->eFillType == 0x0) {
+        return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
     return nullptr;
 }

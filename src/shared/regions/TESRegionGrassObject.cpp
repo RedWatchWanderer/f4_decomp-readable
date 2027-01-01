@@ -12,6 +12,10 @@
 #include "types/TESRegionGrassObject.h"
 #include "types/TESLandTexture.h"
 #include "enums/REGION_OBJECT_ID.h"
+#include "BSFixedString.h"
+#include "NiPoint2.h"
+#include "types/TESRegionPoint.h"
+#include "layout/TESGrass.h"
 
 // @f4 0x140290d70  shared/regions/TESRegionGrassObject.cpp:53
 namespace ns_TESRegionGrassObject_ctor {
@@ -141,16 +145,16 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
 // @f4 0x1402912b0  shared/regions/TESRegionGrassObject.cpp:315
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
+uint32_t TESRegionGrassObject_ValidObject(layout::TESGrass* apObject)
 {
     if (!(apObject != 0)) {
         return TESRegionGrassObject::RGOV_INVALID_GENERAL;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apObject + 0x10);
+    const uint32_t value1 = apObject->iFormFlags;
     if (!((static_cast<uint8_t>((value1 >> 5)) & 1) == 0)) {
         return TESRegionGrassObject::RGOV_INVALID_DELETED;
     }
-    const uint64_t callResult1 = BSFixedString_QLength((apObject + 0x70));
+    const uint64_t callResult1 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&apObject->cModel)));
     return (static_cast<uint32_t>(callResult1) == 0) ? TESRegionGrassObject::RGOV_INVALID_MODEL_LENGTH : TESRegionGrassObject::RGOV_VALID;
 }
 
@@ -281,9 +285,9 @@ void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTe
 }
 
 // @f4 0x140291530  shared/regions/TESRegionPoint.h:46
-void TESRegionPoint_SetX(float* value, float afX)
+void TESRegionPoint_SetX(TESRegionPoint* value, float afX)
 {
-    *value = afX;
+    value->Point.x = afX;
 }
 
 // @f4 0x140291540  shared/regions/TESRegionPoint.h:47

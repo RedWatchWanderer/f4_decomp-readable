@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "fields/BGSRetargetOnDeleteExtraData.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1400371b0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:17
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
@@ -21,11 +22,11 @@ public:
     char pad[0x1d];
 };
 
-BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDeleteExtraData* self, uint32_t* arhObjectToRetarget)
+BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDeleteExtraData* self, layout::BSPointerHandle_TESObjectREFR* arhObjectToRetarget)
 {
     NiExtraData_ctor(self);
     self->BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData();
-    ((fields::BGSRetargetOnDeleteExtraData *)self)->hObjectToRetarget_iBits = *arhObjectToRetarget;
+    ((fields::BGSRetargetOnDeleteExtraData *)self)->hObjectToRetarget_iBits = arhObjectToRetarget->iBits;
     *(uint8_t *)&((fields::BGSRetargetOnDeleteExtraData *)self)->bShouldRetarget = 1;
     return self;
 }

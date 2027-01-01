@@ -17,6 +17,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTSingletonSDM.h"
 #include "types/TESObjectCELL.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x140267cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NVFlex_lambda_3917b636_operator_call {
@@ -780,33 +781,45 @@ NVFlex::FlexThread::FlexThread() : workReady(0, 1), workFinished(0, 1)
 
 // @f4 0x140269e60
 namespace ns_NVFlex_SpawnDebrisEvent_ctor {
+struct SpawnDebrisEvent   // the members used here
+{
+    TESObjectCELL* cell;   // 0x00
+    float force;   // 0x08
+    float decalSize;   // 0x0c
+    const char* nifName;   // 0x10
+    BSFixedString matName;   // 0x18
+    const char* collideeName;   // 0x20
+    NiPoint3 hitLoc;   // 0x28
+    NiPoint3 n;   // 0x34
+};
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t NVFlex_SpawnDebrisEvent_ctor(uint64_t self, uint64_t arg2)
+SpawnDebrisEvent* NVFlex_SpawnDebrisEvent_ctor(SpawnDebrisEvent* self, SpawnDebrisEvent* arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x10) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>((self + 0x18) - 0xc) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>((arg2 + 0x18) - 0x8);
-    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x8) = value7;
-    BSFixedString_ctor_2((self + 0x18), (arg2 + 0x18));
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0x34) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value22;
+    TESObjectCELL* value1 = arg2->cell;
+    self->cell = value1;
+    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&arg2->force);
+    *reinterpret_cast<uint32_t*>(&self->force) = value3;
+    const uint32_t value5 = *reinterpret_cast<uint32_t*>(&arg2->decalSize);
+    *reinterpret_cast<uint32_t*>(&self->decalSize) = value5;
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg2->nifName);
+    self->nifName = reinterpret_cast<const char*>(value7);
+    BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->matName)), (reinterpret_cast<uint64_t>(&arg2->matName)));
+    const uint64_t value10 = reinterpret_cast<uint64_t>(arg2->collideeName);
+    self->collideeName = reinterpret_cast<const char*>(value10);
+    const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.x);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.x) = value12;
+    const uint32_t value14 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.y);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.y) = value14;
+    const uint32_t value16 = *reinterpret_cast<uint32_t*>(&arg2->hitLoc.z);
+    *reinterpret_cast<uint32_t*>(&self->hitLoc.z) = value16;
+    const uint32_t value18 = *reinterpret_cast<uint32_t*>(&arg2->n.x);
+    *reinterpret_cast<uint32_t*>(&self->n.x) = value18;
+    const uint32_t value20 = *reinterpret_cast<uint32_t*>(&arg2->n.y);
+    *reinterpret_cast<uint32_t*>(&self->n.y) = value20;
+    const uint32_t value22 = *reinterpret_cast<uint32_t*>(&arg2->n.z);
+    *reinterpret_cast<uint32_t*>(&self->n.z) = value22;
     return self;
 }
 }   // namespace ns_NVFlex_SpawnDebrisEvent_ctor
@@ -969,19 +982,21 @@ void NVFlex_SpawnExplosionEventArray::BSTArray_NVFlex_SpawnExplosionEvent_BSTArr
 namespace ns_BSSemaphore_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
 
-int BSSemaphore_dtor(void** apThis)
+int BSSemaphore_dtor(BSSemaphore* apThis)
 {
-	return CloseHandle(*apThis);
+	return CloseHandle(apThis->hSemaphore);
 }
 }   // namespace ns_BSSemaphore_dtor
 
 // @f4 0x14026a110  bscore/win32/bssemaphore_win32.inl:28
 namespace ns_BSSemaphoreBase_dtor {
+struct BSSemaphoreBase { void* hSemaphore; };   // the members used here
+
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
 
-int BSSemaphoreBase_dtor(void** apThis)
+int BSSemaphoreBase_dtor(BSSemaphoreBase* apThis)
 {
-	return CloseHandle(*apThis);
+	return CloseHandle(apThis->hSemaphore);
 }
 }   // namespace ns_BSSemaphoreBase_dtor
 

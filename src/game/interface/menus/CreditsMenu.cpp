@@ -10,6 +10,8 @@
 #include "shared/NiRefObj.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UI_MESSAGE_RESULTS.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
@@ -297,14 +299,14 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* handles, void* 
 struct LocalVisitor {
     uint32_t id;
 
-    bool CreditsMenu_lambda_32b8b680_operator_call(void* const* object);
+    bool CreditsMenu_lambda_32b8b680_operator_call(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* object);
 };
 
-bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(void* const* aHandle)
+bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -315,10 +317,10 @@ namespace ns_CreditsMenu_lambda_953bc5b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** aHandle)
+bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CreditsMenu_lambda_953bc5b7_operator_call

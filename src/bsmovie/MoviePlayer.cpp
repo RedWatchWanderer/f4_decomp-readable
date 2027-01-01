@@ -175,6 +175,8 @@ void Movie_dtor(Movie* apThis)
 
 // @f4 0x1424837d0  bsmovie/MoviePlayer.cpp:100
 namespace ns_Movie_Play {
+struct PlaybackSettings { char pad00[0x18]; unsigned char Options; };   // the members used here
+
 struct MoviePlayer
 {
     virtual void Slot0();
@@ -191,11 +193,11 @@ extern void Movie_Stop(void* processor);
 
 struct SessionProcessor
 {
-    bool RunWithSessions(void* options);
+    bool RunWithSessions(PlaybackSettings* options);
 };
 
 // src: reasoned name; runs a processor with optional paired sessions and reports input completion.
-bool SessionProcessor::RunWithSessions(void* arSettings)
+bool SessionProcessor::RunWithSessions(PlaybackSettings* arSettings)
 {
     void* processor = this;
     char* state = static_cast<char*>(processor);
@@ -206,11 +208,11 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
     *(state + 0x34) = false;
     if (bresult) {
 
-    if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
+    if (static_cast<char>(arSettings->Options) & 0x10)
         pMoviePlayer->MuteAudio();
-    if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
+    if (static_cast<char>(arSettings->Options) & 0x20)
         pMoviePlayer->PauseMusic();
-    while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 8) != 0)) {
+    while (Movie_Update(processor, (arSettings->Options & 2) != 0, (arSettings->Options & 8) != 0)) {
     }
 
     void* input = *reinterpret_cast<void**>(state + 8);
@@ -218,9 +220,9 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
         static_cast<char*>(input) + 8);
     bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
     Movie_Stop(processor);
-    if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
+    if (static_cast<char>(arSettings->Options) & 0x10)
         pMoviePlayer->UnmuteAudio();
-    if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
+    if (static_cast<char>(arSettings->Options) & 0x20)
         pMoviePlayer->UnPauseMusic();
     bresult = complete;
     }

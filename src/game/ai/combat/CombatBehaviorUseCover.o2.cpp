@@ -75,6 +75,10 @@
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "layout/BGSSaveGameBuffer.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
 
 // @f4 0x1411d00a0  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
@@ -351,10 +355,10 @@ typedef uint64_t code_t(...);
 
 
 extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread;
-void CombatBehaviorThread_Ascend(int64_t a1);
-void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* a1);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* a1,uint32_t a2);
 
-void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_CombatBehaviorContextCover(int64_t self,int64_t apThread)
+void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_CombatBehaviorContextCover(int64_t self,CombatBehaviorThread* apThread)
 {
   int64_t l1;
   int64_t *pl2;
@@ -373,7 +377,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_CombatBeha
     return;
   }
   if (*(char *)(self + 0x30) != '\0') {
-    *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
+    apThread->eStatus = 1;
   }
   CombatBehaviorThread_Ascend(apThread);
   return;
@@ -1598,13 +1602,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector {
 class CombatBehaviorTreeNodeObjectBase
 {
 public:
-    virtual void CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(void* node);
+    virtual void CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_RandomChoiceChildSelector
 
@@ -1879,13 +1883,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Exit {
 class CombatBehaviorTreeNodeObjectBase
 {
 public:
-    virtual void Exit(void* node);
+    virtual void Exit(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::Exit(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::Exit(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Exit
 
@@ -1894,16 +1898,16 @@ extern "C" {
     void CombatBehaviorWaitBehindCover_dtor(void* param1);
 }
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Exit(void* param_self, void* param_arg1) {
-    uint32_t* arg1_uint32 = (uint32_t*)param_arg1;
-    uint32_t val = arg1_uint32[3];
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Exit(void* param_self, layout::CombatBehaviorThread* param_arg1) {
+    layout::CombatBehaviorThread* arg1_uint32 = param_arg1;
+    uint32_t val = arg1_uint32->Stack.uiSize;
 
-    uint64_t* base_ptr = (uint64_t*)param_arg1;
-    void* target_ptr = (void*)(base_ptr[0] + (val - 0x20));
+    layout::CombatBehaviorThread* base_ptr = param_arg1;
+    void* target_ptr = (void*)(reinterpret_cast<uint64_t>(base_ptr->Stack.pBuffer) + (val - 0x20));
 
     CombatBehaviorWaitBehindCover_dtor(target_ptr);
 
-    arg1_uint32[3] -= 0x20;
+    arg1_uint32->Stack.uiSize -= 0x20;
 }
 
 // @f4 0x1411d1270  game/ai/combat/CombatBehaviorContext.inl:35
@@ -6175,10 +6179,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Save
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_SaveGame(void* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apThread)));
-    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
     AITimer_SaveGame(obj + 4, apSaveGameBuffer);
     AITimer_SaveGame(obj + 0xC, apSaveGameBuffer);
@@ -6192,10 +6196,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorBlindFireFr
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorBlindFireFromCover(void* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorBlindFireFromCover(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apThread)));
-    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
     AITimer_SaveGame(obj + 4, apSaveGameBuffer);
     AITimer_SaveGame(obj + 0xC, apSaveGameBuffer);
@@ -6467,10 +6471,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Save
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_SaveGame(void* self, void* apThread, void* apSaveGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = *reinterpret_cast<uint8_t**>(apThread);
-    uint32_t offset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x120);
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
 
     AITimer_SaveGame(obj + 0x18, apSaveGameBuffer);
@@ -6860,22 +6864,24 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover(Owner* owner, BG
 
 // @f4 0x1411d5d10  game/ai/combat/CombatBehaviorUseCover.cpp:1603
 namespace ns_CombatChangePositionPathController_SaveGame {
-uint64_t CombatPathController_SaveGame();
-uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
+struct CombatChangePositionPathController { char pad00[0x18]; unsigned int uiDirection; };   // the members used here
 
-uint64_t CombatChangePositionPathController_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+uint64_t CombatPathController_SaveGame();
+uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
+
+uint64_t CombatChangePositionPathController_SaveGame(CombatChangePositionPathController* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathController_SaveGame();
-    const uint32_t value261 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    const uint32_t value291 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value351 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const uint32_t value261 = self->uiDirection;
+    const uint32_t value291 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t value351 = apSaveGameBuffer->iBufferSize;
     if (!((value291 + 4) <= value351)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value291 + 4));
     }
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value501 = apSaveGameBuffer->iBufferPosition;
+    const uint64_t value531 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value501) + value531) = value261;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value291 + 4);
+    apSaveGameBuffer->iBufferPosition = (value291 + 4);
     return value531;
 }
 }   // namespace ns_CombatChangePositionPathController_SaveGame
@@ -8144,10 +8150,10 @@ uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update()
 // @f4 0x1411d6bc0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 void CombatBehaviorLoop_Update(void *adjusted);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Update(void *, void *object) {
-  char *bytes = static_cast<char *>(object);
-  uint32_t offset = *reinterpret_cast<const uint32_t *>(bytes + 0x120);
-  char *base = static_cast<char *>(*reinterpret_cast<void **>(object));
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Update(void *, CombatBehaviorThread* object) {
+  CombatBehaviorThread* bytes = object;
+  uint32_t offset = bytes->uiStackPosition;
+  char *base = reinterpret_cast<char *>(object->Stack.pBuffer);
   CombatBehaviorLoop_Update(base + offset);
 }
 

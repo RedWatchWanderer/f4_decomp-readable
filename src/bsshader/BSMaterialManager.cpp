@@ -374,7 +374,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void AcquireRead(volatile long* aCtrl, uint32_t* aSleeper)
+void AcquireRead(volatile long* aCtrl, BSSafeSleep* aSleeper)
 {
     long oldCount = *aCtrl;
     oldCount &= 0x7fffffff;
@@ -389,10 +389,10 @@ void AcquireRead(volatile long* aCtrl, uint32_t* aSleeper)
         }
         if (prev < 0)
         {
-            uint32_t n = *aSleeper;
+            uint32_t n = aSleeper->uiCounter;
             if (n < 10000)
             {
-                *aSleeper = n + 1;
+                aSleeper->uiCounter = n + 1;
                 Sleep(0);
                 oldCount = *aCtrl;
             }

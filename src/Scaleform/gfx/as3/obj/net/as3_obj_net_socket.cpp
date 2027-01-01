@@ -18,6 +18,7 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
+#include "layout/ASStringNode.h"
 
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
@@ -4543,25 +4544,30 @@ void Scaleform_GFx_AS3_Convert_bool_Scaleform_GFx_AS3_Value(void* vm, Object* to
 }   // namespace ns_Scaleform_GFx_AS3_Convert_bool_Scaleform_GFx_AS3_Value
 
 // @f4 0x1421bfe70  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_net {
+struct SharedObject { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_SharedObject { SharedObject* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_fl_net(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_fl_net(uint64_t to,SPtr_SharedObject* from)
 {
-  uint64_t value1;
+  SharedObject* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_net
 
 // @f4 0x1421bffa0  Scaleform/kernel/SF_MsgFormat.h:1041
 namespace ns_Scaleform_MsgFormat_FormatD1_unsigned_int {
@@ -11730,7 +11736,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLRequest_vftable[];
 __int64 Scaleform_GFx_AS3_VM_MakeArray(__int64, __int64);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
-__int64 Scaleform_GFx_ASStringManager_CreateStringNode_char(__int64, __int64);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char(__int64, __int64);
 
 __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
 {
@@ -11743,10 +11749,10 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     *(int*)(obj + 0x48) = 0;
     *(__int64*)(obj + 0x50) = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
-    __int64 ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
+    layout::ASStringNode* ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
     __int64 value2 = (__int64)&value3;
-    *(__int64*)(obj + 0x68) = ptr2;
-    *(int*)(ptr2 + 0x18) += 1;
+    *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(ptr2);
+    ptr2->RefCount += 1;
     __int64 ptr3 = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
     *(__int64*)(obj + 0x70) = ptr3;
     *(int*)(ptr3 + 0x18) += 1;
@@ -19751,25 +19757,28 @@ bool SharedObject::SetNameAndLocalPath(const ASString& name, const ASString& loc
 
 // @f4 0x1421c89a0  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject {
+struct SharedObject { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_SharedObject { SharedObject* pObject; };   // the members used here
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject(uint64_t* self, uint64_t p)
+SPtr_SharedObject* Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject(SPtr_SharedObject* self, SharedObject* p)
 {
-    uint64_t value1;
-    if (p != *self) {
+    SharedObject* value1;
+    if (p != self->pObject) {
         if (p != 0) {
-            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
+            p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
+        value1 = self->pObject;
         if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
+            if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
+                self->pObject = reinterpret_cast<SharedObject*>(reinterpret_cast<uint64_t>(value1) - 1);
+            } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
+                value1->RefCount = value1->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *self = p;
+        self->pObject = p;
     }
     return self;
 }

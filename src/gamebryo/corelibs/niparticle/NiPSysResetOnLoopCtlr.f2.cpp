@@ -6,6 +6,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <cmath>
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c77e40  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:29
 // The sentinel value marking an unset timer.  src: reasoned name
@@ -32,14 +33,14 @@ struct NiPSysResetOnLoopCtlr {
 };
 
 // Resets the loop controller when the time wraps.  src: reasoned name
-void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, float* UpdateData)
+void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, NiUpdateData* UpdateData)
 {
     self->m_uFlags &= 0xfff9;
 
     if (self->m_pkTarget == NULL)
         return;
 
-    if (NiTimeController_DontDoUpdate(self, *UpdateData))
+    if (NiTimeController_DontDoUpdate(self, UpdateData->fTime))
         return;
 
     if (-FLT_MAX == self->m_fLastScaledTime)

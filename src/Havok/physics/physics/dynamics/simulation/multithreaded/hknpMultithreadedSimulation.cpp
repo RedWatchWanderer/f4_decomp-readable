@@ -27,6 +27,7 @@
 #include "types/hknpCollisionCacheManager.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "enums/hknpMultithreadedSimulation_Stage.h"
+#include "types/hkTimeFunctionHelper.h"
 
 // @f4 0x141778ef0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:29
 namespace ns_hknpMultithreadedSimulation_ctor {
@@ -801,12 +802,12 @@ namespace ns_hkTimeFunctionHelper_ctor {
 extern uint32_t hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-uint64_t * hkTimeFunctionHelper_ctor(uint64_t *self)
+hkTimeFunctionHelper* hkTimeFunctionHelper_ctor(hkTimeFunctionHelper* self)
 {
   uint64_t value1;
 
   value1 = (uint64_t)TlsGetValue((uint32_t)(hkMonitorStream_m_instance));
-  *self = value1;
+  self->m_streamPtr = reinterpret_cast<hkMonitorStream*>(value1);
   return self;
 }
 }   // namespace ns_hkTimeFunctionHelper_ctor

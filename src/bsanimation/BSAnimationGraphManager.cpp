@@ -36,6 +36,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/RefObject.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x141607a50  bsanimation/BSAnimationGraphManager.cpp:60
 namespace ns_BSAnimationGraphManager_ctor {
@@ -830,10 +831,10 @@ struct BSAnimationGraphChannel
 
 // Compares the held object's identity with the given value and drops the
 // temporary reference.  src: reasoned name
-bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const uint64_t* arChannelName)
+bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const BSFixedString* arChannelName)
 {
     BSAnimationGraphChannel* pObject = *aspAnimGraphChannel;
-    bool bMatch = pObject != 0 && pObject->ChannelName == *arChannelName;
+    bool bMatch = pObject != 0 && pObject->ChannelName == reinterpret_cast<uint64_t>(arChannelName->pData);
 
     if (pObject != 0)
     {
@@ -912,9 +913,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSAnimationGraphManager_lambda_16009b74_operator_call(HandleOwner* owner, void** aHandle)
+bool BSAnimationGraphManager_lambda_16009b74_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1834,16 +1835,18 @@ NiObject* BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager(NiOb
 
 // @f4 0x14160c050
 namespace ns_BSScrapArray_dtor_BSTObjectArena {
+struct BSScrapArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSScrapArray_dtor_BSTObjectArena(void* self)
+void BSScrapArray_dtor_BSTObjectArena(BSScrapArray* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    BSScrapArray* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -1853,26 +1856,29 @@ void BSScrapArray_dtor_BSTObjectArena(void* self)
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
 }   // namespace ns_BSScrapArray_dtor_BSTObjectArena
 
 // @f4 0x14160c0b0  bscore/BSTArray.inl:155
+namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(int64_t self)
+void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(BSTArray* self)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1881,24 +1887,27 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(in
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x18));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
   return;
 }
+}   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor
 
 // @f4 0x14160c120  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTObjectArena {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 extern void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSTArray_dtor_BSTObjectArena(void* self)
+void BSTArray_dtor_BSTObjectArena(BSTArray* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    BSTArray* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -1908,9 +1917,9 @@ void BSTArray_dtor_BSTObjectArena(void* self)
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
 }   // namespace ns_BSTArray_dtor_BSTObjectArena
 
@@ -1967,6 +1976,8 @@ void DestroySmallArray(SmallArray* self)
 
 // @f4 0x14160c210  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSAnimationGraphManager {
+struct BSTArray_DependentManagerSmartPtr { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 typedef uint64_t code_t(...);
 
 
@@ -1974,17 +1985,17 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t) throw();
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_dtor_BSAnimationGraphManager(uint64_t *self)
+void BSTArray_dtor_BSAnimationGraphManager(BSTArray_DependentManagerSmartPtr* self)
 {
   int * __restrict pi1;
   uint64_t *pu3;
   uint64_t *pu2;
   uint64_t u4;
 
-  pu3 = (uint64_t *)*self;
+  pu3 = (uint64_t *)self->pBuffer;
   if (pu3 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(0x2 + self) != 0) {
-      u4 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      u4 = (uint64_t)self->iSize;
       do {
         *pu3 = *pu3 & 0xfffffffffffffffe;
         pu2 = (uint64_t *)*pu3;
@@ -1998,9 +2009,9 @@ void BSTArray_dtor_BSAnimationGraphManager(uint64_t *self)
       } while (u4);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -2164,6 +2175,8 @@ void* BSAnimationGraphManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14160c730
 namespace ns_BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deleting_dtor {
+struct DependentManagerSmartPtr { unsigned __int64 uiPtrAndFlagsStorage; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -2176,10 +2189,10 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void* BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deleting_dtor(uint64_t* self, int flags)
+extern "C" void* BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deleting_dtor(DependentManagerSmartPtr* self, int flags)
 {
-    *self &= 0xFFFFFFFFFFFFFFFEULL;
-    RefCounted* obj = reinterpret_cast<RefCounted*>(*self);
+    self->uiPtrAndFlagsStorage &= 0xFFFFFFFFFFFFFFFEULL;
+    RefCounted* obj = reinterpret_cast<RefCounted*>(self->uiPtrAndFlagsStorage);
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             FUN_VTABLE_DTOR dtor =
@@ -2573,19 +2586,22 @@ void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSActiveGraphIfInactiveEvent
 
 // @f4 0x14160cbf0  bscore/BSTArray.inl:1188
+namespace ns_BSTArray_Clear_BSTTuple_BSFixedString {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_BSTTuple_BSFixedString(int64_t self,char abFreeMemory)
+void BSTArray_Clear_BSTTuple_BSFixedString(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -2596,10 +2612,11 @@ void BSTArray_Clear_BSTTuple_BSFixedString(int64_t self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
   }
   return;
 }
+}   // namespace ns_BSTArray_Clear_BSTTuple_BSFixedString
 
 // @f4 0x14160cc70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTObjectArena {

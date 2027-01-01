@@ -38,6 +38,12 @@
 #include "types/ExperienceMeterDisplayEvent.h"
 #include "types/BGSBaseAlias.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/BSFixedStringCS.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTOptional_HUDNotificationDisplayData.h"
+#include "layout/BSTOptional_XPChangeData.h"
+#include "layout/HUDNotificationEvent.h"
 
 // @f4 0x140a64d70  game/interface/hud/HUDNotificationsModel.cpp:84
 namespace ns_HUDNotificationsModel_ctor {
@@ -2140,12 +2146,12 @@ bool HUDNotificationsModel_lambda_f971ccf4_operator_call(NotificationCapture* se
 // @f4 0x140a67b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDNotificationsModel_lambda_e17b9097_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDNotificationsModel_lambda_e17b9097_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDNotificationsModel_lambda_e17b9097_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2154,12 +2160,12 @@ bool HUDNotificationsModel_lambda_e17b9097_operator_call(uint32_t* key, uint64_t
 // @f4 0x140a67bf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDNotificationsModel_lambda_3f1edebe_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDNotificationsModel_lambda_3f1edebe_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDNotificationsModel_lambda_3f1edebe_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6950,13 +6956,13 @@ namespace ns_BSTOptional_HUDNotificationDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDNotificationDisplayData_dtor(char* self)
+void BSTOptional_HUDNotificationDisplayData_dtor(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_dtor
@@ -7608,16 +7614,18 @@ void HUDNotificationDisplayData_dtor(HUDNotificationDisplayData* obj)
 
 // @f4 0x140a6d9b0
 namespace ns_HUDNotificationDisplayEvent_dtor {
+struct HUDNotificationDisplayEvent { layout::BSTOptional_HUDNotificationDisplayData OptionalValue; };   // the members used here
+
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDNotificationDisplayEvent_dtor(char* self)
+void HUDNotificationDisplayEvent_dtor(HUDNotificationDisplayEvent* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->OptionalValue.hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->OptionalValue.hasValue = false;
     }
 }
 }   // namespace ns_HUDNotificationDisplayEvent_dtor
@@ -7627,16 +7635,16 @@ namespace ns_HUDNotificationEvent_dtor {
 uint64_t BSFixedStringCS_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t HUDNotificationEvent_dtor(uint64_t self)
+uint64_t HUDNotificationEvent_dtor(layout::HUDNotificationEvent* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x38);
+    const uint8_t value1 = self->XPChange.hasValue;
     if (value1 == 0) {
-        const uint64_t callResult1 = BSFixedStringCS_dtor((self + 8));
-        return BSFixedString_dtor(self);
+        const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(&self->MessageTitle)));
+        return BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
     }
-    *reinterpret_cast<uint8_t*>(self + 0x38) = 0;
-    const uint64_t callResult1 = BSFixedStringCS_dtor((self + 8));
-    return BSFixedString_dtor(self);
+    self->XPChange.hasValue = false;
+    const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(&self->MessageTitle)));
+    return BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
 }
 }   // namespace ns_HUDNotificationEvent_dtor
 
@@ -10286,13 +10294,13 @@ namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDNotificationDisplayData_ClearValue(char* self)
+void BSTOptional_HUDNotificationDisplayData_ClearValue(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = *((self + 0x10));
+    uint8_t value1 = self->hasValue;
     if (value1 != 0) {
-        BSFixedStringCS_dtor((self + 0x8));
-        BSFixedStringCS_dtor(self);
-        *((self + 0x10)) = 0;
+        BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
+        BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
+        self->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue

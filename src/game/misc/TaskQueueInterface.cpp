@@ -50,16 +50,27 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/ActiveEffect.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_VatsEffectTarget.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TaskQueueInterface_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool TaskQueueInterface_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_TaskQueueInterface_lambda_3917b636_operator_call
@@ -4324,15 +4335,15 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, bool flag);
+    void TaskQueueInterface_QueueUpdateActorInWater(const layout::BSPointerHandle_Actor* id, bool flag);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* ahActor, bool abAdd)
+void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const layout::BSPointerHandle_Actor* ahActor, bool abAdd)
 {
     Request task;
     memset(&task, 0, sizeof(task));
     task.type = 0x52;
-    task.id = *ahActor;
+    task.id = ahActor->iBits;
     task.flag = abAdd;
     if (TaskQueueInterface_bActive)
     {
@@ -5546,15 +5557,15 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, bool flagA, bool flagB);
+    void TaskQueueInterface_QueueStopInteractingQuick(const layout::BSPointerHandle_Actor* id, bool flagA, bool flagB);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* ahActor, bool abInstant, bool abMoveActor)
+void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const layout::BSPointerHandle_Actor* ahActor, bool abInstant, bool abMoveActor)
 {
     Request task;
     memset(&task, 0, sizeof(task));
     task.type = 0x83;
-    task.id = *ahActor;
+    task.id = ahActor->iBits;
     task.flagA = abInstant;
     task.flagB = abMoveActor;
     if (TaskQueueInterface_bActive)
@@ -5703,15 +5714,15 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueEquipItem(const uint32_t* id, TESBoundObject* target, bool flagA, bool flagB);
+    void TaskQueueInterface_QueueEquipItem(const layout::BSPointerHandle_Actor* id, TESBoundObject* target, bool flagA, bool flagB);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* ahEquipper, TESBoundObject* apObj, bool abEquipLockState, bool abSilent)
+void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const layout::BSPointerHandle_Actor* ahEquipper, TESBoundObject* apObj, bool abEquipLockState, bool abSilent)
 {
     Request task;
     memset(&task, 0, sizeof(task));
     task.type = 0x85;
-    task.id = *ahEquipper;
+    task.id = ahEquipper->iBits;
     task.target = apObj;
     task.flagA = abEquipLockState;
     task.flagB = abSilent;
@@ -5784,11 +5795,11 @@ struct TaskQueueInterface
 {
     uint8_t m_auGap00[0x10];
     BSPackedTaskQueue* pActiveQueue;  // 0x10
-    void QueueInventoryItemStackUpdated(const uint32_t* value, TESBoundObject* payload);
+    void QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* value, TESBoundObject* payload);
 };
 
 // src: reasoned name — posts the value and payload to the sink, or queues them.
-void TaskQueueInterface::QueueInventoryItemStackUpdated(const uint32_t* ahOwner, TESBoundObject* apObject)
+void TaskQueueInterface::QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* ahOwner, TESBoundObject* apObject)
 {
     if (!apObject)
         return;
@@ -5796,7 +5807,7 @@ void TaskQueueInterface::QueueInventoryItemStackUpdated(const uint32_t* ahOwner,
     PostMessage task;
     memset_2(&task, 0, sizeof(task));
     task.m_uType = 0x89;
-    task.m_uValue = *ahOwner;
+    task.m_uValue = ahOwner->iBits;
     task.m_pPayload = apObject;
 
     if (TaskQueueInterface_bActive != 0)
@@ -6468,9 +6479,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool TaskQueueInterface_lambda_d371b116_operator_call(HandleOwner* owner, void** aHandle)
+bool TaskQueueInterface_lambda_d371b116_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -6484,10 +6495,10 @@ namespace ns_TaskQueueInterface_lambda_ba0c422b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TaskQueueInterface_lambda_ba0c422b_operator_call(unsigned int* apValue, void** aHandle)
+bool TaskQueueInterface_lambda_ba0c422b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TaskQueueInterface_lambda_ba0c422b_operator_call
@@ -6497,10 +6508,10 @@ namespace ns_TaskQueueInterface_lambda_654ee7f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TaskQueueInterface_lambda_654ee7f8_operator_call(unsigned int* apValue, void** aHandle)
+bool TaskQueueInterface_lambda_654ee7f8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TaskQueueInterface_lambda_654ee7f8_operator_call
@@ -6510,10 +6521,10 @@ namespace ns_TaskQueueInterface_lambda_f236cbd4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool TaskQueueInterface_lambda_f236cbd4_operator_call(unsigned int* apValue, void** aHandle)
+bool TaskQueueInterface_lambda_f236cbd4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TaskQueueInterface_lambda_f236cbd4_operator_call
@@ -6523,10 +6534,10 @@ namespace ns_TaskQueueInterface_lambda_ab6930e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TaskQueueInterface_lambda_ab6930e9_operator_call(unsigned int* apValue, void** aHandle)
+bool TaskQueueInterface_lambda_ab6930e9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TaskQueueInterface_lambda_ab6930e9_operator_call
@@ -7303,14 +7314,17 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
 
 // @f4 0x140d64890  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface {
+struct BSTScatterTableEntry;
+struct BSTScatterTableBase { char pad00[0x20]; BSTScatterTableEntry* pTable; };   // the members used here
+
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(BSTScatterTableBase* table, const layout::NiPointer_NiNode* aKey, void* aValue, void* arPreviousValue)
 {
-    uint8_t* base = static_cast<uint8_t*>(table);
-    uint32_t hash = static_cast<uint32_t>(*aKey >> 4);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(table, *reinterpret_cast<void**>(base + 0x20), hash, aKey, aValue, arPreviousValue)) {
+    BSTScatterTableBase* base = table;
+    uint32_t hash = static_cast<uint32_t>(reinterpret_cast<uint64_t>(aKey->m_pObject) >> 4);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(table, base->pTable, hash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(table);
     }
 }
@@ -8156,19 +8170,19 @@ struct PointerMap
     PointerMapNode* buckets;
 };
 
-bool BSTSetBase_GetIsElement_NiPointer(PointerMap* map, const uint64_t* arElem)
+bool BSTSetBase_GetIsElement_NiPointer(PointerMap* map, const layout::NiPointer_NiNode* arElem)
 {
     PointerMapNode* found = nullptr;
     PointerMapNode* bucket = map->buckets;
     if (bucket != nullptr)
     {
-        uint64_t index = ((uint32_t)(*arElem >> 4)) & (map->bucketMask - 1);
+        uint64_t index = ((uint32_t)(reinterpret_cast<uint64_t>(arElem->m_pObject) >> 4)) & (map->bucketMask - 1);
         PointerMapNode* node = &bucket[index];
         if (node != nullptr && node->next != nullptr)
         {
             do
             {
-                if (node->key == *arElem)
+                if (node->key == reinterpret_cast<uint64_t>(arElem->m_pObject))
                 {
                     found = node;
                     break;
@@ -8256,15 +8270,15 @@ Entry* BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy(Entry* apStart, Ent
 
 // @f4 0x140d65510  bssystem/BSTSmartPointer.h:76
 // Returns the pointer stored at the start of the object it is given.
-void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(void* const* holder)
+void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(const layout::BSTSmartPointer_VatsEffectTarget* holder)
 {
-    return *holder;
+    return holder->pPtr;
 }
 
 // @f4 0x140d65520  game/misc/TaskQueueInterface.cpp:140
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t ShiftRightQwordAt0By4(const uint64_t* arKey) {
-    return static_cast<uint64_t>(arKey[0]) >> 0x4;
+uint64_t ShiftRightQwordAt0By4(const layout::NiPointer_NiNode* arKey) {
+    return reinterpret_cast<uint64_t>(arKey->m_pObject) >> 0x4;
 }
 
 // @f4 0x140d65530  bscore/BSTScatterTable.h:217
@@ -8515,20 +8529,23 @@ bool InsertPointerHashEntry(PointerHashTable* table, PointerHashEntry* entries,
 
 // @f4 0x140d65970  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2 {
+struct BSTScatterTableEntry;
+struct BSTScatterTableBase { char pad00[0x20]; BSTScatterTableEntry* pTable; };   // the members used here
+
 extern uint32_t BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(uint64_t);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(int64_t self,uint64_t *aKey,uint64_t aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(BSTScatterTableBase* self,layout::NiPointer_NiNode* aKey,uint64_t aValue)
 {
-  uint64_t value1;
+  NiNode* value1;
   char taskQueueInterface;
   uint8_t buffer8 [8];
 
-  value1 = *aKey;
-  taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
+  value1 = aKey->m_pObject;
+  taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
   while (taskQueueInterface == '\0') {
     BSTScatterTableBase_Rehash_NiNodeSetHashPolicy((uint64_t)(self));
-    taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
+    taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
   }
   return;
 }

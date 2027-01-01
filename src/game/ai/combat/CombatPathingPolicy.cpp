@@ -20,16 +20,22 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatMathUtilities_GenericShape.h"
 
 // @f4 0x1411ec530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathingPolicy_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call
@@ -118,13 +124,13 @@ typedef bool (*CombatPathingPolicy_lambda_9decd87b_operator_call_Test)(unsigned 
 
 extern CombatPathingPolicy_lambda_9decd87b_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* arShape)
+int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, layout::CombatMathUtilities_GenericShape* arShape)
 {
-    if (arShape[3] & 0x80)
+    if (arShape->pBuffer[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
-        if (result != (unsigned char)(arShape[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->pBuffer[2]][other[2]](reinterpret_cast<unsigned char*>(arShape), other);
+        if (result != (unsigned char)(arShape->pBuffer[3] & 1))
             return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -644,10 +650,10 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -656,10 +662,10 @@ namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call

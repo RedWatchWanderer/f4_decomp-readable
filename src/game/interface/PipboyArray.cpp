@@ -12,6 +12,7 @@
 #include "types/BSByteBuffer.h"
 #include "shared/PipboyValue.h"
 #include "enums/Json.h"
+#include "layout/BSBinarySerializer.h"
 
 // @f4 0x140c04260  game/interface/PipboyArray.cpp:35
 struct ObjectWithValue28 {
@@ -913,9 +914,9 @@ void PipboyArray::RecordRemovedElement(unsigned auiRemovedElementId)
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 2, then answers 2).
-uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_unsigned_short(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 2);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 2);
     return 2;
 }
 
@@ -923,9 +924,9 @@ uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* aValue
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
-uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_unsigned_int(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 4);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 4);
     return 4;
 }
 

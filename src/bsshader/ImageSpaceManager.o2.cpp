@@ -45,6 +45,7 @@
 #include "types/BSImagespaceShaderVatsTarget.h"
 #include "types/ImageSpaceLUTData.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSGraphics_ShaderMacro.h"
 
 // @f4 0x142803280  bsshader/shaders/BSImagespaceShaderHUDGlass.h:223
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -125,7 +126,7 @@ Descriptor* BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros(Describer* d
 }   // namespace ns_BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros
 
 // @f4 0x142803310  bsshader/shaders/BSImagespaceShaderLocalMap.h:46
-void* BSImagespaceShaderLocalMap_GetImagespaceFXMacros(BSImagespaceShaderLocalMap* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderLocalMap_GetImagespaceFXMacros(BSImagespaceShaderLocalMap* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803320  bsshader/shaders/BSImagespaceShaderLocalMap.h:75
 namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros {
@@ -154,16 +155,16 @@ Descriptor* BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros(Describer*
 }   // namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros
 
 // @f4 0x142803350  bsshader/shaders/BSImagespaceShaderMap.h:45
-void* BSImagespaceShaderMap_GetImagespaceFXMacros(BSImagespaceShaderMap* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderMap_GetImagespaceFXMacros(BSImagespaceShaderMap* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803360  bsshader/shaders/bsimagespaceshadermodmenu.h:53
-void* BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros(BSImagespaceShaderModMenuEffect* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros(BSImagespaceShaderModMenuEffect* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803370  bsshader/shaders/bsimagespaceshadermodmenu.h:86
-void* BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros(BSImagespaceShaderModMenuGlowComposite* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros(BSImagespaceShaderModMenuGlowComposite* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803380  bsshader/shaders/BSImagespaceShaderMotionBlur.h:49
-void* BSImagespaceShaderMotionBlur_GetImagespaceFXMacros(BSImagespaceShaderMotionBlur* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderMotionBlur_GetImagespaceFXMacros(BSImagespaceShaderMotionBlur* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803390  bsshader/shaders/bsimagespaceshadernoise.h:108
 namespace ns_BSImagespaceShaderNoiseNormalmap_GetImagespaceFXMacros {
@@ -400,7 +401,7 @@ Descriptor* BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros
 
 // @f4 0x142803540  bsshader/shaders/BSImagespaceShaderPipboyScreen.h:53
-void* BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros(BSImagespaceShaderPipboyScreen* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros(BSImagespaceShaderPipboyScreen* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803550  bsshader/shaders/BSImagespaceShaderRadialBlur.h:48
 namespace ns_BSImagespaceShaderRadialBlur_GetImagespaceFXMacros {
@@ -481,16 +482,16 @@ Descriptor* BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros(Describer* 
 }   // namespace ns_BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros
 
 // @f4 0x1428035e0  bsshader/shaders/BSImagespaceShaderRainSplash.h:78
-void* BSImagespaceShaderRainSplash_GetImagespaceFXMacros(BSImagespaceShaderRainSplash* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderRainSplash_GetImagespaceFXMacros(BSImagespaceShaderRainSplash* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x1428035f0  bsshader/shaders/BSImagespaceShaderRainSplash.h:167
-void* BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros(BSImagespaceShaderRainSplashDraw* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros(BSImagespaceShaderRainSplashDraw* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803600  bsshader/shaders/BSImagespaceShaderRainSplash.h:106
-void* BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros(BSImagespaceShaderRainSplashUpdate* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros(BSImagespaceShaderRainSplashUpdate* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803610  bsshader/shaders/BSImagespaceShaderRefraction.h:49
-void* BSImagespaceShaderRefraction_GetImagespaceFXMacros(BSImagespaceShaderRefraction* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderRefraction_GetImagespaceFXMacros(BSImagespaceShaderRefraction* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803620  bsshader/shaders/bsimagespaceshadersaoblur.h:46
 namespace ns_BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros {
@@ -574,22 +575,22 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 }
 
 // @f4 0x142803700  bsshader/shaders/bsimagespaceshadersaocamerazandmipscs.h:45
-void* BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraAndMipsZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraAndMipsZCS* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803710  bsshader/shaders/BSImagespaceShaderSAOCameraZ.h:46
-void* BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZ* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZ* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803720  bsshader/shaders/BSImagespaceShaderSAOCameraZCS.h:44
-void* BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZCS* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803730  bsshader/shaders/BSImagespaceShaderSAOMinify.h:44
-void* BSImagespaceShaderSAOMinify_GetImagespaceFXMacros(BSImagespaceShaderSAOMinify* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOMinify_GetImagespaceFXMacros(BSImagespaceShaderSAOMinify* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803740  bsshader/shaders/BSImagespaceShaderSAOMinifyCS.h:38
-void* BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMinifyCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMinifyCS* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803750  bsshader/shaders/bsimagespaceshadersaomipscs.h:44
-void* BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMipsZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMipsZCS* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803760  bsshader/shaders/BSImagespaceShaderSAORawAO.h:59
 namespace ns_BSImagespaceShaderSAORawAO_GetImagespaceFXMacros {
@@ -718,7 +719,7 @@ Descriptor* BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros
 
 // @f4 0x142803860  bsshader/shaders/BSImagespaceShaderSunbeams.h:48
-void* BSImagespaceShaderSunbeams_GetImagespaceFXMacros(BSImagespaceShaderSunbeams* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderSunbeams_GetImagespaceFXMacros(BSImagespaceShaderSunbeams* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803870  bsshader/shaders/BSImagespaceShaderTemporalAAPipboy.h:91
 namespace ns_BSImagespaceShaderTemporalAAPowerArmorPipboy_GetImagespaceFXMacros {
@@ -773,7 +774,7 @@ Descriptor* BSImagespaceShaderTextureMask_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderTextureMask_GetImagespaceFXMacros
 
 // @f4 0x1428038d0  bsshader/shaders/BSImagespaceShaderUpsampleDynamicResolution.h:47
-void* BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros(BSImagespaceShaderUpsampleDynamicResolution* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros(BSImagespaceShaderUpsampleDynamicResolution* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x1428038e0  bsshader/shaders/bsimagespaceshadervls.h:1414
 namespace ns_BSImagespaceShaderVLSApplication_GetImagespaceFXMacros {
@@ -852,7 +853,7 @@ namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros {
 struct BSImagespaceShaderVLSSliceCoord {
     char m_pad[1];
 };
-void* BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceCoord* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceCoord* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros
 
 // @f4 0x142803980  bsshader/shaders/bsimagespaceshadervls.h:175
@@ -983,7 +984,7 @@ Descriptor* BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros(Describer* desc
 }   // namespace ns_BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros
 
 // @f4 0x142803a70  bsshader/shaders/BSImagespaceShaderVatsTarget.h:89
-void* BSImagespaceShaderVatsTarget_GetImagespaceFXMacros(BSImagespaceShaderVatsTarget* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
+void* BSImagespaceShaderVatsTarget_GetImagespaceFXMacros(BSImagespaceShaderVatsTarget* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 
 // @f4 0x142803a80  bsshader/shaders/BSImagespaceShaderVatsTarget.h:57
 namespace ns_BSImagespaceShaderVatsTargetDebug_GetImagespaceFXMacros {

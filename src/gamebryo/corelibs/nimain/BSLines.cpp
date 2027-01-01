@@ -175,10 +175,10 @@ extern "C" void* IRendererResourceManager_pInstance;
 extern "C" void BSGeometry_SetRendererData(void* self, void* ptr);
 extern "C" void BSGeometry_dtor(void* self);
 
-extern "C" void BSLines_dtor(void* self)
+extern "C" void BSLines_dtor(BSLines* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* ptr = *reinterpret_cast<void**>(p + 0x148);
+    BSLines* p = self;
+    void* ptr = p->pRendererData;
     *reinterpret_cast<void**>(p) = &BSLines_vftable;
     if (ptr != nullptr) {
         void* mgr = IRendererResourceManager_pInstance;

@@ -16,6 +16,8 @@
 #include "shared/RegistryKey.h"
 #include "types/CompanionWarpUtil.h"
 #include "types/MovementControllerNPC.h"
+#include "Actor.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140837480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureCompanionUtils_lambda_3917b636_operator_call {
@@ -297,12 +299,12 @@ extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
 
-extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWarpUtil* self, void* aWarpToSubject, void* aWarpToTarget)
+extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWarpUtil* self, void* aWarpToSubject, Actor* aWarpToTarget)
 {
     if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
         if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
             void* pworldspace = TESObjectREFR_GetWorldSpace(aWarpToTarget);
-            void* pparentcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aWarpToTarget) + 0xb8);
+            void* pparentcell = aWarpToTarget->pParentCell;
             bool ok = false;
             if (pworldspace != nullptr) {
                 if (TESWorldSpace_PlayerFollowersCantWarpHere(pworldspace)) {

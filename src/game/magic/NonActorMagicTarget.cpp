@@ -9,6 +9,8 @@
 #include "shared/Member38_Object.h"
 #include "TESObjectREFR.h"
 #include "types/ActiveEffectList.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140c783d0  game/magic/NonActorMagicTarget.cpp:38
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
@@ -91,10 +93,10 @@ namespace ns_NonActorMagicTarget_lambda_de97b4e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool NonActorMagicTarget_lambda_de97b4e3_operator_call(unsigned int* apValue, void** aHandle)
+bool NonActorMagicTarget_lambda_de97b4e3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_NonActorMagicTarget_lambda_de97b4e3_operator_call
@@ -104,10 +106,10 @@ namespace ns_NonActorMagicTarget_lambda_7a0c5f31_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool NonActorMagicTarget_lambda_7a0c5f31_operator_call(unsigned int* apValue, void** aHandle)
+bool NonActorMagicTarget_lambda_7a0c5f31_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_NonActorMagicTarget_lambda_7a0c5f31_operator_call

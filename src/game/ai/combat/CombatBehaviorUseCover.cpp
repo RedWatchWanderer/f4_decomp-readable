@@ -108,6 +108,15 @@
 #include "enums/BSContainer.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "types/CombatBehaviorThread.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "layout/BGSSaveGameBuffer.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/NiPointer_CombatCoverLocation.h"
 
 // @f4 0x1411b9b50  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor {
@@ -146,11 +155,13 @@ bool CombatBehaviorUseCover_lambda_3763db3e_operator_call(void*** self, void** o
 
 // @f4 0x1411b9bb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorUseCover_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorUseCover_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* CombatBehaviorUseCover_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_3917b636_ctor
 
@@ -165,9 +176,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorUseCover_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorUseCover_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -964,11 +975,13 @@ bool CombatBehaviorContextCover::UpdateCoverLocationData() {
 
 // @f4 0x1411bbbb0  game/ai/combat/CombatBehaviorUseCover.cpp:699
 namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation {
+struct CombatBehaviorContextCover { layout::NiPointer_CombatCoverLocation spCoverLocation; };   // the members used here
+
 // Same code as 0x14042bb70 (matched). Original name unknown.
 
-bool CombatBehaviorContextCover_CheckAtCoverLocation(void *const *block)
+bool CombatBehaviorContextCover_CheckAtCoverLocation(const CombatBehaviorContextCover* block)
 {
-    return block[0] != 0;
+    return block->spCoverLocation.m_pObject != 0;
 }
 }   // namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation
 
@@ -4051,13 +4064,13 @@ namespace ns_CombatPathingGoalPolicyFindFlankCover_IsGoal {
 extern uint64_t CombatPathingGoalPolicyFindCover_IsGoal(uint64_t, uint64_t);
 extern uint64_t CombatPathingGoalPolicyFindFlankCover_CheckAngle(uint64_t, uint64_t);
 
-uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,int64_t arNode)
+uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,CombatNavmeshSearchNode* arNode)
 {
   char checkAngle;
   uint64_t goal;
 
-  if (*(char *)(arNode + 0x26) != '\x01') {
-    checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(self), (uint64_t)(arNode + 0x10)));
+  if (static_cast<char>(arNode->ucGoalIndex) != '\x01') {
+    checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(self), (uint64_t)(&arNode->Location)));
     if (checkAngle == '\0') {
       return CombatPathingGoalPolicy::NONE;
     }
@@ -4069,22 +4082,24 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,int64_t arNo
 
 // @f4 0x1411c4800  game/ai/combat/CombatBehaviorUseCover.cpp:1274
 namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame {
-uint64_t CombatPathingGoalPolicyFindCover_SaveGame();
-uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
+struct CombatPathingGoalPolicyFindFlankCover { char pad00[0x10]; float fThreatHeading; };   // the members used here
 
-uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+uint64_t CombatPathingGoalPolicyFindCover_SaveGame();
+uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
+
+uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindCover_SaveGame();
-    const float value261 = *reinterpret_cast<const float*>(self + 0x10);
-    const uint32_t value311 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value371 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const float value261 = self->fThreatHeading;
+    const uint32_t value311 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t value371 = apSaveGameBuffer->iBufferSize;
     if (!((value311 + 4) <= value371)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value311 + 4));
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value521 = apSaveGameBuffer->iBufferPosition;
+    const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value521) + value551) = value261;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value311 + 4);
+    apSaveGameBuffer->iBufferPosition = (value311 + 4);
     return value551;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
@@ -4202,9 +4217,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorUseCover_lambda_8ffdb72e_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorUseCover_lambda_8ffdb72e_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4218,10 +4233,10 @@ namespace ns_CombatBehaviorUseCover_lambda_16c30d48_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorUseCover_lambda_16c30d48_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorUseCover_lambda_16c30d48_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorUseCover_lambda_16c30d48_operator_call
@@ -4473,10 +4488,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1411c4e90
-int CombatBehaviorUseCover_lambda_e359574c_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorUseCover_lambda_e359574c_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -4545,10 +4560,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x1411c4f60
-int CombatBehaviorUseCover_lambda_4259d04d_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorUseCover_lambda_4259d04d_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
@@ -5171,19 +5186,19 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFallb
 
 // @f4 0x1411c5b90  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
@@ -5200,19 +5215,19 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(uint64_t arg
 
 // @f4 0x1411c5c10  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }

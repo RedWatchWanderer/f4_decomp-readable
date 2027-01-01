@@ -1725,18 +1725,18 @@ hkDataArrayImpl* hkDataArrayNative::asArray(int index) const
 // @f4 0x1417da270  Havok/common/serialize/data/native/hkDataObjectNative.cpp:283
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
-void hkDataArrayNative_asInt64(int64_t self,int index)
+void hkDataArrayNative_asInt64(hkDataArrayNative* self,int index)
 {
-  hkVariantDataUtil_getInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeSubType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
+  hkVariantDataUtil_getInt((uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeType)), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeSubType)), (uint64_t)((int64_t)(self->m_elementStride * index) + reinterpret_cast<int64_t>(self->m_address)));
   return;
 }
 
 // @f4 0x1417da290  Havok/common/serialize/data/native/hkDataObjectNative.cpp:279
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
-void hkDataArrayNative_asInt(int64_t self,int index)
+void hkDataArrayNative_asInt(hkDataArrayNative* self,int index)
 {
-  hkVariantDataUtil_getInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeSubType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
+  hkVariantDataUtil_getInt((uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeType)), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeSubType)), (uint64_t)((int64_t)(self->m_elementStride * index) + reinterpret_cast<int64_t>(self->m_address)));
   return;
 }
 
@@ -1927,9 +1927,9 @@ hkDataObjectImpl* hkDataObjectNative::asObject(const _hkDataObject_MemberHandle*
 // @f4 0x1417da440  Havok/common/serialize/data/native/hkDataObjectNative.cpp:275
 extern void hkVariantDataUtil_getReal(uint64_t, uint64_t);
 
-void hkDataArrayNative_asReal(int64_t self,int index)
+void hkDataArrayNative_asReal(hkDataArrayNative* self,int index)
 {
-  hkVariantDataUtil_getReal((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
+  hkVariantDataUtil_getReal((uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeType)), (uint64_t)((int64_t)(self->m_elementStride * index) + reinterpret_cast<int64_t>(self->m_address)));
   return;
 }
 
@@ -2047,9 +2047,9 @@ hkResult hkDataArrayNative::asStridedBasicArray(hkStridedBasicArray& arrOut)
 // @f4 0x1417da580  Havok/common/serialize/data/native/hkDataObjectNative.cpp:271
 extern void hkVariantDataUtil_getString(uint64_t, uint64_t);
 
-void hkDataArrayNative_asString(int64_t self,int index)
+void hkDataArrayNative_asString(hkDataArrayNative* self,int index)
 {
-  hkVariantDataUtil_getString((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
+  hkVariantDataUtil_getString((uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeType)), (uint64_t)((int64_t)(self->m_elementStride * index) + reinterpret_cast<int64_t>(self->m_address)));
   return;
 }
 
@@ -2686,20 +2686,24 @@ void hkDataClassNative_getDeclaredMemberIndexByName(hkDataClassNative* apArg1)
 }   // namespace ns_hkDataClassNative_getDeclaredMemberIndexByName
 
 // @f4 0x1417dabb0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:136
+namespace ns_hkDataClassNative_getDeclaredMemberInfo {
+struct hkDataClass_MemberInfo { char pad00[0x18]; const void* m_valuePtr; };   // the members used here
+
 extern uint64_t hkClass_getDeclaredMember(uint64_t);
 extern uint64_t hkClass_getDeclaredDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkDataClassNative_getDeclaredMemberInfo(int64_t self,uint32_t i,int64_t info)
+void hkDataClassNative_getDeclaredMemberInfo(hkDataClassNative* self,uint32_t i,hkDataClass_MemberInfo* info)
 {
   uint64_t value1;
 
-  value1 = hkClass_getDeclaredMember((uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_class));
-  hkDataClassNative_fillMemberInfo_hkDataClassImpl((uint64_t)(self), (uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_world), (uint64_t)(value1), (uint64_t)(info));
-  value1 = hkClass_getDeclaredDefault((uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_class), (uint64_t)(i));
-  *(uint64_t *)(info + 0x18) = value1;
+  value1 = hkClass_getDeclaredMember((uint64_t)(self->m_class));
+  hkDataClassNative_fillMemberInfo_hkDataClassImpl((uint64_t)(self), (uint64_t)(self->m_world), (uint64_t)(value1), (uint64_t)(info));
+  value1 = hkClass_getDeclaredDefault((uint64_t)(self->m_class), (uint64_t)(i));
+  info->m_valuePtr = reinterpret_cast<const void*>(value1);
   return;
 }
+}   // namespace ns_hkDataClassNative_getDeclaredMemberInfo
 
 // @f4 0x1417dac10  Havok/common/serialize/data/native/hkDataObjectNative.cpp:475
 namespace ns_hkDataObjectNative_getHandle {
@@ -2757,20 +2761,24 @@ void hkDataClassNative_getMemberIndexByName(hkDataClassNative* apArg1)
 }   // namespace ns_hkDataClassNative_getMemberIndexByName
 
 // @f4 0x1417dac70  Havok/common/serialize/data/native/hkDataObjectNative.cpp:141
+namespace ns_hkDataClassNative_getMemberInfo {
+struct hkDataClass_MemberInfo { char pad00[0x18]; const void* m_valuePtr; };   // the members used here
+
 extern uint64_t hkClass_getMember(uint64_t);
 extern uint64_t hkClass_getDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkDataClassNative_getMemberInfo(int64_t self,uint32_t i,int64_t info)
+void hkDataClassNative_getMemberInfo(hkDataClassNative* self,uint32_t i,hkDataClass_MemberInfo* info)
 {
   uint64_t value1;
 
-  value1 = hkClass_getMember((uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_class));
-  hkDataClassNative_fillMemberInfo_hkDataClassImpl((uint64_t)(self), (uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_world), (uint64_t)(value1), (uint64_t)(info));
-  value1 = hkClass_getDefault((uint64_t)(*(uint64_t *)&((fields::hkDataClassNative *)self)->m_class), (uint64_t)(i));
-  *(uint64_t *)(info + 0x18) = value1;
+  value1 = hkClass_getMember((uint64_t)(self->m_class));
+  hkDataClassNative_fillMemberInfo_hkDataClassImpl((uint64_t)(self), (uint64_t)(self->m_world), (uint64_t)(value1), (uint64_t)(info));
+  value1 = hkClass_getDefault((uint64_t)(self->m_class), (uint64_t)(i));
+  info->m_valuePtr = reinterpret_cast<const void*>(value1);
   return;
 }
+}   // namespace ns_hkDataClassNative_getMemberInfo
 
 // @f4 0x1417dacd0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:775
 namespace ns_hkDataObjectNative_getMemberInfo {
@@ -3928,9 +3936,9 @@ void hkDataArrayNative_setInt64(int64_t self,int index)
 // @f4 0x1417db5e0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:414
 extern void hkVariantDataUtil_setInt(uint64_t, uint64_t, uint64_t);
 
-void hkDataArrayNative_setInt(int64_t self,int index,int val)
+void hkDataArrayNative_setInt(hkDataArrayNative* self,int index,int val)
 {
-  hkVariantDataUtil_setInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address), (uint64_t)((int64_t)val));
+  hkVariantDataUtil_setInt((uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(self->m_nativeType)), (uint64_t)((int64_t)(self->m_elementStride * index) + reinterpret_cast<int64_t>(self->m_address)), (uint64_t)((int64_t)val));
   return;
 }
 

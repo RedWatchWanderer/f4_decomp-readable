@@ -34,23 +34,49 @@
 #include "enums/BSContainer.h"
 #include "ActorState.h"
 #include "shared/IMovementPlayIdleResult.h"
+#include "Actor.h"
+#include "ActorPackage.h"
+#include "NiPoint3.h"
+#include "TESForm.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "types/BGSBodyPart.h"
+#include "types/BSSimpleScaleController.h"
+#include "types/FACTION_CRIME_DATA.h"
+#include "types/FACTION_CRIME_DATA_VALUES.h"
+#include "types/FACTION_DATA.h"
+#include "types/PART_DATA.h"
+#include "types/RACE_DATA.h"
+#include "types/TESActorBaseData.h"
+#include "types/bhkCharacterController.h"
+#include "types/tagPOINT.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BSResponse_BSFixedString.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType.h"
+#include "layout/HitData.h"
+#include "layout/TES.h"
+#include "layout/TESObjectWEAP.h"
+#include "layout/TESObjectWEAP_Data.h"
+#include "layout/TESObjectWEAP_InstanceData.h"
+#include "layout/TESRace.h"
 
 // @f4 0x140deabc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSTFreeListElem(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSTFreeListElem(const layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x198);
+    const layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -58,7 +84,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTFreeListElem(const void* table, const uint
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -74,18 +100,18 @@ bool BSTScatterTableBase_GetAtImpl_BSTFreeListElem(const void* table, const uint
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingRequest_64 {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingRequest* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -93,7 +119,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(const void* table, const 
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -204,9 +230,9 @@ bool TESObjectWEAP::TESObjectWEAP_GetCantDrop(const InstanceData* apData) const
 
 // @f4 0x140deae30  shared/formcomponents/TESForm.h:529
 // src: reasoned name (a flag test: bit 29 of the uint32_t at offset 0x10; its real name is not known yet).
-uint8_t TESForm_GetChildCanUse(const void* object)
+uint8_t TESForm_GetChildCanUse(const TESForm* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x10) & 0x20000000) != 0;
+    return (object->iFormFlags & 0x20000000) != 0;
 }
 
 // @f4 0x140deae40  shared/tesforms/character/TESRace.h:489
@@ -346,16 +372,18 @@ int AIProcess_GetEmotionsDisposition() { return 0; }
 
 // @f4 0x140deb080  game/ai/AIProcess.h:1394
 namespace ns_AIProcess_GetEquippedWeapons {
+struct BSScrapArray_EquippedWeapon { char pad00[0x18]; unsigned int iSize; };   // the members used here
+
 uint64_t AIProcess_ForEachEquippedItem_lambda_8c842921(uint64_t, uint8_t, uint64_t);
 
-uint32_t AIProcess_GetEquippedWeapons(uint64_t self, uint64_t arEquippedWeaponArray)
+uint32_t AIProcess_GetEquippedWeapons(uint64_t self, BSScrapArray_EquippedWeapon* arEquippedWeaponArray)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    outputValue1 = arEquippedWeaponArray;
+    outputValue1 = reinterpret_cast<uint64_t>(arEquippedWeaponArray);
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     AIProcess_ForEachEquippedItem_lambda_8c842921(self, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquippedWeaponArray + 0x18);
+    const uint32_t value4 = arEquippedWeaponArray->iSize;
     return value4;
 }
 }   // namespace ns_AIProcess_GetEquippedWeapons
@@ -433,9 +461,9 @@ void* BGSBodyPart::GetExplosionSpecialDebris() {
 }   // namespace ns_BGSBodyPart_GetExplosionSpecialDebris
 
 // @f4 0x140deb130  shared/tesforms/character/BGSBodyPart.h:178
-float BGSBodyPart_GetExplosionSpecialDebrisScale(const void* self)
+float BGSBodyPart_GetExplosionSpecialDebrisScale(const BGSBodyPart* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x110);
+    return self->Data.fExplosionSpecialDebrisScale;
 }
 
 // @f4 0x140deb140  game/ai/ActorPackage.h:123
@@ -840,21 +868,21 @@ bool Actor_GetPowerAttackPercent(const Actor*)
 
 // @f4 0x140deb720  shared/formcomponents/TESActorBaseData.h:244
 // src: reasoned name (a flag test: bit 11 of the uint32_t at offset 0x8; its real name is not known yet).
-uint8_t TESActorBaseData_GetProtected(const void* object)
+uint8_t TESActorBaseData_GetProtected(const TESActorBaseData* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x8) & 0x800) != 0;
+    return (static_cast<uint32_t>(object->actorData.iActorBaseFlags) & 0x800) != 0;
 }
 
 // @f4 0x140deb730  shared/tesforms/objects/TESObjectWEAP.h:464
 namespace ns_TESObjectWEAP_GetReach {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float TESObjectWEAP_GetReach(char* self, char* apData)
+float TESObjectWEAP_GetReach(layout::TESObjectWEAP* self, layout::TESObjectWEAP_InstanceData* apData)
 {
     if (apData != 0) {
-        float value2 = *reinterpret_cast<float*>((apData + 0xCC));
+        float value2 = apData->fReach;
         return value2;
     }
-    float value1 = *reinterpret_cast<float*>((self + 0x264));
+    float value1 = self->WeaponData.fReach;
     return value1;
 }
 }   // namespace ns_TESObjectWEAP_GetReach
@@ -946,9 +974,9 @@ void ActorState_GetRunning(void* apArg1)
 // @f4 0x140deb790  shared/fileio/TES.h:339
 namespace ns_TES_GetSaveGridXY {
 // src: REASONED copies the observed fields in order.
-void CopyDword78To0And7CTo4(const uint32_t* src, uint32_t* axy) {
-    axy[0] = src[30];
-    axy[1] = src[31];
+void CopyDword78To0And7CTo4(const layout::TES* src, tagPOINT* axy) {
+    axy->x = src->iSaveGridX;
+    axy->y = src->iSaveGridY;
 }
 }   // namespace ns_TES_GetSaveGridXY
 
@@ -1440,9 +1468,9 @@ Owner* Actor_GetTargetStatsObject(Actor* member)
 
 // @f4 0x140deb830  shared/tesforms/character/TESFaction.h:346
 // src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x58; its real name is not known yet).
-uint8_t TESFaction_GetTrackCrime(const void* object)
+uint8_t TESFaction_GetTrackCrime(const TESFaction* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x58) & 0x40) != 0;
+    return (object->data.iFlags & 0x40) != 0;
 }
 
 // @f4 0x140deb840  game/ai/custompackages/TrespassPackage.h:58
@@ -1742,8 +1770,8 @@ void bhkCharacterController::HasPhysicsStepSubscriptions()
 }   // namespace ns_bhkCharacterController_HasPhysicsStepSubscriptions
 
 // @f4 0x140deb930  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(layout::BSTScatterTableKernel_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1755,8 +1783,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t 
 
 // @f4 0x140deb950  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_Actor_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_2(layout::BSTScatterTableKernel_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1781,8 +1809,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathingRequest(void* rcx
 
 // @f4 0x140deb990  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_Actor_3 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_3(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_3(layout::BSTScatterTableKernel_BSFixedString_BSResponse_BSFixedString* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1794,8 +1822,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_3(void* rcx, uint64_
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_3
 
 // @f4 0x140deb9b0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(layout::BSTScatterTableKernel_BSFixedString_BSResponse_BSFixedString* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1807,8 +1835,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_
 
 // @f4 0x140deb9d0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_IHandlerFunctor {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IHandlerFunctor(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IHandlerFunctor(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1821,16 +1851,16 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IHandlerFunctor(void* rcx,
 
 // @f4 0x140deb9f0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTFreeListElem(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTFreeListElem(layout::BSTScatterTableKernel_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x140deba00  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSResponse(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSResponse(layout::BSTScatterTableKernel_BSFixedString_BSResponse_BSFixedString* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x140deba10  bscore/BSTScatterTable.h:213
@@ -5082,9 +5112,9 @@ const void* BGSProcedureRangeExecState::FixedStrings_QStaggerMagnitude() const
 
 // @f4 0x140df0290  game/ai/Actor.h:1197
 // src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x440; its real name is not known yet).
-uint8_t Actor_QStartSceneInfoRun(const void* object)
+uint8_t Actor_QStartSceneInfoRun(const Actor* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x440) & 0x40) != 0;
+    return (object->uiMoreFlags & 0x40) != 0;
 }
 
 // @f4 0x140df02a0  bsanimation/BSAnimationGraphEvent.h:62
@@ -5120,10 +5150,10 @@ unsigned int MovementMessageSetStaticPath::QStaticPath() {
 }   // namespace ns_MovementMessageSetStaticPath_QStaticPath
 
 // @f4 0x140df02c0  shared/tesforms/character/TESFaction.h:442
-float TESFaction_QStealCrimeGoldMult(const void* record)
+float TESFaction_QStealCrimeGoldMult(const TESFaction* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0x9c);
+    const TESFaction* data = record;
+    return data->CrimeData.Crimevalues.fStealCrimeGoldMult;
 }
 
 // @f4 0x140df02d0  bshavok/bhkWorld.h:542
@@ -5190,9 +5220,9 @@ unsigned int DialogueItem::QSubtitleShown() {
 }
 
 // @f4 0x140df0310  bshavok/bhkCharacterController.inl:92
-float bhkCharacterController_QSwimFloatHeight(const void* self)
+float bhkCharacterController_QSwimFloatHeight(const bhkCharacterController* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x344);
+    return self->fSwimFloatHeight;
 }
 
 // @f4 0x140df0320  shared/misc/GlobalFunc.h:647
@@ -5431,9 +5461,9 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem
 
 // @f4 0x140df03d0  shared/tesforms/character/BGSBodyPart.h:215
-float BGSBodyPart_QTessellationFactor(const void* self)
+float BGSBodyPart_QTessellationFactor(const BGSBodyPart* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe0);
+    return self->Data.kGoreRotate.z;
 }
 
 // @f4 0x140df03e0  bshavok/bhkCharacterController.h:456
@@ -5593,8 +5623,8 @@ unsigned TESRace::QUseOptimalSpeeds() { return (Data_uiFlags2 >> 17) & 1; }
 // @f4 0x140df0480  shared/tesforms/character/TESRace.h:543
 namespace ns_TESRace_QUseVelocityObstacles {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt1D8By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[118]) & 0x1;
+uint32_t MaskDwordAt1D8By1(const layout::TESRace* fields) {
+    return static_cast<uint32_t>(fields->Data.uiFlags2) & 0x1;
 }
 }   // namespace ns_TESRace_QUseVelocityObstacles
 
@@ -6803,17 +6833,17 @@ namespace ns_BSTScatterTableBase_Rehash_BSTFreeListElem {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_Actor_3(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSTFreeListElem(void* self)
+void BSTScatterTableBase_Rehash_BSTFreeListElem(layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x198);
+    layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x10;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x198) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -6830,7 +6860,7 @@ void BSTScatterTableBase_Rehash_BSTFreeListElem(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_Actor_3(self, *reinterpret_cast<void**>(base + 0x198), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_Actor_3(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
@@ -6944,16 +6974,18 @@ void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPt
 
 // @f4 0x140df1ce0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Remove {
-void BSTArray_Actor_BSScrapArrayAllocator_Remove(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+struct BSTArray_Actor { char pad00[0x8]; void* pBuffer; };   // the members used here
+
+void BSTArray_Actor_BSScrapArrayAllocator_Remove(BSTArray_Actor* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
+    BSTArray_Actor* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     if (aiHowMany == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
+        if (raw->pBuffer != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x8);
+        base->MoveItems(raw->pBuffer, aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x8);
         base->size -= aiHowMany;
     }
 }
@@ -7087,11 +7119,11 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(void* table, void* entries, uint32_t hash, const uint32_t* key, void** value);
 
-bool BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem(void* table, const uint32_t* aKey, void* value)
+bool BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem(layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* table, const uint32_t* aKey, void* value)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    void* entries = *reinterpret_cast<void**>(static_cast<uint8_t*>(table) + 0x198);
+    void* entries = table->pTable;
     void* tmp = value;
     return BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(table, entries, hash, aKey, &tmp);
 }
@@ -8000,9 +8032,9 @@ void BSPathingRequest::SetActorHeight(float aHeight)
 
 // @f4 0x140df2ad0  game/ai/combat/HitData.h:192
 // Stores the 32-bit value pointed at by src into the object's field at offset 0x40.
-void HitData_SetAggressor(int* dest, const int* ahActor)
+void HitData_SetAggressor(layout::HitData* dest, const layout::BSPointerHandle_Actor* ahActor)
 {
-    dest[16] = *ahActor;
+    dest->hAggressor.iBits = ahActor->iBits;
 }
 
 // @f4 0x140df2ae0  bscore/BSTArray.inl:451
@@ -8532,9 +8564,9 @@ void BSSimpleScaleController::SetEndScale(float afEndScale) {
 
 // @f4 0x140df3310  game/ai/BSSimpleScaleController.h:47
 // Stores value into the object's float slot at offset 0x50, its twenty-first float field.
-void BSSimpleScaleController_SetEndTime(float* fields, float afEndTime)
+void BSSimpleScaleController_SetEndTime(BSSimpleScaleController* fields, float afEndTime)
 {
-    fields[20] = afEndTime;
+    fields->fEndTime = afEndTime;
 }
 
 // @f4 0x140df3320  game/ai/Actor.h:766
@@ -8672,10 +8704,10 @@ void ActorPackage::ActorPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 }   // namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x140df33f0  game/ai/ActorPackage.h:146
-void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool abVal)
+void ActorPackage_SetFOEnableHellosToPlayer(ActorPackage* alphaProperty, bool abVal)
 {
-    char* property = static_cast<char*>(alphaProperty);
-    uint16_t& flags = *reinterpret_cast<uint16_t*>(property + 0x28);
+    ActorPackage* property = alphaProperty;
+    uint16_t& flags = property->iModifiedInterruptFlag;
     if (abVal)
         flags |= 1;
     else
@@ -9439,7 +9471,7 @@ extern "C" bool ActorUtils_ArmorRatingVisitor_ShouldProcess(ArmorRatingVisitor* 
 // @f4 0x140df4090  gamebryo/corelibs/nimain/NiPoint3.h:581
 extern unsigned* NiPoint3_ms_pSqrtTable;
 static float ReciprocalLength(float f){unsigned* bits=reinterpret_cast<unsigned*>(&f);float reciprocal;if(*bits==0)reciprocal=0;else{short exponent=(short)((*bits>>23)-0x7f);*bits&=0x7fffff;if(exponent&1)*bits|=0x800000;exponent>>=1;*bits=NiPoint3_ms_pSqrtTable[*bits>>16]|((exponent+0x7f)<<23);reciprocal=1.0f/f;}return reciprocal;}
-void NiPoint3_UnitizeVector(float* v){float reciprocal=ReciprocalLength(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);v[0]*=reciprocal;v[1]*=reciprocal;v[2]*=reciprocal;}
+void NiPoint3_UnitizeVector(NiPoint3* v){float reciprocal=ReciprocalLength(v->x*v->x+v->y*v->y+v->z*v->z);v->x *= reciprocal;v->y *= reciprocal;v->z *= reciprocal;}
 
 // @f4 0x140df4140  game/misc/Calendar.h:92
 

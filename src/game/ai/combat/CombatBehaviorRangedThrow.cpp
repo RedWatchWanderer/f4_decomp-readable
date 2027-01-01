@@ -36,6 +36,9 @@
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 #include "types/CombatBehaviorThread.h"
 #include "AITimeStamp.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1408996f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -62,16 +65,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedThrow_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorRangedThrow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorRangedThrow_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorRangedThrow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -836,21 +839,21 @@ template CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<ThrowFloa
 // @f4 0x14089abf0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextThrow {
 uint64_t BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextThrow(uint64_t);
 uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextThrow(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextThrow(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value3 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + value3));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (((((value2 + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + value3);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value5 = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + value3);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value5) + value9) == 0) {
         return arg2;
     }

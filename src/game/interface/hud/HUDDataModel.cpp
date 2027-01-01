@@ -35,16 +35,23 @@
 #include "enums/EnemyHealthTargetType.h"
 #include "enums/SetValueCondition.h"
 #include "enums/WARNING_TYPES.h"
+#include "types/Main.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTOptional_SaveLoadMessageStringData.h"
 
 // @f4 0x140a50c90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDDataModel_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -269,7 +276,7 @@ namespace ns_GameUIModel_OnIdle_PollControls {
 uint64_t BSInputEventQueue_StartInputProcessing(uint64_t, uint64_t);
 
 extern uint8_t Main_bGameDataLoaded;
-extern uint64_t appMain;
+extern Main* appMain;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
@@ -279,8 +286,8 @@ void GameUIModel_OnIdle_PollControls()
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = appMain;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x28);
+    Main* value2 = appMain;
+    const uint8_t value3 = value2->bOnIdle;
     if (value3 == 0) {
         return;
     }
@@ -1003,12 +1010,12 @@ void HUDDataModel_PerformInputProcessing(HUDDataModel* record)
 // @f4 0x140a51dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDataModel_lambda_aa1665de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1017,12 +1024,12 @@ bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, uint64_t* aHandle
 // @f4 0x140a51e40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDataModel_lambda_89b8a106_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDDataModel_lambda_89b8a106_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDDataModel_lambda_89b8a106_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -7874,6 +7881,8 @@ void SaveLoadMessageStringData::SaveLoadMessageStringData_dtor()
 
 // @f4 0x140a59dd0
 namespace ns_SaveLoadMessageStringEvent_dtor {
+struct SaveLoadMessageStringEvent { layout::BSTOptional_SaveLoadMessageStringData OptionalValue; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -7882,13 +7891,13 @@ public:
 };
 void BSFixedStringCS_dtor(void* apThis);
 
-void SaveLoadMessageStringEvent_dtor(char* apThis)
+void SaveLoadMessageStringEvent_dtor(SaveLoadMessageStringEvent* apThis)
 {
-	if (*(apThis + 0x10))
+	if (apThis->OptionalValue.hasValue)
 	{
-		reinterpret_cast<BSFixedString*>(apThis + 8)->~BSFixedString();
+		reinterpret_cast<BSFixedString*>(reinterpret_cast<char*>(apThis) + 8)->~BSFixedString();
 		BSFixedStringCS_dtor(apThis);
-		*(apThis + 0x10) = false;
+		apThis->OptionalValue.hasValue = false;
 	}
 }
 }   // namespace ns_SaveLoadMessageStringEvent_dtor

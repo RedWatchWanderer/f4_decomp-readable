@@ -13,6 +13,8 @@
 #include <ctype.h>
 #include <cstdint>
 #include "shared/BSTArrayIterator.h"
+#include "types/MemoryStats.h"
+#include "layout/MemoryManager_AutoScrapBuffer.h"
 
 // @f4 0x141b0de20  bscore/MemoryManager.cpp:99
 namespace ns_MemoryManagement_RegisterSink {
@@ -392,18 +394,18 @@ public:
 struct MemoryManager {
     char unk000[0x440];
     IMemoryHeap* provider;  // 440
-    void GetExternalHavokAllocatorStats(void** result) const;
+    void GetExternalHavokAllocatorStats(MemoryStats* result) const;
 };
 
 // src: reasoned; asks the provider (slot 2) for *result, or stores null without one. Name unknown.
-void MemoryManager::GetExternalHavokAllocatorStats(void** apStats) const
+void MemoryManager::GetExternalHavokAllocatorStats(MemoryStats* apStats) const
 {
     IMemoryHeap* provider = this->provider;
     if (provider) {
-        provider->GetMemoryStats(apStats);
+        provider->GetMemoryStats(reinterpret_cast<void**>(apStats));
         return;
     }
-    *apStats = 0;
+    apStats->pName = nullptr;
 }
 }   // namespace ns_MemoryManager_GetExternalHavokAllocatorStats
 
@@ -694,18 +696,18 @@ public:
 struct MemoryManager {
     char unk000[0x438];
     Store* session;  // 438
-    bool GetCompactingStoreMemoryStats(void** result) const;
+    bool GetCompactingStoreMemoryStats(MemoryStats* result) const;
 };
 
 // src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session. Name unknown.
-bool MemoryManager::GetCompactingStoreMemoryStats(void** apStats) const
+bool MemoryManager::GetCompactingStoreMemoryStats(MemoryStats* apStats) const
 {
     Store* session = this->session;
     bool bresult = session != 0;
     if (bresult) {
-        session->GetMemoryStats(apStats);
+        session->GetMemoryStats(reinterpret_cast<void**>(apStats));
     } else {
-        *apStats = 0;
+        apStats->pName = nullptr;
     }
     return bresult;
 }
@@ -1033,9 +1035,9 @@ void* MemoryManager_GetThreadScrapHeap(void* owner);
 void ScrapHeap_Deallocate(void* table, uintptr_t value);
 
 // src: reasoned name (releases a non-sentinel entry through the global table)
-void MemoryManager_AutoScrapBuffer_dtor(uintptr_t* entry)
+void MemoryManager_AutoScrapBuffer_dtor(layout::MemoryManager_AutoScrapBuffer* entry)
 {
-    uintptr_t value = *entry;
+    uintptr_t value = reinterpret_cast<uintptr_t>(entry->pPtr);
     bool isEmpty = value == (pZeroAddress ^ 0x10);
     bool isSentinel = value == pZeroAddress;
     if (!(isEmpty | isSentinel))

@@ -28,6 +28,8 @@
 #include "types/BSLightingShaderMaterial.h"
 #include "enums/BSCRC32.h"
 #include "types/BSTextureSet.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142825a00  bsshader/shaders/BSLightingShaderMaterial.cpp:151
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -9869,10 +9871,10 @@ namespace ns_BSLightingShaderMaterial_lambda_a0c30ccb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderMaterial_lambda_a0c30ccb_operator_call(unsigned int* apValue, void** aHandle)
+bool BSLightingShaderMaterial_lambda_a0c30ccb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_a0c30ccb_operator_call
@@ -9882,10 +9884,10 @@ namespace ns_BSLightingShaderMaterial_lambda_f5654859_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderMaterial_lambda_f5654859_operator_call(unsigned int* apValue, void** aHandle)
+bool BSLightingShaderMaterial_lambda_f5654859_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_f5654859_operator_call
@@ -10179,9 +10181,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* apThis, void* value)
+void NiStreamLoadBinary_BSGraphics_TextureAddressMode(NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

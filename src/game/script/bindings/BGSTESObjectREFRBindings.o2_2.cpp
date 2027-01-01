@@ -24,6 +24,9 @@
 #include "shared/Container.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSScript_StackFrame.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
 
 // @f4 0x141436a90  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -2101,11 +2104,11 @@ struct GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_St
     uint16_t unk08;
 };
 
-extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings(GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_Struct* self, void* arg)
+extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings(GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_Struct* self, layout::BGSInventoryItem_Stack* arg)
 {
     uint16_t local30 = 0;
     uint32_t local38 = 0;
-    ExtraDataList_GetUniqueID(*(void**)((uint8_t*)arg + 0x18), &local30, &local38);
+    ExtraDataList_GetUniqueID(arg->spExtra.pPtr, &local30, &local38);
     return local30 == self->unk08;
 }
 
@@ -5266,7 +5269,7 @@ uint64_t BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(u
 uint64_t GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(uint64_t);
 
 uint64_t *
-BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *argument1,uint64_t *aFrame,uint32_t auiIndex,uint64_t auiPageHint,
+BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *argument1,layout::BSScript_StackFrame* aFrame,uint32_t auiIndex,uint64_t auiPageHint,
              uint64_t arVM)
 
 {
@@ -5275,8 +5278,8 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
   uint8_t value3 [24];
   uint8_t value4 [24];
 
-  if (auiIndex < *(uint32_t *)(aFrame + 7)) {
-    stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(*aFrame));
+  if (auiIndex < aFrame->uiSize) {
+    stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(aFrame->rkParent));
     value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(arVM));
   }
   else {

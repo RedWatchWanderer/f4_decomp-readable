@@ -48,6 +48,13 @@
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
 #include "enums/BSContainer.h"
+#include "types/hknpPhysicsSystem.h"
+#include "layout/BSFlattenedBoneRef.h"
+#include "layout/BSTBTreePolicy_hkbNode.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/hkRefPtr_hkbBehaviorGraph.h"
+#include "layout/hkRefPtr_hknpPhysicsSystem.h"
 
 // @f4 0x141636e10  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
@@ -3121,16 +3128,19 @@ Object* BShkbUtils_SavedStateMachineData_operator_assign(Object* apThis, Arg1* a
 
 // @f4 0x141639f80  Havok/animation/animation/rig/hkaBone.h:29
 namespace ns_hkaBone_operator_assign {
+struct hkBool { char m_bool; };   // the members used here
+struct hkaBone { char pad00[0x8]; hkBool m_lockTranslation; };   // the members used here
+
 uint64_t hkStringPtr_operator_assign();
 
-uint64_t hkaBone_operator_assign(uint64_t arg1, uint64_t other)
+hkaBone* hkaBone_operator_assign(hkaBone* arg1, hkaBone* other)
 {
     if (arg1 == other) {
         return arg1;
     }
     hkStringPtr_operator_assign();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(other + 0x8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    const uint8_t value2 = other->m_lockTranslation.m_bool;
+    arg1->m_lockTranslation.m_bool = static_cast<uint8_t>(static_cast<uint32_t>(value2));
     return arg1;
 }
 }   // namespace ns_hkaBone_operator_assign
@@ -3574,9 +3584,9 @@ __int64 hkRefPtr_hkbnpPhysicsInterface_operator_cast_hkbnpPhysicsInterface(const
 }
 
 // @f4 0x14163a510  Havok/common/base/types/hkrefptr.inl:157
-__int64 hkRefPtr_hknpPhysicsSystem_operator_cast_hknpPhysicsSystem(const __int64* value)
+hknpPhysicsSystem* hkRefPtr_hknpPhysicsSystem_operator_cast_hknpPhysicsSystem(const layout::hkRefPtr_hknpPhysicsSystem* value)
 {
-    return *value;
+    return value->m_pntr;
 }
 
 // @f4 0x14163a520  Havok/common/base/types/hkrefptr.inl:133
@@ -3586,9 +3596,9 @@ __int64 hkRefPtr_hkaSkeletonMapper_operator_arrow(const __int64* value)
 }
 
 // @f4 0x14163a530  Havok/common/base/types/hkrefptr.inl:133
-__int64 hkRefPtr_hkbBehaviorGraph_operator_arrow(const __int64* value)
+hkbBehaviorGraph* hkRefPtr_hkbBehaviorGraph_operator_arrow(const layout::hkRefPtr_hkbBehaviorGraph* value)
 {
-    return *value;
+    return value->m_pntr;
 }
 
 // @f4 0x14163a540  bscore/BSTObjectArena.h:511
@@ -4192,9 +4202,9 @@ bool ArrayEqualFunctor_operator_call_BSTTuple(void* unused, const Key* arOne, co
 }   // namespace ns_ArrayEqualFunctor_operator_call_BSTTuple
 
 // @f4 0x14163aa30  bscore/bstarrayalg.h:184
-bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, void** arOne, void** arTwo)
+bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, layout::BSTSmartPointer_BShkbAnimationGraph* arOne, layout::BSTSmartPointer_BShkbAnimationGraph* arTwo)
 {
-	return *arOne == *arTwo;
+	return arOne->pPtr == arTwo->pPtr;
 }
 
 // @f4 0x14163aa40  bscore/bstbtree.h:113
@@ -4475,6 +4485,8 @@ void* BSAnimationGraphLoadScrapper::AutoRegisterFactory_scalar_deleting_dtor_BSh
 
 // @f4 0x14163ad30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_short_BSTScatterTableDefaultKVStorage {
+struct BSTScatterTableEntry_short { char pad00[0x8]; BSTScatterTableEntry_short* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4489,10 +4501,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_short_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_short_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_short* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5240,13 +5252,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSFlattenedBoneRef_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* BSFlattenedBoneRef_scalar_deleting_dtor(layout::BSFlattenedBoneRef* self, uint32_t flags) {
+    NiAVObject* ref = self->spBaseObj.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -9325,23 +9337,33 @@ void BSTObjectArena_ClearFront_SavedTweenerModifierData(saved::Arena* a_arena, b
 
 // @f4 0x14163f8d0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(uint64_t, uint32_t);
-
-void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(uint64_t self, uint8_t abFreeMemory)
+struct Page;
+struct BSTObjectArena   // the members used here
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    char pad10[0x20];
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
+uint64_t BSFixedString_dtor(uint64_t);
+uint64_t BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(BSTObjectArena*, uint32_t);
+
+void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(BSTObjectArena* self, uint8_t abFreeMemory)
+{
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     BSFixedString_dtor(value1 + 0x8);
     BSFixedString_dtor(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 16);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value6 < (value4 + 0x200))) {
+    Page* value4 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 16);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(value6 < (reinterpret_cast<uint64_t>(value4) + 0x200))) {
         BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+    self->Size = (self->Size - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph
@@ -9440,25 +9462,35 @@ void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_ClearFront(Object
 
 // @f4 0x14163fa10  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo {
-uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(uint64_t, uint32_t);
-
-void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(uint64_t self, uint8_t abFreeMemory)
+struct Page;
+struct BSTObjectArena_SavedActiveTransitionInfo   // the members used here
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    char pad00[0x8];
+    Page* pHead;   // 0x08
+    char pad10[0x20];
+    char* pCurrHeadPos;   // 0x30
+    unsigned int Size;   // 0x38
+};
+
+uint64_t BSFixedString_dtor(uint64_t);
+uint64_t BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(BSTObjectArena_SavedActiveTransitionInfo*, uint32_t);
+
+void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(BSTObjectArena_SavedActiveTransitionInfo* self, uint8_t abFreeMemory)
+{
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     BSFixedString_dtor(value1 + 0x30);
     BSFixedString_dtor(value1 + 0x28);
     BSFixedString_dtor(value1 + 0x18);
     BSFixedString_dtor(value1 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x48);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value8 < (value6 + 0x900))) {
+    Page* value6 = self->pHead;
+    self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x48);
+    const uint64_t value8 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(value8 < (reinterpret_cast<uint64_t>(value6) + 0x900))) {
         BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
-        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+        self->Size = (self->Size - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
+    self->Size = (self->Size - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo
@@ -9888,22 +9920,24 @@ void BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(Val
 
 // @f4 0x141640340  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_hkbNode {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_hkbNode(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_hkbNode(layout::BSTBTreePolicy_hkbNode* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_hkbNode* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_hkbNode
@@ -10467,13 +10501,13 @@ struct HashTable {
     HashEntry* end;
 };
 
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, void** aKey)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
         HashEntry* entry = &apTable[(table->bucketCount - 1) & aHashValue];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *aKey;
+            void* wanted = aKey->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;

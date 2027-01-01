@@ -27,6 +27,7 @@
 #include "types/hknpShapeSignals.h"
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
 
 // @f4 0x141659f80  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:25
 namespace ns_hknpCompoundShapeCinfo_ctor {
@@ -1314,6 +1315,8 @@ void hkSignal1<unsigned char>::_fire(unsigned char p0) {
 
 // @f4 0x14165bb30  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal0_fire_hknpCompoundShape {
+struct hkSignal0 { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -1330,12 +1333,12 @@ struct ListNode {
     };
 };
 
-void hkSignal0_fire_hknpCompoundShape(uint64_t* head)
+void hkSignal0_fire_hknpCompoundShape(hkSignal0* head)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -1352,7 +1355,7 @@ void hkSignal0_fire_hknpCompoundShape(uint64_t* head)
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal0_fire_hknpCompoundShape
 
@@ -1587,6 +1590,8 @@ void Signal::Fire(bool arg) {
 
 // @f4 0x14165bff0  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal0_fire_hknpCompoundShape_2 {
+struct hkSignal0 { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -1603,12 +1608,12 @@ struct ListNode {
     };
 };
 
-void hkSignal0_fire_hknpCompoundShape_2(uint64_t* head)
+void hkSignal0_fire_hknpCompoundShape_2(hkSignal0* head)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -1625,7 +1630,7 @@ void hkSignal0_fire_hknpCompoundShape_2(uint64_t* head)
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal0_fire_hknpCompoundShape_2
 

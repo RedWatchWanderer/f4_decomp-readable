@@ -8,6 +8,8 @@
 #include <stdlib.h>
 #include "shared/Member10_Object.h"
 #include "types/BSSocket.h"
+#include "BSFixedString.h"
+#include "types/BSListenSocket.h"
 
 // @f4 0x141b677a0  bssystem/BSListenSocket.cpp:47
 namespace ns_BSListenSocket_ctor {
@@ -47,19 +49,19 @@ BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short aPort
 // @f4 0x141b67820  bssystem/BSListenSocket.cpp:63
 uint64_t BSSocket_ctor();
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
-uint64_t BSListenSocket_Initialize(uint64_t);
+uint64_t BSListenSocket_Initialize(BSListenSocket*);
 
 extern unsigned char BSListenSocket_vftable[];
 
-uint64_t BSListenSocket_ctor_BSFixedString(uint64_t self, uint64_t arsname, uint16_t aPort, uint32_t aAcceptTimeout, uint32_t aSendTimeout, uint32_t aReceiveTimeout)
+BSListenSocket* BSListenSocket_ctor_BSFixedString(BSListenSocket* self, uint64_t arsname, uint16_t aPort, uint32_t aAcceptTimeout, uint32_t aSendTimeout, uint32_t aReceiveTimeout)
 {
     BSSocket_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSListenSocket_vftable);
-    BSFixedString_ctor_2(self + 0x10, arsname);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = aSendTimeout;
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(aPort));
-    *reinterpret_cast<uint32_t*>(self + 0x24) = aReceiveTimeout;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = aAcceptTimeout;
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->Name), arsname);
+    self->SendTimeoutMs = aSendTimeout;
+    self->Port = static_cast<uint16_t>(static_cast<uint32_t>(aPort));
+    self->ReceiveTimeoutMs = aReceiveTimeout;
+    self->AcceptTimeoutMs = aAcceptTimeout;
     BSListenSocket_Initialize(self);
     return self;
 }

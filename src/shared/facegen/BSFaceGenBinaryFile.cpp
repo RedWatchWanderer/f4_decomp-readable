@@ -22,6 +22,9 @@
 #include "enums/FutErrorCodeE.h"
 #include "types/BSResource_Stream.h"
 #include "enums/BSResource.h"
+#include "types/BSResourceFaceGenBinaryFile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140669d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -32,16 +35,20 @@ unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const
 }
 
 // @f4 0x140669d30  bsmain/BSQueuedResourceCollection.h:216
+namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, key->aeNewPriority);
     }
     return false;
 }
+}   // namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call
 
 // @f4 0x140669d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call {
@@ -77,10 +84,10 @@ extern const void* const BSResourceFaceGenBinaryFile_vftable[];
 extern uint8_t* FutBinaryFileC_ctor(uint8_t*, const void* path);
 
 // src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializeBSResourceFaceGenBinaryFile(uint8_t* fields, const void* aFileType) {
-    FutBinaryFileC_ctor(fields, aFileType);
+BSResourceFaceGenBinaryFile* InitializeBSResourceFaceGenBinaryFile(BSResourceFaceGenBinaryFile* fields, const void* aFileType) {
+    FutBinaryFileC_ctor(reinterpret_cast<uint8_t*>(fields), aFileType);
     *reinterpret_cast<const void* const**>(fields) = BSResourceFaceGenBinaryFile_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x50) = 0;
+    fields->pStream = nullptr;
     return fields;
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_ctor
@@ -331,12 +338,12 @@ unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const
 // @f4 0x14066a3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenBinaryFile_lambda_0a8b590b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSFaceGenBinaryFile_lambda_0a8b590b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -390,9 +397,11 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14066a520  VC/string:188
 namespace ns_std_operator_eq_char {
+struct basic_string_char { char pad00[0x10]; unsigned __int64 _Mysize; };   // the members used here
+
 extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-bool std_operator_eq_char(int64_t _Left,char *_Right)
+bool std_operator_eq_char(basic_string_char* _Left,char *_Right)
 {
   int uint;
   int64_t value2;
@@ -403,7 +412,7 @@ bool std_operator_eq_char(int64_t _Left,char *_Right)
   else {
     value2 = strlen(_Right);
   }
-  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(*(uint64_t *)(_Left + 0x10)), (uint64_t)(_Right), (uint64_t)(value2));
+  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char

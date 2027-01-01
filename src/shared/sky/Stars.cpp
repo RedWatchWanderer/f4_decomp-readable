@@ -11,6 +11,8 @@
 #include "shared/OwnerStandIn.h"
 #include "types/SkyObject.h"
 #include "types/Stars.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140658e20  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -255,12 +257,12 @@ void Stars_UnloadGeometry_Holder::Stars_UnloadGeometry()
 // @f4 0x1406594e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Stars_lambda_7b0f98a4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Stars_lambda_7b0f98a4_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool Stars_lambda_7b0f98a4_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -270,12 +272,12 @@ bool Stars_lambda_7b0f98a4_operator_call(uint32_t* key, uint64_t* aHandle) {
 namespace ns_Stars_lambda_68c345a7_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(__int64, __int64, int);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(__int64, layout::BSResource_Entry_CpuBuffer*, int);
 
 // <lambda_68c345a7a5b42f6955e45eadc4a08a68>::operator()  // src: PDB 1.10.155
-bool Stars_lambda_68c345a7_operator_call(unsigned int* aHandle, __int64* aEntry)
+bool Stars_lambda_68c345a7_operator_call(unsigned int* aHandle, layout::BSResource_RHandleType_Entry_CpuBuffer* aEntry)
 {
-    __int64 entry = *aEntry;
+    layout::BSResource_Entry_CpuBuffer* entry = aEntry->pEntry;
     if (entry)
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((__int64)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     return false;

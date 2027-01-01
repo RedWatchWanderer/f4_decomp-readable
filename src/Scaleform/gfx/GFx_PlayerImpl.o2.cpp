@@ -7,6 +7,8 @@
 #include <string.h>
 #include "types/Scaleform_GFx_ASMovieRootBase.h"
 #include "types/Scaleform_GFx_DisplayObjContainer.h"
+#include "layout/MovieImpl.h"
+#include "layout/MovieImpl_DragState.h"
 
 // @f4 0x1421088e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf {
@@ -464,14 +466,14 @@ void Scaleform_GFx_MovieImpl_SetControllerCount_Object::Scaleform_GFx_MovieImpl_
 }
 
 // @f4 0x1421091a0  Scaleform/gfx/GFx_PlayerImpl.cpp:3844
-uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(uint64_t self, uint64_t controllerIdx, uint64_t focusGroupIndex)
+uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(layout::MovieImpl* self, uint64_t controllerIdx, uint64_t focusGroupIndex)
 {
     if (!(static_cast<uint32_t>(controllerIdx) >= 16)) {
         if (!(static_cast<uint32_t>(focusGroupIndex) >= 16)) {
-            *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(static_cast<uint32_t>(controllerIdx)) + self + 0x2f54) = static_cast<uint8_t>(focusGroupIndex);
-            const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f50);
+            *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(static_cast<uint32_t>(controllerIdx)) + reinterpret_cast<uint64_t>(self) + 0x2f54) = static_cast<uint8_t>(focusGroupIndex);
+            const uint32_t value2 = self->FocusGroupsCnt;
             if (!(static_cast<uint32_t>(focusGroupIndex) < value2)) {
-                *reinterpret_cast<uint32_t*>(self + 0x2f50) = static_cast<uint32_t>(focusGroupIndex + 0x1);
+                self->FocusGroupsCnt = static_cast<uint32_t>(focusGroupIndex + 0x1);
                 return 1;
             }
             return 1;
@@ -2327,13 +2329,13 @@ uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 }
 
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
-void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t self, uint64_t ch)
+void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28c8);
-    if (!(value1 != ch)) {
-        *reinterpret_cast<uint32_t*>(self + 0x28f4) = 0xffffffffu;
-        *reinterpret_cast<uint64_t*>(self + 0x28c8) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(self + 0x28d0) = static_cast<uint64_t>(0);
+    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
+    if (!(reinterpret_cast<uint64_t>(value1) != ch)) {
+        self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
+        self->CurrentDragStates[0].pCharacter = nullptr;
+        self->CurrentDragStates[0].pTopmostEntity = nullptr;
     }
 }
 
@@ -3035,10 +3037,13 @@ template void Matrix3x4<float>::View(const Point3<float>& eyePt, const Point3<fl
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_View
 
 // @f4 0x14210cad0  Scaleform/render/Render_Matrix3x4.h:795
-float sqrtf_2(float, float, float);
-uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH {
+struct Point3_float { float x; float y; float z; };   // the members used here
 
-uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, uint64_t eyePt, uint64_t lookAtPt, uint64_t upVec)
+float sqrtf_2(float, float, float);
+uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, Point3_float*, uint64_t, uint64_t);
+
+uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, Point3_float* eyePt, Point3_float* lookAtPt, uint64_t upVec)
 {
     struct LocalHelperState1 {
         float value1;
@@ -3046,12 +3051,12 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, uint64_t eyePt, 
         float value3;
     };
     LocalHelperState1 localState1;
-    const float value201 = *reinterpret_cast<const float*>(lookAtPt);
-    const float value301 = *reinterpret_cast<const float*>(lookAtPt + 0x4);
-    const float value361 = *reinterpret_cast<const float*>(eyePt);
-    const float value581 = *reinterpret_cast<const float*>(eyePt + 0x4);
-    const float value631 = *reinterpret_cast<const float*>(lookAtPt + 0x8);
-    const float value731 = *reinterpret_cast<const float*>(eyePt + 0x8);
+    const float value201 = lookAtPt->x;
+    const float value301 = lookAtPt->y;
+    const float value361 = eyePt->x;
+    const float value581 = eyePt->y;
+    const float value631 = lookAtPt->z;
+    const float value731 = eyePt->z;
     const float callResult1031 = sqrtf_2(((((value201 - value361) * (value201 - value361)) + ((value301 - value581) * (value301 - value581))) + ((value631 - value731) * (value631 - value731))), ((value301 - value581) * (value301 - value581)), ((value631 - value731) * (value631 - value731)));
     localState1.value1 = ((value201 - value361) / callResult1031);
     localState1.value2 = ((value301 - value581) / callResult1031);
@@ -3059,12 +3064,16 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, uint64_t eyePt, 
     const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
     return callResult1541;
 }
+}   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH
 
 // @f4 0x14210cb90  Scaleform/render/Render_Matrix3x4.h:785
-float sqrtf_2(float, float, float);
-uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH {
+struct Point3_float { float x; float y; float z; };   // the members used here
 
-uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, uint64_t eyePt, uint64_t lookAtPt, uint64_t upVec)
+float sqrtf_2(float, float, float);
+uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, Point3_float*, uint64_t, uint64_t);
+
+uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, Point3_float* eyePt, Point3_float* lookAtPt, uint64_t upVec)
 {
     struct LocalHelperState1 {
         float value1;
@@ -3072,12 +3081,12 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, uint64_t eyePt, 
         float value3;
     };
     LocalHelperState1 localState1;
-    const float value201 = *reinterpret_cast<const float*>(eyePt);
-    const float value291 = *reinterpret_cast<const float*>(eyePt + 0x4);
-    const float value341 = *reinterpret_cast<const float*>(lookAtPt);
-    const float value571 = *reinterpret_cast<const float*>(lookAtPt + 0x4);
-    const float value631 = *reinterpret_cast<const float*>(eyePt + 0x8);
-    const float value731 = *reinterpret_cast<const float*>(lookAtPt + 0x8);
+    const float value201 = eyePt->x;
+    const float value291 = eyePt->y;
+    const float value341 = lookAtPt->x;
+    const float value571 = lookAtPt->y;
+    const float value631 = eyePt->z;
+    const float value731 = lookAtPt->z;
     const float callResult1031 = sqrtf_2(((((value201 - value341) * (value201 - value341)) + ((value291 - value571) * (value291 - value571))) + ((value631 - value731) * (value631 - value731))), ((value291 - value571) * (value291 - value571)), ((value631 - value731) * (value631 - value731)));
     localState1.value1 = ((value201 - value341) / callResult1031);
     localState1.value2 = ((value291 - value571) / callResult1031);
@@ -3085,6 +3094,7 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, uint64_t eyePt, 
     const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
     return callResult1541;
 }
+}   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH
 
 // @f4 0x142b152c0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "shared/Color.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141cf5950  bsmain/BSProceduralLightningController.cpp:237
 struct BSProceduralLightningController;
@@ -52,7 +53,7 @@ extern void BSProceduralGeometry_Lightning_Process(void*,Instance*);
 extern void BSDynamicTriShape_UpdateDynamicPositions(Child*,void*,unsigned);
 
 struct AllocationContext { int previous; void Enter(int context) { previous=etMemContextS; etMemContextS=context; } void Leave() { etMemContextS=previous; } };
-void BSProceduralLightningController_Update(BSProceduralLightningController* controller,const float* clock) {
+void BSProceduralLightningController_Update(BSProceduralLightningController* controller,const NiUpdateData* clock) {
     AllocationContext context;
     context.Enter(92);
     {
@@ -60,7 +61,7 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     NiObjectNET* target=controller->m_pkTarget;
     Node* ptargetNode=0;
     if(target) ptargetNode=target->methods->GetNode(target);
-    float time=*clock;
+    float time=clock->fTime;
     if(!controller->flags.active() || (time==controller->lastTime && !controller->flags.dirty())) goto done;
     if(controller->flags.scaled()) {
         float scaled=controller->methods->ScaledTime(controller,time);

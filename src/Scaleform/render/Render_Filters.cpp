@@ -11,6 +11,7 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_Image.h"
+#include "layout/Ptr_Filter.h"
 
 // @f4 0x1423276e0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter {
@@ -1431,16 +1432,16 @@ namespace Scaleform
 // @f4 0x142328a10  Scaleform/kernel/sf_allocator.h:326
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct(void** self, void** src)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct(void** self, layout::Ptr_Filter* src)
 {
     if (self == nullptr) {
         return;
     }
-    void* ptr = *src;
+    void* ptr = src->pObject;
     if (ptr != nullptr) {
         Scaleform_RefCountImpl_AddRef(ptr);
     }
-    *self = *src;
+    *self = src->pObject;
 }
 
 // @f4 0x142328aa0  Scaleform/kernel/sf_allocator.h:365

@@ -17,6 +17,9 @@
 #include "types/NiRTTI.h"
 #include "types/NiParticleInfo.h"
 #include "types/NiParticles.h"
+#include "types/NiPSysCollider.h"
+#include "layout/NiPSysColliderManager.h"
+#include "layout/NiPointer_NiPSysCollider.h"
 
 // @f4 0x141c6d1d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:107
 uint64_t NiPSysModifier_CopyMembers();
@@ -60,19 +63,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
+uint64_t NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
 {
     const uint64_t callResult241 = NiPSysModifier_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    NiPSysCollider* value291 = self->m_spColliders.m_pObject;
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->CreateClone(kCloning);
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
-        if (!(value501 == callResult441)) {
+        NiPSysCollider* value501 = pkDest->m_spColliders.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
-            *reinterpret_cast<uint64_t*>(pkDest + 0x30) = callResult441;
+            pkDest->m_spColliders.m_pObject = reinterpret_cast<NiPSysCollider*>(callResult441);
             if (!(value501 == 0)) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
@@ -462,10 +465,10 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
+uint64_t NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
 {
     const uint64_t callResult1 = NiPSysModifier_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    NiPSysCollider* value2 = self->m_spColliders.m_pObject;
     if (value2 == 0) {
         return callResult1;
     }

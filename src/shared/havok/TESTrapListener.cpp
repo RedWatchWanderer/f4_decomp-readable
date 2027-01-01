@@ -36,16 +36,21 @@
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1406407f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTrapListener_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESTrapListener_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -143,9 +148,9 @@ extern "C" BSSpinLock ActiveTriggers_TriggerDataLock;
 extern "C" char ActiveTriggers_ActiveTriggersA;
 extern "C" volatile long ActiveTriggers_TriggerDataLock_uiLockCount;
 
-extern "C" void ActiveTriggers_ClearCurrentRefs(void* self)
+extern "C" void ActiveTriggers_ClearCurrentRefs(layout::BSPointerHandle_TESObjectREFR* self)
 {
-    uint32_t value = *reinterpret_cast<uint32_t*>(self);
+    uint32_t value = self->iBits;
     BSSpinLock_Lock(&ActiveTriggers_TriggerDataLock, 0);
     BSTArray_ConditionalRemove_ActiveTriggers(&ActiveTriggers_ActiveTriggersA, &value, false);
     long count = ActiveTriggers_TriggerDataLock_uiLockCount;
@@ -1320,12 +1325,12 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
 // @f4 0x140642430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_ab145ef4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESTrapListener_lambda_ab145ef4_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESTrapListener_lambda_ab145ef4_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

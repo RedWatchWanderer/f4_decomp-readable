@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "layout/hkBool.h"
 
 // @f4 0x141ee16b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkbHandIkModifier {
@@ -932,28 +933,52 @@ void hkArrayUtil_destruct_hkbHandIkModifier_Hand(Table* table, int count)
 }
 
 // @f4 0x141ee42f0
+namespace ns_hkbHandIkModifier_Hand_ctor {
+struct hkQuaternionf { char pad00[0x10]; };   // the members used here
+struct hkStringPtr { char pad00[0x8]; };   // the members used here
+struct hkVector4f { char pad00[0x10]; };   // the members used here
+struct Hand   // the members used here
+{
+    char pad00[0x10];
+    hkVector4f m_backHandNormalLS;   // 0x10
+    hkVector4f m_handOffsetLS;   // 0x20
+    hkQuaternionf m_handOrientationOffsetLS;   // 0x30
+    float m_maxElbowAngleDegrees;   // 0x40
+    float m_minElbowAngleDegrees;   // 0x44
+    short m_shoulderIndex;   // 0x48
+    short m_shoulderSiblingIndex;   // 0x4a
+    short m_elbowIndex;   // 0x4c
+    short m_elbowSiblingIndex;   // 0x4e
+    short m_wristIndex;   // 0x50
+    layout::hkBool m_enforceEndPosition;   // 0x52
+    layout::hkBool m_enforceEndRotation;   // 0x53
+    char pad54[0x4];
+    hkStringPtr m_localFrameName;   // 0x58
+};
+
 // src: PC_PDB_2019 0x141ee42f0 (declaration types; members are read and written at byte offsets)
 
 void hkStringPtr_ctor_2(uint8_t*, uint8_t*);
 
-uint64_t hkbHandIkModifier_Hand_ctor(uint8_t* self, uint8_t* a1)
+uint64_t hkbHandIkModifier_Hand_ctor(Hand* self, Hand* a1)
 {
     *(__m128*)(self) = *(__m128*)(a1);
-    *(__m128*)((self + 0x58) - 0x48) = *(__m128*)((a1 + 0x58) - 0x48);
-    *(__m128*)((self + 0x58) - 0x38) = *(__m128*)((a1 + 0x58) - 0x38);
-    *(__m128*)((self + 0x58) - 0x28) = *(__m128*)((a1 + 0x58) - 0x28);
-    *(uint32_t*)((self + 0x58) - 0x18) = *(uint32_t*)((a1 + 0x58) - 0x18);
-    *(uint32_t*)((self + 0x58) - 0x14) = *(uint32_t*)((a1 + 0x58) - 0x14);
-    *(uint16_t*)((self + 0x58) - 0x10) = (uint16_t)*(uint16_t*)((a1 + 0x58) - 0x10);
-    *(uint16_t*)((self + 0x58) - 0xe) = (uint16_t)*(uint16_t*)((a1 + 0x58) - 0xe);
-    *(uint16_t*)((self + 0x58) - 0xc) = (uint16_t)*(uint16_t*)((a1 + 0x58) - 0xc);
-    *(uint16_t*)((self + 0x58) - 0xa) = (uint16_t)*(uint16_t*)((a1 + 0x58) - 0xa);
-    *(uint16_t*)((self + 0x58) - 0x8) = (uint16_t)*(uint16_t*)((a1 + 0x58) - 0x8);
-    *(uint8_t*)((self + 0x58) - 0x6) = (uint8_t)*(uint8_t*)((a1 + 0x58) - 0x6);
-    *(uint8_t*)((self + 0x58) - 0x5) = (uint8_t)*(uint8_t*)((a1 + 0x58) - 0x5);
-    hkStringPtr_ctor_2((self + 0x58), (a1 + 0x58));
+    *(__m128*)(&self->m_backHandNormalLS) = *(__m128*)(&a1->m_backHandNormalLS);
+    *(__m128*)(&self->m_handOffsetLS) = *(__m128*)(&a1->m_handOffsetLS);
+    *(__m128*)(&self->m_handOrientationOffsetLS) = *(__m128*)(&a1->m_handOrientationOffsetLS);
+    *reinterpret_cast<uint32_t*>(&self->m_maxElbowAngleDegrees) = *reinterpret_cast<uint32_t*>(&a1->m_maxElbowAngleDegrees);
+    *reinterpret_cast<uint32_t*>(&self->m_minElbowAngleDegrees) = *reinterpret_cast<uint32_t*>(&a1->m_minElbowAngleDegrees);
+    self->m_shoulderIndex = (uint16_t)a1->m_shoulderIndex;
+    self->m_shoulderSiblingIndex = (uint16_t)a1->m_shoulderSiblingIndex;
+    self->m_elbowIndex = (uint16_t)a1->m_elbowIndex;
+    self->m_elbowSiblingIndex = (uint16_t)a1->m_elbowSiblingIndex;
+    self->m_wristIndex = (uint16_t)a1->m_wristIndex;
+    self->m_enforceEndPosition.m_bool = (uint8_t)a1->m_enforceEndPosition.m_bool;
+    self->m_enforceEndRotation.m_bool = (uint8_t)a1->m_enforceEndRotation.m_bool;
+    hkStringPtr_ctor_2((reinterpret_cast<uint8_t*>(&self->m_localFrameName)), (reinterpret_cast<uint8_t*>(&a1->m_localFrameName)));
     return (uint64_t)self;
 }
+}   // namespace ns_hkbHandIkModifier_Hand_ctor
 
 // @f4 0x141ee4390  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkModifier_Hand_hkContainerHeapAllocator_dtor {

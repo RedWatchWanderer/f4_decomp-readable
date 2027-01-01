@@ -31,6 +31,8 @@
 #include "types/IAnimationClipLoaderSingleton.h"
 #include "types/AnimationFileManagerSingleton.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 
 // @f4 0x1416a65b0  bsanimation/AnimationFileManagerSingleton.cpp:403
 namespace ns_AnimationFileManagerSingleton_ctor {
@@ -1362,16 +1364,18 @@ bool LoadIdle(const BSFixedString& arAnimationFilename, BSResource::RequestHandl
 
 // @f4 0x1416a85b0  bsanimation/AnimationFileManagerSingleton.cpp:497
 namespace ns_AnimationFileManagerSingleton_lambda_1638893e_operator_call {
+struct lambda_1638893e { bool* breturnVal; };   // the members used here
+
 extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 extern "C" void BSTArray_ConditionalRemove_lambda_2e4fee3c(void* self, void* a, bool flag);
 extern "C" char LoadedIdleLock;
 extern "C" char LoadedHandleAndBindingA;
 
-extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(void* self, void* aspAnimationGraphC)
+extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(lambda_1638893e* self, void* aspAnimationGraphC)
 {
     BSReadWriteLock_LockForWrite(&LoadedIdleLock);
-    void* v = *reinterpret_cast<void**>(self);
+    void* v = self->breturnVal;
     struct {
         void* a;
         void* b;
@@ -1395,9 +1399,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationFileManagerSingleton_lambda_87262e31_operator_call(HandleOwner* owner, void** aHandle)
+bool AnimationFileManagerSingleton_lambda_87262e31_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2817,16 +2821,16 @@ struct LoadingHandleQueue
     uint32_t LoadingHandleAndBindingQueue_iAllocSize;          // 0x08
     uint32_t pad0C;
     BSTArrayBase base;          // 0x10
-    void PopAllForManager(const uint64_t* key);
+    void PopAllForManager(const layout::BSTSmartPointer_BSAnimationGraphManager* key);
 };
 
-void LoadingHandleQueue::PopAllForManager(const uint64_t* aspManager)
+void LoadingHandleQueue::PopAllForManager(const layout::BSTSmartPointer_BSAnimationGraphManager* aspManager)
 {
     uint32_t i = 0;
     while (i < base.size)
     {
         Elem* e = &LoadingHandleAndBindingQueue_pBuffer[i];
-        if (e->key == *aspManager)
+        if (e->key == reinterpret_cast<uint64_t>(aspManager->pPtr))
         {
             if (base.size == 1)
             {

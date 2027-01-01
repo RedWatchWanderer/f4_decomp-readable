@@ -31,6 +31,7 @@
 #include "types/PlayerControls.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
+#include "layout/BSPointerHandle_Actor.h"
 
 // @f4 0x140f42a90  game/ai/movement/PlayerControls.cpp:2775
 
@@ -707,7 +708,7 @@ struct BSAutoLock {
 };
 
 struct PlayerControls {
-    void PlayerControls_UnregisterActor(const uint32_t* handle);
+    void PlayerControls_UnregisterActor(const layout::BSPointerHandle_Actor* handle);
 
     uint8_t unk00[0x1c0];
     BSTArrayHeapAllocator allocator;
@@ -717,7 +718,7 @@ struct PlayerControls {
 };
 
 // Removes handle from the list under the lock.
-void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* arHandle) {
+void PlayerControls::PlayerControls_UnregisterActor(const layout::BSPointerHandle_Actor* arHandle) {
     BSAutoLock locker(&lock);
     int32_t found = -1;
     uint32_t count = base.size;
@@ -725,7 +726,7 @@ void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* arHandle) {
         if (found != -1) {
             break;
         }
-        if (static_cast<uint32_t*>(allocator.data)[i] == *arHandle) {
+        if (static_cast<uint32_t*>(allocator.data)[i] == arHandle->iBits) {
             found = i;
         }
     }

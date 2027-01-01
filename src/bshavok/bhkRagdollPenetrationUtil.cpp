@@ -41,6 +41,8 @@
 #include "enums/BSContainer.h"
 #include "types/hknpCollisionQueryType.h"
 #include "types/hknpWorld.h"
+#include "layout/hknpBody.h"
+#include "layout/hknpCollisionFlags.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -992,7 +994,7 @@ namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27 {
 
 extern void hknpWorld_disableBodyFlags(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t bhkNPCollisionObject_Getbhk_hknpBSWorld(uint64_t, uint64_t);
-extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
+extern layout::hknpBody* bhkNPCollisionObject_GetBody(uint64_t);
 extern uint64_t bhkNPCollisionObject_GetBodyId(uint64_t, uint64_t);
 extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 
@@ -1000,7 +1002,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 {
   int64_t spSystemInstance_m_pntr2;
   uint64_t pcolObj;
-  int64_t value3;
+  layout::hknpBody* value3;
   uint32_t * value4;
   uint64_t accessWorld;
   int value6;
@@ -1013,7 +1015,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
       uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
       pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
-      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(pcolObj)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
+      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(pcolObj)), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
         value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(pcolObj), (uint64_t)(buffer8));
         accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(pcolObj));
         hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
@@ -2105,9 +2107,11 @@ template uint32_t BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArr
 
 // @f4 0x141db81d0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil {
+struct BSTObjectArena_ConstrainedSystem { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
 
-int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *arElem)
+int BSTObjectArena_Add_bhkRagdollPenetrationUtil(BSTObjectArena_ConstrainedSystem* self,uint64_t *arElem)
 {
   uint64_t *value1;
 
@@ -2115,7 +2119,7 @@ int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *arElem)
   if (value1 != (uint64_t *)0x0) {
     *value1 = *arElem;
   }
-  return *(int *)(self + 0x38) + -1;
+  return static_cast<int>(self->Size) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
@@ -2135,9 +2139,11 @@ int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrat
 
 // @f4 0x141db8230  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add {
+struct BSTObjectArena_bhkRagdollSystem { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 extern uint64_t BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
-int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
+int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_bhkRagdollSystem* self,uint64_t *amValue)
 {
   uint64_t *value1;
 
@@ -2145,7 +2151,7 @@ int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t self
   if (value1 != (uint64_t *)0x0) {
     *value1 = *amValue;
   }
-  return *(int *)(self + 0x38) + -1;
+  return static_cast<int>(self->Size) + -1;
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
 

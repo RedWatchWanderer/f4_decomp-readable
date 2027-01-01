@@ -49,16 +49,29 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "types/PowerArmorModMenu.h"
+#include "types/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/InventoryInterface_Handle.h"
+#include "layout/PowerArmorModMenu.h"
+#include "layout/Template_Item.h"
+#include "layout/WorkbenchMenuBase_ModChoiceData.h"
 
 // @f4 0x140ba2d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PowerArmorModMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PowerArmorModMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call
@@ -260,8 +273,8 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
 
 // @f4 0x140ba2fb0  game/interface/menus/PowerArmorModMenu.cpp:78
 // src: REASONED sets the field to the observed constant.
-void SetByteAt2F0To0(uint8_t* fields) {
-    fields[752] = 0x0;
+void SetByteAt2F0To0(layout::PowerArmorModMenu* fields) {
+    fields->bRepairing = false;
 }
 
 // @f4 0x140ba2fc0  game/interface/menus/PowerArmorModMenu.cpp:85
@@ -528,9 +541,9 @@ char* ExamineMenu_GetBuildConfirmButtonLabel();
 extern char* pRepairConfirmButtonLabelC;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* self)
+char* PowerArmorModMenu_GetBuildConfirmButtonLabel(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = *((self + 0x2F0));
+    uint8_t value1 = self->bRepairing;
     if (value1 != 0) {
         char* value2 = pRepairConfirmButtonLabelC;
         return value2;
@@ -1480,11 +1493,11 @@ void PowerArmorModMenu_PreDisplay(PowerArmorModMenu* menu)
 char* WorkbenchMenuBase_QCurrentModChoiceData();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_QCurrentModChoiceData(char* self)
+char* PowerArmorModMenu_QCurrentModChoiceData(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = *((self + 0x2F0));
+    uint8_t value1 = self->bRepairing;
     if (value1 != 0) {
-        return (self + 0x810);
+        return (reinterpret_cast<char*>(&self->RepairData));
     }
     return WorkbenchMenuBase_QCurrentModChoiceData();
 }
@@ -2041,17 +2054,20 @@ int PowerArmorModMenu_lambda_cf9576ac_operator_call(Target** slot)
 }   // namespace ns_PowerArmorModMenu_lambda_cf9576ac_operator_call
 
 // @f4 0x140ba4c80  game/interface/menus/PowerArmorModMenu.cpp:262
+namespace ns_PowerArmorModMenu_lambda_bfd0e16a_operator_call {
+struct lambda_bfd0e16a { const BGSInventoryItem** pitem; layout::PowerArmorModMenu* __this; };   // the members used here
+
 void BGSConstructibleObject_CalcRequiredItemListForTier(uint64_t, uint64_t, uint64_t);
 
-uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *self,int64_t apForm)
+uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(lambda_bfd0e16a* self,int64_t apForm)
 
 {
 
-  if (*(int64_t *)(apForm + 0x60) == **(int64_t **)*self) {
+  if (*(int64_t *)(apForm + 0x60) == **(int64_t **)self->pitem) {
 
-    *(int64_t *)(self[1] + 0x818) = apForm;
+    self->__this->RepairData.pRecipe = reinterpret_cast<const BGSConstructibleObject*>(apForm);
 
-    BGSConstructibleObject_CalcRequiredItemListForTier((uint64_t)(apForm),(uint64_t)(self[1] + 0x820),(uint64_t)(0));
+    BGSConstructibleObject_CalcRequiredItemListForTier((uint64_t)(apForm),(uint64_t)(&self->__this->RepairData.pRequiredItems),(uint64_t)(0));
 
     return 0;
 
@@ -2060,6 +2076,7 @@ uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *self,int64_t 
   return 1;
 
 }
+}   // namespace ns_PowerArmorModMenu_lambda_bfd0e16a_operator_call
 
 // @f4 0x140ba4fb0  game/interface/menus/PowerArmorModMenu.cpp:387
 namespace ns_PowerArmorModMenu_lambda_e5813745_operator_call {
@@ -2223,18 +2240,20 @@ extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(BGSInvent
 
 // @f4 0x140ba5190  game/interface/menus/PowerArmorModMenu.cpp:524
 namespace ns_PowerArmorModMenu_lambda_636a6957_operator_call {
-uint8_t ExtraDataList_IsBroken(char*);
+struct lambda_636a6957 { unsigned int* equippableStack; };   // the members used here
+
+uint8_t ExtraDataList_IsBroken(ExtraDataList*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(char* self, char* arStack, uint32_t aStackIndex)
+uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(lambda_636a6957* self, layout::BGSInventoryItem_Stack* arStack, uint32_t aStackIndex)
 {
-    char* value1 = *reinterpret_cast<char**>((arStack + 0x18));
+    ExtraDataList* value1 = arStack->spExtra.pPtr;
     uint8_t result2 = ExtraDataList_IsBroken(value1);
     if (result2 == 0) {
-        char* value3 = *reinterpret_cast<char**>(self);
+        char* value3 = reinterpret_cast<char*>(self->equippableStack);
         *reinterpret_cast<uint32_t*>(value3) = aStackIndex;
     }
-    char* value5 = *reinterpret_cast<char**>(self);
+    char* value5 = reinterpret_cast<char*>(self->equippableStack);
     uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
     bool value7 = value6 == 0xFFFFFFFF;
     return value7;
@@ -2243,6 +2262,8 @@ uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(char* self, char* arSta
 
 // @f4 0x140ba51f0  game/interface/menus/PowerArmorModMenu.cpp:554
 namespace ns_PowerArmorModMenu_lambda_018e1382_operator_call {
+struct InventoryUserUIInterfaceEntry { layout::InventoryInterface_Handle hInvHandle; };   // the members used here
+
 // addr: 0x140ba51f0
 // src: public symbol name, PC_PDB_2019 0x140ba51f0 (Game/Interface/Menus/PowerArmorModMenu.cpp)
 // Lambda operator for each inventory handle: when the handle's item is the captured item, walks its stacks
@@ -2291,9 +2312,9 @@ struct StackCaptures
 // BGSInventoryItem::ForEachStack with the stack lambda (template instance)
 void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(const LocalBGSInventoryItem* apItem, StackCaptures& arFunctor);
 
-ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCaptures* apCaptures, const uint32_t* apEntry)
+ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCaptures* apCaptures, const InventoryUserUIInterfaceEntry* apEntry)
 {
-    const uint32_t& arEntry = *apEntry;
+    const uint32_t& arEntry = apEntry->hInvHandle.uiID;
     if (BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry) == *apCaptures->ppItem)
     {
         ModEntryContext context = { apCaptures->pEntries, apCaptures->piSelectedIndex, apCaptures->piCurrentIndex };
@@ -2347,10 +2368,10 @@ namespace ns_PowerArmorModMenu_lambda_72b34d25_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PowerArmorModMenu_lambda_72b34d25_operator_call(unsigned int* apValue, void** aHandle)
+bool PowerArmorModMenu_lambda_72b34d25_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_72b34d25_operator_call
@@ -2360,10 +2381,10 @@ namespace ns_PowerArmorModMenu_lambda_8a42e430_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PowerArmorModMenu_lambda_8a42e430_operator_call(unsigned int* apValue, void** aHandle)
+bool PowerArmorModMenu_lambda_8a42e430_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_8a42e430_operator_call
@@ -2373,10 +2394,10 @@ namespace ns_PowerArmorModMenu_lambda_79b31cbf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PowerArmorModMenu_lambda_79b31cbf_operator_call(unsigned int* apValue, void** aHandle)
+bool PowerArmorModMenu_lambda_79b31cbf_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_79b31cbf_operator_call
@@ -2386,10 +2407,10 @@ namespace ns_PowerArmorModMenu_lambda_18068cee_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PowerArmorModMenu_lambda_18068cee_operator_call(unsigned int* apValue, void** aHandle)
+bool PowerArmorModMenu_lambda_18068cee_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_18068cee_operator_call
@@ -2893,7 +2914,7 @@ struct Inner {
     uint16_t* data;
 };
 
-extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, void* arStack)
+extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, layout::BGSInventoryItem_Stack* arStack)
 {
     uint32_t r8d = 1;
     Inner* inner = reinterpret_cast<Inner*>(self->unk00);
@@ -2907,7 +2928,7 @@ extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, v
     uint32_t* rax = self->unk10;
     uint16_t edx = data2[ecx];
     if (edx == *rax) {
-        uint8_t* rcx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(arStack) + 0x18);
+        ExtraDataList* rcx = arStack->spExtra.pPtr;
         uint8_t* rdi = self->unk18;
         uint8_t* rax2 = *reinterpret_cast<uint8_t**>(rdi);
         uint8_t* rdx = *reinterpret_cast<uint8_t**>(rax2);
@@ -4250,19 +4271,19 @@ namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf95
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
-__int64 BGSMod_Template_Item_GetParentItem(__int64);
+layout::Template_Item* BGSMod_Template_Item_GetParentItem(__int64);
 int PowerArmorModMenu_lambda_9189089c_operator_call(__int64, __int64);
 void BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(__int64);
 __int64 MemoryManager_GetThreadScrapHeap(__int64);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__int64 self, __int64 arFunc)
+void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(layout::Template_Item* self, __int64 arFunc)
 {
     struct { __int64 q[10]; } lframe;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
+    layout::Template_Item* v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1026;
@@ -4288,8 +4309,8 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     __int64 v1056;
     __int64 v1057;
     unsigned int v1062;
-    __int64 v1071;
-    __int64 parentItem;
+    layout::Template_Item* v1071;
+    layout::Template_Item* parentItem;
     __int64 v1088;
     unsigned int v1105;
     __int64 v1106;
@@ -4297,7 +4318,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator);
     v1009 = (__int64)((__int64)(arFunc));
-    v1010 = (__int64)((__int64)(self));
+    v1010 = self;
     *(__int64*)((char*)((__int64)&lframe) + 44) = (__int64)(v1007);
     *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1008);
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
@@ -4314,7 +4335,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
-    v1040 = (__int64)(*(__int64*)((char*)(v1010) + 16));
+    v1040 = (__int64)(v1010->pBuffer);
     v1041 = (__int64)((__int64)&lframe + (__int64)32);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1009);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
@@ -4324,7 +4345,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     v1043 = (__int64)((__int64)&eresult);
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1043);
     if (v1040 != (__int64)0) {
-        v1044 = (unsigned int)(*(int*)((char*)(v1010) + 24));
+        v1044 = (unsigned int)(static_cast<int>(v1010->uiSize));
         v1045 = (__int64)(v1044 + v1040);
         if (v1045 != (__int64)0) {
             v1046 = (unsigned int)((unsigned int)(v1007));
@@ -4358,9 +4379,9 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     }
     if (eresult == (int)1) {
         uiindex = (int)(uiindex + (int)1);
-        v1071 = (__int64)(v1010);
-        parentItem = (__int64)BGSMod_Template_Item_GetParentItem((__int64)(v1071));
-        v1010 = (__int64)(parentItem);
+        v1071 = v1010;
+        parentItem = BGSMod_Template_Item_GetParentItem((__int64)(v1071));
+        v1010 = parentItem;
         if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
@@ -4843,19 +4864,21 @@ Entry* BSTScatterTableBase_ctor_BGSKeyword_BSTScatterTableScrapAllocator(Entry* 
 
 // @f4 0x140ba79e0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSKeyword_uint {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BGSKeyword(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BGSKeyword(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSKeyword_uint
@@ -5071,6 +5094,8 @@ template class TMenuFactory<PowerArmorModMenu, &g_pPowerArmorModMenuNameA>;
 
 // @f4 0x140ba7d50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
+struct BSTScatterTableEntry_BGSKeyword { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5085,10 +5110,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

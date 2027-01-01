@@ -703,6 +703,10 @@ void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDe
 }   // namespace ns_BSSimpleList_TESRegionData_Remove
 
 // @f4 0x14028ded0  bscore/BSSimpleList.inl:19
+namespace ns_BSSimpleList_TESRegionData_RemoveAll {
+class TESRegionData;
+struct BSSimpleList_TESRegionData { TESRegionData* m_item; BSSimpleList_TESRegionData* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -717,27 +721,28 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESRegionData_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESRegionData_RemoveAll(BSSimpleList_TESRegionData* self, void (*fn)(void*, void*), void* ctx) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESRegionData* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (fn != nullptr) {
-                fn(self[1], ctx);
+                fn(self->m_pkNext, ctx);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESRegionData_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESRegionData_RemoveAll(reinterpret_cast<BSSimpleList_TESRegionData*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESRegionData*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
+}   // namespace ns_BSSimpleList_TESRegionData_RemoveAll
 
 // @f4 0x14028dfa0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionData_RemoveHead {

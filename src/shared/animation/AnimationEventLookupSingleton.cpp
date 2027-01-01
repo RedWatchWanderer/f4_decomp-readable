@@ -29,6 +29,7 @@
 #include "types/IAnimationEventDataForEachFunctor.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_ID.h"
 
 // @f4 0x14002acc0  shared/animation/AnimationEventLookupSingleton.cpp:87
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -458,7 +459,7 @@ BehaviorGraphSpecificDataLookupSingleton* BehaviorGraphSpecificDataLookupSinglet
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataSetupEvent {
 extern "C" {
 uint64_t AnimationSystemUtils_GetDirectoryFileID(void* self);
-const uint32_t* BSResource_ID_ctor_char_BSResourceID(void* storage, const char* path);
+layout::BSResource_ID* BSResource_ID_ctor_char_BSResourceID(void* storage, const char* path);
 void BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94(void* registry, uint32_t pathId, void* context);
 extern const char AnimationEventDataRootPathSC[];
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -476,8 +477,8 @@ int RegisterAnimEventInfo(void* self)
     const uint64_t value = AnimationSystemUtils_GetDirectoryFileID(self);
     request.owner = self;
     request.value = value;
-    const uint32_t* path = BSResource_ID_ctor_char_BSResourceID(request.pathStorage, AnimationEventDataRootPathSC);
-    BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x100, path[2], &request.value);
+    layout::BSResource_ID* path = BSResource_ID_ctor_char_BSResourceID(request.pathStorage, AnimationEventDataRootPathSC);
+    BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x100, path->uiDir, &request.value);
     return Continue;
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataSetupEvent
@@ -2558,10 +2559,10 @@ BehaviorGraphSpecificData* BehaviorGraphSpecificData_ctor_AnimationEventLookupSi
 namespace ns_BSResource_ID_ctor_uint {
 void BSResource_FileID_ctor_uint(void*, uint32_t, uint32_t);
 
-void* BSResource_ID_ctor_uint(void* self, uint32_t auiDir, uint32_t auiFile, uint32_t auiExt)
+void* BSResource_ID_ctor_uint(layout::BSResource_ID* self, uint32_t auiDir, uint32_t auiFile, uint32_t auiExt)
 {
     BSResource_FileID_ctor_uint(self, auiFile, auiExt);
-    *(uint32_t*)((char*)self + 8) = auiDir;
+    self->uiDir = auiDir;
     return self;
 }
 }   // namespace ns_BSResource_ID_ctor_uint

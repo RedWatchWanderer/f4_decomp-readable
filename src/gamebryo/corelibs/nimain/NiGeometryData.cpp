@@ -17,6 +17,7 @@
 #include "types/NiAdditionalGeometryData.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiGeometryData.h"
+#include "layout/NiPointer_NiAdditionalGeometryData.h"
 
 // @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
@@ -1527,9 +1528,9 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
 }
 
 // @f4 0x141bb0430  gamebryo/corelibs/nimain/nismartpointer.h:125
-__int64 NiPointer_operator_cast_NiAdditionalGeometryData(const __int64* value)
+NiAdditionalGeometryData* NiPointer_operator_cast_NiAdditionalGeometryData(const layout::NiPointer_NiAdditionalGeometryData* value)
 {
-    return *value;
+    return value->m_pObject;
 }
 
 // @f4 0x141bb0440  gamebryo/corelibs/nimain/NiGeometryData.h:183
@@ -1596,9 +1597,9 @@ bool NiObject::NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool()
 }   // namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool
 
 // @f4 0x141bb04a0  gamebryo/corelibs/nimain/nismartpointer.h:137
-__int64 NiPointer_NiAdditionalGeometryData_operator_arrow(const __int64* value)
+NiAdditionalGeometryData* NiPointer_NiAdditionalGeometryData_operator_arrow(const layout::NiPointer_NiAdditionalGeometryData* value)
 {
-    return *value;
+    return value->m_pObject;
 }
 
 // @f4 0x141bb04b0

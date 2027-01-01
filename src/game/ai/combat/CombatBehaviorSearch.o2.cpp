@@ -73,6 +73,8 @@
 #include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 #include "shared/CombatPathRequestRotatePath.h"
 #include "enums/BSCRC32.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
 
 // @f4 0x1411a6ed0
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextSearch {
@@ -4791,7 +4793,7 @@ struct Cls {
     uint8_t unk38;
 };
 
-extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatGroup(Cls* self, void* apThread)
+extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatGroup(Cls* self, CombatBehaviorThread* apThread)
 {
     void* rbx = CombatBehaviorController_GetCurrentCombatGroup(self);
     void* rax = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&self->unk30);
@@ -4800,7 +4802,7 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatGroup(Cls* self, v
         return;
     }
     if (self->unk38 != 0) {
-        *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(apThread) + 0x148) = 1;
+        apThread->eStatus = 1;
     }
     CombatBehaviorThread_Ascend(apThread);
 }
@@ -9525,23 +9527,23 @@ struct Cls {
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_LoadGame(Cls* self, void* apThread, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_LoadGame(Cls* self, layout::CombatBehaviorThread* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0xc);
-    void* rdi = apThread;
+    uint32_t ebx = apThread->Stack.uiSize;
+    layout::CombatBehaviorThread* rdi = apThread;
     void* rsi = apLoadGameBuffer;
     ebx += 0x10;
     CombatBehaviorStack_CheckBuffer(rdi, ebx);
-    uint32_t ecx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0xc);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0xc) = ebx;
-    uint8_t* rcx = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(rdi)) + ecx;
+    uint32_t ecx = rdi->Stack.uiSize;
+    rdi->Stack.uiSize = ebx;
+    uint8_t* rcx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ecx;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
         *reinterpret_cast<uint32_t*>(rcx + 8) = 0xff7fffffU;
         *reinterpret_cast<uint32_t*>(rcx + 0xc) = 0xff7fffffU;
     }
-    uint32_t ebx2 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x120);
-    void* rbx = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(rdi)) + ebx2;
+    uint32_t ebx2 = rdi->uiStackPosition;
+    void* rbx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ebx2;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(rsi);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {

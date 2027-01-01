@@ -16,6 +16,8 @@
 #include "types/SCRIPT_FUNCTION.h"
 #include "types/FOScriptFunctions.h"
 #include "types/TESParameters.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14072d4a0  shared/ai/TESParameters.cpp:91
 namespace ns_TESParameters_InitItem {
@@ -546,10 +548,10 @@ struct Record
 
 extern Record scriptFunctions_2[];
 
-bool TESParameters_GetParamIsScriptVariable(uint16_t* arFuncData, unsigned int aiParam)
+bool TESParameters_GetParamIsScriptVariable(FUNCTION_DATA* arFuncData, unsigned int aiParam)
 {
-    if (aiParam < scriptFunctions_2[*arFuncData].count &&
-        scriptFunctions_2[*arFuncData].entries[aiParam].unknown008 == 0x16)
+    if (aiParam < scriptFunctions_2[arFuncData->iFunction].count &&
+        scriptFunctions_2[arFuncData->iFunction].entries[aiParam].unknown008 == 0x16)
         return true;
     return false;
 }
@@ -613,10 +615,10 @@ extern "C" TableRecord scriptFunctions_2[];
 
 // Checks whether the indexed entry in the keyed record has kind 0x53.
 // src: reasoned name
-bool TESParameters_GetParamIsVMRefOrAliasScript(uint16_t* arFuncData, uint32_t aiParam)
+bool TESParameters_GetParamIsVMRefOrAliasScript(FUNCTION_DATA* arFuncData, uint32_t aiParam)
 {
-    return aiParam < scriptFunctions_2[*arFuncData].count &&
-           scriptFunctions_2[*arFuncData].entries[aiParam].kind == 0x53;
+    return aiParam < scriptFunctions_2[arFuncData->iFunction].count &&
+           scriptFunctions_2[arFuncData->iFunction].entries[aiParam].kind == 0x53;
 }
 }   // namespace ns_TESParameters_GetParamIsVMRefOrAliasScript
 
@@ -640,9 +642,9 @@ struct Group
 
 extern Group scriptFunctions_2[];
 
-bool TESParameters_GetParamIsString(const uint16_t* arFuncData, uint32_t aiParam)
+bool TESParameters_GetParamIsString(const FUNCTION_DATA* arFuncData, uint32_t aiParam)
 {
-    uint16_t kind = *arFuncData;
+    uint16_t kind = arFuncData->iFunction;
     if (aiParam < scriptFunctions_2[kind].count)
     {
         uint32_t value = scriptFunctions_2[kind].entries[aiParam].unknown008;
@@ -824,12 +826,12 @@ unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsig
 // @f4 0x14072e070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESParameters_lambda_9e2c02ee_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -838,12 +840,12 @@ bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* aHandl
 // @f4 0x14072e0f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESParameters_lambda_4b05d4aa_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

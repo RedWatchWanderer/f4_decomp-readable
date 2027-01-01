@@ -37,6 +37,8 @@
 #include "types/NiBlendInterpolator.h"
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiTextKeyMatch.h"
+#include "types/NiTextKey.h"
+#include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c125c0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2551
 struct SeqRefObj {
@@ -786,6 +788,9 @@ float NiControllerSequence::GetTimeAt(NiTextKeyMatch* pkMatchObject, float fCurr
 
 // @f4 0x141c14430  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:447
 namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString {
+struct NiPointer_NiTextKeyExtraData { NiTextKeyExtraData* m_pObject; };   // the members used here
+struct NiControllerSequence { char pad00[0x38]; NiPointer_NiTextKeyExtraData m_spTextKeys; };   // the members used here
+
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char real_ff7fffff[];
 extern unsigned char NiRefObject_vftable[];
@@ -805,11 +810,11 @@ struct StackPair1
     __int64 v_l32;
 };
 
-float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTextKey)
+float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self, BSFixedString* kTextKey)
 {
     struct { __int64 q[2]; } kMatchObject;
     unsigned int v1007;
-    __int64 v1008;
+    BSFixedString* v1008;
 
     unsigned int v1010;
     __int64 v1011;
@@ -823,10 +828,10 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
     __int64 v_l402;
     __int64 v_l322;
     __int64 v_l323;
-    __int64 v1076;
-    __int64 v1090;
+    BSFixedString* v1076;
+    NiTextKeyExtraData* v1090;
     unsigned int v1091;
-    __int64 v1092;
+    NiTextKey* v1092;
     __int64 v1093;
     __int64 v1094;
     __int64 v1095;
@@ -844,7 +849,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
     __int64 t7;
     __int64 t22;
     v1007 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-    v1008 = (__int64)((__int64)(kTextKey));
+    v1008 = kTextKey;
 
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
@@ -857,7 +862,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
         atexit_atonexit((__int64)(v1026));
     }
     v1040 = (__int64)((__int64)(*(__int64*)BSFixedString_QEmptyString_empty));
-    if ((__int64)*(__int64*)((char*)(v1008)) == v1040) {
+    if ((__int64)v1008->pData == v1040) {
         v1041 = (float)((float)(*(float*)real_ff7fffff));
         return (float)(v1041);
     }
@@ -874,16 +879,16 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
     v_l322 = (__int64)((__int64)&pair1.v_l32);
     BSFixedString_ctor((__int64)(v_l322));
     v_l323 = (__int64)((__int64)&pair1.v_l32);
-    v1076 = (__int64)(v1008);
+    v1076 = v1008;
     BSFixedString_operator_assign((__int64)(v_l323), (__int64)(v1076));
-    v1090 = (__int64)(*(__int64*)((char*)(self) + 56));
+    v1090 = self->m_spTextKeys.m_pObject;
     if (v1090 != (__int64)0) {
-        v1091 = (unsigned int)(*(int*)((char*)(v1090) + 24));
-        v1092 = (__int64)(*(__int64*)((char*)(v1090) + 32));
+        v1091 = (unsigned int)(static_cast<int>(v1090->m_uiNumKeys));
+        v1092 = v1090->m_pKeys;
         if (v1091 != (unsigned int)0) {
             do {
                 v1093 = (unsigned int)(v1045);
-                v1094 = (__int64)(v1092 + (__int64)8);
+                v1094 = (__int64)(reinterpret_cast<__int64>(v1092) + (__int64)8);
                 v1095 = (__int64)((__int64)&kMatchObject);
                 v1096 = (__int64)(v1093 << (unsigned char)4);
                 v1097 = (__int64)(v1094 + v1096);
@@ -1120,7 +1125,7 @@ uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
 uint8_t * BSFixedString_operator_assign_2(uint8_t *, uint8_t *);
 
-void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t *pkPalette,uint8_t *kStream)
+void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,NiStringPalette* pkPalette,uint8_t *kStream)
 {
     uint32_t uiPropertyType;
     uint32_t uiCtlrType;
@@ -1142,27 +1147,27 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     memcpy_s(self + 0x18,8,home_20,8);
     memcpy_s(self + 0x20,8,home_20,8);
     if (home_8[0] != 0xffffffff) {
-        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)home_8[0] + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
+        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)home_8[0] + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
         BSFixedString_operator_assign_2(self,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiPropertyType != 0xffffffff) {
-        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiPropertyType + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
+        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiPropertyType + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
         BSFixedString_operator_assign_2((uint8_t *)(self + 8),pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiCtlrType != 0xffffffff) {
-        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrType + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
+        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrType + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
         BSFixedString_operator_assign_2((uint8_t *)(self + 0x10),pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiCtlrID != 0xffffffff) {
-        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrID + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
+        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrID + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
         BSFixedString_operator_assign_2((uint8_t *)(self + 0x18),pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiInterpolatorID != 0xffffffff) {
-        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiInterpolatorID + *(int64_t *)&((fields::NiStringPalette *)pkPalette)->m_pcBuffer));
+        pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiInterpolatorID + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
         BSFixedString_operator_assign_2((uint8_t *)(self + 0x20),pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
@@ -3319,9 +3324,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* value)
+void NiStreamLoadEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
+	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 
@@ -3337,9 +3342,9 @@ struct Virtual7
 	virtual __int64 F6(void* apArg, int aiSize);
 };
 
-void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* value)
+void NiStreamSaveEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
 {
-	Virtual7* pStream = *reinterpret_cast<Virtual7**>(apThis + 0x3a0);
+	Virtual7* pStream = reinterpret_cast<Virtual7*>(apThis->m_pkOstr);
 	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(value, 4);
 }
 
@@ -3485,15 +3490,15 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char NiTextKeyMatch_vftable[];
 
-uint64_t NiTextKeyMatch_ctor(uint64_t self, uint64_t kMatchKey)
+NiTextKeyMatch* NiTextKeyMatch_ctor(NiTextKeyMatch* self, uint64_t kMatchKey)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(NiTextKeyMatch_vftable);
-    BSFixedString_ctor((self + 16));
-    BSFixedString_ctor(self + 0x18);
-    BSFixedString_operator_assign(self + 0x18, kMatchKey);
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(&self->m_kLastKeyMatched)) - 0x10) = reinterpret_cast<uintptr_t>(NiTextKeyMatch_vftable);
+    BSFixedString_ctor((reinterpret_cast<uint64_t>(&self->m_kLastKeyMatched)));
+    BSFixedString_ctor(reinterpret_cast<uint64_t>(&self->m_kMatchKey));
+    BSFixedString_operator_assign(reinterpret_cast<uint64_t>(&self->m_kMatchKey), kMatchKey);
     return self;
 }
 
@@ -3940,49 +3945,61 @@ void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* kTag)
 }
 
 // @f4 0x141c193f0
+namespace ns_NiControllerSequence_InterpArrayItem_operator_assign {
+struct NiPointer_NiInterpController { NiInterpController* m_pObject; };   // the members used here
+struct InterpArrayItem   // the members used here
+{
+    layout::NiPointer_NiInterpolator m_spInterpolator;   // 0x00
+    NiPointer_NiInterpController m_spInterpCtlr;   // 0x08
+    NiBlendInterpolator* m_pkBlendInterp;   // 0x10
+    unsigned char m_ucBlendIdx;   // 0x18
+    unsigned char m_ucPriority;   // 0x19
+};
+
 // src: PC_PDB_2019 0x141c193f0 (declaration types; members are read and written at byte offsets)
 
-uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uint8_t* a1)
+InterpArrayItem* NiControllerSequence_InterpArrayItem_operator_assign(InterpArrayItem* self, InterpArrayItem* a1)
 {
-    uint64_t v0;
-    uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
-    t0 = *(uint64_t*)(a1);
-    t1 = *(uint64_t*)(self);
+    NiInterpolator* v0;
+    NiInterpController* v1;
+    NiInterpolator* t0;
+    NiInterpolator* t1;
+    NiInterpController* t3;
+    NiInterpController* t4;
+    t0 = a1->m_spInterpolator.m_pObject;
+    t1 = self->m_spInterpolator.m_pObject;
     if ((t1 != t0)) {
         if ((t0 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            _InterlockedIncrement((long*)(&t0->m_uiRefCount));
             v0 = t0;
         } else {
-            v0 = (uint64_t)0;
+            v0 = nullptr;
         }
-        *(uint64_t*)(self) = v0;
+        self->m_spInterpolator.m_pObject = v0;
         if ((t1 != (uint64_t)0)) {
             ((NiRefObject *)t1)->DecRefCount();
         }
     }
-    t3 = *(uint64_t*)(self + 0x8);
-    t4 = *(uint64_t*)(a1 + 0x8);
+    t3 = self->m_spInterpCtlr.m_pObject;
+    t4 = a1->m_spInterpCtlr.m_pObject;
     if ((t3 != t4)) {
         if ((t4 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            _InterlockedIncrement((long*)(&t4->m_uiRefCount));
             v1 = t4;
         } else {
-            v1 = (uint64_t)0;
+            v1 = nullptr;
         }
-        *(uint64_t*)(self + 0x8) = v1;
+        self->m_spInterpCtlr.m_pObject = v1;
         if ((t3 != (uint64_t)0)) {
             ((NiRefObject *)t3)->DecRefCount();
         }
     }
-    *(uint64_t*)(self + 0x10) = *(uint64_t*)(a1 + 0x10);
-    *(uint8_t*)(self + 0x18) = (uint8_t)*(uint8_t*)(a1 + 0x18);
-    *(uint8_t*)(self + 0x19) = (uint8_t)*(uint8_t*)(a1 + 0x19);
+    self->m_pkBlendInterp = a1->m_pkBlendInterp;
+    self->m_ucBlendIdx = (uint8_t)a1->m_ucBlendIdx;
+    self->m_ucPriority = (uint8_t)a1->m_ucPriority;
     return self;
 }
+}   // namespace ns_NiControllerSequence_InterpArrayItem_operator_assign
 
 // @f4 0x141c195b0
 namespace ns_NiPointer_BSAnimNote_vector_deleting_dtor {

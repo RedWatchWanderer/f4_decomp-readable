@@ -46,6 +46,9 @@
 #include "enums/ActorValue_AVType.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "layout/BSTArray_ArmorAddon.h"
+#include "layout/TESObjectARMO.h"
+#include "layout/TESObjectARMO_InstanceData.h"
 
 // @f4 0x140330b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -1399,17 +1402,17 @@ extern "C" void TESObjectARMO_ClearData(TESObjectARMO* self)
 
 // @f4 0x140332610  shared/tesforms/objects/TESObjectARMO.cpp:296
 uint64_t TESForm_CopyAllComponents();
-uint64_t TESObjectARMO_CopyHelper(uint64_t, uint64_t);
+uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 
-void TESObjectARMO_Copy(uint64_t self, uint64_t apCopy)
+void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
     if (!(apCopy == 0)) {
-        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(apCopy + 0x1a);
+        const uint8_t value151 = apCopy->cFormType;
         if (!(value151 != 0x1d)) {
             TESForm_CopyAllComponents();
-            TESObjectARMO_CopyHelper(self, apCopy);
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apCopy + 0x2c0);
-            *reinterpret_cast<uint64_t*>(self + 0x2c0) = value431;
+            TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
+            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
+            self->pTemplate = reinterpret_cast<layout::TESObjectARMO*>(value431);
         }
     }
 }
@@ -2190,10 +2193,9 @@ struct ArmorInstanceEntry {
 };
 extern bool TESObjectARMA_UseModel(void *instance, void *context);
 // src: reasoned — tests an indexed armor instance using the supplied context.
-bool TestIndexedArmorInstance(const void *armor, void *apRace,
+bool TestIndexedArmorInstance(const layout::TESObjectARMO* armor, void *apRace,
                               uint32_t aiIndex) {
-  ArmorInstanceEntry *entries = *reinterpret_cast<ArmorInstanceEntry *const *>(
-      static_cast<const uint8_t *>(armor) + 0x2A8);
+  ArmorInstanceEntry *entries = reinterpret_cast<ArmorInstanceEntry*>(armor->ModelArray.pBuffer);
   void *instance = entries[aiIndex].instance;
   return instance && TESObjectARMA_UseModel(instance, apRace);
 }
@@ -2550,13 +2552,12 @@ bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) con
 namespace ns_TESObjectARMO_GetDesirability {
 // src: RTTI for TESObjectARMO and public TESForm virtual slot 73,
 // GetDesirability.
-float GetArmorDesirability(const void *armor, void *apInstanceData,
-                           const void *apUser) {
-  if (apUser && *(static_cast<const uint8_t *>(apUser) + 0x1A) == 65) {
+float GetArmorDesirability(const layout::TESObjectARMO* armor, void *apInstanceData,
+                           const TESForm* apUser) {
+  if (apUser && apUser->cFormType == 65) {
     return ((TESForm *)apUser)->GetDesirability((TBO_InstanceData *)apInstanceData, (const TESForm *)armor);
   }
-  return static_cast<float>(*reinterpret_cast<const uint16_t *>(
-      static_cast<const uint8_t *>(armor) + 0x2A4));
+  return static_cast<float>(armor->data.usRating);
 }
 }   // namespace ns_TESObjectARMO_GetDesirability
 
@@ -3200,7 +3201,7 @@ extern "C" uint8_t GetusRating(InstanceData* arData, Value* arDest)
 namespace ns_ModusIndex {
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void ModusIndex(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
+void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
 
 {
   uint16_t value1;
@@ -3216,8 +3217,8 @@ void ModusIndex(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(*(uint16_t *)(arData + 0x56)),(uint64_t)(value1),(uint64_t)(acRank)));
-  *(uint16_t *)(arData + 0x56) = value1;
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
+  arData->usIndex = value1;
   return;
 }
 }   // namespace ns_ModusIndex
@@ -4712,12 +4713,13 @@ ConcreteFormFactory<TESObjectARMO, 29>::~ConcreteFormFactory()
 
 // @f4 0x140334d20  shared/tesforms/objects/BGSMod_Bridge.h:326
 namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO {
+struct Entry { char pad00[0x10]; const char* pName; };   // the members used here
+
 // addr: 0x140334d20
 // src: reasoned name — compares a stored name with an optional name, ignoring case.
 
-bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO(const void *object, const char *apName) {
-  const char *stored = *reinterpret_cast<const char *const *>(
-      static_cast<const uint8_t *>(object) + 0x10);
+bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO(const Entry* object, const char *apName) {
+  const char *stored = object->pName;
   return (stored && apName) ? (_stricmp(stored, apName) == 0) : false;
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectARMO

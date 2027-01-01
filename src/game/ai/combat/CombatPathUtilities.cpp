@@ -94,6 +94,11 @@
 #include "types/CombatPathUtilities.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1411f7700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -106,9 +111,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatPathUtilities_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatPathUtilities_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1383,13 +1388,15 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
 
 // @f4 0x1411f8b70  game/ai/combat/CombatPathUtilities.cpp:412
 namespace ns_CombatPathUtilities_CalculateAlternatePathStartLocations {
+struct BSScrapArray_BSPathingStart { char pad00[0x18]; unsigned int iSize; };   // the members used here
+
 void BSPathingLocation_ctor(uint64_t);
 uint64_t CombatCoverActorUtilities_CalculateMantleLocation(uint64_t, uint64_t);
 uint64_t BSPathingLocation_ctor_2(uint64_t, uint64_t);
 void BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation(uint64_t, uint64_t);
 void BSPathingLocation_dtor(uint64_t);
 
-bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,int64_t arPathStartArray)
+bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,BSScrapArray_BSPathingStart* arPathStartArray)
 
 {
   int value1;
@@ -1404,7 +1411,7 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,i
     value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(mantleLocation));
     BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),(uint64_t)(value2));
   }
-  value1 = *(int *)(arPathStartArray + 0x18);
+  value1 = arPathStartArray->iSize;
   BSPathingLocation_dtor((uint64_t)(mantleLocation));
   return value1 != 0;
 }
@@ -2433,6 +2440,9 @@ int32_t CombatFollowTargetPathController_GetObjectType()
 }   // namespace ns_CombatFollowTargetPathController_GetObjectType
 
 // @f4 0x1411fab70  game/ai/combat/CombatPathUtilities.cpp:1035
+namespace ns_CombatPathingGoalPolicyRetreat_IsGoal {
+struct CombatPathingGoalPolicyRetreat { char pad00[0x8]; NiPoint3 Location; };   // the members used here
+
 __forceinline void accumulate(float& innerSum, float& sqB, float& sqC, float& total, float& sqA, float& thresholdBase, __int64& a0, float& thresholdSq)
 {
     innerSum = (float)(sqB + sqC);
@@ -2441,7 +2451,7 @@ __forceinline void accumulate(float& innerSum, float& sqB, float& sqC, float& to
     thresholdSq = (float)(thresholdBase * thresholdBase);
 }
 
-unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode)
+unsigned char CombatPathingGoalPolicyRetreat_IsGoal(CombatPathingGoalPolicyRetreat* self, CombatNavmeshSearchNode* arNode)
 {
     float baseC;
     float baseA;
@@ -2457,16 +2467,16 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode
     float thresholdSq;
     unsigned char result;
 
-    baseC = (float)(*(float*)((char*)((__int64)(self)) + 12));
-    baseA = (float)(*(float*)((char*)((__int64)(self)) + 16));
+    baseC = (float)(self->Location.y);
+    baseA = (float)(self->Location.z);
     {
         float baseB;
-        baseB = (float)(*(float*)((char*)((__int64)(self)) + 8));
-        diffB = (float)(baseB - (float)*(float*)((char*)((__int64)(arNode)) + 0x10));
+        baseB = (float)(self->Location.x);
+        diffB = (float)(baseB - (float)arNode->Location.x);
     }
-    diffA = (float)(baseA - (float)*(float*)((char*)((__int64)(arNode)) + 24));
+    diffA = (float)(baseA - (float)arNode->Location.z);
     sqA = (float)(diffA * diffA);
-    diffC = (float)(baseC - (float)*(float*)((char*)((__int64)(arNode)) + 0x14));
+    diffC = (float)(baseC - (float)arNode->Location.y);
     sqB = (float)(diffB * diffB);
     sqC = (float)(diffC * diffC);
     {
@@ -2476,7 +2486,7 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode
         float& totalRef = total;
         float& sqARef = sqA;
         float& thresholdBaseRef = thresholdBase;
-        __int64& a0Ref = self;
+        __int64& a0Ref = *reinterpret_cast<__int64*>(&self);
         float& thresholdSqRef = thresholdSq;
         innerSumRef = (float)(sqBRef + sqCRef);
         totalRef = (float)(innerSumRef + sqARef);
@@ -2486,6 +2496,7 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode
     result = (bool)(total >= thresholdSq);
     return (unsigned char)(result);
 }
+}   // namespace ns_CombatPathingGoalPolicyRetreat_IsGoal
 
 // @f4 0x1411fac20  game/ai/combat/CombatPathUtilities.cpp:1057
 // Growable byte stream: data pointer, capacity and write position.
@@ -3198,10 +3209,10 @@ namespace ns_CombatPathUtilities_lambda_f43ef186_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathUtilities_lambda_f43ef186_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathUtilities_lambda_f43ef186_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathUtilities_lambda_f43ef186_operator_call
@@ -3211,10 +3222,10 @@ namespace ns_CombatPathUtilities_lambda_07067bb6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathUtilities_lambda_07067bb6_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathUtilities_lambda_07067bb6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathUtilities_lambda_07067bb6_operator_call
@@ -3328,10 +3339,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1411fca50
-int CombatPathUtilities_lambda_2d288505_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatPathUtilities_lambda_2d288505_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -3400,10 +3411,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x1411fcb20
-int CombatPathUtilities_lambda_b995c300_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatPathUtilities_lambda_b995c300_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));

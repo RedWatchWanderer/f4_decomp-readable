@@ -7,13 +7,15 @@
 
 // @f4 0x142355780  Scaleform/kernel/SF_Random.cpp:73
 namespace ns_Scaleform_Alg_Random_Generator_ctor {
-uint64_t Scaleform_Timer_GetTicksMs();
-uint64_t Scaleform_Alg_Random_Generator_SeedRandom(uint64_t, uint32_t);
+struct Generator { char pad00[0x20]; unsigned long C; unsigned long I; };   // the members used here
 
-uint64_t Scaleform_Alg_Random_Generator_ctor(uint64_t self)
+uint64_t Scaleform_Timer_GetTicksMs();
+uint64_t Scaleform_Alg_Random_Generator_SeedRandom(Generator*, uint32_t);
+
+Generator* Scaleform_Alg_Random_Generator_ctor(Generator* self)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x20) = 0x587c4;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 7;
+    self->C = 0x587c4;
+    self->I = 7;
     const uint64_t callResult1 = Scaleform_Timer_GetTicksMs();
     Scaleform_Alg_Random_Generator_SeedRandom(self, static_cast<uint32_t>(callResult1));
     return self;

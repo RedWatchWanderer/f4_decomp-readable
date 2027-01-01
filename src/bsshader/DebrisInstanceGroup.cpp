@@ -25,6 +25,7 @@
 #include "NiPointer.h"
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428352a0  bsshader/DebrisInstanceGroup.cpp:86
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -602,10 +603,10 @@ namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool DebrisInstanceGroup_lambda_1f72d51f_operator_call(unsigned int* apValue, void** aHandle)
+bool DebrisInstanceGroup_lambda_1f72d51f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call

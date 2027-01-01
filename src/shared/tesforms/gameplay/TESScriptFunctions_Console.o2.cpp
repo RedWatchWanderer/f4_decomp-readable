@@ -92,6 +92,19 @@
 #include "types/ConsoleData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "shared/BSSystemFile.h"
+#include "types/TESContainer.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSResource_RHandleType_Entry_StorageType.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "layout/BSTSmartPointer_Stack.h"
 
 // @f4 0x14052d6b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12472
 // Always true (a trivial override).
@@ -4874,10 +4887,10 @@ uint64_t BSFaceGenPendingHeadData_ctor(uint64_t, uint64_t, uint64_t, uint64_t, u
 
 extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
 
-uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, uint64_t ahActor, uint64_t abChargen)
+uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, layout::BSPointerHandle_TESObjectREFR* ahActor, uint64_t abChargen)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
+    const uint32_t value1 = ahActor->iBits;
     outputValue1 = value1;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(0), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
@@ -6340,13 +6353,15 @@ bool TESScriptFunctions_Console_lambda_c0b1684f_operator_call(const uint32_t& ke
 
 // @f4 0x140536bd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_02dfc106_operator_call {
+struct lambda_02dfc106 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_02dfc106_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_02dfc106_operator_call(lambda_02dfc106* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -6355,12 +6370,12 @@ bool TESScriptFunctions_Console_lambda_02dfc106_operator_call(uint32_t* key, uin
 // @f4 0x140536c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_39b1be26_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
-void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, layout::BSResource_Entry_TriData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_39b1be26_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_39b1be26_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_TriData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6369,12 +6384,12 @@ bool TESScriptFunctions_Console_lambda_39b1be26_operator_call(uint32_t* key, uin
 // @f4 0x140536cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6383,12 +6398,12 @@ bool TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call(uint32_t* key, uin
 // @f4 0x140536d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_a38fad72_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_ModelDB;
-void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* queue, layout::BSResource_Entry_StorageType* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_a38fad72_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(&BSTSingletonSDMBase_pinstanceS_ModelDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_a38fad72_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_StorageType* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(&BSTSingletonSDMBase_pinstanceS_ModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6397,12 +6412,12 @@ bool TESScriptFunctions_Console_lambda_a38fad72_operator_call(uint32_t* key, uin
 // @f4 0x140536dd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_e01c0a5c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_e01c0a5c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_e01c0a5c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6411,12 +6426,12 @@ bool TESScriptFunctions_Console_lambda_e01c0a5c_operator_call(uint32_t* key, uin
 // @f4 0x140536e50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_afd320fa_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptFunctions_Console_lambda_afd320fa_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool TESScriptFunctions_Console_lambda_afd320fa_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -9174,12 +9189,12 @@ public:
     BSTArrayBase base;          // 0x18
 };
 
-uint32_t AddUnique_Actor(ScrapArray* arArray, const uint32_t* arValue)
+uint32_t AddUnique_Actor(ScrapArray* arArray, const layout::BSPointerHandle_Actor* arValue)
 {
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < arArray->base.size && found == 0xffffffff; ++i)
     {
-        if (arArray->data[i] == *arValue)
+        if (arArray->data[i] == arValue->iBits)
             found = i;
     }
     uint32_t result = found;
@@ -9192,7 +9207,7 @@ uint32_t AddUnique_Actor(ScrapArray* arArray, const uint32_t* arValue)
         {
             uint32_t* slot = arArray->data + result;
             if (slot)
-                *slot = *arValue;
+                *slot = arValue->iBits;
         }
     }
     return result;
@@ -9442,14 +9457,14 @@ struct Array
     void* pad00;
     Elem* data;       // 0x08
 
-    void BSTArray_ConstructItems_TESObjectREFR_Actor(uint32_t index, int count, float value, const int* src);
+    void BSTArray_ConstructItems_TESObjectREFR_Actor(uint32_t index, int count, float value, const layout::BSPointerHandle_Actor* src);
 };
 
-void Array::BSTArray_ConstructItems_TESObjectREFR_Actor(uint32_t aiStartIndex, int aiCount, float aP0, const int* aP1)
+void Array::BSTArray_ConstructItems_TESObjectREFR_Actor(uint32_t aiStartIndex, int aiCount, float aP0, const layout::BSPointerHandle_Actor* aP1)
 {
     Elem* ploc = data + aiStartIndex;
     for (uint32_t i = 0; i < (uint32_t)aiCount; ++i, ++ploc)
-        new (ploc) Elem(aP0, *aP1);
+        new (ploc) Elem(aP0, static_cast<int>(aP1->iBits));
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR_Actor
 
@@ -11875,57 +11890,64 @@ uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_4015a807(Visit
 
 // @f4 0x14053f6a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56 {
+struct lambda_bef55f28   // the members used here
+{
+    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* spplacedref;   // 0x00
+    Actor** pactor;   // 0x08
+};
+struct lambda_bbe79b56 { layout::BGSInventoryItem* ritem; const lambda_bef55f28* arFunctor; };   // the members used here
+
 void BGSInventoryItem_ForEachStack_lambda_37053430(__int64, __int64, int);
 
-int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 self, __int64 arFunc)
+int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lambda_bbe79b56* arFunc)
 {
     struct { __int64 q[4]; } lframe;
     unsigned int v1007;
-    __int64 v1008;
-    __int64 v1009;
+    lambda_bbe79b56* v1008;
+    TESContainer* v1009;
     unsigned int v1010;
     unsigned int v1011;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
     unsigned int v1015;
-    __int64 v1016;
+    layout::BGSInventoryItem* v1016;
     __int64 v1017;
-    __int64 v1018;
+    layout::BGSInventoryItem_Stack* v1018;
     unsigned int v1019;
-    __int64 v1020;
-    __int64 v1021;
+    const lambda_bef55f28* v1020;
+    layout::BGSInventoryItem* v1021;
     int v_lh0;
-    __int64 v1022;
+    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
     unsigned int v1039;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(arFunc));
-    v1009 = (__int64)((__int64)(self));
+    v1008 = arFunc;
+    v1009 = self;
     v1010 = (unsigned int)(v1007);
-    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 16) > v1010) {
+    if ((unsigned int)self->uiNumContainerObjects > v1010) {
         v1011 = (unsigned int)(v1007 + (unsigned int)1);
         do {
-            v1012 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+            v1012 = (__int64)(v1009->pContainerObjectsA);
             v1013 = (unsigned int)(v1010);
             v1014 = (__int64)(*(__int64*)((char*)(v1012) + (v1013)*8));
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(*(int*)((char*)(v1014)));
-                v1016 = (__int64)(*(__int64*)((char*)(v1008)));
+                v1016 = v1008->ritem;
                 v1017 = (__int64)(*(__int64*)((char*)(v1014) + 8));
-                *(__int64*)((char*)(v1016)) = (__int64)(v1017);
-                v1018 = (__int64)(*(__int64*)((char*)(v1016) + 8));
+                v1016->pObject = reinterpret_cast<TESBoundObject*>((__int64)(v1017));
+                v1018 = v1016->spStackData.pPtr;
                 if (v1018 != (__int64)0) {
                     v1019 = (unsigned int)((v1015 < v1011) ? v1011 : v1015);
-                    *(int*)((char*)(v1018) + 32) = (int)(v1019);
+                    v1018->uiCount = (int)(v1019);
                 }
-                v1020 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-                v1021 = (__int64)(*(__int64*)((char*)(v1008)));
+                v1020 = v1008->arFunctor;
+                v1021 = v1008->ritem;
                 v_lh0 = (int)(v1007);
-                v1022 = (__int64)(*(__int64*)((char*)(v1020)));
-                v1023 = (__int64)(*(__int64*)((char*)(v1020) + 8));
+                v1022 = v1020->spplacedref;
+                v1023 = (__int64)(v1020->pactor);
                 *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1021);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
                 *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1023);
@@ -11935,7 +11957,7 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 self, __int64 ar
                 BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), (__int64)(v1025), (int)((int)(v1013)));
             }
             v1010 = (unsigned int)(v1010 + (unsigned int)1);
-        } while (v1010 < (unsigned int)*(int*)((char*)(v1009) + 16));
+        } while (v1010 < (unsigned int)v1009->uiNumContainerObjects);
         v1039 = (unsigned int)(v1011);
     } else {
         v1039 = (unsigned int)((int)1);
@@ -11946,6 +11968,8 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 self, __int64 ar
 
 // @f4 0x14053f760  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_AddSpellFunctor {
+struct AddSpellFunctor { unsigned int uiCount; };   // the members used here
+
 struct SpellItem
 {
     virtual void v000();
@@ -12071,7 +12095,7 @@ struct TESDataHandler
     char pad[0x68];
     Bucket buckets[1];
 
-    void TESDataHandler_ForEachFormOfType_AddSpellFunctor(int index, uint32_t* count);
+    void TESDataHandler_ForEachFormOfType_AddSpellFunctor(int index, AddSpellFunctor* count);
 };
 
 struct Manager
@@ -12080,7 +12104,7 @@ struct Manager
 };
 extern Manager* pPlayer_2;
 
-void TESDataHandler::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int aeType, uint32_t* arFunc)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int aeType, AddSpellFunctor* arFunc)
 {
     Bucket& bucket = buckets[aeType];
     SpellItem** it = bucket.begin();
@@ -12094,7 +12118,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int aeType
             if ((type & 0xfffffffc) == 0 && type != 1)
             {
                 if (pPlayer_2->Actor_AddSpell(obj))
-                    ++*arFunc;
+                    ++arFunc->uiCount;
             }
         }
     }
@@ -15124,6 +15148,8 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(BucketPool* pool, PoolO
 
 // @f4 0x1405457f0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106 {
+struct lambda_02dfc106 { int aeNewPriority; };   // the members used here
+
 // addr: 0x141c9e280
 // src: reasoned name
 
@@ -15143,7 +15169,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(Group* self, uint32_t* aFunctor)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(Group* self, lambda_02dfc106* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -15159,7 +15185,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;

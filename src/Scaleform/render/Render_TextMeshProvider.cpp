@@ -18,6 +18,12 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "layout/ArrayDataDH_TextMeshLayer.h"
+#include "layout/ArrayDefaultPolicy.h"
+#include "layout/List_TextMeshProvider.h"
+#include "layout/Ptr_Fence.h"
+#include "layout/Render_Fence.h"
+#include "layout/Render_GlyphCache.h"
 
 // @f4 0x1424688e0  Scaleform/kernel/sf_alg.h:401
 // addr: 0x1424688e0
@@ -436,6 +442,8 @@ void Scaleform_ArrayBase_dtor_TextMeshEntry(void)
 
 // @f4 0x1424697f0
 namespace ns_Scaleform_ArrayBase_dtor_TextMeshLayer {
+struct ArrayBase { layout::ArrayDataDH_TextMeshLayer Data; };   // the members used here
+
 struct MemoryHeap
 {
 	virtual void F0();
@@ -456,15 +464,17 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void* apA, void* apB);
 
-void Scaleform_ArrayBase_dtor_TextMeshLayer(void** apThis)
+void Scaleform_ArrayBase_dtor_TextMeshLayer(ArrayBase* apThis)
 {
-	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
+	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis->Data.Data, *reinterpret_cast<void**>(&apThis->Data.Size));
+	Scaleform_Memory_pGlobalHeap->Free(apThis->Data.Data);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_TextMeshLayer
 
 // @f4 0x142469830
 namespace ns_Scaleform_ArrayDH_dtor_TextMeshLayer {
+struct ArrayDH_TextMeshLayer { layout::ArrayDataDH_TextMeshLayer Data; };   // the members used here
+
 struct MemoryHeap
 {
 	virtual void F0();
@@ -485,10 +495,10 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void* apA, void* apB);
 
-void Scaleform_ArrayDH_dtor_TextMeshLayer(void** apThis)
+void Scaleform_ArrayDH_dtor_TextMeshLayer(ArrayDH_TextMeshLayer* apThis)
 {
-	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
+	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis->Data.Data, *reinterpret_cast<void**>(&apThis->Data.Size));
+	Scaleform_Memory_pGlobalHeap->Free(apThis->Data.Data);
 }
 }   // namespace ns_Scaleform_ArrayDH_dtor_TextMeshLayer
 
@@ -582,6 +592,9 @@ namespace Scaleform
 
 // @f4 0x142469910  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshLayer {
+struct TextMeshLayer;
+struct ArrayDataBase_TextMeshLayer { TextMeshLayer* Data; unsigned __int64 Size; };   // the members used here
+
 struct MemoryHeap
 {
 	virtual void F0();
@@ -602,10 +615,10 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void* apA, void* apB);
 
-void Scaleform_ArrayDataBase_dtor_TextMeshLayer(void** apThis)
+void Scaleform_ArrayDataBase_dtor_TextMeshLayer(ArrayDataBase_TextMeshLayer* apThis)
 {
-	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
+	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis->Data, *reinterpret_cast<void**>(&apThis->Size));
+	Scaleform_Memory_pGlobalHeap->Free(apThis->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshLayer
 
@@ -631,10 +644,10 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void* apA, void* apB);
 
-void Scaleform_ArrayDataDH_dtor_TextMeshLayer(void** apThis)
+void Scaleform_ArrayDataDH_dtor_TextMeshLayer(layout::ArrayDataDH_TextMeshLayer* apThis)
 {
-	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
+	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis->Data, *reinterpret_cast<void**>(&apThis->Size));
+	Scaleform_Memory_pGlobalHeap->Free(apThis->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataDH_dtor_TextMeshLayer
 
@@ -818,20 +831,20 @@ void Scaleform_Render_TextMeshProvider_dtor(TextMeshProvider* loader)
 
 // @f4 0x142469b10  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider {
-uint64_t Scaleform_Render_Fence_Release(uint64_t);
+uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 
-uint64_t Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(uint64_t self, uint64_t src)
+layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(src);
+    layout::Render_Fence* value101 = src->pObject;
     if (!(value101 == 0)) {
-        *reinterpret_cast<uint16_t*>(value101 + 0x8) = (*reinterpret_cast<const uint16_t*>(value101 + 0x8) + 1);
+        value101->RefCount = (value101->RefCount + 1);
     }
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self);
+    layout::Render_Fence* value281 = self->pObject;
     if (!(value281 == 0)) {
         Scaleform_Render_Fence_Release(value281);
     }
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(src);
-    *reinterpret_cast<uint64_t*>(self) = value411;
+    layout::Render_Fence* value411 = src->pObject;
+    self->pObject = value411;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
@@ -998,22 +1011,26 @@ void Scaleform::Render::TextMeshProvider::AddNotifier(TextNotifier* notifier) {
 }   // namespace ns_Scaleform_Render_TextMeshProvider_AddNotifier
 
 // @f4 0x142469e10  Scaleform/render/Render_TextMeshProvider.cpp:377
-uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(uint64_t self)
+namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList {
+struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; unsigned int Flags; };   // the members used here
+
+uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x20);
+    const uint32_t value1 = self->Flags;
     if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        *reinterpret_cast<uint32_t*>(self + 0x20) = (value1 | 2);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x1240);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
-        *reinterpret_cast<uint64_t*>(self + 0x10) = value2 + 0x1238;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value2 + 0x1240);
-        *reinterpret_cast<uint64_t*>(value7 + 0x10) = self;
-        *reinterpret_cast<uint64_t*>(value2 + 0x1240) = self;
+        layout::Render_GlyphCache* value2 = self->pCache;
+        self->Flags = (value1 | 2);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        *reinterpret_cast<uint64_t*>(value7 + 0x10) = reinterpret_cast<uint64_t>(self);
+        *reinterpret_cast<uint64_t*>(&value2->TextInUse) = reinterpret_cast<uint64_t>(self);
         return value7;
     }
     return static_cast<uint64_t>(value1);
 }
+}   // namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList
 
 // @f4 0x142469e50  Scaleform/kernel/sf_array.h:469
 namespace ns_Scaleform_ArrayBase_At {
@@ -3561,31 +3578,39 @@ template void ArrayDataBase<Render::TextMeshEntry, AllocatorDH<Render::TextMeshE
 
 // @f4 0x14246d250  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer {
-uint64_t Scaleform_ArrayDataBase_Reserve_TextMeshLayer(uint64_t, uint64_t, uint64_t);
+struct TextMeshLayer;
+struct ArrayDataBase_TextMeshLayer   // the members used here
+{
+    TextMeshLayer* Data;   // 0x00
+    unsigned __int64 Size;   // 0x08
+    layout::ArrayDefaultPolicy Policy;   // 0x10
+};
+
+uint64_t Scaleform_ArrayDataBase_Reserve_TextMeshLayer(ArrayDataBase_TextMeshLayer*, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(ArrayDataBase_TextMeshLayer* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = self->Size;
     if (!(newSize >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
         const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value4 = self->Policy.Capacity;
         if (!(newSize >= (value4 >> 1))) {
             Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
+            self->Size = newSize;
             return;
         }
-        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
+        self->Size = newSize;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = self->Policy.Capacity;
     if (!(newSize <= value2)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, ((newSize >> 2) + newSize));
-        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
+        self->Size = newSize;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
+    self->Size = newSize;
     return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer

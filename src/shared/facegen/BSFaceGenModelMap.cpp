@@ -25,16 +25,20 @@
 #include "BSReadWriteLock.h"
 #include "shared/RefObject.h"
 #include "NiRefObject.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x14067fe20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModelMap_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenModelMap_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSFaceGenModelMap_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -198,12 +202,12 @@ bool BSFaceGenModelMap::BSFaceGenModelMap_Remove(const uint64_t* arKey)
 
 // @f4 0x140680ab0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
-void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, layout::BSResource_Entry_TriData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenModelMap_lambda_944c6d90_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *value, *key);
+bool BSFaceGenModelMap_lambda_944c6d90_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_TriData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -299,10 +303,10 @@ struct HashTable
     unsigned __int64 free;
     HashEntry* eol;
 
-    bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
+    bool Get(HashEntry* entries, unsigned int hash, const BSFixedString* key, RefPtr& out);
 };
 
-bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
+bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey, RefPtr& aValue)
 {
     HashEntry* found = 0;
     if (apTable)
@@ -312,7 +316,7 @@ bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigne
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->key == reinterpret_cast<unsigned __int64>(aKey->pData))
                 {
                     found = entry;
                     break;
@@ -1106,14 +1110,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -1139,9 +1143,9 @@ uint32_t BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(TargetObj* obj, void* table, uint32_t hash, void* key, void** value);
 }
 
-void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(TargetObj* self, void* aKey, void** aValue) {
+void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(TargetObj* self, BSFixedString* aKey, void** aValue) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *(uint64_t*)aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->table, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap

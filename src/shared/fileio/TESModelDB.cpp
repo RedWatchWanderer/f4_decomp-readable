@@ -184,13 +184,15 @@ L_115: ;
 
 // @f4 0x1401374d0  shared/fileio/TESModelDB.cpp:164
 namespace ns_TESModelDB_Request {
+struct ArgsType { char pad00[0x4]; unsigned int uiLoadLevel; };   // the members used here
+
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* a, uint32_t b);
 extern "C" void BSModelDB_Request(void* self, void* a, void* b, uint32_t c);
 
 
-extern "C" void TESModelDB_Request(TESModel* apTESModel, void* arResult, uint8_t* apParent, void* arArgs)
+extern "C" void TESModelDB_Request(TESModel* apTESModel, void* arResult, uint8_t* apParent, ArgsType* arArgs)
 {
-    uint32_t r8d = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arArgs) + 4);
+    uint32_t r8d = arArgs->uiLoadLevel;
     TESModelDB_QueueTextureSet(apTESModel, apParent, r8d);
     uint8_t bl = apParent[0xF];
     void* result = (void *)apTESModel->GetModel();
@@ -397,13 +399,15 @@ void* TESModelDB_TESQueuedHandles_AddRequest(void* self, TESModel* apTESModel, A
 
 // @f4 0x140137710  shared/fileio/TESModelDB.cpp:174
 namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char {
+struct ArgsType { char pad00[0x4]; unsigned int uiLoadLevel; };   // the members used here
+
 class TESModel;
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* arg2, uint32_t arg3);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* self, void* arg2, void* arg3);
 
-extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, TESModel* apTESModel, void* apAlternateName, void* arArgs)
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, TESModel* apTESModel, void* apAlternateName, ArgsType* arArgs)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arArgs) + 4);
+    uint32_t count = arArgs->uiLoadLevel;
     TESModelDB_QueueTextureSet(apTESModel, self, count);
     BSModelDB_QueuedHandles_AddRequest(self, apAlternateName, arArgs);
 }

@@ -704,9 +704,9 @@ struct MovementArbiter {
 };
 
 // Answers whether the object exists and the key its third virtual function reports equals the key given.
-bool FindArbiterByNameFunctor(MovementArbiter* apArbiter, void* const* arName)
+bool FindArbiterByNameFunctor(MovementArbiter* apArbiter, const BSFixedString* arName)
 {
-    if (apArbiter && *apArbiter->GetArbiterType() == *arName) {
+    if (apArbiter && *apArbiter->GetArbiterType() == reinterpret_cast<void*>(arName->pData)) {
         return true;
     }
     return false;
@@ -743,9 +743,9 @@ public:
 };
 
 // Whether the object exists and its key equals the given key.
-bool FindAgentByNameFunctor(MovementAgent* apAgent, const void* const* arName)
+bool FindAgentByNameFunctor(MovementAgent* apAgent, const BSFixedString* arName)
 {
-    if (apAgent && *apAgent->GetAgentType() == *arName)
+    if (apAgent && *apAgent->GetAgentType() == reinterpret_cast<void*>(arName->pData))
         return true;
     return false;
 }
@@ -1308,6 +1308,8 @@ template bool MovementControllerAI::ForEachAgentMapping<MappingFn, ModifyFn,
 
 // @f4 0x1424efdd0  bspathfinding/MovementControllerAI.cpp:1137
 namespace ns_MovementControllerAI_ForEachAgentMapping_RegisterWithController {
+struct RegisterWithController_MovementAgent { IMovementControllerRegisterInterface* rInterface; };   // the members used here
+
 struct MovementAgent {
     virtual void unk00() = 0;
     virtual void GetAgentType() = 0;
@@ -1331,7 +1333,7 @@ struct ItemArray {
 
 bool MovementControllerAI_ForEachAgentMapping_RegisterWithController(DispatchContext* context,
                    uint32_t (*arMappingFunctor)(uint64_t* item),
-                   uint64_t* arModifyFunctor,
+                   RegisterWithController_MovementAgent* arModifyFunctor,
                    ItemArray* arMappingArray)
 {
     for (uint32_t i = 0; i < arMappingArray->count; ++i) {
@@ -1342,7 +1344,7 @@ bool MovementControllerAI_ForEachAgentMapping_RegisterWithController(DispatchCon
             : context->handlers;
         MovementAgent* handler =
             reinterpret_cast<MovementAgent*>(table[index] & ~uintptr_t(1));
-        handler->RegisterWithController(*arModifyFunctor);
+        handler->RegisterWithController(reinterpret_cast<uint64_t>(arModifyFunctor->rInterface));
     }
     return true;
 }
@@ -1478,6 +1480,8 @@ bool MovementControllerAI_ForEachArbiterMapping_BSContainer(MovementControllerAI
 
 // @f4 0x1424f0010  bspathfinding/MovementControllerAI.cpp:1115
 namespace ns_MovementControllerAI_ForEachArbiterMapping_RegisterWithController {
+struct RegisterWithController_MovementArbiter { IMovementControllerRegisterInterface* rInterface; };   // the members used here
+
 struct MovementArbiter {
     virtual void unk00() = 0;
     virtual void GetPipelineStage() = 0;
@@ -1501,7 +1505,7 @@ struct ElementSource {
 
 bool MovementControllerAI_ForEachArbiterMapping_RegisterWithController(HandleTable* context,
                    uint32_t (*arMappingFunctor)(uint64_t*, uint64_t*),
-                   void** arModifyFunctor,
+                   RegisterWithController_MovementArbiter* arModifyFunctor,
                    ElementSource* arMappingArray)
 {
     for (uint32_t i = 0; i < arMappingArray->count; ++i) {
@@ -1514,7 +1518,7 @@ bool MovementControllerAI_ForEachArbiterMapping_RegisterWithController(HandleTab
             table = reinterpret_cast<uint64_t*>(context->handles);
         uint64_t bits = table[index] & ~uint64_t(1);
         MovementArbiter* object = reinterpret_cast<MovementArbiter*>(bits);
-        object->RegisterWithController(*arModifyFunctor);
+        object->RegisterWithController(arModifyFunctor->rInterface);
     }
     return true;
 }
@@ -2103,12 +2107,14 @@ void* BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_ctor(void* apAr
 
 // @f4 0x1424f08e0  bscore/bsttuple.h:30
 namespace ns_BSTTuple_BSFixedString_IMovementInterface_ctor {
+struct BSTTuple_BSFixedString { char pad00[0x8]; IMovementInterface* Second; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTTuple_BSFixedString_IMovementInterface_ctor(void* apArg1, void* arFirst, void* arSecond)
+void* BSTTuple_BSFixedString_IMovementInterface_ctor(BSTTuple_BSFixedString* apArg1, void* arFirst, void* arSecond)
 {
     BSFixedString_ctor_2(apArg1, arFirst, arSecond);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(arSecond);
+    apArg1->Second = reinterpret_cast<IMovementInterface*>(*(void**)(arSecond));
     return apArg1;
 }
 }   // namespace ns_BSTTuple_BSFixedString_IMovementInterface_ctor
@@ -2816,6 +2822,8 @@ uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call
 
 // @f4 0x1424f16f0  bspathfinding/MovementControllerAI.cpp:638
 namespace ns_RegisterWithController_MovementArbiter_operator_call {
+struct RegisterWithController_MovementArbiter { IMovementControllerRegisterInterface* rInterface; };   // the members used here
+
 struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
@@ -2826,9 +2834,9 @@ struct MovementArbiter {
 
 // Lets the visitor it is given visit the pointer the object holds in its first field (the visitor's fifth virtual
 // function); returns 1.
-uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, MovementArbiter* apItem)
+uint32_t RegisterWithController_MovementArbiter_operator_call(RegisterWithController_MovementArbiter* object, MovementArbiter* apItem)
 {
-    apItem->RegisterWithController(*object);
+    apItem->RegisterWithController(object->rInterface);
     return BSContainer::Continue;
 }
 }   // namespace ns_RegisterWithController_MovementArbiter_operator_call
@@ -3119,6 +3127,8 @@ void* BSTTuple_BSFixedString_IMovementInterface_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1424f1b30
 namespace ns_MovementControllerAI_ActiveAgentSmartPtr_scalar_deleting_dtor {
+struct ActiveAgentSmartPtr { unsigned __int64 uiPtrAndFlagsStorage; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -3131,10 +3141,10 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void* MovementControllerAI_ActiveAgentSmartPtr_scalar_deleting_dtor(uint64_t* self, int flags)
+extern "C" void* MovementControllerAI_ActiveAgentSmartPtr_scalar_deleting_dtor(ActiveAgentSmartPtr* self, int flags)
 {
-    *self &= 0xFFFFFFFFFFFFFFFEULL;
-    RefCounted* obj = reinterpret_cast<RefCounted*>(*self);
+    self->uiPtrAndFlagsStorage &= 0xFFFFFFFFFFFFFFFEULL;
+    RefCounted* obj = reinterpret_cast<RefCounted*>(self->uiPtrAndFlagsStorage);
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             FUN_VTABLE_DTOR dtor =
@@ -4384,6 +4394,9 @@ bool ReserveInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }   // namespace ns_BSTArray_InitialReserve_ActiveArbiterSmartPtr
 
 // @f4 0x1424f29d0  bspathfinding/MovementControllerAI.cpp:720
+namespace ns_MovementControllerAI_KillArbiter {
+struct ActiveArbiterSmartPtr { unsigned __int64 uiPtrAndFlagsStorage; };   // the members used here
+
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4451,19 +4464,20 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t MovementControllerAI_KillArbiter(uint64_t arArbiter)
+uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
 {
-    *reinterpret_cast<uint64_t*>(arArbiter) = (*reinterpret_cast<const uint64_t*>(arArbiter) & 0xfffffffffffffffeULL);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arArbiter);
+    arArbiter->uiPtrAndFlagsStorage = (arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL);
+    const uint64_t value2 = arArbiter->uiPtrAndFlagsStorage;
     reinterpret_cast<DispatchInterface_17*>((value2 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arArbiter);
+    const uint64_t value5 = arArbiter->uiPtrAndFlagsStorage;
     reinterpret_cast<DispatchInterface_27*>((value5 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arArbiter);
+    const uint64_t value8 = arArbiter->uiPtrAndFlagsStorage;
     reinterpret_cast<DispatchInterface_34*>((value8 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arArbiter);
+    const uint64_t value11 = arArbiter->uiPtrAndFlagsStorage;
     reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
     return BSContainer::Continue;
 }
+}   // namespace ns_MovementControllerAI_KillArbiter
 
 // @f4 0x1424f2a20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_MoveItems {
@@ -4897,7 +4911,9 @@ void Array::BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator(uint32_t aiAllo
 
 // @f4 0x1424f3200  bspathfinding/MovementControllerAI.cpp:621
 namespace ns_TupleFirstIndexMapping {
-int TupleFirstIndexMapping(void* arTuple) { return *(int*)arTuple; }
+struct BSTTuple_unsigned_int { unsigned int First; };   // the members used here
+
+int TupleFirstIndexMapping(BSTTuple_unsigned_int* arTuple) { return arTuple->First; }
 }   // namespace ns_TupleFirstIndexMapping
 
 // @f4 0x1424f3210  bscore/BSTArray.inl:276

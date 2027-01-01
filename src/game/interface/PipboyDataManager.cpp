@@ -22,6 +22,10 @@
 #include "types/PipboyDataManager.h"
 #include "types/ActiveEffect.h"
 #include "types/PipboyThrottleManager.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -33,11 +37,11 @@ void BSResource_Streamer_RescheduleEntry_NiNode(char* manager, void* form, int h
 class FormHandle {
 public:
     int handle;
-    bool PipboyDataManager_lambda_3917b636_operator_call(void** formOut);
+    bool PipboyDataManager_lambda_3917b636_operator_call(layout::BSResource_RHandleType_Entry_NiNode* formOut);
 };
 
-bool FormHandle::PipboyDataManager_lambda_3917b636_operator_call(void** aHandle) {
-    void* form = *aHandle;
+bool FormHandle::PipboyDataManager_lambda_3917b636_operator_call(layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    void* form = aHandle->pEntry;
     if (form) {
         BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, form, handle);
     }
@@ -1029,10 +1033,10 @@ namespace ns_PipboyDataManager_lambda_6c75599d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyDataManager_lambda_6c75599d_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyDataManager_lambda_6c75599d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyDataManager_lambda_6c75599d_operator_call
@@ -1042,10 +1046,10 @@ namespace ns_PipboyDataManager_lambda_b46a55ed_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyDataManager_lambda_b46a55ed_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyDataManager_lambda_b46a55ed_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyDataManager_lambda_b46a55ed_operator_call
@@ -1505,10 +1509,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t uisize = self->uiSize;
         while (uisize != 0) {
             --uisize;
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
@@ -1518,16 +1522,16 @@ void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(uint8_t* self, voi
             table += 32;
         }
         if (abFreeMemory) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
+            HeapFree(self->pTable);
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
+        self->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
+    uint32_t cap = self->uiSize;
+    self->uiFree = cap;
+    self->uiLastFree = cap;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSInstancedQuestObjective
 
@@ -2214,11 +2218,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -2227,17 +2231,19 @@ void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSInstancedQuestObjective
@@ -4038,6 +4044,8 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::WorkshopModeEvent>* object
 
 // @f4 0x140c09730
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData {
+struct BSTScatterTableEntry_int { char pad00[0x10]; BSTScatterTableEntry_int* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4052,10 +4060,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(BSTScatterTableEntry_int* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4085,6 +4093,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefa
 
 // @f4 0x140c097d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject {
+struct BSTScatterTableEntry_MagicItem { char pad00[0x10]; BSTScatterTableEntry_MagicItem* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4099,10 +4109,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(BSTScatterTableEntry_MagicItem* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4189,6 +4199,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective(Objec
 
 // @f4 0x140c09910
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject {
+struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4203,10 +4215,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(BSTScatterTableEntry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4285,15 +4297,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject(void*
 
 // @f4 0x140c09a40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int {
+struct BSTScatterTableEntry_BSFixedStringCS { char pad00[0x10]; void* pNext; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(BSTScatterTableEntry_BSFixedStringCS* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
+    apArg1->pNext = nullptr;
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
@@ -4309,15 +4323,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(void* apArg1
 
 // @f4 0x140c09aa0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR {
+struct BSTScatterTableEntry_BSFixedStringCS { char pad00[0x10]; void* pNext; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableEntry_BSFixedStringCS* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
+    apArg1->pNext = nullptr;
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {

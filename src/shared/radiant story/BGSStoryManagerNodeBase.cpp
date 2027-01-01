@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1407f1d80  shared/radiant story/BGSStoryManagerNodeBase.cpp:31
 namespace ns_BGSStoryManagerNodeBase_InitializeData {
@@ -221,12 +222,12 @@ void BGSStoryManagerNodeBase::InitItemImpl()
 // @f4 0x1407f2240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

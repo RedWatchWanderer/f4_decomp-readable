@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <errno.h>
 #include <stdio.h>
+#include "layout/FILEFile.h"
 
 // @f4 0x14241bfc0  Scaleform/kernel/SF_FileFILE.cpp:207
 namespace ns_Scaleform_FILEFile_ctor_iobuf {
@@ -24,24 +25,24 @@ struct Vol_0_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileName, int closeFd)
+layout::FILEFile* Scaleform_FILEFile_ctor(layout::FILEFile* self, uint64_t pfile, uint64_t pfileName, int closeFd)
 {
     uint32_t v0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x8))->f = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_FILEFile_vftable;
-    Scaleform_String_ctor_SF_String_2((uint8_t*)(self + (uint64_t)0x10));
-    Scaleform_String_operator_assign_char((uint8_t*)(self + (uint64_t)0x10), (uint8_t*)pfileName);
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint8_t)0x1;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x28) = 3;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(self) + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(self) + (uint64_t)0x10) - 0x8))->f = 1;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(self) + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_FILEFile_vftable;
+    Scaleform_String_ctor_SF_String_2((uint8_t*)(reinterpret_cast<uint64_t>(self) + (uint64_t)0x10));
+    Scaleform_String_operator_assign_char((uint8_t*)(reinterpret_cast<uint64_t>(self) + (uint64_t)0x10), (uint8_t*)pfileName);
+    self->Opened = true;
+    self->OpenFlags = 3;
     if ((closeFd != 0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x28) = 0x1003;
+        self->OpenFlags = 0x1003;
         v0 = closeFd;
     } else {
         v0 = 0;
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20) = pfile;
-    *(uint32_t*)((uint8_t*)((uint8_t*)(uint8_t*)self + 0x2c) + 4) = (uint32_t)0x0; *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x2c) = (uint32_t)0x0;
+    self->fs = reinterpret_cast<_iobuf*>(pfile);
+    self->LastOp = 0; self->ErrorCode = 0;
     return self;
 }
 }   // namespace ns_Scaleform_FILEFile_ctor_iobuf
@@ -374,10 +375,10 @@ namespace Scaleform {
 namespace ns_Scaleform_FILEFile_Flush {
 uint64_t fflush_2(uint64_t);
 
-bool Scaleform_FILEFile_Flush(uint64_t self)
+bool Scaleform_FILEFile_Flush(layout::FILEFile* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    const uint64_t callResult1 = fflush_2(value1);
+    _iobuf* value1 = self->fs;
+    const uint64_t callResult1 = fflush_2(reinterpret_cast<uint64_t>(value1));
     return static_cast<uint32_t>(callResult1) == 0;
 }
 }   // namespace ns_Scaleform_FILEFile_Flush
@@ -609,18 +610,18 @@ void fflush_2(uint64_t);
 uint64_t fread_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
 
-uint64_t Scaleform_FILEFile_Read(int64_t self,uint64_t pbuffer,int numBytes)
+uint64_t Scaleform_FILEFile_Read(layout::FILEFile* self,uint64_t pbuffer,int numBytes)
 
 {
   uint64_t fread;
   int *destination2;
   int value3;
 
-  if (1 < *(uint32_t *)(self + 0x30)) {
-    fflush_2((uint64_t)(*(uint64_t *)(self + 0x20)));
+  if (1 < static_cast<uint32_t>(self->LastOp)) {
+    fflush_2((uint64_t)(self->fs));
   }
-  *(uint32_t *)(self + 0x30) = 1;
-  fread = fread_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(*(uint64_t *)(self + 0x20)));
+  self->LastOp = 1;
+  fread = fread_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(self->fs));
   if ((int)fread < numBytes) {
     destination2 = (int *)errno_2();
     if (*destination2 == 2) {
@@ -636,7 +637,7 @@ uint64_t Scaleform_FILEFile_Read(int64_t self,uint64_t pbuffer,int numBytes)
         value3 = (*destination2 == 0x1c) + 0x1003;
       }
     }
-    *(int *)(self + 0x2c) = value3;
+    self->ErrorCode = value3;
     return fread & 0xffffffff;
   }
   return fread;
@@ -804,18 +805,18 @@ void fflush_2(uint64_t);
 uint64_t fwrite_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
 
-uint64_t Scaleform_FILEFile_Write(int64_t self,uint64_t pbuffer,int numBytes)
+uint64_t Scaleform_FILEFile_Write(layout::FILEFile* self,uint64_t pbuffer,int numBytes)
 
 {
   uint64_t fwrite;
   int *destination2;
   int value3;
 
-  if ((*(uint32_t *)(self + 0x30) & 0xfffffffd) != 0) {
-    fflush_2((uint64_t)(*(uint64_t *)(self + 0x20)));
+  if ((static_cast<uint32_t>(self->LastOp) & 0xfffffffd) != 0) {
+    fflush_2((uint64_t)(self->fs));
   }
-  *(uint32_t *)(self + 0x30) = 2;
-  fwrite = fwrite_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(*(uint64_t *)(self + 0x20)));
+  self->LastOp = 2;
+  fwrite = fwrite_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(self->fs));
   if ((int)fwrite < numBytes) {
     destination2 = (int *)errno_2();
     if (*destination2 == 2) {
@@ -831,7 +832,7 @@ uint64_t Scaleform_FILEFile_Write(int64_t self,uint64_t pbuffer,int numBytes)
         value3 = (*destination2 == 0x1c) + 0x1003;
       }
     }
-    *(int *)(self + 0x2c) = value3;
+    self->ErrorCode = value3;
     return fwrite & 0xffffffff;
   }
   return fwrite;

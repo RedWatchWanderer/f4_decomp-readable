@@ -491,32 +491,35 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
 
 // @f4 0x1418f0660  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:644
 namespace ns_hkJobQueue_getQueueIndexForJob {
+struct hkEnum_hkJobType { unsigned char m_storage; };   // the members used here
+struct hkJob { unsigned char m_jobSubType; hkEnum_hkJobType m_jobType; };   // the members used here
+
 struct hkJobQueue {
     uint8_t unk00[0x4c];
     int32_t m_cpuTypesQueuesBegin;
     uint8_t unk50[0x08];
     uint8_t entries[0x0c];
     int32_t m_numCustomJobs;
-    int32_t getQueueIndexForJob(const uint8_t* key);
+    int32_t getQueueIndexForJob(const hkJob* key);
 };
 
-int32_t hkJobQueue::getQueueIndexForJob(const uint8_t* job)
+int32_t hkJobQueue::getQueueIndexForJob(const hkJob* job)
 {
     int64_t count = m_numCustomJobs;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
         uint8_t* entry = entries;
-        uint8_t key1 = job[1];
+        uint8_t key1 = job->m_jobType.m_storage;
         do {
-            if (key1 == entry[-4] && job[0] == entry[0])
+            if (key1 == entry[-4] && job->m_jobSubType == entry[0])
                 return entries[index * 8 + 1];
             ++i;
             ++index;
             entry += 8;
         } while (i < count);
     }
-    return job[1] + m_cpuTypesQueuesBegin;
+    return job->m_jobType.m_storage + m_cpuTypesQueuesBegin;
 }
 }   // namespace ns_hkJobQueue_getQueueIndexForJob
 
@@ -954,11 +957,13 @@ Object* hkQueue_hkJobQueue_JobQueueEntry_ctor(Object* apArg1)
 
 // @f4 0x1418f0a10  Havok/common/base/thread/thread/hkthreadlocaldata.h:87
 namespace ns_hkThreadLocalData_int_ctor {
+struct hkThreadLocalData_int { unsigned long m_slotID; };   // the members used here
+
 // src: PC_PDB_2019 0x1418f0a10
 extern "C" __declspec(dllimport) unsigned long TlsAlloc();
-void* hkThreadLocalData_int_ctor(void* self) {
+void* hkThreadLocalData_int_ctor(hkThreadLocalData_int* self) {
     unsigned long slot = TlsAlloc();
-    *(unsigned long*)self = slot;
+    self->m_slotID = slot;
     return self;
 }
 }   // namespace ns_hkThreadLocalData_int_ctor

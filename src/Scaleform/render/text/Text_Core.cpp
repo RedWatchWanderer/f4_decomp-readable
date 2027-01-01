@@ -11,6 +11,9 @@
 #include "shared/MemoryHeap.h"
 #include "shared/RefCounted.h"
 #include "MemoryManager.h"
+#include "layout/StringDH.h"
+#include "layout/Text_ParagraphFormat.h"
+#include "layout/Text_TextFormat.h"
 
 // @f4 0x14226dc40  Scaleform/kernel/sf_hash.h:283
 extern void Scaleform_HashSetBase_add_ParagraphFormat(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1751,10 +1754,10 @@ void ParagraphFormat::ClearTabStops()
 // @f4 0x14226f600  Scaleform/render/text/Text_Core.h:312
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_ClearUrl(int64_t self)
+void Scaleform_Render_Text_TextFormat_ClearUrl(layout::Text_TextFormat* self)
 {
-  Scaleform_String_Clear((uint64_t)(self + 0x20));
-  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) & 0xfeff;
+  Scaleform_String_Clear((uint64_t)(&self->Url));
+  self->PresentMask = self->PresentMask & 0xfeff;
   return;
 }
 
@@ -2830,11 +2833,11 @@ void TextFormat::SetFontSize(float fontSize)
 
 // @f4 0x142271880  Scaleform/render/text/Text_Core.h:276
 // src: PC_PDB_2019 0x142271880
-void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(void* self, unsigned int value) {
+void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(layout::Text_TextFormat* self, unsigned int value) {
     unsigned short out = 0xffff;
     if (value <= 0x10000) out = (unsigned short)value;
-    *(unsigned short*)((char*)self + 0x4a) |= 8;
-    *(unsigned short*)((char*)self + 0x46) = out;
+    self->PresentMask |= 8;
+    self->FontSize = out;
 }
 
 // @f4 0x1422718a0  Scaleform/render/text/Text_Core.h:303
@@ -3224,11 +3227,11 @@ void ParagraphFormat::SetTabStops(uint32_t* psrcTabStops)
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2
 
 // @f4 0x142271b20  Scaleform/render/text/Text_Core.cpp:535
-void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(int64_t self,uint32_t idx,uint32_t val)
+void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(layout::Text_ParagraphFormat* self,uint32_t idx,uint32_t val)
 {
   uint32_t *value1;
 
-  value1 = *(uint32_t **)(self + 0x10);
+  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
   if ((value1 != (uint32_t *)0x0) && (idx < *value1)) {
     value1[idx + 1] = val;
   }
@@ -3276,7 +3279,7 @@ void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t self)
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetUrl_char(int64_t self,int64_t purl,int64_t urlSz)
+void Scaleform_Render_Text_TextFormat_SetUrl_char(layout::Text_TextFormat* self,int64_t purl,int64_t urlSz)
 {
   if (urlSz == -1) {
     urlSz = -1;
@@ -3284,9 +3287,9 @@ void Scaleform_Render_Text_TextFormat_SetUrl_char(int64_t self,int64_t purl,int6
       urlSz = urlSz + 1;
     } while (*(char *)(purl + urlSz) != '\0');
   }
-  Scaleform_String_Clear((uint64_t)(self + 0x20));
-  Scaleform_String_AppendString_char((uint64_t)(self + 0x20), (uint64_t)(purl), (uint64_t)(urlSz));
-  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
+  Scaleform_String_Clear((uint64_t)(&self->Url));
+  Scaleform_String_AppendString_char((uint64_t)(&self->Url), (uint64_t)(purl), (uint64_t)(urlSz));
+  self->PresentMask = self->PresentMask | 0x100;
   return;
 }
 
@@ -3295,24 +3298,24 @@ extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_String_AppendString_wchar_t(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(int64_t self,uint64_t purl,int64_t urlSz)
+void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(layout::Text_TextFormat* self,uint64_t purl,int64_t urlSz)
 {
   if (urlSz == -1) {
     urlSz = Scaleform_SFwcslen((uint64_t)(purl));
   }
-  Scaleform_String_Clear((uint64_t)(self + 0x20));
-  Scaleform_String_AppendString_wchar_t((uint64_t)(self + 0x20), (uint64_t)(purl), (uint64_t)(urlSz));
-  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
+  Scaleform_String_Clear((uint64_t)(&self->Url));
+  Scaleform_String_AppendString_wchar_t((uint64_t)(&self->Url), (uint64_t)(purl), (uint64_t)(urlSz));
+  self->PresentMask = self->PresentMask | 0x100;
   return;
 }
 
 // @f4 0x142271c70  Scaleform/render/text/Text_Core.cpp:556
-bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(int64_t self,uint32_t *psrcTabStops)
+bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(layout::Text_ParagraphFormat* self,uint32_t *psrcTabStops)
 {
   uint32_t *value1;
   int value2;
 
-  value1 = *(uint32_t **)(self + 0x10);
+  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
   if (value1 == psrcTabStops) {
     return true;
   }

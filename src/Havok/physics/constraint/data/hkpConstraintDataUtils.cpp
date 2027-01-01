@@ -15,6 +15,8 @@
 #include "types/hkpConstraintQueryOut.h"
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkpAngConstraintAtom.h"
+#include "layout/hkBool.h"
+#include "layout/hkEnum_AtomType.h"
 
 // @f4 0x1417bf590  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkpConstraintDataUtils {
@@ -3212,66 +3214,132 @@ Object2* hkpPrismaticConstraintData_Atoms_operator_assign(Object2* apArg1, Objec
 }   // namespace ns_hkpPrismaticConstraintData_Atoms_operator_assign
 
 // @f4 0x1417c1e80
-// The game's name for this row is hkpRagdollConstraintData::Atoms::operator= (src: PDB 1.10.155).
-uint16_t * hkpRagdollConstraintData_Atoms_operator_assign(uint16_t *argument1,uint16_t *argument2)
+namespace ns_hkpRagdollConstraintData_Atoms_operator_assign {
+struct hkpBallSocketConstraintAtom   // the members used here
 {
-  *argument1 = *argument2;
-  *(__m128 *)(argument1 + 8) = *(__m128 *)(argument2 + 8);
-  *(__m128 *)(argument1 + 0x10) = *(__m128 *)(argument2 + 0x10);
-  *(__m128 *)(argument1 + 0x18) = *(__m128 *)(argument2 + 0x18);
-  *(__m128 *)(argument1 + 0x20) = *(__m128 *)(argument2 + 0x20);
-  *(__m128 *)(argument1 + 0x28) = *(__m128 *)(argument2 + 0x28);
-  *(__m128 *)(argument1 + 0x30) = *(__m128 *)(argument2 + 0x30);
-  *(__m128 *)(argument1 + 0x38) = *(__m128 *)(argument2 + 0x38);
-  *(__m128 *)(argument1 + 0x40) = *(__m128 *)(argument2 + 0x40);
-  *(uint32_t *)(argument1 + 0x48) = *(uint32_t *)(argument2 + 0x48);
-  *(uint32_t *)(argument1 + 0x4a) = *(uint32_t *)(argument2 + 0x4a);
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument2 + 0x4c);
-  *(uint32_t *)(argument1 + 0x4e) = *(uint32_t *)(argument2 + 0x4e);
-  argument1[0x50] = argument2[0x50];
-  *(uint8_t *)(argument1 + 0x51) = *(uint8_t *)(argument2 + 0x51);
-  argument1[0x52] = argument2[0x52];
-  argument1[0x53] = argument2[0x53];
-  *(__m128 *)(argument1 + 0x58) = *(__m128 *)(argument2 + 0x58);
-  *(__m128 *)(argument1 + 0x60) = *(__m128 *)(argument2 + 0x60);
-  *(__m128 *)(argument1 + 0x68) = *(__m128 *)(argument2 + 0x68);
-  *(uint64_t *)(argument1 + 0x70) = *(uint64_t *)(argument2 + 0x70);
-  *(uint64_t *)(argument1 + 0x74) = *(uint64_t *)(argument2 + 0x74);
-  *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(argument2 + 0x78);
-  *(uint32_t *)(argument1 + 0x80) = *(uint32_t *)(argument2 + 0x80);
-  *(uint32_t *)(argument1 + 0x82) = *(uint32_t *)(argument2 + 0x82);
-  *(uint32_t *)(argument1 + 0x84) = *(uint32_t *)(argument2 + 0x84);
-  *(uint32_t *)(argument1 + 0x86) = *(uint32_t *)(argument2 + 0x86);
-  *(uint32_t *)(argument1 + 0x88) = *(uint32_t *)(argument2 + 0x88);
-  *(uint32_t *)(argument1 + 0x8a) = *(uint32_t *)(argument2 + 0x8a);
-  *(uint32_t *)(argument1 + 0x8c) = *(uint32_t *)(argument2 + 0x8c);
-  *(uint32_t *)(argument1 + 0x8e) = *(uint32_t *)(argument2 + 0x8e);
-  *(uint32_t *)(argument1 + 0x90) = *(uint32_t *)(argument2 + 0x90);
-  *(uint32_t *)(argument1 + 0x92) = *(uint32_t *)(argument2 + 0x92);
-  *(uint32_t *)(argument1 + 0x94) = *(uint32_t *)(argument2 + 0x94);
-  *(uint32_t *)(argument1 + 0x96) = *(uint32_t *)(argument2 + 0x96);
-  *(uint32_t *)(argument1 + 0x98) = *(uint32_t *)(argument2 + 0x98);
-  *(uint32_t *)(argument1 + 0x9a) = *(uint32_t *)(argument2 + 0x9a);
-  *(uint32_t *)(argument1 + 0x9c) = *(uint32_t *)(argument2 + 0x9c);
-  *(uint32_t *)(argument1 + 0x9e) = *(uint32_t *)(argument2 + 0x9e);
-  *(uint32_t *)(argument1 + 0xa0) = *(uint32_t *)(argument2 + 0xa0);
-  *(uint32_t *)(argument1 + 0xa2) = *(uint32_t *)(argument2 + 0xa2);
-  *(uint32_t *)(argument1 + 0xa4) = *(uint32_t *)(argument2 + 0xa4);
-  *(uint32_t *)(argument1 + 0xa6) = *(uint32_t *)(argument2 + 0xa6);
-  *(uint32_t *)(argument1 + 0xa8) = *(uint32_t *)(argument2 + 0xa8);
-  *(uint32_t *)(argument1 + 0xaa) = *(uint32_t *)(argument2 + 0xaa);
-  *(uint32_t *)(argument1 + 0xac) = *(uint32_t *)(argument2 + 0xac);
-  *(uint32_t *)(argument1 + 0xae) = *(uint32_t *)(argument2 + 0xae);
-  *(uint32_t *)(argument1 + 0xb0) = *(uint32_t *)(argument2 + 0xb0);
-  *(uint32_t *)(argument1 + 0xb2) = *(uint32_t *)(argument2 + 0xb2);
-  *(uint32_t *)(argument1 + 0xb4) = *(uint32_t *)(argument2 + 0xb4);
-  *(uint32_t *)(argument1 + 0xb6) = *(uint32_t *)(argument2 + 0xb6);
-  *(uint32_t *)(argument1 + 0xb8) = *(uint32_t *)(argument2 + 0xb8);
-  *(uint32_t *)(argument1 + 0xba) = *(uint32_t *)(argument2 + 0xba);
-  *(uint32_t *)(argument1 + 0xbc) = *(uint32_t *)(argument2 + 0xbc);
-  *(uint32_t *)(argument1 + 0xbe) = *(uint32_t *)(argument2 + 0xbe);
+    char pad00[0x8];
+    float m_breachImpulse;   // 0x08
+    float m_inertiaStabilizationFactor;   // 0x0c
+};
+struct hkpConeLimitConstraintAtom   // the members used here
+{
+    char pad00[0x8];
+    float m_minAngle;   // 0x08
+    float m_maxAngle;   // 0x0c
+    float m_angularLimitsTauFactor;   // 0x10
+    unsigned char m_padding[12];   // 0x14
+};
+struct hkVector4f { char pad00[0x10]; };   // the members used here
+struct hkMatrix3f { char pad00[0x10]; hkVector4f m_col1; hkVector4f m_col2; };   // the members used here
+struct hkpRagdollMotorConstraintAtom   // the members used here
+{
+    layout::hkEnum_AtomType m_type;   // 0x00
+    layout::hkBool m_isEnabled;   // 0x02
+    char pad03[0x1];
+    short m_initializedOffset;   // 0x04
+    short m_previousTargetAnglesOffset;   // 0x06
+    char pad08[0x8];
+    hkMatrix3f m_target_bRca;   // 0x10
+    hkpConstraintMotor* m_motors[3];   // 0x40
+    char pad58[0x8];
+};
+struct hkRotationf { char pad00[0x10]; hkVector4f m_col1; hkVector4f m_col2; };   // the members used here
+struct hkTransformf { hkRotationf m_rotation; hkVector4f m_translation; };   // the members used here
+struct hkpSetLocalTransformsConstraintAtom   // the members used here
+{
+    layout::hkEnum_AtomType m_type;   // 0x00
+    char pad02[0xe];
+    hkTransformf m_transformA;   // 0x10
+    hkTransformf m_transformB;   // 0x50
+};
+struct hkpSetupStabilizationAtom   // the members used here
+{
+    char pad00[0x4];
+    float m_maxLinImpulse;   // 0x04
+    float m_maxAngImpulse;   // 0x08
+    float m_maxAngle;   // 0x0c
+};
+struct hkpTwistLimitConstraintAtom   // the members used here
+{
+    char pad00[0x8];
+    float m_minAngle;   // 0x08
+    float m_maxAngle;   // 0x0c
+    float m_angularLimitsTauFactor;   // 0x10
+    unsigned char m_padding[12];   // 0x14
+};
+struct Atoms   // the members used here
+{
+    hkpSetLocalTransformsConstraintAtom m_transforms;   // 0x00
+    hkpSetupStabilizationAtom m_setupStabilization;   // 0x90
+    hkpRagdollMotorConstraintAtom m_ragdollMotors;   // 0xa0
+    hkpAngFrictionConstraintAtom m_angFriction;   // 0x100
+    hkpTwistLimitConstraintAtom m_twistLimit;   // 0x110
+    hkpConeLimitConstraintAtom m_coneLimit;   // 0x130
+    hkpConeLimitConstraintAtom m_planesLimit;   // 0x150
+    hkpBallSocketConstraintAtom m_ballSocket;   // 0x170
+};
+
+// The game's name for this row is hkpRagdollConstraintData::Atoms::operator= (src: PDB 1.10.155).
+Atoms* hkpRagdollConstraintData_Atoms_operator_assign(Atoms* argument1,Atoms* argument2)
+{
+  argument1->m_transforms.m_type.m_storage = argument2->m_transforms.m_type.m_storage;
+  *(__m128 *)(reinterpret_cast<uint16_t*>(argument1) + 8) = *(__m128 *)(reinterpret_cast<uint16_t*>(argument2) + 8);
+  *(__m128 *)(&argument1->m_transforms.m_transformA.m_rotation.m_col1) = *(__m128 *)(&argument2->m_transforms.m_transformA.m_rotation.m_col1);
+  *(__m128 *)(&argument1->m_transforms.m_transformA.m_rotation.m_col2) = *(__m128 *)(&argument2->m_transforms.m_transformA.m_rotation.m_col2);
+  *(__m128 *)(&argument1->m_transforms.m_transformA.m_translation) = *(__m128 *)(&argument2->m_transforms.m_transformA.m_translation);
+  *(__m128 *)(reinterpret_cast<uint16_t*>(argument1) + 0x28) = *(__m128 *)(reinterpret_cast<uint16_t*>(argument2) + 0x28);
+  *(__m128 *)(&argument1->m_transforms.m_transformB.m_rotation.m_col1) = *(__m128 *)(&argument2->m_transforms.m_transformB.m_rotation.m_col1);
+  *(__m128 *)(&argument1->m_transforms.m_transformB.m_rotation.m_col2) = *(__m128 *)(&argument2->m_transforms.m_transformB.m_rotation.m_col2);
+  *(__m128 *)(&argument1->m_transforms.m_transformB.m_translation) = *(__m128 *)(&argument2->m_transforms.m_transformB.m_translation);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x48) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x48);
+  *reinterpret_cast<uint32_t*>(&argument1->m_setupStabilization.m_maxLinImpulse) = *reinterpret_cast<uint32_t*>(&argument2->m_setupStabilization.m_maxLinImpulse);
+  *reinterpret_cast<uint32_t*>(&argument1->m_setupStabilization.m_maxAngImpulse) = *reinterpret_cast<uint32_t*>(&argument2->m_setupStabilization.m_maxAngImpulse);
+  *reinterpret_cast<uint32_t*>(&argument1->m_setupStabilization.m_maxAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_setupStabilization.m_maxAngle);
+  argument1->m_ragdollMotors.m_type.m_storage = argument2->m_ragdollMotors.m_type.m_storage;
+  argument1->m_ragdollMotors.m_isEnabled.m_bool = argument2->m_ragdollMotors.m_isEnabled.m_bool;
+  argument1->m_ragdollMotors.m_initializedOffset = argument2->m_ragdollMotors.m_initializedOffset;
+  argument1->m_ragdollMotors.m_previousTargetAnglesOffset = argument2->m_ragdollMotors.m_previousTargetAnglesOffset;
+  *(__m128 *)(&argument1->m_ragdollMotors.m_target_bRca) = *(__m128 *)(&argument2->m_ragdollMotors.m_target_bRca);
+  *(__m128 *)(&argument1->m_ragdollMotors.m_target_bRca.m_col1) = *(__m128 *)(&argument2->m_ragdollMotors.m_target_bRca.m_col1);
+  *(__m128 *)(&argument1->m_ragdollMotors.m_target_bRca.m_col2) = *(__m128 *)(&argument2->m_ragdollMotors.m_target_bRca.m_col2);
+  argument1->m_ragdollMotors.m_motors[0] = argument2->m_ragdollMotors.m_motors[0];
+  argument1->m_ragdollMotors.m_motors[1] = argument2->m_ragdollMotors.m_motors[1];
+  argument1->m_ragdollMotors.m_motors[2] = argument2->m_ragdollMotors.m_motors[2];
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x80) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x80);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x82) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x82);
+  *reinterpret_cast<uint32_t*>(&argument1->m_angFriction.m_maxFrictionTorque) = *reinterpret_cast<uint32_t*>(&argument2->m_angFriction.m_maxFrictionTorque);
+  *(uint32_t *)(&argument1->m_angFriction.m_padding) = *(uint32_t *)(&argument2->m_angFriction.m_padding);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x88) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x88);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x8a) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x8a);
+  *reinterpret_cast<uint32_t*>(&argument1->m_twistLimit.m_minAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_twistLimit.m_minAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_twistLimit.m_maxAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_twistLimit.m_maxAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_twistLimit.m_angularLimitsTauFactor) = *reinterpret_cast<uint32_t*>(&argument2->m_twistLimit.m_angularLimitsTauFactor);
+  *(uint32_t *)(&argument1->m_twistLimit.m_padding) = *(uint32_t *)(&argument2->m_twistLimit.m_padding);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x94) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x94);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x96) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x96);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x98) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x98);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0x9a) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0x9a);
+  *reinterpret_cast<uint32_t*>(&argument1->m_coneLimit.m_minAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_coneLimit.m_minAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_coneLimit.m_maxAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_coneLimit.m_maxAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_coneLimit.m_angularLimitsTauFactor) = *reinterpret_cast<uint32_t*>(&argument2->m_coneLimit.m_angularLimitsTauFactor);
+  *(uint32_t *)(&argument1->m_coneLimit.m_padding) = *(uint32_t *)(&argument2->m_coneLimit.m_padding);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xa4) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xa4);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xa6) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xa6);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xa8) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xa8);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xaa) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xaa);
+  *reinterpret_cast<uint32_t*>(&argument1->m_planesLimit.m_minAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_planesLimit.m_minAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_planesLimit.m_maxAngle) = *reinterpret_cast<uint32_t*>(&argument2->m_planesLimit.m_maxAngle);
+  *reinterpret_cast<uint32_t*>(&argument1->m_planesLimit.m_angularLimitsTauFactor) = *reinterpret_cast<uint32_t*>(&argument2->m_planesLimit.m_angularLimitsTauFactor);
+  *(uint32_t *)(&argument1->m_planesLimit.m_padding) = *(uint32_t *)(&argument2->m_planesLimit.m_padding);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xb4) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xb4);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xb6) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xb6);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xb8) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xb8);
+  *(uint32_t *)(reinterpret_cast<uint16_t*>(argument1) + 0xba) = *(uint32_t *)(reinterpret_cast<uint16_t*>(argument2) + 0xba);
+  *reinterpret_cast<uint32_t*>(&argument1->m_ballSocket.m_breachImpulse) = *reinterpret_cast<uint32_t*>(&argument2->m_ballSocket.m_breachImpulse);
+  *reinterpret_cast<uint32_t*>(&argument1->m_ballSocket.m_inertiaStabilizationFactor) = *reinterpret_cast<uint32_t*>(&argument2->m_ballSocket.m_inertiaStabilizationFactor);
   return argument1;
 }
+}   // namespace ns_hkpRagdollConstraintData_Atoms_operator_assign
 
 // @f4 0x1417c2110
 namespace ns_hkpRagdollMotorConstraintAtom_operator_assign {

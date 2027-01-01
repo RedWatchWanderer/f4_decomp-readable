@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
+#include "layout/BSTSmartPointer_MemoryPage.h"
 
 // @f4 0x14271d270  bsscript/BSScriptMemoryPagePolicy.cpp:45
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_ctor {
@@ -242,11 +243,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // Replaces the held block, freeing the old one on the engine heap.
-void** BSTSmartPointer_operator_assign_MemoryPage(void** holder, void* apRhs)
+void** BSTSmartPointer_operator_assign_MemoryPage(layout::BSTSmartPointer_MemoryPage* holder, void* apRhs)
 {
-    void* old = *holder;
+    void* old = holder->pPtr;
     if (apRhs != old) {
-        *holder = apRhs;
+        holder->pPtr = reinterpret_cast<layout::BSScript_MemoryPage*>(apRhs);
         if (old) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -254,7 +255,7 @@ void** BSTSmartPointer_operator_assign_MemoryPage(void** holder, void* apRhs)
             MemoryManager_Instance_cbuffer.Deallocate(old, false);
         }
     }
-    return holder;
+    return reinterpret_cast<void**>(holder);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_MemoryPage
 

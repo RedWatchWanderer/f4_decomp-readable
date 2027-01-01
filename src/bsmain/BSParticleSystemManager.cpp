@@ -29,6 +29,8 @@
 #include "types/BSParticleSystemManager.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x141cd5910  bsmain/BSModelDB.h:365
 struct PointerPair {
@@ -45,12 +47,12 @@ PointerPair::PointerPair(void* a_first, void* a_second) : first(a_first), second
 // @f4 0x141cd5930  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, void** arEntry)
+extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, layout::HandleListHead_HandleList* arEntry)
 {
     void* a = *self;
     void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*arEntry == nullptr) ? nullptr : fn;
+    void* r9 = (arEntry->hHandle.pEntry == nullptr) ? nullptr : fn;
     if (r9 == r8) {
         void** slot = reinterpret_cast<void**>(self[1]);
         *slot = arEntry;
@@ -1731,9 +1733,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSParticleSystemManager_lambda_0434e04d_operator_call(HandleOwner* owner, void** aHandle)
+bool BSParticleSystemManager_lambda_0434e04d_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);

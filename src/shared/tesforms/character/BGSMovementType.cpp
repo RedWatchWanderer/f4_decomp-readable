@@ -19,6 +19,9 @@
 #include "shared/ScrapBuffer.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "BSFixedString.h"
+#include "layout/BSFixedString.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BGSMovementType.h"
 
 // @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
 namespace ns_BGSMovementType_ctor {
@@ -922,7 +925,7 @@ struct HashTable
     HashNode* endMarker;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* apTable, uint32_t auiHashValue, uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* apTable, uint32_t auiHashValue, layout::BSFixedString* aKey, uint64_t* aValue)
 {
     HashNode* found = NULL;
     if (apTable != NULL)
@@ -931,10 +934,10 @@ bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* apT
         HashNode* node = &apTable[slot];
         if (node != NULL && node->next != NULL)
         {
-            uint64_t searchKey = *aKey;
+            layout::BSStringPool_Entry* searchKey = aKey->pData;
             do
             {
-                if (node->key == searchKey)
+                if (node->key == reinterpret_cast<uint64_t>(searchKey))
                 {
                     found = node;
                     break;
@@ -1534,14 +1537,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -1568,16 +1571,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -1722,9 +1725,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType
 
@@ -1737,17 +1740,17 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2
 
 // @f4 0x14056dd30  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x14056dd40  bscore/BSTScatterTable.h:701

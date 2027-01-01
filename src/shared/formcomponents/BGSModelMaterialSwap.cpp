@@ -18,6 +18,8 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "layout/BSGeometry.h"
+#include "layout/NiPointer_NiProperty.h"
 
 // @f4 0x140052c50  shared/formcomponents/BGSModelMaterialSwap.cpp:84
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -1082,10 +1084,10 @@ void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* apEntry
 }   // namespace ns_BSResource_EntryQueue_Push_BSShaderData
 
 // @f4 0x140054320  gamebryo/corelibs/nimain/BSGeometry.h:117
-uintptr_t BSGeometry_QShaderProperty(const void* record)
+uintptr_t BSGeometry_QShaderProperty(const layout::BSGeometry* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+    const layout::BSGeometry* data = record;
+    return reinterpret_cast<uintptr_t>(data->spProperties[1].m_pObject);
 }
 
 // @f4 0x140054330  bsshader/shaders/BSLightingShaderProperty.h:241

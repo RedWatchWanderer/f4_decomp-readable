@@ -15,6 +15,7 @@
 #include "fields/BSReference.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/BSReference.h"
 
 // @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
@@ -79,11 +80,11 @@ void BSReference_SaveBinary(void* self, void* arStream) {
 // @f4 0x141cfb780  bsmain/BSReference.cpp:128
 uint64_t NiObject_IsEqual();
 
-bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
+bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value2 = reinterpret_cast<uint64_t>(self->pName);
         if (!(value2 == 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
             if (!(value3 == 0)) {

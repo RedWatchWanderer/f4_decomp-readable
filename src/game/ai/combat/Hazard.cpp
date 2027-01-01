@@ -32,16 +32,22 @@
 #include "enums/BSContainer.h"
 #include "types/hknpBSWorld.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSPointerHandle_Hazard.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Hazard_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_3917b636_operator_call
@@ -442,7 +448,7 @@ void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(unsigned 
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_Hazard(unsigned int* aHandle, Hazard* apHazard)
+bool operator_eq_Hazard(layout::BSPointerHandle_Hazard* aHandle, Hazard* apHazard)
 {
     unsigned int iBits;
 
@@ -451,9 +457,9 @@ bool operator_eq_Hazard(unsigned int* aHandle, Hazard* apHazard)
             iBits = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(&iBits, apHazard);
-        if (iBits == *aHandle)
+        if (iBits == aHandle->iBits)
             goto equal;
-    } else if (*aHandle == BSUntypedPointerHandle_21_5_hNull) {
+    } else if (aHandle->iBits == BSUntypedPointerHandle_21_5_hNull) {
         goto equal;
     }
     return false;
@@ -2661,10 +2667,10 @@ namespace
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, void** appObject)
+bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -2673,10 +2679,10 @@ namespace ns_Hazard_lambda_d5b7ebda_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, void** aHandle)
+bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_d5b7ebda_operator_call
@@ -2686,10 +2692,10 @@ namespace ns_Hazard_lambda_eaf2eac6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, void** aHandle)
+bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Hazard_lambda_eaf2eac6_operator_call
@@ -2962,12 +2968,12 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
 
 // @f4 0x140fbd220  bscore/bstarrayalg.h:310
 // src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
         const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
             result = i;
         }
     }
@@ -3289,9 +3295,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_Hazard(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_Add_Hazard(UInt32Array* array, const layout::BSPointerHandle_Hazard* value)
 {
-	return array->PushBack(*value);
+	return array->PushBack(value->iBits);
 }
 
 // @f4 0x140fbd960  bsmain/bspointerhandlemanager.h:383

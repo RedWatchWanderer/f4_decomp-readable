@@ -64,6 +64,9 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -90,16 +93,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSMod_Object_lambda_3763db3e_operator_call(void **item);
+    bool BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSMod_Object_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -3012,12 +3015,12 @@ void BGSMod::Attachment::Mod::FreeModAssociationArray() const {
 }   // namespace ns_BGSMod_Attachment_Mod_FreeModAssociationArray
 
 // @f4 0x1402f3990  shared/tesforms/objects/BGSMod_Object.cpp:1151
-uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(uint64_t, uint64_t);
+uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(NiAVObject*, uint64_t);
 
-uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arspNode, uint64_t arRoot)
+uint64_t BGSMod_DetachParentsAddedByNode(layout::NiPointer_NiAVObject* arspNode, uint64_t arRoot)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspNode);
+    NiAVObject* value1 = arspNode->m_pObject;
     outputValue1 = arRoot;
     const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
@@ -6288,6 +6291,7 @@ uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uin
 
 // @f4 0x1402f6ac0  shared/tesforms/character/BGSKeyword.h:261
 namespace ns_BGSTypedKeywordValue_4_Load {
+struct BGSTypedKeywordValue { unsigned short KeywordIndex; };   // the members used here
 
 
 // The keyword slot table a form id is resolved through.
@@ -6302,7 +6306,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(void* keyword, uint32_t mode);
 
 // Resolves a form id to its keyword and stores the keyword's index in the slot array.  src: reasoned name
-void LoadKeywordSlot(uint16_t* out, uint32_t formID, KeywordSlotArray* apOwner)
+void LoadKeywordSlot(BGSTypedKeywordValue* out, uint32_t formID, KeywordSlotArray* apOwner)
 {
     TESForm* form = (TESForm*)(uintptr_t)formID;      // the id is carried in the reference until it resolves
     uint32_t id = (uint32_t)(uintptr_t)form;
@@ -6311,12 +6315,14 @@ void LoadKeywordSlot(uint16_t* out, uint32_t formID, KeywordSlotArray* apOwner)
         form = dynamic_cast<BGSKeyword*>((TESForm*)TESForm_GetFormByNumericID(id));
     }
     if (form)
-        *out = BGSKeyword_GetIndexForTypedKeyword(form, BGSKeyword::InstantiationFilter);
+        out->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(form, BGSKeyword::InstantiationFilter);
 }
 }   // namespace ns_BGSTypedKeywordValue_4_Load
 
 // @f4 0x1402f6b40  shared/tesforms/character/BGSKeyword.h:261
 namespace ns_BGSTypedKeywordValue_5_Load {
+struct BGSTypedKeywordValue { unsigned short KeywordIndex; };   // the members used here
+
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char BGSKeyword_RTTI_Type_Descriptor[];
 __int64 TESForm_GetFormByNumericID(int);
@@ -6325,10 +6331,10 @@ void TESForm_AddCompileIndex(__int64, __int64);
 __int64 BGSKeyword_GetIndexForTypedKeyword(__int64, int);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-__int64 BGSTypedKeywordValue_5_Load(__int64 self, int auiID, __int64 apOwner)
+__int64 BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
-    __int64 v1003;
+    BGSTypedKeywordValue* v1003;
     int v_lh1;
     unsigned int v1004;
     __int64 v1005;
@@ -6344,7 +6350,7 @@ __int64 BGSTypedKeywordValue_5_Load(__int64 self, int auiID, __int64 apOwner)
     unsigned int v1064;
     __int64 v1065;
     v1002 = (unsigned int)((unsigned int)(auiID));
-    v1003 = (__int64)((__int64)(self));
+    v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
         if ((__int64)(apOwner) != (__int64)0) {
@@ -6367,7 +6373,7 @@ __int64 BGSTypedKeywordValue_5_Load(__int64 self, int auiID, __int64 apOwner)
         v1064 = (unsigned int)((int)5);
         v1065 = (__int64)(v1002);
         v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
-        *(unsigned short*)((char*)(v1003)) = (unsigned short)((unsigned short)(v1002));
+        v1003->KeywordIndex = (unsigned short)((unsigned short)(v1002));
     }
     return (__int64)(v1002);
 }

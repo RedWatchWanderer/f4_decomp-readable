@@ -42,6 +42,8 @@
 #include "enums/BSContainer.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/hknpCollisionQueryType.h"
+#include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -272,17 +274,17 @@ struct Pair {
     void* second;
 };
 
-void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, void** source)
+void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, layout::BSTSmartPointer_BSAnimationGraphManager* source)
 {
     CachedCharacterMapLockS.Lock(0);
 
-    if (*source != 0)
+    if (source->pPtr != 0)
     {
         Pair footIKReleaseFunctor;
         footIKReleaseFunctor.first = target + 0x10;
         footIKReleaseFunctor.second = target + 0x40;
         void* context = &footIKReleaseFunctor;
-        BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(*source, &context);
+        BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(source->pPtr, &context);
     }
 
     CachedCharacterMapLockS.Unlock();
@@ -1811,15 +1813,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int ExtractFootIKGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ExtractFootIKGraphVarFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ExtractFootIKGraphVarFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = ExtractFootIKGraphVarFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = ExtractFootIKGraphVarFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -1842,15 +1844,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int QueryFootIKGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_QueryFootIKGraphVarFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_QueryFootIKGraphVarFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = QueryFootIKGraphVarFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = QueryFootIKGraphVarFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -1873,15 +1875,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int RegisterFootIKDataFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_RegisterFootIKDataFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_RegisterFootIKDataFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = RegisterFootIKDataFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = RegisterFootIKDataFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -3129,18 +3131,21 @@ void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t a
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
 // @f4 0x14080a280  bscore/BSTArray.inl:1188
+namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear {
+struct BSTArray_CachedRaycastData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(BSTArray_CachedRaycastData* self,char abFreeMemory)
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)*self;
+  value1 = (uint64_t *)self->pBuffer;
   if (value1 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
         value1 = value1 + 5;
@@ -3150,22 +3155,25 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(int64_t *self,char a
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
+}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14080a2f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems {
+struct BSTArray_CachedRaycastData { void* pBuffer; };   // the members used here
+
 extern uint8_t CachedRaycastData_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount)
+void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_CachedRaycastData* self,uint64_t aiStartIndex,uint32_t aiCount)
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)(*self + (aiStartIndex & 0xffffffff) * 0x28);
+  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x28);
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {

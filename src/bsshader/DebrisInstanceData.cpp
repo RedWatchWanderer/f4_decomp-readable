@@ -143,6 +143,10 @@ int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
 }
 
 // @f4 0x1428dc350  bsshader/DebrisInstanceData.cpp:55
+namespace ns_NVFlex_DebrisInstanceData_Read {
+class _Func_base_void;
+struct function { char pad00[0x18]; _Func_base_void* _Impl; };   // the members used here
+
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -166,29 +170,30 @@ public:
     virtual void _Delete_this(bool) = 0;
 };
 
-void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
+void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
 {
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
+    _Func_base_void* value121 = reader->_Impl;
     if (!(value121 != 0)) {
         std::_Xbad_function_call();
     } else {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
         reinterpret_cast<DispatchInterface_23*>(value121)->_Do_call((self + 16));
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
+        _Func_base_void* value381 = reader->_Impl;
         if (!(value381 == 0)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(value381 != reader);
-            *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
+            reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(reinterpret_cast<uint64_t>(value381) != reinterpret_cast<uint64_t>(reader));
+            reader->_Impl = 0;
         }
-        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
+        _Func_base_void* value671 = reader->_Impl;
         if (!(value671 == 0)) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
-            reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(value671 != reader);
-            *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
+            reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(reinterpret_cast<uint64_t>(value671) != reinterpret_cast<uint64_t>(reader));
+            reader->_Impl = 0;
         }
         return;
     }
 }
+}   // namespace ns_NVFlex_DebrisInstanceData_Read
 
 // @f4 0x1428dc3c0  bsshader/DebrisInstanceData.cpp:66
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {

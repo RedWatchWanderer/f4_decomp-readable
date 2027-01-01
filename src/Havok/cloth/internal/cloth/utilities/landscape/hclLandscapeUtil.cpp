@@ -12,6 +12,8 @@
 #include <stdint.h>
 #include "shared/hclConstraintSet.h"
 #include "enums/hclShapeType.h"
+#include "layout/hclSimClothInstance.h"
+#include "layout/hkArray_hkVector4f.h"
 
 // @f4 0x141fb8170  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:545
 namespace ns_hclLandscapeUtil_computeContactPlanesBegin {
@@ -355,11 +357,11 @@ static inline void Help_1(__int64& v1012, __int64& v1008, __int64& a1)
     v1012 = (__int64)(v1008 - (__int64)(a1));
 }
 
-void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 contactPlanes)
+void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simClothInstance, __int64 contactPlanes)
 {
     __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
+    layout::hkVector4f* v1008;
     float v1009;
     __m128 t5001;
     __m128 v1010;
@@ -413,9 +415,9 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 
     __m128 v1058;
     __m128 v1059;
     __m128 v1060;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(simClothInstance)) + 16));
-    v1007 = (__int64)(*(int*)((char*)((__int64)(simClothInstance)) + 32));
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(simClothInstance)) + 24));
+    v1006 = (__int64)(simClothInstance->m_simClothData);
+    v1007 = (__int64)(simClothInstance->m_particlePositions.m_size);
+    v1008 = simClothInstance->m_particlePositions.m_data;
     v1009 = (float)(*(float*)((char*)(v1006) + 308));
     t5001 = _mm_set1_ps(v1009);
     v1010 = (__m128)(t5001);
@@ -423,7 +425,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 
         v1011 = _mm_setzero_ps();
         {
             __int64& v1012_in1 = v1012;
-            __int64& v1008_in1 = v1008;
+            __int64& v1008_in1 = *reinterpret_cast<__int64*>(&v1008);
             __int64& a1_in1 = contactPlanes;
             v1012_in1 = (__int64)(v1008_in1 - (__int64)(a1_in1));
         }

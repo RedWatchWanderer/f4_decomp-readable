@@ -17,6 +17,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "ENUM_FORM_ID.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor.h"
 
 // @f4 0x1404bea90  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:121
 // A form that describes a sound; only the fields this constructor writes.
@@ -1275,18 +1276,18 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry*
 // @f4 0x1404bf870  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0xd8);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BGSSoundDescriptor* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
@@ -1294,7 +1295,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const u
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

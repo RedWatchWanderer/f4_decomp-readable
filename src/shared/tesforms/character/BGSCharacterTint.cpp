@@ -39,6 +39,7 @@
 #include "types/BGSCharacterTint_Entry.h"
 #include "types/BGSCharacterTint_PaletteEntry.h"
 #include "enums/BGSCharacterTint_EntryType.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1402a44c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -5200,19 +5201,21 @@ Entry* BSTScatterTableBase_ctor_BGSCharacterTint(Entry* entry)
 
 // @f4 0x1402a97c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSCharacterTint {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BGSCharacterTint(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BGSCharacterTint(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSCharacterTint
@@ -5764,6 +5767,8 @@ BGSColorForm* TESForm_DefaultFormIDResolver_BGSColorForm_operator_call(Context* 
 
 // @f4 0x1402aa1e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry {
+struct BSTScatterTableEntry_Entry { char pad00[0x10]; BSTScatterTableEntry_Entry* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5778,10 +5783,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatterTableEntry_Entry* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -6387,12 +6392,14 @@ void Entries::BGSCharacterTint_Entries_Clear()
 
 // @f4 0x1402aaa40  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint {
-void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t aiStartIndex,uint32_t aiCount)
+struct BSTArray_ColorValue { void* pBuffer; };   // the members used here
+
+void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
     uint64_t *v2;
 
-    v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)aiStartIndex * 0x18);
+    v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {

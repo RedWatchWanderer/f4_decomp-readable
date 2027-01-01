@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "enums/BSGraphics.h"
+#include "layout/NiPointer_NiTexture.h"
+#include "layout/NiTexture.h"
 
 // @f4 0x140d56710  game/misc/ScreenShot.cpp:46
 namespace ns_ScreenShot_TakeScreenShot {
@@ -169,14 +171,14 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTar
 // @f4 0x140d56960  game/misc/ScreenShot.cpp:109
 namespace ns_ScreenShot_SaveScreenShot {
 void BSGraphics_Renderer_Lock(char*);
-void BSGraphics_Renderer_MapTexture(char*, char*, uint32_t, void*);
+void BSGraphics_Renderer_MapTexture(char*, layout::BSGraphics_Texture*, uint32_t, void*);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
-void BSGraphics_Renderer_UnmapTexture(char*, char*);
+void BSGraphics_Renderer_UnmapTexture(char*, layout::BSGraphics_Texture*);
 void BSGraphics_Renderer_Unlock(char*);
 extern char BSGraphics_gRenderer[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
+void ScreenShot_SaveScreenShot(char* apSaveFile, layout::NiPointer_NiTexture* aspScreenshot)
 {
     struct Local20 {
         char* f0;
@@ -185,17 +187,17 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
     };
     Local20 textureAccess;
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    char* value2 = *reinterpret_cast<char**>(aspScreenshot);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x38));
+    layout::NiTexture* value2 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
+    layout::BSGraphics_Texture* value3 = value2->pRendererTexture;
     BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, BSGraphics::MAP_READ, &textureAccess);
     uint32_t value5 = textureAccess.fC;
     char* value6 = textureAccess.f0;
     BGSSaveLoadFile_Write(apSaveFile, value6, value5);
-    char* value8 = *reinterpret_cast<char**>(aspScreenshot);
-    char* value9 = *reinterpret_cast<char**>((value8 + 0x38));
+    layout::NiTexture* value8 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
+    layout::BSGraphics_Texture* value9 = value8->pRendererTexture;
     BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value9);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    char* value12 = *reinterpret_cast<char**>(aspScreenshot);
+    layout::NiTexture* value12 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
     if (value12 != 0) {
         reinterpret_cast<NiRefObject*>(value12)->DecRefCount();
     }

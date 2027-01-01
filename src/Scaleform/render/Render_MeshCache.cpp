@@ -13,6 +13,7 @@
 #include "types/Scaleform_Render_MeshProvider.h"
 #include "enums/Scaleform_Render_MeshCacheListType.h"
 #include "enums/Scaleform_Render_MeshCache_QueueMode.h"
+#include "layout/Render_RQCacheInterface.h"
 
 // @f4 0x14243bc70  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -3464,6 +3465,9 @@ extern "C" void Scaleform_Render_MeshCacheItemUseNode_SetMeshItem(MeshCacheItemU
 }   // namespace ns_Scaleform_Render_MeshCacheItemUseNode_SetMeshItem
 
 // @f4 0x14243df60  Scaleform/render/Render_MeshCache.cpp:914
+namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface {
+struct MeshCache { char pad00[0x18]; layout::Render_RQCacheInterface* pRQCaches; };   // the members used here
+
 class DispatchInterface_35 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3475,43 +3479,44 @@ public:
     virtual bool AreBuffersLocked() = 0;
 };
 
-void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCaches)
+void Scaleform_Render_MeshCache_SetRQCacheInterface(MeshCache* self, layout::Render_RQCacheInterface* rqCaches)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    layout::Render_RQCacheInterface* value1 = self->pRQCaches;
     if (value1 == rqCaches) {
         return;
     }
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x18) = rqCaches;
+        self->pRQCaches = rqCaches;
         if (rqCaches == 0) {
             return;
         }
-        *reinterpret_cast<uint64_t*>(rqCaches) = self;
+        rqCaches->pCaches[0] = reinterpret_cast<layout::Render_CacheBase*>(self);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
         if (static_cast<uint8_t>(callResult1) == 0) {
             return;
         }
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        *reinterpret_cast<uint32_t*>(value6 + 0x10) = (*reinterpret_cast<const uint32_t*>(value6 + 0x10) | 1);
+        layout::Render_RQCacheInterface* value6 = self->pRQCaches;
+        value6->LockFlags = (value6->LockFlags | 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(value1 + 0x10) = (*reinterpret_cast<const uint32_t*>(value1 + 0x10) & 0xfffffffeu);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(value3) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = rqCaches;
+    value1->LockFlags = (value1->LockFlags & 0xfffffffeu);
+    layout::Render_RQCacheInterface* value3 = self->pRQCaches;
+    value3->pCaches[0] = nullptr;
+    self->pRQCaches = rqCaches;
     if (rqCaches == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(rqCaches) = self;
+    rqCaches->pCaches[0] = reinterpret_cast<layout::Render_CacheBase*>(self);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint32_t*>(value9 + 0x10) = (*reinterpret_cast<const uint32_t*>(value9 + 0x10) | 1);
+    layout::Render_RQCacheInterface* value9 = self->pRQCaches;
+    value9->LockFlags = (value9->LockFlags | 1);
     return;
 }
+}   // namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface
 
 // @f4 0x14243dfb0  Scaleform/render/Render_MeshCache.cpp:858
 namespace ns_Scaleform_Render_ComplexMeshVertexOutput_SetVertices {

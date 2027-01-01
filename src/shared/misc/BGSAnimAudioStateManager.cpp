@@ -38,6 +38,7 @@
 #include "BSSoundHandle.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/BSContainer.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -355,9 +356,9 @@ int BGSAnimAudioStateManager_lambda_788da6c5_helper_func_cdecl(Context* context,
 namespace ns_BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl {
 extern "C" void BGSAnimAudioStateManager_lambda_0761635c_operator_call(uint32_t param_rcx, uint32_t* param_rdx, void* param_r8, void* param_r9);
 
-void BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl(void* ahRef, void* arspSounds, void* arRemoveRef)
+void BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* ahRef, void* arspSounds, void* arRemoveRef)
 {
-    uint32_t param_rcx_val = *(uint32_t*)ahRef;
+    uint32_t param_rcx_val = ahRef->iBits;
     void* param_r9_val = arRemoveRef;
     uint32_t out_val = param_rcx_val;
 
@@ -721,19 +722,23 @@ int BGSAnimAudioStateManager_lambda_41f87138_operator_call(TypeMatcher* matcher,
 
 // @f4 0x14016d9f0  game/ai/AIProcess.h:1441
 namespace ns_BGSAnimAudioStateManager_lambda_e7548c45_operator_call {
+struct lambda_d652fd56 { BGSSoundDescriptorForm** psound; const BSFixedString* arTag; };   // the members used here
+struct lambda_28440554 { const lambda_d652fd56* arFunctor; };   // the members used here
+struct lambda_e7548c45 { unsigned char* aeFormType; const lambda_28440554* arFunctor; };   // the members used here
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
-int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(uint64_t *self,int64_t *arEquippedItem)
+int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(lambda_e7548c45* self,int64_t *arEquippedItem)
 {
-  uint64_t *value1;
+  const lambda_d652fd56* value1;
   uint64_t value2;
 
   arEquippedItem = (int64_t *)*arEquippedItem;
-  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)*self) {
-    value1 = *(uint64_t **)self[1];
-    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1[1]));
-    *(uint64_t *)*value1 = value2;
-    return *(int64_t *)*value1 == 0;
+  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)self->aeFormType) {
+    value1 = self->arFunctor->arFunctor;
+    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1->arTag));
+    *(uint64_t *)value1->psound = value2;
+    return *(int64_t *)value1->psound == 0;
   }
   return true;
 }
@@ -1370,13 +1375,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager {
 void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -1959,14 +1964,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_RefAnimSounds(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RefAnimSounds(object);
@@ -2008,6 +2013,9 @@ uint64_t BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSAnimAudioStateMan
 
 // @f4 0x14016f080  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry {
+class AnimSoundEntry;
+struct BSTSmartPointer { AnimSoundEntry* pPtr; };   // the members used here
+
 struct TargetObject
 {
     uint8_t unknown000[0x8];
@@ -2018,12 +2026,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry(TargetObject* object, void* aKey, BSTSmartPointer* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry
@@ -2939,17 +2947,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_AnimSoundEntry(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_AnimSoundEntry(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

@@ -12,6 +12,9 @@
 #include "shared/NiColor.h"
 #include "types/BGSGodRays.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BGSDirectionalAmbientLightingColors.h"
+#include "types/INTERIOR_DATA.h"
+#include "layout/BGSLightingTemplate.h"
 
 // @f4 0x140378bb0  shared/tesforms/world/BGSLightingTemplate.cpp:27
 namespace ns_BGSLightingTemplate_ctor {
@@ -42,9 +45,9 @@ extern "C" BGSLightingTemplate* BGSLightingTemplate_ctor(BGSLightingTemplate* se
 }   // namespace ns_BGSLightingTemplate_ctor
 
 // @f4 0x140378c20  shared/tesforms/world/BGSLightingTemplate.cpp:41
-void BGSLightingTemplate_InitializeData(void* self)
+void BGSLightingTemplate_InitializeData(layout::BGSLightingTemplate* self)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0xb0) = 0;
+    self->pGodRays = 0;
 }
 
 // @f4 0x140378c40  shared/tesforms/world/BGSLightingTemplate.cpp:124
@@ -184,9 +187,9 @@ void BGSLightingTemplate_SetDataDirectionalXY_Object::BGSLightingTemplate_SetDat
 }
 
 // @f4 0x140378d70  shared/tesforms/world/BGSLightingTemplate.cpp:194
-uint32_t BGSLightingTemplate_GetDataDirectionalZ(const unsigned char* object)
+uint32_t BGSLightingTemplate_GetDataDirectionalZ(const layout::BGSLightingTemplate* object)
 {
-    return *reinterpret_cast<const uint32_t*>(object + 0x38);
+    return object->Data.iDirectionalZ;
 }
 
 // @f4 0x140378d80  shared/tesforms/world/BGSLightingTemplate.cpp:201
@@ -366,12 +369,12 @@ namespace ns_BGSLightingTemplate_GetDataFogColorFar {
 struct BGSLightingTemplate {
     char reserved[0x68];
     uint32_t Data_iFogColorFar;
-    void GetDataFogColorFar(float* out) const;
+    void GetDataFogColorFar(NiColor* out) const;
 };
 
 // Expands the three packed colour channels into normalised floating-point
 // components, writing the result to out.
-void BGSLightingTemplate::GetDataFogColorFar(float* acolColor) const
+void BGSLightingTemplate::GetDataFogColorFar(NiColor* acolColor) const
 {
     uint32_t iColor = Data_iFogColorFar;
     float scale = 0.003921569f;
@@ -380,9 +383,9 @@ void BGSLightingTemplate::GetDataFogColorFar(float* acolColor) const
     uint8_t green = uint8_t(uint16_t(iColor) >> 8);
     uint8_t blue = uint8_t(iColor >> 16);
 
-    acolColor[0] = float(int(red)) * scale;
-    acolColor[1] = float(int(green)) * scale;
-    acolColor[2] = float(int(blue)) * scale;
+    acolColor->r = float(int(red)) * scale;
+    acolColor->g = float(int(green)) * scale;
+    acolColor->b = float(int(blue)) * scale;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataFogColorFar
 
@@ -416,13 +419,13 @@ void BGSLightingTemplate_GetDataFogColorHighNear(BGSLightingTemplate* source, Ni
 }   // namespace ns_BGSLightingTemplate_GetDataFogColorHighNear
 
 // @f4 0x140378f20  shared/tesforms/world/BGSLightingTemplate.cpp:302
-void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
-    const uint32_t iColor = static_cast<const uint32_t*>(self)[34];
+void BGSLightingTemplate_GetDataFogColorHighFar(const layout::BGSLightingTemplate* self, NiColor* out) {
+    const uint32_t iColor = self->Data.iFogColorHighFar;
     const float scale = 1.0f / 255.0f;
 
-    out[0] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor))) * scale;
-    out[1] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(static_cast<uint16_t>(iColor) >> 8))) * scale;
-    out[2] = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor >> 16))) * scale;
+    out->r = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor))) * scale;
+    out->g = static_cast<float>(static_cast<int>(static_cast<uint8_t>(static_cast<uint16_t>(iColor) >> 8))) * scale;
+    out->b = static_cast<float>(static_cast<int>(static_cast<uint8_t>(iColor >> 16))) * scale;
 }
 
 // @f4 0x140378f80  shared/tesforms/world/BGSLightingTemplate.cpp:255
@@ -472,52 +475,52 @@ void BGSLightingTemplate::SetDataFogHighFar(unsigned int aiVal) { Data_iFogColor
 }   // namespace ns_BGSLightingTemplate_SetDataFogHighFar
 
 // @f4 0x140378fc0  shared/tesforms/world/BGSLightingTemplate.cpp:317
-float BGSLightingTemplate_GetDataFogNearColorScale(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const float *>(bytes + 0x90);
+float BGSLightingTemplate_GetDataFogNearColorScale(const layout::BGSLightingTemplate* object) {
+  const layout::BGSLightingTemplate* bytes = object;
+  return bytes->Data.fFogNearColorScale;
 }
 
 // @f4 0x140378fd0  shared/tesforms/world/BGSLightingTemplate.cpp:321
-float BGSLightingTemplate_GetDataFogFarColorScale(const void* self)
+float BGSLightingTemplate_GetDataFogFarColorScale(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x94);
+    return self->Data.fFogFarColorScale;
 }
 
 // @f4 0x140378fe0  shared/tesforms/world/BGSLightingTemplate.cpp:325
-float BGSLightingTemplate_GetDataFogHighNearColorScale(const void* self)
+float BGSLightingTemplate_GetDataFogHighNearColorScale(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x98);
+    return self->Data.fFogHighNearColorScale;
 }
 
 // @f4 0x140378ff0  shared/tesforms/world/BGSLightingTemplate.cpp:329
-float BGSLightingTemplate_GetDataFogHighFarColorScale(const void* record)
+float BGSLightingTemplate_GetDataFogHighFarColorScale(const layout::BGSLightingTemplate* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0x9c);
+    const layout::BGSLightingTemplate* data = record;
+    return data->Data.fFogHighFarColorScale;
 }
 
 // @f4 0x140379000  shared/tesforms/world/BGSLightingTemplate.cpp:333
-void BGSLightingTemplate_SetDataFogNearColorScale(void* self, float value)
+void BGSLightingTemplate_SetDataFogNearColorScale(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x90) = value;
+    self->Data.fFogNearColorScale = value;
 }
 
 // @f4 0x140379010  shared/tesforms/world/BGSLightingTemplate.cpp:337
-void BGSLightingTemplate_SetDataFogFarColorScale(void* self, float value)
+void BGSLightingTemplate_SetDataFogFarColorScale(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x94) = value;
+    self->Data.fFogFarColorScale = value;
 }
 
 // @f4 0x140379020  shared/tesforms/world/BGSLightingTemplate.cpp:341
-void BGSLightingTemplate_SetDataFogHighNearColorScale(void* self, float value)
+void BGSLightingTemplate_SetDataFogHighNearColorScale(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x98) = value;
+    self->Data.fFogHighNearColorScale = value;
 }
 
 // @f4 0x140379030  shared/tesforms/world/BGSLightingTemplate.cpp:345
-void BGSLightingTemplate_SetDataFogHighFarColorScale(void* self, float value)
+void BGSLightingTemplate_SetDataFogHighFarColorScale(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x9c) = value;
+    self->Data.fFogHighFarColorScale = value;
 }
 
 // @f4 0x140379040  shared/tesforms/world/BGSLightingTemplate.cpp:354
@@ -654,39 +657,39 @@ void BGSLightingTemplate::SetDataFogHeightMid(float afVal)
 }   // namespace ns_BGSLightingTemplate_SetDataFogHeightMid
 
 // @f4 0x1403790a0  shared/tesforms/world/BGSLightingTemplate.cpp:398
-float BGSLightingTemplate_GetDataFogHeightRange(const void* self)
+float BGSLightingTemplate_GetDataFogHeightRange(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x80);
+    return self->Data.fFogHeightRange;
 }
 
 // @f4 0x1403790b0  shared/tesforms/world/BGSLightingTemplate.cpp:405
-void BGSLightingTemplate_SetDataFogHeightRange(void* self, float value)
+void BGSLightingTemplate_SetDataFogHeightRange(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x80) = value;
+    self->Data.fFogHeightRange = value;
 }
 
 // @f4 0x1403790c0  shared/tesforms/world/BGSLightingTemplate.cpp:412
-float BGSLightingTemplate_GetDataFogFarHeightMid(const void* self)
+float BGSLightingTemplate_GetDataFogFarHeightMid(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
+    return self->Data.fFogFarHeightMid;
 }
 
 // @f4 0x1403790d0  shared/tesforms/world/BGSLightingTemplate.cpp:419
-void BGSLightingTemplate_SetDataFogFarHeightMid(void* self, float value)
+void BGSLightingTemplate_SetDataFogFarHeightMid(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xa0) = value;
+    self->Data.fFogFarHeightMid = value;
 }
 
 // @f4 0x1403790e0  shared/tesforms/world/BGSLightingTemplate.cpp:426
-float BGSLightingTemplate_GetDataFogFarHeightRange(const void* self)
+float BGSLightingTemplate_GetDataFogFarHeightRange(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
+    return self->Data.fFogFarHeightRange;
 }
 
 // @f4 0x1403790f0  shared/tesforms/world/BGSLightingTemplate.cpp:433
-void BGSLightingTemplate_SetDataFogFarHeightRange(void* self, float value)
+void BGSLightingTemplate_SetDataFogFarHeightRange(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xa4) = value;
+    self->Data.fFogFarHeightRange = value;
 }
 
 // @f4 0x140379100  shared/tesforms/world/BGSLightingTemplate.cpp:440
@@ -770,9 +773,9 @@ float BGSLightingTemplate_GetDataFogHighDensityScale(const void* lightingTemplat
 }
 
 // @f4 0x140379150  shared/tesforms/world/BGSLightingTemplate.cpp:475
-void BGSLightingTemplate_SetDataFogHighDensityScale(void* self, float value)
+void BGSLightingTemplate_SetDataFogHighDensityScale(layout::BGSLightingTemplate* self, float value)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x8c) = value;
+    self->Data.fFogHighDensityScale = value;
 }
 
 // @f4 0x140379160  shared/tesforms/world/BGSLightingTemplate.cpp:484
@@ -883,9 +886,9 @@ uint32_t BGSLightingTemplate::BGSLightingTemplate_GetDataDirectionalAmbientColor
 }   // namespace ns_BGSLightingTemplate_GetDataDirectionalAmbientColor
 
 // @f4 0x1403791e0  shared/tesforms/world/BGSLightingTemplate.cpp:503
-float BGSLightingTemplate_GetDataAmbientFresnel(const void* self)
+float BGSLightingTemplate_GetDataAmbientFresnel(const layout::BGSLightingTemplate* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xd4);
+    return self->DirectionalAmbientLightingColors.fFresnelPower;
 }
 
 // @f4 0x1403794c0  shared/tesforms/world/BGSLightingTemplate.cpp:108

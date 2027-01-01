@@ -3055,14 +3055,14 @@ common:
 uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 
-void BSHash_MakeHashString(uint64_t self, uint64_t apString)
+void BSHash_MakeHashString(BSHash* self, uint64_t apString)
 {
     if (!(apString == 0)) {
-        const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self);
-        const uint32_t value141 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(self + 0x2);
-        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(self + 0x3);
+        const uint8_t value101 = self->cLast;
+        const uint32_t value141 = self->iCRC;
+        const uint8_t value171 = self->cLast2;
+        const uint8_t value221 = self->cLength;
+        const uint8_t value271 = self->cFirst;
         BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>("%c%02X%c%c%08X"), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
     }
 }

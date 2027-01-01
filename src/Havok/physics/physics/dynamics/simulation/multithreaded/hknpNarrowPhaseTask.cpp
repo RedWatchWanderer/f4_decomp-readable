@@ -10,6 +10,8 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "enums/hknpNarrowPhaseTask_InputType.h"
+#include "layout/hkPadSpu_hkThreadLocalBlockStreamAllocator.h"
+#include "layout/hknpSimulationThreadContext.h"
 
 // @f4 0x1418f9c70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:339
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
@@ -83,16 +85,16 @@ void hknpNarrowPhaseTask::ThreadOutput::init(const hknpSimulationThreadContext& 
 // @f4 0x1418f9d40  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:355
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
-void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,int inputType)
+void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,layout::hknpSimulationThreadContext* threadContext,int inputType)
 {
-  hkBlockStreamBase_Stream_clear((uint64_t)(self), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x200), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x100), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x300), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self), (uint64_t)(threadContext->m_heapAllocator.m_storage));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x200), (uint64_t)(threadContext->m_heapAllocator.m_storage));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x100), (uint64_t)(threadContext->m_heapAllocator.m_storage));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x300), (uint64_t)(threadContext->m_heapAllocator.m_storage));
   if (inputType == 1) {
-    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x400), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
-    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x500), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
-    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x600), (uint64_t)(*(uint64_t *)(threadContext + 0x280)));
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x400), (uint64_t)(threadContext->m_heapAllocator.m_storage));
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x500), (uint64_t)(threadContext->m_heapAllocator.m_storage));
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x600), (uint64_t)(threadContext->m_jacobianAllocator.m_storage));
   }
   return;
 }

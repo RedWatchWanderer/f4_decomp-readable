@@ -69,6 +69,11 @@
 #include "types/CombatState.h"
 #include "enums/BSContainer.h"
 #include "enums/GUN_STATE.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14088e2e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -95,16 +100,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedGun_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -3991,22 +3996,22 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorGun
 
 // @f4 0x140894470  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(uint64_t);
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
@@ -7629,13 +7634,13 @@ public:
     virtual void slot00();
     virtual void slot01();
     virtual void slot02();
-    virtual void AdjustChildCount(void* node);
+    virtual void AdjustChildCount(layout::CombatBehaviorThread* node);
 };
 
-void CombatBehaviorTreeNodeObjectBase::AdjustChildCount(void* apThread)
+void CombatBehaviorTreeNodeObjectBase::AdjustChildCount(layout::CombatBehaviorThread* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -4;
+    layout::CombatBehaviorThread* counter = apThread;
+    counter->Stack.uiSize += -4;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_IndexChildSelector
 
@@ -9456,22 +9461,30 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_IndexChildSelector()
 
 // @f4 0x1408990f0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector {
+struct BGSSaveFormBuffer   // the members used here
+{
+    char pad00[0x8];
+    BGSSaveLoadBuffer Buffer;   // 0x08
+    unsigned int iBufferSize;   // 0x10
+    unsigned int iBufferPosition;   // 0x14
+};
+
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
+uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector(uint64_t self, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(apThread);
+    const uint32_t value151 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t value191 = apThread->uiStackPosition;
+    const uint64_t value251 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(static_cast<uint64_t>(value191) + value251 + 0x4);
-    const uint32_t value381 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const uint32_t value381 = apSaveGameBuffer->iBufferSize;
     if (!((value151 + 4) <= value381)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value151 + 4));
+        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value151 + 4));
     }
-    const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value541 = apSaveGameBuffer->iBufferPosition;
+    const uint64_t value571 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value541) + value571) = value281;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value151 + 4);
+    apSaveGameBuffer->iBufferPosition = (value151 + 4);
     return value571;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector
@@ -9598,9 +9611,9 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire(
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireCharge {
 void AITimer_SaveGame(void* apThis, void* apArg);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireCharge(void* apThis, char* apThread, void* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireCharge(void* apThis, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	char* pValue = *reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120);
+	char* pValue = reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition;
 	AITimer_SaveGame(pValue, apSaveGameBuffer);
 	AITimer_SaveGame(pValue + 8, apSaveGameBuffer);
 }

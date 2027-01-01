@@ -8,6 +8,11 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/Handler.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_StorageType.h"
+#include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x140d0b160  game/misc/AppMemory.cpp:54
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -253,13 +258,15 @@ unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IM
 
 // @f4 0x140d0b620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppMemory_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AppMemory_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_3917b636_operator_call
@@ -287,10 +294,10 @@ namespace ns_AppMemory_lambda_b2ecc3dc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_b2ecc3dc_operator_call(unsigned int* apValue, void** aHandle)
+bool AppMemory_lambda_b2ecc3dc_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_b2ecc3dc_operator_call
@@ -300,10 +307,10 @@ namespace ns_AppMemory_lambda_48f665e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_48f665e9_operator_call(unsigned int* apValue, void** aHandle)
+bool AppMemory_lambda_48f665e9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_TriData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_48f665e9_operator_call
@@ -313,10 +320,10 @@ namespace ns_AppMemory_lambda_d5bcfb91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AppMemory_lambda_d5bcfb91_operator_call(unsigned int* apValue, void** aHandle)
+bool AppMemory_lambda_d5bcfb91_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AppMemory_lambda_d5bcfb91_operator_call
@@ -335,14 +342,14 @@ void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* handles
 struct LocalVisitor {
     uint32_t id;
 
-    bool AppMemory_lambda_7a2d54ef_operator_call(void* const* object);
+    bool AppMemory_lambda_7a2d54ef_operator_call(const layout::BSResource_RHandleType_Entry_StorageType* object);
 };
 
-bool LocalVisitor::AppMemory_lambda_7a2d54ef_operator_call(void* const* aHandle)
+bool LocalVisitor::AppMemory_lambda_7a2d54ef_operator_call(const layout::BSResource_RHandleType_Entry_StorageType* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB->handles, aHandle->pEntry, id);
     }
     return false;
 }

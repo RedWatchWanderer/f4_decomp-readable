@@ -26,6 +26,7 @@
 #include "types/NiCamera.h"
 #include "types/ExtraDataList.h"
 #include "types/NiControllerSequence.h"
+#include "types/Main.h"
 
 // @f4 0x14129c770  game/interface/menus/LockpickingMenu.cpp:430
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -35,7 +36,7 @@ extern unsigned LockpickingMenu_uiRotateLockRumbleID_S;
 extern unsigned LockpickingMenu_uiPickDamageRumbleID_S;
 extern float fLockRotationSpeed_uValue_str;
 extern float fUnlockDoorDelay_uValue_str;
-extern unsigned __int64 appMain;
+extern Main* appMain;
 extern unsigned __int64 uiUnlockDoorDelayTimer;
 extern float appTimer_fRealTimeDelta;
 
@@ -83,7 +84,7 @@ void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsi
     if (!self->bModelsInit)
     {
         unsigned int threadId = GetCurrentThreadId();
-        unsigned int mainThreadId = *(unsigned int*)(appMain + 0x40);
+        unsigned int mainThreadId = appMain->iThreadID;
         if (threadId == mainThreadId)
         {
             LockpickingMenu_Init3DElements(self);

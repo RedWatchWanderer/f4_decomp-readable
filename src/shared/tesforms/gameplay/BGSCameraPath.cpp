@@ -1032,9 +1032,9 @@ bool BGSCameraPath::GetZoomDefault()
 // @f4 0x1404a03c0  shared/tesforms/gameplay/BGSCameraPath.cpp:644
 // Clears two flag bits in a byte field. // src: reasoned name
 
-void BGSCameraPath_SetZoomDefault(void* self)
+void BGSCameraPath_SetZoomDefault(BGSCameraPath* self)
 {
-    ((fields::BGSCameraPath *)self)->data_cFlags &= 0xfc;
+    self->data.cFlags &= 0xfc;
 }
 
 // @f4 0x1404a03d0  shared/tesforms/gameplay/BGSCameraPath.cpp:652
@@ -2486,6 +2486,9 @@ void BSSimpleList_BGSCameraShot_Remove(ListNode* list, void* const* item, NodeDe
 
 // @f4 0x1404a1aa0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_BGSCameraShot_RemoveAll {
+class BGSCameraShot;
+struct BSSimpleList_BGSCameraShot { BGSCameraShot* m_item; BSSimpleList_BGSCameraShot* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2500,26 +2503,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_BGSCameraShot_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_BGSCameraShot_RemoveAll(BSSimpleList_BGSCameraShot* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_BGSCameraShot* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_BGSCameraShot_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_BGSCameraShot_RemoveAll(reinterpret_cast<BSSimpleList_BGSCameraShot*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_BGSCameraShot*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_RemoveAll
 

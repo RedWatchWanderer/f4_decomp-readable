@@ -34,6 +34,11 @@
 #include "enums/BSContainer.h"
 #include "enums/hkFileSystem_Result.h"
 #include "types/NiFile.h"
+#include "layout/BSFile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/hkMap_unsigned_int64.h"
 
 // @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -60,16 +65,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool HavokStream_lambda_3763db3e_operator_call(void **item);
+    bool HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::HavokStream_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -84,13 +89,15 @@ unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigne
 
 // @f4 0x1406331d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HavokStream_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HavokStream_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HavokStream_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -627,6 +634,8 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 
 // @f4 0x140633aa0  shared/havok/HavokStream.cpp:796
 namespace ns_HavokFileStreambufWriter_write {
+struct HavokFileStreambufWriter { char pad00[0x10]; layout::BSFile* pFile; };   // the members used here
+
 class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
@@ -638,11 +647,11 @@ public:
     virtual uint64_t DoWrite(uint64_t, int64_t) = 0;
 };
 
-uint64_t HavokFileStreambufWriter_write(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
+uint64_t HavokFileStreambufWriter_write(HavokFileStreambufWriter* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    layout::BSFile* value1 = self->pFile;
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 }   // namespace ns_HavokFileStreambufWriter_write
@@ -790,12 +799,12 @@ bool HavokStream_lambda_f5dbc928_operator_call(const uint32_t& key, void* const&
 // @f4 0x140633f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HavokStream_lambda_197e5960_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HavokStream_lambda_197e5960_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HavokStream_lambda_197e5960_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -974,16 +983,16 @@ uint64_t hkMapBase_reserve_uint64(uint64_t, uint64_t, uint32_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkMap_ctor_HavokStream(uint64_t self, uint64_t nelem)
+uint64_t hkMap_ctor_HavokStream(layout::hkMap_unsigned_int64* self, uint64_t nelem)
 {
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xffffffffu;
-    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->m_hashMod = 0xffffffffu;
+    self->m_elem = nullptr;
+    self->m_numElems = 0;
     if (static_cast<uint32_t>(nelem) == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
-    hkMapBase_reserve_uint64(self, reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), static_cast<uint32_t>(nelem));
-    return self;
+    hkMapBase_reserve_uint64(reinterpret_cast<uint64_t>(self), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), static_cast<uint32_t>(nelem));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_hkMap_ctor_HavokStream
 

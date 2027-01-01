@@ -1171,7 +1171,7 @@ struct hkbSyncVariableSetup
     int32_t m_numMinMaxVariableValues;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hkbSyncVariableSetup* syncVariableSetup, int32_t* out, int32_t variableIndex, int16_t* memberDataPtr, bool reverse)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hkbSyncVariableSetup* syncVariableSetup, hkbVariableValue* out, int32_t variableIndex, int16_t* memberDataPtr, bool reverse)
 {
     if (reverse)
     {
@@ -1186,7 +1186,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hk
             else if (value > maxValue)
                 value = maxValue;
         }
-        *out = value;
+        out->m_value = value;
     }
     else
     {
@@ -1397,7 +1397,7 @@ struct hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object
     int count;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object* obj, int* out, int index, uint16_t* value, bool flag)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object* obj, hkbVariableValue* out, int index, uint16_t* value, bool flag)
 {
     if (flag) {
         hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry* entries = obj->entries;
@@ -1411,10 +1411,10 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVaria
             else if ((int16_t)selected > (int16_t)high)
                 selected = high;
         }
-        *out = (int16_t)selected;
+        out->m_value = (int16_t)selected;
         return;
     }
-    *value = (uint16_t)*out;
+    *value = (uint16_t)out->m_value;
 }
 
 // @f4 0x1418d2860  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
@@ -1435,7 +1435,7 @@ struct hkbSyncVariableSetup
     int32_t m_numMinMaxVariableValues;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(hkbSyncVariableSetup* syncVariableSetup, int32_t* out, int32_t variableIndex, int32_t* memberDataPtr, bool reverse)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(hkbSyncVariableSetup* syncVariableSetup, hkbVariableValue* out, int32_t variableIndex, int32_t* memberDataPtr, bool reverse)
 {
     if (reverse)
     {
@@ -1450,11 +1450,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(hkbSyncVar
             else if ((int16_t)value > (int16_t)high)
                 value = high;
         }
-        *out = (int16_t)value;
+        out->m_value = (int16_t)value;
     }
     else
     {
-        *memberDataPtr = (int16_t)*out;
+        *memberDataPtr = (int16_t)out->m_value;
     }
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy

@@ -62,16 +62,32 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "types/CombatInventoryItem.h"
+#include "AITimeStamp.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "layout/CombatEquippedItem.h"
+#include "layout/CombatFlagsT_short.h"
+#include "layout/CombatInventory.h"
+#include "layout/CombatInventoryItem.h"
+#include "layout/ContainerObject.h"
+#include "layout/NiPointer_CombatInventoryItem.h"
 
 // @f4 0x14103d5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventory_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventory_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatInventory_lambda_3917b636_operator_call
@@ -755,10 +771,10 @@ class CombatEquippedItem;
 void AITimeStamp_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatFormObject(void*, void*);
 
-void CombatEquippedItem_SaveGame(void* apArg1, void* apSaveGameBuffer)
+void CombatEquippedItem_SaveGame(layout::CombatEquippedItem* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatFormObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    AITimeStamp_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
+    CombatObjectT_Save_CombatFormObject(apSaveGameBuffer, apArg1->spItem.m_pObject);
+    AITimeStamp_SaveGame(&apArg1->fEquippedTimeStamp, apSaveGameBuffer);
 }
 }   // namespace ns_CombatEquippedItem_SaveGame
 
@@ -1220,12 +1236,15 @@ void CombatInventory::Clear()
 
 // @f4 0x14103e730  game/ai/combat/CombatInventory.cpp:992
 namespace ns_CombatInventory_GetEquipSlot {
-uint64_t CombatInventory_GetEquipSlot(uint64_t self, uint64_t auiIndex)
+struct BSTArray_EquipSlotData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct CombatInventory { char pad00[0xe0]; const BSTArray_EquipSlotData* pEquipSlotArray; };   // the members used here
+
+uint64_t CombatInventory_GetEquipSlot(CombatInventory* self, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
+    const BSTArray_EquipSlotData* value1 = self->pEquipSlotArray;
+    const uint32_t value2 = value1->iSize;
     if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(value1->pBuffer);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
         return value4;
     }
@@ -3774,16 +3793,18 @@ int CombatInventory_lambda_2ce9bbe4_operator_call(Target** slot)
 
 // @f4 0x141045630  game/ai/combat/CombatInventory.cpp:308
 namespace ns_CombatInventory_lambda_e5e79c06_operator_call {
+struct lambda_e5e79c06 { BGSSaveFormBuffer** apSaveGameBuffer; };   // the members used here
+
 uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint32_t CombatInventory_lambda_e5e79c06_operator_call(uint64_t self, uint64_t objectInstance, uint64_t uicount)
+uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, uint64_t objectInstance, uint64_t uicount)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value181 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value181);
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, value241);
     const uint32_t value381 = *reinterpret_cast<const uint32_t*>(uicount);
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value401 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value401);
     const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
     const uint32_t value521 = *reinterpret_cast<const uint32_t*>(value431 + 0x10);
@@ -4237,9 +4258,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatInventory_lambda_28fddbdb_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatInventory_lambda_28fddbdb_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4253,10 +4274,10 @@ namespace ns_CombatInventory_lambda_845f7c92_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventory_lambda_845f7c92_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventory_lambda_845f7c92_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatInventory_lambda_845f7c92_operator_call
@@ -4266,10 +4287,10 @@ namespace ns_CombatInventory_lambda_14e8ea6f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatInventory_lambda_14e8ea6f_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatInventory_lambda_14e8ea6f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatInventory_lambda_14e8ea6f_operator_call
@@ -4459,14 +4480,14 @@ struct Closure
 {
     __int64 item; // +0
     __int64 inventory; // +8
-    int CombatInventory_lambda_53770f84_operator_call(__int64 a1);
+    int CombatInventory_lambda_53770f84_operator_call(layout::ContainerObject* a1);
 };
 
-int Closure::CombatInventory_lambda_53770f84_operator_call(__int64 self)
+int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObject* self)
 {
     struct { __int64 q[4]; } frame;
     __int64 item;
-    __int64 value;
+    TESBoundObject* value;
     uint32_t count;
     __int64 target;
     uint32_t one;
@@ -4482,9 +4503,9 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(__int64 self)
     if (self != 0)
     {
         item = *(__int64*)this;
-        value = *(__int64*)(self + 8);
-        count = *(uint32_t*)self;
-        *(__int64*)item = value;
+        value = self->pObj;
+        count = self->i_count;
+        *(__int64*)item = reinterpret_cast<__int64>(value);
         target = *(__int64*)(item + 8);
         one = (uint32_t)1;
         if (target != 0)
@@ -8634,12 +8655,12 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, void** arEquippedItem, void** arItem)
+extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, layout::CombatEquippedItem* arEquippedItem, layout::BGSObjectInstance* arItem)
 {
     void* out[2];
-    BGSObjectInstance_ctor(out, reinterpret_cast<uint8_t*>(*arEquippedItem) + 0x10);
+    BGSObjectInstance_ctor(out, &(reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject))->Item);
     bool result;
-    if (arItem[0] == out[0] && arItem[1] == out[1]) {
+    if (reinterpret_cast<void*>(arItem->pObject) == out[0] && reinterpret_cast<void*>(arItem->spInstanceData.pPtr) == out[1]) {
         result = true;
     } else {
         result = false;
@@ -8828,13 +8849,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(layout::NiPointer_CombatInventoryItem* self, uint32_t flags) {
+    CombatInventoryItem* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -8856,13 +8877,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* CombatEquippedItem_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* CombatEquippedItem_scalar_deleting_dtor(layout::CombatEquippedItem* self, uint32_t flags) {
+    CombatInventoryItem* ref = self->spItem.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -10475,9 +10496,9 @@ uint32_t CombatInventoryItem::QCategory()
 }   // namespace ns_CombatInventoryItem_QCategory
 
 // @f4 0x14104c3a0  game/ai/combat/CombatInventory.h:123
-__int64 CombatInventory_QCombatController(const __int64* value)
+CombatController* CombatInventory_QCombatController(const layout::CombatInventory* value)
 {
-    return *value;
+    return value->pCombatController;
 }
 
 // @f4 0x14104c3b0  shared/tesforms/character/TESRace.h:697
@@ -10559,8 +10580,8 @@ float CombatEquipment::QEquipmentScore()
 
 // @f4 0x14104c400  game/ai/combat/CombatInventory.h:115
 // src: REASONED tests whether any selected bits of the field are set.
-bool WordAt1E8HasMaskBits(const uint16_t* fields, uint16_t mask) {
-    return (fields[244] & mask) != 0;
+bool WordAt1E8HasMaskBits(const layout::CombatInventory* fields, uint16_t mask) {
+    return (static_cast<uint16_t>(fields->Flags.Flags) & mask) != 0;
 }
 
 // @f4 0x14104c410  game/ai/combat/CombatInventoryItem.h:97

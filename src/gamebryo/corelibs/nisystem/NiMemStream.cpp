@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "shared/NiBinaryStream.h"
+#include "types/NiMemStream.h"
 
 // @f4 0x141b40260  gamebryo/corelibs/nisystem/NiMemStream.cpp:22
 namespace ns_NiMemStream_ctor_uint64 {
@@ -49,16 +50,17 @@ uint64_t NiMalloc_uint64(uint32_t);
 
 extern unsigned char NiMemStream_vftable[];
 
-uint64_t NiMemStream_ctor(uint64_t self)
+NiMemStream* NiMemStream_ctor(NiMemStream* self)
 {
     NiBinaryStream_ctor();
-    *reinterpret_cast<uint64_t*>(self + 0x28) = 0x400;
+    self->m_uiAllocSize = 0x400;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiMemStream_vftable);
     const uint64_t callResult2 = NiMalloc_uint64(0x400);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult2;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(0);
+    self->m_pBuffer = reinterpret_cast<char*>(callResult2);
+    self->m_uiPos = 0;
+    self->m_uiEnd = 0;
+    self->m_bUserMemory = false;
+    self->m_bFreeze = false;
     return self;
 }
 }   // namespace ns_NiMemStream_ctor
@@ -301,11 +303,11 @@ void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
 void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiMemStream; REASONED deleting destructor that releases the stream's owned buffer.
-void* DeleteNiMemStream(unsigned char* stream, uint32_t flags) {
-    const bool releaseBuffer = stream[0x30] == 0;
+void* DeleteNiMemStream(NiMemStream* stream, uint32_t flags) {
+    const bool releaseBuffer = stream->m_bUserMemory == 0;
     *reinterpret_cast<const void* const**>(stream) = NiMemStream_vftable;
-    if (releaseBuffer && !stream[0x31]) {
-        NiFree_NiMemoryDefines(*reinterpret_cast<void**>(stream + 0x10));
+    if (releaseBuffer && !stream->m_bFreeze) {
+        NiFree_NiMemoryDefines(stream->m_pBuffer);
     }
     NiBinaryStream_dtor(stream);
     if (flags & 1) {

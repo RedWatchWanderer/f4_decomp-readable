@@ -5,9 +5,11 @@
 #include <new>
 #include <intrin.h>
 #include "enums/SOUND_MSG.h"
+#include "shared/BSISoundCategory.h"
+#include "types/BSSoundCategoryHandle.h"
 
 // @f4 0x141aee0e0  bsaudio/BSSoundCategoryHandle.cpp:22
-void* BSSoundCategoryHandle_ctor(void** self, void* value) { *self = value; return self; }
+void* BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* self, void* value) { self->pCategory = reinterpret_cast<BSISoundCategory*>(value); return self; }
 
 // @f4 0x141aee0f0  bsaudio/BSSoundCategoryHandle.cpp:31
 namespace ns_BSSoundCategoryHandle_Pause {

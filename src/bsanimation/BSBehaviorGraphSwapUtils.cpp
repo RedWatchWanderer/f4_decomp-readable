@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/SubgraphHandle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1416fcb70  bsanimation/BSBehaviorGraphSwapUtils.cpp:124
 namespace ns_BSBehaviorGraphSwapUtils_InitSDM {
@@ -368,13 +369,13 @@ struct Handle {
 
 Handle* SubgraphIdentifier_ctor_uint64(Handle* result, uint64_t key);
 
-bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* arulHandle, uint64_t* arIdentifier)
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const SubgraphHandle* arulHandle, SubgraphIdentifier* arIdentifier)
 {
-    uint64_t key = *arulHandle;
+    uint64_t key = arulHandle->ulHandle;
     Handle handle;
     uint64_t arg = key ? ~key : 0;
     uint64_t value = SubgraphIdentifier_ctor_uint64(&handle, arg)->value;
-    *arIdentifier = value;
+    arIdentifier->ulIdentifier = value;
     return value != 0;
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID
@@ -383,10 +384,10 @@ bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* arul
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValue, void** appObject)
+bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "types/NiRTTI.h"
+#include "layout/NiTFlags_unsigned_short_NiTimeController.h"
+#include "layout/NiTimeController.h"
 
 // @f4 0x140e919a0  game/ai/BSSimpleScaleController.cpp:75
 namespace ns_BSSimpleScaleController_CreateClone {
@@ -223,16 +225,16 @@ float NiTimeController_GetStartTime(C* self)
 }
 
 // @f4 0x140e91c40  gamebryo/corelibs/nimain/NiTimeController.inl:16
-void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
+void NiTimeController_SetAnimType(layout::NiTimeController* self, uint64_t eType)
 {
-    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) & static_cast<uint16_t>(0xfffe));
-    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | static_cast<uint16_t>(eType));
-    const uint16_t value3 = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xfffe));
+    self->m_uFlags.Flags = (self->m_uFlags.Flags | static_cast<uint16_t>(eType));
+    const uint16_t value3 = self->m_uFlags.Flags;
     if (!(static_cast<uint32_t>(eType) != 0)) {
-        *reinterpret_cast<uint16_t*>(self + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
+        self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
         return;
     }
-    *reinterpret_cast<uint16_t*>(self + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
+    self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
     return;
 }
 

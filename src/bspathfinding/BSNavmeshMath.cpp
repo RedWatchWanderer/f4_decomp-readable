@@ -894,13 +894,17 @@ bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& aSegment1Start, 
 }
 
 // @f4 0x1424c70c0  bspathfinding/BSNavmeshMath.cpp:1420
-bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmentEnd,float *aLineStart,float *aLineEnd)
+namespace ns_BSNavmeshMath_LineSegment2DIntersection {
+struct NiPoint2 { float x; float y; };   // the members used here
+
+bool BSNavmeshMath_LineSegment2DIntersection(NiPoint2* aSegmentStart,NiPoint2* aSegmentEnd,NiPoint2* aLineStart,NiPoint2* aLineEnd)
 {
-  return ((*aLineStart - *aSegmentStart) * (aLineEnd[1] - aSegmentStart[1]) -
-         (*aLineEnd - *aSegmentStart) * (aLineStart[1] - aSegmentStart[1])) *
-         ((*aLineStart - *aSegmentEnd) * (aLineEnd[1] - aSegmentEnd[1]) -
-         (*aLineEnd - *aSegmentEnd) * (aLineStart[1] - aSegmentEnd[1])) <= 0.0;
+  return ((aLineStart->x - aSegmentStart->x) * (aLineEnd->y - aSegmentStart->y) -
+         (aLineEnd->x - aSegmentStart->x) * (aLineStart->y - aSegmentStart->y)) *
+         ((aLineStart->x - aSegmentEnd->x) * (aLineEnd->y - aSegmentEnd->y) -
+         (aLineEnd->x - aSegmentEnd->x) * (aLineStart->y - aSegmentEnd->y)) <= 0.0;
 }
+}   // namespace ns_BSNavmeshMath_LineSegment2DIntersection
 
 // @f4 0x1424c7390  bspathfinding/BSNavmeshMath.cpp:1566
 namespace ns_BSNavmeshMath_LineToLineSegment2DIntersection {

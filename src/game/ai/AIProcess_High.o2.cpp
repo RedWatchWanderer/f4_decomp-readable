@@ -113,6 +113,24 @@
 #include "types/BGSHeadPart.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/EquippedItemData.h"
+#include "types/MagicItem.h"
+#include "types/RACE_DATA.h"
+#include "layout/Actor.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_LipSynchAnim.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_BSFixedString_BSTArrayHeapAllocator.h"
+#include "layout/EquippedItem.h"
+#include "layout/HighProcessData.h"
+#include "layout/NiPointer_ActorKnowledge.h"
+#include "layout/NiPointer_EquippedItemData.h"
+#include "layout/NiTFlags_unsigned_int.h"
+#include "layout/NonMorphFaceManagement_InstanceData.h"
+#include "layout/TESRace.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -1129,33 +1147,33 @@ namespace PendingHeadTrackQueue
 }   // namespace ns_PendingHeadTrackQueue_Update
 
 // @f4 0x140e615a0  game/ai/AIProcess_High.cpp:8698
-void PendingHeadTrackQueue_DoLookAt(uint64_t apData, uint64_t apActor, uint64_t arTarget)
+void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor* apActor, uint64_t arTarget)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apData + 0x4aa);
+    const uint8_t value1 = apData->bLookAt;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apActor + 0x2d0);
+    const uint32_t value2 = apActor->m_uFlags.Flags;
     if ((static_cast<uint8_t>((value2 >> 9)) & 1) != 0) {
         return;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apActor + 0x10);
+    const uint32_t value3 = apActor->iFormFlags;
     if ((static_cast<uint8_t>((value3 >> 0x15)) & 1) != 0) {
         return;
     }
     if ((static_cast<uint8_t>((value2 >> 1)) & 1) == 0) {
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apActor + 0x300);
+    AIProcess* value4 = apActor->pCurrentProcess;
     if (value4 == 0) {
         return;
     }
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arTarget);
-    *reinterpret_cast<uint32_t*>(apData + 0x408) = value5;
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.x) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
-    *reinterpret_cast<uint32_t*>(apData + 0x40c) = value7;
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
-    *reinterpret_cast<uint32_t*>(apData + 0x410) = value9;
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = value9;
     return;
 }
 
@@ -1411,6 +1429,8 @@ void TargetPair::SaveGame_ReanimateData(PackageTarget* apSaveGameBuffer) {
 
 // @f4 0x140e62400  game/ai/AIProcess_High.cpp:518
 namespace ns_LoadGame_ReanimateData {
+struct ReanimateData { char pad00[0x8]; MagicItem* pReanimateSpell; };   // the members used here
+
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1419,16 +1439,16 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char MagicItem_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t LoadGame_ReanimateData(uint64_t arData, uint64_t apLoadGameBuffer)
+uint64_t LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, arData);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(MagicItem_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arData + 0x8) = callResult4;
+    arData->pReanimateSpell = reinterpret_cast<MagicItem*>(callResult4);
     return callResult4;
 }
 }   // namespace ns_LoadGame_ReanimateData
@@ -2343,12 +2363,12 @@ void* GetLipAnim_Util(Self* arData)
 }   // namespace ns_GetLipAnim_Util
 
 // @f4 0x140e63190  game/ai/AIProcess_High.cpp:1592
-bool GetWaitingforLipFile(int64_t arData)
+bool GetWaitingforLipFile(layout::HighProcessData* arData)
 {
   bool result = false;
 
-  if (*(int64_t *)(arData + 0x4a0) != 0) {
-    uint32_t flags = *(uint32_t *)(*(int64_t *)(arData + 0x4a0) + 0xc) & 0x70000000;
+  if (arData->hLipSynchAnim.pEntry != 0) {
+    uint32_t flags = *(uint32_t *)(reinterpret_cast<int64_t>(arData->hLipSynchAnim.pEntry) + 0xc) & 0x70000000;
     result = flags == 0x10000000 || flags == 0x20000000;
   }
   return result;
@@ -2358,10 +2378,10 @@ bool GetWaitingforLipFile(int64_t arData)
 namespace ns_GetNonMorphFaceManagementHandleIfNecessary {
 void NonMorphFaceManagement_RequestInstanceHandle(__int64, int, __int64, __int64);
 
-void GetNonMorphFaceManagementHandleIfNecessary(__int64 arData, __int64 arActor)
+void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData, Actor* arActor)
 {
     ;
-    __int64 v1002;
+    layout::TESRace* v1002;
     unsigned int v1003;
     unsigned int v1004;
     unsigned int v1005;
@@ -2369,11 +2389,11 @@ void GetNonMorphFaceManagementHandleIfNecessary(__int64 arData, __int64 arActor)
     __int64 v1007;
     unsigned char t3;
     ;
-    if ((__int64)*(__int64*)((char*)((__int64)(arData))) == (__int64)0) {
-        v1002 = (__int64)(*(__int64*)((char*)((__int64)(arActor)) + 1048));
-        v1003 = (unsigned int)(*(int*)((char*)(((__int64)(*(__int64*)((char*)((__int64)(arActor)) + 1048)))) + 1600));
+    if ((__int64)arData->NonMorphChannelsInstance.pInstanceData == (__int64)0) {
+        v1002 = reinterpret_cast<layout::TESRace*>(arActor->pRace);
+        v1003 = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
         if (v1003 == (unsigned int)0) {
-            v1004 = (unsigned int)(*(int*)((char*)(v1002) + 416));
+            v1004 = (unsigned int)(v1002->Data.iFlags);
             v1005 = (unsigned int)(v1004 >> (int)1);
             t3 = (unsigned char)((unsigned char)(v1005) & (unsigned char)1);
             if (t3 != (unsigned char)0) {
@@ -2381,9 +2401,9 @@ void GetNonMorphFaceManagementHandleIfNecessary(__int64 arData, __int64 arActor)
             }
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1003 == (unsigned int)0) goto LocalL;
         }
-        if ((int)*(int*)((char*)(v1002) + 1600) != (int)0) {
-            v1006 = (__int64)(*(__int64*)((char*)(v1002) + 1584));
-            v1007 = (__int64)((__int64)72 + (arActor));
+        if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
+            v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
+            v1007 = (__int64)((__int64)72 + reinterpret_cast<__int64>(arActor));
             NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(v1003)), (__int64)(v1006), (__int64)(v1007));
             return;
         }
@@ -5048,9 +5068,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AIProcess_High_lambda_89f621b7_operator_call(HandleOwner* owner, void** aHandle)
+bool AIProcess_High_lambda_89f621b7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -5064,10 +5084,10 @@ namespace ns_AIProcess_High_lambda_a4a75e85_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_High_lambda_a4a75e85_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_High_lambda_a4a75e85_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AIProcess_High_lambda_a4a75e85_operator_call
@@ -5077,10 +5097,10 @@ namespace ns_AIProcess_High_lambda_a6d2d7a4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_High_lambda_a6d2d7a4_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_High_lambda_a6d2d7a4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AIProcess_High_lambda_a6d2d7a4_operator_call
@@ -5250,24 +5270,27 @@ uint32_t AIProcess_High_lambda_844387d1_operator_call(char* self, char* aspProje
 
 // @f4 0x140e65910  game/ai/AIProcess.h:1453
 namespace ns_AIProcess_High_lambda_4fd4d345_operator_call {
+struct lambda_6073d2ea { Actor** pactor; const bool* bweaponDrawn; };   // the members used here
+struct lambda_4fd4d345 { const lambda_6073d2ea* arFunctor; };   // the members used here
+
 uint64_t Actor_ReparentWeapon(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t EquippedWeaponData_GenerateFireLocationData(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t AIProcess_High_lambda_4fd4d345_operator_call(uint64_t self, uint64_t arEquippedItem)
+uint32_t AIProcess_High_lambda_4fd4d345_operator_call(lambda_4fd4d345* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arEquippedItem + 0x18);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
+    const lambda_6073d2ea* value1 = self->arFunctor;
+    const uint32_t value2 = arEquippedItem->EquipIndex.uiIndex;
+    const uint64_t value3 = reinterpret_cast<uint64_t>(value1->bweaponDrawn);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(value1->pactor);
+    TESForm* value5 = arEquippedItem->Item.pObject;
     const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value3);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4);
-    Actor_ReparentWeapon(value7, value5, value2, static_cast<uint32_t>(value6));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arEquippedItem + 0x18);
+    Actor_ReparentWeapon(value7, reinterpret_cast<uint64_t>(value5), value2, static_cast<uint32_t>(value6));
+    const uint64_t value9 = reinterpret_cast<uint64_t>(value1->pactor);
+    const uint32_t value10 = arEquippedItem->EquipIndex.uiIndex;
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value9);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
-    EquippedWeaponData_GenerateFireLocationData(value12, value11, arEquippedItem, value10);
+    EquippedItemData* value12 = arEquippedItem->spData.m_pObject;
+    EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value12), value11, reinterpret_cast<uint64_t>(arEquippedItem), value10);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_4fd4d345_operator_call
@@ -6017,12 +6040,12 @@ int Find_MarkerData(Container* arArray, uint32_t* arValue, uint32_t aiStartIndex
 
 // @f4 0x140e669b0  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
+uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_TESObjectREFR* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
         const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
             result = i;
         }
     }
@@ -8856,9 +8879,9 @@ void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
 }
 
 // @f4 0x140e6ab40  gamebryo/corelibs/nimain/nismartpointer.h:125
-__int64 NiPointer_ActorKnowledge_operator_cast_ActorKnowledge(const __int64* value)
+ActorKnowledge* NiPointer_ActorKnowledge_operator_cast_ActorKnowledge(const layout::NiPointer_ActorKnowledge* value)
 {
-    return *value;
+    return value->m_pObject;
 }
 
 // @f4 0x140e6ab50  gamebryo/corelibs/nimain/nismartpointer.h:125

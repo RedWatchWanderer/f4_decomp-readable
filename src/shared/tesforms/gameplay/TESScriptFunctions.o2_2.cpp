@@ -36,6 +36,7 @@
 #include "enums/BSAnimGraphVisit.h"
 #include "enums/BSContainer.h"
 #include "types/BSPathingDoor.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -2157,15 +2158,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int SetAnimationGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetAnimationGraphVarFunctor(UnkOwner* owner, void** aspGraph)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetAnimationGraphVarFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (*aspGraph)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->type == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SetAnimationGraphVarFunctor_operator_call(owner->handler, *aspGraph, typed);
+            result = SetAnimationGraphVarFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -2937,10 +2938,12 @@ void TESActorBaseData::SetEssential(bool abVal)
 
 // @f4 0x1405172f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17766
 namespace ns_GraphVarTypeQuery_Visit {
+struct GraphVarTypeQuery { char pad00[0x18]; int TypeInfo; char pad1c[0x4]; const char* pVarName; };   // the members used here
+
 typedef int (*Callback)(__int64, __int64);
 extern __int64 imp_stricmp;
 
-int GraphVarTypeQuery_Visit(__int64 obj, __int64 apNode)
+int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
 {
     __int64 ptr;
     __int64 ptr2;
@@ -2957,9 +2960,9 @@ int GraphVarTypeQuery_Visit(__int64 obj, __int64 apNode)
                     index = cursor;
                     cursor2 = cursor;
                     again:
-                    if (*(int*)(obj + 0x18) == -1) {
-                        if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)(cursor2 + *(__int64*)(ptr2 + 0x30)) & -2, *(__int64*)(obj + 0x20)) == 0) {
-                            *(int*)(obj + 0x18) = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(apNode + 0xc8) + 0x20) + index + 4);
+                    if (obj->TypeInfo == -1) {
+                        if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)(cursor2 + *(__int64*)(ptr2 + 0x30)) & -2, reinterpret_cast<__int64>(obj->pVarName)) == 0) {
+                            obj->TypeInfo = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(apNode + 0xc8) + 0x20) + index + 4);
                         }
                         ++cursor;
                         cursor2 += 8;

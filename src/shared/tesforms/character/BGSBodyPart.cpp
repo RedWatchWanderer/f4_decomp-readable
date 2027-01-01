@@ -24,6 +24,9 @@
 #include "types/BGSBodyPart.h"
 #include "enums/BSVisit.h"
 #include "types/BSGeometry.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x14055b7d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -50,16 +53,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSBodyPart_lambda_3763db3e_operator_call(void **item);
+    bool BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -74,13 +77,15 @@ unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigne
 
 // @f4 0x14055b840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPart_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSBodyPart_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -755,12 +760,14 @@ void BGSBodyPart::BGSBodyPart_TestHavokLayer()
 
 // @f4 0x14055d510  shared/tesforms/character/BGSBodyPart.cpp:771
 namespace ns_BGSBodyPart_lambda_692286e6_operator_call {
+struct lambda_692286e6 { unsigned char* auIndex; };   // the members used here
+
 typedef uint64_t code_t(...);
 
 uint32_t BSGeometrySegmentData_GetNumSegments(int64_t a1);
 void BSGeometrySegmentData_DisableSegment(int64_t a1, uint32_t a2, uint32_t a3, char a4);
 
-int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeometry)
+int64_t BGSBodyPart_lambda_692286e6_operator_call(lambda_692286e6* self, int64_t* apGeometry)
 {
     uint32_t subCount;
     int64_t geometry = (**(code_t **)(*apGeometry + 0x1d8))(apGeometry);
@@ -772,9 +779,9 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
             return BSVisit::Continue;
         do
         {
-            if (*(uint8_t*)*self == uisegmentIndex)
+            if (*(uint8_t*)self->auIndex == uisegmentIndex)
             {
-                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)*self, 0xff, 1);
+                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)self->auIndex, 0xff, 1);
             }
             ++uisegmentIndex;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
@@ -787,14 +794,16 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
 
 // @f4 0x14055d5a0  shared/tesforms/character/BGSBodyPart.cpp:798
 namespace ns_BGSBodyPart_lambda_85893f47_operator_call {
+struct lambda_85893f47 { unsigned int* auIndex; };   // the members used here
+
 int BSGeometrySegmentData_GetNumSegments(__int64);
 void BSGeometrySegmentData_DisableSegment(__int64, int, int, int);
 int BSGeometrySegmentData_GetSubSegmentCount(__int64, int);
 int BSGeometrySegmentData_GetUserIndex(__int64, int, int);
 
-__int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeometry)
+__int64 BGSBodyPart_lambda_85893f47_operator_call(lambda_85893f47* self, __int64 apGeometry)
 {
-    __int64 v1007;
+    lambda_85893f47* v1007;
     __int64 v1008;
     __int64 v1013;
     __int64 v1022;
@@ -810,7 +819,7 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
     unsigned int v1063;
     __int64 v1089;
     unsigned int numSegments2;
-    v1007 = (__int64)((__int64)(self));
+    v1007 = self;
     v1008 = (__int64)((__int64)(apGeometry));
     v1013 = (__int64)(__int64)((BSGeometry *)v1008)->GetSegmentData();
     v1022 = (__int64)(v1013);
@@ -820,7 +829,7 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
         numSegments = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1023));
         if (numSegments != (unsigned int)0) {
             do {
-                v1038 = (__int64)(*(__int64*)((char*)(v1007)));
+                v1038 = (__int64)(v1007->auIndex);
                 if ((int)*(int*)((char*)(v1038)) == (int)(uisegmentIndex)) {
                     v1039 = (unsigned int)(uisegmentIndex);
                     v1040 = (__int64)(v1022);
@@ -1153,12 +1162,12 @@ bool BGSBodyPart_lambda_2d950ffb_operator_call(const uint32_t& key, void* const&
 // @f4 0x14055d9e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPart_lambda_e5216d89_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1166,12 +1175,12 @@ bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* aHandle)
 
 // @f4 0x14055da60  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1575,6 +1584,9 @@ StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
 
 // @f4 0x14055e3c0
 namespace ns_BSScrapList_ModelReferenceEffect_dtor {
+class BSTListNode_ModelReferenceEffect;
+struct BSScrapList_ModelReferenceEffect { BSTListNode_ModelReferenceEffect* pList; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
@@ -1582,21 +1594,21 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSScrapList_ModelReferenceEffect_dtor(int64_t *self)
+void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect* self)
 
 {
-  int64_t value1;
+  BSTListNode_ModelReferenceEffect* value1;
   uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  value1 = *self;
+  value1 = self->pList;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
     ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
-    *self = 0;
+    self->pList = nullptr;
   }
   return;
 }

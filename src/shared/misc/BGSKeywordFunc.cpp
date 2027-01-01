@@ -24,6 +24,8 @@
 #include "types/BGSKeyword.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
+#include "layout/BSScrapArray_BSFixedString.h"
+#include "layout/BSTScatterTableKernel.h"
 
 // @f4 0x1401b14f0  shared/misc/BGSKeywordFunc.cpp:47
 namespace ns_BGSKeywordFunc_RemapNode {
@@ -1167,16 +1169,19 @@ uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 }   // namespace ns_BSConnectPoint_ChildOrigin_dtor
 
 // @f4 0x1401b22d0
+namespace ns_BGSKeywordFunc_KeywordFunctionParameters_dtor {
+struct KeywordFunctionParameters { layout::BSScrapArray_BSFixedString KeywordElementsA; };   // the members used here
+
 extern void BSFixedString_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
+void BGSKeywordFunc_KeywordFunctionParameters_dtor(KeywordFunctionParameters* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
+    KeywordFunctionParameters* base = self;
+    uint8_t* data = reinterpret_cast<uint8_t*>(base->KeywordElementsA.pBuffer);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(base + 0x18);
+        uint32_t count = base->KeywordElementsA.iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -1186,10 +1191,11 @@ void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
             } while (n != 0);
         }
         BSScrapArrayAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+        base->KeywordElementsA.iSize = 0;
     }
-    BSTArrayBase_dtor(base + 0x18);
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(base) + 0x18);
 }
+}   // namespace ns_BGSKeywordFunc_KeywordFunctionParameters_dtor
 
 // @f4 0x1401b2330
 namespace ns_BSConnectPoint_Parent_dtor {
@@ -1214,15 +1220,17 @@ void BSConnectPoint_Parent_dtor(Parent* self)
 
 // @f4 0x1401b23b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc {
+struct BSTScatterTableEntry_BSFixedString { char pad00[0x10]; void* pNext; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(BSTScatterTableEntry_BSFixedString* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
+    apArg1->pNext = nullptr;
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
@@ -1394,16 +1402,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSKeywordFunc(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSKeywordFunc(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -1472,8 +1480,8 @@ extern "C" const NiRTTI* BSConnectPoint_ChildOrigin_GetRTTI(const NiObject*)
 }   // namespace ns_BSConnectPoint_ChildOrigin_GetRTTI
 
 // @f4 0x1401b27e0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(layout::BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1484,8 +1492,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, 
 }
 
 // @f4 0x1401b2800  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(layout::BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -1497,9 +1505,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx
 
 // @f4 0x1401b2820  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(layout::BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1401b2830  bshavok/BSConnectPoint.h:345

@@ -32,16 +32,25 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/PlayerCharacter.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_BSInputEnableLayer.h"
 
 // @f4 0x140ca24c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuTopic_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MenuTopic_lambda_3917b636_operator_call
@@ -939,21 +948,23 @@ extern "C" void* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self)
 
 // @f4 0x140ca3e90  game/dialogue/MenuTopic.cpp:233
 namespace ns_MenuTopicManager_SetLastSpeaker {
+struct MenuTopicManager { char pad00[0x18]; layout::BSPointerHandle_TESObjectREFR hLastSpeaker; };   // the members used here
+
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MenuTopicManager_SetLastSpeaker(char* self, char* apActor)
+void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
         char* result2 = TESObjectREFR_GetHandle(apActor, &out1);
         uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
-        *reinterpret_cast<uint32_t*>((self + 0x18)) = value3;
+        self->hLastSpeaker.iBits = value3;
         return;
     }
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = value1;
+    self->hLastSpeaker.iBits = value1;
 }
 }   // namespace ns_MenuTopicManager_SetLastSpeaker
 
@@ -1332,26 +1343,28 @@ void MenuTopicManager::Revert(BGSLoadGameBuffer*)
 
 // @f4 0x140ca47a0  game/dialogue/MenuTopic.cpp:227
 namespace ns_MenuTopicManager_ResetInputLayer {
+struct MenuTopicManager { char pad00[0x20]; layout::BSTSmartPointer_BSInputEnableLayer pInputLayer; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-uint32_t BSInputEnableLayer_DecRef(char*);
+uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MenuTopicManager_ResetInputLayer(char* self)
+void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
+    BSInputEnableLayer* value1 = self->pInputLayer.pPtr;
     if (value1 != 0) {
-        *reinterpret_cast<char**>((self + 0x20)) = 0;
+        self->pInputLayer.pPtr = nullptr;
         uint32_t result2 = BSInputEnableLayer_DecRef(value1);
         if (result2 == 0) {
             int value3 = MemoryManager_Instance_uiinitFence;
             if (value3 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
         }
         return;
     }
@@ -1522,10 +1535,10 @@ namespace ns_MenuTopic_lambda_257f5a26_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_257f5a26_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuTopic_lambda_257f5a26_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuTopic_lambda_257f5a26_operator_call
@@ -1535,10 +1548,10 @@ namespace ns_MenuTopic_lambda_c1200408_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_c1200408_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuTopic_lambda_c1200408_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuTopic_lambda_c1200408_operator_call
@@ -1548,10 +1561,10 @@ namespace ns_MenuTopic_lambda_d57f17d2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_d57f17d2_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuTopic_lambda_d57f17d2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuTopic_lambda_d57f17d2_operator_call
@@ -1561,10 +1574,10 @@ namespace ns_MenuTopic_lambda_5b75cdc1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_5b75cdc1_operator_call(unsigned int* apValue, void** aHandle)
+bool MenuTopic_lambda_5b75cdc1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MenuTopic_lambda_5b75cdc1_operator_call
@@ -1573,10 +1586,10 @@ bool MenuTopic_lambda_5b75cdc1_operator_call(unsigned int* apValue, void** aHand
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_58e1c74f_operator_call(unsigned int* apValue, void** appObject)
+bool MenuTopic_lambda_58e1c74f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 

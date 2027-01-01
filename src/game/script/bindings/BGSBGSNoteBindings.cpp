@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/HandleOwner.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1413b1750  game/script/bindings/BGSBGSNoteBindings.cpp:18
 // Item-category registry; slot 7 registers a form type under a display name.
@@ -56,9 +57,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSBGSNoteBindings_lambda_82ecf6d7_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSBGSNoteBindings_lambda_82ecf6d7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);

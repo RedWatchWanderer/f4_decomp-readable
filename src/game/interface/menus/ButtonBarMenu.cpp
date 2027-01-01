@@ -21,6 +21,8 @@
 #include "Scaleform_GFx_Value.h"
 #include "enums/ButtonBarMenuUpdateEvent_EventType.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/ButtonHintData.h"
 
 // @f4 0x140b04c70  game/interface/menus/ButtonBarMenu.cpp:33
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -288,10 +290,10 @@ namespace ns_ButtonHintData_SetSecondaryButtonDisabled {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetSecondaryButtonDisabled(char* self, bool abDisabled)
+void ButtonHintData_SetSecondaryButtonDisabled(layout::ButtonHintData* self, bool abDisabled)
 {
-    *((self + 0x92)) = abDisabled;
-    BSGFxObject_SetMemberBool(self, "SecondaryButtonDisabled", abDisabled);
+    self->bSecondaryButtonDisabled = abDisabled;
+    BSGFxObject_SetMemberBool(reinterpret_cast<char*>(self), "SecondaryButtonDisabled", abDisabled);
 }
 }   // namespace ns_ButtonHintData_SetSecondaryButtonDisabled
 
@@ -300,10 +302,10 @@ namespace ns_ButtonHintData_SetButtonVisible {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetButtonVisible(char* self, bool abVisible)
+void ButtonHintData_SetButtonVisible(layout::ButtonHintData* self, bool abVisible)
 {
-    *((self + 0x93)) = abVisible;
-    BSGFxObject_SetMemberBool(self, "ButtonVisible", abVisible);
+    self->bButtonVisible = abVisible;
+    BSGFxObject_SetMemberBool(reinterpret_cast<char*>(self), "ButtonVisible", abVisible);
 }
 }   // namespace ns_ButtonHintData_SetButtonVisible
 
@@ -999,12 +1001,12 @@ int ButtonBarMenu::ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* ar
 // @f4 0x140b06320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ButtonBarMenu_lambda_3224a76e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ButtonBarMenu_lambda_3224a76e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool ButtonBarMenu_lambda_3224a76e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

@@ -8,6 +8,9 @@
 
 // @f4 0x1423ffbc0  Scaleform/gfx/GFx_ZLibFile.cpp:400
 namespace ns_Scaleform_GFx_ZLibFile_ctor {
+class ZLibFileImpl;
+struct ZLibFile { char pad00[0x8]; int RefCount; char pad0c[0x4]; ZLibFileImpl* pImpl; };   // the members used here
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x1423ffbc0 (declaration types; members are read and written at byte offsets)
@@ -22,7 +25,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
+uint64_t Scaleform_GFx_ZLibFile_ctor(ZLibFile* self, uint8_t* psourceFile)
 {
     uint32_t h8;
     uint8_t* v0;
@@ -39,8 +42,8 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
     uint8_t* t5;
     uint8_t* r6;
     ((Vol_0_uint64_t*)(self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    *(uint32_t*)(self + 0x8) = 1;
-    *(uint64_t*)(self + 0x10) = (uint64_t)0;
+    self->RefCount = 1;
+    self->pImpl = nullptr;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ZLibFile_vftable;
     if (((uint64_t)psourceFile != (uint64_t)0)) {
         r1 = ((Scaleform::File *)psourceFile)->IsValid();
@@ -48,7 +51,7 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
             t2 = Scaleform_Memory_pGlobalHeap;
             h8 = 2;
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, self, 0x2080, (uint8_t*)&h8);
+            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, reinterpret_cast<uint8_t*>(self), 0x2080, (uint8_t*)&h8);
             t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70);
             if ((r4 != (uint64_t)0)) {
                 r6 = Scaleform_GFx_ZLibFileImpl_ctor((uint8_t*)r4, psourceFile);
@@ -58,7 +61,7 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
                 v0 = 0;
                 v1 = 0;
             }
-            *(uint64_t*)(self + 0x10) = (uint64_t)v0;
+            self->pImpl = reinterpret_cast<ZLibFileImpl*>(v0);
             v2 = v0;
             v3 = v1;
         } else {

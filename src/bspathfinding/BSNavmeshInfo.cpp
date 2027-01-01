@@ -14,6 +14,8 @@
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
 #include "shared/BSPathingStreamRead.h"
+#include "types/BSNavmeshInfo.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -240,9 +242,9 @@ struct Counted {
 
 // Hands out the reference-counted object held at +0x40 through *out (a reference taken, the old one released);
 // answers whether there is one.
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* object, Counted** out)
 {
-    Counted* held = *reinterpret_cast<Counted* const*>(object + 0x40);
+    Counted* held = reinterpret_cast<Counted*>(object->pNavMesh);
     if (held) {
         _InterlockedIncrement(&held->refCount);
     }
@@ -259,10 +261,10 @@ bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
 
 // @f4 0x14250ee00  bspathfinding/BSNavmeshInfo.cpp:109
 // Copies the object's pointer at offset 0x40 into *aReturnNavMeshPtr and answers whether it is set.
-bool BSNavmeshInfo_GetNavMesh(char* object, void** aReturnNavMeshPtr)
+bool BSNavmeshInfo_GetNavMesh(BSNavmeshInfo* object, void** aReturnNavMeshPtr)
 {
-    *aReturnNavMeshPtr = *reinterpret_cast<void**>(object + 0x40);
-    return *reinterpret_cast<void**>(object + 0x40) != 0;
+    *aReturnNavMeshPtr = object->pNavMesh;
+    return object->pNavMesh != 0;
 }
 
 // @f4 0x14250ee20  bspathfinding/BSNavmeshInfo.cpp:120
@@ -784,18 +786,18 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCre
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingDoor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
@@ -803,7 +805,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingDoor(const void* table, const uint32
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

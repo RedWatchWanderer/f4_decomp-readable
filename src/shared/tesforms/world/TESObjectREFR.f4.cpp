@@ -110,6 +110,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "AIProcess.h"
 #include "enums/COMMAND_TYPE.h"
+#include "Modifiers.h"
 
 // @f4 0x1403eb950  shared/tesforms/world/TESObjectREFR.cpp:634
 namespace ns_TESObjectREFR_Predestroy {
@@ -6062,7 +6063,7 @@ struct Inner {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
 Target* BaseExtraList_GetExtraData(void*, uint8_t);
-float* ActorValueStorage_GetModifiers(void*, void*);
+Modifiers* ActorValueStorage_GetModifiers(void*, void*);
 
 struct Guard {
     void* p;
@@ -6095,8 +6096,8 @@ float TESObjectREFR::Compute(void* arInfo)
         void* sub = t->sub;
         if (sub)
         {
-            float* p = ActorValueStorage_GetModifiers(sub, arInfo);
-            base = base + (p ? *p : 0.0f);
+            Modifiers* p = ActorValueStorage_GetModifiers(sub, arInfo);
+            base = base + (p ? p->fModifiers[0] : 0.0f);
         }
     }
     return base;

@@ -48,6 +48,7 @@
 #include "types/CombatBehaviorThread.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "layout/BSTArray_BSPathingNode_BSTArrayHeapAllocator.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -380,16 +381,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(layout::BSTArray_BSPathingNode_BSTArrayHeapAllocator* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSPathingNode_dtor((uint64_t)(value1));
         value1 = value1 + 0x48;
@@ -397,9 +398,9 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }

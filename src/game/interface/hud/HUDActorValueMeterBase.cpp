@@ -15,6 +15,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "enums/HUDDataClass.h"
+#include "types/HUDActorValueMeterBase.h"
 
 // @f4 0x140a0d990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActorValueMeterBase_lambda_3917b636_operator_call {
@@ -143,8 +144,8 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_OnBeginFlashingMeter()
 
 // @f4 0x140a0dda0  game/interface/hud/HUDActorValueMeterBase.cpp:86
 // src: REASONED sets the field to the observed constant.
-void SetByteAt400To0(uint8_t* fields) {
-    fields[1024] = 0x0;
+void SetByteAt400To0(HUDActorValueMeterBase* fields) {
+    fields->MeterBarFlashing = false;
 }
 
 // @f4 0x140a0ddb0  game/interface/hud/HUDActorValueMeterBase.cpp:99

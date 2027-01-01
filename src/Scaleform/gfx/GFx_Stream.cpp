@@ -2039,36 +2039,49 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
 }   // namespace ns_Scaleform_GFx_Stream_ReadRect
 
 // @f4 0x1422fb440  Scaleform/gfx/GFx_Stream.cpp:669
+namespace ns_Scaleform_GFx_Stream_ReadRgb {
+struct Stream   // the members used here
+{
+    char pad00[0x29];
+    unsigned char UnusedBits;   // 0x29
+    char pad2a[0x22];
+    unsigned int Pos;   // 0x4c
+    unsigned int DataSize;   // 0x50
+    char pad54[0xc];
+    unsigned char* pBuffer;   // 0x60
+};
+
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
-void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
+void Scaleform_GFx_Stream_ReadRgb(Stream* self,uint8_t *pc)
 {
   uint8_t value1;
 
-  *(uint8_t *)(self + 0x29) = 0;
-  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+  self->UnusedBits = 0;
+  if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
-  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
+  self->Pos = self->Pos + 1;
   pc[2] = value1;
-  *(uint8_t *)(self + 0x29) = 0;
-  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+  self->UnusedBits = 0;
+  if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
-  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
+  self->Pos = self->Pos + 1;
   pc[1] = value1;
-  *(uint8_t *)(self + 0x29) = 0;
-  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+  self->UnusedBits = 0;
+  if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
-  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
+  self->Pos = self->Pos + 1;
   *pc = value1;
   pc[3] = 0xff;
   return;
 }
+}   // namespace ns_Scaleform_GFx_Stream_ReadRgb
 
 // @f4 0x1422fb4f0  Scaleform/gfx/GFx_Stream.cpp:678
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);

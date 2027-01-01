@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "layout/hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations.h"
+#include "layout/hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapOperations_unsigned_int64.h"
 
 // @f4 0x1419ea200  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:52
 namespace ns_hkMultiMap_ctor_hkMultiMapOperations_int {
@@ -77,22 +79,24 @@ template class hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperatio
 
 // @f4 0x1419ea2b0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:33
 namespace ns_hkMultiMap_ctor_uint64_hkMultiMapOperations {
+struct Pair;
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapOperations(uint64_t);
 
-int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(int64_t *self)
+int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapOperations_unsigned_int64* self)
 {
   int64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
-  *(uint32_t *)(self + 1) = 0;
-  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
-  *self = value1;
+  self->m_numElems = 0;
+  self->m_hashMod = 0xf;
+  self->m_elem = reinterpret_cast<Pair*>(value1);
   if (value1 != 0) {
     hkMultiMap_clear_hkMultiMapOperations((uint64_t)(self));
   }
-  return self;
+  return reinterpret_cast<int64_t*>(self);
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapOperations
 
@@ -133,22 +137,24 @@ hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkC
 
 // @f4 0x1419ea3b0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:33
 namespace ns_hkMultiMap_ctor_uint64_hkMultiMapIntegralOperations {
+struct Pair;
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapIntegralOperations(uint64_t);
 
-int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(int64_t *self)
+int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self)
 {
   int64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
-  *(uint32_t *)(self + 1) = 0;
-  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
-  *self = value1;
+  self->m_numElems = 0;
+  self->m_hashMod = 0xf;
+  self->m_elem = reinterpret_cast<Pair*>(value1);
   if (value1 != 0) {
     hkMultiMap_clear_hkMultiMapIntegralOperations((uint64_t)(self));
   }
-  return self;
+  return reinterpret_cast<int64_t*>(self);
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapIntegralOperations
 
@@ -317,44 +323,44 @@ void hkMultiMap_operator_delete_hkMultiMapIntegralOperations(void* p, uint64_t _
 }   // namespace ns_hkMultiMap_operator_delete_hkMultiMapIntegralOperations
 
 // @f4 0x1419ea5c0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:149
-void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
+void hkMultiMap_clear_hkMultiMapOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapOperations_unsigned_int64* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
 
 // @f4 0x1419ea5f0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:149
-void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
+void hkMultiMap_clear_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
 
@@ -412,22 +418,22 @@ Dummy* Map::hkMultiMap_findKey_hkMultiMapOperations(unsigned __int64 key) const
 }   // namespace ns_hkMultiMap_findKey_hkMultiMapOperations
 
 // @f4 0x1419ea680  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:246
-uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t key)
+uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self,int64_t key)
 {
   uint32_t value1;
   int64_t value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  value1 = self->m_hashMod;
   value3 = (int)key * -0x61c8864f & value1;
-  value2 = *(int64_t *)(*self + (uint64_t)value3 * 0x10);
+  value2 = *(int64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
   while( true ) {
     if (value2 == -1) {
       return (int64_t)(int)(value1 + 1);
     }
     if (value2 == key) break;
     value3 = value3 + 1 & value1;
-    value2 = *(int64_t *)(*self + (uint64_t)value3 * 0x10);
+    value2 = *(int64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
   }
   return (uint64_t)value3;
 }
@@ -1724,13 +1730,17 @@ template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralO
 }   // namespace ns_hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy
 
 // @f4 0x1419eb410  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:103
+namespace ns_hkMultiMap_removeAll {
+struct Pair;
+struct hkMultiMap_unsigned_int64 { Pair* m_elem; char pad08[0x4]; int m_hashMod; };   // the members used here
+
 void hkMultiMap_remove_uint64_Dummy(__int64, int, __int64);
 
-int hkMultiMap_removeAll(__int64 self, __int64 key)
+int hkMultiMap_removeAll(hkMultiMap_unsigned_int64* self, __int64 key)
 {
-    __int64 v1005;
+    Pair* v1005;
     __int64 v1006;
-    __int64 v1007;
+    hkMultiMap_unsigned_int64* v1007;
     __int64 v1008;
     unsigned int v1009;
     __int64 v1010;
@@ -1742,19 +1752,19 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
     __int64 v1016;
     __int64 v1017;
     __int64 v1018;
-    __int64 v1019;
+    hkMultiMap_unsigned_int64* v1019;
     unsigned int v1033;
     __int64 v1034;
     __int64 v1035;
     unsigned int v1039;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1005 = self->m_elem;
     v1006 = (__int64)((__int64)(key));
-    v1007 = (__int64)((__int64)(self));
+    v1007 = self;
     v1008 = (__int64)((unsigned __int64)(v1006) >> (unsigned char)4);
     v1009 = (unsigned int)((unsigned int)0);
     v1010 = (__int64)((__int64)(key));
     v1011 = (unsigned int)((unsigned int)(v1008) * (unsigned int)(-1640531535));
-    v1012 = (unsigned int)(v1011 & (unsigned int)*(int*)((char*)((__int64)(self)) + 12));
+    v1012 = (unsigned int)(v1011 & (unsigned int)self->m_hashMod);
     v1013 = (unsigned int)(v1012);
     v1014 = (unsigned int)(v1013);
     v1015 = (unsigned int)(v1012);
@@ -1764,15 +1774,15 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
             v1017 = (__int64)(v1015);
             v1018 = (__int64)(v1017 + v1017);
             if ((__int64)*(__int64*)((char*)(v1005) + (v1018)*8) == v1010) {
-                v1019 = (__int64)(v1007);
+                v1019 = v1007;
                 hkMultiMap_remove_uint64_Dummy((__int64)(v1019), (int)((int)(v1015)), (__int64)(v1005));
                 v1009 = (unsigned int)(v1009 + (unsigned int)1);
                 v1014 = (unsigned int)(v1012);
             } else {
                 v1033 = (unsigned int)(v1014 + (unsigned int)1);
-                v1014 = (unsigned int)(v1033 & (unsigned int)*(int*)((char*)(v1007) + 12));
+                v1014 = (unsigned int)(v1033 & (unsigned int)v1007->m_hashMod);
             }
-            v1005 = (__int64)(*(__int64*)((char*)(v1007)));
+            v1005 = v1007->m_elem;
             v1034 = (unsigned int)(v1014);
             v1015 = (unsigned int)(v1014);
             v1035 = (__int64)(v1034 + v1034);
@@ -1781,6 +1791,7 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
     v1039 = (unsigned int)(v1009);
     return (int)((int)(v1039));
 }
+}   // namespace ns_hkMultiMap_removeAll
 
 // @f4 0x1419eb4a0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:103
 // src: PC_PDB_2019 0x1419eb4a0

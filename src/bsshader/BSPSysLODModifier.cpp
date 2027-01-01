@@ -304,9 +304,9 @@ void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(f
 }
 
 // @f4 0x1428c8140  gamebryo/corelibs/niparticle/NiParticleSystem.h:106
-void NiParticleSystem_SetLODSizeScale(void* self, float afScale)
+void NiParticleSystem_SetLODSizeScale(NiParticleSystem* self, float afScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = afScale;
+    self->fLODSizeScale = afScale;
 }
 
 // @f4 0x142b4fc60  bsshader/BSPSysLODModifier.cpp:23

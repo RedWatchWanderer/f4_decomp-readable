@@ -60,16 +60,24 @@
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTOR_FLAG.h"
 #include "enums/SCENE_PROGRESSION_TYPE.h"
+#include "shared/QUEST_DATA.h"
+#include "types/TESQuest.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_unsigned_int.h"
+#include "layout/TESQuest.h"
 
 // @f4 0x14058a4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScene_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSScene_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSScene_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -119,6 +127,27 @@ SCENE_QUESTSTAGEDATA* SCENE_QUESTSTAGEDATA_ctor(SCENE_QUESTSTAGEDATA* apThis)
 
 // @f4 0x14058a690  shared/tesforms/character/BGSScene.cpp:227
 namespace ns_BGSScene_dtor {
+struct BSTArray_BGSSceneAction   // the members used here
+{
+    void* pBuffer;   // 0x00
+    char pad08[0x8];
+    unsigned int iSize;   // 0x10
+    char pad14[0x4];
+};
+struct BSTArray_BGSScenePhase { void* pBuffer; char pad08[0x8]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct BGSScene   // the members used here
+{
+    char pad00[0x30];
+    BSTArray_BGSScenePhase PhasesA;   // 0x30
+    layout::BSTArray_unsigned_int ActorsA;   // 0x48
+    layout::BSTArray_unsigned_int ActorFlagsA;   // 0x60
+    layout::BSTArray_unsigned_int ActorProgressionFlagsA;   // 0x78
+    BSTArray_BGSSceneAction ActionsA;   // 0x90
+    TESQuest* pParentQuest;   // 0xa8
+    char padb0[0x10];
+    TESCondition RepeatConditions;   // 0xc0
+};
+
 extern uint8_t BGSScene_vftable_TESForm[];
 extern uint8_t BGSScene_vftable_IKeywordFormBase[];
 extern void IKeywordFormBase_dtor(uint64_t);
@@ -130,46 +159,46 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BGSScene_dtor(uint64_t *self)
+void BGSScene_dtor(BGSScene* self)
 {
-  *self = reinterpret_cast<uint64_t>(BGSScene_vftable_TESForm);
-  self[4] = reinterpret_cast<uint64_t>(BGSScene_vftable_IKeywordFormBase);
-  if (self[0x15] != 0) {
-    TESQuest_RemoveScene((uint64_t)(self[0x15]), (uint64_t)(self));
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(BGSScene_vftable_TESForm);
+  reinterpret_cast<uint64_t*>(self)[4] = reinterpret_cast<uint64_t>(BGSScene_vftable_IKeywordFormBase);
+  if (self->pParentQuest != 0) {
+    TESQuest_RemoveScene((uint64_t)(self->pParentQuest), (uint64_t)(self));
   }
   BGSScene_ClearData((uint64_t)(self));
-  TESCondition_dtor((uint64_t)(self + 0x18));
-  if (self[0x12] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x12));
-    *(uint32_t *)(self + 0x14) = 0;
+  TESCondition_dtor((uint64_t)(&self->RepeatConditions));
+  if (self->ActionsA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->ActionsA));
+    self->ActionsA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x14));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x12));
-  if (self[0xf] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xf));
-    *(uint32_t *)(self + 0x11) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x14));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->ActionsA));
+  if (self->ActorProgressionFlagsA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->ActorProgressionFlagsA));
+    self->ActorProgressionFlagsA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x11));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xf));
-  if (self[0xc] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xc));
-    *(uint32_t *)(self + 0xe) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x11));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->ActorProgressionFlagsA));
+  if (self->ActorFlagsA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->ActorFlagsA));
+    self->ActorFlagsA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0xe));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xc));
-  if (self[9] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 9));
-    *(uint32_t *)(self + 0xb) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0xe));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->ActorFlagsA));
+  if (self->ActorsA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->ActorsA));
+    self->ActorsA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0xb));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 9));
-  if (self[6] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 6));
-    *(uint32_t *)(self + 8) = 0;
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0xb));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->ActorsA));
+  if (self->PhasesA.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->PhasesA));
+    self->PhasesA.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 8));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 6));
-  IKeywordFormBase_dtor((uint64_t)(self + 4));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 8));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->PhasesA));
+  IKeywordFormBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 4));
   TESForm_dtor((uint64_t)(self));
   return;
 }
@@ -4353,6 +4382,8 @@ uint32_t ProcessOperationThreeObject(void *context, void *apAction) {
 
 // @f4 0x14058ffa0  shared/tesforms/character/BGSScene.cpp:1834
 namespace ns_BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call {
+struct RestartAllCurrentPhaseActionsFunctor { BGSScene* pParentScene; };   // the members used here
+
 class BGSSceneAction {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4418,7 +4449,7 @@ struct ObservedLayout2 {
     uint8_t field14;
 };
 
-uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(uint64_t arg1, const ObservedLayout2* apAction)
+uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(RestartAllCurrentPhaseActionsFunctor* arg1, const ObservedLayout2* apAction)
 {
     if (!(reinterpret_cast<uintptr_t>(apAction) == 0)) {
         const uint8_t value211 = apAction->field14;
@@ -4434,8 +4465,8 @@ uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(uint64_t ar
                         const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                         if (!(static_cast<uint32_t>(callResult661) == 5)) {
                             const uint64_t value741 = apAction->field0;
-                            const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg1);
-                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(value771);
+                            BGSScene* value771 = arg1->pParentScene;
+                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(value771));
                         }
                     }
                 }
@@ -5187,7 +5218,7 @@ uint32_t ReferenceVisitor::CalculateActorScenePackageFunctor_operator_call(BGSSc
 
 // @f4 0x1405917f0  shared/tesforms/character/BGSScene.cpp:746
 namespace ns_BGSScene_lambda_d9ad01da_operator_call {
-extern "C" void* BGSSceneAction_CreateAction(uint32_t id);
+extern "C" BGSSceneAction* BGSSceneAction_CreateAction(uint32_t id);
 extern "C" void BGSScene_AddAction(void* a, void* b);
 
 struct Cls {
@@ -5213,13 +5244,13 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* apAction)
         return BSContainer::Continue;
     }
     uint32_t v = reinterpret_cast<BGSSceneAction*>(apAction)->GetActionType();
-    void* pnewAction = BGSSceneAction_CreateAction(v);
+    BGSSceneAction* pnewAction = BGSSceneAction_CreateAction(v);
     reinterpret_cast<BGSSceneAction*>(pnewAction)->Copy(reinterpret_cast<BGSSceneAction*>(apAction));
     BGSScene_AddAction(self->unk08, pnewAction);
     uint16_t* p = self->unk10;
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pnewAction) + 0xc) = *p;
+    pnewAction->iStartPhase = *p;
     uint16_t* p2 = self->unk10;
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(pnewAction) + 0xe) = *p2;
+    pnewAction->iEndPhase = *p2;
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_lambda_d9ad01da_operator_call
@@ -5356,12 +5387,12 @@ int BGSScene_lambda_ed088ae5_operator_call(ClosestActorFunctor* self, unsigned i
 // @f4 0x140591ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScene_lambda_ce159524_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSScene_lambda_ce159524_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSScene_lambda_ce159524_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -8186,11 +8217,13 @@ BGSScene* TESForm_DefaultFormIDResolver_BGSScene_operator_call(Context* context,
 
 // @f4 0x140594a50  shared/tesforms/character/BGSScene.cpp:105
 namespace ns_SceneResultsCallBack_operator_call {
+struct SceneResultsCallBack { char pad00[0x10]; unsigned int uiSceneFormID; };   // the members used here
+
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-void SceneResultsCallBack_operator_call(uint64_t arg1)
+void SceneResultsCallBack_operator_call(SceneResultsCallBack* arg1)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = arg1->uiSceneFormID;
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
     if (callResult1 == 0) {
         return;
@@ -8206,6 +8239,8 @@ void SceneResultsCallBack_operator_call(uint64_t arg1)
 
 // @f4 0x140594a80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene {
+struct BSTScatterTableEntry_BGSScene { char pad00[0x10]; BSTScatterTableEntry_BGSScene* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -8220,10 +8255,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene(BSTScatterTableEntry_BGSScene* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -8253,6 +8288,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_BGSKeywordForm(OwnedObj
 
 // @f4 0x140594b20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGEDATA {
+struct BSTScatterTableEntry_BGSScene { char pad00[0x10]; BSTScatterTableEntry_BGSScene* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -8267,10 +8304,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGEDATA(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGEDATA(BSTScatterTableEntry_BGSScene* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -9915,8 +9952,8 @@ uint32_t BGSScene::BGSScene_QGamePause() const
 
 // @f4 0x140595cb0  shared/tesforms/character/TESQuest.h:329
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAtF4ByF(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[122]) >> 0xf;
+uint32_t ShiftRightWordAtF4ByF(const layout::TESQuest* fields) {
+    return static_cast<uint32_t>(fields->data.usFlags) >> 0xf;
 }
 
 // @f4 0x140595cc0  shared/tesforms/character/BGSSceneAction.h:134

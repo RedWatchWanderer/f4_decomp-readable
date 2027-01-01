@@ -25,6 +25,10 @@
 #include "types/BSActorPathingMessageQueue.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/IBSTCreator.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3c9d0  bsmain/BSModelDB.h:365
 TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -44,16 +48,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **item);
+    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -69,13 +73,15 @@ Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
 
 // @f4 0x140f3ca40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementPlannerAgentWarp_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementPlannerAgentWarp_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call
@@ -789,10 +795,10 @@ namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementPlannerAgentWarp_lambda_df918afb_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementPlannerAgentWarp_lambda_df918afb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call
@@ -817,14 +823,14 @@ extern GlobalRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 struct RegisterItemsVisitor
 {
-    bool MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(void** a_item);
+    bool MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(layout::BSResource_RHandleType_Entry_BSAnimationDBData* a_item);
 
     unsigned int id;
 };
 
-bool RegisterItemsVisitor::MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(void** aHandle)
+bool RegisterItemsVisitor::MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* item = *aHandle;
+    void* item = aHandle->pEntry;
     if (item) {
         BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table.BSResource_Streamer_RescheduleEntry_BSAnimationDBData(item, id);
     }

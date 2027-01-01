@@ -15,6 +15,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "shared/SubgraphIdentifier.h"
+#include "layout/AnimationStreamLoadGame.h"
 
 // @f4 0x140f8f910  game/ai/animation/AnimationStreamSaveLoadGame.cpp:21
 // src: RTTI
@@ -72,8 +73,8 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_uint64 {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool AnimationStreamLoadGame_ReadImpl_uint64(void* const* stream, void* arulInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], arulInt, 8, 8);
+bool AnimationStreamLoadGame_ReadImpl_uint64(const layout::AnimationStreamLoadGame* stream, void* arulInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arulInt, 8, 8);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_uint64
@@ -83,8 +84,8 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_uint {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool AnimationStreamLoadGame_ReadImpl_uint(void* const* stream, void* aruiInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], aruiInt, 4, 4);
+bool AnimationStreamLoadGame_ReadImpl_uint(const layout::AnimationStreamLoadGame* stream, void* aruiInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, aruiInt, 4, 4);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_uint
@@ -94,8 +95,8 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_int {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read4BytesFromBoundStream(void* const* stream, void* ariInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], ariInt, 4, 4);
+bool Read4BytesFromBoundStream(const layout::AnimationStreamLoadGame* stream, void* ariInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, ariInt, 4, 4);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_int
@@ -105,8 +106,8 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_ushort {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool AnimationStreamLoadGame_ReadImpl_ushort(void* const* stream, void* arusInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], arusInt, 2, 2);
+bool AnimationStreamLoadGame_ReadImpl_ushort(const layout::AnimationStreamLoadGame* stream, void* arusInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arusInt, 2, 2);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_ushort
@@ -116,8 +117,8 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_short {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(void* const* stream, void* arsInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], arsInt, 2, 2);
+bool Read2BytesFromBoundStream(const layout::AnimationStreamLoadGame* stream, void* arsInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arsInt, 2, 2);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_short
@@ -168,11 +169,11 @@ bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* arbBoo
 
 // @f4 0x140f8fac0  game/ai/animation/AnimationStreamSaveLoadGame.cpp:100
 namespace ns_AnimationStreamLoadGame_ReadImpl_float {
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
+uint64_t BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, uint64_t, uint32_t, uint32_t);
 
-uint8_t AnimationStreamLoadGame_ReadImpl_float(uint64_t self, uint64_t arfFloat)
+uint8_t AnimationStreamLoadGame_ReadImpl_float(layout::AnimationStreamLoadGame* self, uint64_t arfFloat)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BGSLoadGameBuffer* value1 = self->apLoadGameBuffer;
     BGSLoadGameBuffer_LoadDataEndian(value1, arfFloat, 4, 4);
     return 1;
 }
@@ -753,10 +754,10 @@ public:
     virtual bool WriteImpl(uint64_t) = 0;
 };
 
-uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint64_t arIdentifierC)
+uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, SubgraphIdentifier* arIdentifierC)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIdentifierC);
+    const uint64_t value1 = arIdentifierC->ulIdentifier;
     outputValue1 = value1;
     reinterpret_cast<DispatchInterface_14*>(self)->WriteImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;

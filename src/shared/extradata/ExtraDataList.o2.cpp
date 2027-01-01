@@ -71,6 +71,20 @@
 #include "enums/BSCurrent_Action_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "types/ExtraEssentialProtected.h"
+#include "BSSoundHandle.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BSPortal.h"
+#include "types/ExtraLinkedRef.h"
+#include "types/NAVMESH_PORTAL.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_BSInputEnableLayer.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSUntypedPointerHandle.h"
+#include "layout/ExtraLinkedRef_LinkedRef.h"
+#include "layout/NiPointer_BSMultiBoundRoom.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x140099e90  shared/extradata/ExtraDataList.cpp:16538
 namespace ns_ExtraDataList_GetWater {
@@ -90,7 +104,7 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentLinearVelocity(void* self, float* arVelocity)
+void ExtraDataList_GetWaterCurrentLinearVelocity(void* self, NiPoint3* arVelocity)
 {
     void* p = ExtraDataList_GetExtraData(self, EXTRA_WATER_DATA);
     if (p) {
@@ -99,16 +113,16 @@ void ExtraDataList_GetWaterCurrentLinearVelocity(void* self, float* arVelocity)
             void* r = BSCurrent_ActionArray_GetFirstActionOfType(q, BSCurrent::Action_TYPE::NONE, 0);
             if (r) {
                 __m128 v = *(__m128*)r;
-                _mm_store_ss(&arVelocity[0], v);
-                _mm_store_ss(&arVelocity[1], _mm_shuffle_ps(v, v, 0x55));
-                _mm_store_ss(&arVelocity[2], _mm_shuffle_ps(v, v, 0xaa));
+                _mm_store_ss(&arVelocity->x, v);
+                _mm_store_ss(&arVelocity->y, _mm_shuffle_ps(v, v, 0x55));
+                _mm_store_ss(&arVelocity->z, _mm_shuffle_ps(v, v, 0xaa));
                 return;
             }
         }
     }
-    arVelocity[0] = NiPoint3_ZERO;
-    arVelocity[1] = NiPoint3_ZERO_y;
-    arVelocity[2] = NiPoint3_ZERO_z;
+    arVelocity->x = NiPoint3_ZERO;
+    arVelocity->y = NiPoint3_ZERO_y;
+    arVelocity->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ExtraDataList_GetWaterCurrentLinearVelocity
 
@@ -118,7 +132,7 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentAngularVelocity(void* self, float* arVelocity)
+void ExtraDataList_GetWaterCurrentAngularVelocity(void* self, NiPoint3* arVelocity)
 {
     void* p = ExtraDataList_GetExtraData(self, EXTRA_WATER_DATA);
     if (p) {
@@ -127,16 +141,16 @@ void ExtraDataList_GetWaterCurrentAngularVelocity(void* self, float* arVelocity)
             void* r = BSCurrent_ActionArray_GetFirstActionOfType(q, BSCurrent::Action_TYPE::NONE, 0);
             if (r) {
                 __m128 v = *(__m128*)((char*)r + 0x10);
-                _mm_store_ss(&arVelocity[0], v);
-                _mm_store_ss(&arVelocity[1], _mm_shuffle_ps(v, v, 0x55));
-                _mm_store_ss(&arVelocity[2], _mm_shuffle_ps(v, v, 0xaa));
+                _mm_store_ss(&arVelocity->x, v);
+                _mm_store_ss(&arVelocity->y, _mm_shuffle_ps(v, v, 0x55));
+                _mm_store_ss(&arVelocity->z, _mm_shuffle_ps(v, v, 0xaa));
                 return;
             }
         }
     }
-    arVelocity[0] = NiPoint3_ZERO;
-    arVelocity[1] = NiPoint3_ZERO_y;
-    arVelocity[2] = NiPoint3_ZERO_z;
+    arVelocity->x = NiPoint3_ZERO;
+    arVelocity->y = NiPoint3_ZERO_y;
+    arVelocity->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ExtraDataList_GetWaterCurrentAngularVelocity
 
@@ -238,17 +252,17 @@ namespace ns_ExtraDataList_GetWaterCurrentZoneLinearVelocity {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* self, float* arVelocity)
+void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* self, NiPoint3* arVelocity)
 {
     void* p = ExtraDataList_GetExtraData(self, EXTRA_WATER_CURRENT_ZONE_DATA);
     if (p) {
-        arVelocity[0] = *(float*)((char*)p + 0x64);
-        arVelocity[1] = *(float*)((char*)p + 0x68);
-        arVelocity[2] = *(float*)((char*)p + 0x6c);
+        arVelocity->x = *(float*)((char*)p + 0x64);
+        arVelocity->y = *(float*)((char*)p + 0x68);
+        arVelocity->z = *(float*)((char*)p + 0x6c);
     } else {
-        arVelocity[0] = NiPoint3_ZERO;
-        arVelocity[1] = NiPoint3_ZERO_y;
-        arVelocity[2] = NiPoint3_ZERO_z;
+        arVelocity->x = NiPoint3_ZERO;
+        arVelocity->y = NiPoint3_ZERO_y;
+        arVelocity->z = NiPoint3_ZERO_z;
     }
 }
 }   // namespace ns_ExtraDataList_GetWaterCurrentZoneLinearVelocity
@@ -686,7 +700,7 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t type) throw();
 public:
-    void SetDirectAtTarget(uint32_t* id);
+    void SetDirectAtTarget(layout::BSPointerHandle_TESObjectREFR* id);
 };
 
 class ExtraDirectAtTarget : public BSExtraData
@@ -706,10 +720,10 @@ struct ExtraTarget_14009add0 : public BSExtraData
     uint32_t value;                   // 0x18
 };
 
-void ExtraDataList::SetDirectAtTarget(uint32_t* ahTarget)
+void ExtraDataList::SetDirectAtTarget(layout::BSPointerHandle_TESObjectREFR* ahTarget)
 {
     ScopedMemoryContext_14009add0 scope(0x5e);
-    if (*ahTarget != BSUntypedPointerHandle_21_5_hNull)
+    if (ahTarget->iBits != BSUntypedPointerHandle_21_5_hNull)
     {
         BSExtraData* extra = GetByType(EXTRA_DIRECT_AT_TARGET);
         if (!extra)
@@ -720,7 +734,7 @@ void ExtraDataList::SetDirectAtTarget(uint32_t* ahTarget)
             extra = memory ? new (memory) ExtraDirectAtTarget() : 0;
             ExtraDataList_AddExtra(this, extra);
         }
-        ((ExtraTarget_14009add0*)extra)->value = *ahTarget;
+        ((ExtraTarget_14009add0*)extra)->value = ahTarget->iBits;
     }
     else
     {
@@ -733,10 +747,10 @@ void ExtraDataList::SetDirectAtTarget(uint32_t* ahTarget)
 namespace ns_ExtraDataList_GetDirectAtTarget {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern int32_t BSUntypedPointerHandle_21_5_hNull; }
-void ExtraDataList_GetDirectAtTarget(void* unused, int32_t* arhTarget)
+void ExtraDataList_GetDirectAtTarget(void* unused, layout::BSPointerHandle_TESObjectREFR* arhTarget)
 {
     void* p = ExtraDataList_GetExtraData(unused, EXTRA_DIRECT_AT_TARGET);
-    *arhTarget = p ? *(int32_t*)((char*)p + 0x18) : BSUntypedPointerHandle_21_5_hNull;
+    arhTarget->iBits = p ? *(int32_t*)((char*)p + 0x18) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ExtraDataList_GetDirectAtTarget
 
@@ -2518,9 +2532,11 @@ int ExtraDataList_lambda_b6d4cfea_operator_call(Target** slot)
 
 // @f4 0x1400a22e0  shared/extradata/ExtraDataList.cpp:1071
 namespace ns_ExtraDataList_lambda_92fe5861_operator_call {
+struct lambda_92fe5861 { ExtraDataList* __this; };   // the members used here
+
 extern "C" void ExtraDataList_SetLinkedRefData(void* a, void* b, void* c, int d);
-int ExtraDataList_lambda_92fe5861_operator_call(void** a, void* apKey, void* apRef) {
-    ExtraDataList_SetLinkedRefData(*a, apRef, apKey, 0);
+int ExtraDataList_lambda_92fe5861_operator_call(lambda_92fe5861* a, void* apKey, void* apRef) {
+    ExtraDataList_SetLinkedRefData(a->__this, apRef, apKey, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExtraDataList_lambda_92fe5861_operator_call
@@ -2878,16 +2894,18 @@ int ExtraDataList_lambda_b8a9239f_operator_call(SourceHandle* source, void* apKe
 
 // @f4 0x1400a2eb0  shared/extradata/ExtraDataList.cpp:15992
 namespace ns_ExtraDataList_lambda_100f66eb_operator_call {
+struct lambda_100f66eb { layout::TESObjectREFR* apOwner; };   // the members used here
+
 extern void* TESObjectREFR_GetHandle(void* context, void** value);
 extern void ExtraDataList_AddLinkedRefChild(void* owner, void* value, void* argument);
 
 // src: reasoned name; resolves a context value and dispatches it through an optional object's owner.
-int DispatchResolvedValueToObjectOwner(void** context, void* apKey, void* object)
+int DispatchResolvedValueToObjectOwner(lambda_100f66eb* context, void* apKey, layout::TESObjectREFR* object)
 {
     if (object) {
-        void* owner = *reinterpret_cast<void**>(static_cast<char*>(object) + 0x100);
+        void* owner = object->spExtraList.pPtr;
         void* value;
-        void* resolved = TESObjectREFR_GetHandle(*context, &value);
+        void* resolved = TESObjectREFR_GetHandle(context->apOwner, &value);
         ExtraDataList_AddLinkedRefChild(owner, resolved, apKey);
     }
     return BSContainer::Continue;
@@ -3203,22 +3221,22 @@ unsigned int SearchVisitor::ExtraDataList_lambda_348cf5da_operator_call(void* co
 // @f4 0x1400a3560  shared/extradata/ExtraDataObjects.h:1304
 namespace ns_ExtraDataList_lambda_1b8f1074_operator_call {
 extern "C" {
-void* ExtraLinkedRef_GetReferenceFromData(void* context, void** entry, uint32_t selector);
+layout::TESObjectREFR* ExtraLinkedRef_GetReferenceFromData(void* context, void** entry, uint32_t selector);
 void* ExtraDataList_GetLinkedRef(void* owner, void* entry, bool resolve);
 void ExtraDataList_RemoveLinkedRefChild(void* collection, uint32_t* key, void* entry);
 }
 
 // src: reasoned name
-int AddEntryToResolvedCollection(void*** context, void** arData)
+int AddEntryToResolvedCollection(void*** context, layout::ExtraLinkedRef_LinkedRef* arData)
 {
-    void* resolved = ExtraLinkedRef_GetReferenceFromData(
-        context[1], arData, *reinterpret_cast<const uint8_t*>(context[2]));
-    void* value = *arData;
+    layout::TESObjectREFR* resolved = ExtraLinkedRef_GetReferenceFromData(
+        context[1], reinterpret_cast<void**>(arData), *reinterpret_cast<const uint8_t*>(context[2]));
+    void* value = arData->pKeyword;
     void** source = context[0];
 
     if (resolved && ExtraDataList_GetLinkedRef(source[0], value, true) != resolved) {
         uint32_t key = *static_cast<const uint32_t*>(source[1]);
-        ExtraDataList_RemoveLinkedRefChild(static_cast<void**>(resolved)[32], &key, value);
+        ExtraDataList_RemoveLinkedRefChild(resolved->spExtraList.pPtr, &key, value);
     }
 
     return BSContainer::Continue;
@@ -3330,58 +3348,61 @@ uint32_t ExtraDataList_lambda_6accfa94_operator_call(ReferenceVisitor* visitor, 
 
 // @f4 0x1400a3710  shared/extradata/ExtraDataObjects.h:1304
 namespace ns_ExtraDataList_lambda_fd7f5e64_operator_call {
+struct lambda_b8a9239f { layout::TESObjectREFR* apOwner; };   // the members used here
+struct lambda_fd7f5e64 { const lambda_b8a9239f* arFunc; ExtraLinkedRef* __this; bool* abWarn; };   // the members used here
+
 void ExtraDataList_RemoveLinkedRefChild(__int64, __int64, int);
 void ExtraDataList_RemovePromotedRefOwner(__int64, __int64);
 unsigned char ExtraLinkedRef_IsTransientLinkedRefKeyword(__int64);
-__int64 ExtraLinkedRef_GetReferenceFromData(__int64, __int64, int);
+layout::TESObjectREFR* ExtraLinkedRef_GetReferenceFromData(__int64, __int64, int);
 __int64 TESObjectREFR_GetHandle(__int64, __int64);
 
-int ExtraDataList_lambda_fd7f5e64_operator_call(__int64 self, __int64 arData)
+int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::ExtraLinkedRef_LinkedRef* arData)
 {
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
+    lambda_fd7f5e64* v1005;
+    ExtraLinkedRef* v1006;
     unsigned int v1007;
-    __int64 v1008;
-    __int64 referenceFromData;
-    __int64 v1022;
-    __int64 v1023;
-    __int64 v1024;
+    layout::ExtraLinkedRef_LinkedRef* v1008;
+    layout::TESObjectREFR* referenceFromData;
+    const lambda_b8a9239f* v1022;
+    layout::TESObjectREFR* v1023;
+    BGSKeyword* v1024;
     unsigned char transientLinkedRefKeyword;
-    __int64 v1038;
-    __int64 v1039;
+    layout::TESObjectREFR* v1038;
+    ExtraDataList* v1039;
     __int64 v1040;
 
     unsigned int v1054;
-    __int64 v1055;
+    ExtraDataList* v1055;
 
-    __int64 v1070;
-    __int64 v1071;
+    layout::TESObjectREFR* v1070;
+    ExtraDataList* v1071;
     unsigned int v1087;
     __int64 v_lh0;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-    v1005 = (__int64)((__int64)(self));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1004 = (__int64)(self->abWarn);
+    v1005 = self;
+    v1006 = self->__this;
     v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
-    v1008 = (__int64)((__int64)(arData));
-    referenceFromData = (__int64)ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
+    v1008 = arData;
+    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
 
-    v1023 = (__int64)(referenceFromData); v1024 = (__int64)(*(__int64*)((char*)(v1008))); v1022 = (__int64)(*(__int64*)((char*)(v1005)));
+    v1023 = referenceFromData; v1024 = v1008->pKeyword; v1022 = v1005->arFunc;
     if (referenceFromData != (__int64)0) {
 
         transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
         if (transientLinkedRefKeyword == (unsigned char)0) {
-            v1038 = (__int64)(*(__int64*)((char*)(v1022)));
-            v1039 = (__int64)(*(__int64*)((char*)(v1023) + 256));
+            v1038 = v1022->apOwner;
+            v1039 = v1023->spExtraList.pPtr;
             v1040 = (__int64)((__int64)&v_lh0);
             ;
             v1054 = (unsigned int)((unsigned int)0);
-            v1055 = (__int64)(v1039);
+            v1055 = v1039;
             ;
             ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), (__int64)(TESObjectREFR_GetHandle((__int64)(v1038), (__int64)(v1040))), (int)((int)(v1054)));
         }
-        v1070 = (__int64)(*(__int64*)((char*)(v1022)));
-        v1071 = (__int64)(*(__int64*)((char*)(v1023) + 256));
+        v1070 = v1022->apOwner;
+        v1071 = v1023->spExtraList.pPtr;
         ExtraDataList_RemovePromotedRefOwner((__int64)(v1071), (__int64)(v1070));
     }
     v1087 = (unsigned int)((int)1);
@@ -3398,11 +3419,11 @@ void ExtraDataList_AddLinkedRefChild(void* destination, void* result, void* valu
 }
 
 // src: reasoned name
-int ForwardValueToIndexedDestination(void*** state, void** arData)
+int ForwardValueToIndexedDestination(void*** state, layout::ExtraLinkedRef_LinkedRef* arData)
 {
-    void* entry = ExtraLinkedRef_GetReferenceFromData(state[1], arData,
+    void* entry = ExtraLinkedRef_GetReferenceFromData(state[1], reinterpret_cast<void**>(arData),
                                *reinterpret_cast<const uint8_t*>(state[2]));
-    void* savedValue = *arData;
+    void* savedValue = arData->pKeyword;
     void** source = state[0];
 
     if (entry) {
@@ -5836,6 +5857,8 @@ void ExtraLinkedRef_ForEachPair_lambda_89605ef7(TraversalOwner* owner, void* arF
 
 // @f4 0x1400a60b0  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_92fe5861 {
+struct lambda_92fe5861 { ExtraDataList* __this; };   // the members used here
+
 struct Entry
 {
     void* first;
@@ -5854,20 +5877,20 @@ struct ExtraLinkedRef
     Entry* begin() { return LinkedRefsA_iSize == 0 ? 0 : data(); }
     Entry* end() { return LinkedRefsA_iSize == 0 ? 0 : data() + LinkedRefsA_iSize; }
 
-    void ExtraLinkedRef_ForEachPair_lambda_92fe5861(void** target, bool flag);
+    void ExtraLinkedRef_ForEachPair_lambda_92fe5861(lambda_92fe5861* target, bool flag);
 };
 
 void* ExtraLinkedRef_GetReferenceFromData(ExtraLinkedRef* group, Entry* entry, bool flag);
 void ExtraDataList_SetLinkedRefData(void* a, void* b, void* c, bool d);
 
-void ExtraLinkedRef::ExtraLinkedRef_ForEachPair_lambda_92fe5861(void** arFunc, bool abWarn)
+void ExtraLinkedRef::ExtraLinkedRef_ForEachPair_lambda_92fe5861(lambda_92fe5861* arFunc, bool abWarn)
 {
     Entry* it = begin();
     Entry* last = end();
     for (; it != last; ++it)
     {
         void* resolved = ExtraLinkedRef_GetReferenceFromData(this, it, abWarn);
-        ExtraDataList_SetLinkedRefData(*arFunc, resolved, it->first, false);
+        ExtraDataList_SetLinkedRefData(arFunc->__this, resolved, it->first, false);
     }
 }
 }   // namespace ns_ExtraLinkedRef_ForEachPair_lambda_92fe5861
@@ -8626,10 +8649,12 @@ LinkedRefChild* ExtraLinkedRefChildren_LinkedRefChild_ctor(LinkedRefChild* self,
 
 // @f4 0x1400aa490  shared/extradata/ExtraDataObjects.h:1340
 namespace ns_ExtraLinkedRefChildren_LinkedRefChild_ctor_BGSKeyword {
+struct LinkedRefChild { BGSKeyword* pKeyword; layout::BSPointerHandle_TESObjectREFR hREFR; };   // the members used here
+
 // src: REASONED initializes a value field and copies a dword from the caller-provided source.
-uint8_t* InitializeValueAt0AndDwordAt8(uint8_t* fields, uint64_t apKeyword, const uint32_t* ahREFR) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apKeyword;
-    *reinterpret_cast<uint32_t*>(fields + 8) = ahREFR[0];
+LinkedRefChild* InitializeValueAt0AndDwordAt8(LinkedRefChild* fields, uint64_t apKeyword, const layout::BSPointerHandle_TESObjectREFR* ahREFR) {
+    fields->pKeyword = reinterpret_cast<BGSKeyword*>(apKeyword);
+    fields->hREFR.iBits = ahREFR->iBits;
     return fields;
 }
 }   // namespace ns_ExtraLinkedRefChildren_LinkedRefChild_ctor_BGSKeyword
@@ -8673,9 +8698,9 @@ NAVMESH_PORTAL *NAVMESH_PORTAL_ctor(NAVMESH_PORTAL *destination, const NAVMESH_P
 // @f4 0x1400aa4e0  shared/extradata/ExtraDataObjects.h:2006
 namespace ns_NAVMESH_PORTAL_ctor_ExtraDataList {
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 8) = 0;
+NAVMESH_PORTAL* InitializeFields0And8(NAVMESH_PORTAL* fields) {
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(fields) + 0) = 0;
+    fields->iTriIndex = 0;
     return fields;
 }
 }   // namespace ns_NAVMESH_PORTAL_ctor_ExtraDataList
@@ -9115,21 +9140,23 @@ void BSTTupleBGSKeywordBoolArray::BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeap
 
 // @f4 0x1400aac60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -9138,9 +9165,9 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(in
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -10953,19 +10980,19 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_BSInputEnableLayer(void** self, long** aRhs) {
+void** BSTSmartPointer_operator_assign_BSInputEnableLayer(layout::BSTSmartPointer_BSInputEnableLayer* self, long** aRhs) {
     long* rhs = *aRhs;
-    long* ptmp = static_cast<long*>(*self);
+    long* ptmp = reinterpret_cast<long*>(self->pPtr);
     if (rhs != ptmp) {
         if (rhs != nullptr) {
             _InterlockedIncrement(rhs + 1);
         }
-        *self = rhs;
+        self->pPtr = reinterpret_cast<BSInputEnableLayer*>(rhs);
         if (ptmp != nullptr && BSInputEnableLayer_DecRef(ptmp) == 0) {
             HeapFree(ptmp);
         }
     }
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSInputEnableLayer_ExtraDataList
 
@@ -11460,8 +11487,10 @@ PairObj& PairObj::REFR_LIGHT_operator_assign(const PairObj& rhs) {
 
 // @f4 0x1400ad110  bscore/BSTArray.inl:1595
 namespace ns_BSTArrayConstIterator_BGSLocationRefType_operator_ne {
-bool BSTArrayConstIterator_BGSLocationRefType_operator_ne(const void *const *left, const void *const *aCIt) {
-  return *left != *aCIt;
+struct BSTArrayConstIterator_BGSLocationRefType { BGSLocationRefType** pCurrent; };   // the members used here
+
+bool BSTArrayConstIterator_BGSLocationRefType_operator_ne(const BSTArrayConstIterator_BGSLocationRefType* left, const BSTArrayConstIterator_BGSLocationRefType* aCIt) {
+  return left->pCurrent != aCIt->pCurrent;
 }
 }   // namespace ns_BSTArrayConstIterator_BGSLocationRefType_operator_ne
 
@@ -11614,8 +11643,8 @@ bool BSTSmartPointer_operator_ne_BSAnimationGraphManager(PointerAtStart *object,
 // @f4 0x1400ad1c0  bsmain/BSPointerHandle.h:148
 namespace ns_BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList {
 // BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList: reports whether the two referenced values differ.
-bool BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList(int *a, int *ahHandle) {
-  return *a != *ahHandle;
+bool BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList(layout::BSUntypedPointerHandle* a, layout::BSUntypedPointerHandle* ahHandle) {
+  return static_cast<int>(a->iBits) != static_cast<int>(ahHandle->iBits);
 }
 }   // namespace ns_BSUntypedPointerHandle_21_5_operator_ne_ExtraDataList
 
@@ -11626,9 +11655,9 @@ unsigned int BSUntypedPointerHandle_21_5_operator_ne_int(const unsigned int* val
 }
 
 // @f4 0x1400ad1e0  bsaudio/BSSoundHandle.h:127
-bool BSSoundHandle_operator_ne(const unsigned int* left, const unsigned int* aCmp)
+bool BSSoundHandle_operator_ne(const BSSoundHandle* left, const BSSoundHandle* aCmp)
 {
-    return *aCmp != *left;
+    return aCmp->iSoundID != left->iSoundID;
 }
 
 // @f4 0x1400ad1f0  bscore/BSTObjectArena.h:488
@@ -12042,9 +12071,9 @@ void* BSTSmartPointer_operator_cast_void_cdecl_void_TBO_InstanceData(HolderPtr3*
 namespace ns_BSUntypedPointerHandle_21_5_operator_cast_unsigned_int {
 // BSUntypedPointerHandle_21_5_operator_cast_unsigned_int: reads a 32-bit value at the object's first field and
 // returns it.
-int BSUntypedPointerHandle_21_5_operator_cast_unsigned_int(int* self)
+int BSUntypedPointerHandle_21_5_operator_cast_unsigned_int(layout::BSUntypedPointerHandle* self)
 {
-    return *self;
+    return self->iBits;
 }
 }   // namespace ns_BSUntypedPointerHandle_21_5_operator_cast_unsigned_int
 
@@ -12075,9 +12104,9 @@ void* NiPointer_BSMultiBound_operator_cast_BSMultiBound(FirstWordHolderB* object
 }   // namespace ns_NiPointer_BSMultiBound_operator_cast_BSMultiBound
 
 // @f4 0x1400ad470  gamebryo/corelibs/nimain/nismartpointer.h:125
-void* NiPointer_BSMultiBoundRoom_operator_cast_BSMultiBoundRoom(void** slot)
+void* NiPointer_BSMultiBoundRoom_operator_cast_BSMultiBoundRoom(layout::NiPointer_BSMultiBoundRoom* slot)
 {
-    return *slot;
+    return slot->m_pObject;
 }
 
 // @f4 0x1400ad480  gamebryo/corelibs/nimain/nismartpointer.h:125
@@ -12097,9 +12126,11 @@ void* NiPointer_BSOcclusionShape_operator_cast_BSOcclusionShape(const FirstPoint
 
 // @f4 0x1400ad490  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSPortal_operator_cast_BSPortal {
-void* NiPointer_BSPortal_operator_cast_BSPortal(void** slot)
+struct NiPointer_BSPortal { BSPortal* m_pObject; };   // the members used here
+
+void* NiPointer_BSPortal_operator_cast_BSPortal(NiPointer_BSPortal* slot)
 {
-    return *slot;
+    return slot->m_pObject;
 }
 }   // namespace ns_NiPointer_BSPortal_operator_cast_BSPortal
 
@@ -12144,9 +12175,9 @@ void* NiPointer_bhkWorld_operator_cast_bhkWorld(const FirstPointerHolderC* holde
 
 // @f4 0x1400ad4d0  game/savegame/buffers/BGSLoadGameSubBuffer.h:57
 namespace ns_BGSLoadGameSubBuffer_operator_cast_bool {
-bool BGSLoadGameSubBuffer_operator_cast_bool(void* const* block)
+bool BGSLoadGameSubBuffer_operator_cast_bool(const BGSLoadGameSubBuffer* block)
 {
-    return block[0] != NULL;
+    return block->Buffer.pBuffer != NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_operator_cast_bool
 

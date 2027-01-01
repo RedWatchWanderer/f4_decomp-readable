@@ -37,6 +37,9 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/NiRTTI.h"
 #include "types/BSShaderProperty.h"
+#include "types/BSLightingShaderProperty.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSShaderAccumulator.h"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -1602,13 +1605,16 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
 }   // namespace ns_BSLightingShaderProperty_ComputeCRC32
 
 // @f4 0x1427cfb40  bsshader/shaders/BSLightingShaderProperty.cpp:2996
+namespace ns_BSLightingShaderProperty_DoClearRenderPasses {
+struct RenderPassArray { char pad00[0x8]; };   // the members used here
+
 uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);
 uint64_t BSRenderPass_operator_delete(uint64_t, uint32_t);
 
-uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t self)
+uint64_t BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self)
 {
-    uint64_t loopValue1 = self + 0x90;
+    uint64_t loopValue1 = reinterpret_cast<uint64_t>(&self->kDepthMapRenderPassListA);
     uint64_t loopValue2 = static_cast<uint64_t>(2);
     for (;;) {
         const uint64_t callResult351 = BSShaderProperty_RenderPassArray_Clear(loopValue1);
@@ -1617,29 +1623,30 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t self)
         if (loopValue2 != 0) {
             continue;
         } else {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0xa8);
-            loopValue1 = value491;
+            BSRenderPass* value491 = self->pDepthRenderPass;
+            loopValue1 = reinterpret_cast<uint64_t>(value491);
             if (loopValue1 == 0) {
                 return callResult351;
             } else {
                 BSRenderPass_dtor(loopValue1);
                 const uint64_t callResult751 = BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
-                *reinterpret_cast<uint64_t*>(self + 0xa8) = loopValue2;
+                self->pDepthRenderPass = reinterpret_cast<BSRenderPass*>(loopValue2);
                 return callResult751;
             }
         }
     }
 }
+}   // namespace ns_BSLightingShaderProperty_DoClearRenderPasses
 
 // @f4 0x1427cfbd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValue, void** aHandle)
+bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call
@@ -1936,9 +1943,9 @@ NiPoint3 NodeOwner::GetScaledPosition() const
 int BSLightingShaderUniqueFeatures_GetUniqueFeatureMask(int auiFeature) { return auiFeature << 8; }
 
 // @f4 0x1427d01b0  bsshader/shaders/BSEffectShaderData.h:335
-uint32_t BSEffectShaderData_QAlpha(const void* self)
+uint32_t BSEffectShaderData_QAlpha(const BSEffectShaderData* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x83);
+    return static_cast<unsigned char>(self->bAlpha);
 }
 
 // @f4 0x1427d01c0  bsshader/shaders/BSEffectShaderData.h:255
@@ -1985,9 +1992,9 @@ int Counted::BSShaderPropertyLightData_QAnyShadowAccumFlag()
 }
 
 // @f4 0x1427d01e0  bsshader/shaders/BSEffectShaderData.h:320
-uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const void* self)
+uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const BSEffectShaderData* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x80);
+    return static_cast<unsigned char>(self->bBaseTextureProjectedUVs);
 }
 
 // @f4 0x1427d01f0  bsshader/shaders/BSEffectShaderData.h:94
@@ -2008,15 +2015,15 @@ NiTexture* BSEffectShaderData::QBlockOutTexture() {
 }   // namespace ns_BSEffectShaderData_QBlockOutTexture
 
 // @f4 0x1427d0200  bsshader/BSFadeNode.h:295
-float BSFadeNode_QCurrentDecalFade(const void* self)
+float BSFadeNode_QCurrentDecalFade(const BSFadeNode* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1a4);
+    return self->fCurrentDecalFade;
 }
 
 // @f4 0x1427d0210  bsshader/BSShaderAccumulator.h:241
-uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x580);
+uint32_t BSShaderAccumulator_QDepthPassIndex(const layout::BSShaderAccumulator* object) {
+  const layout::BSShaderAccumulator* bytes = object;
+  return bytes->uiDepthPassIndex;
 }
 
 // @f4 0x1427d0220  bsshader/shaders/BSLightingShaderMaterial.h:304
@@ -2096,9 +2103,9 @@ uint8_t BSEffectShaderData_QGrayscaleToColor(ByteView7d* self)
 }
 
 // @f4 0x1427d0250  bsshader/shaders/BSEffectShaderData.h:327
-uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const void* self)
+uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const BSEffectShaderData* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x81);
+    return static_cast<unsigned char>(self->bIgnoreBaseGeomTexAlpha);
 }
 
 // @f4 0x1427d0260  bsshader/shaders/BSEffectShaderData.h:310
@@ -2135,9 +2142,9 @@ uint8_t BSEffectShaderData_QIgnoreTextureAlpha(ByteView7f* self)
 }
 
 // @f4 0x1427d0270  bsshader/shaders/BSEffectShaderData.h:331
-uint32_t BSEffectShaderData_QLighting(const void* self)
+uint32_t BSEffectShaderData_QLighting(const BSEffectShaderData* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x82);
+    return static_cast<unsigned char>(self->bLighting);
 }
 
 // @f4 0x1427d0280  bsshader/BSShadowLight.h:154
@@ -2176,9 +2183,9 @@ void * BSEffectShaderData_QPaletteTexture(void * object)
 }
 
 // @f4 0x1427d02b0  bsshader/BSFadeNode.h:298
-float BSFadeNode_QPreviousShaderLODLevel(const void* self)
+float BSFadeNode_QPreviousShaderLODLevel(const BSFadeNode* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1bc);
+    return self->fPreviousShaderLODLevel;
 }
 
 // @f4 0x1427d02c0  bsshader/BSShaderPropertyLightData.h:57
@@ -2220,9 +2227,9 @@ float BSLightingShaderProperty::QSmoothness()
 }   // namespace ns_BSLightingShaderProperty_QSmoothness
 
 // @f4 0x1427d02e0  bsshader/BSShaderAccumulator.h:151
-uint32_t BSShaderAccumulator_QZPrePass(const void* self)
+uint32_t BSShaderAccumulator_QZPrePass(const layout::BSShaderAccumulator* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0xb1);
+    return static_cast<unsigned char>(self->bZPrePass);
 }
 
 // @f4 0x1427d02f0  bsshader/shaders/BSLightingShaderProperty.h:590

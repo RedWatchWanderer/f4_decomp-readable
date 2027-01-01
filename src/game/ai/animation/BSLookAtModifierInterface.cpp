@@ -12,6 +12,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "layout/hkBool.h"
 
 // @f4 0x140834840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLookAtModifierInterface_lambda_3917b636_operator_call {
@@ -96,9 +97,9 @@ struct Cls_c {
     void* unk380;
 };
 
-extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* b, uint8_t* outFlag, float* outVec)
+extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* b, layout::hkBool* outFlag, float* outVec)
 {
-    *outFlag = 0;
+    outFlag->m_bool = 0;
     void* prootBehavior = b->unk08;
     if (prootBehavior == nullptr) {
         prootBehavior = b->unk00;
@@ -123,7 +124,7 @@ extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* 
         return;
     }
     bool r = Actor_GetLookAt(c);
-    *outFlag = r;
+    outFlag->m_bool = r;
     float* v = Actor_GetLookAtLocation(c);
     float x = v[0];
     float y = v[1];

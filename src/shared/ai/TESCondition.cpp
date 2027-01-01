@@ -22,6 +22,10 @@
 #include "types/ConditionItemIsTrue.h"
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/ConditionCheckParams.h"
+#include "layout/TESCondition.h"
 
 // @f4 0x14072a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESCondition_lambda_3917b636_operator_call {
@@ -61,21 +65,21 @@ bool TESCondition_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14072a720  shared/ai/TESCondition.cpp:59
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    fields[100] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
+layout::ConditionCheckParams* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+    fields->pActionRef = nullptr;
+    fields->pTargetRef = nullptr;
+    fields->pScopeQuest = nullptr;
+    fields->pScopeEvent = nullptr;
+    fields->pScopeActor = nullptr;
+    fields->pRunningPackageData = nullptr;
+    fields->pObjectTemplateItem = nullptr;
+    fields->bOutDispFailure = false;
+    fields->pExtraForms[0] = nullptr;
+    fields->pExtraForms[1] = nullptr;
+    fields->pExtraForms[2] = nullptr;
+    fields->pExtraForms[3] = nullptr;
+    fields->pExtraForms[4] = nullptr;
+    fields->uiExtraFormCount = 0;
     return fields;
 }
 
@@ -125,21 +129,21 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* re
 
 // @f4 0x14072a7d0  shared/ai/TESCondition.cpp:73
 // src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields, uint64_t apActionRef) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apActionRef;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    fields[100] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
+layout::ConditionCheckParams* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(layout::ConditionCheckParams* fields, uint64_t apActionRef) {
+    fields->pActionRef = reinterpret_cast<TESObjectREFR*>(apActionRef);
+    fields->pTargetRef = nullptr;
+    fields->pScopeQuest = nullptr;
+    fields->pScopeEvent = nullptr;
+    fields->pScopeActor = nullptr;
+    fields->pRunningPackageData = nullptr;
+    fields->pObjectTemplateItem = nullptr;
+    fields->bOutDispFailure = false;
+    fields->pExtraForms[0] = nullptr;
+    fields->pExtraForms[1] = nullptr;
+    fields->pExtraForms[2] = nullptr;
+    fields->pExtraForms[3] = nullptr;
+    fields->pExtraForms[4] = nullptr;
+    fields->uiExtraFormCount = 0;
     return fields;
 }
 
@@ -355,31 +359,31 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
 
 // @f4 0x14072a8d0  shared/ai/TESCondition.cpp:134
 // src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    fields[100] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
+void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+    fields->pActionRef = nullptr;
+    fields->pTargetRef = nullptr;
+    fields->pScopeQuest = nullptr;
+    fields->pScopeEvent = nullptr;
+    fields->pScopeActor = nullptr;
+    fields->bOutDispFailure = false;
+    fields->pRunningPackageData = nullptr;
+    fields->pExtraForms[0] = nullptr;
+    fields->pExtraForms[1] = nullptr;
+    fields->pExtraForms[2] = nullptr;
+    fields->pExtraForms[3] = nullptr;
+    fields->pExtraForms[4] = nullptr;
+    fields->uiExtraFormCount = 0;
 }
 
 // @f4 0x14072a910  shared/ai/TESCondition.cpp:147
 // src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 96) = 0;
+void InitializeFields38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+    fields->pExtraForms[0] = nullptr;
+    fields->pExtraForms[1] = nullptr;
+    fields->pExtraForms[2] = nullptr;
+    fields->pExtraForms[3] = nullptr;
+    fields->pExtraForms[4] = nullptr;
+    fields->uiExtraFormCount = 0;
 }
 
 // @f4 0x14072a930  shared/ai/TESCondition.cpp:175
@@ -476,7 +480,7 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* arSource)
 }
 
 // @f4 0x14072aa00  shared/ai/TESCondition.cpp:192
-void* TESCondition_ctor(void** self) { *self = NULL; return self; }
+void* TESCondition_ctor(layout::TESCondition* self) { self->pHead = nullptr; return self; }
 
 // @f4 0x14072aa20  shared/ai/TESCondition.cpp:201
 namespace ns_TESCondition_dtor {
@@ -1225,6 +1229,8 @@ int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x14072b310  shared/ai/TESCondition.cpp:403
 namespace ns_TESCondition_lambda_b348be30_operator_call {
+struct lambda_b348be30 { unsigned int aiFunction; };   // the members used here
+
 // The object holding the 16-bit id at +0x18.  src: reasoned name
 struct TESConditionItem
 {
@@ -1236,20 +1242,20 @@ struct TESConditionItem
 extern "C" bool TESConditionItem_IsTrue_ConditionCheckParams(TESConditionItem* b, void* c);
 
 // Matches the id directly or falls back to the test.  src: reasoned name
-bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, TESConditionItem* arItem, void* arParams)
+bool TESCondition_lambda_b348be30_operator_call(lambda_b348be30* a, TESConditionItem* arItem, void* arParams)
 {
-    return (arItem->Data_FunctionData_iFunction == *a) || TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
+    return (arItem->Data_FunctionData_iFunction == a->aiFunction) || TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
 }
 }   // namespace ns_TESCondition_lambda_b348be30_operator_call
 
 // @f4 0x14072b350  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1257,12 +1263,12 @@ bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, uint64_t* value) 
 // @f4 0x14072b3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESCondition_lambda_21a93c65_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESCondition_lambda_21a93c65_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool TESCondition_lambda_21a93c65_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

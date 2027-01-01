@@ -15,6 +15,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSShaderMaterial.h"
 #include "enums/BSVisit.h"
+#include "types/NiStream.h"
+#include "layout/BSShaderAccumulator.h"
 
 // @f4 0x1427ca350  bsshader/shaders/BSEffectShaderProperty.cpp:323
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -1494,9 +1496,9 @@ uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
 }
 
 // @f4 0x1427cc090  bsshader/BSShaderAccumulator.h:144
-uint32_t BSShaderAccumulator_Q1stPerson(const void* self)
+uint32_t BSShaderAccumulator_Q1stPerson(const layout::BSShaderAccumulator* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0xb0);
+    return static_cast<unsigned char>(self->b1stPerson);
 }
 
 // @f4 0x1427cc0a0  bsshader/shaders/BSEffectShaderProperty.h:173
@@ -1716,8 +1718,8 @@ unsigned int BSParticleShaderEmitter::QType() {
 
 // @f4 0x1427cc170  gamebryo/corelibs/nimain/NiStream.h:154
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt3D6By1(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[491]) & 0x1;
+uint32_t MaskWordAt3D6By1(const NiStream* fields) {
+    return static_cast<uint32_t>(fields->StreamFlags) & 0x1;
 }
 
 // @f4 0x142b49c50  bsshader/shaders/BSEffectShaderProperty.cpp:197

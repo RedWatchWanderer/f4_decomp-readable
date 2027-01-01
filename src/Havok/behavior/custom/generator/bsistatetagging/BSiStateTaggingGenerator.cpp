@@ -454,9 +454,9 @@ BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingG
 
 // @f4 0x14171c990  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:159
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword10To10And14To14(uint32_t* dest, const uint32_t* src) {
-    dest[4] = src[4];
-    dest[5] = src[5];
+BSiStateTaggingStateListener* CopyDword10To10And14To14(BSiStateTaggingStateListener* dest, const BSiStateTaggingStateListener* src) {
+    dest->m_iStateToSetAs = src->m_iStateToSetAs;
+    dest->m_iPriority = src->m_iPriority;
     return dest;
 }
 

@@ -7,6 +7,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestFlee.h"
 #include "types/BSPathingRequest.h"
+#include "NiPoint3.h"
 
 // @f4 0x14079af50  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
@@ -20,7 +21,7 @@ struct AllocatorFunctor {
     void* allocator;
 };
 
-uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* rcx, float* aP0, void* aP1) {
+uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* rcx, NiPoint3* aP0, void* aP1) {
     AllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = rcx;
@@ -30,9 +31,9 @@ uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
     if (iindex != 0xFFFFFFFFu) {
         float tmp[3];
-        tmp[0] = aP0[0];
-        tmp[1] = aP0[1];
-        tmp[2] = aP0[2];
+        tmp[0] = aP0->x;
+        tmp[1] = aP0->y;
+        tmp[2] = aP0->z;
 
         char* base = (*(uint32_t*)rcx & 0x80000000u) ? ((char*)rcx + 8) : *(char**)((char*)rcx + 8);
         char* elem = base + (uint64_t)iindex * 0x38;

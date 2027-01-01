@@ -28,6 +28,12 @@
 #include "enums/WARNING_TYPES.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/ActorKnowledge.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSScript_StackFrame.h"
+#include "layout/NiPointer_ActorKnowledge.h"
 
 // @f4 0x1413b8f60  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -72,13 +78,15 @@ unsigned int* BGSDebugBindings_lambda_3917b636_ctor(unsigned int* self, const un
 
 // @f4 0x1413b8fd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDebugBindings_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSDebugBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSDebugBindings_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSDebugBindings_lambda_3917b636_operator_call
@@ -395,12 +403,12 @@ void EnableCollisions(BSScript::IVirtualMachine*, unsigned int, BSScript::Static
 
 // @f4 0x1413b9750  game/script/bindings/BGSDebugBindings.cpp:378
 namespace ns_BGSDebugBindings_lambda_da6d0106_operator_call {
-void ActorKnowledge_ClearDetectionState(char*);
+void ActorKnowledge_ClearDetectionState(ActorKnowledge*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* self, void* parameter0, char* arpKnowledge)
+uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* self, void* parameter0, layout::NiPointer_ActorKnowledge* arpKnowledge)
 {
-    char* v1 = *reinterpret_cast<char**>(arpKnowledge);
+    ActorKnowledge* v1 = arpKnowledge->m_pObject;
     ActorKnowledge_ClearDetectionState(v1);
     return BSContainer::Continue;
 }
@@ -1786,10 +1794,10 @@ namespace ns_BGSDebugBindings_lambda_af6afab6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSDebugBindings_lambda_af6afab6_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSDebugBindings_lambda_af6afab6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSDebugBindings_lambda_af6afab6_operator_call
@@ -1799,10 +1807,10 @@ namespace ns_BGSDebugBindings_lambda_4eaa5818_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSDebugBindings_lambda_4eaa5818_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSDebugBindings_lambda_4eaa5818_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSDebugBindings_lambda_4eaa5818_operator_call
@@ -1926,12 +1934,14 @@ uint32_t CallbackContext::BGSDebugBindings_lambda_3c123966_operator_call()
 
 // @f4 0x1413bbf00  game/ai/AIProcess.h:1724
 namespace ns_BGSDebugBindings_lambda_e4ed6564_operator_call {
-void ActorKnowledge_ClearDetectionState(char*);
+struct BSTTuple_unsigned_int { char pad00[0x8]; layout::NiPointer_ActorKnowledge Second; };   // the members used here
+
+void ActorKnowledge_ClearDetectionState(ActorKnowledge*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* self, char* arData)
+uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* self, BSTTuple_unsigned_int* arData)
 {
-    char* v1 = *reinterpret_cast<char**>((arData + 0x8));
+    ActorKnowledge* v1 = arData->Second.m_pObject;
     ActorKnowledge_ClearDetectionState(v1);
     return BSContainer::Continue;
 }
@@ -4287,13 +4297,13 @@ extern int atexit_atonexit(void (*callback)());
 extern bool BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_Object(void* target, void* owner, void* name, void* object, void* context, unsigned int flags, void* result);
 // src: reasoned name; unwraps optional string and object arguments for a native call.
 bool InvokeNativeWithOptionalNameAndObject(void* self, void* arSelf, void* arVM,
-    unsigned int auiStackID, void* arRetVal, void* arStackFrame)
+    unsigned int auiStackID, void* arRetVal, layout::BSScript_StackFrame* arStackFrame)
 {
-    char* values = static_cast<char*>(arStackFrame);
-    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(*static_cast<void**>(arStackFrame), arStackFrame);
+    layout::BSScript_StackFrame* values = arStackFrame;
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     void* p1;
-    if (*reinterpret_cast<unsigned int*>(values + 0x38) > 0) {
-        void* argument = BSScript_Stack_GetStackFrameVariable(*static_cast<void**>(arStackFrame), arStackFrame, 0, uipageHint);
+    if (values->uiSize > 0) {
+        void* argument = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
         p1 = BSScript_Variable_AsStringReference(argument);
     } else {
         p1 = &BSFixedString_QEmptyString_empty;
@@ -4304,8 +4314,8 @@ bool InvokeNativeWithOptionalNameAndObject(void* self, void* arSelf, void* arVM,
         }
     }
     void* object;
-    if (*reinterpret_cast<unsigned int*>(values + 0x38) > 1) {
-        void* argument = BSScript_Stack_GetStackFrameVariable(*static_cast<void**>(arStackFrame), arStackFrame, 1, uipageHint);
+    if (values->uiSize > 1) {
+        void* argument = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         object = *BSScript_Variable_AsObjectReference(argument);
     } else {
         object = 0;

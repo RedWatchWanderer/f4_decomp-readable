@@ -9,13 +9,15 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
+#include "layout/Internal_VDescTable.h"
 
 // @f4 0x142793f90  bsscript/BSScriptInternalVDescTable.cpp:38
-void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThis)
+void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(layout::Internal_VDescTable* apThis)
 {
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
+	apThis->pEntries = 0;
+	apThis->usParamCount = 0;
+	apThis->usTotalEntries = 0;
+	return reinterpret_cast<void**>(apThis);
 }
 
 // @f4 0x1427940a0  bsscript/BSScriptInternalVDescTable.cpp:54
@@ -33,17 +35,18 @@ void BSScript_Internal_VDescTable_dtor(void)
 namespace ns_BSScript_Internal_VDescTable_Adopt {
 uint64_t BSScript_Internal_VDescTable_RemoveTable();
 
-uint32_t BSScript_Internal_VDescTable_Adopt(uint64_t self, uint64_t arDescTable)
+uint32_t BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
 {
     BSScript_Internal_VDescTable_RemoveTable();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arDescTable);
-    *reinterpret_cast<uint64_t*>(self) = value2;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arDescTable + 0x8);
-    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(arDescTable + 0xa);
-    *reinterpret_cast<uint16_t*>(self + 0xa) = static_cast<uint16_t>(static_cast<uint32_t>(value6));
-    *reinterpret_cast<uint64_t*>(arDescTable) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arDescTable + 0x8) = 0;
+    layout::BSTTuple_BSFixedString* value2 = arDescTable->pEntries;
+    self->pEntries = value2;
+    const uint16_t value4 = arDescTable->usParamCount;
+    self->usParamCount = static_cast<uint16_t>(static_cast<uint32_t>(value4));
+    const uint16_t value6 = arDescTable->usTotalEntries;
+    self->usTotalEntries = static_cast<uint16_t>(static_cast<uint32_t>(value6));
+    arDescTable->pEntries = 0;
+    arDescTable->usParamCount = 0;
+    arDescTable->usTotalEntries = 0;
     return 0;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_Adopt

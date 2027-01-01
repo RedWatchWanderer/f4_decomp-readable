@@ -86,16 +86,30 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/CombatController.h"
+#include "types/GetCurrentWeaponHealthPctFunctor.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/EquippedItem.h"
+#include "layout/EquippedWeapon.h"
+#include "layout/NiPointer_EquippedItemData.h"
 
 // @f4 0x140dfc920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Combat_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_3917b636_operator_call
@@ -1848,24 +1862,24 @@ void Actor::Actor_ResetDamagePerSecond(Actor* apTarget)
 
 // @f4 0x140dfed00  game/ai/Actor_Combat.cpp:3180
 namespace ns_Actor_CheckValidTarget {
-uint8_t AIProcess_GetIgnoringCombat(char*);
-bool CombatController_CheckValidTarget(char*, char*);
+uint8_t AIProcess_GetIgnoringCombat(AIProcess*);
+bool CombatController_CheckValidTarget(CombatController*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_CheckValidTarget(char* self, char* arRef)
+bool Actor_CheckValidTarget(Actor* self, char* arRef)
 {
     uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>((self + 0x300));
+        AIProcess* value3 = self->pCurrentProcess;
         if (value3 != 0) {
             uint8_t result4 = AIProcess_GetIgnoringCombat(value3);
             if (result4 == 0) {
-                char* value5 = *reinterpret_cast<char**>((self + 0x328));
+                CombatController* value5 = self->pCombatController;
                 return CombatController_CheckValidTarget(value5, arRef);
             }
             return true;
         }
-        char* value6 = *reinterpret_cast<char**>((self + 0x328));
+        CombatController* value6 = self->pCombatController;
         return CombatController_CheckValidTarget(value6, arRef);
     }
     return true;
@@ -1930,10 +1944,10 @@ extern "C" {
     bool AIProcess_GetIgnoringCombat(void* param_rcx);
 }
 
-bool Actor_IsIgnoringCombat(void* self)
+bool Actor_IsIgnoringCombat(Actor* self)
 {
 
-    void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
+    void* ptr = self->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -1949,25 +1963,25 @@ bool Actor_IsIgnoringCombat(void* self)
 // @f4 0x140dff890  game/ai/Actor_Combat.cpp:2156
 // src: PC_PDB_2019 0x140dff890 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void CombatController_ChangeProcessLevel(uint8_t*, int32_t, int32_t);
 
-void Actor_HandleCombatProcessLevelChange(uint8_t* self, int32_t aeOldLevel, int32_t aeNewLevel)
+void Actor_HandleCombatProcessLevelChange(Actor* self, int32_t aeOldLevel, int32_t aeNewLevel)
 {
-    uint64_t t0;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x1) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            if ((*(uint64_t *)&((fields::Actor *)self)->pCombatController == (uint64_t)0)) {
+    CombatController* t0;
+    if (((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) != (uint8_t)0x0)) {
+        if (((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
+            if ((self->pCombatController == (uint64_t)0)) {
                 return;
             } else {
-                CombatController_ChangeProcessLevel((uint8_t*)*(uint64_t *)&((fields::Actor *)self)->pCombatController, aeOldLevel, aeNewLevel);
+                CombatController_ChangeProcessLevel((uint8_t*)self->pCombatController, aeOldLevel, aeNewLevel);
                 return;
             }
         } else {
             return;
         }
     } else {
-        t0 = *(uint64_t *)&((fields::Actor *)self)->pCombatController;
+        t0 = self->pCombatController;
         if ((t0 == (uint64_t)0)) {
             return;
         } else {
@@ -2315,21 +2329,21 @@ char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 }   // namespace ns_Actor_GetUnarmedWeapon
 
 // @f4 0x140e00030  game/ai/Actor_Combat.cpp:2379
-uint64_t AIProcess_ForEachEquippedItem_lambda_42b7009f(uint64_t, uint8_t, uint64_t);
+uint64_t AIProcess_ForEachEquippedItem_lambda_42b7009f(AIProcess*, uint8_t, uint64_t);
 
 extern uint32_t BGSEquipIndex_INVALID;
 
-uint64_t Actor_GetCurrentMeleeAttackEquipIndex(uint64_t arg1, uint64_t arg2)
+uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
     const uint32_t value1 = BGSEquipIndex_INVALID;
     *reinterpret_cast<uint32_t*>(arg2) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+    AIProcess* value3 = arg1->pCurrentProcess;
     if (value3 == 0) {
         return arg2;
     }
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x130);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arg1) + 0x130);
     if ((value4 & 0xe000000) == 0) {
         return arg2;
     }
@@ -4688,9 +4702,9 @@ void Actor::StartKillMove(Actor* apAttacker)
 
 // @f4 0x140e03e20  game/ai/Actor_Combat.cpp:4182
 // src: reasoned name (a flag test: bit 14 of the uint32_t at offset 0x43c; its real name is not known yet).
-uint8_t Actor_InKillMove(const void* object)
+uint8_t Actor_InKillMove(const Actor* object)
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x43c) & 0x4000) != 0;
+    return (object->uiFlags & 0x4000) != 0;
 }
 
 // @f4 0x140e03e40  game/ai/Actor_Combat.cpp:4190
@@ -5563,9 +5577,9 @@ inline ValueTable* GetTable(ValueOwner* owner) {
 }
 
 // Looks up the entry for the two-byte key and returns its value at index, or 0.
-float Actor_GetStanceLocationHeight(ValueOwner* owner, uint32_t aeStanceLocation, const uint8_t* arStance) {
+float Actor_GetStanceLocationHeight(ValueOwner* owner, uint32_t aeStanceLocation, const ActorStance* arStance) {
     if (GetTable(owner)) {
-        uint32_t id = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance[0], arStance[1]);
+        uint32_t id = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance->ucStance, arStance->ucStanceModifier);
         ValueSet* sets = AIProcess_GetNodeLocationData(GetTable(owner), id);
         if (sets) {
             return sets[aeStanceLocation].value;
@@ -6261,16 +6275,16 @@ void Actor::SetBleedoutMaxHealth()
 }   // namespace ns_Actor_SetBleedoutMaxHealth
 
 // @f4 0x140e07950  game/ai/Actor_Combat.cpp:521
-uint64_t AIProcess_SetBleedoutAttacker(uint64_t, uint64_t);
+uint64_t AIProcess_SetBleedoutAttacker(AIProcess*, uint64_t);
 
-void Actor_SetBleedoutAttacker(uint64_t self, uint64_t ahAttacker)
+void Actor_SetBleedoutAttacker(Actor* self, layout::BSPointerHandle_Actor* ahAttacker)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+    AIProcess* value1 = self->pCurrentProcess;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(ahAttacker);
+    const uint32_t value2 = ahAttacker->iBits;
     outputValue1 = value2;
     AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
@@ -6957,18 +6971,21 @@ extern "C" void ReviveEssentialActor(Obj* arActor)
 
 // @f4 0x140e07fd0  game/ai/Actor_Combat.cpp:2329
 namespace ns_Actor_Combat_lambda_2ed18b72_operator_call {
+struct BGSObjectInstanceT_TESObjectWEAP { TESForm* pObject; };   // the members used here
+struct lambda_2ed18b72 { BGSObjectInstanceT_TESObjectWEAP* weapon; };   // the members used here
+
 uint64_t BGSObjectInstance_operator_assign(uint64_t, uint64_t, uint32_t);
 
-bool Actor_Combat_lambda_2ed18b72_operator_call(uint64_t self, uint64_t arEquippedWeapon)
+bool Actor_Combat_lambda_2ed18b72_operator_call(lambda_2ed18b72* self, layout::EquippedWeapon* arEquippedWeapon)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arEquippedWeapon + 0x20);
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x38);
+    EquippedItemData* value61 = arEquippedWeapon->spData.m_pObject;
+    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value61) + 0x38);
     if (!((value131 - 1) > 5)) {
-        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
-        BGSObjectInstance_operator_assign(value261, arEquippedWeapon, (value131 - 1));
+        BGSObjectInstanceT_TESObjectWEAP* value261 = self->weapon;
+        BGSObjectInstance_operator_assign(reinterpret_cast<uint64_t>(value261), reinterpret_cast<uint64_t>(arEquippedWeapon), (value131 - 1));
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value341);
+    BGSObjectInstanceT_TESObjectWEAP* value341 = self->weapon;
+    TESForm* value391 = value341->pObject;
     return value391 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_Actor_Combat_lambda_2ed18b72_operator_call
@@ -7203,9 +7220,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_Combat_lambda_0c77c58f_operator_call(HandleOwner* owner, void** aHandle)
+bool Actor_Combat_lambda_0c77c58f_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -7219,10 +7236,10 @@ namespace ns_Actor_Combat_lambda_3ec05547_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_3ec05547_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Combat_lambda_3ec05547_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_3ec05547_operator_call
@@ -7232,10 +7249,10 @@ namespace ns_Actor_Combat_lambda_1d840745_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_Actor_Combat_lambda_1d840745_operator_call
@@ -7385,45 +7402,51 @@ int Actor_Combat_lambda_b3304082_operator_call(void* apArg1)
 
 // @f4 0x140e08e90  game/ai/AIProcess.h:1453
 namespace ns_Actor_Combat_lambda_de5c96e4_operator_call {
+struct BGSObjectInstanceT_TESObjectWEAP { TESForm* pObject; };   // the members used here
+struct lambda_2ed18b72 { BGSObjectInstanceT_TESObjectWEAP* weapon; };   // the members used here
+struct lambda_de5c96e4 { const lambda_2ed18b72* arFunctor; };   // the members used here
+
 uint64_t BGSObjectInstance_operator_assign(uint64_t);
 
-bool Actor_Combat_lambda_de5c96e4_operator_call(uint64_t self, uint64_t arEquippedItem)
+bool Actor_Combat_lambda_de5c96e4_operator_call(lambda_de5c96e4* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value91 + 0x38);
+    const lambda_2ed18b72* value61 = self->arFunctor;
+    EquippedItemData* value91 = arEquippedItem->spData.m_pObject;
+    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x38);
     if (!((value131 - 1) > 5)) {
-        const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value61);
-        BGSObjectInstance_operator_assign(value231);
+        BGSObjectInstanceT_TESObjectWEAP* value231 = value61->weapon;
+        BGSObjectInstance_operator_assign(reinterpret_cast<uint64_t>(value231));
     }
-    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value61);
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value311);
+    BGSObjectInstanceT_TESObjectWEAP* value311 = value61->weapon;
+    TESForm* value361 = value311->pObject;
     return value361 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_Actor_Combat_lambda_de5c96e4_operator_call
 
 // @f4 0x140e09040  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Combat_lambda_e687dbce_operator_call {
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
-uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(uint64_t, uint64_t);
+struct lambda_e687dbce { GetCurrentWeaponHealthPctFunctor* arFunctor; };   // the members used here
 
-uint32_t Actor_Combat_lambda_e687dbce_operator_call(uint64_t self, uint64_t arItem)
+uint64_t BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(BGSInventoryItem*, GetCurrentWeaponHealthPctFunctor*);
+
+uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSInventoryItem* arItem)
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        TESBoundObject* value2 = arItem->pObject;
+        GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
         if (!(value2 == 0)) {
-            const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
+            const uint8_t value4 = value2->cFormType;
             if (!(value4 != 0x2b)) {
                 BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
-                const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
+                const uint32_t value6 = value3->eResult;
                 return value6;
             }
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
+            const uint32_t value5 = value3->eResult;
             return value5;
         }
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
+        const uint32_t value4 = value3->eResult;
         return value4;
     }
     return BSContainer::Continue;
@@ -9749,7 +9772,7 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_ef2f45a6(const Actor*
 namespace ns_Actor_ForEachAttackState_lambda_f8e9fa3a {
 // src: PC_PDB_2019 0x140e0b190 (declaration types; members are read and written at byte offsets)
 
-uint64_t AIProcess_ForEachEquippedItem_lambda_be16747a(uint64_t, uint8_t, uint8_t*);
+uint64_t AIProcess_ForEachEquippedItem_lambda_be16747a(AIProcess*, uint8_t, uint8_t*);
 
 class TBO_InstanceData;
 
@@ -9786,20 +9809,20 @@ public:
     InstancePtr instanceData;
 };
 
-uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(uint8_t* self, uint64_t arFunctor)
+uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(Actor* self, uint64_t arFunctor)
 {
     uint64_t l28[2];
     uint8_t h8;
     uint64_t h10;
-    uint64_t t0;
+    AIProcess* t0;
     uint32_t result;
-    t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
+    t0 = self->pCurrentProcess;
     *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
     h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
     result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_be16747a(t0, (uint8_t)0x2b, (uint8_t*)&h10);
-    if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {
+    if (result == 1 && h8 == 0 && (*(uint32_t*)(reinterpret_cast<uint8_t*>(self) + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance inst(0, 0);
         result = 0;
     }

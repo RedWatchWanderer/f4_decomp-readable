@@ -13,6 +13,8 @@
 #include "shared/Writer.h"
 #include "shared/IAIWorldLocation.h"
 #include "types/TESObjectCELL.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "layout/BGSSaveGameBuffer.h"
 
 // @f4 0x140007d40  shared/ai/BGSAIWorldLocationPointRadius.cpp:51
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
@@ -739,17 +741,17 @@ namespace ns_BGSSaveGameBuffer_SaveSimpleData_float {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t requiredCapacity);
 
 // src: byte-buffer append routine
-void AppendFloat(void* buffer, float aData)
+void AppendFloat(layout::BGSSaveGameBuffer* buffer, float aData)
 {
-    uint8_t* self = static_cast<uint8_t*>(buffer);
-    uint32_t& size = *reinterpret_cast<uint32_t*>(self + 0x14);
+    layout::BGSSaveGameBuffer* self = buffer;
+    uint32_t& size = self->iBufferPosition;
     const uint32_t end = size + 4;
 
-    if (end > *reinterpret_cast<uint32_t*>(self + 0x10))
+    if (end > self->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, end);
 
     const uint32_t offset = size;
-    uint8_t* data = *reinterpret_cast<uint8_t**>(self + 0x08);
+    uint8_t* data = reinterpret_cast<uint8_t*>(self->Buffer.pBuffer);
     *reinterpret_cast<float*>(data + offset) = aData;
     size = end;
 }

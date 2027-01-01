@@ -33,6 +33,10 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
+#include "layout/BSTScatterTableBase_hknpBodyId_unsigned_int.h"
+#include "layout/CollisionGeometryCache_ShapeRef.h"
+#include "layout/hknpBodyId.h"
+#include "layout/std_list_pair_double.h"
 
 // @f4 0x140256b70  shared/nvflex/CollisionGeometryCache.cpp:381
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -1279,10 +1283,10 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_hknpBodyId_uint(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_hknpBodyId_uint(layout::BSTScatterTableBase_hknpBodyId_unsigned_int* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
+    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
@@ -1592,14 +1596,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, layout::hknpBodyId* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_hknpBodyId_uint(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_hknpBodyId_uint_BSTScatterTableKernel(Object* object, layout::hknpBodyId* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->m_value, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_hknpBodyId_uint(object);
@@ -1742,18 +1746,20 @@ void *AppendCapturedPointerPair(void *owner, const void *_Next, uint64_t _Prev,
 
 // @f4 0x140258760  VC/xtree:945
 namespace ns_std_Tree_buy_Buynode_char_double {
+struct _Tree_node { char pad00[0x18]; char _Color; char _Isnil; };   // the members used here
+
 struct PairedPointers {
   void *first;
   void *second;
 };
-extern uint8_t *std_Tree_buy_Buynode0_char_double(void *owner);
+extern _Tree_node* std_Tree_buy_Buynode0_char_double(void *owner);
 
 // src: reasoned append of a reset record containing a pointer pair.
 void *AppendResetPointerPair(void *owner, const PairedPointers &_V0) {
-  uint8_t *record = std_Tree_buy_Buynode0_char_double(owner);
-  PairedPointers *pair = reinterpret_cast<PairedPointers *>(record + 0x20);
-  *(record + 0x18) = false;
-  *(record + 0x19) = false;
+  _Tree_node* record = std_Tree_buy_Buynode0_char_double(owner);
+  PairedPointers *pair = reinterpret_cast<PairedPointers *>(reinterpret_cast<uint8_t*>(record) + 0x20);
+  record->_Color = false;
+  record->_Isnil = false;
   new (pair) PairedPointers(_V0);
   return record;
 }
@@ -2873,6 +2879,17 @@ void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apArg1)
 
 // @f4 0x14025a320  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CachedShape {
+struct BSTScatterTableEntry_FlexTriangleMesh;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_FlexTriangleMesh* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_CachedShape(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2881,11 +2898,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_CachedShape(uint8_t* self)
+void BSTScatterTableBase_dtor_CachedShape(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -2894,17 +2911,19 @@ void BSTScatterTableBase_dtor_CachedShape(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CachedShape
@@ -2978,10 +2997,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_hknpBodyId_uint(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_hknpBodyId_uint(layout::BSTScatterTableBase_hknpBodyId_unsigned_int* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -2990,14 +3009,16 @@ void BSTScatterTableBase_dtor_hknpBodyId_uint(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 
 // @f4 0x14025a770  Havok/common/base/container/array/hkarray.inl:533
@@ -3492,15 +3513,17 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVS
 
 // @f4 0x14025b2a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_int { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_int_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_int_NVFlex_PinnedArrayAllocator_Clear(BSTArray_int* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3508,15 +3531,17 @@ void BSTArray_int_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemo
 
 // @f4 0x14025b2d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_FlexCollisionGeometry { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(BSTArray_FlexCollisionGeometry* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3545,15 +3570,17 @@ void NVFlex_CollisionObjectInfoArray::Clear(bool abFreeMemory)
 
 // @f4 0x14025b330  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_Quaternion { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear(BSTArray_Quaternion* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3561,15 +3588,17 @@ void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear(void* array, b
 
 // @f4 0x14025b360  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_Triangle { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear(BSTArray_Triangle* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3577,15 +3606,17 @@ void BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_Clear(void* array, boo
 
 // @f4 0x14025b390  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_NiPoint3 { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear(BSTArray_NiPoint3* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3593,15 +3624,17 @@ void BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFre
 
 // @f4 0x14025b3c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear {
+struct BSTArray_NiPoint4 { void* pBuffer; };   // the members used here
+
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMemory) {
-    if (*static_cast<void**>(array)) {
+void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear(BSTArray_NiPoint4* array, bool abFreeMemory) {
+    if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
         }
-        auto bytes = static_cast<unsigned char*>(array);
+        auto bytes = reinterpret_cast<unsigned char*>(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
@@ -3772,10 +3805,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const layout::CollisionGeometryCache_ShapeRef* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->shape, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3784,7 +3817,7 @@ bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **aKey,
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<const void*>(aKey->shape)) {
                     found = entry;
                     break;
                 }
@@ -3807,26 +3840,26 @@ bool BSTScatterTableBase_GetAtImpl_ShapeRef(HashTable *table, const void **aKey,
 namespace ns_BSTScatterTableBase_GetAtImpl_hknpBodyId_uint {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const void* table, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_hknpBodyId_uint(const layout::BSTScatterTableBase_hknpBodyId_unsigned_int* table, const layout::hknpBodyId* aKey, uint32_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->m_value, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
+    const layout::BSTScatterTableBase_hknpBodyId_unsigned_int* base = table;
+    layout::BSTScatterTableEntry_hknpBodyId* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == aKey->m_value) {
                     found = entry;
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 
@@ -5185,13 +5218,13 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
 
-uint64_t std_list_Incsize(uint64_t self, uint64_t _Count)
+uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = self->_Mysize;
     if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value1 + _Count;
+    self->_Mysize = value1 + _Count;
     return value1 + _Count;
 }
 }   // namespace ns_std_list_Incsize
@@ -5702,9 +5735,9 @@ void std_Tree_Rrotate_long(List* list, Node* _Wherenode)
 
 // @f4 0x14025d4a0  VC/list:1146
 namespace ns_std_list_Unchecked_end {
-void* std_list_Unchecked_end(void* src, void* dst)
+void* std_list_Unchecked_end(layout::std_list_pair_double* src, void* dst)
 {
-    *(void**)dst = *(void**)src;
+    *(void**)dst = src->_Myhead;
     return dst;
 }
 }   // namespace ns_std_list_Unchecked_end

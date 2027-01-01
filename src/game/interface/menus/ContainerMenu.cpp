@@ -32,16 +32,28 @@
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/UIMessage.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_Stack.h"
 
 // @f4 0x1412635a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_3917b636_operator_call
@@ -1251,10 +1263,10 @@ namespace ns_ContainerMenu_lambda_3f6df571_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_3f6df571_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_3f6df571_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_3f6df571_operator_call
@@ -1264,10 +1276,10 @@ namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_5ae1f4fb_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_5ae1f4fb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call
@@ -1277,10 +1289,10 @@ namespace ns_ContainerMenu_lambda_11950f8e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_11950f8e_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_11950f8e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_11950f8e_operator_call
@@ -1290,10 +1302,10 @@ namespace ns_ContainerMenu_lambda_36d161e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_36d161e3_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_36d161e3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_36d161e3_operator_call
@@ -1303,10 +1315,10 @@ namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ContainerMenu_lambda_fd9c4bb2_operator_call(unsigned int* apValue, void** aHandle)
+bool ContainerMenu_lambda_fd9c4bb2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call
@@ -2666,47 +2678,54 @@ void BatteryCollector::nsContainerMenu_BatteryCollector_dtor()
 
 // @f4 0x141269190  game/interface/menus/ContainerMenu.cpp:139
 namespace ns_nsContainerMenu_BatteryCollector_operator_call {
-unsigned char PowerArmor_IsPowerArmorBattery(__int64);
-void BSTArray_Add_nsContainerMenu(__int64, int, __int64, int);
+struct BatteryCollector   // the members used here
+{
+    char pad00[0x18];
+    const layout::BGSInventoryItem* pCurrItem;   // 0x18
+    unsigned int uiStackID;   // 0x20
+};
+
+unsigned char PowerArmor_IsPowerArmorBattery(TESBoundObject*);
+void BSTArray_Add_nsContainerMenu(__int64, int, TESBoundObject*, int);
 
 static bool IsValid(const void* cur, const void* end)
 {
     return cur != end && cur != nullptr;
 }
 
-int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 arItem)
+int nsContainerMenu_BatteryCollector_operator_call(BatteryCollector* a0, layout::BGSInventoryItem* arItem)
 {
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
+    layout::BGSInventoryItem_Stack* v1004;
+    BatteryCollector* v1005;
+    const layout::BGSInventoryItem* v1006;
+    TESBoundObject* v1007;
     unsigned char powerArmorBattery;
-    __int64 v1021;
+    const layout::BGSInventoryItem* v1021;
     unsigned int v1022;
     unsigned int v1023;
-    __int64 v1024;
-    __int64 v1025;
+    TESBoundObject* v1024;
+    BatteryCollector* v1025;
 
-    *(__int64*)(a0 + 24) = arItem;
-    *(int*)(a0 + 32) = 0;
-    v1004 = *(__int64*)(arItem + 8);
+    a0->pCurrItem = arItem;
+    a0->uiStackID = 0;
+    v1004 = arItem->spStackData.pPtr;
     v1005 = a0;
     while (IsValid((const void*)v1004, 0))
     {
-        v1006 = *(__int64*)(v1005 + 24);
-        v1007 = *(__int64*)(v1006);
+        v1006 = v1005->pCurrItem;
+        v1007 = v1006->pObject;
         powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
         if (powerArmorBattery != 0)
         {
-            v1021 = *(__int64*)(v1005 + 24);
-            v1022 = *(unsigned int*)(v1005 + 32);
-            v1023 = *(unsigned int*)(v1004 + 32);
-            v1024 = *(__int64*)(v1021);
+            v1021 = v1005->pCurrItem;
+            v1022 = v1005->uiStackID;
+            v1023 = v1004->uiCount;
+            v1024 = v1021->pObject;
             v1025 = v1005;
-            BSTArray_Add_nsContainerMenu(v1025, (int)v1023, v1024, (int)v1022);
+            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(v1025), (int)v1023, v1024, (int)v1022);
         }
-        *(int*)(v1005 + 32) += 1;
-        v1004 = *(__int64*)(v1004 + 16);
+        v1005->uiStackID += 1;
+        v1004 = v1004->spNextStack.pPtr;
     }
     return BSContainer::Continue;
 }
@@ -2714,23 +2733,30 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 arItem)
 
 // @f4 0x141269200  game/interface/menus/ContainerMenu.cpp:147
 namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack {
-uint8_t PowerArmor_IsPowerArmorBattery(char*);
-void BSTArray_Add_nsContainerMenu(char*, uint32_t, char*, uint32_t);
+struct BatteryCollector   // the members used here
+{
+    char pad00[0x18];
+    const BGSInventoryItem* pCurrItem;   // 0x18
+    unsigned int uiStackID;   // 0x20
+};
+
+uint8_t PowerArmor_IsPowerArmorBattery(TESBoundObject*);
+void BSTArray_Add_nsContainerMenu(char*, uint32_t, TESBoundObject*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(char* arg0, char* arStack)
+uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(BatteryCollector* arg0, layout::BGSInventoryItem_Stack* arStack)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value2 = *reinterpret_cast<char**>(value1);
+    const BGSInventoryItem* value1 = arg0->pCurrItem;
+    TESBoundObject* value2 = value1->pObject;
     uint8_t result3 = PowerArmor_IsPowerArmorBattery(value2);
     if (result3 != 0) {
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x18));
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x20));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arStack + 0x20));
-        char* value7 = *reinterpret_cast<char**>(value4);
-        BSTArray_Add_nsContainerMenu(arg0, value6, value7, value5);
+        const BGSInventoryItem* value4 = arg0->pCurrItem;
+        uint32_t value5 = arg0->uiStackID;
+        uint32_t value6 = arStack->uiCount;
+        TESBoundObject* value7 = value4->pObject;
+        BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), value6, value7, value5);
     }
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) += 1;
+    arg0->uiStackID += 1;
     return BSContainer::Continue;
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack

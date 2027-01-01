@@ -100,6 +100,12 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/BSSystemFile.h"
 #include "types/NiFile.h"
+#include "types/FILE_HEADER.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_Stream.h"
+#include "layout/TES.h"
+#include "layout/TESFile.h"
 
 // @f4 0x14010dfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -4899,12 +4905,12 @@ namespace ns_TESDataHandler_lambda_4760523d_operator_call {
 // Door reference visitor: records whether the door leads to a cell of the
 // wanted kind and tells the caller to stop once that was seen.
 extern "C" void* TESObjectREFR_GetTeleport(const void*);
-extern "C" void* DoorTeleportData_GetTeleportCell(void*);
+extern "C" TESObjectCELL* DoorTeleportData_GetTeleportCell(void*);
 unsigned int TESDataHandler_lambda_4760523d_operator_call(bool** self, const void* apRef) {
     if (apRef) {
         void* ptel = TESObjectREFR_GetTeleport(apRef);
         if (ptel) {
-            **self = DoorTeleportData_GetTeleportCell(ptel) && *((unsigned char*)DoorTeleportData_GetTeleportCell(ptel) + 0x44) == 8;
+            **self = DoorTeleportData_GetTeleportCell(ptel) && DoorTeleportData_GetTeleportCell(ptel)->cCellState == 8;
         }
     }
     return **self == false;
@@ -5000,28 +5006,32 @@ namespace ns_TESDataHandler_lambda_ad328526_operator_call {
 extern "C" bool TESFile_OpenTES(void* self, int param2, int param3);
 extern "C" int iTotalForms;
 
-extern "C" int TESDataHandler_lambda_ad328526_operator_call(void* self, void* apFile)
+extern "C" int TESDataHandler_lambda_ad328526_operator_call(void* self, layout::TESFile* apFile)
 {
     if (TESFile_OpenTES(apFile, NiFile::READ_ONLY, 0)) {
-        iTotalForms += *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(apFile) + 0x32C);
+        iTotalForms += apFile->fileHeaderInfo.iFormCount;
     }
     return BSContainer::Continue;
 }
 }   // namespace ns_TESDataHandler_lambda_ad328526_operator_call
 
 // @f4 0x14011e6a0  shared/fileio/TESDataHandler.cpp:4228
-uint64_t TESDataHandler_ConstructObjectList(uint64_t, uint64_t, uint32_t);
+namespace ns_TESDataHandler_lambda_e042c936_operator_call {
+struct lambda_e042c936 { TESDataHandler* __this; bool* initialload; };   // the members used here
 
-uint32_t TESDataHandler_lambda_e042c936_operator_call(uint64_t self, uint64_t apFile)
+uint64_t TESDataHandler_ConstructObjectList(TESDataHandler*, uint64_t, uint32_t);
+
+uint32_t TESDataHandler_lambda_e042c936_operator_call(lambda_e042c936* self, uint64_t apFile)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->initialload);
+    TESDataHandler* value2 = self->__this;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
     TESDataHandler_ConstructObjectList(value2, apFile, static_cast<uint32_t>(value3));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(self->initialload);
     *reinterpret_cast<uint8_t*>(value5) = 0;
     return 1;
 }
+}   // namespace ns_TESDataHandler_lambda_e042c936_operator_call
 
 // @f4 0x14011e700  shared/fileio/TESDataHandler.cpp:4303
 namespace ns_TESDataHandler_lambda_f8d35099_operator_call {
@@ -5312,16 +5322,16 @@ int TESDataHandler_lambda_b49f5b48_helper_func_cdecl()
 namespace ns_TESDataHandler_lambda_b0b98d44_operator_call {
 uint64_t TESRace_InitializeRootBehaviorGraphNames(uint64_t);
 
-uint32_t TESDataHandler_lambda_b0b98d44_operator_call(uint64_t self, uint64_t apRace)
+uint32_t TESDataHandler_lambda_b0b98d44_operator_call(uint64_t self, TESForm* apRace)
 {
     if (apRace == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apRace + 0x1a);
+    const uint8_t value1 = apRace->cFormType;
     if (value1 != 0x11) {
         return BSContainer::Continue;
     }
-    TESRace_InitializeRootBehaviorGraphNames(apRace);
+    TESRace_InitializeRootBehaviorGraphNames(reinterpret_cast<uint64_t>(apRace));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESDataHandler_lambda_b0b98d44_operator_call
@@ -5420,14 +5430,14 @@ int TESDataHandler_lambda_dbd4a933_helper_func_cdecl(void* arCell)
 
 // @f4 0x14011ec40  shared/fileio/TESDataHandler.cpp:5387
 namespace ns_TESDataHandler_lambda_48af346b_operator_call {
-extern "C" void* tes_2;
+extern "C" layout::TES* tes_2;
 extern "C" void TESObjectCELL_AttachToWorld(void* self, void* arg);
 extern "C" void TESObjectCELL_AttachModels(void* self, bool flag);
 
 extern "C" int TESDataHandler_lambda_48af346b_operator_call(void* self, void* arCell)
 {
-    void* p = tes_2;
-    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20);
+    layout::TES* p = tes_2;
+    void* q = p->pObjRoot;
     TESObjectCELL_AttachToWorld(arCell, q);
     TESObjectCELL_AttachModels(arCell, true);
     return BSContainer::Continue;
@@ -5436,15 +5446,15 @@ extern "C" int TESDataHandler_lambda_48af346b_operator_call(void* self, void* ar
 
 // @f4 0x14011ec80  shared/fileio/TESDataHandler.cpp:5392
 namespace ns_TESDataHandler_lambda_48af346b_helper_func_cdecl {
-uint64_t TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
+uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 
-extern uint64_t tes_2;
+extern layout::TES* tes_2;
 
 uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arCell)
 {
-    const uint64_t value1 = tes_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
+    layout::TES* value1 = tes_2;
+    NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(arCell, value2);
     TESObjectCELL_AttachModels(arCell, 1);
     return BSContainer::Continue;
@@ -5532,11 +5542,11 @@ struct ActorObject
     BSHandleRefObject handleRefObject; // +0x20
 };
 
-__int64 TESDataHandler_lambda_f1eb1234_helper_func_cdecl(unsigned int* ahActor)
+__int64 TESDataHandler_lambda_f1eb1234_helper_func_cdecl(layout::BSPointerHandle_Actor* ahActor)
 {
     BSPointerHandle handle;
     NiPointerActor spActor;
-    handle.value = *ahActor;
+    handle.value = ahActor->iBits;
     spActor.m_pObject = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spActor);
 
@@ -8621,7 +8631,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSPointerHandle_char(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSPointerHandle_char(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -8631,7 +8641,7 @@ bool BSTScatterTableKernel_GetAt_BSPointerHandle_char(TableHeader* table, TableE
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->iBits)
 				{
 					found = entry;
 					break;
@@ -8946,10 +8956,10 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arArray, BSFixedString* arValue) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
-        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == arValue->pData) {
             index = i;
         }
     }
@@ -9827,14 +9837,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESDataHandler(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_TESDataHandler(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSPointerHandle_char(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESDataHandler(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_TESDataHandler(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_TESDataHandler(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSPointerHandle_char(object);
@@ -10547,12 +10557,14 @@ Entry* BSTScatterTableBase_ctor_BSPointerHandle_char(Entry* entry)
 
 // @f4 0x1401238f0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; TESForm* Value; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_ctor(void* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    apArg1->Value = reinterpret_cast<TESForm*>(*(void**)(aValue));
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_ctor
@@ -10637,11 +10649,11 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" BSFixedString* BSTScatterTableEntry_ctor_BSResource(BSFixedString* self, const void* apNext, void* aKey, void** aValue)
+extern "C" BSFixedString* BSTScatterTableEntry_ctor_BSResource(BSFixedString* self, const void* apNext, void* aKey, layout::BSTSmartPointer_Stream* aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    self->refPtr = *aValue;
-    RefCounted* r8 = static_cast<RefCounted*>(*aValue);
+    self->refPtr = aValue->pPtr;
+    RefCounted* r8 = reinterpret_cast<RefCounted*>(aValue->pPtr);
     if (r8 != nullptr) {
         long eax = r8->refCount;
         long edx;
@@ -11483,6 +11495,17 @@ void Container::BSTEventSource_BGSHotloadCompletedEvent_dtor() {
 
 // @f4 0x1401249a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_bool {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11498,10 +11521,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_uint_bool(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_uint_bool(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -11510,14 +11533,16 @@ void BSTScatterTableBase_dtor_uint_bool(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_bool
 
@@ -12509,10 +12534,12 @@ void std_default_delete_InitJL_operator_call(void* unused, void* _Ptr)
 
 // @f4 0x140125960  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Stream {
+struct AlwaysMatchExtractValueFunctor { layout::BSTSmartPointer_Stream* pValueStore; };   // the members used here
+
 void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void *object, void *value);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Stream(void *object, void *, void *arValue) {
-  BSTSmartPointer_operator_assign_BSResource_TESDataHandler(*reinterpret_cast<void **>(object), arValue);
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Stream(AlwaysMatchExtractValueFunctor* object, void *, void *arValue) {
+  BSTSmartPointer_operator_assign_BSResource_TESDataHandler(object->pValueStore, arValue);
   return true;
 }
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Stream
@@ -12588,14 +12615,16 @@ ForEachResult LocalBarterFindFunctor::BarterFindFunctor_operator_call(const BGSI
 
 // @f4 0x140125a10  shared/fileio/TESDataHandler.cpp:11263
 namespace ns_BarterFindFunctor_operator_call_ExtraDataList {
+struct BarterFindFunctor { char pad00[0xc]; layout::BSPointerHandle_TESObjectREFR hOriginalRef; };   // the members used here
+
 extern const uint32_t *ExtraDataList_GetOriginalReference(void *object, uint32_t *handle);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned capture of a resolved handle and test for the invalid sentinel.
-uint32_t StoreResolvedObjectHandle(void *capture, void *arExtra) {
+uint32_t StoreResolvedObjectHandle(BarterFindFunctor* capture, void *arExtra) {
   uint32_t handle;
   uint32_t value = *ExtraDataList_GetOriginalReference(arExtra, &handle);
-  *reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(capture) + 0xC) = value;
+  capture->hOriginalRef.iBits = value;
   return value == BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_BarterFindFunctor_operator_call_ExtraDataList
@@ -13639,6 +13668,8 @@ uint32_t CountedPointerArray::BSTArray_Add_BSTSmartPointer_NavMesh(const Counted
 
 // @f4 0x140126890  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add {
+struct BSTArray_BSFixedStringCS { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -13650,13 +13681,13 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(void* self, const void* amValue) {
+uint32_t BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSTArray_BSFixedStringCS* self, const void* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10), 8);
+    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(self) + 0x18, &functor, self->uiAllocSize, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    char* elem = *reinterpret_cast<char**>(static_cast<char*>(self) + 8) + static_cast<uint64_t>(idx) * 8;
+    char* elem = reinterpret_cast<char*>(self->pBuffer) + static_cast<uint64_t>(idx) * 8;
     if (elem) {
         BSFixedStringCS_ctor_3(elem, amValue);
     }
@@ -15052,14 +15083,14 @@ extern HandleTable BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListH
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(uint32_t* aHandle)
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(layout::BSPointerHandle_TESObjectREFR* aHandle)
 {
-    if (*aHandle == 0)
+    if (aHandle->iBits == 0)
         return;
 
     BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lock);
 
-    uint32_t id = *aHandle;
+    uint32_t id = aHandle->iBits;
     uint32_t index = id & 0x1FFFFF;
     HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[index];
 

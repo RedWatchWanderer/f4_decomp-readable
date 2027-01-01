@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "layout/Render_Point_float.h"
 
 // @f4 0x14220ac20  Scaleform/gfx/GFx_Input.cpp:125
 namespace ns_Scaleform_GFx_InputEventsQueue_ctor {
@@ -295,22 +296,22 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
-    Object* AddMouseButtonEvent(unsigned int index, float* pos, unsigned int buttonsSt, uint8_t flags);
+    Object* AddMouseButtonEvent(unsigned int index, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags);
 };
 
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, float* pos, unsigned int buttonsSt, uint8_t flags)
+Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags)
 {
-    float x = pos[0];
+    float x = pos->x;
     if (x != 1.17549435e-38f)
         mask &= ~(1 << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
     entry->unk14 = (uint8_t)mouseIndex;
-    entry->unk08 = *(uint32_t*)pos;
-    entry->unk0c = *(uint32_t*)((uint8_t*)pos + 4);
+    entry->unk08 = *reinterpret_cast<uint32_t*>(&pos->x);
+    entry->unk0c = *reinterpret_cast<uint32_t*>(&pos->y);
     entry->unk10 = (uint16_t)buttonsSt;
     entry->unk13 = flags;
     return entry;

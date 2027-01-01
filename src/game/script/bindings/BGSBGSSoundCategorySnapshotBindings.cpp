@@ -8,6 +8,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSTSmartPointer_IVirtualMachine.h"
 
 // @f4 0x1412c82d0  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original name unknown.
@@ -32,9 +33,9 @@ void GameScript_mem_SoundCategorySnapshot_Remove(void* apVM, void* auiStackID, v
 // @f4 0x1412c8300  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:47
 // src: STRING "SoundCategorySnapshot" (the script object type name it passes); reasoned name. It forwards the type id 0x98 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSSoundCategorySnapshotTypeToScript(void** owner)
+void GameScript_BindBGSSoundCategorySnapshotTypeToScript(layout::BSTSmartPointer_IVirtualMachine* owner)
 {
-    void* vm = *owner;
+    void* vm = owner->pPtr;
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x98, "SoundCategorySnapshot");
 }

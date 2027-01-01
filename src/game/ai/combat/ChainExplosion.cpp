@@ -19,6 +19,10 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "MemoryManager.h"
 #include "types/Projectile.h"
+#include "layout/BSPointerHandle_Projectile.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140d20090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChainExplosion_lambda_3917b636_operator_call {
@@ -31,9 +35,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ChainExplosion_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool ChainExplosion_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -343,10 +347,10 @@ namespace ns_ChainExplosion_lambda_c94c8a41_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChainExplosion_lambda_c94c8a41_operator_call(unsigned int* apValue, void** aHandle)
+bool ChainExplosion_lambda_c94c8a41_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ChainExplosion_lambda_c94c8a41_operator_call
@@ -356,10 +360,10 @@ namespace ns_ChainExplosion_lambda_41d2a338_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ChainExplosion_lambda_41d2a338_operator_call(unsigned int* apValue, void** aHandle)
+bool ChainExplosion_lambda_41d2a338_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ChainExplosion_lambda_41d2a338_operator_call
@@ -561,20 +565,20 @@ extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
 extern "C" void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(int* a_out, void* a_ref);
 
 // Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a_object, int* a_out)
+bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_Projectile* a_out)
 {
-    int* dst = a_out;
+    layout::BSPointerHandle_Projectile* dst = a_out;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
         TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, Projectile_RTTI_Type_Descriptor, 0);
     if (ref && (ref->flags28 & 0x3ff) == 0) {
-        *dst = BSUntypedPointerHandle_21_5_hNull_address;
+        dst->iBits = BSUntypedPointerHandle_21_5_hNull_address;
         return ok;
     }
     int value;
     BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(&value, ref);
-    *dst = value;
+    dst->iBits = value;
     return ok;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5

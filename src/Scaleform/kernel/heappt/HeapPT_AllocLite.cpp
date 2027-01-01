@@ -1419,67 +1419,73 @@ namespace Scaleform
 }   // namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor
 
 // @f4 0x1421220b0  Scaleform/kernel/sf_radixtree.h:353
+namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT {
+struct DualTNode { char pad00[0x10]; DualTNode* Parent; DualTNode* Child[2]; };   // the members used here
+struct RadixTree_DualTNode { DualTNode* Root; };   // the members used here
+struct RadixTreeMulti_DualTNode { RadixTree_DualTNode Tree; };   // the members used here
+
 // src: PC_PDB_2019 0x1421220b0 (declaration types; members are read and written at byte offsets)
 
-void Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(uint8_t*, uint8_t*);
+void Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(uint8_t*, DualTNode*);
 
-void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* self, uint8_t* node)
+void Scaleform_RadixTreeMulti_Remove_HeapPT(RadixTreeMulti_DualTNode* self, DualTNode* node)
 {
     uint64_t v0;
-    uint64_t v1;
-    uint64_t v2;
+    DualTNode* v1;
+    DualTNode* v2;
     uint64_t v3;
     uint64_t t0;
     uint64_t t1;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t t4;
-    uint64_t t5;
+    DualTNode* t2;
+    DualTNode* t3;
+    DualTNode* t4;
+    DualTNode* t5;
     t0 = *(uint64_t*)(node);
     if ((t0 != (uint64_t)node)) {
-        t1 = *(uint64_t*)(node + 0x8);
+        t1 = *(uint64_t*)(reinterpret_cast<uint8_t*>(node) + 0x8);
         *(uint64_t*)((uint8_t*)(uint8_t*)t1) = t0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = t1;
-        t2 = *(uint64_t*)(node + 0x10);
+        t2 = node->Parent;
         if ((t2 != (uint64_t)0)) {
-            if (((uint64_t)node == *(uint64_t*)(self))) {
-                *(uint64_t*)(self) = t0;
+            if (((uint64_t)node == reinterpret_cast<uint64_t>(self->Tree.Root))) {
+                self->Tree.Root = reinterpret_cast<DualTNode*>(t0);
                 v0 = t1;
             } else {
-                t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x18);
-                *(uint64_t*)(((uint8_t*)(uint8_t*)t2 + (t3 != (uint64_t)node) * 8) + 0x18) = t0;
-                v0 = (uint64_t)(t3 != (uint64_t)node);
+                t3 = t2->Child[0];
+                *(uint64_t*)(((uint8_t*)(uint8_t*)t2 + (reinterpret_cast<uint64_t>(t3) != (uint64_t)node) * 8) + 0x18) = t0;
+                v0 = (uint64_t)(reinterpret_cast<uint64_t>(t3) != (uint64_t)node);
             }
-            *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = t2;
-            t4 = *(uint64_t*)(node + 0x18);
+            *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = reinterpret_cast<uint64_t>(t2);
+            t4 = node->Child[0];
             if ((t4 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x18) = t4;
-                *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x10) = t0;
+                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x18) = reinterpret_cast<uint64_t>(t4);
+                t4->Parent = reinterpret_cast<DualTNode*>(t0);
                 v1 = t4;
             } else {
-                v1 = (uint64_t)0;
+                v1 = 0;
             }
-            t5 = *(uint64_t*)(node + 0x20);
+            t5 = node->Child[1];
             if ((t5 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20) = t5;
-                *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = t0;
+                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20) = reinterpret_cast<uint64_t>(t5);
+                t5->Parent = reinterpret_cast<DualTNode*>(t0);
                 v2 = t5;
             } else {
-                v2 = (uint64_t)0;
+                v2 = 0;
             }
-            v3 = v2;
+            v3 = reinterpret_cast<uint64_t>(v2);
         } else {
             v3 = t1;
         }
-        *(uint64_t*)(node + 0x20) = (uint64_t)0;
-        *(uint64_t*)(node + 0x18) = (uint64_t)0;
-        *(uint64_t*)(node + 0x10) = (uint64_t)0;
+        node->Child[1] = 0;
+        node->Child[0] = 0;
+        node->Parent = 0;
         return;
     } else {
-        Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(self, node);
+        Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(reinterpret_cast<uint8_t*>(self), node);
         return;
     }
 }
+}   // namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT
 
 // @f4 0x142122120  Scaleform/kernel/heappt/HeapPT_AllocLite.h:121
 struct SlotOwner

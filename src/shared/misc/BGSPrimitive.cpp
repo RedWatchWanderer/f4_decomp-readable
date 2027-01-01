@@ -20,6 +20,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSMultiBoundSphere.h"
 #include "types/BSFadeNode.h"
+#include "layout/NiPointer_BSFadeNode.h"
 
 // @f4 0x1401bbb90  shared/misc/BGSPrimitive.cpp:85
 namespace ns_BGSPrimitive_Copy {
@@ -520,7 +521,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
 }   // namespace ns_BGSPrimitiveSphere_MakeMultiBoundShape
 
 // @f4 0x1401bcd10  gamebryo/corelibs/nimain/nismartpointer.h:36
-void* NiPointer_BSFadeNode_ctor(void** self) { *self = NULL; return self; }
+void* NiPointer_BSFadeNode_ctor(layout::NiPointer_BSFadeNode* self) { self->m_pObject = nullptr; return self; }
 
 // @f4 0x1401bcd20  gamebryo/corelibs/nimain/nismartpointer.h:36
 void* NiPointer_BSPortalSharedNode_ctor(void** self) { *self = NULL; return self; }

@@ -109,6 +109,22 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "types/CombatNavmeshSearch.h"
+#include "layout/BSFastNavmeshTriLocation.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatFlankingSearchData.h"
+#include "layout/CombatPathingGoalPolicyDistract.h"
+#include "layout/CombatPathingGoalPolicyFlank.h"
+#include "layout/CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_CombatFlankingSearchData.h"
+#include "layout/NiPointer_CombatTargetLocationSearch.h"
 
 // @f4 0x141117070  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -135,16 +151,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -168,9 +184,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorFlankingMovement_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorFlankingMovement_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -1894,10 +1910,10 @@ namespace ns_CombatBehaviorFlankingMovement_lambda_046cf4b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlankingMovement_lambda_046cf4b8_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlankingMovement_lambda_046cf4b8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_046cf4b8_operator_call
@@ -1907,10 +1923,10 @@ namespace ns_CombatBehaviorFlankingMovement_lambda_62748f47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlankingMovement_lambda_62748f47_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorFlankingMovement_lambda_62748f47_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorFlankingMovement_lambda_62748f47_operator_call
@@ -2024,10 +2040,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x14111d6e0
-int CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -2096,10 +2112,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x14111d7b0
-int CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
@@ -2164,20 +2180,20 @@ StackSlot ByteStack::Push32() { uint32_t n = size + 0x20; CombatBehaviorStack_Ch
 // @f4 0x14111dbd0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextFlankingMovement {
 uint64_t BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement();
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextFlankingMovement(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextFlankingMovement(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value3 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value5 = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value5) + value9) == 0) {
         return arg2;
     }
@@ -8777,157 +8793,189 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
 
 // @f4 0x141122510
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement {
+struct CombatPathingSearchPolicyDistract { char pad00[0x58]; };   // the members used here
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyDistract   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyDistract GoalData;   // 0x08
+    CombatPathingSearchPolicyDistract SearchData;   // 0x38
+};
+
 uint64_t CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t self, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(CombatPathRequestGeneric_CombatPathingGoalPolicyDistract* self, CombatPathRequestGeneric_CombatPathingGoalPolicyDistract* arg2)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(self) = value61;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
+    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
+    self->spRequest.pPtr = value61;
+    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
     if (!(value151 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
-    const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value271;
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value351;
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
-    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value511;
-    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value571;
-    const uint32_t value631 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value631;
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value691;
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
+    self->GoalData.pSearch = value271;
+    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value351;
+    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
+    const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
+    const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
+    layout::CombatFlankingSearchData* value691 = arg2->GoalData.spSearchData.m_pObject;
+    self->GoalData.spSearchData.m_pObject = value691;
+    layout::CombatFlankingSearchData* value771 = arg2->GoalData.spSearchData.m_pObject;
     if (!(value771 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value771;
-    CombatPathingSearchPolicyFlank_ctor((self + 0x38), (arg2 + 0x38));
-    return self;
+    self->GoalData.spSearchData.m_pObject = value771;
+    CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement
 
 // @f4 0x141122590  game/ai/combat/CombatPath.h:476
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2 {
+struct CombatPathingSearchPolicyDistract { char pad00[0x58]; };   // the members used here
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyDistract   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyDistract GoalData;   // 0x08
+    CombatPathingSearchPolicyDistract SearchData;   // 0x38
+};
+
 void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 
-uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(uint64_t *self,uint64_t *arGoalPolicy,uint64_t arSearchPolicy)
+uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(CombatPathRequestGeneric_CombatPathingGoalPolicyDistract* self,layout::CombatPathingGoalPolicyDistract* arGoalPolicy,uint64_t arSearchPolicy)
 
 {
-  int64_t value1;
+  layout::CombatFlankingSearchData* value1;
 
-  *self = 0;
-  self[1] = *arGoalPolicy;
-  self[2] = arGoalPolicy[1];
-  *(uint16_t *)(self + 3) = *(uint16_t *)(arGoalPolicy + 2);
-  *(uint32_t *)(self + 4) = *(uint32_t *)(arGoalPolicy + 3);
-  *(uint32_t *)((int64_t)self + 0x24) = *(uint32_t *)((int64_t)arGoalPolicy + 0x1c);
-  *(uint32_t *)(self + 5) = *(uint32_t *)(arGoalPolicy + 4);
-  self[6] = arGoalPolicy[5];
-  value1 = arGoalPolicy[5];
+  self->spRequest.pPtr = nullptr;
+  self->GoalData.pSearch = arGoalPolicy->pSearch;
+  self->GoalData.Goal.pNavMesh = arGoalPolicy->Goal.pNavMesh;
+  self->GoalData.Goal.usTriangle = arGoalPolicy->Goal.usTriangle;
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+  self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
+  value1 = arGoalPolicy->spSearchData.m_pObject;
   if (value1 != 0) {
-        _InterlockedIncrement((long *)((int *)(value1 + 8)));
+        _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
-  self[6] = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(self + 7),(uint64_t)(arSearchPolicy));
-  return self;
+  self->GoalData.spSearchData.m_pObject = value1;
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),(uint64_t)(arSearchPolicy));
+  return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2
 
 // @f4 0x141122650
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3 {
+struct CombatPathingSearchPolicyFlank { char pad00[0x58]; };   // the members used here
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyFlank   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyFlank GoalData;   // 0x08
+    CombatPathingSearchPolicyFlank SearchData;   // 0x40
+};
+
 uint64_t CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t self, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPathRequestGeneric_CombatPathingGoalPolicyFlank* self, CombatPathRequestGeneric_CombatPathingGoalPolicyFlank* arg2)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(self) = value61;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
+    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
+    self->spRequest.pPtr = value61;
+    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
     if (!(value151 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
-    const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value271;
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value351;
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
-    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value511;
-    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value571;
-    const uint32_t value631 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value631;
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value691;
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
+    self->GoalData.pSearch = value271;
+    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value351;
+    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
+    const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
+    const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
+    CombatTargetLocationSearch* value691 = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    self->GoalData.spTargetLocationSearch.m_pObject = value691;
+    CombatTargetLocationSearch* value771 = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (!(value771 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value771;
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value941;
-    const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
+    self->GoalData.spTargetLocationSearch.m_pObject = value771;
+    layout::CombatFlankingSearchData* value941 = arg2->GoalData.spSearchData.m_pObject;
+    self->GoalData.spSearchData.m_pObject = value941;
+    layout::CombatFlankingSearchData* value1021 = arg2->GoalData.spSearchData.m_pObject;
     if (!(value1021 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value1021;
-    CombatPathingSearchPolicyFlank_ctor((self + 0x40), (arg2 + 0x40));
-    return self;
+    self->GoalData.spSearchData.m_pObject = value1021;
+    CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3
 
 // @f4 0x1411226e0  game/ai/combat/CombatPath.h:476
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4 {
+struct CombatPathingSearchPolicyFlank { char pad00[0x58]; };   // the members used here
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyFlank   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    layout::CombatPathingGoalPolicyFlank GoalData;   // 0x08
+    CombatPathingSearchPolicyFlank SearchData;   // 0x40
+};
+
 uint64_t CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(uint64_t self, uint64_t arGoalPolicy, uint64_t arSearchPolicy)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(CombatPathRequestGeneric_CombatPathingGoalPolicyFlank* self, layout::CombatPathingGoalPolicyFlank* arGoalPolicy, uint64_t arSearchPolicy)
 {
-    *reinterpret_cast<uint64_t*>(self) = 0;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arGoalPolicy);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value131;
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value231;
-    const uint16_t value311 = *reinterpret_cast<const uint16_t*>(arGoalPolicy + 0x10);
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value311));
-    const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value391;
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value451;
-    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value511;
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value571;
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
+    self->spRequest.pPtr = nullptr;
+    CombatNavmeshSearch* value131 = arGoalPolicy->pSearch;
+    self->GoalData.pSearch = value131;
+    BSNavmesh* value231 = arGoalPolicy->Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value231;
+    const uint16_t value311 = arGoalPolicy->Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value311));
+    const uint32_t value391 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value391;
+    const uint32_t value451 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value451;
+    const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value511;
+    CombatTargetLocationSearch* value571 = arGoalPolicy->spTargetLocationSearch.m_pObject;
+    self->GoalData.spTargetLocationSearch.m_pObject = value571;
+    CombatTargetLocationSearch* value651 = arGoalPolicy->spTargetLocationSearch.m_pObject;
     if (!(value651 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value651)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value651;
-    const uint64_t value821 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value821;
-    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
+    self->GoalData.spTargetLocationSearch.m_pObject = value651;
+    layout::CombatFlankingSearchData* value821 = arGoalPolicy->spSearchData.m_pObject;
+    self->GoalData.spSearchData.m_pObject = value821;
+    layout::CombatFlankingSearchData* value901 = arGoalPolicy->spSearchData.m_pObject;
     if (!(value901 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value901;
-    CombatPathingSearchPolicyFlank_ctor((self + 0x40), arSearchPolicy);
-    return self;
+    self->GoalData.spSearchData.m_pObject = value901;
+    CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), arSearchPolicy);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4
 
@@ -11758,31 +11806,33 @@ Object* CombatPathT_ctor_CombatBehaviorFlankingMovement_24(Object* apArg1)
 
 // @f4 0x141123d60  game/ai/combat/combatpathingrequestgeneric.h:59
 namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement {
+struct CombatPathingSearchPolicyDistract { char pad00[0x58]; };   // the members used here
+
 extern uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract[];
 void CombatPathingRequest_ctor();
 void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 
-uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t *self,uint64_t *arGoalPolicy,uint64_t arSearchPolicy)
+uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(layout::CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract* self,layout::CombatPathingGoalPolicyDistract* arGoalPolicy,uint64_t arSearchPolicy)
 
 {
-  int64_t value1;
+  layout::CombatFlankingSearchData* value1;
 
   CombatPathingRequest_ctor();
-  *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract;
-  self[0x2d] = *arGoalPolicy;
-  self[0x2e] = arGoalPolicy[1];
-  *(uint16_t *)(self + 0x2f) = *(uint16_t *)(arGoalPolicy + 2);
-  *(uint32_t *)(self + 0x30) = *(uint32_t *)(arGoalPolicy + 3);
-  *(uint32_t *)((int64_t)self + 0x184) = *(uint32_t *)((int64_t)arGoalPolicy + 0x1c);
-  *(uint32_t *)(self + 0x31) = *(uint32_t *)(arGoalPolicy + 4);
-  self[0x32] = arGoalPolicy[5];
-  value1 = arGoalPolicy[5];
+  *reinterpret_cast<uint64_t*>(self) = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract;
+  self->GoalData.pSearch = arGoalPolicy->pSearch;
+  self->GoalData.Goal.pNavMesh = arGoalPolicy->Goal.pNavMesh;
+  self->GoalData.Goal.usTriangle = arGoalPolicy->Goal.usTriangle;
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+  *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+  self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
+  value1 = arGoalPolicy->spSearchData.m_pObject;
   if (value1 != 0) {
-        _InterlockedIncrement((long *)((int *)(value1 + 8)));
+        _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
-  self[0x32] = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(self + 0x33),(uint64_t)(arSearchPolicy));
-  return self;
+  self->GoalData.spSearchData.m_pObject = value1;
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),(uint64_t)(arSearchPolicy));
+  return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement
 
@@ -11886,6 +11936,14 @@ CombatPathingRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearch
 
 // @f4 0x141123e90  game/ai/combat/combatpathingrequestgeneric.h:59
 namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3 {
+struct CombatPathingSearchPolicyFlank { char pad00[0x58]; };   // the members used here
+struct CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank   // the members used here
+{
+    char pad00[0x168];
+    layout::CombatPathingGoalPolicyFlank GoalData;   // 0x168
+    CombatPathingSearchPolicyFlank SearchData;   // 0x1a0
+};
+
 uint64_t CombatPathingRequest_ctor();
 uint64_t CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -11895,38 +11953,38 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank[];
 
-uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t self, uint64_t arGoalPolicy, uint64_t arSearchPolicy)
+uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank* self, layout::CombatPathingGoalPolicyFlank* arGoalPolicy, uint64_t arSearchPolicy)
 {
     CombatPathingRequest_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arGoalPolicy);
-    *reinterpret_cast<uint64_t*>(self + 0x168) = value391;
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x170) = value491;
-    const uint16_t value601 = *reinterpret_cast<const uint16_t*>(arGoalPolicy + 0x10);
-    *reinterpret_cast<uint16_t*>(self + 0x178) = static_cast<uint16_t>(static_cast<uint32_t>(value601));
-    const uint32_t value711 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x180) = value711;
-    const uint32_t value801 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x184) = value801;
-    const uint32_t value891 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x188) = value891;
-    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0x190) = value981;
-    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
+    CombatNavmeshSearch* value391 = arGoalPolicy->pSearch;
+    self->GoalData.pSearch = value391;
+    BSNavmesh* value491 = arGoalPolicy->Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value491;
+    const uint16_t value601 = arGoalPolicy->Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value601));
+    const uint32_t value711 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value711;
+    const uint32_t value801 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value801;
+    const uint32_t value891 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value891;
+    CombatTargetLocationSearch* value981 = arGoalPolicy->spTargetLocationSearch.m_pObject;
+    self->GoalData.spTargetLocationSearch.m_pObject = value981;
+    CombatTargetLocationSearch* value1091 = arGoalPolicy->spTargetLocationSearch.m_pObject;
     if (!(value1091 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1091)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x190) = value1091;
-    const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x198) = value1291;
-    const uint64_t value1401 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
+    self->GoalData.spTargetLocationSearch.m_pObject = value1091;
+    layout::CombatFlankingSearchData* value1291 = arGoalPolicy->spSearchData.m_pObject;
+    self->GoalData.spSearchData.m_pObject = value1291;
+    layout::CombatFlankingSearchData* value1401 = arGoalPolicy->spSearchData.m_pObject;
     if (!(value1401 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x198) = value1401;
-    CombatPathingSearchPolicyFlank_ctor(self + 0x1a0, arSearchPolicy);
-    return self;
+    self->GoalData.spSearchData.m_pObject = value1401;
+    CombatPathingSearchPolicyFlank_ctor(reinterpret_cast<uint64_t>(&self->SearchData), arSearchPolicy);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3
 

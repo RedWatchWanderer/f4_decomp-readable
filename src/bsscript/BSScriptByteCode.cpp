@@ -12,6 +12,7 @@
 #include "shared/TwoPointers.h"
 #include "types/BSBitWriter.h"
 #include "enums/BSScript_ByteCode_Argument_Type.h"
+#include "layout/ByteCode_Argument.h"
 
 // @f4 0x142788cb0  bsscript/BSScriptByteCode.cpp:79
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
@@ -70,17 +71,17 @@ TaggedValue& TaggedValue::BSScript_ByteCode_Argument_operator_assign_BSScriptByt
 namespace ns_BSScript_ByteCode_Argument_Swap {
 extern "C" void* imp_memcpy_s;
 
-extern "C" void BSScript_ByteCode_Argument_Swap(void* a, void* arOther)
+extern "C" void BSScript_ByteCode_Argument_Swap(layout::ByteCode_Argument* a, layout::ByteCode_Argument* arOther)
 {
     if (arOther == a) {
         return;
     }
     void* rbx = a;
-    uint32_t r8d = *static_cast<uint32_t*>(arOther);
-    uint32_t eax = *static_cast<uint32_t*>(a);
-    *static_cast<uint32_t*>(arOther) = eax;
-    *static_cast<uint32_t*>(a) = r8d;
-    void* rdi = static_cast<uint8_t*>(arOther) + 4;
+    uint32_t r8d = arOther->kType;
+    uint32_t eax = a->kType;
+    arOther->kType = eax;
+    a->kType = r8d;
+    void* rdi = reinterpret_cast<uint8_t*>(&arOther->cValBuffer);
     uint8_t ptempBufferA[8];
     reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(ptempBufferA, 8, rdi, 8);
     reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(rdi, 8, static_cast<uint8_t*>(rbx) + 4, 8);
@@ -132,9 +133,9 @@ extern "C" int BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty_address;
 
-extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* arsString)
+extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(layout::ByteCode_Argument* self, void* arsString)
 {
-    if (*reinterpret_cast<int*>(self) != 2) {
+    if (self->kType != 2) {
         int flags = BSFixedString_QEmptyString_local_static_guard;
         if ((flags & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
@@ -845,10 +846,12 @@ extern "C" uint32_t BSScript_ByteCode_PackedInstructionStream_Adopt(PackedInstru
 
 // @f4 0x14278a0d0  bsscript/BSScriptByteCode.cpp:920
 namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionCount {
+struct PackedInstructionStream { unsigned int uiNumInstructionBits; };   // the members used here
+
 extern void BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* context, unsigned int value);
-void BSScript_ByteCode_PackedInstructionStream_GetInstructionCount(unsigned int* value)
+void BSScript_ByteCode_PackedInstructionStream_GetInstructionCount(PackedInstructionStream* value)
 {
-    BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(value, *value);
+    BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(value, value->uiNumInstructionBits);
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionCount
 
@@ -1136,6 +1139,15 @@ bool PackedInstructionStream::ScanInstruction(BSBitReader& arStream, void (*apFu
 
 // @f4 0x14278a880  bsscript/BSScriptByteCode.cpp:898
 namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions {
+struct PackedInstructionStream   // the members used here
+{
+    unsigned int uiNumInstructionBits;   // 0x00
+    unsigned short usJumpTargetBitCount;   // 0x04
+    unsigned char ubLocalVariableBitCount;   // 0x06
+    unsigned char ubMemberVariableBitCount;   // 0x07
+    void* pkInstructions;   // 0x08
+};
+
 typedef uint64_t code_t(...);
 
 
@@ -1146,28 +1158,30 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void BSScript_ByteCode_Argument_ReleaseBitStream(int64_t *a1,uint32_t a2,uint64_t a3);
 uint64_t BSScript_ByteCode_PackedInstructionStream_ScanInstruction(int64_t a1,int64_t *a2,code_t *a3);
 
-void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *self)
+void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(PackedInstructionStream* self)
 {
   uint64_t u1;
   char c2;
   uint64_t stream[2];
 
-  u1 = *(uint64_t *)(self + 2);
+  u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
   stream[1] = 0;
   stream[0] = u1;
   do {
-    if ((uint32_t)((int)stream[1] + ((int)stream[0] - (int)u1) * 8) >= *self) break;
+    if ((uint32_t)((int)stream[1] + ((int)stream[0] - (int)u1) * 8) >= self->uiNumInstructionBits) break;
     c2 = (char)(BSScript_ByteCode_PackedInstructionStream_ScanInstruction((int64_t)(self),(int64_t *)(stream),(code_t (__cdecl *))(BSScript_ByteCode_Argument_ReleaseBitStream)));
   } while (c2 != '\0');
-  u1 = *(uint64_t *)(self + 2);
+  u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer),(uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(&MemoryManager_Instance_cbuffer),u1,0);
-  self[2] = 0;
-  self[3] = 0;
-  self[0] = 0;
-  self[1] = 0;
+  *reinterpret_cast<uint32_t*>(&self->pkInstructions) = 0;
+  reinterpret_cast<uint32_t*>(self)[3] = 0;
+  self->uiNumInstructionBits = 0;
+  self->usJumpTargetBitCount = 0;
+  self->ubLocalVariableBitCount = 0;
+  self->ubMemberVariableBitCount = 0;
   return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions

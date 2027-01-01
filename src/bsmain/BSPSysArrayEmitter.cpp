@@ -669,7 +669,7 @@ extern "C" void BSPSysArrayEmitter_SetObjectPointers(void* self, void* apObject)
 namespace ns_BSPSysArrayEmitter_GetAPoint {
 extern "C" {
 float BSRandom_Float0To1(void);
-void BSPSysArrayEmitter_GetPointFromObject(void* self, void* item, float* out, void* arg3);
+void BSPSysArrayEmitter_GetPointFromObject(void* self, void* item, NiPoint3* out, void* arg3);
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -687,10 +687,10 @@ struct BSPSysArrayEmitter {
     void** aObjects_m_pBase;
     uint16_t aObjects_m_usMaxSize;
     uint16_t aObjects_m_usSize;
-    void GetAPoint(float* out, void* arVel);
+    void GetAPoint(NiPoint3* out, void* arVel);
 };
 
-void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
+void BSPSysArrayEmitter::GetAPoint(NiPoint3* arPos, void* arVel)
 {
     uint32_t uitotal = aObjects_m_usSize;
     void* pobj;
@@ -707,9 +707,9 @@ void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
     if (eType != ::BSPSysArrayEmitter::PAT_VERTICES) {
         BSPSysArrayEmitter_GetPointFromObject(this, pobj, arPos, arVel);
     } else {
-        arPos[0] = NiPoint3_ZERO;
-        arPos[1] = NiPoint3_ZERO_y;
-        arPos[2] = NiPoint3_ZERO_z;
+        arPos->x = NiPoint3_ZERO;
+        arPos->y = NiPoint3_ZERO_y;
+        arPos->z = NiPoint3_ZERO_z;
     }
 }
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint

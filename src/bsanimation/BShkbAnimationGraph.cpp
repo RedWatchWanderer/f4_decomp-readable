@@ -73,6 +73,10 @@
 #include "types/hkbnpSerializedRagdollInterface.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/hkbnpPhysicsInterface.h"
+#include "types/hknpRagdoll.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BShkbUtils_SavedPoseMatchingGenData.h"
+#include "layout/NiQuaternion.h"
 
 // @f4 0x14161b6b0  bsanimation/BShkbAnimationGraph.cpp:99
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
@@ -2875,14 +2879,14 @@ namespace ns_BShkbAnimationGraph_GetVariableImpl_NiQuaternion {
 class BShkbAnimationGraph;
 extern "C" bool BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf(void* self, void* a2, void* out);
 
-extern "C" void BShkbAnimationGraph_GetVariableImpl_NiQuaternion(void* self, void* arVarName, float* arVal)
+extern "C" void BShkbAnimationGraph_GetVariableImpl_NiQuaternion(void* self, void* arVarName, layout::NiQuaternion* arVal)
 {
     float quat[4];
     if (BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf(self, arVarName, quat)) {
-        arVal[1] = quat[0];
-        arVal[2] = quat[1];
-        arVal[3] = quat[2];
-        arVal[0] = quat[3];
+        arVal->m_fX = quat[0];
+        arVal->m_fY = quat[1];
+        arVal->m_fZ = quat[2];
+        arVal->m_fW = quat[3];
     }
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_NiQuaternion
@@ -3375,16 +3379,19 @@ void BShkbAnimationGraph_GetRagdollPoseAABBImpl(const BShkbAnimationGraph* self,
 
 // @f4 0x141627b30  bsanimation/BShkbAnimationGraph.cpp:4025
 namespace ns_BShkbAnimationGraph_GetRagdollPhysicsWorldImpl {
+struct hkRefPtr_hknpRagdoll { hknpRagdoll* m_pntr; };   // the members used here
+struct hkbnpRagdollInterface { char pad00[0x18]; hkRefPtr_hknpRagdoll m_ragdoll; };   // the members used here
+
 class BShkbAnimationGraph;
-extern "C" void* BSRagdollUtils_GetNPRagdollInterface(void*);
+extern "C" hkbnpRagdollInterface* BSRagdollUtils_GetNPRagdollInterface(void*);
 void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(BShkbAnimationGraph* self, void** arpWorld, void** arpbhkWorld) {
     void* rag = *(void**)((const char*)self + 0x210);
-    void* pinterface = BSRagdollUtils_GetNPRagdollInterface(rag);
-    if (pinterface && *(void**)((char*)pinterface + 0x18)) {
+    hkbnpRagdollInterface* pinterface = BSRagdollUtils_GetNPRagdollInterface(rag);
+    if (pinterface && pinterface->m_ragdoll.m_pntr) {
         void* vt = *(void**)pinterface;
         void** v2 = (void**)vt;
         if (((bool(__fastcall*)(void*))v2[4])(pinterface)) {
-            void* p = *(void**)((char*)pinterface + 0x18);
+            void* p = pinterface->m_ragdoll.m_pntr;
             *arpWorld = *(void**)((char*)p + 0x18);
         }
     }
@@ -4193,9 +4200,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BShkbAnimationGraph_lambda_9d03d896_operator_call(HandleOwner* owner, void** aHandle)
+bool BShkbAnimationGraph_lambda_9d03d896_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -5755,13 +5762,13 @@ struct Payload5 {
     uint32_t e;
 };
 
-bool BSTScatterTableKernel_GetAt_SavedPoseMatchingGenData(HashTable5* table, HashEntry5* buckets, uint32_t hash, void** key, Payload5* out)
+bool BSTScatterTableKernel_GetAt_SavedPoseMatchingGenData(HashTable5* table, HashEntry5* buckets, uint32_t hash, BSFixedString* key, Payload5* out)
 {
     HashEntry5* found = 0;
     if (buckets != 0) {
         HashEntry5* entry = &buckets[(table->bucketCount - 1) & hash];
         if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
+            void* wanted = key->pData;
             do {
                 if (entry->key == wanted) {
                     found = entry;
@@ -13256,14 +13263,16 @@ Entry* BSTScatterTableBase_ctor_BSFixedString_bool(Entry* entry)
 
 // @f4 0x1416314f0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_short_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; short Value; };   // the members used here
+
 uint64_t BSFixedString_ctor_2();
 
-uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_short_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
+uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_short_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* self, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2();
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(aValue);
-    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    return self;
+    self->Value = static_cast<uint16_t>(static_cast<uint32_t>(value2));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_short_ctor
 
@@ -13936,23 +13945,31 @@ template BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedManualSelectorGene
 
 // @f4 0x141631c80  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_SavedPoseMatchingGenData {
+struct BSTScatterTableEntry_BSFixedString   // the members used here
+{
+    char pad00[0x8];
+    layout::BShkbUtils_SavedPoseMatchingGenData Value;   // 0x08
+    char pad1c[0x4];
+    BSTScatterTableEntry_BSFixedString* pNext;   // 0x20
+};
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSTScatterTableEntry_ctor_SavedPoseMatchingGenData(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
+uint64_t BSTScatterTableEntry_ctor_SavedPoseMatchingGenData(BSTScatterTableEntry_BSFixedString* self, uint64_t apNext, uint64_t aKey, layout::BShkbUtils_SavedPoseMatchingGenData* aValue)
 {
-    BSFixedString_ctor_2(self, aKey);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aValue + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x14) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(aValue + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value10;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = apNext;
-    return self;
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(self), aKey);
+    const uint32_t value2 = aValue->iCurrentMatch;
+    self->Value.iCurrentMatch = value2;
+    const uint32_t value4 = aValue->iBestMatch;
+    self->Value.iBestMatch = value4;
+    const uint32_t value6 = *reinterpret_cast<uint32_t*>(&aValue->fTimeSinceBetterMatch);
+    *reinterpret_cast<uint32_t*>(&self->Value.fTimeSinceBetterMatch) = value6;
+    const uint32_t value8 = *reinterpret_cast<uint32_t*>(&aValue->fError);
+    *reinterpret_cast<uint32_t*>(&self->Value.fError) = value8;
+    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(aValue) + 0x10);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x18) = value10;
+    self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString*>(apNext);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_SavedPoseMatchingGenData
 
@@ -14080,133 +14097,147 @@ Object* BSTScatterTableEntry_ctor_bool(Object* object, uint64_t apNext, BSFixedS
 
 // @f4 0x141632210  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_short {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_short(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_short(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_short
 
 // @f4 0x141632250  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_short {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString_short(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSFixedString_short(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_short
 
 // @f4 0x141632290  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_float {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString_float(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSFixedString_float(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_float
 
 // @f4 0x1416322d0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_ClipGeneratorSaveData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_ClipGeneratorSaveData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_ClipGeneratorSaveData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ClipGeneratorSaveData
 
 // @f4 0x141632310  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedDirectAtModifierData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedDirectAtModifierData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedDirectAtModifierData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedDirectAtModifierData
 
 // @f4 0x141632350  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedLayerGeneratorData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedLayerGeneratorData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedLayerGeneratorData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedLayerGeneratorData
 
 // @f4 0x141632390  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedLookAtModifierData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedLookAtModifierData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedLookAtModifierData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedLookAtModifierData
@@ -14242,95 +14273,105 @@ HeapHandle::HeapHandle()
 
 // @f4 0x141632410  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedPoseMatchingGenData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedPoseMatchingGenData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedPoseMatchingGenData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedPoseMatchingGenData
 
 // @f4 0x141632450  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedStateMachineData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedStateMachineData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedStateMachineData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedStateMachineData
 
 // @f4 0x141632490  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedSyncClipGenData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedSyncClipGenData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedSyncClipGenData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedSyncClipGenData
 
 // @f4 0x1416324d0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_SavedTweenerModifierData {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_SavedTweenerModifierData(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_SavedTweenerModifierData(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_SavedTweenerModifierData
 
 // @f4 0x141632510  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_bool {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString_bool(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSFixedString_bool(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_bool
@@ -15407,15 +15448,17 @@ SavedIntervalTransitionInfo* SavedIntervalTransitionInfo::BShkbUtils_SavedInterv
 
 // @f4 0x141633cc0
 namespace ns_BShkbUtils_SavedLayerData_ctor_BShkbAnimationGraph {
+struct SavedLayerData { char pad00[0x8]; float OnFraction; unsigned char FadingState; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*);
 
-void* BShkbUtils_SavedLayerData_ctor_BShkbAnimationGraph(void* apArg1, void* apArg2)
+void* BShkbUtils_SavedLayerData_ctor_BShkbAnimationGraph(SavedLayerData* apArg1, SavedLayerData* apArg2)
 {
     BSFixedString_ctor_2(apArg1, apArg2);
-    int value = *(int*)((uint8_t*)apArg2 + 8);
-    *(int*)((uint8_t*)apArg1 + 8) = value;
-    uint8_t flag = *(uint8_t*)((uint8_t*)apArg2 + 0xc);
-    *(uint8_t*)((uint8_t*)apArg1 + 0xc) = flag;
+    int value = *reinterpret_cast<int*>(&apArg2->OnFraction);
+    *reinterpret_cast<int*>(&apArg1->OnFraction) = value;
+    uint8_t flag = apArg2->FadingState;
+    apArg1->FadingState = flag;
     return apArg1;
 }
 }   // namespace ns_BShkbUtils_SavedLayerData_ctor_BShkbAnimationGraph

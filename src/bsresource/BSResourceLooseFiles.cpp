@@ -1740,14 +1740,16 @@ TranslatedPath* BSResource_TranslatedPath_ctor_BSFixedString(TranslatedPath* sel
 
 // @f4 0x141b85600  bsresource/BSResourceLooseFiles.cpp:125
 namespace ns_BSResource_TranslatedPath_ctor_BSResourceLooseFiles {
+struct TranslatedPath { char pad00[0x108]; const char* pFileName; const char* pEnd; };   // the members used here
+
 uint64_t BSResource_TranslatedPath_TranslatePath(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_TranslatedPath_ctor_BSResourceLooseFiles(uint64_t self, uint64_t apPath)
+uint64_t BSResource_TranslatedPath_ctor_BSResourceLooseFiles(TranslatedPath* self, uint64_t apPath)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x108) = apPath;
-    *reinterpret_cast<uint64_t*>(self + 0x110) = apPath;
-    BSResource_TranslatedPath_TranslatePath(apPath, self, self + 0x108, self + 0x110);
-    return self;
+    self->pFileName = reinterpret_cast<const char*>(apPath);
+    self->pEnd = reinterpret_cast<const char*>(apPath);
+    BSResource_TranslatedPath_TranslatePath(apPath, reinterpret_cast<uint64_t>(self), reinterpret_cast<uint64_t>(&self->pFileName), reinterpret_cast<uint64_t>(&self->pEnd));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSResource_TranslatedPath_ctor_BSResourceLooseFiles
 
@@ -4131,14 +4133,14 @@ extern "C" {
     int32_t BSSystemFile_DoSetEndOfFile();
 }
 
-void BSSystemFile_SetEndOfFile(int32_t* out_val) {
+void BSSystemFile_SetEndOfFile(BSSystemFile* out_val) {
     int32_t result = BSSystemFile_DoSetEndOfFile();
 
 
-    out_val[0] &= 0x80000000;
+    out_val->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    out_val->uiFlags |= result;
 }
 
 // @f4 0x141b87930  bsresource/BSResourceLooseFiles.cpp:401
@@ -4340,23 +4342,23 @@ namespace BSResource
 
 // @f4 0x141b87a90  bsresource/BSResourceLooseFiles.cpp:445
 namespace ns_BSResource_LooseFileAsyncBase_StartWrite {
-uint32_t BSSystemFile_DoWriteAsync(uint32_t* state, void* a, void* b, void* c, void* owner);
+uint32_t BSSystemFile_DoWriteAsync(BSSystemFile* state, void* a, void* b, void* c, void* owner);
 
 // src: reasoned
 struct LooseFileAsyncBase
 {
-    int32_t BSResource_LooseFileAsyncBase_StartWrite(void* a, void* b, void* c, uint32_t* state);
+    int32_t BSResource_LooseFileAsyncBase_StartWrite(void* a, void* b, void* c, BSSystemFile* state);
 
     uint8_t unk00[0x68];
     bool    done; // 0x68
 };
 
 // Runs the step, keeps its result in the low 31 bits of the state, and maps it to a status code.
-int32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_StartWrite(void* apBuffer, void* auiBytes, void* auiOffset, uint32_t* arFile)
+int32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_StartWrite(void* apBuffer, void* auiBytes, void* auiOffset, BSSystemFile* arFile)
 {
     done = false;
     uint32_t result = BSSystemFile_DoWriteAsync(arFile, apBuffer, auiBytes, auiOffset, this);
-    *arFile = (*arFile & 0x80000000) | result;
+    arFile->uiFlags = (arFile->uiFlags & 0x80000000) | result;
     switch (result)
     {
     case 0:

@@ -318,15 +318,17 @@ Pool* Pool::Init() {
 
 // @f4 0x141b8f1a0  bsresource/BSResourceReadBuffer.cpp:132
 namespace ns_BufferDesc_dtor {
+struct BufferDesc { char pad00[0x8]; void* pBase; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
-extern "C" void BufferDesc_dtor(void* self)
+extern "C" void BufferDesc_dtor(BufferDesc* self)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
+    void* ptr = self->pBase;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -383,15 +385,17 @@ BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
 
 // @f4 0x141b8f330  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy {
+struct BufferDesc { char pad00[0x8]; void* pBase; };   // the members used here
+
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
-extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(void* apPtr)
+extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(BufferDesc* apPtr)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apPtr) + 8);
+    void* ptr = apPtr->pBase;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -39,6 +39,15 @@
 #include "enums/BSContainer.h"
 #include "NiRefObject.h"
 #include "types/NiCollisionObject.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSPointerHandle_Projectile.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "layout/BShkbAnimationGraph.h"
+#include "layout/NiPointer_NiLight.h"
+#include "layout/hkRefPtr_hkbFootIkDriver.h"
+#include "layout/hkbCharacter.h"
 
 // @f4 0x140ed2b00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -1400,6 +1409,8 @@ bool KeyFlagPairArray::Remove(const KeyFlagPair& arValue)
 
 // @f4 0x140ed3f40  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_PlayerCharacter {
+struct BSTTuple { layout::NiPointer_NiLight First; bool Second; };   // the members used here
+
 extern "C" void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, int flag);
 
 struct Cls {
@@ -1409,7 +1420,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" bool RemoveFirstEqual_NiLight(Cls* arArray, void* arValue)
+extern "C" bool RemoveFirstEqual_NiLight(Cls* arArray, BSTTuple* arValue)
 {
     uint32_t count = arArray->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -1418,8 +1429,8 @@ extern "C" bool RemoveFirstEqual_NiLight(Cls* arArray, void* arValue)
         uint64_t offset = 0;
         for (; i < count && idx == 0xFFFFFFFF; ++i, offset += 0x10) {
             uint8_t* base = static_cast<uint8_t*>(arArray->data);
-            if (*reinterpret_cast<uint64_t*>(base + offset) == *reinterpret_cast<uint64_t*>(arValue)) {
-                if (base[offset + 8] == *(static_cast<uint8_t*>(arValue) + 8)) {
+            if (*reinterpret_cast<uint64_t*>(base + offset) == reinterpret_cast<uint64_t>(arValue->First.m_pObject)) {
+                if (base[offset + 8] == static_cast<uint8_t>(arValue->Second)) {
                     idx = i;
                 }
             }
@@ -1915,14 +1926,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_PlayerCharacter(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_PlayerCharacter(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_PlayerCharacter(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_PlayerCharacter(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_PlayerCharacter(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_PlayerCharacter(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_PlayerCharacter(object);
@@ -1941,14 +1952,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_PlayerCharacter_2(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_PlayerCharacter_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_PlayerCharacter_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_PlayerCharacter_2(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_PlayerCharacter_2(object);
@@ -5424,19 +5435,21 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 
 // @f4 0x140ed8210  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_VatsEffectTarget {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_VatsEffectTarget(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_VatsEffectTarget(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_VatsEffectTarget
@@ -9336,6 +9349,17 @@ void BSTEventSource_PositionPlayerEvent_dtor(Object* object) {
 
 // @f4 0x140edbea0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SayOnceTimeStampStruct {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -9344,11 +9368,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_SayOnceTimeStampStruct(uint8_t* self)
+void BSTScatterTableBase_dtor_SayOnceTimeStampStruct(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
@@ -9357,17 +9381,19 @@ void BSTScatterTableBase_dtor_SayOnceTimeStampStruct(uint8_t* self)
             }
             entries += 24;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_SayOnceTimeStampStruct
@@ -9427,6 +9453,17 @@ void BSTScatterTableBase_dtor_QuestTargetArray(Collection* object)
 
 // @f4 0x140edc020  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CrimeGoldStruct {
+struct BSTScatterTableEntry_TESFaction;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_TESFaction* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -9435,11 +9472,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_CrimeGoldStruct(uint8_t* self)
+void BSTScatterTableBase_dtor_CrimeGoldStruct(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
@@ -9448,17 +9485,19 @@ void BSTScatterTableBase_dtor_CrimeGoldStruct(uint8_t* self)
             }
             entries += 32;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CrimeGoldStruct
@@ -10311,13 +10350,13 @@ struct Cls {
     void* unk00;
 };
 
-extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGraphJigglerModifiersFunctor(Cls* self, void** other)
+extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGraphJigglerModifiersFunctor(Cls* self, layout::BSTSmartPointer_BShkbAnimationGraph* other)
 {
-    void* p = *other;
+    void* p = other->pPtr;
     if (p != nullptr) {
         void* r = BShkbAnimationGraph_GetGraphTypeImpl(p);
         if (*static_cast<void**>(r) == BShkbAnimationGraph_GraphTypeName) {
-            void* a = *other;
+            void* a = other->pPtr;
             void* b = self->unk00;
             struct {
                 void* vtable;
@@ -10745,15 +10784,17 @@ bool ResetJigglerWSModifiersFunctor_Invoke(void* a1, void* a2, JigglerWSModifier
 
 // @f4 0x140ede220  game/ai/PlayerCharacter.cpp:5542
 namespace ns_SetIsFirstPersonActiveVarFunctor_operator_call {
-uint64_t hkbFootIkDriver_setDisabled(uint64_t, uint32_t);
+struct SetIsFirstPersonActiveVarFunctor { bool bFirstPersonActive; };   // the members used here
 
-uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(uint64_t arg1, uint64_t arhkbGraph)
+uint64_t hkbFootIkDriver_setDisabled(hkbFootIkDriver*, uint32_t);
+
+uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(SetIsFirstPersonActiveVarFunctor* arg1, layout::BShkbAnimationGraph* arhkbGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhkbGraph + 0x220);
+    hkbFootIkDriver* value1 = arhkbGraph->CharacterInstance.m_footIkDriver.m_pntr;
     if (value1 == 0) {
         return BSContainer::Stop;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value2 = arg1->bFirstPersonActive;
     hkbFootIkDriver_setDisabled(value1, static_cast<uint32_t>(value2));
     return BSContainer::Stop;
 }
@@ -10772,7 +10813,7 @@ bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* apCaster)
 
 // @f4 0x140ede270  game/ai/PlayerCharacter.cpp:16346
 uint64_t InventoryInterface_Handle_ctor_TESBoundObject(uint64_t, uint64_t, uint64_t);
-uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
+uint64_t BGSInventoryItem_SumStackCounts(BGSInventoryItem*);
 uint64_t BSTEventSource_InventoryInterface_CountChangedEvent_Notify(uint64_t, uint64_t);
 uint64_t InventoryInterface_Handle_dtor(uint64_t);
 
@@ -10780,7 +10821,7 @@ extern uint32_t hPlayer_2;
 extern uint64_t pPlayer_2;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg2)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -10792,7 +10833,7 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     uint32_t localState2;
     uint32_t localState3;
     const uint32_t value1 = hPlayer_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
     localState3 = value1;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
     const uint64_t value5 = pPlayer_2;
@@ -11250,6 +11291,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SayOnceTimeStampStruct(OwnedObje
 
 // @f4 0x140ede970
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestTargetArray {
+struct BSTScatterTableEntry_TESQuest { char pad00[0x10]; BSTScatterTableEntry_TESQuest* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11264,10 +11307,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_QuestTargetArray(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_QuestTargetArray(BSTScatterTableEntry_TESQuest* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -11304,6 +11347,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CrimeGoldStruct(Object* apObject
 
 // @f4 0x140edea10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct {
+struct BSTScatterTableEntry_TESFaction { char pad00[0x10]; BSTScatterTableEntry_TESFaction* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11318,10 +11363,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct(BSTScatterTableEntry_TESFaction* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -11329,6 +11374,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct(void** 
 
 // @f4 0x140edea60
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StolenItemValueStruct {
+struct BSTScatterTableEntry_TESFaction { char pad00[0x10]; BSTScatterTableEntry_TESFaction* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11343,10 +11390,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_StolenItemValueStruct(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_StolenItemValueStruct(BSTScatterTableEntry_TESFaction* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -11397,6 +11444,8 @@ SharedScriptStorageOwner* DestroySharedScriptStorageOwner(SharedScriptStorageOwn
 
 // @f4 0x140edeb60
 namespace ns_BSTTuple_NiPointer_NiLight_bool_scalar_deleting_dtor {
+struct BSTTuple { layout::NiPointer_NiLight First; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11411,13 +11460,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTTuple_NiPointer_NiLight_bool_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* BSTTuple_NiPointer_NiLight_bool_scalar_deleting_dtor(BSTTuple* self, uint32_t flags) {
+    NiLight* ref = self->First.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -12704,9 +12753,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Projectile(UInt32Array* array, const uint32_t* aValue)
+uint32_t BSTArray_Add_BSPointerHandle_Projectile(UInt32Array* array, const layout::BSPointerHandle_Projectile* aValue)
 {
-	return array->PushBack(*aValue);
+	return array->PushBack(aValue->iBits);
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_Projectile
 

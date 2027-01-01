@@ -50,6 +50,8 @@
 #include "types/BGSDecalNode.h"
 #include "types/BSTempEffect.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -2242,6 +2244,10 @@ extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEf
 
 // @f4 0x140182dc0  shared/misc/BGSDecalManager.cpp:1324
 namespace ns_BGSDecalEmitter_dtor {
+class BSTempEffectParticle;
+struct NiPointer_BSTempEffectParticle { BSTempEffectParticle* m_pObject; };   // the members used here
+struct BGSDecalEmitter { char pad00[0x10]; NiPointer_BSTempEffectParticle spParticleData; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -2257,18 +2263,18 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-void BGSDecalEmitter_dtor(uint64_t self)
+void BGSDecalEmitter_dtor(BGSDecalEmitter* self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    BSTempEffectParticle* value131 = self->spParticleData.m_pObject;
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
+        self->spParticleData.m_pObject = nullptr;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    BSTempEffectParticle* value421 = self->spParticleData.m_pObject;
     if (!(value421 == 0)) {
         const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue511 != 0)) {
@@ -6155,15 +6161,15 @@ unsigned int BGSDecalEmitter::GetFinished() {
 
 // @f4 0x140187640  bsmain/bspointerhandlesmartpointer.h:88
 namespace ns_BSPointerHandleSmartPointer_GetHandle {
-uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint64_t, uint64_t);
+uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint64_t, layout::TESObjectREFR*);
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t BSPointerHandleSmartPointer_GetHandle(uint64_t arg1, uint64_t arg2)
+uint64_t BSPointerHandleSmartPointer_GetHandle(layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(arg1->m_pObject);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x28);
+        const uint32_t value2 = value1->m_uiRefCount;
         if (!((value2 & 0x3ff) != 0)) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             *reinterpret_cast<uint32_t*>(arg2) = value3;

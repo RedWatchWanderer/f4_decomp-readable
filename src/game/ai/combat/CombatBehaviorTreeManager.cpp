@@ -25,16 +25,23 @@
 #include "shared/TableEntry.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTree.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatBehaviorThread.h"
 
 // @f4 0x1410c9ee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorTreeManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTreeManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorTreeManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTreeManager_lambda_3917b636_operator_call
@@ -859,10 +866,10 @@ namespace ns_CombatBehaviorTreeManager_lambda_2e4f0956_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTreeManager_lambda_2e4f0956_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorTreeManager_lambda_2e4f0956_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTreeManager_lambda_2e4f0956_operator_call
@@ -872,10 +879,10 @@ namespace ns_CombatBehaviorTreeManager_lambda_c0b5cb0f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorTreeManager_lambda_c0b5cb0f_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorTreeManager_lambda_c0b5cb0f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorTreeManager_lambda_c0b5cb0f_operator_call
@@ -1510,16 +1517,16 @@ extern "C" {
     void CombatBehaviorParallel_dtor(void* param1);
 }
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_self, void* param_arg1) {
-    uint32_t* arg1_uint32 = (uint32_t*)param_arg1;
-    uint32_t val = arg1_uint32[3];
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_self, layout::CombatBehaviorThread* param_arg1) {
+    layout::CombatBehaviorThread* arg1_uint32 = param_arg1;
+    uint32_t val = arg1_uint32->Stack.uiSize;
 
-    uint64_t* base_ptr = (uint64_t*)param_arg1;
-    void* target_ptr = (void*)(base_ptr[0] + (val - 0x20));
+    layout::CombatBehaviorThread* base_ptr = param_arg1;
+    void* target_ptr = (void*)(reinterpret_cast<uint64_t>(base_ptr->Stack.pBuffer) + (val - 0x20));
 
     CombatBehaviorParallel_dtor(target_ptr);
 
-    arg1_uint32[3] -= 0x20;
+    arg1_uint32->Stack.uiSize -= 0x20;
 }
 
 // @f4 0x1410cb120  bscore/BSTScatterTable.h:301
@@ -1565,16 +1572,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

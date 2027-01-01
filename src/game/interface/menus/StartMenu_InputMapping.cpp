@@ -12,6 +12,10 @@
 #include "shared/ScatterEntry.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/StartMenuBase.h"
+#include "BSFixedString.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/Ptr_Movie.h"
 
 // @f4 0x140bbf720  game/interface/menus/StartMenu_InputMapping.cpp:181
 namespace ns_StartMenuBase_SendInputMappings {
@@ -45,6 +49,9 @@ void StartMenuBase::StartMenuBase_SendInputMappings()
 
 // @f4 0x140bbf730  game/interface/menus/StartMenu_InputMapping.cpp:188
 namespace ns_StartMenuBase_StartRemapMode {
+struct Value { char pad00[0x20]; };   // the members used here
+struct StartMenuBase { char pad00[0x20]; Value MenuObj; layout::Ptr_Movie pUIMovie; };   // the members used here
+
 void BSInputEventQueue_RestartTimeCount(char*, char*);
 void Scaleform_RefCountImpl_AddRef(char*);
 void Scaleform_GFx_Movie_Release(char*);
@@ -57,22 +64,22 @@ extern char* nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName;
 extern char* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_StartRemapMode(char* self, char* astrRemapEventName, char* arEntryList)
+void StartMenuBase_StartRemapMode(StartMenuBase* self, char* astrRemapEventName, char* arEntryList)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     BSInputEventQueue_RestartTimeCount(value1, nsStartMenu_InputMapping_RemappingHandler_G);
-    char* value3 = *reinterpret_cast<char**>((self + 0x40));
+    layout::Movie* value3 = self->pUIMovie.pObject;
     if (value3 != 0) {
-        Scaleform_RefCountImpl_AddRef(value3);
+        Scaleform_RefCountImpl_AddRef(reinterpret_cast<char*>(value3));
     }
     char* value6 = nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
     if (value6 != 0) {
         Scaleform_GFx_Movie_Release(value6);
     }
-    nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject = value3;
+    nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject = reinterpret_cast<char*>(value3);
     nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName = astrRemapEventName;
     Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, arEntryList);
-    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, (self + 0x20));
+    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, (reinterpret_cast<char*>(&self->MenuObj)));
 }
 }   // namespace ns_StartMenuBase_StartRemapMode
 
@@ -146,7 +153,7 @@ extern uint32_t UserEvents_QMove_local_static_guard;
 extern uint8_t bInvertMovementThumbstick_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_ResetControlsToDefaults(char* self)
+void StartMenuBase_ResetControlsToDefaults(StartMenuBase* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_ClearRemappings(value1);
@@ -163,7 +170,7 @@ void StartMenuBase_ResetControlsToDefaults(char* self)
         uint32_t value10 = 0xC - 0xa;
         ControlMap_RemapButton(value9, UserEvents_QMove_MoveStr, value10, 0xC);
     }
-    *((self + 0x221)) = 1;
+    self->bControlsChanged = true;
 }
 }   // namespace ns_StartMenuBase_ResetControlsToDefaults
 
@@ -182,10 +189,10 @@ namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue, void** aHandle)
+bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call
@@ -195,10 +202,10 @@ namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue, void** aHandle)
+bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call
@@ -685,10 +692,10 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, const void** aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, const BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry* found = 0;
     HashEntry* buckets = table->buckets;
@@ -696,7 +703,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable*
         HashEntry* entry = &buckets[(table->mask - 1) & (uint64_t)hash];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }

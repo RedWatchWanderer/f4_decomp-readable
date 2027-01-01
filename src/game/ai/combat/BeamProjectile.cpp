@@ -46,16 +46,22 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BSVisit.h"
 #include "types/TBO_InstanceData.h"
+#include "types/bhkCollisionQueryResultHandle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140fa4180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BeamProjectile_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_3917b636_operator_call
@@ -81,9 +87,9 @@ bool BeamProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }   // namespace ns_BeamProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fa4e60  game/ai/combat/BeamProjectile.cpp:573
-bool BeamProjectile_GetCastResultValid(const void* self)
+bool BeamProjectile_GetCastResultValid(const BeamProjectile* self)
 {
-    return *reinterpret_cast<const uint64_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffffffffffffffffULL;
+    return self->hCastResult.ullData != 0xffffffffffffffffULL;
 }
 
 // @f4 0x140fa4e80  game/ai/combat/BeamProjectile.cpp:478
@@ -941,10 +947,10 @@ namespace ns_BeamProjectile_lambda_f53c9304_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_f53c9304_operator_call(unsigned int* apValue, void** aHandle)
+bool BeamProjectile_lambda_f53c9304_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_f53c9304_operator_call
@@ -954,10 +960,10 @@ namespace ns_BeamProjectile_lambda_7c6265b1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BeamProjectile_lambda_7c6265b1_operator_call(unsigned int* apValue, void** aHandle)
+bool BeamProjectile_lambda_7c6265b1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BeamProjectile_lambda_7c6265b1_operator_call
@@ -1717,6 +1723,8 @@ BSVisit::BSVisitControl RegisterProceduralGeomFunctor::operator()(NiNode* apNode
 
 // @f4 0x140fa6b20  game/ai/combat/BeamProjectile.cpp:244
 namespace ns_ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call {
+struct UpdateGeometryBoundFunc { float fScale; };   // the members used here
+
 extern "C" void ScaleBeamUtil_UpdateBound(void* self, float value);
 
 struct Vtbl {
@@ -1728,11 +1736,11 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(float* self, Obj* apGeometry)
+extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(UpdateGeometryBoundFunc* self, Obj* apGeometry)
 {
     void* result = apGeometry->vtable->fn88(apGeometry);
     if (result == nullptr) {
-        ScaleBeamUtil_UpdateBound(apGeometry, *self);
+        ScaleBeamUtil_UpdateBound(apGeometry, self->fScale);
     }
     return BSVisit::Continue;
 }

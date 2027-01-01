@@ -1751,9 +1751,11 @@ int BSTHashMapBase_QSize_BSNavmeshInfo_uint(Obj* self) { return self->m_a - self
 
 // @f4 0x1425178c0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSNavmeshInfo_uint {
+struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
-    return fields[1] - fields[2];
+uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
+    return fields->uiSize - fields->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSNavmeshInfo_uint
 

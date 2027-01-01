@@ -12,6 +12,9 @@
 #include "TESObjectREFR.h"
 #include "types/TeleportPath.h"
 #include "enums/BSContainer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/CrimeGoldStruct.h"
+#include "types/SayOnceTimeStampStruct.h"
 
 // @f4 0x140ec6040  game/ai/PlayerCharacter.cpp:7537
 namespace ns_SetMapMarkerHelper {
@@ -142,42 +145,45 @@ unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1*
 }   // namespace ns_PlayerCharacter_lambda_81847629_operator_call
 
 // @f4 0x140ec6260  game/ai/PlayerCharacter.cpp:8426
+namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call {
+struct lambda_6b9492dc { BGSSaveFormBuffer** apSaveGameBuffer; };   // the members used here
+
 void BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint64_t);
 void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *self,uint64_t *pfaction,uint32_t *crimegoldData)
+uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uint64_t *pfaction,CrimeGoldStruct* crimegoldData)
 {
   uint32_t value1;
   int64_t value2;
   uint32_t value3;
 
-  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)*self), (uint64_t)(*pfaction), (uint64_t)(0));
-  value1 = *crimegoldData;
-  value2 = *(int64_t *)*self;
+  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)self->apSaveGameBuffer), (uint64_t)(*pfaction), (uint64_t)(0));
+  value1 = crimegoldData->iViolent;
+  value2 = *(int64_t *)self->apSaveGameBuffer;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*self;
-  value1 = crimegoldData[1];
+  value2 = *(int64_t *)self->apSaveGameBuffer;
+  value1 = crimegoldData->iNonViolent;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*self;
-  value1 = crimegoldData[2];
+  value2 = *(int64_t *)self->apSaveGameBuffer;
+  value1 = crimegoldData->iTotalNonViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*self;
-  value1 = crimegoldData[3];
+  value2 = *(int64_t *)self->apSaveGameBuffer;
+  value1 = crimegoldData->iTotalViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
@@ -186,6 +192,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *self,uint64_t *
   *(uint32_t *)(value2 + 0x14) = value3;
   return 1;
 }
+}   // namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call
 
 // @f4 0x140ec6380  game/ai/PlayerCharacter.cpp:8435
 namespace ns_PlayerCharacter_lambda_b978f028_operator_call {
@@ -279,14 +286,14 @@ struct Cls {
     Buf** unk00;
 };
 
-extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t* uiinfoID, uint32_t* sayoncetimestampData)
+extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t* uiinfoID, SayOnceTimeStampStruct* sayoncetimestampData)
 {
     uint32_t edx = *uiinfoID;
     Buf* buf = *self->unk00;
     BGSSaveGameBuffer_SaveFormID(buf, edx, 0);
 
     Buf* buf2 = *self->unk00;
-    uint32_t ebp = *sayoncetimestampData;
+    uint32_t ebp = sayoncetimestampData->uiDate;
     uint32_t edi = buf2->unk14 + 4;
     if (edi > buf2->unk10) {
         BGSSaveGameBuffer_ExpandBuffer(buf2, edi);
@@ -295,7 +302,7 @@ extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t
     buf2->unk14 = edi;
 
     Buf* buf3 = *self->unk00;
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(sayoncetimestampData) + 4);
+    float xmm6 = sayoncetimestampData->fHour;
     uint32_t edi2 = buf3->unk14 + 4;
     if (edi2 > buf3->unk10) {
         BGSSaveGameBuffer_ExpandBuffer(buf3, edi2);

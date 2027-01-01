@@ -11,6 +11,9 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
 #include "shared/StreamBuffer.h"
+#include "layout/BSScript_StructTypeInfo.h"
+#include "layout/BSTArray_StructVar.h"
+#include "layout/BSTSmartPointer_StructTypeInfo.h"
 
 // @f4 0x14271b7e0  bsscript/BSScriptStruct.cpp:36
 namespace ns_BSScript_Struct_dtor {
@@ -250,10 +253,18 @@ void BSScript_Struct_Construct(Object* object)
 
 // @f4 0x14271c4b0  bsscript/BSScriptStruct.cpp:323
 namespace ns_BSScript_Struct_Reset {
+struct Struct   // the members used here
+{
+    char pad00[0x10];
+    layout::BSTSmartPointer_StructTypeInfo pType;   // 0x10
+    bool bConstructed;   // 0x18
+    bool bValid;   // 0x19
+};
+
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_StructTypeInfo_ConstructInstanceVars(uint64_t, uint64_t);
 
-void BSScript_Struct_Reset(int64_t self)
+void BSScript_Struct_Reset(Struct* self)
 
 {
 
@@ -265,15 +276,15 @@ void BSScript_Struct_Reset(int64_t self)
 
   bool value4;
 
-  if (*(char *)(self + 0x18) != '\0') {
+  if (static_cast<char>(self->bConstructed) != '\0') {
 
-    value1 = *(uint32_t *)(*(int64_t *)(self + 0x10) + 0x30);
+    value1 = self->pType.pPtr->VariablesA.iSize;
 
     if (value1 != 0) {
 
       value3 = (uint64_t)value1;
 
-      value2 = self + 0x20;
+      value2 = reinterpret_cast<int64_t>(self) + 0x20;
 
       do {
 
@@ -287,19 +298,19 @@ void BSScript_Struct_Reset(int64_t self)
 
     }
 
-    *(uint8_t *)(self + 0x18) = 0;
+    self->bConstructed = false;
 
   }
 
-  value4 = *(int *)(*(int64_t *)(self + 0x10) + 0x68) == 3;
+  value4 = self->pType.pPtr->eLinkedValid == 3;
 
-  *(bool *)(self + 0x19) = value4;
+  self->bValid = value4;
 
   if (value4) {
 
-    BSScript_StructTypeInfo_ConstructInstanceVars((uint64_t)(*(int64_t *)(self + 0x10)),(uint64_t)(self + 0x20));
+    BSScript_StructTypeInfo_ConstructInstanceVars((uint64_t)(self->pType.pPtr),(uint64_t)(reinterpret_cast<int64_t>(self) + 0x20));
 
-    *(uint8_t *)(self + 0x18) = 1;
+    self->bConstructed = true;
 
   }
 
@@ -310,21 +321,23 @@ void BSScript_Struct_Reset(int64_t self)
 
 // @f4 0x14271c530  bsscript/BSScriptStruct.cpp:333
 namespace ns_BSScript_Struct_DestructVariables {
+struct Struct { char pad00[0x10]; layout::BSTSmartPointer_StructTypeInfo pType; bool bConstructed; };   // the members used here
+
 uint64_t BSScript_Variable_Cleanup(uint64_t);
 
-void BSScript_Struct_DestructVariables(uint64_t self)
+void BSScript_Struct_DestructVariables(Struct* self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t value61 = self->bConstructed;
     if (value61 == 0) {
         return;
     } else {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(value151 + 0x30);
+        layout::BSScript_StructTypeInfo* value151 = self->pType.pPtr;
+        const uint32_t value191 = value151->VariablesA.iSize;
         if (value191 == 0) {
-            *reinterpret_cast<uint8_t*>(self + 0x18) = 0;
+            self->bConstructed = false;
             return;
         } else {
-            uint64_t loopValue1 = self + 0x20;
+            uint64_t loopValue1 = reinterpret_cast<uint64_t>(self) + 0x20;
             uint64_t loopValue2 = static_cast<uint64_t>(value191);
             for (;;) {
                 BSScript_Variable_Cleanup(loopValue1);
@@ -333,7 +346,7 @@ void BSScript_Struct_DestructVariables(uint64_t self)
                 if (loopValue2 != 0) {
                     continue;
                 } else {
-                    *reinterpret_cast<uint8_t*>(self + 0x18) = 0;
+                    self->bConstructed = false;
                     return;
                 }
             }

@@ -11,6 +11,7 @@
 #include "types/ImageSpaceEffectModMenu.h"
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142890090  bsshader/ImageSpaceEffectModMenu.cpp:43
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -383,9 +384,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, void** aHandle)
+bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

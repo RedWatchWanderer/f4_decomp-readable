@@ -33,6 +33,9 @@
 #include "types/MagicCaster.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/RefrInteraction.h"
+#include "NiAVObject.h"
+#include "layout/ExtraAttachedArrows3D_DataItem.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x1400ad5b0  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -6026,19 +6029,19 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-void ExtraAttachedArrows3D_DataItem_Clear(uint64_t self)
+void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem* self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
+    NiAVObject* value131 = self->spArrow3D.m_pObject;
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+        self->spArrow3D.m_pObject = nullptr;
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue261 != 0)) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    self->uiTimeStamp = 0;
+    self->pSource = nullptr;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_Clear
 
@@ -7460,10 +7463,12 @@ uint8_t* BSTScatterTableKernel_HashToEntry_BSTSetKeyValuePolicy_BSTScatterTableH
 
 // @f4 0x1400b3240  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 

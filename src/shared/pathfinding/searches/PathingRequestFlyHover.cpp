@@ -19,6 +19,7 @@
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
 #include "types/BSPathingStreamWrite.h"
+#include "layout/BSTArray_BSPathingGoal.h"
 
 // @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -415,15 +416,15 @@ template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::CopyTo<BSPathingGo
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator {
 extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(void* dst, uint8_t* arVal)
+uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(void* dst, layout::BSTArray_BSPathingGoal* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(dst)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingGoal_Write(*reinterpret_cast<uint8_t**>(arVal) + off, dst);
+            BSPathingGoal_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, dst);
             off += 80;
             --n;
         } while (n);
@@ -1400,15 +1401,15 @@ template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::SetSize(uint32_t);
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write {
 extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 
-uint8_t BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write(void* arStream, uint8_t* arVal)
+uint8_t BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write(void* arStream, layout::BSTArray_BSPathingGoal* arVal)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(arVal + 16);
+    uint32_t count = arVal->iSize;
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(count);
     if (count) {
         uint64_t off = 0;
         uint64_t n = count;
         do {
-            BSPathingGoal_Write(*reinterpret_cast<uint8_t**>(arVal) + off, arStream);
+            BSPathingGoal_Write(reinterpret_cast<uint8_t*>(arVal->pBuffer) + off, arStream);
             off += 80;
             --n;
         } while (n);

@@ -67,16 +67,32 @@
 #include "types/MovementAvoidBoxResultSignal.h"
 #include "types/VATS.h"
 #include "TESObjectREFR.h"
+#include "layout/BGSSaveLoadManager.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSScript_BoundScript.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/BSTArray_BGSSaveLoadFileEntry.h"
+#include "layout/BSTArray_char.h"
+#include "layout/BSTHashMap_unsigned_int64.h"
+#include "layout/BSTScatterTableEntry_unsigned_int64.h"
+#include "layout/BSTSmartPointer_BoundScript.h"
+#include "layout/TES.h"
 
 // @f4 0x140cec3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call
@@ -465,15 +481,18 @@ unsigned int BGSSaveLoadManager::GetSaveFileSize(unsigned __int64 apFileName)
 
 // @f4 0x140ced400  game/savegame/BGSSaveLoadManager.cpp:1289
 namespace ns_BGSSaveLoadManager_SaveGameOnMemory {
+struct BGSSaveLoadHistory { layout::BSTArray_char Notes; };   // the members used here
+struct BGSSaveLoadGame { char pad00[0x320]; BGSSaveLoadHistory History; };   // the members used here
+
 // BGSSaveLoadManager_SaveGameOnMemory: BGSSaveLoadManager::SaveGameOnMemory  // src: PC_PDB_2019 0x140ced400
 
-extern unsigned __int64 pSaveLoadGame;  // pSaveLoadGame
+extern BGSSaveLoadGame* pSaveLoadGame;  // pSaveLoadGame
 extern unsigned __int64 pPlayer_2;  // pPlayer.m_pObject
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
-void BGSSaveLoadGame_CleanupExpiredData(unsigned __int64);                     // BGSSaveLoadGame::CleanupExpiredData
-void BGSSaveLoadGame_SaveGame(unsigned __int64, __int64, bool);      // BGSSaveLoadGame::SaveGame
+void BGSSaveLoadGame_CleanupExpiredData(BGSSaveLoadGame*);                     // BGSSaveLoadGame::CleanupExpiredData
+void BGSSaveLoadGame_SaveGame(BGSSaveLoadGame*, __int64, bool);      // BGSSaveLoadGame::SaveGame
 void BGSSaveLoadHistory_Rewind(unsigned __int64, unsigned int);       // BGSSaveLoadHistory::Rewind
 void BGSSaveLoadManager_GetFullPath(__int64, const char*, char*, bool);    // BGSSaveLoadManager::GetFullPath
 void BGSSaveLoadManager_GenerateSaveFileName(__int64, char*, bool, int);            // BGSSaveLoadManager::GenerateSaveFileName
@@ -565,7 +584,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
     char pfileNameCopy[272];
     strcpy_s(pfileNameCopy, 0x104, file->pSaveFileName);
 
-    unsigned int ihistoryCount = *(unsigned int*)(pSaveLoadGame + 0x330);
+    unsigned int ihistoryCount = pSaveLoadGame->History.Notes.iSize;
     BGSSaveLoadManager_StartSaveGame((__int64)apThis);
     BGSSaveLoadGame_CleanupExpiredData(pSaveLoadGame);
 
@@ -588,7 +607,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
         BGSSaveLoadStatsMap_OutputSaveLoadStats(pfullFileName, auiOutputStats);
     }
 
-    BGSSaveLoadHistory_Rewind(pSaveLoadGame + 0x320, ihistoryCount);
+    BGSSaveLoadHistory_Rewind(reinterpret_cast<unsigned __int64>(&pSaveLoadGame->History), ihistoryCount);
 
     if (apFile != apThis->pSaveLoadFile && apThis->bIsSaveListBuilt)
     {
@@ -1185,11 +1204,11 @@ bool HasSaveFile()
 namespace ns_BGSSaveLoadManager_DeleteSaveGameList {
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_DeleteSaveGameList(uint64_t self)
+uint64_t BGSSaveLoadManager_DeleteSaveGameList(layout::BGSSaveLoadManager* self)
 {
-    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((self + 8), 1);
-    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
+    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->SaveGameListA)), 1);
+    self->bIsSaveListBuilt = false;
+    self->iSaveGameCount = 0;
     return callResult1;
 }
 }   // namespace ns_BGSSaveLoadManager_DeleteSaveGameList
@@ -1787,16 +1806,16 @@ void BGSSaveLoadManager::BGSSaveLoadManager_SetMostRecentSaveGame(const char* ap
 
 // @f4 0x140cf0170  game/savegame/BGSSaveLoadManager.cpp:2903
 namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame {
-bool LoadGameJob_Run(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
+bool LoadGameJob_Run(layout::BGSSaveLoadManager*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSSaveLoadManager_LoadMostRecentSaveGame(char* self)
+bool BGSSaveLoadManager_LoadMostRecentSaveGame(layout::BGSSaveLoadManager* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
+    char* value1 = self->pMostRecentSaveGame;
     if (value1 == 0) {
         return false;
     }
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x68));
+    uint32_t value2 = self->iMostRecentSaveGameDeviceID;
     bool result3 = LoadGameJob_Run(self, value1, value2, 0, 0x1, 0x0);
     return result3;
 }
@@ -2267,13 +2286,13 @@ void BGSSaveLoadManager::QueueCheckAvailableDiskSpace()
 
 // @f4 0x140cf18c0  game/savegame/BGSSaveLoadManager.cpp:2919
 namespace ns_BGSSaveLoadManager_FillPlayerIDNameMap {
-uint32_t BGSSaveLoadManager_BuildSaveGameList(char*, uint32_t);
+uint32_t BGSSaveLoadManager_BuildSaveGameList(layout::BGSSaveLoadManager*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(char* self)
+uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(layout::BGSSaveLoadManager* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x7C));
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x80));
+    uint32_t value1 = self->PlayerIDNameMap.uiSize;
+    uint32_t value2 = self->PlayerIDNameMap.uiFree;
     if (value1 == value2) {
         return BGSSaveLoadManager_BuildSaveGameList(self, 0);
     }
@@ -2728,7 +2747,7 @@ extern uint8_t * __restrict BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSav
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UIBlurManager;
 extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
 extern uint64_t cBuffer_8_BGSSaveLoadManager;
-extern uint64_t tes_2;
+extern layout::TES* tes_2;
 extern uint64_t TaskQueueInterface_pInstance;
 extern uint64_t pIOManager_2;
 extern unsigned char atexit_BSPathManager_QInstance_instance_address[];
@@ -2739,7 +2758,7 @@ extern uint64_t cBuffer_48_BGSSaveLoadManager;
 
 extern "C" {
 void BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
-uint64_t GridCellArray_PerformQueuedCellAttachDetach(int64_t a1,char a2);
+uint64_t GridCellArray_PerformQueuedCellAttachDetach(GridCellArray* a1,char a2);
 void* BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(void*, void*);
 void BSTEventSource_ClearQuickContainerEvent_Notify(void*, unsigned char*);
 uint64_t TaskQueueInterface_ForceFlushQueues(int64_t *a1);
@@ -2754,7 +2773,7 @@ void BSPathManager_Pause(uint64_t *a1);
 
 void BGSSaveLoadManager_StartSaveGame(uint64_t self)
 {
-  GridCellArray_PerformQueuedCellAttachDetach(*(uint64_t *)(tes_2 + 0x18),1);
+  GridCellArray_PerformQueuedCellAttachDetach(tes_2->pGridCellA,1);
   if ((BSPathManager_QInstance_local_static_guard & 1) == 0) {
     BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
     BSPathManager_ctor((uint64_t)(&BSPathManager_QInstance_instance));
@@ -3463,7 +3482,7 @@ extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int aeResult, voi
 // @f4 0x140cf3290  game/savegame/BGSSaveLoadManager.cpp:4735
 namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback {
 char* BSSaveDataSystemUtility_QInstance();
-extern char* pSaveLoadManager;
+extern layout::BGSSaveLoadManager* pSaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
@@ -3471,9 +3490,9 @@ void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
     char* result1 = BSSaveDataSystemUtility_QInstance();
     char* value2 = *reinterpret_cast<char**>(result1);
     uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(result1))[5](result1, "-SAVE-", 0, 0);
-    char* value4 = pSaveLoadManager;
+    layout::BGSSaveLoadManager* value4 = pSaveLoadManager;
     bool value5 = result3 != 0;
-    *((value4 + 0x128)) = value5;
+    value4->bHasSaveData = value5;
 }
 }   // namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback
 
@@ -4114,9 +4133,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSSaveLoadManager_lambda_269d1226_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSSaveLoadManager_lambda_269d1226_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4130,10 +4149,10 @@ namespace ns_BGSSaveLoadManager_lambda_18ce1de4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadManager_lambda_18ce1de4_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadManager_lambda_18ce1de4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_18ce1de4_operator_call
@@ -4143,10 +4162,10 @@ namespace ns_BGSSaveLoadManager_lambda_6c3b4e24_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadManager_lambda_6c3b4e24_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadManager_lambda_6c3b4e24_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_6c3b4e24_operator_call
@@ -4156,10 +4175,10 @@ namespace ns_BGSSaveLoadManager_lambda_c19700c3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadManager_lambda_c19700c3_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadManager_lambda_c19700c3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_c19700c3_operator_call
@@ -4169,10 +4188,10 @@ namespace ns_BGSSaveLoadManager_lambda_1eb61cc6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadManager_lambda_1eb61cc6_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadManager_lambda_1eb61cc6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_1eb61cc6_operator_call
@@ -6296,13 +6315,13 @@ namespace ns_BSTScatterTableEntry_ctor_uint64_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_uint64_BSFixedString(char* self, char* apNext, char* aKey, char* aValue)
+char* BSTScatterTableEntry_ctor_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* self, char* apNext, char* aKey, char* aValue)
 {
     char* value1 = *reinterpret_cast<char**>(aKey);
-    *reinterpret_cast<char**>(self) = value1;
-    BSFixedString_ctor_2((self + 0x8), aValue);
-    *reinterpret_cast<char**>((self + 0x10)) = apNext;
-    return self;
+    *reinterpret_cast<char**>(&self->Key) = value1;
+    BSFixedString_ctor_2((reinterpret_cast<char*>(&self->Value)), aValue);
+    self->pNext = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int64*>(apNext);
+    return reinterpret_cast<char*>(self);
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_uint64_BSFixedString
 
@@ -6446,23 +6465,47 @@ Obj::Obj() throw()
 
 // @f4 0x140cf7900  game/savegame/BGSSaveLoadManager.cpp:349
 namespace ns_SavefileMetadata_ctor {
+struct SavefileMetadata   // the members used here
+{
+    char pad00[0x110];
+    unsigned __int64 PlayerLevel;   // 0x110
+    unsigned int FilenameVersion;   // 0x118
+    unsigned int SaveGameNumber;   // 0x11c
+    unsigned __int64 PlayerID;   // 0x120
+    layout::BSStringT_char_DynamicMemoryManagementPol PlayerName;   // 0x128
+    layout::BSStringT_char_DynamicMemoryManagementPol PlayerLocID;   // 0x138
+    layout::BSStringT_char_DynamicMemoryManagementPol PlayTime;   // 0x148
+    bool IsValid;   // 0x158
+    bool HasSaveNumber;   // 0x159
+    bool NeedsSync;   // 0x15a
+    bool Modded;   // 0x15b
+    bool Survival;   // 0x15c
+};
+
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SavefileMetadata_ctor(char* self)
+SavefileMetadata* SavefileMetadata_ctor(SavefileMetadata* self)
 {
-    *reinterpret_cast<char**>((self + 0x110)) = 0;
-    *reinterpret_cast<char**>((self + 0x118)) = 0;
-    *reinterpret_cast<char**>((self + 0x120)) = 0;
-    *reinterpret_cast<char**>((self + 0x128)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x130)) = 0;
-    *reinterpret_cast<char**>((self + 0x138)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x140)) = 0;
-    *reinterpret_cast<char**>((self + 0x148)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x150)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x158)) = 0;
-    *((self + 0x15C)) = static_cast<uint8_t>(0);
-    memset_2(self, 0, 0x104);
+    self->PlayerLevel = 0;
+    self->FilenameVersion = 0;
+    self->SaveGameNumber = 0;
+    self->PlayerID = 0;
+    self->PlayerName.pString = nullptr;
+    self->PlayerName.sLen = 0;
+    self->PlayerName.sMaxLen = 0;
+    self->PlayerLocID.pString = nullptr;
+    self->PlayerLocID.sLen = 0;
+    self->PlayerLocID.sMaxLen = 0;
+    self->PlayTime.pString = nullptr;
+    self->PlayTime.sLen = 0;
+    self->PlayTime.sMaxLen = 0;
+    self->IsValid = false;
+    self->HasSaveNumber = false;
+    self->NeedsSync = false;
+    self->Modded = false;
+    self->Survival = false;
+    memset_2(reinterpret_cast<char*>(self), 0, 0x104);
     return self;
 }
 }   // namespace ns_SavefileMetadata_ctor
@@ -6876,23 +6919,23 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-void BSScript_BoundScript_ClearProperties(char*);
+void BSScript_BoundScript_ClearProperties(layout::BSScript_BoundScript*);
 void BSFixedString_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_BoundScript(char* self)
+void BSTSmartPointer_dtor_BoundScript(layout::BSTSmartPointer_BoundScript* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    layout::BSScript_BoundScript* value1 = self->pPtr;
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
-            BSFixedString_dtor((value1 + 0x8));
+            BSFixedString_dtor((reinterpret_cast<char*>(&value1->sType)));
             int value5 = MemoryManager_Instance_uiinitFence;
             if (value5 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
         }
         return;
     }
@@ -7079,18 +7122,27 @@ void BSScript_BoundScript_operator_delete(void* apMem)
 
 // @f4 0x140cf85c0
 namespace ns_BGSSaveLoadThread_AsyncRequest_operator_assign {
+struct AsyncRequest   // the members used here
+{
+    unsigned int TaskTypeID;   // 0x00
+    char pad04[0x4];
+    BGSSaveLoadFile* Savefile;   // 0x08
+    char pad10[0x8];
+    BSFixedString PreviousSaveToDelete;   // 0x18
+};
+
 void BSFixedString_operator_assign(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadThread_AsyncRequest_operator_assign(char* arg0, char* arg1)
+AsyncRequest* BGSSaveLoadThread_AsyncRequest_operator_assign(AsyncRequest* arg0, AsyncRequest* arg1)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x10));
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = value2;
-    char* value3 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x8));
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x8)) = value3;
-    BSFixedString_operator_assign((arg0 + 0x18), (arg1 + 0x18));
+    uint32_t value1 = arg1->TaskTypeID;
+    arg0->TaskTypeID = value1;
+    BGSSaveLoadFile* value2 = arg1->Savefile;
+    arg0->Savefile = value2;
+    char* value3 = *reinterpret_cast<char**>(((reinterpret_cast<char*>(&arg1->PreviousSaveToDelete)) - 0x8));
+    *reinterpret_cast<char**>(((reinterpret_cast<char*>(&arg0->PreviousSaveToDelete)) - 0x8)) = value3;
+    BSFixedString_operator_assign((reinterpret_cast<char*>(&arg0->PreviousSaveToDelete)), (reinterpret_cast<char*>(&arg1->PreviousSaveToDelete)));
     return arg0;
 }
 }   // namespace ns_BGSSaveLoadThread_AsyncRequest_operator_assign
@@ -7133,11 +7185,13 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call(voi
 
 // @f4 0x140cf8820  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint64_BSFixedString {
+struct AlwaysMatchExtractValueFunctor { BSFixedString* pValueStore; };   // the members used here
+
 void BSFixedString_operator_assign(void*, void*);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint64_BSFixedString(void* apArg1, void* apArg2, void* arValue)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint64_BSFixedString(AlwaysMatchExtractValueFunctor* apArg1, void* apArg2, void* arValue)
 {
-    BSFixedString_operator_assign(*(void**)apArg1, arValue);
+    BSFixedString_operator_assign(apArg1->pValueStore, arValue);
     return true;
 }
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint64_BSFixedString
@@ -7238,6 +7292,8 @@ BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_BGSSaveLoadThr
 
 // @f4 0x140cf8930
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy {
+struct BSTScatterTableEntry_BGSLocation { char pad00[0x8]; BSTScatterTableEntry_BGSLocation* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7252,10 +7308,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
-    self[1] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTSetKeyValuePolicy(BSTScatterTableEntry_BGSLocation* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -7327,10 +7383,10 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
-    BSFixedString_dtor((char*)apArg1 + 8, apArg2);
+    apArg1->pNext = nullptr;
+    BSFixedString_dtor(&apArg1->Value, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8070,13 +8126,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(char* apEntry, char* apNext, char* aKey, char* aValue)
+void BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(layout::BSTScatterTableEntry_unsigned_int64* apEntry, char* apNext, char* aKey, char* aValue)
 {
     if (apEntry != 0) {
         char* value1 = *reinterpret_cast<char**>(aKey);
-        *reinterpret_cast<char**>(apEntry) = value1;
-        BSFixedString_ctor_2((apEntry + 0x8), aValue);
-        *reinterpret_cast<char**>((apEntry + 0x10)) = apNext;
+        *reinterpret_cast<char**>(&apEntry->Key) = value1;
+        BSFixedString_ctor_2((reinterpret_cast<char*>(&apEntry->Value)), aValue);
+        apEntry->pNext = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int64*>(apNext);
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString

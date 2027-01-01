@@ -41,16 +41,23 @@
 #include "enums/HitData_Flag.h"
 #include "enums/STAGGER_MAGNITUDE.h"
 #include "types/BGSEntryPoint.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_VATSCommand.h"
+#include "layout/HitData.h"
 
 // @f4 0x140fbdd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HitData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool HitData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_HitData_lambda_3917b636_operator_call
@@ -1328,15 +1335,15 @@ struct Counted {
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(Counted* object);  // drops one reference
 
 // Assigns a reference-counted pointer to the member at +0x78: takes a reference on the new pointee and drops the old one.
-void HitData_SetVATSCommand(char* object, Counted* const* aspVATSCommand)
+void HitData_SetVATSCommand(layout::HitData* object, Counted* const* aspVATSCommand)
 {
     Counted* incoming = *aspVATSCommand;
-    Counted* old = *reinterpret_cast<Counted**>(object + 0x78);
+    Counted* old = reinterpret_cast<Counted*>(object->spVATSCommand.pPtr);
     if (incoming != old) {
         if (incoming) {
             _InterlockedIncrement(&incoming->refCount);
         }
-        *reinterpret_cast<Counted**>(object + 0x78) = incoming;
+        object->spVATSCommand.pPtr = reinterpret_cast<VATSCommand*>(incoming);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
     }
 }
@@ -1732,22 +1739,24 @@ int Lambda::operator()(EffectItem* apEffect) const
 
 // @f4 0x140fc24c0  game/ai/combat/HitData.cpp:756
 namespace ns_HitData_lambda_591cfa57_operator_call {
+struct lambda_591cfa57 { TESObjectREFR** apTarget; float* afDamageMultiplier; };   // the members used here
+
 uint64_t TaskQueueInterface_QueueUpdateDestructibleObject(uint64_t, uint64_t, float, uint64_t, uint8_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t HitData_lambda_591cfa57_operator_call(uint64_t self, uint64_t apwForm, uint64_t auiValue)
+uint32_t HitData_lambda_591cfa57_operator_call(lambda_591cfa57* self, TESForm* apwForm, uint64_t auiValue)
 {
     if (!(apwForm == 0)) {
         if (!(static_cast<uint32_t>(auiValue) == 0)) {
-            const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apwForm + 0x1a);
+            const uint8_t value1 = apwForm->cFormType;
             if (!(value1 != 12)) {
-                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value2 = reinterpret_cast<uint64_t>(self->afDamageMultiplier);
+                const uint64_t value3 = reinterpret_cast<uint64_t>(self->apTarget);
                 const uint64_t value4 = TaskQueueInterface_pInstance;
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
                 const float value6 = *reinterpret_cast<const float*>(value2);
-                const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apwForm + 0x20);
+                const uint64_t value7 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apwForm) + 0x20);
                 TaskQueueInterface_QueueUpdateDestructibleObject(value4, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
                 return BSContainer::Continue;
             }
@@ -1770,9 +1779,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool HitData_lambda_a0a3f5ed_operator_call(HandleOwner* owner, void** aHandle)
+bool HitData_lambda_a0a3f5ed_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1786,10 +1795,10 @@ namespace ns_HitData_lambda_b8f09657_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_b8f09657_operator_call(unsigned int* apValue, void** aHandle)
+bool HitData_lambda_b8f09657_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HitData_lambda_b8f09657_operator_call
@@ -1799,10 +1808,10 @@ namespace ns_HitData_lambda_9544e600_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool HitData_lambda_9544e600_operator_call(unsigned int* apValue, void** aHandle)
+bool HitData_lambda_9544e600_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_HitData_lambda_9544e600_operator_call

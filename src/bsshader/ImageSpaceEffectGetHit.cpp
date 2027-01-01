@@ -4,6 +4,10 @@
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
+#include "types/ImageSpaceData.h"
+#include "types/ImageSpaceModData.h"
+#include "types/ImageSpaceTexture.h"
+#include "layout/ImageSpaceManager.h"
 
 // @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -379,38 +383,51 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 
 // @f4 0x142899bd0  bsshader/ImageSpaceEffectGetHit.cpp:114
-uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
+namespace ns_ImageSpaceEffectGetHit_ReturnTextures {
+struct NiTPrimitiveArray_ImageSpaceTexture   // the members used here
+{
+    char pad00[0x8];
+    ImageSpaceTexture** m_pBase;   // 0x08
+    char pad10[0x2];
+    unsigned short m_usSize;   // 0x12
+    unsigned short m_usESize;   // 0x14
+    char pad16[0x2];
+};
+struct ImageSpaceEffectGetHit { char pad00[0x40]; NiTPrimitiveArray_ImageSpaceTexture pTextures; };   // the members used here
+
+uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
 {
     uint64_t result;
-    const uint16_t value151 = *reinterpret_cast<const uint16_t*>(self + 0x52);
+    const uint16_t value151 = self->pTextures.m_usSize;
     if (!(static_cast<uint16_t>(2) < value151)) {
-        *reinterpret_cast<uint16_t*>(self + 0x52) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
+        self->pTextures.m_usSize = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
     } else {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        const uint64_t value281 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value281 + 0x10);
         if (!(value321 == 0)) {
-            *reinterpret_cast<uint16_t*>(self + 0x54) = (*reinterpret_cast<const uint16_t*>(self + 0x54) + static_cast<uint16_t>(0xffff));
+            self->pTextures.m_usESize = (self->pTextures.m_usESize + static_cast<uint16_t>(0xffff));
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t value441 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
     *reinterpret_cast<uint64_t*>(value441 + 0x10) = static_cast<uint64_t>(0);
-    const uint16_t value541 = *reinterpret_cast<const uint16_t*>(self + 0x52);
+    const uint16_t value541 = self->pTextures.m_usSize;
     if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < value541)) {
-        *reinterpret_cast<uint16_t*>(self + 0x52) = static_cast<uint16_t>(4);
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        self->pTextures.m_usSize = 4;
+        const uint64_t value701 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         *reinterpret_cast<uint64_t*>(value701 + 0x18) = static_cast<uint64_t>(0);
         result = value701;
     } else {
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        const uint64_t value791 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value791 + 0x18);
         if (!(value831 == static_cast<uint64_t>(0))) {
-            *reinterpret_cast<uint16_t*>(self + 0x54) = (*reinterpret_cast<const uint16_t*>(self + 0x54) + static_cast<uint16_t>(0xffff));
+            self->pTextures.m_usESize = (self->pTextures.m_usESize + static_cast<uint16_t>(0xffff));
         }
         *reinterpret_cast<uint64_t*>(value791 + 0x18) = static_cast<uint64_t>(0);
         result = value791;
     }
     return result;
 }
+}   // namespace ns_ImageSpaceEffectGetHit_ReturnTextures
 
 // @f4 0x142899c70  bsshader/ImageSpaceEffectGetHit.cpp:125
 // src: PC_PDB_2019 0x142899c70 (BSShader/ImageSpaceEffectGetHit.cpp)
@@ -438,7 +455,7 @@ extern float ImageSpaceEffectGetHit_fBlurAmount;           // blur scale
 extern float ImageSpaceEffectGetHit_fTriggerValue;           // blur strength
 extern float BSShaderManager_St_fTimerValues_0;           // game hour time
 extern float ImageSpaceEffectBlur_fBlurRadius;           // blend factor
-extern char* ImageSpaceManager_pInstance;           // the hit state object
+extern layout::ImageSpaceManager* ImageSpaceManager_pInstance;           // the hit state object
 
 // src: PC_PDB_2019 (ImageSpaceEffect, reduced)
 class ImageSpaceEffect
@@ -466,7 +483,7 @@ bool ImageSpaceEffectGetHit::UpdateParams(ImageSpaceEffectParam*)
 {
     ImageSpaceShaderParam* pparam = pShaderInfo->pShaderParam;
     float ftime = BSShaderManager_St_fTimerValues_0 * 0.00027777778f * 6.28318f;
-    float fStrength = *(float*)(ImageSpaceManager_pInstance + 0xec);
+    float fStrength = ImageSpaceManager_pInstance->kCurrentEOFData.kModData.fDataA[5];
     pparam->SetPixelConstant(0, 0.0f, 0.0f, ImageSpaceEffectGetHit_fBlurAmount * ImageSpaceEffectGetHit_fTriggerValue, ImageSpaceEffectGetHit_fTriggerValue);
 
     pparam->SetPixelConstant(1, sinf(ftime) * fStrength, cosf(ftime) * fStrength, 1.0f, 1.0f);

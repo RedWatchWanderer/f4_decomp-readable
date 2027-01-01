@@ -26,6 +26,11 @@
 #include "types/BGSAction.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/BGSProcessContext.h"
+#include "layout/BGSProcessParams.h"
+#include "layout/EquippedItem.h"
+#include "layout/NiTFlags_unsigned_int.h"
 
 // @f4 0x140012980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -158,11 +163,11 @@ void* TESObjectREFR_GetHandle(void*, void*);
 uint32_t Actor_GetProcessLevel(Entry*);
 void BGSProcedurePlayIdle_ProcessHigh(void*, void*);
 
-void BGSProcedurePlayIdle_Process(void* self, void** arContext)
+void BGSProcedurePlayIdle_Process(void* self, layout::BGSProcessContext* arContext)
 {
-    void* p0 = arContext[0];
-    Out* rexecState = (Out*)arContext[1];
-    Entry* ractor = *(Entry**)p0;
+    layout::BGSProcessParams* p0 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
+    Out* rexecState = (Out*)arContext->rExecState;
+    Entry* ractor = reinterpret_cast<Entry*>(p0->rProcessingActor);
     char tmp[8];
     void* r = TESObjectREFR_GetHandle(ractor, tmp);
     rexecState->f10 = *(uint32_t*)r;
@@ -693,11 +698,11 @@ int BGSProcedurePlayIdle_lambda_40ae34ec_operator_call(void* apArg1)
 namespace ns_BGSProcedurePlayIdle_lambda_11361579_operator_call {
 extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*, void*, uint8_t, void*);
 struct C { void* f0; void* f8; };
-int BGSProcedurePlayIdle_lambda_11361579_operator_call(C* self, void** arEquippedItem)
+int BGSProcedurePlayIdle_lambda_11361579_operator_call(C* self, layout::EquippedItem* arEquippedItem)
 {
     uint8_t x = *(uint8_t*)self->f0;
-    uint8_t* b = (uint8_t*)*arEquippedItem;
-    if (b[0x1a] == x) {
+    TESForm* b = arEquippedItem->Item.pObject;
+    if (b->cFormType == x) {
         void* p = **(void***)self->f8;
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(p, arEquippedItem, x, b);
     }
@@ -1590,7 +1595,7 @@ int ActionInput_GetAnimationSequencer()
 // @f4 0x1400146a0  gamebryo/corelibs/nimain/niflags.h:48
 // NiTFlags_unsigned_int_Actor_GetBit: true if any mask bit is set in the flags dword.
 // src: reasoned â€” test/setne pair is a bool bit test.
-bool NiTFlags_unsigned_int_Actor_GetBit(int* self, int aMask) { return (*self & aMask) != 0; }
+bool NiTFlags_unsigned_int_Actor_GetBit(layout::NiTFlags_unsigned_int* self, int aMask) { return (static_cast<int>(self->Flags) & aMask) != 0; }
 
 // @f4 0x1400146b0  game/ai/Actor.h:568
 struct Record

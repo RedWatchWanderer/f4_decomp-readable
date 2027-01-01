@@ -274,6 +274,9 @@ BSMultiBound* BSMultiBound::BSMultiBound_ctor()
 
 // @f4 0x141caa8c0  bsmain/BSMultiBound.cpp:46
 namespace ns_BSMultiBound_dtor {
+struct NiPointer_BSMultiBoundShape { BSMultiBoundShape* m_pObject; };   // the members used here
+struct BSMultiBound { char pad00[0x18]; NiPointer_BSMultiBoundShape spShape; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -293,19 +296,19 @@ extern unsigned char BSMultiBound_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t BSMultiBound_dtor(uint64_t self)
+uint64_t BSMultiBound_dtor(BSMultiBound* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSMultiBound_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    BSMultiBoundShape* value231 = self->spShape.m_pObject;
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+        self->spShape.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    BSMultiBoundShape* value521 = self->spShape.m_pObject;
     if (!(value521 == 0)) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {

@@ -11,6 +11,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/RefCounted.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1408223f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:26
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
@@ -85,9 +86,9 @@ struct WeaponAnimationGraphManagerHolder {
     uint32_t hOwner;
 };
 
-extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(WeaponAnimationGraphManagerHolder* self, void* apProjectPath, void* arParentHolder, uint32_t* ahOwner)
+extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(WeaponAnimationGraphManagerHolder* self, void* apProjectPath, void* arParentHolder, layout::BSPointerHandle_TESObjectREFR* ahOwner)
 {
-    self->hOwner = *ahOwner;
+    self->hOwner = ahOwner->iBits;
     if (apProjectPath != nullptr) {
         if (IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(self, apProjectPath)) {
             void* vtable = self->vtable;

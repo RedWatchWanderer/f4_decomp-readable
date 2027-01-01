@@ -4,6 +4,8 @@
 #include "shared/Matrix3x4.h"
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/Render_BundleEntry.h"
+#include "layout/Render_BundleEntryRange.h"
 
 // @f4 0x14244ae40
 namespace f4m_14244ae40 {
@@ -2420,69 +2422,82 @@ void FilterEffect::ChainNext(BundleEntryRange* chain, BundleEntryRange*)
 }   // namespace ns_Scaleform_Render_FilterEffect_ChainNext
 
 // @f4 0x14244f780  Scaleform/render/Render_CacheEffect.cpp:234
-void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t *maskChain)
+namespace ns_Scaleform_Render_MaskEffect_ChainNext {
+struct MaskEffect   // the members used here
+{
+    char pad00[0x10];
+    unsigned long Length;   // 0x10
+    char pad14[0x4];
+    layout::Render_BundleEntry StartEntry;   // 0x18
+    layout::Render_BundleEntry EndEntry;   // 0x58
+    layout::Render_BundleEntry PopEntry;   // 0x98
+    int MES;   // 0xd8
+};
+
+void Scaleform_Render_MaskEffect_ChainNext(MaskEffect* self,layout::Render_BundleEntryRange* chain,layout::Render_BundleEntryRange* maskChain)
 
 {
 
-  uint64_t value1;
+  layout::Render_BundleEntry* value1;
 
-  int64_t value2;
+  layout::Render_BundleEntry* value2;
 
   int value3;
 
-  if (((*(int *)(self + 0xd8) != 0) && (maskChain != (uint64_t *)0x0)) &&
+  if (((self->MES != 0) && (maskChain != 0)) &&
 
-     ((*(uint32_t *)(maskChain + 2) & 0x7fffffff) != 0)) {
+     ((static_cast<uint32_t>(maskChain->Length) & 0x7fffffff) != 0)) {
 
-    value1 = *maskChain;
+    value1 = maskChain->pFirst;
 
-    *(uint64_t *)(self + 0x20) = 0;
+    self->StartEntry.pChain = nullptr;
 
-    *(uint16_t *)(self + 0x28) = 0;
+    self->StartEntry.ChainHeight = 0;
 
-    *(uint64_t *)(self + 0x18) = value1;
+    self->StartEntry.pNextPattern = value1;
 
-    *(int64_t **)maskChain[1] = (int64_t *)(self + 0x58);
+    maskChain->pLast->pNextPattern = reinterpret_cast<layout::Render_BundleEntry*>((int64_t *)(&self->EndEntry));
 
-    value2 = *chain;
+    value2 = chain->pFirst;
 
-    *(uint64_t *)(self + 0x60) = 0;
+    self->EndEntry.pChain = nullptr;
 
-    *(uint16_t *)(self + 0x68) = 0;
+    self->EndEntry.ChainHeight = 0;
 
-    *(int64_t *)(self + 0x58) = value2;
+    self->EndEntry.pNextPattern = value2;
 
-    *(int64_t *)chain[1] = self + 0x98;
+    chain->pLast->pNextPattern = &self->PopEntry;
 
-    *(uint64_t *)(self + 0xa0) = 0;
+    self->PopEntry.pChain = nullptr;
 
-    *(uint16_t *)(self + 0xa8) = 0;
+    self->PopEntry.ChainHeight = 0;
 
-    value3 = (*(uint32_t *)(maskChain + 2) & 0x7fffffff) + 3 + (*(uint32_t *)(chain + 2) & 0x7fffffff);
+    value3 = (maskChain->Length & 0x7fffffff) + 3 + (chain->Length & 0x7fffffff);
 
-    *(int *)(self + 0x10) = value3;
+    self->Length = value3;
 
-    *chain = self + 0x18;
+    chain->pFirst = &self->StartEntry;
 
-    chain[1] = self + 0x98;
+    chain->pLast = &self->PopEntry;
 
-    *(int *)(chain + 2) = value3;
+    chain->Length = value3;
 
     return;
 
   }
 
-  *(uint64_t *)(self + 0x18) = 0;
+  self->StartEntry.pNextPattern = nullptr;
 
-  *(int64_t *)(self + 0x58) = *chain;
+  self->EndEntry.pNextPattern = chain->pFirst;
 
-  *(int64_t *)(self + 0x98) = chain[1];
+  self->PopEntry.pNextPattern = chain->pLast;
 
-  *(uint32_t *)(self + 0x10) = *(uint32_t *)(chain + 2) & 0x7fffffff;
+  self->Length = chain->Length & 0x7fffffff;
 
   return;
 
 }
+}   // namespace ns_Scaleform_Render_MaskEffect_ChainNext
 
 // @f4 0x14244f850  Scaleform/render/Render_CacheEffect.cpp:585
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext {
@@ -2684,9 +2699,9 @@ void* SortKey::GetData() {
 }   // namespace ns_Scaleform_Render_SortKey_GetData
 
 // @f4 0x14244f990  Scaleform/render/Render_Bundle.h:363
-__int64 Scaleform_Render_BundleEntry_GetNextPattern(const __int64* value)
+layout::Render_BundleEntry* Scaleform_Render_BundleEntry_GetNextPattern(const layout::Render_BundleEntry* value)
 {
-    return *value;
+    return value->pNextPattern;
 }
 
 // @f4 0x14244f9a0  Scaleform/render/Render_CacheEffect.cpp:342
@@ -2730,24 +2745,37 @@ void Scaleform_Render_BlendModeEffect_GetRange(BlendModeEffect* apThis, BundleEn
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetRange
 
 // @f4 0x14244f9c0  Scaleform/render/Render_CacheEffect.cpp:494
-uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
+namespace ns_Scaleform_Render_FilterEffect_GetRange {
+struct FilterEffect   // the members used here
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    char pad00[0x10];
+    unsigned long Length;   // 0x10
+    char pad14[0x4];
+    bool Contributing;   // 0x18
+    char pad19[0x7];
+    layout::Render_BundleEntry StartEntry;   // 0x20
+    layout::Render_BundleEntry EndEntry;   // 0x60
+};
+
+uint64_t Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
+{
+    const uint8_t value1 = self->Contributing;
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-        *reinterpret_cast<uint64_t*>(result) = self + 0x20;
-        *reinterpret_cast<uint32_t*>(result + 0x10) = value2;
-        *reinterpret_cast<uint64_t*>(result + 0x8) = self + 0x60;
-        return self + 0x60;
+        const uint32_t value2 = self->Length;
+        result->pFirst = &self->StartEntry;
+        result->Length = value2;
+        result->pLast = &self->EndEntry;
+        return reinterpret_cast<uint64_t>(&self->EndEntry);
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    *reinterpret_cast<uint64_t*>(result) = value4;
-    *reinterpret_cast<uint64_t*>(result + 0x8) = value2;
-    *reinterpret_cast<uint32_t*>(result + 0x10) = value3;
-    return value4;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
+    const uint32_t value3 = self->Length;
+    layout::Render_BundleEntry* value4 = self->StartEntry.pNextPattern;
+    result->pFirst = value4;
+    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(value2);
+    result->Length = value3;
+    return reinterpret_cast<uint64_t>(value4);
 }
+}   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 
 // @f4 0x14244fa00  Scaleform/render/Render_CacheEffect.cpp:267
 namespace ns_Scaleform_Render_MaskEffect_GetRange {

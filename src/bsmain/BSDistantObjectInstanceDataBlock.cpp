@@ -13,6 +13,8 @@
 #include "fields/BSDistantObjectInstanceDataBlock.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141d025e0  bsmain/BSDistantObjectInstanceDataBlock.cpp:15
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
@@ -556,10 +558,10 @@ public:
     virtual uint64_t DoRead(uint64_t, uint64_t) = 0;
 };
 
-uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t is, uint64_t apValue, uint64_t auiNumEls)
+uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(layout::NiBinaryStream* is, uint64_t apValue, uint64_t auiNumEls)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(is)->DoRead(apValue, (static_cast<uint64_t>(static_cast<uint32_t>(auiNumEls)) << 5));
-    *reinterpret_cast<uint64_t*>(is + 0x8) = (*reinterpret_cast<const uint64_t*>(is + 0x8) + callResult1);
+    is->m_uiAbsoluteCurrentPos = (is->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 
@@ -575,10 +577,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(uint64_t os, uint64_t pValue, uint64_t uiNumEls)
+uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(layout::NiBinaryStream* os, uint64_t pValue, uint64_t uiNumEls)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(os)->Invoke(pValue, (static_cast<uint32_t>(uiNumEls) << 5));
-    *reinterpret_cast<uint64_t*>(os + 0x8) = (*reinterpret_cast<const uint64_t*>(os + 0x8) + callResult1);
+    os->m_uiAbsoluteCurrentPos = (os->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 
@@ -593,11 +595,11 @@ public:
     virtual uint64_t DoRead(uint64_t, uint64_t) = 0;
 };
 
-uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t kStream, uint64_t pValue, uint64_t uiNumEls)
+uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* kStream, uint64_t pValue, uint64_t uiNumEls)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 
@@ -613,11 +615,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t arStream, uint64_t apValue, uint64_t auiNumEls)
+uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* arStream, uint64_t apValue, uint64_t auiNumEls)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->Invoke(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 

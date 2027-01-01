@@ -28,16 +28,21 @@
 #include "types/BoundAnimationData.h"
 #include "types/BGSAttackDataMap.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1406a3670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAttackData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSAttackData_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -697,11 +702,11 @@ extern "C" void BSCRC32_GenerateCRC_uint64(void* out, void* data, uint32_t seed)
 extern "C" void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(void* self, void* a, uint32_t hash, void* b, void* c);
 
 
-extern "C" void BGSAttackDataMap_FindAttackData(BGSAttackDataMap* self, void** arEvent, void* arspAttackData)
+extern "C" void BGSAttackDataMap_FindAttackData(BGSAttackDataMap* self, BSFixedString* arEvent, void* arspAttackData)
 {
     uint32_t hash;
     void* p = reinterpret_cast<uint8_t*>(self) + 0x18;
-    BSCRC32_GenerateCRC_uint64(&hash, *arEvent, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, arEvent->pData, 0);
     BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(p, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20), hash, arEvent, arspAttackData);
 }
 }   // namespace ns_BGSAttackDataMap_FindAttackData
@@ -736,12 +741,12 @@ bool BGSAttackDataUtils_IsCombatEvent(const char* apEventName)
 // @f4 0x1406a4d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackData_lambda_64ac9ec6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAttackData_lambda_64ac9ec6_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSAttackData_lambda_64ac9ec6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -750,12 +755,12 @@ bool BGSAttackData_lambda_64ac9ec6_operator_call(uint32_t* key, uint64_t* aHandl
 // @f4 0x1406a4d90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackData_lambda_4a1b6a17_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAttackData_lambda_4a1b6a17_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSAttackData_lambda_4a1b6a17_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -764,12 +769,12 @@ bool BGSAttackData_lambda_4a1b6a17_operator_call(uint32_t* key, uint64_t* aHandl
 // @f4 0x1406a4e10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackData_lambda_a5ef8a5d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAttackData_lambda_a5ef8a5d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSAttackData_lambda_a5ef8a5d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -999,10 +1004,10 @@ struct HashTable
     unsigned __int64 free;
     HashEntry* eol;
 
-    bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
+    bool Get(HashEntry* entries, unsigned int hash, const BSFixedString* key, RefPtr& out);
 };
 
-bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
+bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey, RefPtr& aValue)
 {
     HashEntry* found = 0;
     if (apTable)
@@ -1012,7 +1017,7 @@ bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigne
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->key == reinterpret_cast<unsigned __int64>(aKey->pData))
                 {
                     found = entry;
                     break;
@@ -1820,14 +1825,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }

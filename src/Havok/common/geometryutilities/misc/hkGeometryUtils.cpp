@@ -14,6 +14,7 @@
 #include "shared/hkSignal.h"
 #include "types/hkGeometryUtils.h"
 #include "types/triInfo.h"
+#include "layout/hkArray_hkVector4f.h"
 
 // @f4 0x14182f830  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_hkGeometryUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
@@ -3495,37 +3496,42 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* ar
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141837dd0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap {
+struct Triangle;
+struct hkArray_Triangle { Triangle* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(hkArray_Triangle* self,hkArray_Triangle* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  Triangle* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap
 
 // @f4 0x141837e00  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+void hkArray_hkVector4f_hkContainerHeapAllocator_swap(layout::hkArray_hkVector4f* self,layout::hkArray_hkVector4f* a)
 {
   uint32_t value1;
   uint64_t d;
 
-  d = *self;
-  *self = *a;
-  *a = d;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  d = reinterpret_cast<uint64_t>(self->m_data);
+  self->m_data = a->m_data;
+  a->m_data = reinterpret_cast<layout::hkVector4f*>(d);
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }

@@ -26,6 +26,7 @@
 #include "enums/BSScript_ByteCode.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_unsigned_int.h"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -2533,13 +2534,15 @@ void FormatLabel(LabelSource* self, BSFixedString* arsError)
 
 // @f4 0x14278fd30  bsscript/BSScriptUnlinkedTypes.cpp:1156
 namespace ns_BSScriptUnlinkedTypes_lambda_f2b91fcc_operator_call {
+struct lambda_f2b91fcc { unsigned int* uivarArgsLeft; };   // the members used here
+
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
 
-extern "C" void* BSScriptUnlinkedTypes_lambda_f2b91fcc_operator_call(void** self, void* arsError)
+extern "C" void* BSScriptUnlinkedTypes_lambda_f2b91fcc_operator_call(lambda_f2b91fcc* self, void* arsError)
 {
     char serrorString[0x400];
-    int value = *reinterpret_cast<int*>(*self);
+    int value = *reinterpret_cast<int*>(self->uivarArgsLeft);
     BSsprintf_char_uint64(serrorString, 0x400, "Function call has %u parameters, and we only support up to %d", value, 0x1FF);
     return BSFixedString_operator_shl(arsError, serrorString);
 }
@@ -6998,9 +7001,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142793610  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(layout::BSTScatterTableKernel_unsigned_int_unsigned_int* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -7010,9 +7013,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void
 }
 
 // @f4 0x142793630  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(layout::BSTScatterTableKernel_unsigned_int_unsigned_int* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -7023,9 +7026,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(vo
 
 // @f4 0x142793650  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(layout::BSTScatterTableKernel_unsigned_int_unsigned_int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x142793660  bscore/BSTScatterTable.h:701

@@ -24,6 +24,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
+#include "types/BSMasterParticleSystem.h"
 
 // @f4 0x141cf9d80  bsmain/BSMasterParticleSystem.cpp:437
 namespace ns_BSMasterParticleSystem_CopyMembers {
@@ -295,7 +296,7 @@ struct BSMasterParticleSystem {
     uint16_t usMaxEmitterObj;
 };
 
-void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* data, float* UpdateData, unsigned int uFlags)
+void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* data, NiUpdateData* UpdateData, unsigned int uFlags)
 {
     uint64_t scratch;
     void* buffer = (uint8_t*)data + 0x140;
@@ -311,12 +312,12 @@ void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* d
             return;
         }
     }
-    float newValue = *UpdateData + data->fMasterPSysTime;
+    float newValue = UpdateData->fTime + data->fMasterPSysTime;
     data->fMasterPSysTime = newValue;
-    float old = *UpdateData;
-    *UpdateData = newValue;
+    float old = UpdateData->fTime;
+    UpdateData->fTime = newValue;
     NiNode_UpdateSelectedDownwardPass(data, UpdateData, uFlags);
-    *UpdateData = old;
+    UpdateData->fTime = old;
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateSelectedDownwardPass
 
@@ -378,9 +379,9 @@ void BSMasterParticleSystem_PostLinkObject(void)
 }
 
 // @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
-void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t ausMaxEmitterObj)
+void BSMasterParticleSystem_SetMaxEmitterObj(BSMasterParticleSystem* self, uint16_t ausMaxEmitterObj)
 {
-    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x17a) = ausMaxEmitterObj;
+    self->usMaxEmitterObj = ausMaxEmitterObj;
 }
 
 // @f4 0x141cfa3f0  bsmain/BSMasterParticleSystem.cpp:76

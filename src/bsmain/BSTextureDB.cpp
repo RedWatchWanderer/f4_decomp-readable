@@ -30,6 +30,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -78,11 +79,13 @@ bool BSTextureDB_DBTraits_IsReleasable(void* __formal, Object* arpTexture)
 
 // @f4 0x141c95d10  bsmain/BSTextureDB.cpp:26
 namespace ns_BSTextureDB_NameContext_ctor {
+struct NameContext { char pad00[0x108]; const char* pName; };   // the members used here
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BSTextureDB_NameContext_ctor(char* apThis, const char* apNameText)
+void* BSTextureDB_NameContext_ctor(NameContext* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "textures\\");
+	apThis->pName = reinterpret_cast<const char*>(BSResource_PrepareName(apThis, 0x104, apNameText, "textures\\"));
 	return apThis;
 }
 }   // namespace ns_BSTextureDB_NameContext_ctor
@@ -1192,6 +1195,12 @@ int BSTextureDB_CreateNullTexture(void* apNameText, Object* apArg2)
 }   // namespace ns_BSTextureDB_CreateNullTexture
 
 // @f4 0x141c979c0  bsmain/BSTextureDB.cpp:514
+namespace ns_BSTextureDB_GetTextureFromHandle {
+struct NiTexture { char pad00[0x8]; unsigned int m_uiRefCount; };   // the members used here
+struct NiPointer_NiTexture { NiTexture* m_pObject; };   // the members used here
+struct Entry { char pad00[0x20]; NiPointer_NiTexture Data; };   // the members used here
+struct RHandleType { Entry* pEntry; };   // the members used here
+
 // src: PC_PDB_2019 0x141c979c0 (declaration types; members are read and written at byte offsets)
 
 struct Vol_c_uint32_t
@@ -1200,32 +1209,32 @@ struct Vol_c_uint32_t
     uint32_t volatile f;
 };
 
-void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
+void BSTextureDB_GetTextureFromHandle(NiPointer_NiTexture* arspTexture, RHandleType* arHandle)
 {
-    uint64_t v0;
-    uint64_t t0;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t t4;
-    t0 = *(uint64_t*)(arspTexture);
+    NiTexture* v0;
+    NiTexture* t0;
+    Entry* t2;
+    NiTexture* t3;
+    NiTexture* t4;
+    t0 = arspTexture->m_pObject;
     if ((t0 != (uint64_t)0)) {
-        *(uint64_t*)(arspTexture) = (uint64_t)0;
+        arspTexture->m_pObject = nullptr;
         ((NiRefObject *)t0)->DecRefCount();
     }
-    if ((*(uint64_t*)(arHandle) != (uint64_t)0)) {
-        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arHandle)))->f & 0x70000000;
+    if ((arHandle->pEntry != (uint64_t)0)) {
+        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)arHandle->pEntry))->f & 0x70000000;
         if (((tt - 0x30000000) & 0xefffffff) == 0) {
-            t2 = *(uint64_t*)(arHandle);
-            t3 = *(uint64_t*)(arspTexture);
-            t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
+            t2 = arHandle->pEntry;
+            t3 = arspTexture->m_pObject;
+            t4 = t2->Data.m_pObject;
             if ((t3 != t4)) {
                 if ((t4 != (uint64_t)0)) {
-                    _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+                    _InterlockedIncrement((long*)(&t4->m_uiRefCount));
                     v0 = t4;
                 } else {
-                    v0 = (uint64_t)0;
+                    v0 = nullptr;
                 }
-                *(uint64_t*)(arspTexture) = v0;
+                arspTexture->m_pObject = v0;
                 if ((t3 != (uint64_t)0)) {
                     ((NiRefObject *)t3)->DecRefCount();
                 }
@@ -1233,6 +1242,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
         }
     }
 }
+}   // namespace ns_BSTextureDB_GetTextureFromHandle
 
 // @f4 0x141c97a50  bsmain/BSTextureDB.cpp:367
 namespace ns_BSTextureDB_QueuedHandles_ctor {
@@ -1817,19 +1827,21 @@ int BSTextureDB_StreamerRequest_char(void* arHandle, const char* apName, bool ab
 
 // @f4 0x141c985f0  bsmain/BSTextureDB.cpp:460
 namespace ns_BSTextureDB_lambda_0084b712_operator_call {
+struct lambda_0084b712 { int aeNewPriority; };   // the members used here
+
 uint64_t BSTextureStreamer_ExistsIn(uint64_t);
 uint64_t BSResource_Streamer_RescheduleEntry_NiTexture(uint64_t, uint64_t, uint32_t);
-uint64_t BSTextureStreamer_EscalateHandle(uint64_t);
-uint64_t BSTextureStreamer_WaitForStreamedHandle(uint64_t);
+uint64_t BSTextureStreamer_EscalateHandle(layout::BSResource_RHandleType_Entry_NiTexture*);
+uint64_t BSTextureStreamer_WaitForStreamedHandle(layout::BSResource_RHandleType_Entry_NiTexture*);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t self, uint64_t aHandle)
+uint8_t BSTextureDB_lambda_0084b712_operator_call(lambda_0084b712* self, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aHandle);
-    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(value1);
+    layout::BSResource_Entry_NiTexture* value1 = aHandle->pEntry;
+    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(value1));
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self);
+        const uint32_t value3 = self->aeNewPriority;
         if (!(value3 != 0)) {
             const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(aHandle);
             return 1;
@@ -1837,10 +1849,10 @@ uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t self, uint64_t aHandl
         const uint64_t callResult2 = BSTextureStreamer_EscalateHandle(aHandle);
         return 0;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aHandle);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(aHandle->pEntry);
     if (!(value3 == 0)) {
         const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self);
+        const uint32_t value5 = self->aeNewPriority;
         const uint64_t callResult2 = BSResource_Streamer_RescheduleEntry_NiTexture((value4 + 0x200), value3, value5);
         return 0;
     }
@@ -1859,9 +1871,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSTextureDB_lambda_29a6501f_operator_call(HandleOwner* owner, void** aHandle)
+bool BSTextureDB_lambda_29a6501f_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -2521,6 +2533,8 @@ unsigned int BSQueuedResourceCollection_141c98e70::BSQueuedResourceCollection_Pr
 
 // @f4 0x141c99050  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f {
+struct lambda_29a6501f { int aeNewPriority; };   // the members used here
+
 // addr: 0x141c9e280
 // src: reasoned name
 
@@ -2540,7 +2554,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* self, uint32_t* aFunctor)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* self, lambda_29a6501f* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -2556,7 +2570,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, item2, *aFunctor);
+                    BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -5293,7 +5307,7 @@ bool BSResource_SDirectory2_Exists(void* handle, void* key);
 void BSResource_REntryCache_NoOpFunctor_NiTexture();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BSTextureDB_char(Container* container, void* apNameText, void* arNameID, void** arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
+int BSResource_EntryDBBase_Request_BSTextureDB_char(Container* container, void* apNameText, void* arNameID, layout::BSResource_RHandleType_Entry_NiTexture* arResult, bool abCreateIfNotExist, int aPriority, void* arUserArgs)
 {
     void* item;
     if (abCreateIfNotExist) {
@@ -5312,9 +5326,9 @@ int BSResource_EntryDBBase_Request_BSTextureDB_char(Container* container, void* 
     }
     if (!item)
         return ::BSResource::EC_NOT_EXIST;
-    if (*arResult == item)
+    if (arResult->pEntry == item)
         BSResource_RHandleType_operator_assign_TESDataHandler(arResult, 0);
-    return BSResource_EntryDBBase_RequestEntry_BSTextureDB(container, apNameText, item, arResult, aPriority, arUserArgs);
+    return BSResource_EntryDBBase_RequestEntry_BSTextureDB(container, apNameText, item, reinterpret_cast<void**>(arResult), aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_char
 
@@ -5773,12 +5787,12 @@ void *BSResource_EntryDB_BSTextureDB_DBTraits_UserFlush()
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor {
 extern void BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, int64_t *arHandle, uint64_t abFlush, uint64_t auiMaxPriority)
+uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, layout::BSResource_RHandleType_Entry_NiTexture* arHandle, uint64_t abFlush, uint64_t auiMaxPriority)
 {
   int64_t pentry;
   uint32_t eresult;
 
-  pentry = *arHandle;
+  pentry = reinterpret_cast<int64_t>(arHandle->pEntry);
   eresult = BSResource::EC_NOT_EXIST;
   if (pentry != 0) {
     BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)pentry, (uint64_t)abFlush, (uint64_t)auiMaxPriority, (uint64_t)argument1);

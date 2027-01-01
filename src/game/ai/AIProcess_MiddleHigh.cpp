@@ -58,16 +58,25 @@
 #include "enums/PACK_INTERRUPT_LOCATION.h"
 #include "enums/PACK_INTERRUPT_OVERRIDES.h"
 #include "enums/PACK_INTERRUPT_TARGET.h"
+#include "layout/Actor.h"
+#include "layout/BGSObjectInstance.h"
+#include "layout/EquippedItem.h"
+#include "layout/NiPointer_Actor.h"
+#include "layout/NiPointer_EquippedItemData.h"
 
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_MiddleHigh_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_MiddleHigh_lambda_3917b636_operator_call(lambda_3917b636* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call
@@ -2861,23 +2870,25 @@ bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* arspAnimRespo
 
 // @f4 0x140e710a0  game/ai/AIProcess_MiddleHigh.cpp:1860
 namespace ns_AIProcess_GetAnimationGraphManager {
+struct BSTSmartPointer_BSAnimationGraphManager { BSAnimationGraphManager* pPtr; };   // the members used here
+
 class MiddleHighProcessData;
 struct AIProcess {
     uint8_t unk00[8];
     MiddleHighProcessData* pMiddleHigh;
 };
 
-extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, void** arspAnimGraphMgr)
+extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, BSTSmartPointer_BSAnimationGraphManager* arspAnimGraphMgr)
 {
     void* rax = self->pMiddleHigh;
-    void* rcx = *arspAnimGraphMgr;
+    void* rcx = arspAnimGraphMgr->pPtr;
     if (rax != nullptr) {
         rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x258);
         if (rax != rcx) {
             if (rax != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
             }
-            *arspAnimGraphMgr = rax;
+            arspAnimGraphMgr->pPtr = reinterpret_cast<BSAnimationGraphManager*>(rax);
             if (rcx != nullptr) {
                 if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                     void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -2887,14 +2898,14 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, void**
         }
     } else {
         if (rcx != nullptr) {
-            *arspAnimGraphMgr = nullptr;
+            arspAnimGraphMgr->pPtr = nullptr;
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rcx);
                 delete reinterpret_cast<BSAnimationGraphManager*>(rcx);
             }
         }
     }
-    return *arspAnimGraphMgr != nullptr;
+    return arspAnimGraphMgr->pPtr != nullptr;
 }
 }   // namespace ns_AIProcess_GetAnimationGraphManager
 
@@ -7296,13 +7307,13 @@ struct AIProcess_SetFurnitureSubgraphID_Struct
     uint64_t* unk08;
 };
 
-extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphID_Struct* self, uint64_t* arNewSubgraphID)
+extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphID_Struct* self, SubgraphIdentifier* arNewSubgraphID)
 {
     uint64_t* r8 = self->unk08;
 
     if (r8 != nullptr)
     {
-        uint64_t rax = *arNewSubgraphID;
+        uint64_t rax = arNewSubgraphID->ulIdentifier;
         uint64_t* target = r8;
         target[0x470 / 8] = rax;
     }
@@ -10783,6 +10794,8 @@ bool AIProcess::GetReactedToDeadBody(ActorHandle pHandle) const
 
 // @f4 0x140e78e40  game/ai/AIProcess_MiddleHigh.cpp:6130
 namespace ns_AIProcess_AddActorToDeadBodyArray {
+struct BSPointerHandle_Actor { unsigned int iBits; };   // the members used here
+
 // src: reasoned name — an array of 32-bit values.
 class IntArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -10800,11 +10813,11 @@ struct AIProcess
 {
     uint8_t m_auGap00[8];
     MiddleHighProcessData* pMiddleHigh;  // 0x08
-    void AddActorToDeadBodyArray(int32_t* value);
+    void AddActorToDeadBodyArray(BSPointerHandle_Actor* value);
 };
 
 // src: reasoned name — appends one value when the owner exists.
-void AIProcess::AddActorToDeadBodyArray(int32_t* pHandle)
+void AIProcess::AddActorToDeadBodyArray(BSPointerHandle_Actor* pHandle)
 {
     MiddleHighProcessData* object = pMiddleHigh;
     if (!object)
@@ -10818,7 +10831,7 @@ void AIProcess::AddActorToDeadBodyArray(int32_t* pHandle)
     {
         int32_t* slot = (int32_t*)((char*)array->data + (size_t)index * 4);
         if (slot)
-            *slot = *pHandle;
+            *slot = pHandle->iBits;
     }
 }
 }   // namespace ns_AIProcess_AddActorToDeadBodyArray
@@ -11771,9 +11784,9 @@ void AIProcess::SetBleedoutAttacker(BSPointerHandle<Actor> ahAttacker)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (reads a 32-bit value from a member object, or a global default when absent)
-uint32_t* AIProcess_GetMiddleHighRefHandle(void* self, uint32_t* out)
+uint32_t* AIProcess_GetMiddleHighRefHandle(AIProcess* self, uint32_t* out)
 {
-    void* member = *(void**)((char*)self + 8);
+    void* member = self->pMiddleHigh;
     uint32_t* value;
     if (member) {
         value = (uint32_t*)((char*)member + 0xf4);
@@ -12210,9 +12223,9 @@ struct FindPerkInRanksVisitor {
     void* unk10;
 };
 
-extern "C" uint8_t AIProcess_GetPerkRank(void* self, void* apActor, void* apPerk)
+extern "C" uint8_t AIProcess_GetPerkRank(AIProcess* self, void* apActor, void* apPerk)
 {
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8) != nullptr) {
+    if (self->pMiddleHigh != nullptr) {
         FindPerkInRanksVisitor visitor;
         visitor.vtable = &BGSPerk_FindPerkInRanksVisitor_vftable;
         visitor.unk08 = apPerk;
@@ -12378,14 +12391,14 @@ uint64_t BGSPerkRankArray_ForEachPerk(uint64_t, uint64_t);
 
 extern unsigned char BGSPerk_ApplyPerksVisitor_vftable[];
 
-void AIProcess_ApplyPerksFromBase(uint64_t self, uint64_t apOwner)
+void AIProcess_ApplyPerksFromBase(AIProcess* self, uint64_t apOwner)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
     if (value1 == 0) {
         return;
     }
@@ -17303,14 +17316,17 @@ extern "C" int AIProcess_MiddleHigh_lambda_13756b5e_operator_call(void** a, void
 
 // @f4 0x140e86210  game/ai/AIProcess_MiddleHigh.cpp:2098
 namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call {
-uint64_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
+class BSTObjectArena_SubgraphIdentifier;
+struct lambda_78bb82ff { BSTObjectArena_SubgraphIdentifier* identifiersToSaveDataFor; };   // the members used here
 
-uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(uint64_t self, uint64_t arIdentifier)
+uint64_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_SubgraphIdentifier*);
+
+uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(lambda_78bb82ff* self, SubgraphIdentifier* arIdentifier)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    BSTObjectArena_SubgraphIdentifier* value1 = self->identifiersToSaveDataFor;
     const uint64_t callResult1 = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(value1);
     if (!(callResult1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arIdentifier);
+        const uint64_t value3 = arIdentifier->ulIdentifier;
         *reinterpret_cast<uint64_t*>(callResult1) = value3;
         return BSContainer::Continue;
     }
@@ -17461,17 +17477,19 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(EquippedWeapon* arEqu
 
 // @f4 0x140e86510  game/ai/AIProcess_MiddleHigh.cpp:3637
 namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call {
-uint64_t AIProcess_EnterCombat(uint64_t, uint64_t, uint64_t, uint64_t);
+struct lambda_3eca36aa { layout::Actor** apTarget; layout::Actor** apAlly; };   // the members used here
 
-uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(uint64_t self, uint64_t arspRider)
+uint64_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, uint64_t, uint64_t);
+
+uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(lambda_3eca36aa* self, layout::NiPointer_Actor* arspRider)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspRider);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x300);
+    layout::Actor* value1 = reinterpret_cast<layout::Actor*>(arspRider->m_pObject);
+    AIProcess* value2 = value1->pCurrentProcess;
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->apAlly);
+    const uint64_t value4 = reinterpret_cast<uint64_t>(self->apTarget);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
     AIProcess_EnterCombat(value2, value1, value5, value6);
@@ -18178,26 +18196,32 @@ bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void
 
 // @f4 0x140e87c30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call {
+class Entry_CpuBuffer;
+struct RHandleType { Entry_CpuBuffer* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_MiddleHigh_lambda_a63e5e22_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_MiddleHigh_lambda_a63e5e22_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call
 
 // @f4 0x140e87cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_MiddleHigh_lambda_0144167e_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_MiddleHigh_lambda_0144167e_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call
@@ -18549,39 +18573,46 @@ uint32_t AIProcess_MiddleHigh_lambda_67d2b150_operator_call(Functor* self, Form*
 
 // @f4 0x140e88360  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call {
+class Actor;
+struct lambda_c5ad06f0 { const Actor* arActor; };   // the members used here
+struct lambda_88b1d2a3 { const lambda_c5ad06f0* arFunctor; };   // the members used here
+struct lambda_f28200fb { unsigned char* aeFormType; const lambda_88b1d2a3* arFunctor; };   // the members used here
+
 uint64_t EquippedWeaponData_GenerateFireLocationData(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(uint64_t self, uint64_t arEquippedItem)
+uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(lambda_f28200fb* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeFormType);
+    TESForm* value2 = arEquippedItem->Item.pObject;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
+    const uint8_t value4 = value2->cFormType;
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arEquippedItem + 0x18);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
-    EquippedWeaponData_GenerateFireLocationData(value7, value9, arEquippedItem, value6);
+    const lambda_88b1d2a3* value5 = self->arFunctor;
+    const uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
+    EquippedItemData* value7 = arEquippedItem->spData.m_pObject;
+    const lambda_c5ad06f0* value8 = value5->arFunctor;
+    const Actor* value9 = value8->arActor;
+    EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value7), reinterpret_cast<uint64_t>(value9), reinterpret_cast<uint64_t>(arEquippedItem), value6);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call
 
 // @f4 0x140e88510  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call {
+struct lambda_9f6bf713 { unsigned char* aeFormType; };   // the members used here
+
 extern "C" void DeferredDeleter_Add_MuzzleFlash(void* self);
 
-extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(void** self, void** arEquippedItem)
+extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(lambda_9f6bf713* self, layout::EquippedItem* arEquippedItem)
 {
-    uint8_t* a = reinterpret_cast<uint8_t*>(*self);
-    uint8_t* b = reinterpret_cast<uint8_t*>(*arEquippedItem);
-    if (b[0x1A] == *a) {
-        uint8_t* obj = reinterpret_cast<uint8_t*>(arEquippedItem[4]);
-        DeferredDeleter_Add_MuzzleFlash(*reinterpret_cast<void**>(obj + 0x28));
-        *reinterpret_cast<void**>(obj + 0x28) = nullptr;
+    uint8_t* a = reinterpret_cast<uint8_t*>(self->aeFormType);
+    TESForm* b = arEquippedItem->Item.pObject;
+    if (b->cFormType == *a) {
+        EquippedItemData* obj = arEquippedItem->spData.m_pObject;
+        DeferredDeleter_Add_MuzzleFlash(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28));
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x28) = nullptr;
     }
     return BSContainer::Continue;
 }

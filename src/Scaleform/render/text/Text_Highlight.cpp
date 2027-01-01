@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <new>
 #include "enums/Scaleform_Render_Text_HighlightInfo_UnderlineStyle.h"
+#include "layout/Render_Color.h"
+#include "layout/Text_HighlightInfo.h"
 
 // @f4 0x1423e74b0  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
@@ -1105,9 +1107,9 @@ bool Highlighter::HasUnderlineHighlight() const
 }   // namespace ns_Scaleform_Render_Text_Highlighter_HasUnderlineHighlight
 
 // @f4 0x1423e8210  Scaleform/render/text/Text_Highlight.h:111
-bool Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle(const void* self)
+bool Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle(const layout::Text_HighlightInfo* self)
 {
-    return (*(static_cast<const unsigned char*>(self) + 0xc) & 0x7u) != 0;
+    return (self->Flags & 0x7u) != 0;
 }
 
 // @f4 0x1423e8220  Scaleform/render/text/Text_Highlight.cpp:521
@@ -3018,27 +3020,32 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(v
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc
 
 // @f4 0x1423e8de0  Scaleform/render/text/Text_Highlight.cpp:156
+namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter {
+struct HighlightDesc { char pad00[0x2c]; layout::Text_HighlightInfo Info; };   // the members used here
+struct Highlighter { char pad00[0x30]; bool Valid; char HasUnderline; };   // the members used here
+
 // rewrite: w16 (insights R1880)
 
 // src: PC_PDB_2019 0x1423e8de0 (declaration types; members are read and written at byte offsets)
 
-uint8_t* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(uint8_t*, uint32_t);
+HighlightDesc* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter*, uint32_t);
 
-bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t id, uint8_t* info)
+bool Scaleform_Render_Text_Highlighter_SetHighlighter(Highlighter* self, uint32_t id, layout::Text_HighlightInfo* info)
 {
-    uint8_t* highlighterPtr;
+    HighlightDesc* highlighterPtr;
     highlighterPtr = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, id);
     if (((uint64_t)highlighterPtr != (uint64_t)0)) {
-        *(uint32_t*)(highlighterPtr + 0x2c) = *(uint32_t*)(info);
-        *(uint32_t*)(highlighterPtr + 0x30) = *(uint32_t*)(info + 0x4);
-        *(uint32_t*)(highlighterPtr + 0x34) = *(uint32_t*)(info + 0x8);
-        *(uint8_t*)(highlighterPtr + 0x38) = (uint8_t)*(uint8_t*)(info + 0xc);
-        *(uint8_t*)(self + 0x30) = (uint8_t)0x0; *(uint8_t*)((self + 0x30) + 1) = (uint8_t)0x0;
+        *(uint32_t*)(&highlighterPtr->Info) = *(uint32_t*)(info);
+        *(uint32_t*)(&highlighterPtr->Info.TextColor) = *(uint32_t*)(&info->TextColor);
+        *(uint32_t*)(&highlighterPtr->Info.UnderlineColor) = *(uint32_t*)(&info->UnderlineColor);
+        highlighterPtr->Info.Flags = (uint8_t)info->Flags;
+        self->Valid = false; self->HasUnderline = 0;
         return true;
     } else {
         return false;
     }
 }
+}   // namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter
 
 // @f4 0x1423e8e30  Scaleform/render/text/Text_Highlight.cpp:405
 // 64-byte record; the dword at +0x2C is set for every record at once.

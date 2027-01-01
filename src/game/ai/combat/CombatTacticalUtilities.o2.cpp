@@ -45,6 +45,8 @@
 #include "types/CombatGroup.h"
 #include "enums/BSContainer.h"
 #include "BSHandleRefObject.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/CombatSuppressiveFireBehavior.h"
 
 // @f4 0x1409b5490  game/ai/combat/CombatTacticalUtilities.cpp:182
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -3839,9 +3841,9 @@ uint8_t BGSAttractionRule_QCombatTarget(const FieldHolder_u8_2d* holder)
 }
 
 // @f4 0x1409b9210  game/ai/combat/CombatTacticalUtilities.h:43
-bool CombatSuppressiveFireBehavior_QFlag(unsigned* flags, uint32_t aFlags)
+bool CombatSuppressiveFireBehavior_QFlag(layout::CombatSuppressiveFireBehavior* flags, uint32_t aFlags)
 {
-    return (flags[12] & aFlags) != 0;
+    return (flags->Flags.Flags & aFlags) != 0;
 }
 
 // @f4 0x1409b9220  game/ai/combat/CombatTacticalUtilities.h:51

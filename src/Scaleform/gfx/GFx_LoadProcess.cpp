@@ -7,6 +7,9 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "enums/Scaleform_GFx_LoadProcess_LoadStateType.h"
 #include "types/Scaleform_GFx_Resource.h"
+#include "layout/LoadProcess.h"
+#include "layout/MovieDataDef.h"
+#include "layout/Ptr_LoadTaskData.h"
 
 // @f4 0x1421ffd80  Scaleform/kernel/SF_RefCount.h:438
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource {
@@ -3531,28 +3534,43 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
 }
 
 // @f4 0x142202ce0  Scaleform/gfx/GFx_LoadProcess.cpp:489
-extern uint64_t Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass(uint64_t);
-
-int64_t Scaleform_GFx_LoadProcess_CreateFrameBindData(int64_t self)
+namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData {
+struct FrameBindData   // the members used here
 {
-  int64_t allocMovieDefClass;
+    char pad00[0x8];
+    unsigned int FontCount;   // 0x08
+    unsigned int ImportCount;   // 0x0c
+    unsigned int ResourceCount;   // 0x10
+    char pad14[0x4];
+    layout::ImportData* pImportData;   // 0x18
+    layout::FontDataUseNode* pFontData;   // 0x20
+    layout::ResourceDataNode* pResourceData;   // 0x28
+};
 
-  allocMovieDefClass = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(*(uint64_t *)(self + 0x38)));
+extern FrameBindData* Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass(uint64_t);
+
+FrameBindData* Scaleform_GFx_LoadProcess_CreateFrameBindData(layout::LoadProcess* self)
+{
+  FrameBindData* allocMovieDefClass;
+
+  allocMovieDefClass = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(self->pLoadData.pObject));
   if (allocMovieDefClass != 0) {
-    *(uint32_t *)(allocMovieDefClass + 0xc) = *(uint32_t *)(self + 0x378);
-    *(uint64_t *)(allocMovieDefClass + 0x18) = *(uint64_t *)(self + 0x390);
-    *(uint32_t *)(allocMovieDefClass + 8) = *(uint32_t *)(self + 0x380);
-    *(uint64_t *)(allocMovieDefClass + 0x20) = *(uint64_t *)(self + 0x3a8);
-    *(uint32_t *)(allocMovieDefClass + 0x10) = *(uint32_t *)(self + 0x37c);
-    *(uint64_t *)(allocMovieDefClass + 0x28) = *(uint64_t *)(self + 0x398);
-    *(uint64_t *)(self + 0x378) = 0;
-    *(uint32_t *)(self + 0x380) = 0;
-    *(uint64_t *)(self + 0x390) = 0;
-    *(uint64_t *)(self + 0x398) = 0;
-    *(uint64_t *)(self + 0x3a8) = 0;
+    allocMovieDefClass->ImportCount = self->ImportDataCount;
+    allocMovieDefClass->pImportData = self->pImportData;
+    allocMovieDefClass->FontCount = self->FontDataCount;
+    allocMovieDefClass->pFontData = self->pFontData;
+    allocMovieDefClass->ResourceCount = self->ResourceDataCount;
+    allocMovieDefClass->pResourceData = self->pResourceData;
+    self->ImportDataCount = 0;
+    self->ResourceDataCount = 0;
+    self->FontDataCount = 0;
+    self->pImportData = nullptr;
+    self->pResourceData = nullptr;
+    self->pFontData = nullptr;
   }
   return allocMovieDefClass;
 }
+}   // namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData
 
 // @f4 0x142202d70  Scaleform/gfx/GFx_LoadProcess.cpp:633
 namespace ns_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData {
@@ -4413,12 +4431,12 @@ extern uint64_t Scaleform_GFx_URLBuilder_ExtractFilePath(uint64_t);
 extern void Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,int64_t pdef)
+void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,layout::MovieDataDef* pdef)
 {
   char extractFilePath;
 
   self = self + 0x68;
-  Scaleform_String_operator_assign_char((uint64_t)(self), (uint64_t)((*(uint64_t *)(*(int64_t *)(pdef + 0x40) + 0x48) & 0xfffffffffffffffc)
+  Scaleform_String_operator_assign_char((uint64_t)(self), (uint64_t)((*(uint64_t *)(reinterpret_cast<int64_t>(pdef->pData.pObject) + 0x48) & 0xfffffffffffffffc)
                         + 0xc));
   extractFilePath = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(self));
   if (extractFilePath == '\0') {

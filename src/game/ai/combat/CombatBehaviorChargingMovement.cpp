@@ -113,6 +113,16 @@
 #include "enums/CombatBehaviorFlipDynamicObject_FLIP_STATE.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/CombatPathingRequest.h"
+#include "layout/BSFastNavmeshTriLocation.h"
+#include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/CombatMathUtilities_GenericShape.h"
+#include "layout/NiPointer_CombatTargetLocationSearch.h"
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -167,7 +177,7 @@ struct CombatProblematicTargets {
     TableElement* Targets_pBuffer;      // 0x00
     uint8_t m_Pad08[8];         // 0x08
     uint32_t Targets_iSize;         // 0x10
-    void Add(const int32_t* key, float delta);
+    void Add(const layout::BSPointerHandle_TESObjectREFR* key, float delta);
 };
 
 // A held search result; -1 means "no entry".  src: reasoned name
@@ -182,7 +192,7 @@ extern "C" float AITimer_fTimer;
 extern "C" int32_t BSTArray_Add_CombatProblematicTargets(CombatProblematicTargets* self, const int32_t* key);
 
 // Accumulates delta into the value of the entry for key.  src: reasoned name
-void CombatProblematicTargets::Add(const int32_t* ahTarget, float delta)
+void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float delta)
 {
     uint32_t count = Targets_iSize;
     SearchResult found;
@@ -190,14 +200,14 @@ void CombatProblematicTargets::Add(const int32_t* ahTarget, float delta)
 
     uint32_t i = 0;
     while (i < count && found.m_uiIndex == (uint32_t)-1) {
-        if (Targets_pBuffer[i].m_iKey == *ahTarget)
+        if (Targets_pBuffer[i].m_iKey == static_cast<int32_t>(ahTarget->iBits))
             found.m_uiIndex = i;
         ++i;
     }
 
     uint32_t index = found.m_uiIndex;
     if (index == (uint32_t)-1) {
-        int32_t lookupKey = *ahTarget;
+        int32_t lookupKey = ahTarget->iBits;
         index = (uint32_t)BSTArray_Add_CombatProblematicTargets(this, &lookupKey);
     }
 
@@ -1646,7 +1656,7 @@ struct CombatBehaviorContextChargingMovement {
     bool bKeepTryingToFlipThrow;     // 54
     char unk55[3];
     char tracker[8];  // 58
-    void AddProblematicFlipThrowTarget(const uint32_t* value);
+    void AddProblematicFlipThrowTarget(const layout::BSPointerHandle_TESObjectREFR* value);
 };
 
 extern float fCombatChargingProblematicTargetIgnoreSeconds_uValue_str;  // the rate the tracker uses
@@ -1654,9 +1664,9 @@ extern float fCombatChargingProblematicTargetIgnoreSeconds_uValue_str;  // the r
 void CombatProblematicTargets_Add(void* tracker, const uint32_t* value, float rate);  // feeds the tracker
 
 // src: reasoned name. Feeds a copy of the value to the tracker at the usual rate and clears the pending flag.
-void CombatBehaviorContextChargingMovement::AddProblematicFlipThrowTarget(const uint32_t* ahRef)
+void CombatBehaviorContextChargingMovement::AddProblematicFlipThrowTarget(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    uint32_t copy = *ahRef;
+    uint32_t copy = ahRef->iBits;
     CombatProblematicTargets_Add(tracker, &copy, fCombatChargingProblematicTargetIgnoreSeconds_uValue_str);
     bKeepTryingToFlipThrow = false;
 }
@@ -4709,13 +4719,13 @@ typedef bool (*CombatBehaviorChargingMovement_lambda_d6403082_operator_call_Test
 
 extern CombatBehaviorChargingMovement_lambda_d6403082_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatBehaviorChargingMovement_lambda_d6403082_operator_call(unsigned char** owner, unsigned char* arShape)
+int CombatBehaviorChargingMovement_lambda_d6403082_operator_call(unsigned char** owner, layout::CombatMathUtilities_GenericShape* arShape)
 {
-    if (arShape[3] & 0x80)
+    if (arShape->pBuffer[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
-        if (result != (unsigned char)(arShape[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->pBuffer[2]][other[2]](reinterpret_cast<unsigned char*>(arShape), other);
+        if (result != (unsigned char)(arShape->pBuffer[3] & 1))
             return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -5909,10 +5919,10 @@ static inline bool IsBeyondRadius(const Filter* self, Reference* reference)
 }
 
 // src: PC_PDB_2019 0x140853bf0
-int CombatBehaviorChargingMovement_lambda_7ce62c09_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorChargingMovement_lambda_7ce62c09_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -5980,10 +5990,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x140853cc0
-int CombatBehaviorChargingMovement_lambda_700a7aa9_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatBehaviorChargingMovement_lambda_700a7aa9_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (Reference**)&sppartner.pointer);
@@ -7784,18 +7794,18 @@ Record* CombatBehaviorStack_Allocate_CombatBehaviorSetBlackboardFlag(Object* obj
 
 // @f4 0x140855c60  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSideswipe {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x38));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x38);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x38);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
@@ -7812,18 +7822,18 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(uint64_t arg1, uin
 
 // @f4 0x140855cd0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSprintAway {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSprintAway(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSprintAway(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x18));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x18);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
@@ -8182,9 +8192,9 @@ float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* first, void* 
 
 // src: reasoned name (one instance of a template). Stores the computed float and clears the extra word; returns
 // the result.
-FloatResult* CombatUtilities_CheckDistance_BSPointerHandleSmartPointer_CombatBehaviorChargingMovement(FloatResult* result, void* const* arArg1, const DataHolder* arArg2)
+FloatResult* CombatUtilities_CheckDistance_BSPointerHandleSmartPointer_CombatBehaviorChargingMovement(FloatResult* result, const layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arArg1, const DataHolder* arArg2)
 {
-    float value = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(*arArg1, arArg2->data);
+    float value = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(arArg1->m_pObject, arArg2->data);
     result->extra = 0;
     result->value = value;
     return result;
@@ -10875,16 +10885,16 @@ namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMovemen
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement(void* self);
 extern "C" void CombatBehaviorContextChargingMovement_dtor(void* ptr);
 
-extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMovement(void* self)
+extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMovement(layout::CombatBehaviorStack* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    layout::CombatBehaviorStack* p = self;
     void* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement(self);
     uint32_t size = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(info) + 0x18);
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
     uint32_t total = aligned + 0x70;
-    uint32_t offset = *reinterpret_cast<uint32_t*>(p + 0xC) - total;
-    CombatBehaviorContextChargingMovement_dtor(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(p)) + offset);
-    *reinterpret_cast<uint32_t*>(p + 0xC) -= (total + 3) & 0xFFFFFFFC;
+    uint32_t offset = p->uiSize - total;
+    CombatBehaviorContextChargingMovement_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
+    p->uiSize -= (total + 3) & 0xFFFFFFFC;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMovement
 
@@ -18146,48 +18156,65 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject
 
 // @f4 0x14085ef10
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement {
+class CombatChargingSearchData;
+struct NiPointer_CombatChargingSearchData { CombatChargingSearchData* m_pObject; };   // the members used here
+struct CombatPathingGoalPolicyCharge   // the members used here
+{
+    CombatNavmeshSearch* pSearch;   // 0x00
+    layout::BSFastNavmeshTriLocation Goal;   // 0x08
+    layout::NiPointer_CombatTargetLocationSearch spTargetLocationSearch;   // 0x28
+    NiPointer_CombatChargingSearchData spSearchData;   // 0x30
+};
+struct CombatPathingSearchPolicyCharge { char pad00[0x58]; };   // the members used here
+struct CombatPathRequestGeneric_CombatPathingGoalPolicyCharge   // the members used here
+{
+    layout::BSTSmartPointer_CombatPathingRequest spRequest;   // 0x00
+    CombatPathingGoalPolicyCharge GoalData;   // 0x08
+    CombatPathingSearchPolicyCharge SearchData;   // 0x40
+};
+
 uint64_t CombatPathingSearchPolicyCharge_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(uint64_t self, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(CombatPathRequestGeneric_CombatPathingGoalPolicyCharge* self, CombatPathRequestGeneric_CombatPathingGoalPolicyCharge* arg2)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(self) = value61;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
+    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
+    self->spRequest.pPtr = value61;
+    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
     if (!(value151 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
-    const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value271;
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value351;
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
-    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value511;
-    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value571;
-    const uint32_t value631 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value631;
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value691;
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
+    self->GoalData.pSearch = value271;
+    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.pNavMesh = value351;
+    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
+    const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
+    const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
+    CombatTargetLocationSearch* value691 = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    self->GoalData.spTargetLocationSearch.m_pObject = value691;
+    CombatTargetLocationSearch* value771 = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (!(value771 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value771;
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value941;
-    const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
+    self->GoalData.spTargetLocationSearch.m_pObject = value771;
+    CombatChargingSearchData* value941 = arg2->GoalData.spSearchData.m_pObject;
+    self->GoalData.spSearchData.m_pObject = value941;
+    CombatChargingSearchData* value1021 = arg2->GoalData.spSearchData.m_pObject;
     if (!(value1021 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x38) = value1021;
-    CombatPathingSearchPolicyCharge_ctor((self + 0x40), (arg2 + 0x40));
-    return self;
+    self->GoalData.spSearchData.m_pObject = value1021;
+    CombatPathingSearchPolicyCharge_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement
 

@@ -26,6 +26,9 @@
 #include "types/FORM.h"
 #include "types/BSNavmeshCoverEdge.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTArray_unsigned_short.h"
 
 // @f4 0x140749cb0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:176
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -403,12 +406,12 @@ int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray*
 // @f4 0x14074a8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_LoadSave_lambda_faefe99d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -417,12 +420,12 @@ bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* aHa
 // @f4 0x14074a950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_LoadSave_lambda_5d3ea0cc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -628,12 +631,12 @@ int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, u
 }
 
 // @f4 0x14074adc0  bscore/bstarrayalg.h:220
-uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(uint8_t* arr, const uint16_t* key)
+uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(layout::BSTArray_unsigned_short* arr, const uint16_t* key)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
+    uint32_t size = arr->iSize;
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint16_t* buf = *reinterpret_cast<const uint16_t* const*>(arr + 8);
+        const uint16_t* buf = reinterpret_cast<uint16_t*>(arr->pBuffer);
         if (buf[i] == *key) {
             idx = i;
         }

@@ -30,6 +30,7 @@
 #include "shared/FixedVectorBase.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_Language.h"
+#include "types/BSSystemFileStorage.h"
 
 // @f4 0x14257cbc0  bsplatform/BSModsManager.cpp:54
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -6345,41 +6346,49 @@ void bnet_impl_Memory_PlacementDelete_FixedString_10(Vector* ptr)
 
 // @f4 0x142588370  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:742
 namespace ns_bnet_impl_Memory_PlacementDelete_FixedString_32 {
+struct vector_char { char* _Myfirst; char* _Mylast; char* _Myend; };   // the members used here
+struct FixedString { vector_char m_dynamicBuffer; };   // the members used here
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
-extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_32(void* ptr)
+extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_32(FixedString* ptr)
 {
     if (ptr == nullptr) {
         return;
     }
-    if (*reinterpret_cast<void**>(ptr) != nullptr) {
+    if (ptr->m_dynamicBuffer._Myfirst != nullptr) {
         reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(ptr);
-        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(*reinterpret_cast<void**>(ptr));
-        *reinterpret_cast<void**>(ptr) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 8) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x10) = nullptr;
+        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(ptr->m_dynamicBuffer._Myfirst);
+        ptr->m_dynamicBuffer._Myfirst = nullptr;
+        ptr->m_dynamicBuffer._Mylast = nullptr;
+        ptr->m_dynamicBuffer._Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_impl_Memory_PlacementDelete_FixedString_32
 
 // @f4 0x1425883b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:742
+namespace ns_bnet_impl_Memory_PlacementDelete_FixedString_64 {
+struct vector_char { char* _Myfirst; char* _Mylast; char* _Myend; };   // the members used here
+struct FixedString { vector_char m_dynamicBuffer; };   // the members used here
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
-extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_64(void* ptr)
+extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_64(FixedString* ptr)
 {
     if (ptr == nullptr) {
         return;
     }
-    if (*reinterpret_cast<void**>(ptr) != nullptr) {
+    if (ptr->m_dynamicBuffer._Myfirst != nullptr) {
         reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(ptr);
-        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(*reinterpret_cast<void**>(ptr));
-        *reinterpret_cast<void**>(ptr) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 8) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x10) = nullptr;
+        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(ptr->m_dynamicBuffer._Myfirst);
+        ptr->m_dynamicBuffer._Myfirst = nullptr;
+        ptr->m_dynamicBuffer._Mylast = nullptr;
+        ptr->m_dynamicBuffer._Myend = nullptr;
     }
 }
+}   // namespace ns_bnet_impl_Memory_PlacementDelete_FixedString_64
 
 // @f4 0x1425883f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:742
 namespace ns_bnet_impl_Memory_PlacementDelete_FixedString_128 {
@@ -9892,17 +9901,19 @@ template void _impl::FixedVector<Platform, 10, 1, _impl::StdAllocator<Platform> 
 
 // @f4 0x14258aae0  VC/vector:1231
 namespace ns_std_vector_assign_Platform {
-uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t std_vector_Insert_Platform(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
+struct vector_Platform { int* _Myfirst; int* _Mylast; };   // the members used here
 
-uint64_t std_vector_assign_Platform(uint64_t self, uint64_t _First, uint64_t _Last)
+uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(vector_Platform*, uint64_t, uint64_t, uint64_t);
+uint64_t std_vector_Insert_Platform(vector_Platform*, uint64_t, uint64_t, uint64_t, uint8_t);
+
+uint64_t std_vector_assign_Platform(vector_Platform* self, uint64_t _First, uint64_t _Last)
 {
     uint8_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->_Mylast);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->_Myfirst);
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
     const uint8_t value4 = outputValue1;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value5 = reinterpret_cast<uint64_t>(self->_Myfirst);
     const uint64_t callResult2 = std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
     return callResult2;
 }
@@ -15282,6 +15293,8 @@ extern "C" void std_unique_ptr_dtor_BSDownloadRequest(void* rcx)
 
 // @f4 0x142591600  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_BSSystemFileStorage {
+struct unique_ptr_BSSystemFileStorage { BSSystemFileStorage* _Myptr; };   // the members used here
+
 struct std_auto_ptr_Json_CharReader_dtor_VirtualTable
 {
     void* unk00;
@@ -15292,9 +15305,9 @@ struct std_auto_ptr_Json_CharReader_dtor_VirtualTable
 
 extern "C" void std_auto_ptr_Json_CharReader_dtor_VirtualMethod(void* rdx, int32_t edx);
 
-extern "C" void std_unique_ptr_dtor_BSSystemFileStorage(void* rcx)
+extern "C" void std_unique_ptr_dtor_BSSystemFileStorage(unique_ptr_BSSystemFileStorage* rcx)
 {
-    void* obj = *(void**)rcx;
+    void* obj = rcx->_Myptr;
 
     if (obj != nullptr)
     {

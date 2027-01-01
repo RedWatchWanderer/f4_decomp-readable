@@ -21,6 +21,10 @@
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpSurfaceVelocity.h"
 #include "types/hknpShapeSignals.h"
+#include "layout/hknpBody.h"
+#include "layout/hknpCollisionFlags.h"
+#include "layout/hknpMaterialId.h"
+#include "layout/hknpModifierManager.h"
 
 // @f4 0x141782da0  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:894
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1157,15 +1161,20 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
 }
 
 // @f4 0x141786610  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:89
-uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5,int64_t argument6)
+namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties {
+struct hknpMotionPropertiesId { unsigned short m_value; };   // the members used here
+struct hknpMotion { char pad00[0x38]; hknpMotionPropertiesId m_motionPropertiesId; };   // the members used here
+
+uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(layout::hknpModifierManager* argument1,uint32_t *argument2,int64_t argument3,hknpCdBodyBase* argument4, hknpCdBodyBase* argument5,int64_t argument6)
 {
-  *argument2 = *(uint32_t *)((uint64_t)*(uint16_t *)(argument4[2] + 0x38) * 0x40 + 4 + argument6) |
-             *(uint32_t *)((uint64_t)*(uint16_t *)(argument5[2] + 0x38) * 0x40 + 4 + argument6) |
-             *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument5 + 0x70) * 0x50) |
-             *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument4 + 0x70) * 0x50) |
-             *(uint32_t *)(*argument5 + 0x40) | *(uint32_t *)(*argument4 + 0x40) | *(uint32_t *)(argument1 + 0x5f0);
+  *argument2 = *(uint32_t *)((uint64_t)argument4->m_motion->m_motionPropertiesId.m_value * 0x40 + 4 + argument6) |
+             *(uint32_t *)((uint64_t)argument5->m_motion->m_motionPropertiesId.m_value * 0x40 + 4 + argument6) |
+             *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_materialId.m_value * 0x50) |
+             *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_materialId.m_value * 0x50) |
+             (reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_flags.m_storage | (reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
   return argument2;
 }
+}   // namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties
 
 // @f4 0x1417866b0  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.inl:25
 namespace ns_hknpCompositeShape_getEdgeWeldingInfo {

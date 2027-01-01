@@ -38,6 +38,11 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSWorldLocation.h"
 #include "enums/BSResource.h"
+#include "types/BSSafeSleep.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTSmartPointer_Stream.h"
+#include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 
 // @f4 0x140001060  shared/ai/BGSAIWorldLocation.cpp:31
 namespace ns_BGSAIWorldLocation_dtor {
@@ -504,9 +509,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSAIWorldLocation_lambda_b3cfaebd_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSAIWorldLocation_lambda_b3cfaebd_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -529,9 +534,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle the pointer to pointer holds, when it is set.
-bool BGSAIWorldLocation_lambda_3d36114f_operator_call(HandleHolder* owner, void** aHandle)
+bool BGSAIWorldLocation_lambda_3d36114f_operator_call(HandleHolder* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -650,7 +655,7 @@ struct HashTable
 };
 
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation(const HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
-                   const void* const* aKey, void** aValue)
+                   const BSFixedString* aKey, void** aValue)
 {
     HashEntry* match = 0;
     if (apTable)
@@ -660,7 +665,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->key == reinterpret_cast<void*>(aKey->pData))
                 {
                     match = entry;
                     break;
@@ -1586,21 +1591,25 @@ NamedTextOwner* BSResource_EntryDBTraits_CArgs_ctor_BGSAIWorldLocation(NamedText
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSStaticTriShapeDB_BGSAIWorldLocation
 
 // @f4 0x140002b70  bsresource/BSResourceEntryDB.h:432
+namespace ns_FUN_Unknown {
+struct CArgs { layout::BShkbHkxDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+
 extern "C" {
 void* BShkbHkxDBUtils_QhkxDBDataName(void* self);
 void BSFixedString_ctor_2(void* member, void* value);
 void BSFixedString_ctor(void* member);
 }
 
-void* FUN_Unknown(void* self)
+void* FUN_Unknown(CArgs* self)
 {
-    uint8_t* object = static_cast<uint8_t*>(self);
-    *reinterpret_cast<uint64_t*>(object) = 0;
+    CArgs* object = self;
+    object->UserArgs.pLoadedToken = nullptr;
     void* value = BShkbHkxDBUtils_QhkxDBDataName(self);
-    BSFixedString_ctor_2(object + 8, value);
-    BSFixedString_ctor(object + 0x10);
+    BSFixedString_ctor_2(&object->UserArgs.DBDataType, value);
+    BSFixedString_ctor(&object->NameText);
     return self;
 }
+}   // namespace ns_FUN_Unknown
 
 // @f4 0x140002cb0  bscore/bsautolock.h:144
 struct ScopedFlag
@@ -2071,9 +2080,9 @@ const char* GetFixedStringData(const BSFixedString* text)
 
 // @f4 0x140003280  bssystem/BSTSmartPointer.h:255
 // Returns the pointer stored in the first slot of the object.
-void *BSTSmartPointer_operator_arrow_BSResource(void **ppValue)
+void *BSTSmartPointer_operator_arrow_BSResource(layout::BSTSmartPointer_Stream* ppValue)
 {
-    return *ppValue;
+    return ppValue->pPtr;
 }
 
 // @f4 0x140003290  bsresource/bsresourcestreamer.h:106
@@ -2437,16 +2446,20 @@ void* BSResource_Streamer_AcquireEntry_BSStaticTriShapeDB(uint8_t* base, uint8_t
 
 // @f4 0x140003800  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_BSAnimationDBData {
+class Entry_BSAnimationDBData;
+struct CArgs { layout::BShkbHkxDB_DBTraits_ArgsType UserArgs; BSFixedString NameText; };   // the members used here
+struct StreamRequest { char pad00[0x38]; Entry_BSAnimationDBData* pEntry; };   // the members used here
+
 void BSFixedString_operator_assign(void* dst, const void* src);
 
-unsigned __int64 BSResource_Streamer_AcquireEntry_BSAnimationDBData(char* base, char* apReq, char* arArgs) {
-    unsigned __int64 old = *(unsigned __int64*)(apReq + 0x38);
-    unsigned __int64 idx = (unsigned int)(((apReq - base - 0x4000) >> 6));
+Entry_BSAnimationDBData* BSResource_Streamer_AcquireEntry_BSAnimationDBData(char* base, StreamRequest* apReq, CArgs* arArgs) {
+    Entry_BSAnimationDBData* old = apReq->pEntry;
+    unsigned __int64 idx = (unsigned int)(((reinterpret_cast<char*>(apReq) - base - 0x4000) >> 6));
     char* rec = base + idx * 24;
-    *(unsigned __int64*)arArgs = *(unsigned __int64*)(rec + 0x1c400);
-    BSFixedString_operator_assign(arArgs + 8, rec + 0x1c408);
-    BSFixedString_operator_assign(arArgs + 0x10, rec + 0x1c410);
-    *(unsigned __int64*)(apReq + 0x38) = 0;
+    arArgs->UserArgs.pLoadedToken = reinterpret_cast<bool*>(*(unsigned __int64*)(rec + 0x1c400));
+    BSFixedString_operator_assign(&arArgs->UserArgs.DBDataType, rec + 0x1c408);
+    BSFixedString_operator_assign(&arArgs->NameText, rec + 0x1c410);
+    apReq->pEntry = nullptr;
     return old;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BSAnimationDBData
@@ -2871,7 +2884,7 @@ struct HashTable {
 };
 
 // Walks the bucket chain selected by the hash and returns the entry whose key matches.
-HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, uint64_t* aKey)
+HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation_2(HashTable* table, HashEntry* apTable, uint32_t aHashValue, BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
@@ -2879,7 +2892,7 @@ HashEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTC
         if (entry != 0 && entry->next != 0) {
             HashEntry* node = entry;
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -5391,11 +5404,11 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 // Sleeps the current thread briefly for the first ten thousand yields and for a
 // full millisecond after that.
-void BSSafeSleep_Sleep(uint32_t* spinCount)
+void BSSafeSleep_Sleep(BSSafeSleep* spinCount)
 {
-    if (*spinCount < 10000)
+    if (spinCount->uiCounter < 10000)
     {
-        ++*spinCount;
+        ++spinCount->uiCounter;
         Sleep(0);
     }
     else
@@ -5418,10 +5431,13 @@ void BSTLocklessQueue_PtrMultiProdCons_Sync_BSAnimationDBData()
 
 // @f4 0x140006f70  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_BSStaticTriShapeDB {
-void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr_t apEntry)
+struct StreamRequest;
+struct Streamer { char pad00[0x240498]; StreamRequest* pTombstone; unsigned int TableActive; };   // the members used here
+
+void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const Streamer* self, uintptr_t apEntry)
 {
-    const uint8_t* const base = static_cast<const uint8_t*>(self);
-    uint32_t active = *reinterpret_cast<const uint32_t*>(base + 0x2404a0);
+    const Streamer* base = self;
+    uint32_t active = base->TableActive;
     void* preq = 0;
     uint32_t count = 0x8000;
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7fff;
@@ -5430,7 +5446,7 @@ void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr
         void* entry = reinterpret_cast<void* const*>(base)[index];
         if (entry == 0) {
             active = 0;
-        } else if (entry != *reinterpret_cast<void* const*>(base + 0x240498)) {
+        } else if (entry != base->pTombstone) {
             if (*reinterpret_cast<const uintptr_t*>(static_cast<const uint8_t*>(entry) + 0x38) == apEntry) {
                 preq = entry;
                 active = 0;
@@ -5449,10 +5465,13 @@ void* BSResource_Streamer_TableFind_BSStaticTriShapeDB(const void* self, uintptr
 
 // @f4 0x140006ff0  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_BSAnimationDBData {
-void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t apEntry)
+struct StreamRequest;
+struct Streamer { char pad00[0x22498]; StreamRequest* pTombstone; unsigned int TableActive; };   // the members used here
+
+void* BSResource_Streamer_TableFind_BSAnimationDBData(Streamer* self, uintptr_t apEntry)
 {
-    unsigned char* table = static_cast<unsigned char*>(self);
-    uint32_t active = *reinterpret_cast<const uint32_t*>(table + 0x224a0);
+    Streamer* table = self;
+    uint32_t active = table->TableActive;
     uint32_t index = static_cast<uint32_t>(apEntry >> 4) & 0x7ff;
     void* preq = 0;
     uint32_t count = 0x800;
@@ -5464,7 +5483,7 @@ void* BSResource_Streamer_TableFind_BSAnimationDBData(void* self, uintptr_t apEn
         void* entry = reinterpret_cast<void* const*>(table)[index];
         if (entry == 0) {
             active = 0;
-        } else if (entry != *reinterpret_cast<void* const*>(table + 0x22498)) {
+        } else if (entry != table->pTombstone) {
             if (*reinterpret_cast<const uintptr_t*>(
                     static_cast<const unsigned char*>(entry) + 0x38) == apEntry) {
                 preq = entry;

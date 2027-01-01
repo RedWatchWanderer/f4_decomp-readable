@@ -21,6 +21,7 @@
 #include "types/TESProduceForm.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/TESBoundObject.h"
 
 // @f4 0x140161dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -205,21 +206,21 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESProduceForm_RTTI_Type_Descriptor[];
 extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
-void TESProduceForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
+void TESProduceForm_CopyComponent(TESProduceForm* self, uint64_t apCopyFC)
 {
     const uint64_t pCopy = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESProduceForm_RTTI_Type_Descriptor), 0);
     if (pCopy == 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pCopy + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value2;
+    self->pProduceItem = reinterpret_cast<TESBoundObject*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pCopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+    self->pHarvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(value4);
     if ((pCopy + 0x18) == 0) {
         return;
     }
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value6;
+    *reinterpret_cast<uint32_t*>(&self->iProduceChance) = value6;
     return;
 }
 

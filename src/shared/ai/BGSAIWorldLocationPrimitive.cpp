@@ -21,6 +21,10 @@
 #include "types/BGSPrimitive.h"
 #include "types/BGSWorldLocation.h"
 #include "BSHandleRefObject.h"
+#include "layout/BSPointerHandleManager_Entry.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSUntypedPointerHandle.h"
+#include "layout/NiPointer_TESObjectREFR.h"
 
 // @f4 0x1400089f0  shared/ai/BGSAIWorldLocationPrimitive.cpp:48
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -114,10 +118,10 @@ struct BGSAIWorldLocationPrimitive {
 
 // src: BGSAIWorldLocationPrimitive vtable
 BGSAIWorldLocationPrimitive* ConstructBGSAIWorldLocationPrimitive(
-    BGSAIWorldLocationPrimitive* self, void* const* aspRef)
+    BGSAIWorldLocationPrimitive* self, const layout::NiPointer_TESObjectREFR* aspRef)
 {
     self->vtable = BGSAIWorldLocationPrimitive_vftable;
-    TESObjectREFR_GetHandle(*aspRef, &self->reference);
+    TESObjectREFR_GetHandle(aspRef->m_pObject, &self->reference);
     self->primitive = 0;
     self->x = NiPoint3_INFINITY_POINT3;
     self->y = NiPoint3_INFINITY_POINT3_y;
@@ -646,20 +650,20 @@ extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* a_out, void* a_ref);
 
 // Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* a_object, int* a_out)
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_TESObjectREFR* a_out)
 {
-    int* dst = a_out;
+    layout::BSPointerHandle_TESObjectREFR* dst = a_out;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     LocalTESObjectREFR* pform = (LocalTESObjectREFR*)RTDynamicCast(
         TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, TESObjectREFR_RTTI_Type_Descriptor, 0);
     if (pform && (pform->flags28 & 0x3ff) == 0) {
-        *dst = BSUntypedPointerHandle_21_5_hNull;
+        dst->iBits = BSUntypedPointerHandle_21_5_hNull;
         return ok;
     }
     int value;
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, pform);
-    *dst = value;
+    dst->iBits = value;
     return ok;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5
@@ -896,9 +900,9 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 
 // @f4 0x14000a350  bsmain/BSPointerHandle.h:283
 // Copies a 32-bit value from source to destination and returns the destination.
-uint32_t* BSPointerHandle_operator_assign(uint32_t* destination, const uint32_t* ahThat)
+layout::BSPointerHandle_TESObjectREFR* BSPointerHandle_operator_assign(layout::BSPointerHandle_TESObjectREFR* destination, const layout::BSPointerHandle_TESObjectREFR* ahThat)
 {
-    *destination = *ahThat;
+    destination->iBits = ahThat->iBits;
     return destination;
 }
 
@@ -1497,8 +1501,8 @@ struct SmartPtr {
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
 // src: reasoned name
-bool __fastcall ResolveHandle(const uint32_t* aHandle, SmartPtr& spSmartPointerOut) {
-    uint32_t id = *aHandle;
+bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHandle, SmartPtr& spSmartPointerOut) {
+    uint32_t id = aHandle->iBits;
     if (id != 0) {
         uint32_t index = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
@@ -1529,9 +1533,9 @@ struct HandleEntry_aef0 {
     void* ptr;
 };
 
-bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_t* aHandle)
+bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(layout::BSPointerHandle_TESObjectREFR* aHandle)
 {
-    uint32_t h = *aHandle;
+    uint32_t h = aHandle->iBits;
     uint32_t iindex = h & 0x1fffff;
     HandleEntry_aef0* arrayEntry = (HandleEntry_aef0*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)iindex * 16);
     uint32_t flags = arrayEntry->flags;
@@ -1543,9 +1547,9 @@ bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid
 
 // @f4 0x14000af40  bsmain/bspointerhandlemanager.h:193
-bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t aiAge)
+bool BSPointerHandleManager_Entry_IsValid(layout::BSPointerHandleManager_Entry* handlePtr, uint32_t aiAge)
 {
-    uint32_t v = *handlePtr;
+    uint32_t v = handlePtr->iHandleEntryBits;
     if ((v & (1u << 26)) == 0 || (v & 0x3e00000) != aiAge)
         return false;
     return true;
@@ -1586,9 +1590,9 @@ uint32_t Flags::BSUntypedPointerHandle_21_5_QAge() const
 
 // @f4 0x14000afc0  bsmain/bspointerhandlemanager.h:196
 // Returns bits 21-25 of a 32-bit flags word, left in place.
-uint32_t BSPointerHandleManager_Entry_QAge(const uint32_t* flags)
+uint32_t BSPointerHandleManager_Entry_QAge(const layout::BSPointerHandleManager_Entry* flags)
 {
-    return *flags & 0x3E00000;
+    return flags->iHandleEntryBits & 0x3E00000;
 }
 
 // @f4 0x14000afd0  shared/tesforms/world/TESObjectREFR.h:675
@@ -1615,9 +1619,9 @@ unsigned int BSHandleRefObject::QHandleEntryIndex()
 
 // @f4 0x14000aff0  bsmain/BSPointerHandle.h:189
 // Returns the low 21 bits of a 32-bit flags word.
-uint32_t BSUntypedPointerHandle_21_5_QIndex(const uint32_t* flags)
+uint32_t BSUntypedPointerHandle_21_5_QIndex(const layout::BSUntypedPointerHandle* flags)
 {
-    return *flags & 0x1FFFFF;
+    return flags->iBits & 0x1FFFFF;
 }
 
 // @f4 0x14000b000  bscore/bstsingleton.h:200
@@ -1653,9 +1657,9 @@ void** BSTSingletonSDMBase_QInstancePtr_Pathing()
 
 // @f4 0x14000b030  bsmain/bspointerhandlemanager.h:211
 // Returns the low 21 bits of a 32-bit flags word.
-uint32_t BSPointerHandleManager_Entry_QNextFreeEntry(const uint32_t* flags)
+uint32_t BSPointerHandleManager_Entry_QNextFreeEntry(const layout::BSPointerHandleManager_Entry* flags)
 {
-    return *flags & 0x1FFFFF;
+    return flags->iHandleEntryBits & 0x1FFFFF;
 }
 
 // @f4 0x14000b040  shared/misc/BGSPrimitive.h:82
@@ -1780,7 +1784,7 @@ void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
 // @f4 0x14000b110  bsmain/BSPointerHandle.h:203
 // BSUntypedPointerHandle_21_5_Set: OR two masks and store to the out dword.
 // src: reasoned â€” register operands show a plain int-or combine.
-void BSUntypedPointerHandle_21_5_Set(int* out, int a, int b) { *out = a | b; }
+void BSUntypedPointerHandle_21_5_Set(layout::BSUntypedPointerHandle* out, int a, int b) { out->iBits = a | b; }
 
 // @f4 0x14000b120  bsmain/BSPointerHandle.h:196
 namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull {

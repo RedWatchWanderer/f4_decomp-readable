@@ -1022,18 +1022,21 @@ __int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr(const __int64* value)
 
 // @f4 0x142478270  Scaleform/render/render_containers.h:1240
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_InsertAt {
+struct TextLayerPrimitive;
+struct Ptr_TextLayerPrimitive { TextLayerPrimitive* pObject; };   // the members used here
+
 struct Obj { void* field; };
 
 Obj* Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(void* a, void* b) throw();
 void Scaleform_RefCountImpl_AddRef(void* p) throw();
 
-bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* index, void** val)
+bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* index, Ptr_TextLayerPrimitive* val)
 {
     Obj* slot = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(a, index);
     if (slot) {
-        if (*val)
-            Scaleform_RefCountImpl_AddRef(*val);
-        slot->field = *val;
+        if (val->pObject)
+            Scaleform_RefCountImpl_AddRef(val->pObject);
+        slot->field = val->pObject;
         return true;
     }
     return false;

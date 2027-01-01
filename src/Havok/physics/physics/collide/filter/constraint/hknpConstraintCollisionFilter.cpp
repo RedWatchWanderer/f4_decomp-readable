@@ -15,6 +15,9 @@
 #include "shared/hkSlot.h"
 #include "shared/hkSignal.h"
 #include "types/hknpCollisionFilter.h"
+#include "types/hknpWorldSignals.h"
+#include "layout/hknpWorld.h"
+#include "layout/hknpWorldSignals_ConstraintDisabledSignal.h"
 
 // @f4 0x14176a8b0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:15
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
@@ -224,18 +227,22 @@ void hknpConstraintCollisionFilter::subscribeToWorld(hknpWorld* world)
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld
 
 // @f4 0x14176aab0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:52
+namespace ns_hknpConstraintCollisionFilter_unsubscribeFromWorld {
+struct hknpConstraintCollisionFilter { char pad00[0x30]; layout::hknpWorld* m_subscribedWorld; };   // the members used here
+
 extern "C" void hkSignal_unsubscribeAll(void* self, void* owner);
 
-extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
+extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(hknpConstraintCollisionFilter* self)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* ptr = *reinterpret_cast<void**>(p + 0x30);
+    hknpConstraintCollisionFilter* p = self;
+    void* ptr = p->m_subscribedWorld;
     if (ptr != nullptr) {
         hkSignal_unsubscribeAll(reinterpret_cast<uint8_t*>(ptr) + 0x560, self);
-        hkSignal_unsubscribeAll(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(p + 0x30)) + 0x568, self);
-        *reinterpret_cast<void**>(p + 0x30) = nullptr;
+        hkSignal_unsubscribeAll(&p->m_subscribedWorld->m_signals.m_constraintDisabled, self);
+        p->m_subscribedWorld = nullptr;
     }
 }
+}   // namespace ns_hknpConstraintCollisionFilter_unsubscribeFromWorld
 
 // @f4 0x14176ac60  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpConstraintCollisionFilter {

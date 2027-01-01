@@ -53,16 +53,24 @@
 #include "enums/HUDColorTypes.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 #include "enums/CreationClub_DownloadedTextureData_USAGE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/BSTArray_BNetImage.h"
+#include "layout/std_unique_ptr_char_0.h"
 
 // @f4 0x140b46030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool CreationClubMenu_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2944,24 +2952,28 @@ void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, int a
 
 // @f4 0x140b4b860  game/interface/menus/CreationClubMenu.cpp:1287
 namespace ns_CreationClub_BnetCreationCallbackFn {
-char* CreationClub_GetAsyncRequestByID(char*);
+struct AsyncModRequest { char pad00[0x14]; int _Result; };   // the members used here
+
+AsyncModRequest* CreationClub_GetAsyncRequestByID(char*);
 void BSPlatform_BSCreation_operator_assign(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CreationClub_BnetCreationCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreation)
 {
-    char* result1 = CreationClub_GetAsyncRequestByID(aRequestID);
+    AsyncModRequest* result1 = CreationClub_GetAsyncRequestByID(aRequestID);
     if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((result1 + 0x14)) = aeResult;
-        BSPlatform_BSCreation_operator_assign((result1 + 0x30), arCreation);
+        result1->_Result = aeResult;
+        BSPlatform_BSCreation_operator_assign((reinterpret_cast<char*>(result1) + 0x30), arCreation);
     }
 }
 }   // namespace ns_CreationClub_BnetCreationCallbackFn
 
 // @f4 0x140b4b8a0  game/interface/menus/CreationClubMenu.cpp:1298
 namespace ns_CreationClub_BnetCreationListCallbackFn {
+struct AsyncModRequest { char pad00[0x14]; int _Result; };   // the members used here
+
 void BSReadWriteLock_LockForRead(char*);
-char* CreationClub_GetAsyncRequestByID(char*);
+AsyncModRequest* CreationClub_GetAsyncRequestByID(char*);
 void BSTArray_CopyTo_BSCreation(char*, char*);
 void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
@@ -2970,10 +2982,10 @@ extern char CreationClub_AsyncLogLock[];
 void CreationClub_BnetCreationListCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreations)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
-    char* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
+    AsyncModRequest* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
     if (result2 != 0) {
-        BSTArray_CopyTo_BSCreation(arCreations, (result2 + 0x20));
-        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = aeResult;
+        BSTArray_CopyTo_BSCreation(arCreations, (reinterpret_cast<char*>(result2) + 0x20));
+        result2->_Result = aeResult;
     }
     BSReadWriteLock_UnlockRead(CreationClub_AsyncLogLock);
 }
@@ -5956,12 +5968,12 @@ void CreationClub_EmergencyCloseCreationClub()
 // @f4 0x140b57500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreationClubMenu_lambda_2d5c8dad_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -5970,12 +5982,12 @@ bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, uint64_t* aHa
 // @f4 0x140b57580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreationClubMenu_lambda_78608b07_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CreationClubMenu_lambda_78608b07_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool CreationClubMenu_lambda_78608b07_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -7914,6 +7926,8 @@ void CreationClub_DownloadImageRequestPtrArray::BSTArray_CreationClub_DownloadIm
 
 // @f4 0x140b5a940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CreationClubMenu {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
@@ -7922,17 +7936,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_dtor_CreationClubMenu(uint64_t *self)
+void BSTArray_dtor_CreationClubMenu(BSTArray* self)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*self;
+  destination2 = (int64_t *)self->pBuffer;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -7947,9 +7961,9 @@ void BSTArray_dtor_CreationClubMenu(uint64_t *self)
       } while (value3 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -7965,17 +7979,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(uint64_t *self)
+void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(layout::BSTArray_BNetImage* self)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*self;
+  destination2 = (int64_t *)self->pBuffer;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -7990,9 +8004,9 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(uint64_t *self)
       } while (value3 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -8495,9 +8509,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_unique_ptr_char_0_std_default_delete_char_0_dtor(void* const* storage)
+void std_unique_ptr_char_0_std_default_delete_char_0_dtor(const layout::std_unique_ptr_char_0* storage)
 {
-    void* block = *storage;
+    void* block = storage->_Myptr;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8508,14 +8522,16 @@ void std_unique_ptr_char_0_std_default_delete_char_0_dtor(void* const* storage)
 
 // @f4 0x140b5b0f0
 namespace ns_BSPlatform_BNetImage_dtor {
+struct BNetImage { layout::BSStringT_char_DynamicMemoryManagementPol sImageURL; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSPlatform_BNetImage_dtor(void* apArg1)
+void BSPlatform_BNetImage_dtor(BNetImage* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->sImageURL.pString;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8523,7 +8539,7 @@ void BSPlatform_BNetImage_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->sImageURL.pString = nullptr;
     }
 }
 }   // namespace ns_BSPlatform_BNetImage_dtor
@@ -10640,23 +10656,25 @@ void CreationClub_DownloadImageRequestPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140b5cec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CreationClubMenu {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_CreationClubMenu(uint64_t *self,char abFreeMemory)
+void BSTArray_Clear_CreationClubMenu(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*self;
+  destination2 = (int64_t *)self->pBuffer;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -10673,7 +10691,7 @@ void BSTArray_Clear_CreationClubMenu(uint64_t *self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -10687,17 +10705,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(uint64_t *self,char abFreeMemory)
+void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(layout::BSTArray_BNetImage* self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*self;
+  destination2 = (int64_t *)self->pBuffer;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -10714,7 +10732,7 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(uint64_t *self,ch
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -11297,25 +11315,29 @@ Iterator PointerArray::BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocat
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140b5db70  bscore/BSTArray.h:588
+namespace ns_BSTArray_RemoveFirst_CreationClub {
+struct BSTArray_DownloadCreationData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_RemoveFirst_CreationClub(char* self)
+void BSTArray_RemoveFirst_CreationClub(BSTArray_DownloadCreationData* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    uint32_t value1 = self->iSize;
     if (value1 == 1) {
-        char* value5 = *reinterpret_cast<char**>(self);
+        char* value5 = reinterpret_cast<char*>(self->pBuffer);
         if (value5 != 0) {
-            *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
+            self->iSize = 0;
             return;
         }
         return;
     }
-    char* value2 = *reinterpret_cast<char**>(self);
+    char* value2 = reinterpret_cast<char*>(self->pBuffer);
     uint32_t value3 = value1 - 1;
-    BSTArrayBase_MoveItems((self + 0x10), value2, 0, 1, value3, 0x8);
-    *reinterpret_cast<uint32_t*>((self + 0x10)) -= 1;
+    BSTArrayBase_MoveItems((reinterpret_cast<char*>(self) + 0x10), value2, 0, 1, value3, 0x8);
+    self->iSize -= 1;
 }
+}   // namespace ns_BSTArray_RemoveFirst_CreationClub
 
 // @f4 0x140b5dbc0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize {
@@ -11774,9 +11796,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_unique_ptr_char_0_std_default_delete_char_0_Delete(void* const* storage)
+void std_unique_ptr_char_0_std_default_delete_char_0_Delete(const layout::std_unique_ptr_char_0* storage)
 {
-    void* block = *storage;
+    void* block = storage->_Myptr;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13589,9 +13611,9 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_e
 }
 
 // @f4 0x140b5f3e0  VC/Memory:1565
-__int64 std_unique_ptr_char_0_std_default_delete_char_0_get(const __int64* value)
+__int64 std_unique_ptr_char_0_std_default_delete_char_0_get(const layout::std_unique_ptr_char_0* value)
 {
-    return *value;
+    return reinterpret_cast<__int64>(value->_Myptr);
 }
 
 // @f4 0x140b5f3f0  VC/Memory:1264

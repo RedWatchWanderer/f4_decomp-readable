@@ -47,6 +47,11 @@
 
 // @f4 0x1416e36f0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:650
 namespace ns_hknpBodyManager_PropertyBuffer_construct {
+struct hkArray_unsigned_int { unsigned int* m_data; int m_size; char pad0c[0x4]; };   // the members used here
+struct hkBitFieldStorage { hkArray_unsigned_int m_words; int m_numBits; char pad14[0x4]; };   // the members used here
+struct hkBitField { hkBitFieldStorage m_storage; };   // the members used here
+struct PropertyBuffer { char pad00[0x8]; hkBitField m_occupancy; void* m_properties; };   // the members used here
+
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int) throw();
 void hkString_memCpy(void*, void*, int);
@@ -58,7 +63,7 @@ void Help_1(int* rdx, int ebp, int a2)
     rdx[4] = a2;
 }
 
-void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, void* source)
+void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, PropertyBuffer* source)
 {
     int ebp = (capacity + 0x1f) >> 5;
     int r13d = ebp * 4;
@@ -89,8 +94,8 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, v
     *(void**)((uint8_t*)rsi + 0x20) = (uint8_t*)rsi + (int64_t)edi + (int64_t)r13d + 0x28;
     if (source != 0)
     {
-        uint32_t* pu6 = *(unsigned int**)((uint8_t*)source + 8);
-        int count = (int)*(uint32_t*)((uint8_t*)source + 0x10);
+        uint32_t* pu6 = source->m_occupancy.m_storage.m_words.m_data;
+        int count = (int)source->m_occupancy.m_storage.m_words.m_size;
         if (rdx[2] < count) count = rdx[2];
         {
           int* srcPtr = (int*)pu6;
@@ -102,9 +107,9 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, v
               srcPtr++;
           }
         }
-        int i10 = *(int*)((uint8_t*)source + 0x18);
+        int i10 = source->m_occupancy.m_storage.m_numBits;
         if (*((int*)rsi + 6) < i10) i10 = *((uint32_t*)rsi + 6);
-        hkString_memCpy(*(void**)((uint8_t*)rsi + 0x20), *(void**)((uint8_t*)source + 0x20), i10 * propertySize);
+        hkString_memCpy(*(void**)((uint8_t*)rsi + 0x20), source->m_properties, i10 * propertySize);
     }
     return rsi;
 }
@@ -2412,7 +2417,11 @@ void hkArrayBase_hkAabb16_setSize(hkArray16* self, void* alloc, int numElem) {
 }   // namespace ns_hkArrayBase_hkAabb16_setSize
 
 // @f4 0x1416e5b50  Havok/common/base/container/pointermap/hkMap.cxx:56
-void hkMapBase_clear_ushort(int64_t *self)
+namespace ns_hkMapBase_clear_ushort {
+struct Pair;
+struct hkMapBase_unsigned_short { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_clear_ushort(hkMapBase_unsigned_short* self)
 
 {
 
@@ -2422,7 +2431,7 @@ void hkMapBase_clear_ushort(int64_t *self)
 
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
 
   value3 = (int64_t)value1;
 
@@ -2432,7 +2441,7 @@ void hkMapBase_clear_ushort(int64_t *self)
 
     do {
 
-      *(uint16_t *)(index + *self) = 0xffff;
+      *(uint16_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffff;
 
       value3 = value3 + -1;
 
@@ -2442,11 +2451,12 @@ void hkMapBase_clear_ushort(int64_t *self)
 
   }
 
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
 
   return;
 
 }
+}   // namespace ns_hkMapBase_clear_ushort
 
 // @f4 0x1416e5b90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
@@ -2800,12 +2810,14 @@ void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValu
 
 // @f4 0x1416e6110  Havok/common/base/container/pointermap/hkMap.h:125
 namespace ns_hkMapBase_hasKey_ushort {
-uint64_t hkMapBase_findKey_ushort(uint64_t, uint32_t);
+struct hkMapBase_unsigned_short { char pad00[0xc]; int m_hashMod; };   // the members used here
 
-uint64_t hkMapBase_hasKey_ushort(uint64_t arg1, uint64_t arg2, uint64_t key)
+uint64_t hkMapBase_findKey_ushort(hkMapBase_unsigned_short*, uint32_t);
+
+uint64_t hkMapBase_hasKey_ushort(hkMapBase_unsigned_short* arg1, uint64_t arg2, uint64_t key)
 {
     const uint64_t callResult1 = hkMapBase_findKey_ushort(arg1, static_cast<uint32_t>(static_cast<uint16_t>(key)));
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value2 = arg1->m_hashMod;
     *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(value2));
     return arg2;
 }

@@ -97,6 +97,16 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_CombatTargetLocationData.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_CombatTargetReservation.h"
+#include "layout/CombatMathUtilities_GenericShape.h"
+#include "layout/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "layout/CombatTargetLocationSearch.h"
+#include "layout/NiPointer_CombatTargetLocationSearch.h"
 
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -109,9 +119,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatTargetMap_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatTargetMap_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -214,13 +224,13 @@ typedef bool (*CombatTargetMap_lambda_7a4c49ee_operator_call_Test)(unsigned char
 
 extern CombatTargetMap_lambda_7a4c49ee_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatTargetMap_lambda_7a4c49ee_operator_call(unsigned char** owner, unsigned char* arShape)
+int CombatTargetMap_lambda_7a4c49ee_operator_call(unsigned char** owner, layout::CombatMathUtilities_GenericShape* arShape)
 {
-    if (arShape[3] & 0x80)
+    if (arShape->pBuffer[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
-        if (result != (unsigned char)(arShape[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->pBuffer[2]][other[2]](reinterpret_cast<unsigned char*>(arShape), other);
+        if (result != (unsigned char)(arShape->pBuffer[3] & 1))
             return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -1160,18 +1170,18 @@ struct CombatTargetReservation  // src: PDB 1.10.155
 {
     unsigned int uiTargetID;
     CombatTargetArcArray ArcArray;
-    char GetReservedAngle(unsigned int* ahActor, CombatTargetLocationAngle& arAngle);
+    char GetReservedAngle(layout::BSPointerHandle_Actor* ahActor, CombatTargetLocationAngle& arAngle);
 };
 
 // Returns the angle reserved for the given actor, if any.  // src: PDB 1.10.155
-char CombatTargetReservation::GetReservedAngle(unsigned int* ahActor, CombatTargetLocationAngle& arAngle)
+char CombatTargetReservation::GetReservedAngle(layout::BSPointerHandle_Actor* ahActor, CombatTargetLocationAngle& arAngle)
 {
     unsigned int iSize = ArcArray.base.size;
     for (unsigned int i = 0; i < iSize; ++i)
     {
         CombatTargetArc* pArc = (CombatTargetArc*)ArcArray.allocator.data + i;
         CombatTargetLocation* pTarget = pArc->pTargetLocation;
-        if (pTarget != nullptr && pTarget->uiTargetID == *ahActor)
+        if (pTarget != nullptr && pTarget->uiTargetID == ahActor->iBits)
         {
             CombatTargetLocationAngle angle = *pArc;
             arAngle = angle;
@@ -1566,12 +1576,12 @@ unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSea
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_IsGoal
 
 // @f4 0x1410962c0  game/ai/combat/CombatTargetMap.cpp:1199
-uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self, uint64_t arGoalLocation)
+uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t arGoalLocation)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    layout::CombatTargetLocationSearch* value1 = reinterpret_cast<layout::CombatTargetLocationSearch*>(self->spTargetLocationSearch.m_pObject);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x6c);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
+        const uint32_t value2 = value1->uiGoalLocationIndex;
+        const uint64_t value3 = reinterpret_cast<uint64_t>(value1->GoalLocationArray.pBuffer);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x14);
         *reinterpret_cast<uint32_t*>(arGoalLocation) = value4;
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x18);
@@ -1580,11 +1590,11 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self,
         *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
     *reinterpret_cast<uint32_t*>(arGoalLocation) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x1c);
+    const uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
     *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x20);
+    const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
     *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value6;
     return 1;
 }
@@ -1614,17 +1624,17 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t apLoadGameBuffer)
 {
     const uint64_t callResult121 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value171 == callResult121) {
+    CombatTargetLocationSearch* value171 = self->spTargetLocationSearch.m_pObject;
+    if (reinterpret_cast<uint64_t>(value171) == callResult121) {
         return callResult121;
     } else {
         if (!(callResult121 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult121)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult121;
+        self->spTargetLocationSearch.m_pObject = reinterpret_cast<CombatTargetLocationSearch*>(callResult121);
         if (value171 == 0) {
             return callResult121;
         } else {
@@ -1645,10 +1655,10 @@ namespace ns_CombatTargetMap_lambda_a681f73b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetMap_lambda_a681f73b_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatTargetMap_lambda_a681f73b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetMap_lambda_a681f73b_operator_call
@@ -1658,10 +1668,10 @@ namespace ns_CombatTargetMap_lambda_01f09b00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatTargetMap_lambda_01f09b00_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatTargetMap_lambda_01f09b00_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatTargetMap_lambda_01f09b00_operator_call
@@ -1785,10 +1795,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x141096730
-int CombatTargetMap_lambda_0151eece_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatTargetMap_lambda_0151eece_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -1857,10 +1867,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x141096800
-int CombatTargetMap_lambda_ce0e782e_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatTargetMap_lambda_ce0e782e_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
@@ -11956,9 +11966,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap(layout::BSTScatterTableKernel_unsigned_int_CombatTargetReservation* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap
 
@@ -11971,17 +11981,17 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(char* apThis, Entry18* apTable, unsigned int auiHashValue)
+Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(layout::BSTScatterTableKernel_unsigned_int_CombatTargetReservation* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (apThis->uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap_2
 
 // @f4 0x14109ffc0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(layout::BSTScatterTableKernel_unsigned_int_CombatTargetReservation* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x14109ffd0  bscore/BSTArray.inl:1486
@@ -12780,9 +12790,9 @@ float CombatTargetLocationAngle::QEnd()
 }   // namespace ns_CombatTargetLocationAngle_QEnd
 
 // @f4 0x1410a0d00  game/ai/combat/CombatTargetMap.h:187
-bool CombatTargetArc_QFree(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<void *const *>(bytes + 0x10) == nullptr;
+bool CombatTargetArc_QFree(const CombatTargetArc* object) {
+  const CombatTargetArc* bytes = object;
+  return bytes->pTargetLocation == nullptr;
 }
 
 // @f4 0x1410a0d10  game/ai/combat/CombatPathBuilder.h:366

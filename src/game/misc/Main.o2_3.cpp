@@ -3230,6 +3230,8 @@ extern "C" void Main_OnCompanionEnabledSettingChanged(void* arSetting)
 
 // @f4 0x140d3fc00  game/misc/Main.cpp:8829
 namespace ns_InitTESThread_ThreadProc {
+struct InitTESThread { char pad00[0x48]; bool bThreadIsActive; };   // the members used here
+
 void Main_InitTES(char*, char*);
 void BSThread_Exit(char*, uint32_t);
 void BSGraphics_Renderer_SetContext(char*, uint32_t);
@@ -3238,14 +3240,14 @@ extern char* appMain;
 extern char* Main_spWorldRoot;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t InitTESThread_ThreadProc(char* self)
+uint32_t InitTESThread_ThreadProc(InitTESThread* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
     char* value2 = Main_spWorldRoot;
     char* value3 = appMain;
     Main_InitTES(value3, value2);
-    *((self + 0x48)) = 0x0;
-    BSThread_Exit(self, 0);
+    self->bThreadIsActive = false;
+    BSThread_Exit(reinterpret_cast<char*>(self), 0);
     return 0;
 }
 }   // namespace ns_InitTESThread_ThreadProc

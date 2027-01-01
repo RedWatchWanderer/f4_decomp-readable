@@ -1664,7 +1664,7 @@ extern uint32_t uPipboyTargetHeight_uValue_str;
 class Renderer
 {
 public:
-    bool Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* hit, const float* screenPos, NiRefObject* root);
+    bool Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* hit, const NiPoint2* screenPos, NiRefObject* root);
     int Interface3D_Renderer_InitialOffscreenTarget();
 
     char pad000[0x58];
@@ -1679,7 +1679,7 @@ public:
     NiCamera* altCamera;      // 0x1b8
 };
 
-bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, const float* arScreenPoint, NiRefObject* apHitOnly)
+bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, const NiPoint2* arScreenPoint, NiRefObject* apHitOnly)
 {
     bool found = false;
     NiPick arPick;
@@ -1705,7 +1705,7 @@ bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, cons
     size[1] = (float)(!windowed ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
     Vector3 korig;
     Vector3 kdir;
-    NiCamera_WindowPointToRay(cam, (int)arScreenPoint[0], (int)arScreenPoint[1], &korig, &kdir, size[0], size[1]);
+    NiCamera_WindowPointToRay(cam, (int)arScreenPoint->x, (int)arScreenPoint->y, &korig, &kdir, size[0], size[1]);
     NiPick_PickObjects(&arPick, &korig, &kdir, false);
     if (arPick.m_pickResults_m_uiValidResults)
     {

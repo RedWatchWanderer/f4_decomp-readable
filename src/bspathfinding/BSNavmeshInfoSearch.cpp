@@ -2778,34 +2778,48 @@ void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmeshInfo
 
 // @f4 0x1424fea80  bscore/BSTObjectArena.h:72
+namespace ns_BSTObjectArena_Reserve_BSNavmeshInfo {
+struct Page;
+struct BSTObjectArena   // the members used here
+{
+    char pad00[0x8];
+    Page** ppTail;   // 0x08
+    Page* pCurr;   // 0x10
+    Page* pAvail;   // 0x18
+    char* pCurrAddPos;   // 0x20
+    char* pCurrHeadPos;   // 0x28
+    unsigned int Size;   // 0x30
+};
+
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
-void* BSTObjectArena_Reserve_BSNavmeshInfo(uint8_t* pool)
+void* BSTObjectArena_Reserve_BSNavmeshInfo(BSTObjectArena* pool)
 {
-    uint8_t* cur_blk = *reinterpret_cast<uint8_t**>(pool + 0x10);
-    if (!cur_blk || *reinterpret_cast<uint8_t**>(pool + 0x20) == cur_blk + 28672) {
-        uint8_t* blk = *reinterpret_cast<uint8_t**>(pool + 0x18);
+    Page* cur_blk = pool->pCurr;
+    if (!cur_blk || reinterpret_cast<uint8_t*>(pool->pCurrAddPos) == reinterpret_cast<uint8_t*>(cur_blk) + 28672) {
+        uint8_t* blk = reinterpret_cast<uint8_t*>(pool->pAvail);
         if (blk) {
-            *reinterpret_cast<uint8_t**>(pool + 0x18) = *reinterpret_cast<uint8_t**>(blk + 28672);
+            pool->pAvail = reinterpret_cast<Page*>(*reinterpret_cast<uint8_t**>(blk + 28672));
         } else {
             blk = BSTObjectArenaHeapAlloc_Allocate(pool, 28680);
         }
         if (blk) {
             *reinterpret_cast<uint8_t**>(blk + 28672) = nullptr;
-            **reinterpret_cast<uint8_t***>(pool + 8) = blk;
-            *reinterpret_cast<uint8_t**>(pool + 8) = blk + 28672;
+            *reinterpret_cast<uint8_t**>(pool->ppTail) = blk;
+            pool->ppTail = reinterpret_cast<Page**>(blk + 28672);
         }
-        *reinterpret_cast<uint8_t**>(pool + 0x10) = blk;
-        *reinterpret_cast<uint8_t**>(pool + 0x20) = blk;
-        if (!*reinterpret_cast<uint8_t**>(pool + 0x28)) {
-            *reinterpret_cast<uint8_t**>(pool + 0x28) = blk;
+        pool->pCurr = reinterpret_cast<Page*>(blk);
+        pool->pCurrAddPos = reinterpret_cast<char*>(blk);
+        if (!pool->pCurrHeadPos) {
+            pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = *reinterpret_cast<void**>(pool + 0x20);
-    ++(*reinterpret_cast<uint32_t*>(pool + 0x30));
-    *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 56;
+    void* res = pool->pCurrAddPos;
+    ++(pool->Size);
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 56);
     return res;
 }
+}   // namespace ns_BSTObjectArena_Reserve_BSNavmeshInfo
 
 // @f4 0x1424feb40  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2 {

@@ -29,6 +29,9 @@
 #include "enums/BSCRC32.h"
 #include "enums/PATHING_MESSAGE_TYPE.h"
 #include "types/MovementPathManagerAgentReturnData.h"
+#include "layout/BSTSmartPointer_BSPathingRequest.h"
+#include "layout/BSTSmartPointer_BSPathingSolution.h"
+#include "layout/BSTSmartPointer_MovementMessage.h"
 
 // @f4 0x1424fee20  bspathfinding/MovementPathManagerArbiter.cpp:49
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -117,9 +120,9 @@ struct TargetObject
     uint8_t unk00[0x18];
 };
 
-extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject* self, void* arStage)
+extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject* self, BSFixedString* arStage)
 {
-    if (*(void**)arStage == IMovementPathManagerAgent_StageString)
+    if (arStage->pData == IMovementPathManagerAgent_StageString)
     {
         if (self != nullptr)
         {
@@ -1161,12 +1164,12 @@ struct MovementPathManagerArbiter {
 };
 
 // Whether the object holds this key in state 1, checked under its lock.
-uint32_t MovementPathManagerArbiter_IsRequestBuilding(MovementPathManagerArbiter* object, void* const* aspRequest)
+uint32_t MovementPathManagerArbiter_IsRequestBuilding(MovementPathManagerArbiter* object, const layout::BSTSmartPointer_BSPathingRequest* aspRequest)
 {
     ReadLockScope scope;
     scope.Enter(object->lock);
     uint32_t result = 0;
-    if (object->key == *aspRequest && object->state == 1)
+    if (object->key == reinterpret_cast<void*>(aspRequest->pPtr) && object->state == 1)
         result = 1;
     scope.Leave();
     return result;
@@ -1199,10 +1202,10 @@ class MovementPathManagerArbiter;
 
 // src: RTTI (slot 8 of MovementPathManagerArbiter's vtable); the function's name is not known. Returns the 32-bit value
 // at +0x28 when the key it is given matches the pointer at +0x30, otherwise -1.
-int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* object, void** aspRequest)
+int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* object, layout::BSTSmartPointer_BSPathingRequest* aspRequest)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x30) == *aspRequest) {
+    if (*reinterpret_cast<void**>(bytes + 0x30) == aspRequest->pPtr) {
         return *reinterpret_cast<int*>(bytes + 0x28);
     }
     return IMovementQueryPathingState::REQUEST_STATE_INTERRUPTED;
@@ -2162,36 +2165,36 @@ void IStaticAvoidNodeManager_dtor(IStaticAvoidNodeManager* apThis)
 }   // namespace ns_IStaticAvoidNodeManager_dtor
 
 // @f4 0x1425010b0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* aRhs)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(layout::BSTSmartPointer_MovementMessage* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pPtr = reinterpret_cast<MovementMessage*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x1425010d0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* aRhs)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(layout::BSTSmartPointer_MovementMessage* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pPtr = reinterpret_cast<MovementMessage*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x1425010f0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* aRhs)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(layout::BSTSmartPointer_MovementMessage* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pPtr = reinterpret_cast<MovementMessage*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x142501110  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* aRhs)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(layout::BSTSmartPointer_MovementMessage* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    dest->pPtr = reinterpret_cast<MovementMessage*>(*(uint64_t*)aRhs);
     *(uint64_t*)aRhs = 0;
 
     return dest;
@@ -2572,15 +2575,15 @@ struct MovementMessageNewPath {
     volatile long* ref18;
 };
 
-extern "C" MovementMessageNewPath* MovementMessageUpdateRequestImmediate_ctor(MovementMessageNewPath* self, void* aspRequest, void** arspPath)
+extern "C" MovementMessageNewPath* MovementMessageUpdateRequestImmediate_ctor(MovementMessageNewPath* self, void* aspRequest, layout::BSTSmartPointer_BSPathingSolution* arspPath)
 {
     MovementMessagePathEvent_ctor(self);
     self->vtable = &MovementMessageNewPath_vftable;
-    long* p = static_cast<long*>(*arspPath);
-    self->ref18 = p;
-    long* q = static_cast<long*>(*arspPath);
+    layout::BSPathingSolution* p = arspPath->pPtr;
+    self->ref18 = reinterpret_cast<long*>(p);
+    layout::BSPathingSolution* q = arspPath->pPtr;
     if (q != nullptr) {
-        _InterlockedIncrement(q);
+        _InterlockedIncrement(reinterpret_cast<long*>(q));
     }
     self->vtable = &MovementMessageUpdateRequestImmediate_vftable;
     return self;

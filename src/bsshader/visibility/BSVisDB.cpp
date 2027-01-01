@@ -24,6 +24,7 @@
 #include "BSFixedString.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x1427b64f0  bsshader/visibility/BSVisDB.cpp:67
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
@@ -1945,31 +1946,42 @@ void RotateTaggedTreeLeft(TaggedTreeNo*& root, TaggedTreeNo* node)
 }
 
 // @f4 0x1427b7a00  bscore/bstintrusiverbtree.h:436
+namespace ns_RotateTreeRightWithParentTagAt28 {
+struct StreamRequest   // the members used here
+{
+    char pad00[0x10];
+    StreamRequest* pLeft;   // 0x10
+    StreamRequest* pRight;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 ParentAndBlack;   // 0x28
+};
+
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[5];
-    const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[5] = (node[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
+    StreamRequest* pivot = node->pLeft;
+    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+    StreamRequest* moved = pivot->pRight;
+    pivot->pRight = node;
+    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    node->pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(node);
+        StreamRequest* child = moved;
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    StreamRequest* replacement = pivot;
+    StreamRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[3] == original) {
-        parent[3] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
+        parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[2] = replacement;
+        parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[5] = (pivot[5] & 1) | oldParent;
+    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
 }
+}   // namespace ns_RotateTreeRightWithParentTagAt28
 
 // @f4 0x1427b7a70  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility {
@@ -2854,7 +2866,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, uint32_t* arSleeper)
+void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, BSSafeSleep* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -2869,10 +2881,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile lon
         }
         if (prev < 0)
         {
-            uint32_t n = *arSleeper;
+            uint32_t n = arSleeper->uiCounter;
             if (n < 10000)
             {
-                *arSleeper = n + 1;
+                arSleeper->uiCounter = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }
@@ -5186,7 +5198,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisibility(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisibility(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -5194,8 +5206,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisibility(L
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);

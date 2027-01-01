@@ -22,6 +22,12 @@
 #include "types/CrimeGoldStruct.h"
 #include "types/EaseOutInterpolator.h"
 #include "types/ScrapHeap.h"
+#include "types/CombatGroup.h"
+#include "types/FindReplacementSlotFunctor.h"
+#include "types/OtherEventEnabledEvent.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/PlayerCharacter.h"
 
 // @f4 0x140ee02f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FatmanDeaths {
@@ -2360,11 +2366,11 @@ struct Entry {
     void* data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* apEntry, void* apNext, const uint32_t* aKey, VatsEffectTarget** aValue) {
+void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* apEntry, void* apNext, const layout::BSPointerHandle_TESObjectREFR* aKey, VatsEffectTarget** aValue) {
     if (!apEntry)
         return;
 
-    apEntry->type = *aKey;
+    apEntry->type = aKey->iBits;
     apEntry->object = *aValue;
 
     if (*aValue)
@@ -2386,11 +2392,11 @@ struct Entry {
     void* data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2(Entry* apEntry, void* apNext, const uint32_t* aKey, VatsEffectTarget** aValue) {
+void BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2(Entry* apEntry, void* apNext, const layout::BSPointerHandle_TESObjectREFR* aKey, VatsEffectTarget** aValue) {
     if (!apEntry)
         return;
 
-    apEntry->type = *aKey;
+    apEntry->type = aKey->iBits;
     apEntry->object = *aValue;
 
     if (*aValue)
@@ -3635,9 +3641,9 @@ bool BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(HashMap* map, const uin
 
 // @f4 0x140ee2ff0  game/ai/PlayerCharacter.h:719
 // src: reasoned - read qword at offset 0xc78
-long long PlayerCharacter_GetCombatGroup(void* self)
+CombatGroup* PlayerCharacter_GetCombatGroup(layout::PlayerCharacter* self)
 {
-    return *(long long*)((char*)self + 0xc78);
+    return self->pCombatGroup;
 }
 
 // @f4 0x140ee3000  game/ai/combat/CombatManager.h:112
@@ -4300,11 +4306,11 @@ struct TargetStruct
     uint8_t unk04;
 };
 
-extern "C" bool BSTOptional_IsEqualValue(TargetStruct* self, uint32_t* arValue)
+extern "C" bool BSTOptional_IsEqualValue(TargetStruct* self, layout::BSPointerHandle_Actor* arValue)
 {
     if (self->unk04 != 0)
     {
-        if (self->unk00 == *arValue)
+        if (self->unk00 == arValue->iBits)
         {
             return true;
         }
@@ -12066,7 +12072,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_VatsEffectTarget(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_QContainsKey_VatsEffectTarget(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -12074,7 +12080,7 @@ bool BSTScatterTableKernel_QContainsKey_VatsEffectTarget(HashTable* table, HashE
         entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -12153,16 +12159,16 @@ struct HashTable
     HashEntry* entries;   // 0x20
 };
 
-bool BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(HashTable* table, const unsigned int* aKey)
+bool BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->iBits) {
                     found = entry;
                     break;
                 }
@@ -12625,17 +12631,17 @@ int BSAnimationGraphManager_QNumGraphs(void* object)
 
 // @f4 0x140eeda00  bsdevices/BSInputEnableManager.h:56
 // Reads the 32-bit value held at offset 4 of the object.
-int OtherEventEnabledEvent_QOldOtherEventFlag(void* object)
+int OtherEventEnabledEvent_QOldOtherEventFlag(OtherEventEnabledEvent* object)
 {
-    char* bytes = static_cast<char*>(object);
-    return *reinterpret_cast<int*>(bytes + 4);
+    OtherEventEnabledEvent* bytes = object;
+    return bytes->iOldOtherEventFlag;
 }
 
 // @f4 0x140eeda10  bsdevices/BSInputEnableManager.h:55
 // Reads the 32-bit value the pointer refers to.
-int32_t OtherEventEnabledEvent_QOtherEventFlag(const int32_t* value)
+int32_t OtherEventEnabledEvent_QOtherEventFlag(const OtherEventEnabledEvent* value)
 {
-    return *value;
+    return value->iNewOtherEventFlag;
 }
 
 // @f4 0x140eeda20  game/ai/ProcessLists.h:164
@@ -12705,9 +12711,9 @@ unsigned int MenuTopicManager::QReady3rdPersonCamera() {
 
 // @f4 0x140eeda70  game/ai/PlayerCharacter.cpp:14300
 // Reads the leading 32-bit field of the object.
-int FindReplacementSlotFunctor_QReplacementIndex(const int* value)
+int FindReplacementSlotFunctor_QReplacementIndex(const FindReplacementSlotFunctor* value)
 {
-    return *value;
+    return value->uiReplacementIndex;
 }
 
 // @f4 0x140eeda80  bsmain/BSBezierCurve.h:114

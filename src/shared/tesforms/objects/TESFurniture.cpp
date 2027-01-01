@@ -40,6 +40,10 @@
 #include "IKeywordFormBase.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/TESWaterForm.h"
+#include "types/WorkbenchData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -68,16 +72,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESFurniture_lambda_3763db3e_operator_call(void **item);
+    bool TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1080,12 +1084,13 @@ void TESFurniture::SetEntryPointFlags(uint32_t auiEntryPoint, uint32_t auiFlags)
 
 // @f4 0x1403155d0  shared/tesforms/objects/TESFurniture.cpp:999
 namespace ns_TESFurniture_LoopingActivate {
+struct TESFurniture { char pad00[0x138]; TESWaterForm* pWaterForm; };   // the members used here
+
 // src: RTTI for BGSTerminal, reasoned forwarding to its optional linked
 // terminal.
-bool ForwardLinkedTerminalOperation(const void *terminal, void *apItemActivated,
+bool ForwardLinkedTerminalOperation(const TESFurniture* terminal, void *apItemActivated,
                                     void *apActionRef) {
-  void *linked = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(terminal) + 0x138);
+  void *linked = terminal->pWaterForm;
   if (linked) {
     typedef bool (*Operation)(void *, void *, void *, bool, uint32_t);
     Operation *methods = *static_cast<Operation **>(linked);
@@ -5443,9 +5448,11 @@ void* BSTScatterTableEntry_QValue_TESFurniture(UnkObject* self) {
 
 // @f4 0x14031a220  shared/tesforms/objects/TESFurniture.h:126
 namespace ns_TESFurniture_QWorkbenchType {
-int32_t TESFurniture_QWorkbenchType(const void* self)
+struct TESFurniture { char pad00[0x178]; WorkbenchData WBData; };   // the members used here
+
+int32_t TESFurniture_QWorkbenchType(const TESFurniture* self)
 {
-    return *reinterpret_cast<const int8_t*>(static_cast<const unsigned char*>(self) + 0x178);
+    return static_cast<int8_t>(self->WBData.cType);
 }
 }   // namespace ns_TESFurniture_QWorkbenchType
 

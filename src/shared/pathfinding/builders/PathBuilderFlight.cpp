@@ -30,16 +30,22 @@
 #include "enums/BSContainer.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingSpace.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTList_ActionPathData.h"
 
 // @f4 0x14079b400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathBuilderFlight_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool PathBuilderFlight_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -354,12 +360,12 @@ void AddAvoidNodesForLandingActors(
 // @f4 0x1407a2000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_14507834_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathBuilderFlight_lambda_14507834_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool PathBuilderFlight_lambda_14507834_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -368,12 +374,12 @@ bool PathBuilderFlight_lambda_14507834_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x1407a2080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_465b419e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathBuilderFlight_lambda_465b419e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool PathBuilderFlight_lambda_465b419e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1167,6 +1173,9 @@ void PathBuilderFlight_ActionInfoArrayScrap::BSScrapArray_PathBuilderFlight_Acti
 
 // @f4 0x1407a31f0
 namespace ns_BSScrapList_PathBuilderFlight_ActionPathData_dtor {
+class BSTListNode_ActionPathData;
+struct BSScrapList_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
+
 extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -1174,17 +1183,17 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(void* self)
+extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(BSScrapList_ActionPathData* self)
 {
     BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(self);
-    void* ptr = *reinterpret_cast<void**>(self);
+    void* ptr = self->pList;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         ScrapHeap_Deallocate(heap, ptr);
-        *reinterpret_cast<void**>(self) = nullptr;
+        self->pList = nullptr;
     }
 }
 }   // namespace ns_BSScrapList_PathBuilderFlight_ActionPathData_dtor
@@ -1224,17 +1233,17 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_dtor(void* self)
+extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_dtor(layout::BSTList_ActionPathData* self)
 {
     BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(self);
-    void* ptr = *reinterpret_cast<void**>(self);
+    void* ptr = self->pList;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         ScrapHeap_Deallocate(heap, ptr);
-        *reinterpret_cast<void**>(self) = nullptr;
+        self->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_dtor
@@ -1687,35 +1696,42 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMem
 
 // @f4 0x1407a3ec0  bscore/bstlist.inl:970
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear {
+struct BSTListNode_ActionPathData   // the members used here
+{
+    BSTListNode_ActionPathData* pNext;   // 0x00
+    BSTListNode_ActionPathData* pPrev;   // 0x08
+};
+struct BSTList_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(int64_t *self)
+void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTList_ActionPathData* self)
 
 {
-  int64_t *value1;
+  BSTListNode_ActionPathData* value1;
   uint64_t threadScrapHeap;
-  int64_t *value3;
+  BSTListNode_ActionPathData* value3;
 
-  value1 = (int64_t *)*self;
-  if (value1 != (int64_t *)0x0) {
-    value3 = (int64_t *)*value1;
+  value1 = self->pList;
+  if (value1 != 0) {
+    value3 = value1->pNext;
     if (value3 != value1) {
       do {
-        value1 = (int64_t *)*value3;
+        value1 = value3->pNext;
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
         }
         threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
         ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value3));
         value3 = value1;
-      } while (value1 != (int64_t *)*self);
+      } while (reinterpret_cast<int64_t*>(value1) != (int64_t *)self->pList);
     }
-    *(int64_t *)(*self + 8) = *self;
-    *(int64_t *)*self = *self;
+    self->pList->pPrev = self->pList;
+    self->pList->pNext = self->pList;
   }
   return;
 }
@@ -1884,15 +1900,15 @@ extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-extern "C" void BSTList_DestroyList_PathBuilderFlight(void** self)
+extern "C" void BSTList_DestroyList_PathBuilderFlight(layout::BSTList_ActionPathData* self)
 {
-    void* ptr = *self;
+    void* ptr = self->pList;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(scrapHeap, ptr);
-    *self = nullptr;
+    self->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_PathBuilderFlight
 

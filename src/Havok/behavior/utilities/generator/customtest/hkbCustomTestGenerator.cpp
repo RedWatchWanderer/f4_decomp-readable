@@ -18,6 +18,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
 #include "fields/hkbCustomTestGeneratorSimpleTypes.h"
+#include "layout/hkEnum_CloneState.h"
 
 // @f4 0x141f49910  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:16
 // Base constructor of the object.
@@ -210,6 +211,26 @@ void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTes
 }   // namespace ns_hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f4b2b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:167
+namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor {
+struct hkStringPtr { char pad00[0x8]; };   // the members used here
+struct hkbCustomTestGeneratorAnnotatedTypes   // the members used here
+{
+    char pad00[0x5c0];
+    const char* m_annotatedTypeCStringFilename;   // 0x5c0
+    hkStringPtr m_annotatedTypeHkStringPtrFilename;   // 0x5c8
+    const char* m_annotatedTypeCStringScript;   // 0x5d0
+    hkStringPtr m_annotatedTypeHkStringPtrScript;   // 0x5d8
+    const char* m_annotatedTypeCStringBoneAttachment;   // 0x5e0
+    hkStringPtr m_annotatedTypeHkStringPtrBoneAttachment;   // 0x5e8
+    const char* m_annotatedTypeCStringLocalFrame;   // 0x5f0
+    hkStringPtr m_annotatedTypeHkStringPtrLocalFrame;   // 0x5f8
+    char pad600[0x48];
+    const char* m_annotatedHiddenTypeCString1;   // 0x648
+    hkStringPtr m_annotatedHiddenTypeHkStringPtr1;   // 0x650
+    const char* m_annotatedHiddenTypeCString2;   // 0x658
+    hkStringPtr m_annotatedHiddenTypeHkStringPtr2;   // 0x660
+};
+
 extern uint8_t hkbCustomTestGeneratorAnnotatedTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -217,27 +238,28 @@ extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 extern void hkbCustomTestGeneratorBoneTypes_ctor(void);
 
-uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *self,int64_t gen)
+hkbCustomTestGeneratorAnnotatedTypes* hkbCustomTestGeneratorAnnotatedTypes_ctor(hkbCustomTestGeneratorAnnotatedTypes* self,hkbCustomTestGeneratorAnnotatedTypes* gen)
 {
   hkbCustomTestGeneratorBoneTypes_ctor();
-  *self = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorAnnotatedTypes_vftable);
-  self[0xb8] = *(uint64_t *)(gen + 0x5c0);
-  hkStringPtr_ctor_2((uint64_t)(self + 0xb9), (uint64_t)(gen + 0x5c8));
-  self[0xba] = *(uint64_t *)(gen + 0x5d0);
-  hkStringPtr_ctor_2((uint64_t)(self + 0xbb), (uint64_t)(gen + 0x5d8));
-  self[0xbc] = *(uint64_t *)(gen + 0x5e0);
-  hkStringPtr_ctor_2((uint64_t)(self + 0xbd), (uint64_t)(gen + 0x5e8));
-  self[0xbe] = *(uint64_t *)(gen + 0x5f0);
-  hkStringPtr_ctor_2((uint64_t)(self + 0xbf), (uint64_t)(gen + 0x5f8));
-  hkStringPtr_ctor((uint64_t)(self + 0xca));
-  hkStringPtr_ctor((uint64_t)(self + 0xcc));
-  hkString_memCpy((uint64_t)(self + 0xc0), (uint64_t)(gen + 0x600), (uint64_t)(0x79));
-  self[0xc9] = *(uint64_t *)(gen + 0x648);
-  hkStringPtr_operator_assign((uint64_t)(self + 0xca), (uint64_t)(gen + 0x650));
-  self[0xcb] = *(uint64_t *)(gen + 0x658);
-  hkStringPtr_operator_assign((uint64_t)(self + 0xcc), (uint64_t)(gen + 0x660));
+  *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorAnnotatedTypes_vftable);
+  self->m_annotatedTypeCStringFilename = gen->m_annotatedTypeCStringFilename;
+  hkStringPtr_ctor_2((uint64_t)(&self->m_annotatedTypeHkStringPtrFilename), (uint64_t)(&gen->m_annotatedTypeHkStringPtrFilename));
+  self->m_annotatedTypeCStringScript = gen->m_annotatedTypeCStringScript;
+  hkStringPtr_ctor_2((uint64_t)(&self->m_annotatedTypeHkStringPtrScript), (uint64_t)(&gen->m_annotatedTypeHkStringPtrScript));
+  self->m_annotatedTypeCStringBoneAttachment = gen->m_annotatedTypeCStringBoneAttachment;
+  hkStringPtr_ctor_2((uint64_t)(&self->m_annotatedTypeHkStringPtrBoneAttachment), (uint64_t)(&gen->m_annotatedTypeHkStringPtrBoneAttachment));
+  self->m_annotatedTypeCStringLocalFrame = gen->m_annotatedTypeCStringLocalFrame;
+  hkStringPtr_ctor_2((uint64_t)(&self->m_annotatedTypeHkStringPtrLocalFrame), (uint64_t)(&gen->m_annotatedTypeHkStringPtrLocalFrame));
+  hkStringPtr_ctor((uint64_t)(&self->m_annotatedHiddenTypeHkStringPtr1));
+  hkStringPtr_ctor((uint64_t)(&self->m_annotatedHiddenTypeHkStringPtr2));
+  hkString_memCpy((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0xc0), (uint64_t)(reinterpret_cast<int64_t>(gen) + 0x600), (uint64_t)(0x79));
+  self->m_annotatedHiddenTypeCString1 = gen->m_annotatedHiddenTypeCString1;
+  hkStringPtr_operator_assign((uint64_t)(&self->m_annotatedHiddenTypeHkStringPtr1), (uint64_t)(&gen->m_annotatedHiddenTypeHkStringPtr1));
+  self->m_annotatedHiddenTypeCString2 = gen->m_annotatedHiddenTypeCString2;
+  hkStringPtr_operator_assign((uint64_t)(&self->m_annotatedHiddenTypeHkStringPtr2), (uint64_t)(&gen->m_annotatedHiddenTypeHkStringPtr2));
   return self;
 }
+}   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor
 
 // @f4 0x141f4b480  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:190
 struct hkbCustomTestGeneratorAnnotatedTypes {
@@ -2343,78 +2365,156 @@ void* hkbCustomTestGeneratorHiddenTypes_operator_assign(Object2* apArg1, Object*
 }   // namespace ns_hkbCustomTestGeneratorHiddenTypes_operator_assign
 
 // @f4 0x141f4ef30
+namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign {
+class hkaSkeleton;
+struct hkBool { char m_bool; };   // the members used here
+struct hkStringPtr { char pad00[0x8]; };   // the members used here
+struct hkbCustomTestGeneratorSimpleTypes   // the members used here
+{
+    char pad00[0x88];
+    const hkaSkeleton* m_skeleton;   // 0x88
+    bool m_inheritedHiddenMember;   // 0x90
+    bool m_protectedInheritedHiddenMember;   // 0x91
+    bool m_privateInheritedHiddenMember;   // 0x92
+    char pad93[0x5];
+    __int64 m_simpleTypeHkInt64;   // 0x98
+    unsigned __int64 m_simpleTypeHkUint64;   // 0xa0
+    bool m_simpleHiddenTypeCopyStart;   // 0xa8
+    bool m_simpleTypeBool;   // 0xa9
+    hkBool m_simpleTypeHkBool;   // 0xaa
+    char padab[0x5];
+    const char* m_simpleTypeCString;   // 0xb0
+    hkStringPtr m_simpleTypeHkStringPtr;   // 0xb8
+    signed char m_simpleTypeHkInt8;   // 0xc0
+    char padc1[0x1];
+    short m_simpleTypeHkInt16;   // 0xc2
+    int m_simpleTypeHkInt32;   // 0xc4
+    unsigned char m_simpleTypeHkUint8;   // 0xc8
+    char padc9[0x1];
+    unsigned short m_simpleTypeHkUint16;   // 0xca
+    unsigned int m_simpleTypeHkUint32;   // 0xcc
+    float m_simpleTypeHkReal;   // 0xd0
+    signed char m_simpleTypeHkInt8Default;   // 0xd4
+    char padd5[0x1];
+    short m_simpleTypeHkInt16Default;   // 0xd6
+    int m_simpleTypeHkInt32Default;   // 0xd8
+    unsigned char m_simpleTypeHkUint8Default;   // 0xdc
+    char paddd[0x1];
+    unsigned short m_simpleTypeHkUint16Default;   // 0xde
+    unsigned int m_simpleTypeHkUint32Default;   // 0xe0
+    float m_simpleTypeHkRealDefault;   // 0xe4
+    signed char m_simpleTypeHkInt8Clamp;   // 0xe8
+    char pade9[0x1];
+    short m_simpleTypeHkInt16Clamp;   // 0xea
+    int m_simpleTypeHkInt32Clamp;   // 0xec
+    unsigned char m_simpleTypeHkUint8Clamp;   // 0xf0
+    char padf1[0x1];
+    unsigned short m_simpleTypeHkUint16Clamp;   // 0xf2
+    unsigned int m_simpleTypeHkUint32Clamp;   // 0xf4
+    float m_simpleTypeHkRealClamp;   // 0xf8
+    bool m_simpleHiddenTypeCopyEnd;   // 0xfc
+};
+
 extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkbGenerator_operator_assign(void);
 
-int64_t hkbCustomTestGeneratorSimpleTypes_operator_assign(int64_t argument1,int64_t argument2)
+hkbCustomTestGeneratorSimpleTypes* hkbCustomTestGeneratorSimpleTypes_operator_assign(hkbCustomTestGeneratorSimpleTypes* argument1,hkbCustomTestGeneratorSimpleTypes* argument2)
 {
   hkbGenerator_operator_assign();
-  *(uint64_t *)(argument1 + 0x88) = *(uint64_t *)(argument2 + 0x88);
-  *(uint8_t *)(argument1 + 0x90) = *(uint8_t *)(argument2 + 0x90);
-  *(uint8_t *)(argument1 + 0x91) = *(uint8_t *)(argument2 + 0x91);
-  *(uint8_t *)(argument1 + 0x92) = *(uint8_t *)(argument2 + 0x92);
-  *(uint64_t *)(argument1 + 0x98) = *(uint64_t *)(argument2 + 0x98);
-  *(uint64_t *)(argument1 + 0xa0) = *(uint64_t *)(argument2 + 0xa0);
-  *(uint8_t *)(argument1 + 0xa8) = *(uint8_t *)(argument2 + 0xa8);
-  *(uint8_t *)(argument1 + 0xa9) = *(uint8_t *)(argument2 + 0xa9);
-  *(uint8_t *)(argument1 + 0xaa) = *(uint8_t *)(argument2 + 0xaa);
-  *(uint64_t *)(argument1 + 0xb0) = *(uint64_t *)(argument2 + 0xb0);
-  hkStringPtr_operator_assign((uint64_t)(argument1 + 0xb8), (uint64_t)(argument2 + 0xb8));
-  *(uint8_t *)(argument1 + 0xc0) = *(uint8_t *)(argument2 + 0xc0);
-  *(uint16_t *)(argument1 + 0xc2) = *(uint16_t *)(argument2 + 0xc2);
-  *(uint32_t *)(argument1 + 0xc4) = *(uint32_t *)(argument2 + 0xc4);
-  *(uint8_t *)(argument1 + 200) = *(uint8_t *)(argument2 + 200);
-  *(uint16_t *)(argument1 + 0xca) = *(uint16_t *)(argument2 + 0xca);
-  *(uint32_t *)(argument1 + 0xcc) = *(uint32_t *)(argument2 + 0xcc);
-  *(uint32_t *)(argument1 + 0xd0) = *(uint32_t *)(argument2 + 0xd0);
-  *(uint8_t *)(argument1 + 0xd4) = *(uint8_t *)(argument2 + 0xd4);
-  *(uint16_t *)(argument1 + 0xd6) = *(uint16_t *)(argument2 + 0xd6);
-  *(uint32_t *)(argument1 + 0xd8) = *(uint32_t *)(argument2 + 0xd8);
-  *(uint8_t *)(argument1 + 0xdc) = *(uint8_t *)(argument2 + 0xdc);
-  *(uint16_t *)(argument1 + 0xde) = *(uint16_t *)(argument2 + 0xde);
-  *(uint32_t *)(argument1 + 0xe0) = *(uint32_t *)(argument2 + 0xe0);
-  *(uint32_t *)(argument1 + 0xe4) = *(uint32_t *)(argument2 + 0xe4);
-  *(uint8_t *)(argument1 + 0xe8) = *(uint8_t *)(argument2 + 0xe8);
-  *(uint16_t *)(argument1 + 0xea) = *(uint16_t *)(argument2 + 0xea);
-  *(uint32_t *)(argument1 + 0xec) = *(uint32_t *)(argument2 + 0xec);
-  *(uint8_t *)(argument1 + 0xf0) = *(uint8_t *)(argument2 + 0xf0);
-  *(uint16_t *)(argument1 + 0xf2) = *(uint16_t *)(argument2 + 0xf2);
-  *(uint32_t *)(argument1 + 0xf4) = *(uint32_t *)(argument2 + 0xf4);
-  *(uint32_t *)(argument1 + 0xf8) = *(uint32_t *)(argument2 + 0xf8);
-  *(uint8_t *)(argument1 + 0xfc) = *(uint8_t *)(argument2 + 0xfc);
+  argument1->m_skeleton = argument2->m_skeleton;
+  argument1->m_inheritedHiddenMember = argument2->m_inheritedHiddenMember;
+  argument1->m_protectedInheritedHiddenMember = argument2->m_protectedInheritedHiddenMember;
+  argument1->m_privateInheritedHiddenMember = argument2->m_privateInheritedHiddenMember;
+  argument1->m_simpleTypeHkInt64 = argument2->m_simpleTypeHkInt64;
+  argument1->m_simpleTypeHkUint64 = argument2->m_simpleTypeHkUint64;
+  argument1->m_simpleHiddenTypeCopyStart = argument2->m_simpleHiddenTypeCopyStart;
+  argument1->m_simpleTypeBool = argument2->m_simpleTypeBool;
+  argument1->m_simpleTypeHkBool.m_bool = argument2->m_simpleTypeHkBool.m_bool;
+  argument1->m_simpleTypeCString = argument2->m_simpleTypeCString;
+  hkStringPtr_operator_assign((uint64_t)(&argument1->m_simpleTypeHkStringPtr), (uint64_t)(&argument2->m_simpleTypeHkStringPtr));
+  argument1->m_simpleTypeHkInt8 = argument2->m_simpleTypeHkInt8;
+  argument1->m_simpleTypeHkInt16 = argument2->m_simpleTypeHkInt16;
+  argument1->m_simpleTypeHkInt32 = argument2->m_simpleTypeHkInt32;
+  argument1->m_simpleTypeHkUint8 = argument2->m_simpleTypeHkUint8;
+  argument1->m_simpleTypeHkUint16 = argument2->m_simpleTypeHkUint16;
+  argument1->m_simpleTypeHkUint32 = argument2->m_simpleTypeHkUint32;
+  *reinterpret_cast<uint32_t*>(&argument1->m_simpleTypeHkReal) = *reinterpret_cast<uint32_t*>(&argument2->m_simpleTypeHkReal);
+  argument1->m_simpleTypeHkInt8Default = argument2->m_simpleTypeHkInt8Default;
+  argument1->m_simpleTypeHkInt16Default = argument2->m_simpleTypeHkInt16Default;
+  argument1->m_simpleTypeHkInt32Default = argument2->m_simpleTypeHkInt32Default;
+  argument1->m_simpleTypeHkUint8Default = argument2->m_simpleTypeHkUint8Default;
+  argument1->m_simpleTypeHkUint16Default = argument2->m_simpleTypeHkUint16Default;
+  argument1->m_simpleTypeHkUint32Default = argument2->m_simpleTypeHkUint32Default;
+  *reinterpret_cast<uint32_t*>(&argument1->m_simpleTypeHkRealDefault) = *reinterpret_cast<uint32_t*>(&argument2->m_simpleTypeHkRealDefault);
+  argument1->m_simpleTypeHkInt8Clamp = argument2->m_simpleTypeHkInt8Clamp;
+  argument1->m_simpleTypeHkInt16Clamp = argument2->m_simpleTypeHkInt16Clamp;
+  argument1->m_simpleTypeHkInt32Clamp = argument2->m_simpleTypeHkInt32Clamp;
+  argument1->m_simpleTypeHkUint8Clamp = argument2->m_simpleTypeHkUint8Clamp;
+  argument1->m_simpleTypeHkUint16Clamp = argument2->m_simpleTypeHkUint16Clamp;
+  argument1->m_simpleTypeHkUint32Clamp = argument2->m_simpleTypeHkUint32Clamp;
+  *reinterpret_cast<uint32_t*>(&argument1->m_simpleTypeHkRealClamp) = *reinterpret_cast<uint32_t*>(&argument2->m_simpleTypeHkRealClamp);
+  argument1->m_simpleHiddenTypeCopyEnd = argument2->m_simpleHiddenTypeCopyEnd;
   return argument1;
 }
+}   // namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign
 
 // @f4 0x141f4f110
+namespace ns_hkbGenerator_operator_assign {
+class hkbGeneratorSyncInfo;
+struct hkbNodeInfo;
+struct hkEnum_hkbNodeType { unsigned char m_storage; };   // the members used here
+struct hkStringPtr { char pad00[0x8]; };   // the members used here
+struct hkbGeneratorPartitionInfo   // the members used here
+{
+    unsigned int m_boneMask[8];   // 0x00
+    unsigned int m_partitionMask[1];   // 0x20
+    char pad24[0x4];
+};
+struct hkbGenerator   // the members used here
+{
+    char pad00[0x30];
+    unsigned __int64 m_userData;   // 0x30
+    hkStringPtr m_name;   // 0x38
+    unsigned short m_id;   // 0x40
+    layout::hkEnum_CloneState m_cloneState;   // 0x42
+    hkEnum_hkbNodeType m_type;   // 0x43
+    char pad44[0x4];
+    hkbNodeInfo* m_nodeInfo;   // 0x48
+    hkbGeneratorPartitionInfo m_partitionInfo;   // 0x50
+    hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
+    signed char m_pad[4];   // 0x80
+};
+
 extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkbBindable_operator_assign(void);
 
-int64_t hkbGenerator_operator_assign(int64_t argument1,int64_t argument2)
+hkbGenerator* hkbGenerator_operator_assign(hkbGenerator* argument1,hkbGenerator* argument2)
 {
   hkbBindable_operator_assign();
-  *(uint64_t *)(argument1 + 0x30) = *(uint64_t *)(argument2 + 0x30);
-  hkStringPtr_operator_assign((uint64_t)(argument1 + 0x38), (uint64_t)(argument2 + 0x38));
-  *(uint16_t *)(argument1 + 0x40) = *(uint16_t *)(argument2 + 0x40);
-  *(uint8_t *)(argument1 + 0x42) = *(uint8_t *)(argument2 + 0x42);
-  *(uint8_t *)(argument1 + 0x43) = *(uint8_t *)(argument2 + 0x43);
-  *(uint64_t *)(argument1 + 0x48) = *(uint64_t *)(argument2 + 0x48);
-  *(uint32_t *)(argument1 + 0x50) = *(uint32_t *)(argument2 + 0x50);
-  *(uint32_t *)(argument1 + 0x54) = *(uint32_t *)(argument2 + 0x54);
-  *(uint32_t *)(argument1 + 0x58) = *(uint32_t *)(argument2 + 0x58);
-  *(uint32_t *)(argument1 + 0x5c) = *(uint32_t *)(argument2 + 0x5c);
-  *(uint32_t *)(argument1 + 0x60) = *(uint32_t *)(argument2 + 0x60);
-  *(uint32_t *)(argument1 + 100) = *(uint32_t *)(argument2 + 100);
-  *(uint32_t *)(argument1 + 0x68) = *(uint32_t *)(argument2 + 0x68);
-  *(uint32_t *)(argument1 + 0x6c) = *(uint32_t *)(argument2 + 0x6c);
-  *(uint32_t *)(argument1 + 0x70) = *(uint32_t *)(argument2 + 0x70);
-  *(uint32_t *)(argument1 + 0x74) = *(uint32_t *)(argument2 + 0x74);
-  *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(argument2 + 0x78);
-  *(uint8_t *)(argument1 + 0x80) = *(uint8_t *)(argument2 + 0x80);
-  *(uint8_t *)(argument1 + 0x81) = *(uint8_t *)(argument2 + 0x81);
-  *(uint8_t *)(argument1 + 0x82) = *(uint8_t *)(argument2 + 0x82);
-  *(uint8_t *)(argument1 + 0x83) = *(uint8_t *)(argument2 + 0x83);
+  argument1->m_userData = argument2->m_userData;
+  hkStringPtr_operator_assign((uint64_t)(&argument1->m_name), (uint64_t)(&argument2->m_name));
+  argument1->m_id = argument2->m_id;
+  argument1->m_cloneState.m_storage = argument2->m_cloneState.m_storage;
+  argument1->m_type.m_storage = argument2->m_type.m_storage;
+  argument1->m_nodeInfo = argument2->m_nodeInfo;
+  argument1->m_partitionInfo.m_boneMask[0] = argument2->m_partitionInfo.m_boneMask[0];
+  argument1->m_partitionInfo.m_boneMask[1] = argument2->m_partitionInfo.m_boneMask[1];
+  argument1->m_partitionInfo.m_boneMask[2] = argument2->m_partitionInfo.m_boneMask[2];
+  argument1->m_partitionInfo.m_boneMask[3] = argument2->m_partitionInfo.m_boneMask[3];
+  argument1->m_partitionInfo.m_boneMask[4] = argument2->m_partitionInfo.m_boneMask[4];
+  argument1->m_partitionInfo.m_boneMask[5] = argument2->m_partitionInfo.m_boneMask[5];
+  argument1->m_partitionInfo.m_boneMask[6] = argument2->m_partitionInfo.m_boneMask[6];
+  argument1->m_partitionInfo.m_boneMask[7] = argument2->m_partitionInfo.m_boneMask[7];
+  argument1->m_partitionInfo.m_partitionMask[0] = argument2->m_partitionInfo.m_partitionMask[0];
+  *(uint32_t *)(reinterpret_cast<int64_t>(argument1) + 0x74) = *(uint32_t *)(reinterpret_cast<int64_t>(argument2) + 0x74);
+  argument1->m_syncInfo = argument2->m_syncInfo;
+  argument1->m_pad[0] = argument2->m_pad[0];
+  argument1->m_pad[1] = argument2->m_pad[1];
+  argument1->m_pad[2] = argument2->m_pad[2];
+  argument1->m_pad[3] = argument2->m_pad[3];
   return argument1;
 }
+}   // namespace ns_hkbGenerator_operator_assign
 
 // @f4 0x141f4f1e0
 namespace ns_hkbNode_operator_assign {

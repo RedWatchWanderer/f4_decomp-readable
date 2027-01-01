@@ -60,6 +60,11 @@
 #include "types/BGSEntryPoint.h"
 #include "enums/ActorValue_AVType.h"
 #include "enums/WEAPON_TYPE.h"
+#include "types/BGSBodyPart.h"
+#include "types/PART_DATA.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14065ef90  shared/formulas/CombatFormulas.cpp:1176
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -2398,13 +2403,15 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* arWeapon)
 
 // @f4 0x140661f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CombatFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool CombatFormulas_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2756,24 +2763,29 @@ uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t apInfo)
 
 // @f4 0x140662830  shared/formulas/CombatFormulas.cpp:2551
 namespace ns_CombatFormulas_lambda_ccbd8470_operator_call {
+class ActorValueInfo;
+struct PART_DATA { char pad00[0x80]; ActorValueInfo* pActorValue; char pad88[0x20]; };   // the members used here
+struct BGSBodyPart { char pad00[0x80]; PART_DATA Data; };   // the members used here
+struct lambda_ccbd8470 { bool* bcrippled; const Actor* arActor; const ActorValueInfo* arActorValue; };   // the members used here
+
 typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
-uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t self, uint64_t arBodyPart)
+uint64_t CombatFormulas_lambda_ccbd8470_operator_call(lambda_ccbd8470* self, BGSBodyPart* arBodyPart)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arBodyPart + 0x100);
+    ActorValueInfo* value61 = arBodyPart->Data.pActorValue;
     if (!(value61 == 0)) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const ActorValueInfo* value211 = self->arActorValue;
         if (!(value61 != value211)) {
-            const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value271 + 0x58);
-            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((value271 + 0x58), value61);
+            const Actor* value271 = self->arActor;
+            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value271) + 0x58);
+            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(value271) + 0x58), reinterpret_cast<uint64_t>(value61));
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value501 = reinterpret_cast<uint64_t>(self->bcrippled);
                 *reinterpret_cast<uint8_t*>(value501) = 1;
             }
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value561 = reinterpret_cast<uint64_t>(self->bcrippled);
     const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
@@ -2782,12 +2794,12 @@ uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t self, uint64_t ar
 // @f4 0x140662890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_d02714e6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2796,12 +2808,12 @@ bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, uint64_t* aHand
 // @f4 0x140662910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_055bd46b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CombatFormulas_lambda_055bd46b_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool CombatFormulas_lambda_055bd46b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2946,28 +2958,33 @@ bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandid
 
 // @f4 0x140662c30  shared/formulas/CombatFormulas.cpp:2504
 namespace ns_CombatFormulas_lambda_057807cb_operator_call {
+class ActorValueInfo;
+struct PART_DATA { char pad00[0x80]; ActorValueInfo* pActorValue; char pad88[0x20]; };   // the members used here
+struct BGSBodyPart { char pad00[0x80]; PART_DATA Data; };   // the members used here
+struct lambda_057807cb { unsigned int* uicount; const Actor* arActor; };   // the members used here
+
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 
-uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *self,int64_t arBodyPart)
+uint8_t CombatFormulas_lambda_057807cb_operator_call(lambda_057807cb* self,BGSBodyPart* arBodyPart)
 
 {
-  int64_t value1;
+  ActorValueInfo* value1;
   char crippled;
   int64_t value3;
 
-  value1 = *(int64_t *)(arBodyPart + 0x100);
+  value1 = arBodyPart->Data.pActorValue;
   if (value1 != 0) {
     value3 = BSTSingletonImplicit_ActorValue_QInstance();
-    if ((((*(int64_t *)(value3 + 0x1f8) != value1) &&
-         (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x118) != value1)) &&
-        (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x328) != value1)) &&
-       (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x330) != value1)) {
+    if ((((*(int64_t *)(value3 + 0x1f8) != reinterpret_cast<int64_t>(value1)) &&
+         (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x118) != reinterpret_cast<int64_t>(value1))) &&
+        (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x328) != reinterpret_cast<int64_t>(value1))) &&
+       (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x330) != reinterpret_cast<int64_t>(value1))) {
       return static_cast<uint8_t>(1);
     }
-    crippled = (char)(Actor_IsCrippled((uint64_t)(self[1]),(uint64_t)(value1)));
+    crippled = (char)(Actor_IsCrippled((uint64_t)(self->arActor),(uint64_t)(value1)));
     if (crippled != '\0') {
-      *(int *)*self = *(int *)*self + 1;
+      *(int *)self->uicount = *(int *)self->uicount + 1;
     }
   }
   return static_cast<uint8_t>(1);
@@ -3353,9 +3370,9 @@ extern "C" float TESObjectWEAP_GetFullPowerSeconds(const TESObjectWEAP* self, In
 
 // @f4 0x140663470  shared/tesforms/character/BGSBodyPart.h:159
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x116.
-uint8_t BGSBodyPart_GetHealthPercent(void* object)
+uint8_t BGSBodyPart_GetHealthPercent(BGSBodyPart* object)
 {
-    return *(static_cast<char*>(object) + 0x116);
+    return object->Data.cHealthPercent;
 }
 
 // @f4 0x140663480  shared/tesforms/objects/TESObjectWEAP.h:731
@@ -3536,9 +3553,9 @@ void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object::BGSObjectIn
 
 // @f4 0x140663500  shared/tesforms/character/BGSBodyPart.h:160
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x117.
-uint8_t BGSBodyPart_GetToHitChance(void* object)
+uint8_t BGSBodyPart_GetToHitChance(BGSBodyPart* object)
 {
-    return *(static_cast<char*>(object) + 0x117);
+    return object->Data.cToHitChance;
 }
 
 // @f4 0x140663510  game/ai/ActorState.h:121

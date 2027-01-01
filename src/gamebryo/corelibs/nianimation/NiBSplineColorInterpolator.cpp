@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/NiColorA.h"
 #include "types/NiBSplineBasisData.h"
+#include "types/NiBSplineColorInterpolator.h"
 
 // @f4 0x141c36410  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:147
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
@@ -213,15 +214,14 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream&
 extern uint8_t NiBSplineColorInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 
-uint64_t *
-NiBSplineColorInterpolator_ctor_NiBSplineData(uint64_t *self,uint64_t pkData,uint32_t kColorACPHandle,uint64_t pkBasisData)
+NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineColorInterpolator* self,uint64_t pkData,uint32_t kColorACPHandle,uint64_t pkBasisData)
 
 {
   NiBSplineInterpolator_ctor((uint64_t)(self),(uint64_t)(pkData),(uint64_t)(pkBasisData));
-  *self = (uint64_t)NiBSplineColorInterpolator_vftable;
-  self[6] = 0;
-  self[7] = 0;
-  *(uint32_t *)(self + 8) = kColorACPHandle;
+  *reinterpret_cast<uint64_t*>(self) = (uint64_t)NiBSplineColorInterpolator_vftable;
+  *reinterpret_cast<uint64_t*>(&self->m_kColorAValue) = 0;
+  reinterpret_cast<uint64_t*>(self)[7] = 0;
+  self->m_kColorACPHandle = kColorACPHandle;
   return self;
 }
 

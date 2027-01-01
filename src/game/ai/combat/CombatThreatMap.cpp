@@ -48,16 +48,23 @@
 #include "enums/BSContainer.h"
 #include "types/CombatThreat.h"
 #include "types/BSPathingAvoidNode.h"
+#include "types/BGSExplosionData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/NiPointer_CombatThreat.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatThreatMap_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatThreatMap_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatThreatMap_lambda_3917b636_operator_call
@@ -2882,21 +2889,23 @@ void CombatThreatMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1410a97d0  game/ai/combat/CombatThreatMap.cpp:962
 namespace ns_CombatThreatMap_CalculateExplosionThreatRadius {
+struct BGSExplosion { char pad00[0xd8]; BGSExplosionData Data; };   // the members used here
+
 float CombatFormulas_CalcExplosionDamageDistance(float, float, float, float);
 
 extern float fCombatThreatExplosionMinimumDamage_uValue_str;
 extern float fCombatThreatExplosionMinimumRadius_uValue_str;
 
-float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apExplosion)
+float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, BGSExplosion* apExplosion)
 {
-    const float fdamage = *reinterpret_cast<const float*>(apExplosion + 0x120);
+    const float fdamage = apExplosion->Data.fDamage;
     const float value2 = fCombatThreatExplosionMinimumDamage_uValue_str;
     if (!(fdamage > value2)) {
         const float value3 = -1.0f;
         return value3;
     }
-    const float value3 = *reinterpret_cast<const float*>(apExplosion + 0x128);
-    const float value4 = *reinterpret_cast<const float*>(apExplosion + 0x124);
+    const float value3 = apExplosion->Data.fOuterRadius;
+    const float value4 = apExplosion->Data.fInnerRadius;
     const float fradius = CombatFormulas_CalcExplosionDamageDistance(value4, value3, fdamage, value2);
     const float value6 = fCombatThreatExplosionMinimumRadius_uValue_str;
     if (fradius > value6) {
@@ -3639,14 +3648,17 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
 
 // @f4 0x1410a9f40  game/ai/combat/CombatThreatMap.cpp:1023
 namespace ns_CombatThreatMap_lambda_382bbbf8_operator_call {
+class BGSSaveGameBuffer;
+struct lambda_382bbbf8 { BGSSaveGameBuffer** apSaveGameBuffer; };   // the members used here
+
 extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, uint32_t value, uint32_t flags);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
-extern "C" int CombatThreatMap_lambda_382bbbf8_operator_call(void** self, uint32_t* ithreatID, void** spthreat)
+extern "C" int CombatThreatMap_lambda_382bbbf8_operator_call(lambda_382bbbf8* self, uint32_t* ithreatID, layout::NiPointer_CombatThreat* spthreat)
 {
-    void* inner = *self;
+    void* inner = self->apSaveGameBuffer;
     BGSSaveGameBuffer_SaveFormID(*static_cast<void**>(inner), *ithreatID, 0);
-    CombatObjectT_Save_CombatObject(*static_cast<void**>(*self), *spthreat);
+    CombatObjectT_Save_CombatObject(*reinterpret_cast<void**>(self->apSaveGameBuffer), spthreat->m_pObject);
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatThreatMap_lambda_382bbbf8_operator_call
@@ -3656,10 +3668,10 @@ namespace ns_CombatThreatMap_lambda_29587eb7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatThreatMap_lambda_29587eb7_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatThreatMap_lambda_29587eb7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatThreatMap_lambda_29587eb7_operator_call
@@ -3669,10 +3681,10 @@ namespace ns_CombatThreatMap_lambda_cf2bf8c2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatThreatMap_lambda_cf2bf8c2_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatThreatMap_lambda_cf2bf8c2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatThreatMap_lambda_cf2bf8c2_operator_call
@@ -3682,10 +3694,10 @@ namespace ns_CombatThreatMap_lambda_2f8655f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatThreatMap_lambda_2f8655f8_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatThreatMap_lambda_2f8655f8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatThreatMap_lambda_2f8655f8_operator_call

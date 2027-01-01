@@ -39,6 +39,16 @@
 #include "types/CombatGroup.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "AIProcess.h"
+#include "ActorPackage.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatMathUtilities_GenericShape.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -65,16 +75,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatManager_lambda_3763db3e_operator_call(void **item);
+    bool CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatManager_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -98,9 +108,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatManager_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -798,29 +808,29 @@ void Actor_InitiateSpectator(uint64_t, uint64_t);
 void SpectatorPackage_AddThreatFromActorToCombatTarget(uint64_t, uint64_t);
 void CombatManager_AddLocalActor(uint64_t, uint64_t);
 
-void CombatManager_AddSpectatorForCombatGroup(uint64_t self,int64_t apSpectator,int64_t apCombatant)
+void CombatManager_AddSpectatorForCombatGroup(uint64_t self,Actor* apSpectator,int64_t apCombatant)
 
 {
 
-  int64_t pCurrentProcess2;
+  AIProcess* pCurrentProcess2;
 
-  int64_t value2;
+  TESPackage* value2;
 
-  if (apSpectator != apCombatant) {
+  if (reinterpret_cast<int64_t>(apSpectator) != apCombatant) {
 
-    pCurrentProcess2 = *(int64_t *)&((fields::Actor *)apSpectator)->pCurrentProcess;
+    pCurrentProcess2 = apSpectator->pCurrentProcess;
 
-    value2 = *(int64_t *)(pCurrentProcess2 + 0x20);
+    value2 = pCurrentProcess2->CurrentPackage.pPackage;
 
-    if ((value2 == 0) || (*(char *)(value2 + 0x24) != '\x18')) {
+    if ((value2 == 0) || (value2->PackData.cPackType != '\x18')) {
 
       Actor_InitiateSpectator((uint64_t)(apSpectator),(uint64_t)(apCombatant));
 
-      value2 = *(int64_t *)(pCurrentProcess2 + 0x20);
+      value2 = pCurrentProcess2->CurrentPackage.pPackage;
 
     }
 
-    if ((value2 != 0) && (*(char *)(value2 + 0x24) == '\x18')) {
+    if ((value2 != 0) && (value2->PackData.cPackType == '\x18')) {
 
       SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(value2),(uint64_t)(apCombatant));
 
@@ -1501,13 +1511,13 @@ typedef bool (*CombatManager_lambda_b82d9378_operator_call_Test)(unsigned char* 
 
 extern CombatManager_lambda_b82d9378_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int CombatManager_lambda_b82d9378_operator_call(unsigned char** owner, unsigned char* arShape)
+int CombatManager_lambda_b82d9378_operator_call(unsigned char** owner, layout::CombatMathUtilities_GenericShape* arShape)
 {
-    if (arShape[3] & 0x80)
+    if (arShape->pBuffer[3] & 0x80)
     {
         unsigned char* other = *owner;
-        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape[2]][other[2]](arShape, other);
-        if (result != (unsigned char)(arShape[3] & 1))
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[arShape->pBuffer[2]][other[2]](reinterpret_cast<unsigned char*>(arShape), other);
+        if (result != (unsigned char)(arShape->pBuffer[3] & 1))
             return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -1718,10 +1728,10 @@ namespace ns_CombatManager_lambda_b2916fbf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatManager_lambda_b2916fbf_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatManager_lambda_b2916fbf_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatManager_lambda_b2916fbf_operator_call
@@ -1731,10 +1741,10 @@ namespace ns_CombatManager_lambda_a5668fb5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatManager_lambda_a5668fb5_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatManager_lambda_a5668fb5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatManager_lambda_a5668fb5_operator_call
@@ -2303,7 +2313,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(TableHeader* table, TableEntry* entries, uint32_t hash, const layout::BSPointerHandle_Actor* key, void** value)
 {
 	TableEntry* found = NULL;
 	if (entries)
@@ -2313,7 +2323,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_Com
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->key == key->iBits)
 				{
 					found = entry;
 					break;
@@ -2468,14 +2478,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(Object* object, void* first, uint32_t key, layout::BSPointerHandle_Actor* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_int64(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(Object* object, layout::BSPointerHandle_Actor* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_int64(object);

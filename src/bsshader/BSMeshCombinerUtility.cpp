@@ -11,6 +11,7 @@
 #include "shared/BSEventFlag.h"
 #include "types/BSComputeShader.h"
 #include "types/BSMeshCombinerUtility.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x14285a090  bsshader/BSMeshCombinerUtility.cpp:17
 
@@ -444,14 +445,14 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void*
 struct LocalVisitor {
     uint32_t id;
 
-    bool BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* object);
+    bool BSMeshCombinerUtility_lambda_9dda3d21_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* object);
 };
 
-bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* aHandle)
+bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, aHandle->pEntry, id);
     }
     return false;
 }

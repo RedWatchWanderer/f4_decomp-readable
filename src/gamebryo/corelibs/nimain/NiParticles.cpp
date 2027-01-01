@@ -16,6 +16,8 @@
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiParticles.h"
+#include "layout/BSGeometry.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x141bb6a10  gamebryo/corelibs/nimain/NiParticles.cpp:63
 namespace ns_NiParticles_CopyMembers {
@@ -1027,13 +1029,13 @@ void NiAVObject::SetFlags(void* auiFlags) { m_uFlags = auiFlags; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420  gamebryo/corelibs/nimain/BSGeometry.h:104
-uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
+uint64_t BSGeometry_SetNeedsCustomRender(layout::BSGeometry* self, uint64_t abTF)
 {
     if (!(static_cast<uint8_t>(abTF) == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x400000000ULL);
+        self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000ULL);
         return 0x400000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffffbffffffffULL);
+    self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffffbffffffffULL);
     return 0xfffffffbffffffffULL;
 }
 

@@ -17,6 +17,9 @@
 #include "shared/VirtualObject.h"
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/ListAllocBase_PageType.h"
+#include "layout/Render_GlyphCache.h"
+#include "layout/Render_ImagePlane.h"
 
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
@@ -1204,15 +1207,17 @@ void Scaleform_ListAllocBase_dtor_GlyphNode(ListAllocBase* self)
 
 // @f4 0x142432550  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_GlyphSlot {
+struct ListAllocBase_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_dtor_GlyphSlot(void* self)
+extern "C" void Scaleform_ListAllocBase_dtor_GlyphSlot(ListAllocBase_GlyphSlot* self)
 {
-    void* node = *static_cast<void**>(self);
+    layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
         do {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x3398);
+            layout::ListAllocBase_PageType* next = node->pNext;
             void** vtable = *static_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[0x60 / 8]);
@@ -1268,15 +1273,18 @@ void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
 
 // @f4 0x1424325d0
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor {
+struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
+struct ListAllocLH_POD_GlyphNode { PageType* FirstPage; };   // the members used here
+
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor(void* self)
+extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor(ListAllocLH_POD_GlyphNode* self)
 {
-    void* node = *static_cast<void**>(self);
+    PageType* node = self->FirstPage;
     if (node != nullptr) {
         do {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x1fc0);
+            PageType* next = node->pNext;
             void** vtable = *static_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[0x60 / 8]);
@@ -1289,15 +1297,17 @@ extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor
 
 // @f4 0x142432610
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor {
+struct ListAllocLH_POD_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor(void* self)
+extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor(ListAllocLH_POD_GlyphSlot* self)
 {
-    void* node = *static_cast<void**>(self);
+    layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
         do {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x3398);
+            layout::ListAllocBase_PageType* next = node->pNext;
             void** vtable = *static_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[0x60 / 8]);
@@ -8681,17 +8691,17 @@ void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16,
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphCache
 
 // @f4 0x142437f80  Scaleform/render/Render_GlyphCache.cpp:2127
-uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
+uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint64_t);
 
 
-void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t self)
+void Scaleform_Render_GlyphCache_cacheFullWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1c94);
+    const uint8_t value1 = self->RasterCacheWarning;
     if (value1 == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
-    *reinterpret_cast<uint8_t*>(self + 0x1c94) = 0;
+    self->RasterCacheWarning = false;
     return;
 }
 
@@ -8733,7 +8743,7 @@ bool GlyphCache::Scaleform_Render_GlyphCache_checkInitialization() {
 // @f4 0x142438df0  Scaleform/render/Render_GlyphCache.cpp:565
 void memcpy_2(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,int64_t pl,int64_t data,uint32_t pitch,uint32_t dstX,
+void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,layout::Render_ImagePlane* pl,int64_t data,uint32_t pitch,uint32_t dstX,
                   int dstY,uint32_t w,uint32_t h)
 
 {
@@ -8742,8 +8752,8 @@ void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,int64_t pl,int64_t 
   index = 0;
   if (h != 0) {
     do {
-      memcpy_2((uint64_t)((uint64_t)(index + dstY) * *(int64_t *)(pl + 8) +
-                          (uint64_t)dstX + *(int64_t *)(pl + 0x18)),(uint64_t)(data),(uint64_t)(w));
+      memcpy_2((uint64_t)((uint64_t)(index + dstY) * pl->Pitch +
+                          (uint64_t)dstX + reinterpret_cast<int64_t>(pl->pData)),(uint64_t)(data),(uint64_t)(w));
       index = index + 1;
       data = data + (uint64_t)pitch;
     } while (index < h);
@@ -9026,15 +9036,18 @@ GlyphNode* GlyphCache::createShadowFromRaster(GlyphRunData& data, TextMeshProvid
 
 // @f4 0x142439520  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_GlyphNode {
+struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
+struct ListAllocBase_GlyphNode { PageType* FirstPage; };   // the members used here
+
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(void* self)
+extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(ListAllocBase_GlyphNode* self)
 {
-    void* node = *static_cast<void**>(self);
+    PageType* node = self->FirstPage;
     if (node != nullptr) {
         do {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x1fc0);
+            PageType* next = node->pNext;
             void** vtable = *static_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[0x60 / 8]);
@@ -9047,15 +9060,17 @@ extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(void* self)
 
 // @f4 0x142439560  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_GlyphSlot {
+struct ListAllocBase_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_freeMem_GlyphSlot(void* self)
+extern "C" void Scaleform_ListAllocBase_freeMem_GlyphSlot(ListAllocBase_GlyphSlot* self)
 {
-    void* node = *static_cast<void**>(self);
+    layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
         do {
             void* obj = Scaleform_Memory_pGlobalHeap;
-            void* next = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x3398);
+            layout::ListAllocBase_PageType* next = node->pNext;
             void** vtable = *static_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtable[0x60 / 8]);
@@ -9322,17 +9337,17 @@ GlyphNode* GlyphCache::getPrerasterizedGlyph(GlyphRunData& data, TextMeshProvide
 }   // namespace ns_Scaleform_Render_GlyphCache_getPrerasterizedGlyph
 
 // @f4 0x14243a4c0  Scaleform/render/Render_GlyphCache.cpp:2136
-uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
+uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint64_t);
 
 
-void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t self)
+void Scaleform_Render_GlyphCache_rasterTooBigWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1c95);
+    const uint8_t value1 = self->RasterTooBigWarning;
     if (value1 == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));
-    *reinterpret_cast<uint8_t*>(self + 0x1c95) = 0;
+    self->RasterTooBigWarning = false;
     return;
 }
 

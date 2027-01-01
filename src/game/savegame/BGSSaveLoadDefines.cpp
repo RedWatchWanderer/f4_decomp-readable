@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "enums/WARNING_TYPES.h"
 #include "enums/SIZE_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140cd9da0  game/savegame/BGSSaveLoadDefines.cpp:25
 struct Log;
@@ -303,10 +304,10 @@ namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadDefines_lambda_25cde21e_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadDefines_lambda_25cde21e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call

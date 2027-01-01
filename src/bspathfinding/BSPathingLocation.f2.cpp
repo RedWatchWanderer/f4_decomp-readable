@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "types/BSPathingCell.h"
+#include "NiPoint2.h"
 
 // @f4 0x142489490  bspathfinding/BSPathingLocation.cpp:1375
 namespace ns_BSPathingLocation_GetNavMeshZRange {
@@ -41,9 +42,9 @@ struct BSPathingLocation {
     const BSPathingCell* spCell;
     unsigned short usTriangle;
 };
-bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float* arOutTriangleRange) {
-    arOutTriangleRange[0] = location.Location.z;
-    arOutTriangleRange[1] = location.Location.z;
+bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, NiPoint2* arOutTriangleRange) {
+    arOutTriangleRange->x = location.Location.z;
+    arOutTriangleRange->y = location.Location.z;
     if (!location.pNavMesh || !location.pNavMesh->mesh)
         return false;
     const BSNavmesh* mesh = location.pNavMesh->mesh;
@@ -53,7 +54,7 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float
         return false;
 
     const float height = triangle->height > BSNavmeshTriangle_fMinHeightS ? triangle->height : BSNavmeshTriangle_fMinHeightS;
-    arOutTriangleRange[1] = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
+    arOutTriangleRange->y = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
     const NiPoint3 a = mesh->vertices[triangle->vertices[0]];
     const NiPoint3 b = mesh->vertices[triangle->vertices[1]];
     const NiPoint3 c = mesh->vertices[triangle->vertices[2]];
@@ -78,8 +79,8 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float
         float wc = (ax * by - ay * bx) / area;
         wc = clampWeight(wc);
 
-        arOutTriangleRange[0] = (a.z * wa + b.z * wb + c.z * wc) / (wa + wb + wc);
-        arOutTriangleRange[1] = height < FLT_MAX ? arOutTriangleRange[0] + height : FLT_MAX;
+        arOutTriangleRange->x = (a.z * wa + b.z * wb + c.z * wc) / (wa + wb + wc);
+        arOutTriangleRange->y = height < FLT_MAX ? arOutTriangleRange->x + height : FLT_MAX;
         return true;
     }
     return false;

@@ -95,6 +95,17 @@
 #include "enums/hknpConstraintSolverType.h"
 #include "types/hknpCollisionFilter.h"
 #include "types/hknpWorld.h"
+#include "types/hknpDeactivationManager.h"
+#include "layout/hkArray_hknpBody.h"
+#include "layout/hkHandle_unsigned_int_hknpConstraintIdDiscriminant.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
+#include "layout/hknpBody.h"
+#include "layout/hknpBodyId.h"
+#include "layout/hknpBodyManager.h"
+#include "layout/hknpConstraintManager.h"
+#include "layout/hknpMotionId.h"
+#include "layout/hknpMotionManager.h"
+#include "layout/hknpWorld.h"
 
 // @f4 0x1414bc8c0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:902
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
@@ -3027,30 +3038,34 @@ void hknpWorld::hknpWorld_registerBodyAtActiveList(hknpBodyId bodyId, hknpMotion
 }   // namespace ns_hknpWorld_registerBodyAtActiveList
 
 // @f4 0x1414c24f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1137
+namespace ns_hknpWorld_unregisterBodyAtActiveList {
+struct hknpThreadSafetyCheck { char pad00[0x38]; };   // the members used here
+
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hknpBodyManager_removeSingleBodyFromActiveList(uint64_t, uint32_t);
 uint64_t hknpBodyManager_removeActiveBodyGroup(uint64_t, uint32_t);
 
-void hknpWorld_unregisterBodyAtActiveList(uint64_t self, uint64_t body)
+void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpBody* body)
 {
-    hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
-    hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(body + 0x40);
-    const int32_t value4 = *reinterpret_cast<const int32_t*>(body + 0x60);
+    hknpThreadSafetyCheck_acquireReadAccess((reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck)));
+    hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck));
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
+    const int32_t value4 = body->m_id.m_value;
     if (!((value3 & 8) == 0)) {
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(body + 0x64);
+        const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
         if (!(value5 != static_cast<uint32_t>(static_cast<int64_t>(value4)))) {
-            hknpBodyManager_removeActiveBodyGroup(self + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
+            hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
             return;
         }
-        hknpBodyManager_removeSingleBodyFromActiveList(self + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-        *reinterpret_cast<uint32_t*>(value7 + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
+        hknpBodyManager_removeSingleBodyFromActiveList(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
+        layout::hknpBody* value7 = reinterpret_cast<layout::hknpBody*>(self->m_bodyManager.m_bodies.m_data);
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
         return;
     }
     return;
 }
+}   // namespace ns_hknpWorld_unregisterBodyAtActiveList
 
 // @f4 0x1414c2590  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -18435,6 +18450,8 @@ void TaggedList::hkSignal1_hknpWorld_fire(VisitContext* p0) {
 
 // @f4 0x1414d0d10  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpStepInput_fire {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -18451,12 +18468,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpStepInput_fire(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpStepInput_fire(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -18473,12 +18490,14 @@ void hkSignal2_hknpWorld_hknpStepInput_fire(uint64_t* head, void* p0, void* p1)
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpStepInput_fire
 
 // @f4 0x1414d0de0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpBodyManager_fire {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -18495,12 +18514,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpBodyManager_fire(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpBodyManager_fire(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -18517,12 +18536,14 @@ void hkSignal2_hknpWorld_hknpBodyManager_fire(uint64_t* head, void* p0, void* p1
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpBodyManager_fire
 
 // @f4 0x1414d0eb0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpConstraintManager_fire {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -18539,12 +18560,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraintManager_fire(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraintManager_fire(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -18561,12 +18582,14 @@ void hkSignal2_hknpWorld_hknpConstraintManager_fire(uint64_t* head, void* p0, vo
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraintManager_fire
 
 // @f4 0x1414d0f80  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpMotionManager_fire {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -18583,12 +18606,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpMotionManager_fire(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpMotionManager_fire(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -18605,11 +18628,14 @@ void hkSignal2_hknpWorld_hknpMotionManager_fire(uint64_t* head, void* p0, void* 
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpMotionManager_fire
 
 // @f4 0x1414d1050  Havok/common/base/types/hkSignalSlots.hxx:124
+namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode_1414d1050;
 
 struct ListNodeVtbl_1414d1050 {
@@ -18626,12 +18652,12 @@ struct ListNode_1414d1050 {
     };
 };
 
-void hkSignal2_hknpWorld_hknpSolverData_fire(uint64_t* head, void* a, void* b)
+void hkSignal2_hknpWorld_hknpSolverData_fire(hkSignal2_hknpWorld* head, void* a, void* b)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode_1414d1050* node = (ListNode_1414d1050*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode_1414d1050* node = (ListNode_1414d1050*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -18648,8 +18674,9 @@ void hkSignal2_hknpWorld_hknpSolverData_fire(uint64_t* head, void* a, void* b)
         }
         node = (ListNode_1414d1050*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
+}   // namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire
 
 // @f4 0x1414d1120  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_fire_hknpWorld {
@@ -21237,6 +21264,8 @@ void NodeList::hkSignal1_hknpWorld_fire_2(void* p0)
 
 // @f4 0x1414d3620  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpStepInput_fire_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -21253,12 +21282,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpStepInput_fire_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpStepInput_fire_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -21275,12 +21304,14 @@ void hkSignal2_hknpWorld_hknpStepInput_fire_2(uint64_t* head, void* p0, void* p1
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpStepInput_fire_2
 
 // @f4 0x1414d36f0  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpBodyManager_fire_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -21297,12 +21328,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpBodyManager_fire_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpBodyManager_fire_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -21319,12 +21350,14 @@ void hkSignal2_hknpWorld_hknpBodyManager_fire_2(uint64_t* head, void* p0, void* 
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpBodyManager_fire_2
 
 // @f4 0x1414d37c0  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpConstraintManager_fire_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -21341,12 +21374,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraintManager_fire_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraintManager_fire_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -21363,12 +21396,14 @@ void hkSignal2_hknpWorld_hknpConstraintManager_fire_2(uint64_t* head, void* p0, 
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraintManager_fire_2
 
 // @f4 0x1414d3890  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpMotionManager_fire_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -21385,12 +21420,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpMotionManager_fire_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpMotionManager_fire_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -21407,12 +21442,14 @@ void hkSignal2_hknpWorld_hknpMotionManager_fire_2(uint64_t* head, void* p0, void
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpMotionManager_fire_2
 
 // @f4 0x1414d3960  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire_2 {
+struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -21429,12 +21466,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpSolverData_fire_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpSolverData_fire_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -21451,7 +21488,7 @@ void hkSignal2_hknpWorld_hknpSolverData_fire_2(uint64_t* head, void* p0, void* p
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpSolverData_fire_2
 
@@ -22281,9 +22318,9 @@ bool hkSignal_hasSubscriptions(const uint64_t* self)
 }
 
 // @f4 0x1414d4400  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.inl:65
-void hknpDeactivationManager_initDeactivationManager(__int64* destination, __int64 value)
+void hknpDeactivationManager_initDeactivationManager(hknpDeactivationManager* destination, __int64 value)
 {
-    *destination = value;
+    destination->m_world = reinterpret_cast<hknpWorld*>(value);
 }
 
 // @f4 0x1414d4410  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.h:124
@@ -22373,21 +22410,21 @@ bool hknpConstraint::isEnabled() const
 }   // namespace ns_hknpConstraint_isEnabled
 
 // @f4 0x1414d4470  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:73
-bool hknpBodyManager_isFull(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x24) == 0x7fffffff;
+bool hknpBodyManager_isFull(const layout::hknpBodyManager* object) {
+  const layout::hknpBodyManager* bytes = object;
+  return bytes->m_firstFreeBodyId.m_value == 0x7fffffff;
 }
 
 // @f4 0x1414d4480  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.inl:53
-bool hknpConstraintManager_isFull(const void* self)
+bool hknpConstraintManager_isFull(const layout::hknpConstraintManager* self)
 {
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x1c) == 0x7fffffffu;
+    return self->m_firstFreeConstraintId.m_value == 0x7fffffffu;
 }
 
 // @f4 0x1414d4490  Havok/physics/physics/dynamics/motion/hknpMotionManager.inl:53
-bool hknpMotionManager_isFull(const void* self)
+bool hknpMotionManager_isFull(const layout::hknpMotionManager* self)
 {
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x1c) == 0x7fffffffu;
+    return self->m_firstFreeMotionId.m_value == 0x7fffffffu;
 }
 
 // @f4 0x1414d44a0  Havok/common/base/math/vector/sse/hkssesimdreal.inl:281
@@ -22404,9 +22441,9 @@ bool hknpMotion_isStatic(void* self)
 }
 
 // @f4 0x1414d44d0  Havok/common/base/types/hkhandle.h:75
-bool hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant_isValid(const uint32_t* self)
+bool hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant_isValid(const layout::hkHandle_unsigned_int_hknpConstraintIdDiscriminant* self)
 {
-    return *self != 0x7fffffffu;
+    return self->m_value != 0x7fffffffu;
 }
 
 // @f4 0x1414d44e0  Havok/common/base/types/hkhandle.h:75

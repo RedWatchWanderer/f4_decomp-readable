@@ -17,6 +17,16 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ExtraDataList.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/InventoryInterface_Handle.h"
 
 // @f4 0x1401a3380  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -43,16 +53,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryInterface_lambda_3763db3e_operator_call(void **item);
+    bool BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSInventoryInterface_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -63,15 +73,15 @@ uint64_t BGSInventoryInterface_IncRefCount(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint64_t InventoryInterface_Handle_ctor_BGSInventoryInterface(uint64_t self, uint64_t arhCopy)
+layout::InventoryInterface_Handle* InventoryInterface_Handle_ctor_BGSInventoryInterface(layout::InventoryInterface_Handle* self, layout::InventoryInterface_Handle* arhCopy)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arhCopy);
-    *reinterpret_cast<uint32_t*>(self) = value1;
+    const uint32_t value1 = arhCopy->uiID;
+    self->uiID = value1;
     if (value1 == 0xffffffffu) {
         return self;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    BGSInventoryInterface_IncRefCount(value3, self);
+    BGSInventoryInterface_IncRefCount(value3, reinterpret_cast<uint64_t>(self));
     return self;
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface
@@ -101,13 +111,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern "C" void BGSInventoryInterface_DecRefCount(void* self, void* handle);
 extern "C" void BGSInventoryInterface_IncRefCount(void* self, void* handle);
 
-extern "C" void* InventoryInterface_Handle_operator_assign(void* self, int* aruiAssignee)
+extern "C" void* InventoryInterface_Handle_operator_assign(layout::InventoryInterface_Handle* self, int* aruiAssignee)
 {
-    if (*reinterpret_cast<int*>(self) != -1) {
+    if (self->uiID != -1) {
         BGSInventoryInterface_DecRefCount(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self);
     }
     int value = *aruiAssignee;
-    *reinterpret_cast<int*>(self) = value;
+    self->uiID = value;
     if (value != -1) {
         BGSInventoryInterface_IncRefCount(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self);
     }
@@ -146,15 +156,15 @@ bool BGSInventoryInterface_IsValidHandle(const int* arHandleID)
 
 // @f4 0x1401a3740  shared/misc/BGSInventoryInterface.cpp:232
 namespace ns_BGSInventoryInterface_GetObjectA {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem();
+extern "C" BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem();
 
 extern "C" void* BGSInventoryInterface_GetObjectA()
 {
-    void* pitem = BGSInventoryInterface_RequestInventoryItem();
+    BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem();
 
     if (pitem != nullptr)
     {
-        return *(void**)pitem;
+        return pitem->pObject;
     }
 
     return nullptr;
@@ -229,17 +239,17 @@ extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arHan
 
 // @f4 0x1401a3850  shared/misc/BGSInventoryInterface.cpp:269
 namespace ns_BGSInventoryInterface_GetFirstExtra {
-uint64_t BGSInventoryInterface_RequestInventoryItem();
+layout::BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem();
 
 uint64_t BGSInventoryInterface_GetFirstExtra()
 {
-    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem();
+    layout::BGSInventoryItem* callResult1 = BGSInventoryInterface_RequestInventoryItem();
     if (!(callResult1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
-        return value3;
+        layout::BGSInventoryItem_Stack* value2 = callResult1->spStackData.pPtr;
+        ExtraDataList* value3 = value2->spExtra.pPtr;
+        return reinterpret_cast<uint64_t>(value3);
     }
-    return callResult1;
+    return reinterpret_cast<uint64_t>(callResult1);
 }
 }   // namespace ns_BGSInventoryInterface_GetFirstExtra
 
@@ -478,26 +488,26 @@ namespace ns_BGSInventoryInterface_FindStackPlayerHasNotTaken {
 class BGSInventoryInterface;
 // addr: 0x1401a3ae0
 // src: public symbol name 0x1401a3ae0
-extern "C" const void* BGSInventoryInterface_RequestInventoryItem(const void*, const unsigned int*);
+extern "C" layout::BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const void*, const unsigned int*);
 extern "C" bool ExtraDataList_GetExtraFlag(void*, unsigned int);
 unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(BGSInventoryInterface* self, const unsigned int& arHandleID, unsigned int* arStackCount) {
     int found = -1;
-    const void* item = BGSInventoryInterface_RequestInventoryItem(self, &arHandleID);
+    layout::BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(self, &arHandleID);
     if (item) {
-        void* node = *(void**)((const char*)item + 8);
+        layout::BGSInventoryItem_Stack* node = item->spStackData.pPtr;
         int count = 0;
         int state;
         do {
             if (!node) break;
-            if (!ExtraDataList_GetExtraFlag(*(void**)((char*)node + 0x18), EXTRA_FLAG_PLAYER_HAS_TAKEN)) {
-                *arStackCount = *(unsigned int*)((char*)node + 0x20);
+            if (!ExtraDataList_GetExtraFlag(node->spExtra.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN)) {
+                *arStackCount = node->uiCount;
                 found = count;
                 state = 0;
             } else {
                 ++count;
                 state = 1;
             }
-            node = *(void**)((char*)node + 0x10);
+            node = node->spNextStack.pPtr;
         } while (state == 1);
     }
     return (unsigned int)found;
@@ -1135,20 +1145,27 @@ fail:
 
 // @f4 0x1401a4390  shared/misc/BGSInventoryInterface.cpp:378
 namespace ns_BGSInventoryInterface_lambda_4d59f1ce_operator_call {
+struct lambda_4d59f1ce   // the members used here
+{
+    unsigned int* untakenStack;   // 0x00
+    unsigned int* currentStack;   // 0x08
+    unsigned int* arStackCount;   // 0x10
+};
+
 bool ExtraDataList_GetExtraFlag(void *object, uint32_t mode);
 
-int32_t BGSInventoryInterface_lambda_4d59f1ce_operator_call(void *object, void *arStack) {
-  char *bytes = static_cast<char *>(object);
-  char *source = static_cast<char *>(arStack);
-  bool result = ExtraDataList_GetExtraFlag(*reinterpret_cast<void **>(source + 0x18), EXTRA_FLAG_PLAYER_HAS_TAKEN);
+int32_t BGSInventoryInterface_lambda_4d59f1ce_operator_call(lambda_4d59f1ce* object, layout::BGSInventoryItem_Stack* arStack) {
+  lambda_4d59f1ce* bytes = object;
+  layout::BGSInventoryItem_Stack* source = arStack;
+  bool result = ExtraDataList_GetExtraFlag(source->spExtra.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
   if (!result) {
-    **reinterpret_cast<int32_t **>(bytes) =
-        **reinterpret_cast<int32_t **>(bytes + 8);
-    **reinterpret_cast<int32_t **>(bytes + 0x10) =
-        *reinterpret_cast<int32_t *>(source + 0x20);
+    *reinterpret_cast<int32_t*>(bytes->untakenStack) =
+        *reinterpret_cast<int32_t*>(bytes->currentStack);
+    *reinterpret_cast<int32_t*>(bytes->arStackCount) =
+        source->uiCount;
     return BSContainer::Stop;
   }
-  ++**reinterpret_cast<int32_t **>(bytes + 8);
+  ++*reinterpret_cast<int32_t*>(bytes->currentStack);
   return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryInterface_lambda_4d59f1ce_operator_call

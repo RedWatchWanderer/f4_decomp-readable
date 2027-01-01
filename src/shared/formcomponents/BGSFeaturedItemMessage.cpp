@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <typeinfo>
 #include "types/BGSMessage.h"
+#include "types/BGSFeaturedItemMessage.h"
 
 // @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -42,15 +43,15 @@ void BGSFeaturedItemMessage_dtor(BaseFormComponent* self)
 }   // namespace ns_BGSFeaturedItemMessage_dtor
 
 // @f4 0x140049b50  shared/formcomponents/BGSFeaturedItemMessage.cpp:37
-void BGSFeaturedItemMessage_InitializeDataComponent(void* rcx)
+void BGSFeaturedItemMessage_InitializeDataComponent(BGSFeaturedItemMessage* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->pFeaturedItemMessage = nullptr;
 }
 
 // @f4 0x140049b60  shared/formcomponents/BGSFeaturedItemMessage.cpp:43
-void BGSFeaturedItemMessage_ClearDataComponent(void* rcx)
+void BGSFeaturedItemMessage_ClearDataComponent(BGSFeaturedItemMessage* rcx)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    rcx->pFeaturedItemMessage = nullptr;
 }
 
 // @f4 0x140049b70  shared/formcomponents/BGSFeaturedItemMessage.cpp:51

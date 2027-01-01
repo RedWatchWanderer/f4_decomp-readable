@@ -71,6 +71,16 @@
 #include "enums/BSContainer.h"
 #include "types/BGSKeyword.h"
 #include "types/hknpCollisionQueryType.h"
+#include "BSFixedString.h"
+#include "types/BGSSaveLoadGame.h"
+#include "layout/BSConnectPoint_Parent.h"
+#include "layout/BSFile.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTObjectArena_hknpBodyId.h"
+#include "layout/BSTSmartPointer_Parent.h"
+#include "layout/PowerUtils_GridAdjacencyMapNode.h"
+#include "layout/PowerUtils_GridConnection.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -186,8 +196,8 @@ FindMagnetismRefrenceAlongLook* FindMagnetismRefrenceAlongLook::Workshop_FindMag
 namespace ns_SplineUtils_FindOtherEndpointFunc_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 struct FindOtherEndpointFunc { uint32_t identifier; uint32_t value; uint32_t flags; };
-FindOtherEndpointFunc *SplineUtils_FindOtherEndpointFunc_ctor(FindOtherEndpointFunc *record, const uint32_t *ahRef) {
-  record->identifier = *ahRef; record->value = BSUntypedPointerHandle_21_5_hNull; uint32_t *f = &record->flags; *f = 0;
+FindOtherEndpointFunc *SplineUtils_FindOtherEndpointFunc_ctor(FindOtherEndpointFunc *record, const layout::BSPointerHandle_TESObjectREFR* ahRef) {
+  record->identifier = ahRef->iBits; record->value = BSUntypedPointerHandle_21_5_hNull; uint32_t *f = &record->flags; *f = 0;
   return record;
 }
 }   // namespace ns_SplineUtils_FindOtherEndpointFunc_ctor
@@ -6230,21 +6240,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_Workshop_2(void** self, long* apRhs) {
-    long* old = static_cast<long*>(*self);
-    if (apRhs != old) {
+void** BSTSmartPointer_operator_assign_Workshop_2(layout::BSTSmartPointer_Parent* self, long* apRhs) {
+    layout::BSConnectPoint_Parent* old = self->pPtr;
+    if (apRhs != reinterpret_cast<long*>(old)) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(apRhs);
         }
-        *self = apRhs;
-        if (old != nullptr && _InterlockedDecrement(old) == 0) {
-            uint8_t* p = reinterpret_cast<uint8_t*>(old);
-            BSFixedString_dtor(p + 0x10);
-            BSFixedString_dtor(p + 8);
-            HeapFree(old);
+        self->pPtr = reinterpret_cast<layout::BSConnectPoint_Parent*>(apRhs);
+        if (old != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(old)) == 0) {
+            layout::BSConnectPoint_Parent* p = old;
+            BSFixedString_dtor(&p->Name);
+            BSFixedString_dtor(&p->ParentName);
+            HeapFree(reinterpret_cast<long*>(old));
         }
     }
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_Workshop_2
 
@@ -6275,39 +6285,58 @@ void hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop(SharedObject** slot
 
 // @f4 0x14023b5d0  shared/misc/Workshop.cpp:5544
 namespace ns_Workshop_GroundInfo_operator_assign {
+struct GroundInfo   // the members used here
+{
+    char pad00[0x28];
+    TESObjectREFR* pSettledRef;   // 0x28
+    TESObjectREFR* pCeilingRef;   // 0x30
+    float GroundHeight;   // 0x38
+    float GroundHeightAtCenter;   // 0x3c
+    float CeilingHeight;   // 0x40
+    float DepthSunk;   // 0x44
+    float BoundHeight;   // 0x48
+    float BoundMaxZ;   // 0x4c
+    layout::hknpBodyId SettledBody;   // 0x50
+    layout::hknpBodyId CeilingBody;   // 0x54
+    bool SinkValid;   // 0x58
+    bool IsGround;   // 0x59
+    bool Unsupported;   // 0x5a
+    bool Intersects;   // 0x5b
+};
+
 void BSTArray_CopyTo_TESObjectREFR(uint64_t, uint64_t);
 
-int64_t Workshop_GroundInfo_operator_assign(int64_t argument1,int64_t arSource)
+GroundInfo* Workshop_GroundInfo_operator_assign(GroundInfo* argument1,GroundInfo* arSource)
 
 {
 
-  *(uint32_t *)(argument1 + 0x38) = *(uint32_t *)(arSource + 0x38);
+  *reinterpret_cast<uint32_t*>(&argument1->GroundHeight) = *reinterpret_cast<uint32_t*>(&arSource->GroundHeight);
 
-  *(uint32_t *)(argument1 + 0x3c) = *(uint32_t *)(arSource + 0x3c);
+  *reinterpret_cast<uint32_t*>(&argument1->GroundHeightAtCenter) = *reinterpret_cast<uint32_t*>(&arSource->GroundHeightAtCenter);
 
-  *(uint32_t *)(argument1 + 0x44) = *(uint32_t *)(arSource + 0x44);
+  *reinterpret_cast<uint32_t*>(&argument1->DepthSunk) = *reinterpret_cast<uint32_t*>(&arSource->DepthSunk);
 
-  *(uint8_t *)(argument1 + 0x58) = *(uint8_t *)(arSource + 0x58);
+  argument1->SinkValid = arSource->SinkValid;
 
-  *(uint8_t *)(argument1 + 0x59) = *(uint8_t *)(arSource + 0x59);
+  argument1->IsGround = arSource->IsGround;
 
-  *(uint32_t *)(argument1 + 0x48) = *(uint32_t *)(arSource + 0x48);
+  *reinterpret_cast<uint32_t*>(&argument1->BoundHeight) = *reinterpret_cast<uint32_t*>(&arSource->BoundHeight);
 
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(arSource + 0x4c);
+  *reinterpret_cast<uint32_t*>(&argument1->BoundMaxZ) = *reinterpret_cast<uint32_t*>(&arSource->BoundMaxZ);
 
-  *(uint32_t *)(argument1 + 0x50) = *(uint32_t *)(arSource + 0x50);
+  argument1->SettledBody.m_value = arSource->SettledBody.m_value;
 
-  *(uint64_t *)(argument1 + 0x28) = *(uint64_t *)(arSource + 0x28);
+  argument1->pSettledRef = arSource->pSettledRef;
 
-  *(uint8_t *)(argument1 + 0x5a) = *(uint8_t *)(arSource + 0x5a);
+  argument1->Unsupported = arSource->Unsupported;
 
-  *(uint8_t *)(argument1 + 0x5b) = *(uint8_t *)(arSource + 0x5b);
+  argument1->Intersects = arSource->Intersects;
 
-  *(uint32_t *)(argument1 + 0x40) = *(uint32_t *)(arSource + 0x40);
+  *reinterpret_cast<uint32_t*>(&argument1->CeilingHeight) = *reinterpret_cast<uint32_t*>(&arSource->CeilingHeight);
 
-  *(uint64_t *)(argument1 + 0x30) = *(uint64_t *)(arSource + 0x30);
+  argument1->pCeilingRef = arSource->pCeilingRef;
 
-  *(uint32_t *)(argument1 + 0x54) = *(uint32_t *)(arSource + 0x54);
+  argument1->CeilingBody.m_value = arSource->CeilingBody.m_value;
 
   BSTArray_CopyTo_TESObjectREFR((uint64_t)(arSource),(uint64_t)(argument1));
 
@@ -6327,11 +6356,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSFile_operator_shr(uint64_t arg1, uint64_t arg2)
+layout::BSFile* BSFile_operator_shr(layout::BSFile* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->Invoke(arg2, 4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x8) + callResult1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x170) = callResult1;
+    arg1->m_uiAbsoluteCurrentPos = (arg1->m_uiAbsoluteCurrentPos + callResult1);
+    arg1->uiResult = callResult1;
     return arg1;
 }
 
@@ -9650,37 +9679,42 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
 
 // @f4 0x14023eff0  bscore/BSTObjectArena.h:176
+namespace ns_BSTObjectArena_Add_PowerUtils {
+struct BSTObjectArena_GridSaveLoadData { char pad00[0x38]; unsigned int Size; };   // the members used here
+struct GridSaveLoadData { unsigned int uiNode; layout::PowerUtils_GridConnection kConnection; };   // the members used here
+
 uint64_t BSTObjectArena_Reserve_PowerUtils();
 
-uint32_t BSTObjectArena_Add_PowerUtils(uint64_t self, uint64_t arElem)
+uint32_t BSTObjectArena_Add_PowerUtils(BSTObjectArena_GridSaveLoadData* self, GridSaveLoadData* arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_PowerUtils();
     if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arElem);
+        const uint32_t value2 = arElem->uiNode;
         *reinterpret_cast<uint32_t*>(callResult1) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arElem + 0x4);
+        const uint32_t value4 = arElem->kConnection.uiConnection;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arElem + 0x8);
+        const uint32_t value6 = arElem->kConnection.uiConnector;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = value6;
-        const uint32_t value8 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        const uint32_t value8 = self->Size;
         return (value8 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+    const uint32_t value2 = self->Size;
     return (value2 - 1);
 }
+}   // namespace ns_BSTObjectArena_Add_PowerUtils
 
 // @f4 0x14023f030  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop {
 void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop(void* apArg1, void* amValue)
+int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop(layout::BSTObjectArena_hknpBodyId* apArg1, void* amValue)
 {
     void* result = BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
     if (result != 0)
     {
         *(int*)result = *(int*)amValue;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -9690,14 +9724,14 @@ int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop(void* apA
 namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2 {
 void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2(void* apArg1, void* arElem)
+int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2(layout::BSTObjectArena_hknpBodyId* apArg1, layout::hknpBodyId* arElem)
 {
     void* result = BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, arElem);
     if (result != 0)
     {
-        *(int*)result = *(int*)arElem;
+        *(int*)result = arElem->m_value;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -12295,7 +12329,7 @@ bool BGSListForm_ContainsItem() { return BGSListForm_GetItemIndex() >= 0; }
 
 // @f4 0x140241910  shared/misc/Workshop.cpp:2447
 namespace ns_PowerUtils_PowerGrid_ContainsNode {
-extern __int64 pSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void PowerUtils_PowerGrid_InitLoadGameData(__int64, __int64, int);
 unsigned char BSCRC32_GenerateCRC_2(__int64, int, int);
 struct Entry { int key; int pad; Entry* value; Entry* next; };
@@ -12311,7 +12345,7 @@ struct TESObjectREFR { char pad[0x14]; int id; };
 
 unsigned char PowerUtils_PowerGrid_ContainsNode(PowerGrid* map, TESObjectREFR* apNode)
 {
-    unsigned int flags = (unsigned int)*(int*)(pSaveLoadGame + 0x360) >> 1;
+    unsigned int flags = (unsigned int)pSaveLoadGame->iGlobalFlags >> 1;
     if ((flags & 1) != 0) {
         PowerUtils_PowerGrid_InitLoadGameData((__int64)map, (__int64)apNode, flags);
     }
@@ -12611,17 +12645,17 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
 namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection {
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_0befc65d(uint64_t, uint64_t);
 
-void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(uint64_t self, uint64_t arVisitor)
+void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(layout::PowerUtils_GridAdjacencyMapNode* self, uint64_t arVisitor)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    layout::BSTSet_GridConnection* value1 = self->pConnectionSet;
     if (value1 == 0) {
         return;
     }
     outputValue1 = arVisitor;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((value1 + 8), reinterpret_cast<uintptr_t>(&outputValue2));
+    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(value1) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
     return;
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection

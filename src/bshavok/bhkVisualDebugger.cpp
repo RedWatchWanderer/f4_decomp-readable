@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "layout/NiPointer_BSGeometry.h"
 
 // @f4 0x141dc92b0  bshavok/bhkVisualDebugger.cpp:707
 // Does nothing (an empty override or callback).
@@ -258,9 +259,9 @@ struct Target {
 
 // Applies the value the second holder points to on the target the first holder points to (its virtual function 58,
 // flag set); returns 1.
-uint32_t bhkVisualDebugger_lambda_c9146813_operator_call(Target** target, void** value)
+uint32_t bhkVisualDebugger_lambda_c9146813_operator_call(Target** target, layout::NiPointer_BSGeometry* value)
 {
-    (*target)->Apply(*value, true);
+    (*target)->Apply(value->m_pObject, true);
     return 1;
 }
 

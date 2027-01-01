@@ -21,6 +21,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
+#include "layout/NiPointer_bhkNPCollisionObject.h"
 
 // @f4 0x141e1ac00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_bhkCharacterPointCollector {
@@ -537,33 +538,37 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
 
 // @f4 0x141e1bfb0  bshavok/bhkCharacterPointCollector.cpp:335
 namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call {
+struct BSTArray { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct CollisionData { char pad00[0x70]; layout::NiPointer_bhkNPCollisionObject spColObj; };   // the members used here
+struct lambda_3bb9f513 { BSTArray* arColObjA; };   // the members used here
+
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int64 arCollisionData)
+int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(lambda_3bb9f513* obj, CollisionData* arCollisionData)
 {
     struct Locals {
         __int64 first;
         __int64 second;
     } locals;
     __int64 ptr2;
-    __int64 ptr3;
-    __int64 ptr = *(__int64*)obj;
-    unsigned int value = *(int*)(ptr + 8);
+    bhkNPCollisionObject* ptr3;
+    BSTArray* ptr = obj->arColObjA;
+    unsigned int value = ptr->iAllocSize;
     __int64 value2 = (__int64)&locals;
-    __int64 value3 = ptr + 16;
+    __int64 value3 = reinterpret_cast<__int64>(ptr) + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    locals.second = ptr;
+    locals.second = reinterpret_cast<__int64>(ptr);
     unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value3, value2, value, 8);
     if (addUninitialized != -1) {
-        ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
+        ptr2 = reinterpret_cast<__int64>(ptr->pBuffer) + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
-            *(__int64*)ptr2 = *(__int64*)(arCollisionData + 0x70);
-            ptr3 = *(__int64*)(arCollisionData + 0x70);
+            *(__int64*)ptr2 = reinterpret_cast<__int64>(arCollisionData->spColObj.m_pObject);
+            ptr3 = arCollisionData->spColObj.m_pObject;
             if (ptr3 != 0) {
-                _InterlockedIncrement((long*)(ptr3 + 8));
+                _InterlockedIncrement((long*)(&ptr3->m_uiRefCount));
             }
-            *(__int64*)ptr2 = ptr3;
+            *(__int64*)ptr2 = reinterpret_cast<__int64>(ptr3);
         }
     }
     return BSContainer::Continue;

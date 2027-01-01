@@ -4015,26 +4015,31 @@ void FontCompactor::UpdateMetrics(int ascent, int descent, int leading) {
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics
 
 // @f4 0x142427590  Scaleform/gfx/gfx_pathdatastorage.h:303
-void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t pos, uint32_t v)
+namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen {
+struct ArrayPagedLH_POD_unsigned_char { char pad00[0x20]; unsigned char** Pages; };   // the members used here
+struct PathDataEncoder { ArrayPagedLH_POD_unsigned_char* Data; };   // the members used here
+
+void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(PathDataEncoder* self, uint32_t pos, uint32_t v)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
+    ArrayPagedLH_POD_unsigned_char* value1 = self->Data;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(value1->Pages);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(pos) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((pos & 0xfff)) + value3) = static_cast<uint8_t>(v);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x20);
+    ArrayPagedLH_POD_unsigned_char* value5 = self->Data;
+    const uint64_t value6 = reinterpret_cast<uint64_t>(value5->Pages);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1) & 0xfff)) + value7) = static_cast<uint8_t>((v >> 8));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9 + 0x20);
+    ArrayPagedLH_POD_unsigned_char* value9 = self->Data;
+    const uint64_t value10 = reinterpret_cast<uint64_t>(value9->Pages);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2) & 0xfff)) + value11) = static_cast<uint8_t>((v >> 16));
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(value13 + 0x20);
+    ArrayPagedLH_POD_unsigned_char* value13 = self->Data;
+    const uint64_t value14 = reinterpret_cast<uint64_t>(value13->Pages);
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((v >> 0x18));
     return;
 }
+}   // namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen
 
 // @f4 0x142427650  Scaleform/gfx/gfx_pathdatastorage.h:173
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {

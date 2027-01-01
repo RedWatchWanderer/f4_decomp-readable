@@ -32,20 +32,20 @@ struct Cls {
     float unk60;
 };
 
-extern "C" void CombatThreat_GetThreatHeading(Cls* self, float* arThreatHeading)
+extern "C" void CombatThreat_GetThreatHeading(Cls* self, NiPoint3* arThreatHeading)
 {
-    arThreatHeading[0] = NiPoint3_ZERO;
-    arThreatHeading[1] = NiPoint3_ZERO_y;
-    arThreatHeading[2] = NiPoint3_ZERO_z;
+    arThreatHeading->x = NiPoint3_ZERO;
+    arThreatHeading->y = NiPoint3_ZERO_y;
+    arThreatHeading->z = NiPoint3_ZERO_z;
     if (0.0f < self->unk38) {
         float angle = self->unk2c;
-        arThreatHeading[0] = sinf_2(angle);
-        arThreatHeading[1] = cosf_2(angle);
+        arThreatHeading->x = sinf_2(angle);
+        arThreatHeading->y = cosf_2(angle);
         return;
     }
-    arThreatHeading[0] = self->unk5c;
-    arThreatHeading[1] = self->unk60;
-    arThreatHeading[2] = 0.0f;
+    arThreatHeading->x = self->unk5c;
+    arThreatHeading->y = self->unk60;
+    arThreatHeading->z = 0.0f;
     NiPoint3_Unitize(arThreatHeading);
 }
 

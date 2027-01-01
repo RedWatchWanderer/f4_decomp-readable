@@ -14,6 +14,9 @@
 #include "types/Scaleform_Render_Image.h"
 #include "types/Scaleform_Render_ImageBase.h"
 #include "types/Scaleform_Render_TextureManager.h"
+#include "layout/Render_ImageData.h"
+#include "layout/Render_ImagePlane.h"
+#include "layout/Render_Size_unsigned_long.h"
 
 // @f4 0x142137430  Scaleform/kernel/sf_alg.h:43
 int Scaleform_Alg_Max_unsigned_long(int apArg1, int apArg2)
@@ -4308,13 +4311,13 @@ unsigned int TextureImage::GetMipmapCount() const {
 // @f4 0x14213ab40  Scaleform/render/Render_Image.cpp:369
 extern void Scaleform_Render_ImageData_GetPixelInScanline(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t * Scaleform_Render_ImageData_GetPixel(int64_t argument1,uint32_t *argument2,uint32_t argument3,uint32_t argument4)
+uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argument1,uint32_t *argument2,uint32_t argument3,uint32_t argument4)
 {
-  uint32_t *value1;
+  layout::Render_ImagePlane* value1;
 
-  value1 = *(uint32_t **)(argument1 + 0x10);
-  if ((argument3 < *value1) && (argument4 < value1[1])) {
-    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(int64_t *)(value1 + 2) * (uint64_t)argument4 + *(int64_t *)(value1 + 6)), (uint32_t)(argument3));
+  value1 = argument1->pPlanes;
+  if ((argument3 < static_cast<uint32_t>(value1->Width)) && (argument4 < static_cast<uint32_t>(value1->Height))) {
+    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(value1->pData)), (uint32_t)(argument3));
     return argument2;
   }
   *argument2 = 0;
@@ -4625,10 +4628,10 @@ const uint8_t* ImageData::GetScanline(unsigned y) const
 }   // namespace ns_Scaleform_Render_ImageData_GetScanline
 
 // @f4 0x14213adf0  Scaleform/render/Render_Image.h:670
-int64_t Scaleform_Render_ImageData_GetScanline(int64_t self,uint32_t y)
+int64_t Scaleform_Render_ImageData_GetScanline(layout::Render_ImageData* self,uint32_t y)
 {
-  return *(int64_t *)(*(int64_t *)(self + 0x10) + 8) * (uint64_t)y +
-         *(int64_t *)(*(int64_t *)(self + 0x10) + 0x18);
+  return self->pPlanes->Pitch * (uint64_t)y +
+         reinterpret_cast<int64_t>(self->pPlanes->pData);
 }
 
 // @f4 0x14213ae10  Scaleform/render/Render_Image.h:361
@@ -5953,14 +5956,14 @@ void Scaleform_Render_TextureImage_Map(TextureImage* apArg1)
 }   // namespace ns_Scaleform_Render_TextureImage_Map
 
 // @f4 0x14213b9c0  Scaleform/render/Render_Image.h:352
-uint8_t Scaleform_Render_ImagePlane_MatchSizes(uint32_t *self,uint32_t *other)
+uint8_t Scaleform_Render_ImagePlane_MatchSizes(layout::Render_ImagePlane* self,layout::Render_ImagePlane* other)
 {
   uint64_t value1;
 
-  value1 = (uint64_t)*other;
-  if ((((*self == *other) && (value1 = (uint64_t)other[1], self[1] == other[1])) &&
-      (value1 = *(uint64_t *)(other + 2), *(uint64_t *)(self + 2) == value1)) &&
-     (value1 = *(uint64_t *)(other + 4), *(uint64_t *)(self + 4) == value1)) {
+  value1 = (uint64_t)static_cast<uint32_t>(other->Width);
+  if ((((static_cast<uint32_t>(self->Width) == static_cast<uint32_t>(other->Width)) && (value1 = (uint64_t)static_cast<uint32_t>(other->Height), static_cast<uint32_t>(self->Height) == static_cast<uint32_t>(other->Height))) &&
+      (value1 = other->Pitch, self->Pitch == value1)) &&
+     (value1 = other->DataSize, self->DataSize == value1)) {
     return (1);
   }
   return (uint8_t)(value1 & 0xffffffffffffff00);
@@ -7242,14 +7245,14 @@ void Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color(ImageSwizzler* apAr
 }   // namespace ns_Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color
 
 // @f4 0x14213c880  Scaleform/render/Render_Image.h:634
-void Scaleform_Render_ImageData_SetPlane(int64_t self,uint32_t plane,uint32_t *sz,uint64_t pitch, uint64_t dataSize,uint64_t pdata)
+void Scaleform_Render_ImageData_SetPlane(layout::Render_ImageData* self,uint32_t plane,layout::Render_Size_unsigned_long* sz,uint64_t pitch, uint64_t dataSize,uint64_t pdata)
 {
   uint32_t value1;
   uint32_t *value2;
 
-  value2 = (uint32_t *)((uint64_t)plane * 0x20 + *(int64_t *)(self + 0x10));
-  *value2 = *sz;
-  value1 = sz[1];
+  value2 = (uint32_t *)((uint64_t)plane * 0x20 + reinterpret_cast<int64_t>(self->pPlanes));
+  *value2 = sz->Width;
+  value1 = sz->Height;
   *(uint64_t *)(value2 + 2) = pitch;
   value2[1] = value1;
   *(uint64_t *)(value2 + 4) = dataSize;

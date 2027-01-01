@@ -24,6 +24,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include "enums/BSCRC32.h"
 #include "types/BSPathingRequest.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution.h"
 
 // @f4 0x140f3fa20  game/ai/movement/PathingStreamSaveLoadGame.cpp:38
 namespace ns_PathingStreamLoadGame_ctor {
@@ -187,8 +188,8 @@ bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* arRetByte)
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(void* const* stream, void* arRetShort) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetShort, 2, 2);
+bool Read2BytesFromBoundStream(const PathingStreamLoadGame* stream, void* arRetShort) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arRetShort, 2, 2);
     return true;
 }
 
@@ -229,8 +230,8 @@ bool Read4BytesFromBoundStream(void* const* stream, void* arRetInt) {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read8BytesFromBoundStream(void* const* stream, void* arRetInt) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetInt, 8, 8);
+bool Read8BytesFromBoundStream(const PathingStreamLoadGame* stream, void* arRetInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arRetInt, 8, 8);
     return true;
 }
 
@@ -1116,12 +1117,12 @@ bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, T
 // @f4 0x140f40900  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -1131,15 +1132,15 @@ void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, boo
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x140f40a60  bssystem/BSTSmartPointer.h:126
@@ -1196,12 +1197,12 @@ namespace ns_BSTScatterTableBase_dtor_BSPathingSolution {
 void BSTScatterTableKernel_NoOpFunctor_BSPathingSolution(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_BSPathingSolution(char* map)
+void BSTScatterTableBase_dtor_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* map)
 {
-    char* entry = *(char**)(map + 0x618);
+    char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = *(unsigned int*)(map + 4);
+        unsigned int count = map->uiSize;
         while (count)
         {
             --count;
@@ -1212,16 +1213,16 @@ void BSTScatterTableBase_dtor_BSPathingSolution(char* map)
             }
             entry += 0x18;
         }
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(char**)(map + 0x618) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->pTable = nullptr;
+        map->uiLastFree = 0;
     }
     else
     {
-        *(unsigned int*)(map + 4) = 0;
-        *(unsigned int*)(map + 8) = 0;
-        *(unsigned int*)(map + 0xc) = 0;
+        map->uiSize = 0;
+        map->uiFree = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSPathingSolution
@@ -1648,18 +1649,18 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Ent
 // @f4 0x140f41210  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
+    const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* base = table;
+    layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingSolution* entries = base->pTable;
     const uint8_t* found = nullptr;
 
     if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
+        uint32_t capacity = base->uiSize;
+        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
                 if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
@@ -1667,7 +1668,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const void* table, const ui
                     break;
                 }
                 entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
+            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
         }
     }
 

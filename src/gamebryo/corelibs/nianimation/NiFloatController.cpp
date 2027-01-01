@@ -7,8 +7,12 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "shared/NiAnimationKey.h"
+#include "layout/NiPointer_NiFloatData.h"
 
 // @f4 0x141c566a0  gamebryo/corelibs/nianimation/NiFloatController.cpp:65
+namespace ns_NiFloatController_CopyMembers {
+struct NiFloatController { char pad00[0x50]; layout::NiPointer_NiFloatData m_spFloatData; };   // the members used here
+
 uint64_t NiTimeController_CopyMembers();
 class DispatchInterface_2c {
 public:
@@ -50,19 +54,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t kCloning)
+uint64_t NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* pDest, uint64_t kCloning)
 {
     const uint64_t callResult241 = NiTimeController_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    NiFloatData* value291 = self->m_spFloatData.m_pObject;
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(kCloning);
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pDest + 0x50);
-        if (!(value501 == callResult441)) {
+        NiFloatData* value501 = pDest->m_spFloatData.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
-            *reinterpret_cast<uint64_t*>(pDest + 0x50) = callResult441;
+            pDest->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult441);
             if (!(value501 == 0)) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
@@ -82,6 +86,7 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
         return callResult241;
     }
 }
+}   // namespace ns_NiFloatController_CopyMembers
 
 // @f4 0x141c56710  gamebryo/corelibs/nianimation/NiFloatController.cpp:94
 void NiTimeController_LoadBinary(void*, void*);

@@ -86,9 +86,9 @@ void InvMarkerData::SetZRot(float afRot)
 
 // @f4 0x141cfc750  bsmain/BSInvMarker.cpp:232
 // Stores a float value through the destination pointer.
-void InvMarkerData_SetScale(float* dst, float afScale)
+void InvMarkerData_SetScale(InvMarkerData* dst, float afScale)
 {
-    *dst = afScale;
+    dst->fScale = afScale;
 }
 
 // @f4 0x141cfc760  bsmain/BSInvMarker.cpp:241

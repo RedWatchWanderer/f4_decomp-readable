@@ -88,6 +88,7 @@
 #include "types/hknpWorldSignals.h"
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
+#include "layout/hkPtrAndInt_hkSlot.h"
 
 // @f4 0x141773500  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:92
 namespace ns_hknpEventDispatcher_getSignal {
@@ -2454,6 +2455,8 @@ hknpEventDispatcher::Entry* hkArrayBase<hknpEventDispatcher::Entry>::_expandBy(h
 
 // @f4 0x141773f80  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher {
+struct hkSignal2 { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -2470,12 +2473,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(hkSignal2* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -2492,7 +2495,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher
 
@@ -2824,6 +2827,8 @@ hknpEventDispatcher::Entry* hkArray<hknpEventDispatcher::Entry, hkContainerHeapA
 
 // @f4 0x141774420  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2 {
+struct hkSignal2 { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+
 struct ListNode;
 
 struct ListNodeVtbl {
@@ -2840,12 +2845,12 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64_t* head, void* p0, void* p1)
+void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(hkSignal2* head, void* p0, void* p1)
 {
-    uint64_t* link = head;
-    *head &= ~(uint64_t)2;
-    *head |= 1;
-    ListNode* node = (ListNode*)(*head & ~(uint64_t)3);
+    uint64_t* link = reinterpret_cast<uint64_t*>(head);
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
+    head->m_slots.m_ptrAndInt |= 1;
+    ListNode* node = (ListNode*)(head->m_slots.m_ptrAndInt & ~(uint64_t)3);
     while (node) {
         uint64_t next = node->next & ~(uint64_t)3;
         if (node->nextFlags & 3) {
@@ -2862,7 +2867,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64
         }
         node = (ListNode*)next;
     }
-    *head &= ~(uint64_t)3;
+    head->m_slots.m_ptrAndInt &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2
 

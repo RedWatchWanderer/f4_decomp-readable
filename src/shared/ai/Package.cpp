@@ -35,16 +35,24 @@
 #include "enums/PACK_EVENT_ACTION_TYPE.h"
 #include "enums/PACK_INTERRUPT_OVERRIDES.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/PACK_SCHED_DATA.h"
+#include "types/PackageSchedule.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/TESPackage.h"
 
 // @f4 0x140717500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Package_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool Package_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1014,12 +1022,12 @@ bool ret = false; if ((PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackTyp
 // @f4 0x140718060  shared/ai/Package.cpp:1286
 extern float real_3f800000;
 
-float TESPackage_GetDialogueFOV(uint64_t self)
+float TESPackage_GetDialogueFOV(layout::TESPackage* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x24);
+    const uint8_t value1 = self->PackData.cPackType;
     const float value2 = real_3f800000;
     if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 15) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);
         if (value3 == 0) {
             return value2;
         }
@@ -1029,7 +1037,7 @@ float TESPackage_GetDialogueFOV(uint64_t self)
     if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0x1c) {
         return value2;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);
     if (value3 == 0) {
         return value2;
     }
@@ -2205,9 +2213,9 @@ unsigned int TESPackage::QMaxSpeed() {
 // @f4 0x140718fd0  shared/ai/Package.cpp:8766
 // Stores a byte at offset 0x26 of the object.
 // src: reasoned name from the stored field offset
-void TESPackage_SetMaxSpeed(char* object, char value)
+void TESPackage_SetMaxSpeed(layout::TESPackage* object, char value)
 {
-    object[0x26] = value;
+    object->PackData.ucMaxSpeed = value;
 }
 
 // @f4 0x140718fe0  shared/ai/Package.cpp:539
@@ -6932,12 +6940,12 @@ unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned in
 // @f4 0x14071ec90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Package_lambda_9ca21981_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool Package_lambda_9ca21981_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6946,12 +6954,12 @@ bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x14071ed10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Package_lambda_1659cfbd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool Package_lambda_1659cfbd_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6960,12 +6968,12 @@ bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x14071ed90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Package_lambda_978cb94d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool Package_lambda_978cb94d_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool Package_lambda_978cb94d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -7584,7 +7592,7 @@ int PackageSchedule::GetStartDayOfWeek() {
 
 // @f4 0x14071f580  shared/ai/PackageSchedule.h:106
 // src: reasoned name: reads a signed byte and widens it to int.
-int ReadSignedByte(const signed char *value) { return *value; }
+int ReadSignedByte(const PackageSchedule* value) { return static_cast<signed char>(value->PSData.eMonth); }
 
 // @f4 0x14071f590  shared/ai/Package.h:522
 namespace ns_TESPackage_GetUsePrefSpeed {
@@ -8219,10 +8227,10 @@ void TESPackage::TESPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 }   // namespace ns_TESPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x14071f890  shared/ai/Package.h:175
-void TESPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
+void TESPackage_SetFOEnableHellosToPlayer(layout::TESPackage* alphaProperty, bool enabled)
 {
-    char* property = static_cast<char*>(alphaProperty);
-    uint16_t& flags = *reinterpret_cast<uint16_t*>(property + 0x28);
+    layout::TESPackage* property = alphaProperty;
+    uint16_t& flags = property->PackData.iFOBehaviorFlags;
     if (enabled)
         flags |= 1;
     else

@@ -14,6 +14,7 @@
 #include "types/NiPoint3Interpolator.h"
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c3aac0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:152
 extern "C" {
@@ -317,13 +318,13 @@ bool NiFloatsExtraData_SetValue(PointArray* points, uint32_t index, float value)
 typedef bool (*IsReadyFn)(NiInterpolator*);
 typedef bool (*GetPointFn)(NiInterpolator*, float, void*, Point3*);
 
-void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller* self, float* UpdateData)
+void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller* self, NiUpdateData* UpdateData)
 {
     bool valueSet = (self->m_uFlags >> 5) & 1;
 
     if (valueSet) {
         self->m_fScaledTime = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(self, *UpdateData)) {
+    } else if (NiTimeController_DontDoUpdate(self, UpdateData->fTime)) {
         if (!self->m_spInterpolator)
             return;
         if (!((IsReadyFn)self->m_spInterpolator->vtable[0x1c8 / 8])(self->m_spInterpolator))

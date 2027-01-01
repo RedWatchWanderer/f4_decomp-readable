@@ -49,6 +49,7 @@
 #include "enums/BIPED_PART.h"
 #include "enums/OBJECT_ACTION.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140142a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -1933,11 +1934,11 @@ struct BSAutoCloseController {
     float unk4c;
 };
 
-extern "C" BSAutoCloseController* BSAutoCloseController_ctor(BSAutoCloseController* self, int32_t* ahRef)
+extern "C" BSAutoCloseController* BSAutoCloseController_ctor(BSAutoCloseController* self, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     NiTimeController_ctor(self);
     self->vtable = &BSAutoCloseController_vftable;
-    self->unk48 = *ahRef;
+    self->unk48 = static_cast<int32_t>(ahRef->iBits);
     self->unk4c = fAutoCloseDelay_uValue_str;
     return self;
 }

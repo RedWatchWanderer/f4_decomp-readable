@@ -29,16 +29,27 @@
 #include "types/UnreachableLocation.h"
 #include "types/CombatState.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
+#include "types/CombatBlackboard.h"
+#include "types/ScrapHeap.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTArray_CombatThreat.h"
+#include "layout/BSTArray_CombatUnreachableTarget.h"
+#include "layout/BSTArray_UnreachableLocation.h"
+#include "layout/CombatState.h"
 
 // @f4 0x14108c3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatState_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatState_lambda_3917b636_operator_call
@@ -272,20 +283,20 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void CombatState_dtor(int64_t *self)
+void CombatState_dtor(layout::CombatState* self)
 {
-  if (self[0x13] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x13));
-    *(uint32_t *)(self + 0x15) = 0;
+  if (self->UnreachableLocations.pBuffer != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&self->UnreachableLocations));
+    self->UnreachableLocations.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 0x15));
-  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x13));
-  BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x10));
-  if (*self != 0) {
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 0x15));
+  BSTArrayHeapAllocator_dtor((uint64_t)(&self->UnreachableLocations));
+  BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor((uint64_t)(&self->AnticipatedThreatArray));
+  if (self->UnreachableTargetArray.pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->UnreachableTargetArray.iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
@@ -1333,14 +1344,14 @@ void CombatState::AddUnreachableLocation(const BGSWorldLocation& arWorldLocation
 float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 
-uint8_t CombatState_BoostConfidence(uint64_t self)
+uint8_t CombatState_BoostConfidence(layout::CombatState* self)
 {
-    const uint8_t value91 = *reinterpret_cast<const uint8_t*>(self + 0x6f);
+    const uint8_t value91 = self->cCurrentConfidence;
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
         const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
         const float value231 = 100.0f;
         if (!(callResult181 >= value231)) {
-            *reinterpret_cast<uint8_t*>(self + 0x6f) = (*reinterpret_cast<const uint8_t*>(self + 0x6f) + 1);
+            self->cCurrentConfidence = (self->cCurrentConfidence + 1);
             return 1;
         } else {
             return 0;
@@ -1655,11 +1666,11 @@ bool CombatState::CheckShouldFlee()
 // @f4 0x14108e4b0  game/ai/combat/CombatState.cpp:476
 extern uint32_t HidingBlackboardFlag_uiFlag;
 
-bool CombatState_IsHiding(uint64_t self)
+bool CombatState_IsHiding(layout::CombatState* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x48);
+    CombatController* value1 = self->pCombatController;
+    CombatBlackboard* value2 = value1->pCombatBlackboard;
+    const uint32_t value3 = value2->uiFlags;
     const uint32_t value4 = HidingBlackboardFlag_uiFlag;
     return (value4 & value3) > 0;
 }
@@ -2283,10 +2294,10 @@ namespace ns_CombatState_lambda_81bbb64f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatState_lambda_81bbb64f_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatState_lambda_81bbb64f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatState_lambda_81bbb64f_operator_call
@@ -2296,10 +2307,10 @@ namespace ns_CombatState_lambda_9ff09ac4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatState_lambda_9ff09ac4_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatState_lambda_9ff09ac4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatState_lambda_9ff09ac4_operator_call
@@ -3047,15 +3058,17 @@ bool IsInArray_NiPointer_CombatThreat(BSTEventSinkMovementMessageUpdateRequestIm
 
 // @f4 0x141090ae0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_CombatThreat_ctor {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_NiPointer_CombatThreat_ctor(void** apThis)
+void** BSScrapArray_NiPointer_CombatThreat_ctor(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_NiPointer_CombatThreat_ctor
 

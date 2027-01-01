@@ -20,16 +20,21 @@
 #include "enums/BackgroundColorTypes.h"
 #include "enums/UI_SCREENSHOT_TYPE.h"
 #include "enums/WARNING_TYPES.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140bbb9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenuBase_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenuBase_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool StartMenuBase_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_StartMenuBase_lambda_3917b636_operator_call
@@ -763,9 +768,9 @@ extern "C" void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(unsigned 
 
 // src: PDB 1.10.155 <lambda_c80e109bcd6777220292b07780a22f28>::operator()
 // Reschedules the streamer entry currently held for a handle, then returns false.
-bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, void** aEntrySlot)
+bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, layout::BSResource_RHandleType_Entry_CpuBuffer* aEntrySlot)
 {
-    void* entry = *aEntrySlot;
+    void* entry = aEntrySlot->pEntry;
     if (entry != nullptr)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, (unsigned int)*aHandle);
@@ -778,10 +783,10 @@ namespace ns_StartMenuBase_lambda_043eda48_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool StartMenuBase_lambda_043eda48_operator_call(unsigned int* apValue, void** aHandle)
+bool StartMenuBase_lambda_043eda48_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_StartMenuBase_lambda_043eda48_operator_call

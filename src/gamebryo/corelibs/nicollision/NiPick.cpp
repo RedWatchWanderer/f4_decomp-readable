@@ -491,6 +491,9 @@ void Record::NiPick_Record_dtor()
 
 // @f4 0x141bdbd40  gamebryo/corelibs/nicollision/NiPick.inl:305
 namespace ns_NiPick_Results_dtor {
+class Record;
+struct Results { char pad00[0x8]; Record** m_pBase; char pad10[0x2]; unsigned short m_usSize; };   // the members used here
+
 namespace NiBSScrapAdapter { void DeallocateFromScrap(void *); }
 void NiPick_Results_dtor(uint8_t *self);
 
@@ -506,7 +509,7 @@ inline uint32_t decref_11(int64_t * v1, int64_t * v3)
     return count;
 }
 
-void NiPick_Results_dtor(uint8_t *self)
+void NiPick_Results_dtor(Results* self)
 {
     int64_t *v1;
     int64_t *v2;
@@ -514,8 +517,8 @@ void NiPick_Results_dtor(uint8_t *self)
     uint32_t v4;
 
     *(uint8_t ***)self = (uint8_t **)(&NiPick_Results_vftable);
-    for (v4 = 0; v4 < *(uint16_t *)(self + 0x12); v4 = v4 + 1) {
-        v2 = *(int64_t **)((uint64_t)v4 * 8 + *(int64_t *)(self + 8));
+    for (v4 = 0; v4 < self->m_usSize; v4 = v4 + 1) {
+        v2 = *(int64_t **)((uint64_t)v4 * 8 + reinterpret_cast<int64_t>(self->m_pBase));
         v3 = (int64_t *)v2[6];
         if (v3 != (int64_t *)0x0) {
             v1 = v3 + 1;
@@ -528,10 +531,10 @@ void NiPick_Results_dtor(uint8_t *self)
                 (*(void (**)(int64_t *))(*v2 + 8))(v2);
             }
         }
-        NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)((uint64_t)v4 * 8 + *(int64_t *)(self + 8))));
+        NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)((uint64_t)v4 * 8 + reinterpret_cast<int64_t>(self->m_pBase))));
     }
     *(uint8_t ***)self = (uint8_t **)(&NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable);
-    NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)(self + 8)));
+    NiBSScrapAdapter::DeallocateFromScrap((void *)(self->m_pBase));
     return;
 }
 }   // namespace ns_NiPick_Results_dtor

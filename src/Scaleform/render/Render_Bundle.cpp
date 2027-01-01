@@ -7,11 +7,18 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/Matrix3x4.h"
+#include "layout/ArrayData_BundleEntry.h"
+#include "layout/ArrayDefaultPolicy.h"
+#include "layout/ArrayLH_BundleEntry.h"
+#include "layout/Ptr_Bundle.h"
+#include "layout/Render_Bundle.h"
+#include "layout/Render_BundleEntry.h"
+#include "layout/Render_SortKey.h"
 
 // @f4 0x14239bc70  Scaleform/kernel/SF_RefCount.h:430
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt0Equals(const uint64_t* fields, uint64_t expected) {
-    return fields[0] == expected;
+bool QwordAt0Equals(const layout::Ptr_Bundle* fields, uint64_t expected) {
+    return reinterpret_cast<uint64_t>(fields->pObject) == expected;
 }
 
 // @f4 0x14239bc80  Scaleform/kernel/sf_array.h:457
@@ -779,6 +786,8 @@ void Container::Remove(Item* item)
 
 // @f4 0x14239c290  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry {
+struct ArrayBase { layout::ArrayData_BundleEntry Data; };   // the members used here
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -798,12 +807,12 @@ struct MemoryHeap {
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern "C" void* memmove(void*, const void*, __int64);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 index, __int64 num)
+void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 index, __int64 num)
 {
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1007;
+    ArrayBase* v1007;
     __int64 v1008;
     __int64 v1009;
     __int64 v1010;
@@ -820,31 +829,31 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 inde
     __int64 t10;
     __int64 t11;
     v1004 = (__int64)((__int64)(num));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1005 = (__int64)(static_cast<__int64>(self->Data.Size));
     v1006 = (__int64)((__int64)(index));
-    v1007 = (__int64)((__int64)(self));
+    v1007 = self;
     if (v1005 == v1004) {
         v1008 = (unsigned int)((unsigned int)0);
         if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(self)) + 16) & (__int64)(-2));
+            t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+                v1009 = (__int64)(self->Data.Data);
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
                     v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
-                    *(__int64*)((char*)(v1007)) = (__int64)(v1008);
+                    v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>((__int64)(v1008));
                 }
-                *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
+                v1007->Data.Policy.Capacity = (__int64)(v1008);
             }
         }
         do {
-            *(__int64*)((char*)(v1007) + 8) = (__int64)(v1008);
+            v1007->Data.Size = (__int64)(v1008);
             v1004 = (__int64)((__int64)0);
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1026 = (__int64)(self->Data.Data);
     v1027 = (__int64)(v1005 - (__int64)(index));
     v1028 = (__int64)((__int64)(index) + v1004);
     t10 = (__int64)(v1028 << (int)3);
@@ -854,7 +863,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 inde
     v1031 = (__int64)(v1026 + t11);
     v1032 = (__int64)(v1030 << (unsigned char)3);
     memmove((void*)v1031, (void*)v1029, v1032);
-    *(__int64*)((char*)(v1007) + 8) -= v1004;
+    v1007->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry
@@ -1075,22 +1084,22 @@ public:
     virtual bool UpdateBundleEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
-uint64_t Scaleform_Render_Bundle_UpdateChain(uint64_t, uint64_t);
+uint64_t Scaleform_Render_Bundle_UpdateChain(layout::Render_Bundle*, layout::Render_BundleEntry*);
 
-uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t tr, uint64_t r, uint64_t ibundles)
+uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(layout::Render_BundleEntry* self, uint64_t tr, uint64_t r, uint64_t ibundles)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_24*>(value91)->UpdateBundleEntry(value241, self, tr, r, ibundles);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    layout::Render_SortKeyInterface* value91 = self->Key.pImpl;
+    const uint64_t value241 = reinterpret_cast<uint64_t>(self->Key.Data);
+    reinterpret_cast<DispatchInterface_24*>(value91)->UpdateBundleEntry(value241, reinterpret_cast<uint64_t>(self), tr, r, ibundles);
+    layout::Render_Bundle* value391 = self->pBundle.pObject;
     if (!(value391 == 0)) {
-        *reinterpret_cast<uint32_t*>(value391 + 0x8) = (*reinterpret_cast<const uint32_t*>(value391 + 0x8) + 1);
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-        const uint8_t value601 = *reinterpret_cast<const uint8_t*>(value561 + 0x30);
+        value391->RefCount = (value391->RefCount + 1);
+        layout::Render_Bundle* value561 = self->pBundle.pObject;
+        const uint8_t value601 = value561->NeedUpdate;
         if (!(value601 == 0)) {
             Scaleform_Render_Bundle_UpdateChain(value561, self);
         }
-        Scaleform_RefCountNTSImpl_Release(value561);
+        Scaleform_RefCountNTSImpl_Release(reinterpret_cast<uint64_t>(value561));
     }
     return 1;
 }
@@ -1242,22 +1251,22 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
 
 // @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
 // src: reasoned pointer lookup with a validated 16-bit cached index.
-bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
+bool FindCachedDisplayEntry(const layout::Render_Bundle* collection, uint64_t *index,
                             void *entry) {
-  const uint8_t *data = static_cast<const uint8_t *>(collection);
+  const layout::Render_Bundle* data = collection;
   uint16_t *cached = reinterpret_cast<uint16_t *>(
       static_cast<uint8_t *>(entry) + 0x12);
   uint64_t cachedIndex = *cached;
-  uint64_t count = *reinterpret_cast<const uint64_t *>(data + 0x18);
+  uint64_t count = data->Entries.Data.Size;
   if (cachedIndex < count &&
-      (*reinterpret_cast<void *const *const *>(data + 0x10))[cachedIndex] == entry) {
+      reinterpret_cast<void**>(data->Entries.Data.Data)[cachedIndex] == entry) {
     *index = cachedIndex;
     return true;
   }
   uint64_t found = 0;
   if (count) {
     void *const *entries =
-        *reinterpret_cast<void *const *const *>(data + 0x10);
+        reinterpret_cast<void**>(data->Entries.Data.Data);
     do {
       if (*entries == entry) {
         *cached = static_cast<uint16_t>(found);

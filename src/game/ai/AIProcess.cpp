@@ -61,16 +61,22 @@
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 #include "enums/PACK_INTERRUPT_OVERRIDES.h"
 #include "enums/PTYPE.h"
+#include "layout/AIProcess.h"
+#include "layout/BGSInventoryItem.h"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
+class Entry;
+struct RHandleType { Entry* pEntry; };   // the members used here
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_lambda_3917b636_operator_call(lambda_3917b636* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AIProcess_lambda_3917b636_operator_call
@@ -1311,6 +1317,8 @@ unsigned char AIProcess_IsEscortingPlayer(void* self, void* a2)
 
 // @f4 0x140e2a2a0  game/ai/AIProcess.cpp:1389
 namespace ns_AIProcess_SetTarget {
+struct BSPointerHandle_TESObjectREFR { unsigned int iBits; };   // the members used here
+
 class Actor;
 // Packed reference to a world object.  // src: PDB 1.10.155
 struct TargetHandle
@@ -1329,30 +1337,32 @@ struct AIProcess
     HighProcessData* pHigh;           // 0x10  // src: PDB 1.10.155
     char padding[0xA4];    // 0x18
     TargetHandle hTarget;  // 0xbc  // src: PDB 1.10.155
-    void SetTarget(Actor* apActor, unsigned int* ahRef);
+    void SetTarget(Actor* apActor, BSPointerHandle_TESObjectREFR* ahRef);
 };
 
 // AIProcess::SetTarget_MiddleHigh  // src: PDB 1.10.155
 extern "C" void AIProcess_SetTarget_MiddleHigh(AIProcess* self, void* apActor, TargetHandle* handle);
 
 // AIProcess::SetTarget  // src: PDB 1.10.155
-void AIProcess::SetTarget(Actor* apActor, unsigned int* ahRef)
+void AIProcess::SetTarget(Actor* apActor, BSPointerHandle_TESObjectREFR* ahRef)
 {
     if (pMiddleHigh != nullptr)
     {
         TargetHandle handle;
-        handle.iBits = *ahRef;
+        handle.iBits = ahRef->iBits;
         AIProcess_SetTarget_MiddleHigh(this, apActor, &handle);
     }
     else
     {
-        hTarget.iBits = *ahRef;
+        hTarget.iBits = ahRef->iBits;
     }
 }
 }   // namespace ns_AIProcess_SetTarget
 
 // @f4 0x140e2a2e0  game/ai/AIProcess.cpp:1399
 namespace ns_AIProcess_SetIdleTarget {
+struct BSPointerHandle_TESObjectREFR { unsigned int iBits; };   // the members used here
+
 class MiddleLowProcessData;
 class ActorPackageData;
 class TESObjectREFR;
@@ -1365,13 +1375,13 @@ struct AIProcess {
     void* fa0; void* fa8; void* fb0; void* fb8; void* fc0;
     BGSListForm* pTargetFormList; void* fd0;
     int hIdleTarget;
-    void SetIdleTarget(const int* src);
+    void SetIdleTarget(const BSPointerHandle_TESObjectREFR* src);
 };
 
 // src: reasoned — copies a 32-bit value into the field at 0xd8
-void AIProcess::SetIdleTarget(const int* ahRef)
+void AIProcess::SetIdleTarget(const BSPointerHandle_TESObjectREFR* ahRef)
 {
-    hIdleTarget = *ahRef;
+    hIdleTarget = ahRef->iBits;
 }
 }   // namespace ns_AIProcess_SetIdleTarget
 
@@ -2897,8 +2907,8 @@ void AIProcess_MoveRider(AIProcess* self, Actor* apActor)
 
 // @f4 0x140e2b830  game/ai/AIProcess.cpp:2238
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAtDEBy1(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[222]) & 0x1;
+uint32_t MaskByteAtDEBy1(const layout::AIProcess* fields) {
+    return static_cast<uint32_t>(fields->ucLowProcessFlags) & 0x1;
 }
 
 // @f4 0x140e2b850  game/ai/AIProcess.cpp:2244
@@ -3260,10 +3270,10 @@ void SetByteBitAtDEMask20(uint8_t* fields, bool abFlag) {
 }
 
 // @f4 0x140e2bac0  game/ai/AIProcess.cpp:2335
-float AIProcess_GetDeathTime(const void* record)
+float AIProcess_GetDeathTime(const layout::AIProcess* record)
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const float*>(data + 0x9c);
+    const layout::AIProcess* data = record;
+    return data->fDeathTime;
 }
 
 // @f4 0x140e2bad0  game/ai/AIProcess.cpp:2341
@@ -3325,7 +3335,7 @@ AITimeStamp AIProcess::GetDeathTimeStamp() const {
 namespace ns_AIProcess_ModTrackedDamage {
 extern uint64_t TESObjectREFR_pPlayerRefr;
 
-void AIProcess_ModTrackedDamage(uint64_t self, uint64_t apAggressor, float afAmount)
+void AIProcess_ModTrackedDamage(layout::AIProcess* self, uint64_t apAggressor, float afAmount)
 {
     if (apAggressor == 0) {
         return;
@@ -3334,8 +3344,8 @@ void AIProcess_ModTrackedDamage(uint64_t self, uint64_t apAggressor, float afAmo
     if (apAggressor != value1) {
         return;
     }
-    const float value2 = *reinterpret_cast<const float*>(self + 0xa0);
-    *reinterpret_cast<float*>(self + 0xa0) = (afAmount + value2);
+    const float value2 = self->fTrackedDamage;
+    self->fTrackedDamage = (afAmount + value2);
     return;
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
@@ -5685,13 +5695,16 @@ bool AIProcess_lambda_e5990f63_operator_call(HandleOwner* owner, void** aHandle)
 
 // @f4 0x140e31f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_50ecf553_operator_call {
+class Entry_CpuBuffer;
+struct RHandleType { Entry_CpuBuffer* pEntry; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AIProcess_lambda_50ecf553_operator_call(unsigned int* apValue, void** aHandle)
+bool AIProcess_lambda_50ecf553_operator_call(unsigned int* apValue, RHandleType* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AIProcess_lambda_50ecf553_operator_call
@@ -7410,13 +7423,13 @@ struct EvaluateInventoryFunctor_operator_call_Struct {
     uint8_t unk08;
 };
 
-extern "C" bool EvaluateInventoryFunctor_operator_call(EvaluateInventoryFunctor_operator_call_Struct* self, void* arItem)
+extern "C" bool EvaluateInventoryFunctor_operator_call(EvaluateInventoryFunctor_operator_call_Struct* self, layout::BGSInventoryItem* arItem)
 {
     if (!BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
         uint64_t* p = self->unk00;
         uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (value != 0) {
-            TESPackage_FormMatchesPackageObjectType(*reinterpret_cast<void**>(arItem), value);
+            TESPackage_FormMatchesPackageObjectType(arItem->pObject, value);
         }
     }
     return self->unk08 == 0;
@@ -8201,6 +8214,13 @@ void EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_Remove(uint32_t aiI
 
 // @f4 0x140e34810  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ObjectstoAcquire_RemoveAll {
+struct ObjectstoAcquire;
+struct BSSimpleList_ObjectstoAcquire   // the members used here
+{
+    ObjectstoAcquire* m_item;   // 0x00
+    BSSimpleList_ObjectstoAcquire* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -8215,26 +8235,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_ObjectstoAcquire_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_ObjectstoAcquire_RemoveAll(BSSimpleList_ObjectstoAcquire* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_ObjectstoAcquire* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_ObjectstoAcquire_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_ObjectstoAcquire_RemoveAll(reinterpret_cast<BSSimpleList_ObjectstoAcquire*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_ObjectstoAcquire*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_RemoveAll
 

@@ -28,6 +28,8 @@
 #include "MemoryManager.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
+#include "layout/BGSTypedKeywordValueArray.h"
+#include "layout/MemoryManager_AutoScrapBuffer.h"
 
 // @f4 0x140046dd0  shared/formcomponents/BGSAttachParentArray.cpp:63
 namespace ns_BGSAttachParentArray_ctor {
@@ -1522,14 +1524,14 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-void BGSTypedKeywordValueArray_2_Clear(void* self)
+void BGSTypedKeywordValueArray_2_Clear(layout::BGSTypedKeywordValueArray* self)
 {
-    void* p = *(void**)self;
+    void* p = self->pArray;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
-    *(uint64_t*)self = 0;
-    *(uint32_t*)((char*)self + 8) = 0;
+    self->pArray = nullptr;
+    self->uiSize = 0;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_Clear
 
@@ -1806,6 +1808,8 @@ bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record
 
 // @f4 0x140048f80  shared/tesforms/character/BGSKeyword.h:261
 namespace ns_BGSTypedKeywordValue_2_Load_uint {
+struct BGSTypedKeywordValue { unsigned short KeywordIndex; };   // the members used here
+
 struct SaveReader;
 
 
@@ -1814,7 +1818,7 @@ void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(const BGSKeyword* keyword, int32_t category);
 
-void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, SaveReader* apOwner)
+void BGSTypedKeywordValue_2_Load_uint(BGSTypedKeywordValue* keywordIndex, uint32_t formId, SaveReader* apOwner)
 {
     BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(formId));
     uint32_t adjustedFormId = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyword));
@@ -1824,7 +1828,7 @@ void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, S
         keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(adjustedFormId));
     }
     if (keyword)
-        *keywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::AttachPoint);
+        keywordIndex->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::AttachPoint);
 }
 }   // namespace ns_BGSTypedKeywordValue_2_Load_uint
 
@@ -1945,9 +1949,9 @@ void* BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple(void* object)
 // @f4 0x1400493d0  bscore/MemoryManager.h:385
 namespace ns_MemoryManager_AutoScrapBuffer_QPtr {
 // Returns the pointer stored at the start of the object.
-void* MemoryManager_AutoScrapBuffer_QPtr(void** object)
+void* MemoryManager_AutoScrapBuffer_QPtr(layout::MemoryManager_AutoScrapBuffer* object)
 {
-    return *object;
+    return object->pPtr;
 }
 }   // namespace ns_MemoryManager_AutoScrapBuffer_QPtr
 

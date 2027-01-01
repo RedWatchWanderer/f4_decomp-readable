@@ -13,16 +13,22 @@
 #include "Actor.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/DisguiseEffect_State.h"
+#include "MagicTarget.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140c5b200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool DisguiseEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_3917b636_operator_call
@@ -349,7 +355,7 @@ void* CreateEffect(void* a, void* b, void* c) {
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
 class DisguiseEffect;
 extern "C" void DetectionCollector_ctor(void* self, int a);
-extern "C" void* MagicTarget_GetTargetAsActor(void* self);
+extern "C" Actor* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out, void* self);
 extern "C" void* DisguiseEffect_DetectionChecker_vftable;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -370,8 +376,8 @@ extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionCheck
     if (apEffect != nullptr) {
         void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x58);
         if (rcx != nullptr) {
-            void* rax = MagicTarget_GetTargetAsActor(rcx);
-            if (rax != nullptr && (*(reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x28)) & 0x3ff) == 0) {
+            Actor* rax = MagicTarget_GetTargetAsActor(rcx);
+            if (rax != nullptr && (rax->m_uiRefCount & 0x3ff) == 0) {
                 self->hEffectTarget = BSUntypedPointerHandle_21_5_hNull;
                 return self;
             }
@@ -649,14 +655,16 @@ extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
 
 // @f4 0x140c5b920  game/magic/DisguiseEffect.cpp:200
 namespace ns_DisguiseEffect_Finish {
-uint64_t MagicTarget_GetTargetAsActor(uint64_t);
+struct DisguiseEffect { char pad00[0x58]; MagicTarget* pTarget; };   // the members used here
+
+uint64_t MagicTarget_GetTargetAsActor(MagicTarget*);
 uint64_t PlayerCharacter_ClearAssumedIdentity(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-void DisguiseEffect_Finish(uint64_t self)
+void DisguiseEffect_Finish(DisguiseEffect* self)
 {
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    MagicTarget* value41 = self->pTarget;
     if (!(value41 == 0)) {
         const uint64_t value181 = pPlayer_2;
         const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
@@ -670,10 +678,10 @@ namespace ns_DisguiseEffect_lambda_fa607854_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_fa607854_operator_call(unsigned int* apValue, void** aHandle)
+bool DisguiseEffect_lambda_fa607854_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_fa607854_operator_call
@@ -683,10 +691,10 @@ namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_ae603fb1_operator_call(unsigned int* apValue, void** aHandle)
+bool DisguiseEffect_lambda_ae603fb1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call
@@ -696,10 +704,10 @@ namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, void** aHandle)
+bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call

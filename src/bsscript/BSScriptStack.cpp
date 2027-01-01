@@ -21,6 +21,8 @@
 #include "enums/BSScript_Stack_FreezeState.h"
 #include "enums/BSScript_Stack_StackType.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/ScrapHeap.h"
+#include "layout/BSTSmartPointer_MemoryPage.h"
 
 // @f4 0x142701ac0  bsscript/BSScriptStack.cpp:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -1501,15 +1503,17 @@ void BSScript::Stack::TranslateStackFrame(const BSScript::StackFrame& akFrame,
 
 // @f4 0x142706ff0  bsscript/BSScriptStack.cpp:1692
 namespace ns_BSScript_Stack_MemoryPageData_dtor {
+struct MemoryPageData { layout::BSTSmartPointer_MemoryPage pPage; };   // the members used here
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // Frees the held block on the engine heap.
-void BSScript_Stack_MemoryPageData_dtor(void** holder)
+void BSScript_Stack_MemoryPageData_dtor(MemoryPageData* holder)
 {
-    void* block = *holder;
+    void* block = holder->pPage.pPtr;
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1922,19 +1926,21 @@ ScratchScatterTable* ScratchScatterTable::BSTScatterTableBase_ctor_BSFixedString
 
 // @f4 0x142708360  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_uint {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString_uint(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSFixedString_uint(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_uint
@@ -2215,9 +2221,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // Frees the held block on the engine heap.
-void BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor(void** holder)
+void BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor(layout::BSTSmartPointer_MemoryPage* holder)
 {
-    void* block = *holder;
+    void* block = holder->pPtr;
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2934,24 +2940,26 @@ bool ScrapPointerArray::BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_Initi
 
 // @f4 0x142709620  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_InitialSetup {
+struct BSTArray_StackFrame { char pad00[0x18]; unsigned int iSize; };   // the members used here
+
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
+void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_InitialSetup(BSTArray_StackFrame* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = self;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    localState1.value2 = reinterpret_cast<uint64_t>(self);
+    self->iSize = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         if (!(aiInitialSize == 0)) {
-            *reinterpret_cast<uint32_t*>(self + 0x18) = aiInitialSize;
+            self->iSize = aiInitialSize;
             return;
         }
         return;

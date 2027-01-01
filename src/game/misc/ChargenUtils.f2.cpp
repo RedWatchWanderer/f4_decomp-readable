@@ -154,16 +154,16 @@ bool BGSChargenUtils::ConvertWeightToTriangleCoord(NiPoint2& arkOutCoords, const
 // @f4 0x140cad300  game/misc/ChargenUtils.cpp:305
 typedef uint64_t code_t(...);
 
-float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
+float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(NiPoint2* aTriCoord)
 {
   float f1;
   float f2;
 
-  f2 = *aTriCoord;
+  f2 = aTriCoord->x;
   if (!(0.5 < f2)) {
-    f2 = (float)(f2 - aTriCoord[1] * 0.25);
+    f2 = (float)(f2 - aTriCoord->y * 0.25);
   } else {
-    f2 = (float)((f2 * 1.5 - aTriCoord[1] * 0.25) - 0.25);
+    f2 = (float)((f2 * 1.5 - aTriCoord->y * 0.25) - 0.25);
   }
   f1 = 1.0;
   if ((f2 <= 1.0) && (f1 = 0.0, 0.0 <= f2)) {

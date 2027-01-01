@@ -58,16 +58,31 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/Inventory3DManager.h"
 #include "types/RobotModMenu.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTArray_Mod.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/BSTSmartPointer_Stack.h"
+#include "layout/BSTTuple_TESBoundObject.h"
+#include "layout/BuildABot_ModTreeNode.h"
 
 // @f4 0x140ba9f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool RobotModMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_RobotModMenu_lambda_3917b636_operator_call
@@ -1712,56 +1727,69 @@ int lambda_c1e4ca27d5152c1e28d8761040ead055::operator()(BGSConstructibleObject* 
 }   // namespace ns_RobotModMenu_lambda_c1e4ca27_operator_call
 
 // @f4 0x140baef70  game/interface/menus/RobotModMenu.cpp:650
-int ExtraDataList_GetModRank(__int64);
-__int64 TESObjectMISC_GetDefaultMod(__int64);
-void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, __int64, int);
-
-int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
+namespace ns_RobotModMenu_lambda_8feaaf77_operator_call {
+struct BSTArray_ModChoiceData { void* pBuffer; char pad08[0x10]; };   // the members used here
+struct RobotModMenu   // the members used here
 {
-    __int64 ptr;
-    __int64 ptr2;
+    char pad00[0x2d0];
+    BSTArray_ModChoiceData ModChoiceArray;   // 0x2d0
+    unsigned int uiModChoiceIndex;   // 0x2e8
+};
+struct lambda_8feaaf77 { RobotModMenu* __this; bool* foundLooseMod; };   // the members used here
+
+int ExtraDataList_GetModRank(ExtraDataList*);
+__int64 TESObjectMISC_GetDefaultMod(__int64);
+void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*, int);
+
+int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
+{
+    TESBoundObject* ptr;
+    layout::BGSInventoryItem_Stack* ptr2;
     unsigned int value;
     unsigned int modRank;
-    __int64 ptr3;
+    RobotModMenu* ptr3;
     __int64 ptr4;
-    __int64 ptr5;
-    ptr = *(__int64*)obj2;
-    ptr2 = *(__int64*)(obj2 + 8);
+    RobotModMenu* ptr5;
+    ptr = obj2->pObject;
+    ptr2 = obj2->spStackData.pPtr;
     value = 0;
     again:
     if (ptr2 != 0) {
-        modRank = ExtraDataList_GetModRank(*(__int64*)(ptr2 + 0x18));
-        ptr2 = *(__int64*)(ptr2 + 0x10);
+        modRank = ExtraDataList_GetModRank(ptr2->spExtra.pPtr);
+        ptr2 = ptr2->spNextStack.pPtr;
         value = modRank;
         if (modRank == 0) goto again;
     }
-    if (*(unsigned char*)(ptr + 0x1a) == 35) {
-        if (((unsigned char)((unsigned int)*(int*)(ptr + 0x10) >> 7) & 1) != 0) {
-            ptr3 = *(__int64*)obj;
-            ptr4 = (__int64)(unsigned int)*(int*)(ptr3 + 0x2e8) * 56 + *(__int64*)(ptr3 + 0x2d0);
-            if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(ptr)) {
-                ptr5 = *(__int64*)obj;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)*(int*)(ptr5 + 0x2e8) * 56) + *(__int64*)(ptr5 + 0x2d0) + 48) == value) {
-                    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(ptr5, ptr, 1);
-                    *(unsigned char*)*(__int64*)(obj + 8) = 1;
+    if (ptr->cFormType == 35) {
+        if (((unsigned char)((unsigned int)ptr->iFormFlags >> 7) & 1) != 0) {
+            ptr3 = obj->__this;
+            ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
+            if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(ptr))) {
+                ptr5 = obj->__this;
+                if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
+                    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), ptr, 1);
+                    *(unsigned char*)obj->foundLooseMod = 1;
                 }
             }
         }
     }
-    return (unsigned int)(unsigned char)(*(unsigned char*)*(__int64*)(obj + 8) == 0);
+    return (unsigned int)(unsigned char)(*(unsigned char*)obj->foundLooseMod == 0);
 }
+}   // namespace ns_RobotModMenu_lambda_8feaaf77_operator_call
 
 // @f4 0x140baf060  game/interface/menus/RobotModMenu.cpp:656
 namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call {
+struct lambda_24e6f4dc { unsigned int* uirank; };   // the members used here
+
 uint32_t ExtraDataList_GetModRank(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(char* self, char* arExtra)
+uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(lambda_24e6f4dc* self, char* arExtra)
 {
     uint32_t result1 = ExtraDataList_GetModRank(arExtra);
-    char* value2 = *reinterpret_cast<char**>(self);
+    char* value2 = reinterpret_cast<char*>(self->uirank);
     *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* value3 = reinterpret_cast<char*>(self->uirank);
     uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
     bool value5 = value4 <= 0;
     return value5;
@@ -2246,15 +2274,19 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, Obj* apModTreeNode)
 
 // @f4 0x140baf710  game/interface/menus/RobotModMenu.cpp:848
 namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call {
-void RobotModMenu_lambda_fcd8abc5_operator_call(char*, char*);
+class ModTreeNode;
+class lambda_fcd8abc5;
+struct lambda_8ec9fe3a { ModTreeNode** pmodNode; lambda_fcd8abc5* addSlot; BGSKeyword** pkeyword; };   // the members used here
+
+void RobotModMenu_lambda_fcd8abc5_operator_call(lambda_fcd8abc5*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(char* self, char* apModNode)
+uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(lambda_8ec9fe3a* self, char* apModNode)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    char* value1 = reinterpret_cast<char*>(self->pmodNode);
     *reinterpret_cast<char**>(value1) = apModNode;
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    char* value3 = *reinterpret_cast<char**>((self + 0x8));
+    char* value2 = reinterpret_cast<char*>(self->pkeyword);
+    lambda_fcd8abc5* value3 = self->addSlot;
     char* value4 = *reinterpret_cast<char**>(value2);
     RobotModMenu_lambda_fcd8abc5_operator_call(value3, value4);
     return BSContainer::Continue;
@@ -2366,18 +2398,18 @@ int RobotModFunctor::operator()(BGSKeyword* apObj)
 
 // @f4 0x140bb02a0  game/interface/menus/RobotModMenu.cpp:1142
 namespace ns_RobotModMenu_lambda_fec4ffef_operator_call {
-uint8_t FavoritesManager_IsComponentFavorite(char*, char*);
-void FavoritesManager_ToggleComponentFavorite(char*, char*);
+uint8_t FavoritesManager_IsComponentFavorite(char*, TESBoundObject*);
+void FavoritesManager_ToggleComponentFavorite(char*, TESBoundObject*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, char* RequiredItem)
+uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, layout::BSTTuple_TESBoundObject* RequiredItem)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-    char* value2 = *reinterpret_cast<char**>(RequiredItem);
+    TESBoundObject* value2 = RequiredItem->First;
     uint8_t result3 = FavoritesManager_IsComponentFavorite(value1, value2);
     if (result3 == 0) {
-        char* value4 = *reinterpret_cast<char**>(RequiredItem);
+        TESBoundObject* value4 = RequiredItem->First;
         char* value5 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
         FavoritesManager_ToggleComponentFavorite(value5, value4);
     }
@@ -2387,14 +2419,14 @@ uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, char* RequiredIt
 
 // @f4 0x140bb02e0  game/interface/menus/RobotModMenu.cpp:1142
 namespace ns_RobotModMenu_lambda_fec4ffef_helper_func_cdecl {
-uint8_t FavoritesManager_IsComponentFavorite(char*, char*);
-void FavoritesManager_ToggleComponentFavorite(char*, char*);
+uint8_t FavoritesManager_IsComponentFavorite(char*, TESBoundObject*);
+void FavoritesManager_ToggleComponentFavorite(char*, TESBoundObject*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(char* RequiredItem)
+uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(layout::BSTTuple_TESBoundObject* RequiredItem)
 {
-    char* value1 = *reinterpret_cast<char**>(RequiredItem);
+    TESBoundObject* value1 = RequiredItem->First;
     char* value2 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
     uint8_t result3 = FavoritesManager_IsComponentFavorite(value2, value1);
     if (result3 == 0) {
@@ -2422,15 +2454,17 @@ uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* self, char* arMod, uin
 
 // @f4 0x140bb03a0  game/interface/menus/RobotModMenu.cpp:1227
 namespace ns_RobotModMenu_lambda_797c9c56_operator_call {
-void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, char*, uint32_t);
+struct lambda_797c9c56 { RobotModMenu* __this; };   // the members used here
+
+void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, TESBoundObject*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_797c9c56_operator_call(char* self, char* pObject)
+uint32_t RobotModMenu_lambda_797c9c56_operator_call(lambda_797c9c56* self, layout::BSTTuple_TESBoundObject* pObject)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((pObject + 0x8));
-    char* value2 = *reinterpret_cast<char**>(self);
-    char* value3 = *reinterpret_cast<char**>(pObject);
-    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(value2, value3, value1);
+    uint32_t value1 = pObject->Second;
+    RobotModMenu* value2 = self->__this;
+    TESBoundObject* value3 = pObject->First;
+    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<char*>(value2), value3, value1);
     return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_797c9c56_operator_call
@@ -2952,9 +2986,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, void** aHandle)
+bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2967,10 +3001,10 @@ bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, void** aHand
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, void** appObject)
+bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -2979,10 +3013,10 @@ namespace ns_RobotModMenu_lambda_d9ecb120_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_d9ecb120_operator_call(unsigned int* apValue, void** aHandle)
+bool RobotModMenu_lambda_d9ecb120_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RobotModMenu_lambda_d9ecb120_operator_call
@@ -2992,10 +3026,10 @@ namespace ns_RobotModMenu_lambda_bc704773_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_bc704773_operator_call(unsigned int* apValue, void** aHandle)
+bool RobotModMenu_lambda_bc704773_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RobotModMenu_lambda_bc704773_operator_call
@@ -3005,10 +3039,10 @@ namespace ns_RobotModMenu_lambda_719a34a9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_719a34a9_operator_call(unsigned int* apValue, void** aHandle)
+bool RobotModMenu_lambda_719a34a9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_RobotModMenu_lambda_719a34a9_operator_call
@@ -4219,6 +4253,8 @@ uint32_t BSTArray_ForEach_lambda_fec4ffef(EntryList* list)
 
 // @f4 0x140bb25f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_797c9c56 {
+struct lambda_797c9c56 { RobotModMenu* __this; };   // the members used here
+
 struct Entry
 {
     uint64_t first;
@@ -4235,7 +4271,7 @@ struct EntryArray
 
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(uint64_t owner, uint64_t value, uint32_t code);
 
-uint32_t BSTArray_ForEach_lambda_797c9c56(const EntryArray* array, const uint64_t* functor)
+uint32_t BSTArray_ForEach_lambda_797c9c56(const EntryArray* array, const lambda_797c9c56* functor)
 {
     uint32_t count = array->count;
     Entry* last = 0;
@@ -4246,7 +4282,7 @@ uint32_t BSTArray_ForEach_lambda_797c9c56(const EntryArray* array, const uint64_
         last = first + count;
     }
     for (Entry* entry = first; entry != last; ++entry)
-        WorkbenchMenuBase_RemoveItemFromWorkshopContainers(*functor, entry->first, entry->second);
+        WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<uint64_t>(functor->__this), entry->first, entry->second);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_797c9c56
@@ -7037,6 +7073,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BuildABot(OwnedObject* object, u
 
 // @f4 0x140bb5070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu {
+struct BSTScatterTableEntry_BGSKeyword { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword* pNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7051,10 +7089,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu(void** self, uint32_t flags) {
-    self[2] = nullptr;
+void* BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu(BSTScatterTableEntry_BGSKeyword* self, uint32_t flags) {
+    self->pNext = nullptr;
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -7759,8 +7797,8 @@ uint32_t ActorState::ActorState_GetHeadTracking()
 
 // @f4 0x140bb5b40  game/interface/BuildABot.h:85
 // src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt30Positive(const uint32_t* fields) {
-    return fields[12] > 0;
+bool IsDwordAt30Positive(const layout::BuildABot_ModTreeNode* fields) {
+    return fields->AvailableModA.iSize > 0;
 }
 
 // @f4 0x140bb5b50  bscore/BSTScatterTable.h:236
@@ -7896,8 +7934,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, ui
 
 // @f4 0x140bb5c80  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;

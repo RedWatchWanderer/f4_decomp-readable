@@ -36,6 +36,9 @@
 #include "types/hkgpMeshBase.h"
 #include "types/hkGeometry.h"
 #include "shared/HeapAllocator.h"
+#include "layout/Tree_NodeContext.h"
+#include "layout/hkPadSpu_int.h"
+#include "layout/hkcdDynamicTree_CodecRawUlong.h"
 
 // @f4 0x141947120  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1721
 namespace ns_hkMath_quadSinCos_hkgpMesh {
@@ -5998,44 +6001,54 @@ void hkcdDynamicQueries64::ClosestFromPointWrapper<NearestFeaturePolicy>::proces
 
 // @f4 0x14195db60  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:378
 namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree {
+struct TrianglePair;
+struct hkArray_TrianglePair { TrianglePair* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct TrianglePairCollector { hkArray_TrianglePair* m_pairs; };   // the members used here
+struct AllPairsWrapper_TrianglePairCollector { TrianglePairCollector* m_query; };   // the members used here
+
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t argument4,uint64_t * query,int64_t contextA,int64_t contextB)
+void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t argument4,AllPairsWrapper_TrianglePairCollector* query,layout::Tree_NodeContext* contextA,layout::Tree_NodeContext* contextB)
 {
-  int64_t *value1;
+  hkArray_TrianglePair* value1;
   uint64_t *value2;
 
-  value1 = *(int64_t **)*query;
-  if (*(uint32_t *)(value1 + 1) == (*(uint32_t *)((int64_t)value1 + 0xc) & 0x3fffffff)) {
+  value1 = query->m_query->m_pairs;
+  if (static_cast<uint32_t>(value1->m_size) == (static_cast<uint32_t>(value1->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
-  value2 = (uint64_t *)((int64_t)(int)value1[1] * 0x10 + *value1);
-  *(int *)(value1 + 1) = (int)value1[1] + 1;
-  *value2 = *(uint64_t *)(*(int64_t *)(contextA + 0x20) + 0x30);
-  value2[1] = *(uint64_t *)(*(int64_t *)(contextB + 0x20) + 0x30);
+  value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
+  value1->m_size = (int)reinterpret_cast<int64_t*>(value1)[1] + 1;
+  *value2 = contextA->m_node->m_children[1];
+  value2[1] = contextB->m_node->m_children[1];
   return;
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree
 
 // @f4 0x14195dbd0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1265
 namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector {
+struct TrianglePair;
+struct hkArray_TrianglePair { TrianglePair* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct TrianglePairCollector { hkArray_TrianglePair* m_pairs; };   // the members used here
+struct AllPairsWrapper_TrianglePairCollector { TrianglePairCollector* m_query; };   // the members used here
+
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector(uint64_t *self,int64_t leafA,int64_t leafB)
+void hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector(AllPairsWrapper_TrianglePairCollector* self,layout::Tree_NodeContext* leafA,layout::Tree_NodeContext* leafB)
 {
-  int64_t *value1;
+  hkArray_TrianglePair* value1;
   uint64_t *value2;
 
-  value1 = *(int64_t **)*self;
-  if (*(uint32_t *)(value1 + 1) == (*(uint32_t *)((int64_t)value1 + 0xc) & 0x3fffffff)) {
+  value1 = self->m_query->m_pairs;
+  if (static_cast<uint32_t>(value1->m_size) == (static_cast<uint32_t>(value1->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
-  value2 = (uint64_t *)((int64_t)(int)value1[1] * 0x10 + *value1);
-  *(int *)(value1 + 1) = (int)value1[1] + 1;
-  *value2 = *(uint64_t *)(*(int64_t *)(leafA + 0x20) + 0x30);
-  value2[1] = *(uint64_t *)(*(int64_t *)(leafB + 0x20) + 0x30);
+  value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
+  value1->m_size = (int)reinterpret_cast<int64_t*>(value1)[1] + 1;
+  *value2 = leafA->m_node->m_children[1];
+  value2[1] = leafB->m_node->m_children[1];
   return;
 }
 }   // namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector
@@ -8491,19 +8504,23 @@ PoolD::~PoolD()
 
 // @f4 0x1419611d0  Havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.inl:2331
 namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor {
+class HashTable;
+struct PoolAllocator { char pad00[0x8]; };   // the members used here
+struct SparseEdgeDataPolicy { HashTable* m_edgeData; PoolAllocator m_edgeDataAllocator; };   // the members used here
+
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData(uint64_t);
 extern void hkGeometryProcessing_HashTable_scalar_deleting_dtor(uint64_t, uint64_t);
 
-void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(int64_t *self)
+void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(SparseEdgeDataPolicy* self)
 {
-  if (*self != 0) {
-    hkGeometryProcessing_HashTable_scalar_deleting_dtor((uint64_t)(*self), (uint64_t)(0));
-    ((Callback3V)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 0x10)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(*self), (uint64_t)(0x18));
-    *self = 0;
+  if (self->m_edgeData != 0) {
+    hkGeometryProcessing_HashTable_scalar_deleting_dtor((uint64_t)(self->m_edgeData), (uint64_t)(0));
+    ((Callback3V)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 0x10)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(self->m_edgeData), (uint64_t)(0x18));
+    self->m_edgeData = nullptr;
   }
-  hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData((uint64_t)(self + 1));
+  hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData((uint64_t)(&self->m_edgeDataAllocator));
   return;
 }
 }   // namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor
@@ -13232,11 +13249,11 @@ struct IConvexShape {
 };
 
 void IConvexOverlapImpl_ShapeInterface_unpackCache(void *, void *, IConvexShape *shapeA, IConvexShape *shapeB,
-                   int *dimA, hkcdVertex* verticesOfAinA, int *dimB, hkcdVertex* verticesOfBinB)
+                   layout::hkPadSpu_int* dimA, hkcdVertex* verticesOfAinA, layout::hkPadSpu_int* dimB, hkcdVertex* verticesOfBinB)
 {
     Temp d = g_vectorfConstants_29_m128_f32_0;
-    *dimA = 1;
-    *dimB = 1;
+    dimA->m_storage = 1;
+    dimB->m_storage = 1;
     shapeA->Put(&d, verticesOfAinA);
     shapeB->Put(&d, verticesOfBinB);
 }
@@ -13660,19 +13677,24 @@ PooledNode* hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_BaseVertex_hk
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_BaseVertex_hkgpMesh_2
 
 // @f4 0x141965af0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
-uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
+namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData {
+struct Item { unsigned char m_data[32]; void* m_pool; };   // the members used here
+struct Pool { char pad00[0x600]; Item* m_free; char pad608[0x10]; int m_used; };   // the members used here
+struct PoolAllocator { Pool* m_firstPool; };   // the members used here
 
-int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(int64_t *self)
+Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
+
+int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(PoolAllocator* self)
 
 {
 
-  int64_t *destination1;
+  Item* destination1;
 
-  int64_t value2;
+  Pool* value2;
 
-  value2 = *self;
+  value2 = self->m_firstPool;
 
-  if ((value2 == 0) || (*(int64_t *)(value2 + 0x600) == 0)) {
+  if ((value2 == 0) || (value2->m_free == 0)) {
 
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
 
@@ -13680,27 +13702,34 @@ int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_Defau
 
   if (value2 != 0) {
 
-    destination1 = *(int64_t **)(value2 + 0x600);
+    destination1 = value2->m_free;
 
-    *(int64_t *)(value2 + 0x600) = *destination1;
+    value2->m_free = reinterpret_cast<Item*>(*reinterpret_cast<int64_t*>(destination1));
 
-    destination1[4] = value2;
+    destination1->m_pool = value2;
 
-    *(int *)(value2 + 0x618) = *(int *)(value2 + 0x618) + 1;
+    value2->m_used = value2->m_used + 1;
 
-    *(uint32_t *)(destination1 + 1) = 0;
+    destination1->m_data[8] = 0;
+    destination1->m_data[9] = 0;
+    destination1->m_data[10] = 0;
+    destination1->m_data[11] = 0;
 
-    *(uint32_t *)((int64_t)destination1 + 0xc) = 0x80000002;
+    destination1->m_data[12] = 2;
+    destination1->m_data[13] = 0;
+    destination1->m_data[14] = 0;
+    destination1->m_data[15] = 0x80;
 
-    *destination1 = (int64_t)(destination1 + 2);
+    *reinterpret_cast<int64_t*>(destination1) = (int64_t)(reinterpret_cast<int64_t*>(destination1) + 2);
 
-    return destination1;
+    return reinterpret_cast<int64_t*>(destination1);
 
   }
 
   return (int64_t *)0x0;
 
 }
+}   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData
 
 // @f4 0x141965b50  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpMesh {
@@ -14016,19 +14045,23 @@ Entry* hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh(
 
 // @f4 0x141965d70  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2 {
-uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
+struct Item { unsigned char m_data[96]; void* m_pool; };   // the members used here
+struct Pool { char pad00[0xe00]; Item* m_free; char pade08[0x10]; int m_used; };   // the members used here
+struct PoolAllocator_Vertex { Pool* m_firstPool; };   // the members used here
 
-uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2(int64_t *self)
+Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
+
+uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2(PoolAllocator_Vertex* self)
 
 {
 
-  uint64_t *value1;
+  Item* value1;
 
-  int64_t value2;
+  Pool* value2;
 
-  value2 = *self;
+  value2 = self->m_firstPool;
 
-  if ((value2 == 0) || (*(int64_t *)(value2 + 0xe00) == 0)) {
+  if ((value2 == 0) || (value2->m_free == 0)) {
 
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
 
@@ -14036,17 +14069,24 @@ uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpM
 
   if (value2 != 0) {
 
-    value1 = *(uint64_t **)(value2 + 0xe00);
+    value1 = value2->m_free;
 
-    *(uint64_t *)(value2 + 0xe00) = *value1;
+    value2->m_free = reinterpret_cast<Item*>(*reinterpret_cast<uint64_t*>(value1));
 
-    value1[0xc] = value2;
+    value1->m_pool = value2;
 
-    *(int *)(value2 + 0xe18) = *(int *)(value2 + 0xe18) + 1;
+    value2->m_used = value2->m_used + 1;
 
-    value1[10] = 0xffffffffffffffff;
+    value1->m_data[80] = 0xff;
+    value1->m_data[81] = 0xff;
+    value1->m_data[82] = 0xff;
+    value1->m_data[83] = 0xff;
+    value1->m_data[84] = 0xff;
+    value1->m_data[85] = 0xff;
+    value1->m_data[86] = 0xff;
+    value1->m_data[87] = 0xff;
 
-    return value1;
+    return reinterpret_cast<uint64_t*>(value1);
 
   }
 
@@ -18316,7 +18356,7 @@ namespace ns_TrianglePairCollector_processLeaves {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-uint32_t TrianglePairCollector_processLeaves(int64_t *self,int64_t a,int64_t b)
+uint32_t TrianglePairCollector_processLeaves(int64_t *self,layout::Tree_NodeContext* a,layout::Tree_NodeContext* b)
 
 {
 
@@ -18334,9 +18374,9 @@ uint32_t TrianglePairCollector_processLeaves(int64_t *self,int64_t a,int64_t b)
 
   *(int *)(self + 1) = (int)self[1] + 1;
 
-  *destination1 = *(uint64_t *)(*(int64_t *)(a + 0x20) + 0x30);
+  *destination1 = a->m_node->m_children[1];
 
-  destination1[1] = *(uint64_t *)(*(int64_t *)(b + 0x20) + 0x30);
+  destination1[1] = b->m_node->m_children[1];
 
   return static_cast<uint32_t>(1);
 
@@ -19061,13 +19101,15 @@ void* hkArray_unsigned_int64_2_hkContainerHeapAllocator_reserve(CountArray* sour
 
 // @f4 0x141975600  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkgpTriangulatorType {
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
+struct hkArray { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
+
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkArray_reserve_hkgpTriangulatorType(uint64_t arg1, uint64_t arg2, uint64_t size)
+uint64_t hkArray_reserve_hkgpTriangulatorType(hkArray* arg1, uint64_t arg2, uint64_t size)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->m_capacityAndFlags;
     if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(size)))) {
         hkArrayUtil_reserve(arg2, reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), arg1, (static_cast<int32_t>(static_cast<uint32_t>(size)) < static_cast<int32_t>(((value1 & 0x3fffffff) + (value1 & 0x3fffffff)))) ? ((value1 & 0x3fffffff) + (value1 & 0x3fffffff)) : static_cast<uint32_t>(size), 16);
         return arg2;
@@ -19134,13 +19176,15 @@ hkResult hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator>::reserve(int size
 
 // @f4 0x1419756d0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkgpMeshBase_Triangle_hkContainerHeapAllocator_reserveExactly {
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
+struct hkArray_Triangle { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
+
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkArray_hkgpMeshBase_Triangle_hkContainerHeapAllocator_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t size)
+uint64_t hkArray_hkgpMeshBase_Triangle_hkContainerHeapAllocator_reserveExactly(hkArray_Triangle* arg1, uint64_t arg2, uint64_t size)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->m_capacityAndFlags;
     if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(size)))) {
         hkArrayUtil_reserve(arg2, reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), arg1, static_cast<uint32_t>(size), 8);
         return arg2;

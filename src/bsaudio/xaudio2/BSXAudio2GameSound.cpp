@@ -46,6 +46,7 @@
 #include "enums/BSContainer.h"
 #include "shared/BSIAudioEffectParameters.h"
 #include "enums/BSXAudio2StreamEvent_EventType.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_float.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -2346,19 +2347,21 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 
 // @f4 0x141aff5b0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_uint_float(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_uint_float(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float
@@ -3155,9 +3158,9 @@ void BSISoundOutputModel_GetUseDoppler(__int64 self)
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
 
 // @f4 0x141b002c0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(layout::BSTScatterTableKernel_unsigned_int_float* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -3167,9 +3170,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(void* r
 }
 
 // @f4 0x141b002e0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(layout::BSTScatterTableKernel_unsigned_int_float* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+    uint32_t val = rcx->uiSize;
     uint64_t result = static_cast<uint64_t>(val - 1);
     result &= auiHashValue;
     result <<= 4;
@@ -3180,9 +3183,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void*
 
 // @f4 0x141b00300  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(layout::BSTScatterTableKernel_unsigned_int_float* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x141b00310  bscore/BSTScatterTable.h:701

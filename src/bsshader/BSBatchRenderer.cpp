@@ -20,6 +20,7 @@
 #include "types/PersistentPassList.h"
 #include "shared/BSShader.h"
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x14287daf0  bsshader/BSBatchRenderer.cpp:115
 namespace ns_BSBatchRenderer_ctor {
@@ -3249,9 +3250,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSBatchRenderer_lambda_252f7754_operator_call(HandleOwner* owner, void** handle)
+bool BSBatchRenderer_lambda_252f7754_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

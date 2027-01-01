@@ -13,6 +13,7 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_Render_HAL.h"
 #include "enums/Scaleform_Render_MatrixPoolImpl_MatrixPool_SqueezeType.h"
+#include "layout/Render_Rect_int.h"
 
 // @f4 0x142323070  Scaleform/render/render_viewport.h:137
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -1960,32 +1961,32 @@ extern "C" bool Scaleform_Render_TreeRoot_NodeData_HasViewport(TargetStruct* sel
 }
 
 // @f4 0x142325180  Scaleform/render/render_types2d.h:754
-uint8_t Scaleform_Render_Rect_int_IntersectRect(uint64_t self, uint64_t pdest, uint64_t r)
+uint8_t Scaleform_Render_Rect_int_IntersectRect(layout::Render_Rect_int* self, layout::Render_Rect_int* pdest, layout::Render_Rect_int* r)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(r + 0x4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
+    const uint32_t value1 = r->y1;
+    const uint32_t value2 = self->y2;
     if (!(static_cast<int32_t>(value2) < static_cast<int32_t>(value1))) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(r + 0xc);
+        const uint32_t value3 = self->y1;
+        const uint32_t value4 = r->y2;
         if (!(static_cast<int32_t>(value4) < static_cast<int32_t>(value3))) {
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self);
-            const uint32_t value6 = *reinterpret_cast<const uint32_t*>(r + 0x8);
+            const uint32_t value5 = self->x1;
+            const uint32_t value6 = r->x2;
             if (!(static_cast<int32_t>(value6) < static_cast<int32_t>(value5))) {
-                const uint32_t value7 = *reinterpret_cast<const uint32_t*>(r);
-                const uint32_t value8 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+                const uint32_t value7 = r->x1;
+                const uint32_t value8 = self->x2;
                 if (!(static_cast<int32_t>(value8) < static_cast<int32_t>(value7))) {
-                    *reinterpret_cast<uint32_t*>(pdest) = (static_cast<int32_t>(value5) > static_cast<int32_t>(value7)) ? value5 : value7;
-                    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-                    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(r + 0x8);
-                    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(r + 0x8);
-                    *reinterpret_cast<uint32_t*>(pdest + 0x8) = (static_cast<int32_t>(value10) > static_cast<int32_t>(value11)) ? value12 : value10;
-                    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(r + 0x4);
-                    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-                    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-                    *reinterpret_cast<uint32_t*>(pdest + 0x4) = (static_cast<int32_t>(value15) > static_cast<int32_t>(value14)) ? value16 : value14;
-                    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(r + 0xc);
-                    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0xc);
-                    *reinterpret_cast<uint32_t*>(pdest + 0xc) = (static_cast<int32_t>(value19) > static_cast<int32_t>(value18)) ? value18 : value19;
+                    pdest->x1 = (static_cast<int32_t>(value5) > static_cast<int32_t>(value7)) ? value5 : value7;
+                    const uint32_t value10 = self->x2;
+                    const uint32_t value11 = r->x2;
+                    const uint32_t value12 = r->x2;
+                    pdest->x2 = (static_cast<int32_t>(value10) > static_cast<int32_t>(value11)) ? value12 : value10;
+                    const uint32_t value14 = r->y1;
+                    const uint32_t value15 = self->y1;
+                    const uint32_t value16 = self->y1;
+                    pdest->y1 = (static_cast<int32_t>(value15) > static_cast<int32_t>(value14)) ? value16 : value14;
+                    const uint32_t value18 = r->y2;
+                    const uint32_t value19 = self->y2;
+                    pdest->y2 = (static_cast<int32_t>(value19) > static_cast<int32_t>(value18)) ? value18 : value19;
                     return 1;
                 }
                 return 0;

@@ -3178,9 +3178,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_SaveGame()
 // @f4 0x14114d620  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void AITimer_SaveGame(void* apThis, void* apArg);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_SaveGame(void* apThis, char* apStack, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_SaveGame(void* apThis, CombatBehaviorThread* apStack, void* apArg)
 {
-	char* pValue = *reinterpret_cast<char**>(apStack) + *reinterpret_cast<unsigned int*>(apStack + 0x120);
+	char* pValue = reinterpret_cast<char*>(apStack->Stack.pBuffer) + apStack->uiStackPosition;
 	AITimer_SaveGame(pValue, apArg);
 	AITimer_SaveGame(pValue + 8, apArg);
 }
@@ -4372,18 +4372,18 @@ template class CombatBehaviorTreeNodeEvaluateFunction<
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatState {
 uint64_t CombatBehaviorController_GetCurrentCombatState();
 typedef uint64_t (*MemberCallback_24)(uint64_t);
-uint64_t CombatBehaviorThread_Ascend(uint64_t);
+uint64_t CombatBehaviorThread_Ascend(CombatBehaviorThread*);
 
-uint64_t CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t self, uint64_t apThread)
+uint64_t CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t self, CombatBehaviorThread* apThread)
 {
-    const uint64_t pcurrentNode = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
+    const uint64_t pcurrentNode = reinterpret_cast<uint64_t>(apThread->pCurrentNode);
     const uint64_t callResult281 = CombatBehaviorController_GetCurrentCombatState();
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self + 0x28))(callResult281);
     if (!(static_cast<uint8_t>(callResult361) != 0)) {
-        *reinterpret_cast<uint32_t*>(apThread + 0x148) = 1;
+        apThread->eStatus = 1;
     }
-    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
-    if (pcurrentNode != value531) {
+    const CombatBehaviorTreeNode* value531 = apThread->pCurrentNode;
+    if (pcurrentNode != reinterpret_cast<uint64_t>(value531)) {
         return callResult361;
     } else {
         const uint64_t callResult651 = CombatBehaviorThread_Ascend(apThread);

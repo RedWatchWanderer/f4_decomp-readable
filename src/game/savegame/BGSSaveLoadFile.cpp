@@ -148,17 +148,20 @@ bool BGSSaveLoadFile_Open(char* self)
 }   // namespace ns_BGSSaveLoadFile_Open
 
 // @f4 0x140cda4c0  game/savegame/BGSSaveLoadFile.cpp:81
-extern uint64_t pSaveLoadManager;
+namespace ns_BGSSaveLoadFile_GetFilePosition {
+struct BGSSaveLoadManager { char pad00[0x3c]; bool bSimulatedMode; };   // the members used here
 
-uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
+extern BGSSaveLoadManager* pSaveLoadManager;
+
+uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 {
-    const uint64_t value1 = pSaveLoadManager;
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x3c);
+    BGSSaveLoadManager* value1 = pSaveLoadManager;
+    const uint8_t value2 = value1->bSimulatedMode;
     if (!(value2 == 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x114);
+        const uint32_t value3 = self->iSimulatedFilePosition;
         return static_cast<uint64_t>(value3);
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x108);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->pFile);
     const int32_t value4 = *reinterpret_cast<const int32_t*>(value3 + 0x60);
     if (!(static_cast<uint32_t>(static_cast<int64_t>(value4)) == 0xffffffffu)) {
         return static_cast<uint64_t>(static_cast<int64_t>(value4));
@@ -166,6 +169,7 @@ uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x180);
     return value5;
 }
+}   // namespace ns_BGSSaveLoadFile_GetFilePosition
 
 // @f4 0x140cda500  game/savegame/BGSSaveLoadFile.cpp:89
 namespace ns_BGSSaveLoadFile_GetFileSize {
@@ -494,14 +498,16 @@ bool BGSSaveLoadFileEntry::SaveGame()
 
 // @f4 0x140cda990  game/savegame/BGSSaveLoadFile.cpp:184
 namespace ns_BGSSaveLoadFileEntry_LoadGame {
+struct BGSSaveLoadFileEntry { char* pFileName; char pad08[0x58]; int iDeviceID; };   // the members used here
+
 void BGSSaveLoadManager_LoadGame(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 extern char* pSaveLoadManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_LoadGame(char* self)
+void BGSSaveLoadFileEntry_LoadGame(BGSSaveLoadFileEntry* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x60));
-    char* value2 = *reinterpret_cast<char**>(self);
+    uint32_t value1 = self->iDeviceID;
+    char* value2 = self->pFileName;
     char* value3 = pSaveLoadManager;
     BGSSaveLoadManager_LoadGame(value3, value2, value1, 0, 0x1, 0x0);
 }
@@ -509,15 +515,17 @@ void BGSSaveLoadFileEntry_LoadGame(char* self)
 
 // @f4 0x140cda9c0  game/savegame/BGSSaveLoadFile.cpp:190
 namespace ns_BGSSaveLoadFileEntry_DeleteGame {
+struct BGSSaveLoadFileEntry { char* pFileName; char pad08[0x58]; int iDeviceID; };   // the members used here
+
 void BGSSaveLoadManager_DeleteSaveFile(char*, char*, uint32_t, uint32_t);
-void BGSSaveLoadManager_RemoveSaveGame(char*, char*);
+void BGSSaveLoadManager_RemoveSaveGame(char*, BGSSaveLoadFileEntry*);
 extern char* pSaveLoadManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_DeleteGame(char* self)
+void BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x60));
-    char* value2 = *reinterpret_cast<char**>(self);
+    uint32_t value1 = self->iDeviceID;
+    char* value2 = self->pFileName;
     char* value3 = pSaveLoadManager;
     BGSSaveLoadManager_DeleteSaveFile(value3, value2, value1, 0);
     char* value5 = pSaveLoadManager;
@@ -979,26 +987,30 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
 
 // @f4 0x140cdaf00  game/savegame/BGSSaveLoadFile.h:83
 namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight {
-void BGSSaveLoadFileEntry_LoadData(char*);
+struct BGSSaveLoadFileEntry { char pad00[0x48]; unsigned int iScreenshotHeight; };   // the members used here
+
+void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadFileEntry_GetScreenshotHeight(char* self)
+uint32_t BGSSaveLoadFileEntry_GetScreenshotHeight(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x48));
+    uint32_t value2 = self->iScreenshotHeight;
     return value2;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight
 
 // @f4 0x140cdaf20  game/savegame/BGSSaveLoadFile.h:82
 namespace ns_BGSSaveLoadFileEntry_GetScreenshotWidth {
-void BGSSaveLoadFileEntry_LoadData(char*);
+struct BGSSaveLoadFileEntry { char pad00[0x44]; unsigned int iScreenshotWidth; };   // the members used here
+
+void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadFileEntry_GetScreenshotWidth(char* self)
+uint32_t BGSSaveLoadFileEntry_GetScreenshotWidth(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x44));
+    uint32_t value2 = self->iScreenshotWidth;
     return value2;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotWidth

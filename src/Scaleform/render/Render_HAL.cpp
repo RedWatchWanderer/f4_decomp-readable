@@ -16,6 +16,7 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_Render_HAL.h"
 #include "types/Scaleform_Render_RenderTarget.h"
+#include "layout/Render_Matrix4x4_float.h"
 
 // @f4 0x14232fd40  Scaleform/render/Render_Matrix4x4.h:655
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
@@ -4491,47 +4492,59 @@ void MatrixArray::Scaleform_ArrayData_PushBack_Matrix4x4(const Matrix& val)
 }   // namespace ns_Scaleform_ArrayData_PushBack_Matrix4x4
 
 // @f4 0x1423348a0  Scaleform/render/Render_HAL.cpp:1385
+namespace ns_Scaleform_Render_HAL_PushProj3D {
+struct MatrixState   // the members used here
+{
+    char pad00[0x60];
+    layout::Render_Matrix4x4_float Proj3D;   // 0x60
+    char pada0[0x1e0];
+    bool UVPOChanged;   // 0x280
+};
+struct Ptr_MatrixState { MatrixState* pObject; };   // the members used here
+struct HAL { char pad00[0x28]; Ptr_MatrixState Matrices; };   // the members used here
+
 uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t self, uint64_t m)
+uint64_t Scaleform_Render_HAL_PushProj3D(HAL* self, uint64_t m)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    *reinterpret_cast<uint32_t*>(value2 + 0x60) = value1;
+    MatrixState* value2 = self->Matrices.pObject;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][0]) = value1;
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x4);
-    *reinterpret_cast<uint32_t*>(value2 + 0x64) = value4;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][1]) = value4;
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x8);
-    *reinterpret_cast<uint32_t*>(value2 + 0x68) = value6;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][2]) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(m + 0xc);
-    *reinterpret_cast<uint32_t*>(value2 + 0x6c) = value8;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][3]) = value8;
     const uint32_t value10 = *reinterpret_cast<const uint32_t*>(m + 0x10);
-    *reinterpret_cast<uint32_t*>(value2 + 0x70) = value10;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][0]) = value10;
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(m + 0x14);
-    *reinterpret_cast<uint32_t*>(value2 + 0x74) = value12;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][1]) = value12;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(m + 0x18);
-    *reinterpret_cast<uint32_t*>(value2 + 0x78) = value14;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][2]) = value14;
     const uint32_t value16 = *reinterpret_cast<const uint32_t*>(m + 0x1c);
-    *reinterpret_cast<uint32_t*>(value2 + 0x7c) = value16;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][3]) = value16;
     const uint32_t value18 = *reinterpret_cast<const uint32_t*>(m + 0x20);
-    *reinterpret_cast<uint32_t*>(value2 + 0x80) = value18;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][0]) = value18;
     const uint32_t value20 = *reinterpret_cast<const uint32_t*>(m + 0x24);
-    *reinterpret_cast<uint32_t*>(value2 + 0x84) = value20;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][1]) = value20;
     const uint32_t value22 = *reinterpret_cast<const uint32_t*>(m + 0x28);
-    *reinterpret_cast<uint32_t*>(value2 + 0x88) = value22;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][2]) = value22;
     const uint32_t value24 = *reinterpret_cast<const uint32_t*>(m + 0x2c);
-    *reinterpret_cast<uint32_t*>(value2 + 0x8c) = value24;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][3]) = value24;
     const uint32_t value26 = *reinterpret_cast<const uint32_t*>(m + 0x30);
-    *reinterpret_cast<uint32_t*>(value2 + 0x90) = value26;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][0]) = value26;
     const uint32_t value28 = *reinterpret_cast<const uint32_t*>(m + 0x34);
-    *reinterpret_cast<uint32_t*>(value2 + 0x94) = value28;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][1]) = value28;
     const uint32_t value30 = *reinterpret_cast<const uint32_t*>(m + 0x38);
-    *reinterpret_cast<uint32_t*>(value2 + 0x98) = value30;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][2]) = value30;
     const uint32_t value32 = *reinterpret_cast<const uint32_t*>(m + 0x3c);
-    *reinterpret_cast<uint32_t*>(value2 + 0x9c) = value32;
-    const uint64_t value34 = *reinterpret_cast<const uint64_t*>((self + 0x208) - 0x1e0);
-    *reinterpret_cast<uint8_t*>(value34 + 0x280) = 1;
-    return Scaleform_ArrayData_PushBack_Matrix4x4((self + 0x208), m, value2);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][3]) = value32;
+    MatrixState* value34 = self->Matrices.pObject;
+    value34->UVPOChanged = true;
+    return Scaleform_ArrayData_PushBack_Matrix4x4((reinterpret_cast<uint64_t>(self) + 0x208), m, reinterpret_cast<uint64_t>(value2));
 }
+}   // namespace ns_Scaleform_Render_HAL_PushProj3D
 
 // @f4 0x142334950  Scaleform/render/Render_HAL.cpp:1436
 namespace ns_Scaleform_Render_HAL_PushUserData {

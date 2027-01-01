@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/GFx_DisplayObjContainer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "layout/Render_Rect_float.h"
 
 // @f4 0x14220a4d0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:869
 // src: PC_PDB_2019 0x14220a4d0
@@ -61,12 +62,15 @@ void DisplayObjContainer::PropagateScale9GridExists() {
 } // namespace Scaleform
 
 // @f4 0x14220a9d0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:860
+namespace ns_Scaleform_GFx_DisplayObjContainer_SetScale9Grid {
+struct DisplayObjContainer { char pad00[0x6a]; unsigned short Flags; };   // the members used here
+
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t, uint64_t);
 
-void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(int64_t *self,float *rect)
+void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(DisplayObjContainer* self,layout::Render_Rect_float* rect)
 {
   bool value1;
   float *scale9Grid;
@@ -76,22 +80,23 @@ void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(int64_t *self,float *rect)
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
   scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
-  if ((((*rect == *scale9Grid) && (rect[2] == scale9Grid[2])) && (rect[1] == scale9Grid[1])) &&
-     (rect[3] == scale9Grid[3])) {
+  if ((((rect->x1 == *scale9Grid) && (rect->x2 == scale9Grid[2])) && (rect->y1 == scale9Grid[1])) &&
+     (rect->y2 == scale9Grid[3])) {
     value1 = false;
   }
   else {
     value1 = true;
   }
   Scaleform_GFx_DisplayObjectBase_SetScale9Grid((uint64_t)(self), (uint64_t)(rect));
-  if ((rect[2] <= *rect) || (rect[3] <= rect[1])) {
-    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) & 0xfffe;
+  if ((rect->x2 <= rect->x1) || (rect->y2 <= rect->y1)) {
+    self->Flags = self->Flags & 0xfffe;
   }
   else {
-    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) | 1;
+    self->Flags = self->Flags | 1;
   }
   if (value1) {
-    ((Callback1V)(*(uint64_t *)(*self + 0xa0)))((uint64_t)(self));
+    ((Callback1V)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 0xa0)))((uint64_t)(self));
   }
   return;
 }
+}   // namespace ns_Scaleform_GFx_DisplayObjContainer_SetScale9Grid

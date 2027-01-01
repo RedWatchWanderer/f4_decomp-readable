@@ -8,15 +8,15 @@
 
 // Computes the Euclidean distance between two 2D points, or returns a default if the second point is null.
 // src: reasoned name
-float Distance2D(float* p1, float* apOther)
+float Distance2D(TESRegionPoint* p1, TESRegionPoint* apOther)
 {
     if (apOther == 0)
     {
         return -1.0f;
     }
 
-    float dx = p1[0] - apOther[0];
-    float dy = p1[1] - apOther[1];
+    float dx = p1->Point.x - apOther->Point.x;
+    float dy = p1->Point.y - apOther->Point.y;
     return sqrtf(dx * dx + dy * dy);
 }
 

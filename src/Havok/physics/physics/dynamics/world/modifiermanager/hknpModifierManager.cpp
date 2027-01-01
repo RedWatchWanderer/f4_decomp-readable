@@ -12,19 +12,23 @@
 #include "types/hknpConstraintSolver.h"
 #include "types/hknpIdxRange.h"
 #include "enums/hknpConstraintSolverType.h"
+#include "layout/hknpCollisionFlags.h"
+#include "layout/hknpModifierManager_ModifierEntries.h"
+#include "layout/hknpModifierManager_ModifierEntry.h"
 
 // @f4 0x1416a4b90  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:19
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 104) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 120) = 0;
+layout::hknpModifierManager_ModifierEntries* InitializeFields0And8And18And28And38And48And58And68And78(layout::hknpModifierManager_ModifierEntries* fields) {
+    fields->m_allEnablingFlags = 0;
+    fields->m_numModifiers = 0;
+    fields->m_entries[0].m_enablingFlags.m_storage = 0;
+    fields->m_entries[1].m_enablingFlags.m_storage = 0;
+    fields->m_entries[2].m_enablingFlags.m_storage = 0;
+    fields->m_entries[3].m_enablingFlags.m_storage = 0;
+    fields->m_entries[4].m_enablingFlags.m_storage = 0;
+    fields->m_entries[5].m_enablingFlags.m_storage = 0;
+    fields->m_entries[6].m_enablingFlags.m_storage = 0;
+    fields->m_entries[7].m_enablingFlags.m_storage = 0;
     return fields;
 }
 

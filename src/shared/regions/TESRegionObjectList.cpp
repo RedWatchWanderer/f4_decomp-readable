@@ -694,6 +694,13 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
 }   // namespace ns_BSSimpleList_TESRegionObject_Remove
 
 // @f4 0x140296600  bscore/BSSimpleList.inl:19
+namespace ns_BSSimpleList_TESRegionObject_RemoveAll {
+struct BSSimpleList_TESRegionObject   // the members used here
+{
+    TESRegionObject* m_item;   // 0x00
+    BSSimpleList_TESRegionObject* m_pkNext;   // 0x08
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -708,27 +715,28 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESRegionObject_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject* self, void (*fn)(void*, void*), void* ctx) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESRegionObject* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (fn != nullptr) {
-                fn(self[1], ctx);
+                fn(self->m_pkNext, ctx);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESRegionObject_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESRegionObject_RemoveAll(reinterpret_cast<BSSimpleList_TESRegionObject*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESRegionObject*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
+}   // namespace ns_BSSimpleList_TESRegionObject_RemoveAll
 
 // @f4 0x1402966d0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionObject_RemoveHead {

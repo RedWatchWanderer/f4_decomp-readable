@@ -60,16 +60,23 @@
 #include "enums/BSContainer.h"
 #include "types/PathingStreamLoadGame.h"
 #include "types/CombatNavmeshSearch.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriLocation.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1411ed3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingRequest_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathingRequest_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatPathingRequest_lambda_3917b636_operator_call
@@ -2077,10 +2084,10 @@ namespace ns_CombatPathingRequest_lambda_8f960104_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingRequest_lambda_8f960104_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathingRequest_lambda_8f960104_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathingRequest_lambda_8f960104_operator_call
@@ -2090,10 +2097,10 @@ namespace ns_CombatPathingRequest_lambda_47b6d0e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingRequest_lambda_47b6d0e6_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatPathingRequest_lambda_47b6d0e6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatPathingRequest_lambda_47b6d0e6_operator_call
@@ -7104,7 +7111,7 @@ struct BSNavmeshInfoMap {
 
 extern __int64 BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, __int64 arVal)
+unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, BSNavmeshTriLocation* arVal)
 {
     int value2;
     __int64 ptr;
@@ -7116,15 +7123,15 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, __int
     if (value3 != 0) {
         ptr = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         *(__int64*)ptr;
-        *(__int64*)arVal = ((BSNavmeshInfoMap*)ptr)->GetNavmeshInfo((int)value3);
+        arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(((BSNavmeshInfoMap*)ptr)->GetNavmeshInfo((int)value3));
     } else {
         *(int*)arVal = 0;
-        *(int*)(arVal + 4) = 0;
+        *(int*)(reinterpret_cast<__int64>(arVal) + 4) = 0;
     }
-    ((::BSPathingStreamRead *)obj)->DoRead(*(unsigned short *)(arVal + 8));
-    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 16));
-    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 20));
-    ((::BSPathingStreamRead *)obj)->DoRead(*(float *)(arVal + 24));
+    ((::BSPathingStreamRead *)obj)->DoRead(arVal->usTriangle);
+    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.x);
+    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.y);
+    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.z);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Read

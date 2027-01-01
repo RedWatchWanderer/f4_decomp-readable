@@ -24,16 +24,22 @@
 #include "enums/BSContainer.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x14146c770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call
@@ -436,17 +442,17 @@ struct TimerEventHandler
     BSSpinLock lock;            // 0x70
     Table table;      // 0x78
 
-    void GameScript_TimerEventHandler_CancelTimer(uint32_t id, void** object);
+    void GameScript_TimerEventHandler_CancelTimer(uint32_t id, layout::BSTSmartPointer_Object* object);
 };
 
-void TimerEventHandler::GameScript_TimerEventHandler_CancelTimer(uint32_t auiTimerID, void** apObject)
+void TimerEventHandler::GameScript_TimerEventHandler_CancelTimer(uint32_t auiTimerID, layout::BSTSmartPointer_Object* apObject)
 {
-    if (*apObject)
+    if (apObject->pPtr)
     {
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
         Request kfunctor;
-        kfunctor.object = *apObject;
+        kfunctor.object = apObject->pPtr;
         kfunctor.id = auiTimerID;
         kfunctor.flag = 0;
         table.BSTBinaryHeap_RemoveAtImpl_BSTSmartPointer(&kfunctor);
@@ -2163,6 +2169,8 @@ void TimerDescriber::BGSGameScriptTimerEventHandler_lambda_2f99d02b_operator_cal
 
 // @f4 0x14146fdb0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:776
 namespace ns_BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call {
+struct lambda_be00e65b { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -2182,10 +2190,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call(const lambda_be00e65b* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTimers:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTimers:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call
@@ -2544,9 +2552,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptTimerEventHandler_lambda_8c989522_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameScriptTimerEventHandler_lambda_8c989522_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -2560,10 +2568,10 @@ namespace ns_BGSGameScriptTimerEventHandler_lambda_b3c7e5b4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptTimerEventHandler_lambda_b3c7e5b4_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptTimerEventHandler_lambda_b3c7e5b4_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_b3c7e5b4_operator_call
@@ -5233,14 +5241,14 @@ struct Record {
 };
 
 // src: reasoned; fills the record and takes a reference on the object (BSScript_Object_IncRef), returning the record. Name unknown.
-Record* GameScript_Internal_ScriptTimer_ctor(Record* record, int a, int b, void* const* object)
+Record* GameScript_Internal_ScriptTimer_ctor(Record* record, int a, int b, const layout::BSTSmartPointer_Object* object)
 {
     record->state = 0;
     record->a = a;
     record->b = b;
-    record->object = *object;
-    if (*object) {
-        BSScript_Object_IncRef(*object);
+    record->object = object->pPtr;
+    if (object->pPtr) {
+        BSScript_Object_IncRef(object->pPtr);
     }
     return record;
 }

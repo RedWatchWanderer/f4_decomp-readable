@@ -31,6 +31,7 @@
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/ASString.h"
 
 // @f4 0x1423a2080  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
@@ -8300,6 +8301,8 @@ template class UnboxArgV2<long, long, const ASString&>;
 
 // @f4 0x1423aabd0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor {
+struct DefArgs2_double { double _0; double _1; };   // the members used here
+
 struct CallbackObject;
 
 struct VM {
@@ -8322,23 +8325,23 @@ struct CallbackArguments {
 
     CallbackArguments* Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor(VM* context, CallbackObject* target,
                                     uint32_t argumentCount, const Value* arguments,
-                                    const double* defaults);
+                                    const DefArgs2_double* defaults);
 };
 
 CallbackArguments* CallbackArguments::Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor(VM* vm, CallbackObject* result,
                                                    uint32_t argumentCount, const Value* argv,
-                                                   const double* da)
+                                                   const DefArgs2_double* da)
 {
     movie = vm;
     callback = result;
     state = 0;
-    first = da[0];
+    first = da->_0;
     if (argumentCount > 0) {
         bool converted;
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &converted, &first);
     }
 
-    second = da[1];
+    second = da->_1;
     if (!vm->suppressCallback && argumentCount > 1) {
         bool converted;
         Scaleform_GFx_AS3_Value_Convert2Number(argv + 1, &converted, &second);
@@ -15357,6 +15360,8 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextFormat::ForEachChild_GC(
 
 // @f4 0x1423afba0  Scaleform/kernel/sf_hash.h:1215
 namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey {
+struct HashsetNodeEntry { __int64 NextInChain; };   // the members used here
+
 class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
@@ -15376,18 +15381,18 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashsetNodeEntry_Free_StyleKey(uint64_t self)
+void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10);
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue2 != 0)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         reinterpret_cast<MemoryHeap*>(value3)->Free((value1 & 0xfffffffffffffffcULL));
-        *reinterpret_cast<uint64_t*>(self) = 0xfffffffffffffffeULL;
+        self->NextInChain = 0xfffffffffffffffeULL;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self) = 0xfffffffffffffffeULL;
+    self->NextInChain = 0xfffffffffffffffeULL;
     return;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey
@@ -16761,25 +16766,28 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_TextFormat(CountedHandle* destination,
 
 // @f4 0x1423b2030  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_text {
+struct StyleSheet { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_StyleSheet { StyleSheet* pObject; };   // the members used here
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(uint64_t* self, uint64_t p)
+SPtr_StyleSheet* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(SPtr_StyleSheet* self, StyleSheet* p)
 {
-    uint64_t value1;
-    if (p != *self) {
+    StyleSheet* value1;
+    if (p != self->pObject) {
         if (p != 0) {
-            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
+            p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
+        value1 = self->pObject;
         if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
+            if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
+                self->pObject = reinterpret_cast<StyleSheet*>(reinterpret_cast<uint64_t>(value1) - 1);
+            } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
+                value1->RefCount = value1->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *self = p;
+        self->pObject = p;
     }
     return self;
 }
@@ -17177,12 +17185,12 @@ struct TextField {
     void* field60;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText(TextField* self, void* result, void** newText)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText(TextField* self, void* result, layout::ASString* newText)
 {
     void* rbx = self->field60;
-    void** rdi = newText;
+    layout::ASString* rdi = newText;
     if (!Scaleform_GFx_TextField_HasStyleSheet(rbx)) {
-        void* rdx = *rdi;
+        void* rdx = rdi->pNode;
         void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0xe0);
         rdx = *reinterpret_cast<void**>(rdx);
         Scaleform_Render_Text_DocView_AppendText(rcx, rdx, -1);

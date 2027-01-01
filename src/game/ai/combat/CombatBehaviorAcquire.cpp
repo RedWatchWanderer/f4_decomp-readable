@@ -86,16 +86,28 @@
 #include "BSIntrusiveRefCounted.h"
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatBehaviorStack.h"
+#include "layout/NiPointer_CombatPath.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x1410cc4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorAcquire_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorAcquire_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call
@@ -1208,9 +1220,9 @@ uint32_t CombatBehaviorAcquire_lambda_0c94fe23_operator_call(void** handle)
 namespace ns_GetTurretWeapon {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, void* arg, uint32_t flags);
 
-extern "C" void* GetTurretWeapon(void* self, void* apTurret)
+extern "C" void* GetTurretWeapon(void* self, layout::TESObjectREFR* apTurret)
 {
-    void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apTurret) + 0xE0);
+    void* inner = apTurret->data.pObjectReference;
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(inner) + 0x180);
     if (target == nullptr || *(reinterpret_cast<uint8_t*>(target) + 0x1A) != 0x2B) {
         target = nullptr;
@@ -1222,16 +1234,18 @@ extern "C" void* GetTurretWeapon(void* self, void* apTurret)
 
 // @f4 0x1410d2480  game/ai/combat/CombatBehaviorAcquire.cpp:1086
 namespace ns_CombatBehaviorAcquire_lambda_8f0b60fd_operator_call {
+struct lambda_8f0b60fd { TESBoundObject** pbattery; };   // the members used here
+
 extern "C" bool PowerArmor_IsPowerArmorBattery(void* self);
 
-extern "C" uint32_t CombatBehaviorAcquire_lambda_8f0b60fd_operator_call(void** self, void** arInventoryItem)
+extern "C" uint32_t CombatBehaviorAcquire_lambda_8f0b60fd_operator_call(lambda_8f0b60fd* self, BGSInventoryItem* arInventoryItem)
 {
-    void* key = *arInventoryItem;
+    void* key = arInventoryItem->pObject;
     bool found = PowerArmor_IsPowerArmorBattery(key);
-    void* value = found ? *arInventoryItem : nullptr;
-    void** slot = static_cast<void**>(*self);
+    void* value = found ? arInventoryItem->pObject : nullptr;
+    void** slot = reinterpret_cast<void**>(self->pbattery);
     *slot = value;
-    return *static_cast<void**>(*self) == nullptr ? 1U : 0U;
+    return *reinterpret_cast<void**>(self->pbattery) == nullptr ? 1U : 0U;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_8f0b60fd_operator_call
 
@@ -1246,9 +1260,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatBehaviorAcquire_lambda_bfa4880d_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatBehaviorAcquire_lambda_bfa4880d_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1262,10 +1276,10 @@ namespace ns_CombatBehaviorAcquire_lambda_b374c293_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorAcquire_lambda_b374c293_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorAcquire_lambda_b374c293_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_b374c293_operator_call
@@ -1275,10 +1289,10 @@ namespace ns_CombatBehaviorAcquire_lambda_42959f1a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorAcquire_lambda_42959f1a_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatBehaviorAcquire_lambda_42959f1a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_42959f1a_operator_call
@@ -2150,19 +2164,19 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAcquireReso
 
 // @f4 0x1410d3850  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindObject {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 
-uint64_t CombatBehaviorStack_Allocate_CombatBehaviorFindObject(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorFindObject(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    const uint32_t value3 = arg1->uiSize;
+    arg1->uiSize = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
@@ -3199,10 +3213,10 @@ extern "C" {
     void CombatBehaviorFollowPath_dtor(void* param);
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath(void* self) {
+void CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath(CombatBehaviorStack* self) {
     uint32_t* field_ptr = (uint32_t*)((uint8_t*)self + 0xC);
     uint32_t val = *field_ptr;
-    void* base_ptr = *(void**)self;
+    void* base_ptr = self->pBuffer;
     void* target_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)(val - 8));
     CombatBehaviorFollowPath_dtor(target_ptr);
     *field_ptr -= 8;
@@ -6583,6 +6597,8 @@ void* CombatBehaviorContextAcquireObject_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1410d6e40
 namespace ns_CombatBehaviorFindObject_scalar_deleting_dtor {
+struct CombatBehaviorFindObject { char pad00[0x18]; layout::NiPointer_CombatPath spPath; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -6598,14 +6614,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* CombatBehaviorFindObject_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[3]);
+void* CombatBehaviorFindObject_scalar_deleting_dtor(CombatBehaviorFindObject* self, uint32_t flags) {
+    CombatPath* ref = self->spPath.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_dtor(self);
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -7267,7 +7283,7 @@ struct Cls_1410d78b0 {
     uint8_t unk30;
 };
 
-extern "C" void CombatBehaviorTreeConditionalNode_Enter_AIProcess(Cls_1410d78b0* self, void* apThread)
+extern "C" void CombatBehaviorTreeConditionalNode_Enter_AIProcess(Cls_1410d78b0* self, CombatBehaviorThread* apThread)
 {
     void* r = CombatBehaviorController_GetCurrentAttackerProcess(self);
     if (self->fn28(r)) {
@@ -7275,7 +7291,7 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_AIProcess(Cls_1410d78b0*
         return;
     }
     if (self->unk30 != 0) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread) + 0x148) = 1;
+        apThread->eStatus = 1;
     }
     CombatBehaviorThread_Ascend(apThread);
 }
@@ -8885,10 +8901,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Sav
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t CombatAcquireObject_SaveGame(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
+uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
+    const uint32_t value1 = apThread->uiStackPosition;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value3);
     return CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, apSaveGameBuffer);
@@ -9309,17 +9325,17 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAcqu
 // @f4 0x1410d9510  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_AIProcess: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x1410d9520  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x1410d9530  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
 
 // @f4 0x1410d9540  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate {

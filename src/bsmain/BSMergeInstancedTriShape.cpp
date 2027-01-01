@@ -10,6 +10,7 @@
 #include "fields/BSFadeNode.h"
 #include "types/BSTriShape.h"
 #include "types/BSMergeInstancedTriShape.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x141cd7c60  bsmain/BSMergeInstancedTriShape.cpp:65
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -490,9 +491,9 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_IsBSMergeInstancedTriShape(BS
 }   // namespace ns_BSMergeInstancedTriShape_IsBSMergeInstancedTriShape
 
 // @f4 0x141cd8400  bsshader/BSFadeNode.h:302
-bool BSFadeNode_IsMeshLODFading(const void* self)
+bool BSFadeNode_IsMeshLODFading(const BSFadeNode* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x11d) != 0x2u;
+    return self->cMeshLODFadingLevel != 0x2u;
 }
 
 // @f4 0x141cd8410  bsshader/BSFadeNode.h:301

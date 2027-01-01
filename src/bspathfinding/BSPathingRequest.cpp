@@ -37,6 +37,8 @@
 #include "types/BSPathingCell.h"
 #include "enums/BSCRC32.h"
 #include "types/MovementActorAvoidanceParameters.h"
+#include "types/BSPathingAvoidNode.h"
+#include "layout/BSPathingRequest.h"
 
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
@@ -1071,9 +1073,9 @@ bool BSPathingRequest::IsValid() const
 extern const float fPathingLargeActorRadius_uValue_str;  // a float setting
 
 // Answers true when flag 0x10 of the byte at +0xDC is set, or when the value at +0xC0 reaches fPathingLargeActorRadius_uValue_str.
-bool BSPathingRequest_GetLargeCreature(const char* object)
+bool BSPathingRequest_GetLargeCreature(const layout::BSPathingRequest* object)
 {
-    if ((object[0xDC] & 0x10) || !(fPathingLargeActorRadius_uValue_str > *reinterpret_cast<const float*>(object + 0xC0))) {
+    if ((static_cast<char>(object->ActorAttributes.ucTraversalFlags) & 0x10) || !(fPathingLargeActorRadius_uValue_str > object->ActorAttributes.fRadius)) {
         return true;
     }
     return false;
@@ -1152,9 +1154,9 @@ void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = 
 
 // @f4 0x1424c2c00  bspathfinding/BSPathingRequest.cpp:433
 // Stores into *abRemove whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
-unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const char* arNode, bool* abRemove)
+unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const BSPathingAvoidNode* arNode, bool* abRemove)
 {
-    *abRemove = *reinterpret_cast<const unsigned int*>(arNode + 0x20) == **key;
+    *abRemove = static_cast<unsigned int>(arNode->eType) == **key;
     return 1;
 }
 

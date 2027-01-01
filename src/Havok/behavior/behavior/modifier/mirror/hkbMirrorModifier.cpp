@@ -9,6 +9,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "enums/hkbNodeType.h"
+#include "hkbContext.h"
+#include "layout/hkRefPtr_hkbCharacterSetup.h"
+#include "layout/hkbCharacter.h"
 
 // @f4 0x141eef380  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:19
 namespace ns_hkbMirrorModifier_ctor {
@@ -163,12 +166,12 @@ void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* apArg2, void* apArg3)
 extern void hkbGeneratorPartitionInfo_mirror(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbCharacterSetup_getMirroredSkeleton(void);
 
-void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,int64_t *context,uint64_t partitionInfo)
+void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,hkbContext* context,uint64_t partitionInfo)
 {
   uint64_t value1;
   uint64_t mirroredSkeleton;
 
-  value1 = *(uint64_t *)(*(int64_t *)(*context + 0x78) + 0x20);
+  value1 = *(uint64_t *)(reinterpret_cast<int64_t>((reinterpret_cast<layout::hkbCharacter*>(context->m_character))->m_setup.m_pntr) + 0x20);
   mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton();
   hkbGeneratorPartitionInfo_mirror((uint64_t)(partitionInfo), (uint64_t)(value1), (uint64_t)(mirroredSkeleton));
   return;

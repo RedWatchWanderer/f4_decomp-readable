@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_Render_MatrixPoolImpl_MatrixPool_SqueezeType.h"
+#include "layout/MatrixPoolImpl_DataHeader.h"
 
 // @f4 0x14233f150  Scaleform/render/Render_MatrixPool.cpp:401
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor {
@@ -1653,7 +1654,7 @@ void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(EntryHandle* bloc
 
 struct MatrixPool {
     EntryHandle* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData(uint32_t flags);
-    uint8_t* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(uint32_t size, EntryHandle* block);
+    layout::MatrixPoolImpl_DataHeader* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(uint32_t size, EntryHandle* block);
 
     uint8_t unk00[0x30];
     BlockList* list;
@@ -1667,13 +1668,13 @@ EntryHandle* MatrixPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixD
         return 0;
     }
     uint32_t sizeIndex = (((formatBits & 0x10) | 0x20) >> 4) + sizeClass;
-    uint8_t* memory = Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(sizeIndex * 16, block);
-    block->memory = memory;
+    layout::MatrixPoolImpl_DataHeader* memory = Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(sizeIndex * 16, block);
+    block->memory = reinterpret_cast<uint8_t*>(memory);
     if (!memory) {
         Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(block);
         return 0;
     }
-    memory[0xf] = static_cast<uint8_t>(formatBits);
+    memory->Format = static_cast<uint8_t>(formatBits);
     return block;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData

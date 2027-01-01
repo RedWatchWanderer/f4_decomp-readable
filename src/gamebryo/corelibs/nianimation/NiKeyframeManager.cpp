@@ -14,6 +14,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiKeyframeManager.h"
 #include "types/NiSequence.h"
+#include "layout/NiTMapBase_NiTPointerAllocator_unsigned_int64_char_NiSequence.h"
 
 // @f4 0x141c3b3b0  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:115
 namespace ns_NiKeyframeManager_LinkObject {
@@ -398,11 +399,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_NiPointer[];
 
-uint64_t NiTMapBase_dtor_NiPointer(uint64_t self)
+uint64_t NiTMapBase_dtor_NiPointer(layout::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_NiSequence* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
     NiTMapBase_RemoveAll_NiPointer();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_NiPointer
@@ -545,10 +546,10 @@ void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
 void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence; REASONED destroys the object and conditionally releases its storage.
-void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_NiPointer;
+void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence(layout::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_NiSequence* object, uint32_t flags) {
+    *reinterpret_cast<const void* const**>(object) = NiTMapBase_vftable_NiPointer;
     NiTMapBase_RemoveAll_NiPointer(object);
-    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -786,9 +787,9 @@ bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* pcKey1, const
 
 // @f4 0x141c3bd50  gamebryo/corelibs/nimain/nitmapbase.inl:171
 namespace ns_NiTMapBase_KeyToHashIndex_NiPointer {
-unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 key)
+unsigned int NiTMapBase_KeyToHashIndex_NiPointer(layout::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_NiSequence* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % apThis->m_uiHashSize);
 }
 }   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 

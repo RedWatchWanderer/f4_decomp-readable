@@ -31,16 +31,21 @@
 #include "types/ExtraDataList.h"
 #include "types/EXTERIOR_DATA.h"
 #include "enums/INITIAL_DATA_TYPE.h"
+#include "types/ReferenceInitialData.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140cea690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call
@@ -121,21 +126,23 @@ void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* a
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* self, char* apReferenceLocationInitialData)
+void ReferenceInitialData_Initialize_ReferenceLocationInitialData(ReferenceInitialData* self, char* apReferenceLocationInitialData)
 {
     uint32_t result1 = BGSNumericIDIndex_GetNumericID(apReferenceLocationInitialData);
-    *reinterpret_cast<uint32_t*>(self) = result1;
-    *reinterpret_cast<char**>((self + 0x4)) = 0;
-    *reinterpret_cast<char**>((self + 0xC)) = 0;
+    self->iLocationID = result1;
+    self->iBoundID = 0;
+    self->iOriginalLocationID = 0;
+    self->iOriginalCellX = 0;
+    self->iOriginalCellY = 0;
     char* value2 = *reinterpret_cast<char**>((apReferenceLocationInitialData + 0x3));
-    *reinterpret_cast<char**>((self + 0x14)) = value2;
+    *reinterpret_cast<char**>(&self->Location) = value2;
     uint32_t value3 = *reinterpret_cast<uint32_t*>((apReferenceLocationInitialData + 0xB));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value3;
+    *reinterpret_cast<uint32_t*>(&self->Location.z) = value3;
     char* value4 = *reinterpret_cast<char**>((apReferenceLocationInitialData + 0xF));
-    *reinterpret_cast<char**>((self + 0x20)) = value4;
+    *reinterpret_cast<char**>(&self->Angle) = value4;
     uint32_t value5 = *reinterpret_cast<uint32_t*>((apReferenceLocationInitialData + 0x17));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value5;
-    *((self + 0x2C)) = 0;
+    *reinterpret_cast<uint32_t*>(&self->Angle.z) = value5;
+    self->cCreatedReferenceFlags = 0;
 }
 
 // @f4 0x140cea830  game/savegame/BGSSaveLoadInitialData.cpp:111
@@ -1314,10 +1321,10 @@ namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call

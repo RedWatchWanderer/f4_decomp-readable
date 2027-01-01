@@ -46,6 +46,11 @@
 #include "enums/WARNING_TYPES.h"
 #include "enums/BSPlatform_BSUserContent_AbuseType.h"
 #include "shared/BSSystemFile.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "layout/BSTArray_ReleaseNote.h"
+#include "layout/BSUserContent_ReleaseNote.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140b5f400  bsmain/BSModelDB.h:365
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
@@ -74,27 +79,29 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MainMenu_ModManager_lambda_3763db3e_operator_call(void **item);
+    bool MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140b5f460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_ModManager_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3917b636_ctor
 
@@ -109,9 +116,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool MainMenu_ModManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool MainMenu_ModManager_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -566,15 +573,18 @@ bool StartMenuBase_ShouldUpdateModManager()
 
 // @f4 0x140b60480  game/interface/menus/MainMenu_ModManager.cpp:4726
 namespace ns_StartMenuBase_AttemptCloseModManager {
+struct Value { char pad00[0x8]; int Type; char pad0c[0x14]; };   // the members used here
+struct StartMenuBase { char pad00[0x20]; Value MenuObj; };   // the members used here
+
 void ModManager_AttemptToCloseManager(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_AttemptCloseModManager(char* self)
+void StartMenuBase_AttemptCloseModManager(StartMenuBase* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x28));
+    uint32_t value1 = self->MenuObj.Type;
     uint32_t value2 = value1 & 0x8f;
     if (value2 == 0xA) {
-        ModManager_AttemptToCloseManager((self + 0x20));
+        ModManager_AttemptToCloseManager((reinterpret_cast<char*>(&self->MenuObj)));
     }
 }
 }   // namespace ns_StartMenuBase_AttemptCloseModManager
@@ -8237,52 +8247,52 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSPlatform_BSUserContent_ReleaseNote_dtor(char* self)
+void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x40));
+    char* value1 = self->sId.pString;
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((self + 0x40)) = 0;
+        self->sId.pString = nullptr;
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x30));
+    char* value5 = self->sUpdated.pString;
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x30)) = 0;
+        self->sUpdated.pString = nullptr;
     }
-    char* value9 = *reinterpret_cast<char**>((self + 0x20));
+    char* value9 = self->sPublished.pString;
     if (value9 != 0) {
         int value10 = MemoryManager_Instance_uiinitFence;
         if (value10 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
-        *reinterpret_cast<char**>((self + 0x20)) = 0;
+        self->sPublished.pString = nullptr;
     }
-    char* value13 = *reinterpret_cast<char**>((self + 0x10));
+    char* value13 = self->sVersionName.pString;
     if (value13 != 0) {
         int value14 = MemoryManager_Instance_uiinitFence;
         if (value14 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value13, false);
-        *reinterpret_cast<char**>((self + 0x10)) = 0;
+        self->sVersionName.pString = nullptr;
     }
-    char* value17 = *reinterpret_cast<char**>(self);
+    char* value17 = self->sDescription.pString;
     if (value17 != 0) {
         int value18 = MemoryManager_Instance_uiinitFence;
         if (value18 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>(self) = 0;
+        self->sDescription.pString = nullptr;
     }
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_dtor
@@ -11158,14 +11168,14 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end
 
 // @f4 0x140b7a6e0  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end {
-uint64_t BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end(layout::BSTArray_ReleaseNote* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = arg1->iSize;
     if (!(value1 != 0)) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + value2);
     return arg2;
 }

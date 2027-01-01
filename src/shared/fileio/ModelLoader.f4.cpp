@@ -59,6 +59,7 @@
 #include "enums/MODEL_STATE.h"
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x1400e1500  shared/fileio/ModelLoader.cpp:600
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -3947,16 +3948,16 @@ extern void* pIOManager_2;
 
 void IOManager_CancelTask(void* a_manager, QueuedReference* a_object, uint32_t a_flags);
 
-void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* apRef, const uint32_t* ahRef, QueuedReference* apTask)
+void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* apRef, const layout::BSPointerHandle_TESObjectREFR* ahRef, QueuedReference* apTask)
 {
     ObjectPtr spqueuedReference(apTask);
     bool moved = false;
     {
         BSAutoWriteLock locker(&a_this->lock);
         if (!spqueuedReference.ptr)
-            a_this->pending.Find(*ahRef, spqueuedReference);
+            a_this->pending.Find(ahRef->iBits, spqueuedReference);
         if (spqueuedReference.ptr) {
-            a_this->active.Remove(*ahRef);
+            a_this->active.Remove(ahRef->iBits);
             moved = true;
         }
     }

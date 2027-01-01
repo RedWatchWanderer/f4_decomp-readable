@@ -19,6 +19,11 @@
 #include "shared/Bucket.h"
 #include "shared/ScatterEntry.h"
 #include "BSTSingletonImplicit.h"
+#include "layout/BSSystemFileStreamer_ControlRequest.h"
+#include "layout/BSSystemFileStreamer_Streamer.h"
+#include "layout/BSTArray_unsigned_int64.h"
+#include "layout/BSTAtomicValue_unsigned_int64.h"
+#include "layout/ControlRequestTree_Node.h"
 
 // @f4 0x141b48000  bssystem/BSSystemFileStreamer.cpp:2690
 namespace ns_BSSystemFileStreamer_Enable {
@@ -1795,29 +1800,29 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest
 
 // @f4 0x141b49700  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
-    const uintptr_t oldParentAndColor = node[7];
-    const uintptr_t moved = pivot[4];
-    pivot[4] = reinterpret_cast<uintptr_t>(node);
-    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeLeftWithParentTagAt38(uintptr_t* root, layout::BSSystemFileStreamer_ControlRequest* node) {
+    layout::BSSystemFileStreamer_ControlRequest* pivot = node->TRFile.pRight;
+    const uintptr_t oldParentAndColor = node->TRFile.ParentAndBlack;
+    layout::BSSystemFileStreamer_ControlRequest* moved = pivot->TRFile.pLeft;
+    pivot->TRFile.pLeft = node;
+    node->TRFile.ParentAndBlack = (node->TRFile.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[5] = moved;
+    node->TRFile.pRight = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+        layout::BSSystemFileStreamer_ControlRequest* child = moved;
+        child->TRFile.ParentAndBlack = (child->TRFile.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    layout::BSSystemFileStreamer_ControlRequest* replacement = pivot;
+    layout::BSSystemFileStreamer_ControlRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[4] == original) {
-        parent[4] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[4] == reinterpret_cast<uintptr_t>(original)) {
+        parent[4] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[5] = replacement;
+        parent[5] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[7] = (pivot[7] & 1) | oldParent;
+    pivot->TRFile.ParentAndBlack = (pivot->TRFile.ParentAndBlack & 1) | oldParent;
 }
 
 // @f4 0x141b49770  bscore/bstintrusiverbtree.h:436
@@ -1868,56 +1873,56 @@ void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_Contro
 
 // @f4 0x141b497d0  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
-    const uintptr_t oldParentAndColor = node[7];
-    const uintptr_t moved = pivot[5];
-    pivot[5] = reinterpret_cast<uintptr_t>(node);
-    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt38(uintptr_t* root, layout::BSSystemFileStreamer_ControlRequest* node) {
+    layout::BSSystemFileStreamer_ControlRequest* pivot = node->TRFile.pLeft;
+    const uintptr_t oldParentAndColor = node->TRFile.ParentAndBlack;
+    layout::BSSystemFileStreamer_ControlRequest* moved = pivot->TRFile.pRight;
+    pivot->TRFile.pRight = node;
+    node->TRFile.ParentAndBlack = (node->TRFile.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[4] = moved;
+    node->TRFile.pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+        layout::BSSystemFileStreamer_ControlRequest* child = moved;
+        child->TRFile.ParentAndBlack = (child->TRFile.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    layout::BSSystemFileStreamer_ControlRequest* replacement = pivot;
+    layout::BSSystemFileStreamer_ControlRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[5] == original) {
-        parent[5] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[5] == reinterpret_cast<uintptr_t>(original)) {
+        parent[5] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[4] = replacement;
+        parent[4] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[7] = (pivot[7] & 1) | oldParent;
+    pivot->TRFile.ParentAndBlack = (pivot->TRFile.ParentAndBlack & 1) | oldParent;
 }
 
 // @f4 0x141b49840  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
-    const uintptr_t oldParentAndColor = node[3];
-    const uintptr_t moved = pivot[1];
-    pivot[1] = reinterpret_cast<uintptr_t>(node);
-    node[3] = (node[3] & 1) | reinterpret_cast<uintptr_t>(pivot);
+void RotateTreeRightWithParentTagAt18(uintptr_t* root, layout::BSSystemFileStreamer_ControlRequest* node) {
+    layout::BSSystemFileStreamer_ControlRequest* pivot = node->TRPrio.pLeft;
+    const uintptr_t oldParentAndColor = node->TRPrio.ParentAndBlack;
+    layout::BSSystemFileStreamer_ControlRequest* moved = pivot->TRPrio.pRight;
+    pivot->TRPrio.pRight = node;
+    node->TRPrio.ParentAndBlack = (node->TRPrio.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[0] = moved;
+    node->TRPrio.pLeft = moved;
     if (moved) {
-        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[3] = (child[3] & 1) | reinterpret_cast<uintptr_t>(node);
+        layout::BSSystemFileStreamer_ControlRequest* child = moved;
+        child->TRPrio.ParentAndBlack = (child->TRPrio.ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    layout::BSSystemFileStreamer_ControlRequest* replacement = pivot;
+    layout::BSSystemFileStreamer_ControlRequest* original = node;
     if (!parent) {
-        *root = replacement;
-    } else if (parent[1] == original) {
-        parent[1] = replacement;
+        *root = reinterpret_cast<uintptr_t>(replacement);
+    } else if (parent[1] == reinterpret_cast<uintptr_t>(original)) {
+        parent[1] = reinterpret_cast<uintptr_t>(replacement);
     } else {
-        parent[0] = replacement;
+        parent[0] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot[3] = (pivot[3] & 1) | oldParent;
+    pivot->TRPrio.ParentAndBlack = (pivot->TRPrio.ParentAndBlack & 1) | oldParent;
 }
 
 // @f4 0x141b498a0  bscore/BSTScatterTable.h:527
@@ -2035,13 +2040,15 @@ bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void*
 
 // @f4 0x141b49b60  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; unsigned int Value; };   // the members used here
+
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
 // src: REASONED retains the source name and initializes the accompanying fields.
-uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* aKey, const uint32_t* aValue) {
+uint8_t* InitializeRetainedNameAndMetadataAt8(BSTScatterTableDefaultKVStorage_BSFixedString* fields, const uintptr_t* aKey, const uint32_t* aValue) {
     BSFixedString_ctor_2(fields, aKey);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
-    return fields;
+    fields->Value = *aValue;
+    return reinterpret_cast<uint8_t*>(fields);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor
 
@@ -2684,36 +2691,40 @@ namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor
 
 // @f4 0x141b4a9e0  bssystem/BSSystemFileStreamer.cpp:969
+namespace ns_AcquireMatchingCacheEntry {
+struct ID { unsigned int uiID; };   // the members used here
+
 struct CacheEntryConcurrentState { volatile unsigned int state; };
 extern void** BSSystemFileStreamer_Streamer_FindSlot(void* cache, unsigned int key, unsigned __int64 tag);
 // src: reasoned name; acquires a matching live cache entry and records hits or misses.
-void* AcquireMatchingCacheEntry(void* cache, const unsigned int* key, unsigned __int64 token, void* context)
+void* AcquireMatchingCacheEntry(layout::BSSystemFileStreamer_Streamer* cache, const ID* key, unsigned __int64 token, void* context)
 {
     unsigned __int64 tag = token >> 16;
-    void* entry = *BSSystemFileStreamer_Streamer_FindSlot(cache, *key, tag);
+    void* entry = *BSSystemFileStreamer_Streamer_FindSlot(cache, key->uiID, tag);
     void* result = 0;
-    char* state = static_cast<char*>(cache);
-    if (entry && entry != *reinterpret_cast<void**>(state + 0x210)) {
+    layout::BSSystemFileStreamer_Streamer* state = cache;
+    if (entry && entry != state->pTombstone) {
         char* node = static_cast<char*>(entry);
         long* lock = reinterpret_cast<long*>(node + 0x50);
         long expected = *lock & 0x7fffffff;
         if (_InterlockedCompareExchange(lock, expected + 1, expected) == expected) {
-            if (*reinterpret_cast<unsigned int*>(node + 0x48) == *key &&
+            if (*reinterpret_cast<unsigned int*>(node + 0x48) == key->uiID &&
                 *reinterpret_cast<unsigned __int64*>(node + 0x10) == tag &&
                 reinterpret_cast<CacheEntryConcurrentState*>(node + 0x4c)->state == 0 &&
                 *reinterpret_cast<void**>(node + 0x18) &&
                 *reinterpret_cast<void**>(node + 0x38) == context) {
                 _InterlockedIncrement(reinterpret_cast<long*>(node + 0x54));
                 result = entry;
-                _InterlockedIncrement64(reinterpret_cast<__int64*>(state + 0x1b8));
+                _InterlockedIncrement64(reinterpret_cast<__int64*>(&state->PinHits.Value));
             } else {
                 _InterlockedDecrement(lock);
             }
         }
     }
-    _InterlockedExchangeAdd64(reinterpret_cast<__int64*>(state + 0x1c0), result == 0 ? 1 : 0);
+    _InterlockedExchangeAdd64(reinterpret_cast<__int64*>(&state->PinMisses.Value), result == 0 ? 1 : 0);
     return result;
 }
+}   // namespace ns_AcquireMatchingCacheEntry
 
 // @f4 0x141b4aab0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer {
@@ -4254,7 +4265,7 @@ namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest {
 extern unsigned char imp_SetEvent[];
 __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __int64);
 
-__int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 self, __int64 apReq)
+__int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
 
     __int64 v1005;
@@ -4265,7 +4276,7 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 self, __int64 apReq
     unsigned int uival;
     __int64 v1024;
     __int64 v1004;
-    auto t1 = *(__int64*)((char*)((__int64)(self)) + 472);
+    auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
     v1004 = (__int64)(t1);
     v1005 = (__int64)((__int64)(apReq));
     v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
@@ -6468,18 +6479,21 @@ extern "C" bool BSSystemFileStreamer_Streamer_UpdateEntryFileVersion(CacheManage
 }
 
 // @f4 0x141b4eab0  bssystem/BSSystemFileStreamer.cpp:2561
+namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion {
+struct ID { unsigned int uiID; };   // the members used here
+
 extern void BSReadWriteLock_LockForRead(uint64_t);
 extern void BSReadWriteLock_UnlockRead(uint64_t);
 
-void BSSystemFileStreamer_Streamer_UpdateFileVersion(int64_t self,uint32_t *arFileID)
+void BSSystemFileStreamer_Streamer_UpdateFileVersion(layout::BSSystemFileStreamer_Streamer* self,ID* arFileID)
 {
   int64_t value1;
   int64_t *value2;
 
-  if (*arFileID != 0xffffffff) {
-    value1 = self + 0x50;
+  if (arFileID->uiID != 0xffffffff) {
+    value1 = reinterpret_cast<int64_t>(&self->FileVersionProtect);
     BSReadWriteLock_LockForRead((uint64_t)(value1));
-    value2 = (int64_t *)(*(int64_t *)(self + 0x38) + (uint64_t)*arFileID * 8);
+    value2 = (int64_t *)(reinterpret_cast<int64_t>(self->FileVersionA.pBuffer) + (uint64_t)arFileID->uiID * 8);
 _InterlockedIncrement64((__int64 *)(value2));
     if (value1 != 0) {
       BSReadWriteLock_UnlockRead((uint64_t)(value1));
@@ -6487,6 +6501,7 @@ _InterlockedIncrement64((__int64 *)(value2));
   }
   return;
 }
+}   // namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion
 
 // @f4 0x141b4eb00  bssystem/BSSystemFileStreamer.cpp:1222
 namespace ns_BSSystemFileStreamer_Streamer_WaitInactive {

@@ -121,9 +121,9 @@ enum
     udpProtocol    = 17  // the user datagram protocol
 };
 
-void BSUDPSocket_Create(uintptr_t* handle)
+void BSUDPSocket_Create(BSUDPSocket* handle)
 {
-    *handle = socket(internetFamily, streamType, udpProtocol);
+    handle->Socket = socket(internetFamily, streamType, udpProtocol);
 }
 
 // @f4 0x141b67580  bssystem/BSUDPSocket.cpp:57

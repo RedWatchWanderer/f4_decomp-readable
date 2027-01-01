@@ -13,6 +13,7 @@
 #include "shared/ASStringManager.h"
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "layout/AS3_DefArgs1_InteractiveObject.h"
 
 // @f4 0x14220b850  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
@@ -6898,44 +6899,52 @@ void ASString::Assign(const AS3::Value& v) {
 }   // namespace ns_Scaleform_GFx_ASString_operator_assign_AS3
 
 // @f4 0x142214cd0  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Event {
+struct Event { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Event { Event* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Event(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Event(uint64_t to,SPtr_Event* from)
 {
-  uint64_t value1;
+  Event* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Event
 
 // @f4 0x142214d20  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject {
+struct InteractiveObject { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_InteractiveObject { InteractiveObject* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject(uint64_t to,SPtr_InteractiveObject* from)
 {
-  uint64_t value1;
+  InteractiveObject* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
@@ -9066,11 +9075,11 @@ struct UnboxArg {
 };
 } } }
 using namespace Scaleform::GFx::AS3;
-UnboxArg *Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_display_InteractiveObject(UnboxArg *self, VM *vm, void *result, unsigned int argc, const Value *argv, void *const *da)
+UnboxArg *Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_display_InteractiveObject(UnboxArg *self, VM *vm, void *result, unsigned int argc, const Value *argv, const layout::AS3_DefArgs1_InteractiveObject* da)
 {
     self->vm = vm;
     self->second = result;
-    self->object = *da;
+    self->object = da->_0;
     if (argc) {
         Value tmp;
         Impl::CoerceInternal(*vm, *reinterpret_cast<const TypeInfo *>(Scaleform_GFx_AS3_fl_display_InteractiveObjectTI), tmp, *argv);
@@ -15214,24 +15223,28 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x14221a1b0  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_fl_events {
+struct ListenersHash { char pad00[0x8]; };   // the members used here
+struct EventDispatcherImpl { char pad00[0x8]; ListenersHash Listeners; };   // the members used here
+struct AutoPtr_EventDispatcherImpl { EventDispatcherImpl* pObject; bool Owner; };   // the members used here
+
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(uint64_t);
 
-int64_t * Scaleform_AutoPtr_operator_assign_fl_events(int64_t *self,int64_t p)
+AutoPtr_EventDispatcherImpl* Scaleform_AutoPtr_operator_assign_fl_events(AutoPtr_EventDispatcherImpl* self,int64_t p)
 {
-  int64_t value1;
+  EventDispatcherImpl* value1;
 
-  value1 = *self;
-  if (value1 != p) {
-    if ((value1 != 0) && ((char)self[1] != '\0')) {
-      *(uint8_t *)(self + 1) = 0;
-      Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1 + 8));
+  value1 = self->pObject;
+  if (reinterpret_cast<int64_t>(value1) != p) {
+    if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
+      self->Owner = false;
+      Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(&value1->Listeners));
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1));
       ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value1);
     }
-    *self = p;
+    self->pObject = reinterpret_cast<EventDispatcherImpl*>(p);
   }
-  *(bool *)(self + 1) = p != 0;
+  self->Owner = p != 0;
   return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_fl_events

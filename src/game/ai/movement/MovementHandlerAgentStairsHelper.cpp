@@ -17,6 +17,11 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "IMovementState.h"
+#include "TESForm.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3a780  bsmain/BSModelDB.h:365
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -36,16 +41,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(void **item);
+    bool MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -63,13 +68,15 @@ Self* MovementHandlerAgentStairsHelper_lambda_3917b636_ctor(Self* self, Self* _A
 
 // @f4 0x140f3a7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call
@@ -202,7 +209,7 @@ void MovementHandlerAgentStairsHelper_UnregisterWithController(MovementHandlerAg
 }   // namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController
 
 // @f4 0x140f3a9f0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:99
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -215,8 +222,8 @@ extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
 {
     void* obj = self->obj10;
     uint32_t myID = reinterpret_cast<IMovementState*>(obj)->DoGetNumericID();
-    void* pform = TESForm_GetFormByNumericID(myID);
-    if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x41) {
+    TESForm* pform = TESForm_GetFormByNumericID(myID);
+    if (pform != nullptr && pform->cFormType == 0x41) {
         self->result20 = pform;
     } else {
         self->result20 = nullptr;
@@ -352,10 +359,10 @@ namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call
@@ -365,10 +372,10 @@ namespace ns_MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call(unsigned int* apValue, void** aHandle)
+bool MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call

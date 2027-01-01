@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "types/NiNode.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x140658b80  shared/sky/SkyObject.cpp:27
 namespace ns_SkyObject_ctor {
@@ -23,6 +25,8 @@ SkyObject* SkyObject_ctor(SkyObject* apThis)
 
 // @f4 0x140658ba0  shared/sky/SkyObject.cpp:34
 namespace ns_SkyObject_dtor {
+struct SkyObject { char pad00[0x8]; layout::NiPointer_NiNode spRoot; };   // the members used here
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -40,19 +44,19 @@ public:
 
 extern unsigned char SkyObject_vftable[];
 
-void SkyObject_dtor(uint64_t self)
+void SkyObject_dtor(SkyObject* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SkyObject_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    NiNode* value231 = self->spRoot.m_pObject;
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+        self->spRoot.m_pObject = 0;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    NiNode* value521 = self->spRoot.m_pObject;
     if (!(value521 == 0)) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {

@@ -40,6 +40,9 @@
 #include "types/BGSLocation.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "BSScript_IVirtualMachine.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x141358bb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -93,13 +96,15 @@ unsigned int* BGSGameScriptUtils_lambda_3917b636_ctor(unsigned int* self, const 
 
 // @f4 0x141358c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptUtils_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptUtils_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_3917b636_operator_call
@@ -1762,6 +1767,8 @@ void BGSGameScriptUtils_lambda_336031de_operator_call(const FormError& arError, 
 
 // @f4 0x14135c4d0  game/script/BGSGameScriptUtils.cpp:1126
 namespace ns_BGSGameScriptUtils_lambda_b3124df4_operator_call {
+struct lambda_b3124df4 { const char* pformString; };   // the members used here
+
 struct Name;
 
 // A fixed text buffer with the formatted result.  src: reasoned name
@@ -1778,12 +1785,12 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuffer* buff
 void BSFixedString_operator_shl(Name* name, const char* text);
 
 // Sets the name to the "cannot convert" warning for the given text.
-void BGSGameScriptUtils_lambda_b3124df4_operator_call(const char* const* value, Name* arError)
+void BGSGameScriptUtils_lambda_b3124df4_operator_call(const lambda_b3124df4* value, Name* arError)
 {
     TextBuffer buffer;
     buffer.text = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Cannot convert \"%s\" to a form for quest tracking - no quest will be tracked", *value);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Cannot convert \"%s\" to a form for quest tracking - no quest will be tracked", value->pformString);
     BSFixedString_operator_shl(arError, buffer.text ? buffer.text : "");
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_b3124df4_operator_call
@@ -1802,14 +1809,14 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void*
 struct LocalVisitor {
     uint32_t id;
 
-    bool BGSGameScriptUtils_lambda_02b7b793_operator_call(void* const* object);
+    bool BGSGameScriptUtils_lambda_02b7b793_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* object);
 };
 
-bool LocalVisitor::BGSGameScriptUtils_lambda_02b7b793_operator_call(void* const* aHandle)
+bool LocalVisitor::BGSGameScriptUtils_lambda_02b7b793_operator_call(const layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -1820,10 +1827,10 @@ namespace ns_BGSGameScriptUtils_lambda_4d51ef46_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptUtils_lambda_4d51ef46_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptUtils_lambda_4d51ef46_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_4d51ef46_operator_call

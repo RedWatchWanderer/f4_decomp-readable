@@ -109,6 +109,15 @@
 #include "types/hknpShapeTagCodec.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/GridCell.h"
+#include "layout/Attachment_Mod.h"
+#include "layout/BGSMod_ObjectIndexData.h"
+#include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
+#include "layout/BSTBTree_TESObjectREFR.h"
+#include "layout/BSTScrapSet_TESObjectREFR.h"
+#include "layout/PowerUtils_GridAdjacencyMapNode.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x14021d3b0  shared/misc/Workshop.cpp:1062
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -857,12 +866,15 @@ int HandleSearch::Workshop_lambda_5f65c589_operator_call(const HandleEntry& arNe
 
 // @f4 0x14021db30  shared/misc/Workshop.cpp:7716
 namespace ns_Workshop_lambda_df16a1f2_operator_call {
-uint64_t Workshop_AggregateItemAndCount_TESForm(uint64_t, uint64_t, uint32_t);
+class BSScrapArray;
+struct lambda_df16a1f2 { BSScrapArray* fullCountsA; unsigned int* aUseCount; };   // the members used here
 
-uint32_t Workshop_lambda_df16a1f2_operator_call(uint64_t self, uint64_t apComponent, uint64_t aCount)
+uint64_t Workshop_AggregateItemAndCount_TESForm(BSScrapArray*, uint64_t, uint32_t);
+
+uint32_t Workshop_lambda_df16a1f2_operator_call(lambda_df16a1f2* self, uint64_t apComponent, uint64_t aCount)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aUseCount);
+    BSScrapArray* value2 = self->fullCountsA;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1);
     Workshop_AggregateItemAndCount_TESForm(value2, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
@@ -906,20 +918,24 @@ int Workshop_lambda_85e211b4_operator_call(TypeMatcher* matcher, Form** arEquipp
 
 // @f4 0x14021dc10  shared/extradata/BGSObjectInstanceExtra.h:190
 namespace ns_Workshop_lambda_1e44b046_operator_call {
-uint64_t BGSConstructibleObject_FindRecipe(uint64_t);
-uint64_t Workshop_lambda_b620b0be_operator_call(uint64_t, uint64_t);
+class lambda_b620b0be;
+struct lambda_aabeb3da { lambda_b620b0be* _processConstructibleObject; };   // the members used here
+struct lambda_1e44b046 { bool* abIgnoreCollections; const lambda_aabeb3da* arFunctor; };   // the members used here
 
-uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t self, uint64_t arMod, uint64_t arData)
+BGSConstructibleObject* BGSConstructibleObject_FindRecipe(uint64_t);
+uint64_t Workshop_lambda_b620b0be_operator_call(lambda_b620b0be*, BGSConstructibleObject*);
+
+uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::Attachment_Mod* arMod, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint8_t value41 = *reinterpret_cast<const uint8_t*>(arData + 0x6);
+    const uint8_t value41 = arData->bDisabled;
     if (!(value41 != 0)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value111 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
         const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
-        if ((value141 == 0) || !((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(arMod + 0x10)) >> 7)) & 1) != 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-            const uint64_t callResult411 = BGSConstructibleObject_FindRecipe(arMod);
-            if (!((callResult411 == 0) || ((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(callResult411 + 0x10)) >> 5)) & 1) != 0))) {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value341);
+        if ((value141 == 0) || !((static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) != 0)) {
+            const lambda_aabeb3da* value341 = self->arFunctor;
+            BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
+            if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
+                lambda_b620b0be* value621 = value341->_processConstructibleObject;
                 Workshop_lambda_b620b0be_operator_call(value621, callResult411);
             }
         }
@@ -1357,14 +1373,14 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, void** aP0)
+extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* aP0)
 {
     void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self);
     if (p != nullptr) {
-        *static_cast<void**>(p) = *aP0;
+        *static_cast<void**>(p) = aP0->m_pObject;
     }
     uint32_t result = self->count - 1;
-    void* obj = *aP0;
+    void* obj = aP0->m_pObject;
     if (obj != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(static_cast<uint8_t*>(obj) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
@@ -1668,16 +1684,16 @@ struct ChunkedQueue
 
 int Find_hknpBodyId_BSTObjectArenaScrapAlloc(ChunkedQueue* queue, const uint32_t* value, uint32_t* outValue);
 
-uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* arObjectArena, const uint32_t* arValue)
+uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* arObjectArena, const layout::hknpBodyId* arValue)
 {
     uint32_t outValue;
-    uint32_t uielementIndex = Find_hknpBodyId_BSTObjectArenaScrapAlloc(arObjectArena, arValue, &outValue);
+    uint32_t uielementIndex = Find_hknpBodyId_BSTObjectArenaScrapAlloc(arObjectArena, reinterpret_cast<const uint32_t*>(arValue), &outValue);
     if (uielementIndex == -1)
     {
         uielementIndex = arObjectArena->unknown038;
         unsigned int* entry = arObjectArena->AddEntry();
         if (entry != NULL)
-            *entry = *arValue;
+            *entry = arValue->m_value;
     }
     return uielementIndex;
 }
@@ -3973,9 +3989,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_06d9d0e3(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_06d9d0e3(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_06d9d0e3(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -4093,9 +4109,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_0dd64cbf(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_0dd64cbf(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_0dd64cbf(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -5040,9 +5056,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_7d192be0(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_7d192be0(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_7d192be0(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -5184,9 +5200,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_9fa51917(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -5761,9 +5777,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_da5f5823(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_da5f5823(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_da5f5823(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -5828,9 +5844,9 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_e509066e(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_e509066e(void* self, void* arFunctor)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_e509066e(layout::BSTScrapSet_TESObjectREFR* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rcx_10 = self->Map.pRoot;
     void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
@@ -6666,7 +6682,10 @@ int GridCellArray::ForEachAttachedCell(void** arFunctor, TESObjectCELL* apStartC
 
 // @f4 0x140223c40  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_d67039b4 {
-extern "C" void* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
+class lambda_1ffa9604;
+struct lambda_d67039b4 { lambda_1ffa9604* findAllWorkshopsFunctor; };   // the members used here
+
+extern "C" GridCell* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
 extern "C" void TESObjectCELL_ForEachReference_lambda_1ffa9604(void* self, void* a);
 
 struct GridCellArray {
@@ -6674,7 +6693,7 @@ struct GridCellArray {
     uint32_t iDimension;
 };
 
-extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* self, void** arFunctor, void* apStartCell)
+extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* self, lambda_d67039b4* arFunctor, void* apStartCell)
 {
     uint32_t eax = self->iDimension;
     uint32_t ebp = 0;
@@ -6683,16 +6702,16 @@ extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* 
             uint32_t y = 0;
             if (eax != 0) {
                 do {
-                    void* rax = GridCellArray_Get(self, ebp, y);
-                    void* pcell = *static_cast<void**>(rax);
-                    if (pcell != nullptr && *(reinterpret_cast<uint8_t*>(pcell) + 0x44) == 8) {
+                    GridCell* rax = GridCellArray_Get(self, ebp, y);
+                    TESObjectCELL* pcell = rax->pCell;
+                    if (pcell != nullptr && pcell->cCellState == 8) {
                         if (apStartCell != nullptr) {
                             if (apStartCell != pcell) {
                                 goto next;
                             }
                             apStartCell = nullptr;
                         }
-                        TESObjectCELL_ForEachReference_lambda_1ffa9604(pcell, *arFunctor);
+                        TESObjectCELL_ForEachReference_lambda_1ffa9604(pcell, arFunctor->findAllWorkshopsFunctor);
                     }
                 next:
                     ++y;
@@ -9676,8 +9695,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046(void* owner, void* arFunc
 
 // @f4 0x140226df0  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f {
-extern "C" void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
-extern "C" void* BGSConstructibleObject_FindRecipe(void* object);
+class lambda_b620b0be;
+struct lambda_aabeb3da { lambda_b620b0be* _processConstructibleObject; };   // the members used here
+struct lambda_1e44b046 { bool* abIgnoreCollections; const lambda_aabeb3da* arFunctor; };   // the members used here
+struct lambda_b40b585f { const lambda_1e44b046* arFunctor; };   // the members used here
+
+extern "C" layout::Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
+extern "C" BGSConstructibleObject* BGSConstructibleObject_FindRecipe(void* object);
 extern "C" void Workshop_lambda_b620b0be_operator_call(void* target, void* object);
 
 struct SubBlock {
@@ -9693,7 +9717,7 @@ struct BGSObjectInstanceExtra {
 };
 
 // Walks a packed table of records, resolves each id and notifies a listener.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanceExtra* owner, void** arFunctor)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanceExtra* owner, lambda_b40b585f* arFunctor)
 {
     SubBlock* sub = owner->pValues;
     if (!sub)
@@ -9738,25 +9762,25 @@ loop_check:
         uint8_t* entry = items;
         for (; index < count; ++index, entry += 8) {
             uint32_t value = *(uint32_t*)entry;
-            void* resolved = BGSObjectInstanceExtra_GetModFromID(value);
+            layout::Attachment_Mod* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
                 goto next_item;
-            void** node = (void**)*arFunctor;
+            const lambda_1e44b046* node = arFunctor->arFunctor;
             if (entry[6] != 0)
                 goto next_item;
-            if (*(uint8_t*)node[0] != 0) {
-                uint8_t bit = (uint8_t)(*(uint32_t*)((uint8_t*)resolved + 0x10) >> 7);
+            if (*(uint8_t*)node->abIgnoreCollections != 0) {
+                uint8_t bit = (uint8_t)(resolved->iFormFlags >> 7);
                 if ((bit & 1) != 0)
                     goto next_item;
             }
-            void* sink = node[1];
-            void* next = BGSConstructibleObject_FindRecipe(resolved);
+            const lambda_aabeb3da* sink = node->arFunctor;
+            BGSConstructibleObject* next = BGSConstructibleObject_FindRecipe(resolved);
             if (!next)
                 goto next_item;
-            uint8_t bit2 = (uint8_t)(*(uint32_t*)((uint8_t*)next + 0x10) >> 5);
+            uint8_t bit2 = (uint8_t)(next->iFormFlags >> 5);
             if ((bit2 & 1) != 0)
                 goto next_item;
-            Workshop_lambda_b620b0be_operator_call(*(void**)sink, next);
+            Workshop_lambda_b620b0be_operator_call(sink->_processConstructibleObject, next);
         next_item:
             ;
         }
@@ -15647,9 +15671,9 @@ namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint32_t* _V0)
+extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, layout::PowerUtils_GridAdjacencyMapNode* _V0)
 {
-    void* obj = TESForm_GetFormByNumericID(*_V0);
+    void* obj = TESForm_GetFormByNumericID(_V0->uiFormID);
     if (obj != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);

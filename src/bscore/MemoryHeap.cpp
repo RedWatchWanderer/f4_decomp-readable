@@ -611,9 +611,9 @@ void* HeapBlock_Prev(UnkObject* self) {
 
 // @f4 0x141b1a9f0  bscore/HeapBlocks.h:123
 // src: reasoned; sets bit 61 of the word. Name unknown.
-void HeapBlock_SetAsDecommitted(unsigned long long* word)
+void HeapBlock_SetAsDecommitted(HeapBlock* word)
 {
-    *word |= 0x2000000000000000;
+    word->uiMemSize |= 0x2000000000000000;
 }
 
 // @f4 0x141b1aa00  bscore/HeapBlocks.h:155

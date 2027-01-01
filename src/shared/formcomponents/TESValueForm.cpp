@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
+#include "types/TESValueForm.h"
 
 // @f4 0x140169a30  shared/formcomponents/TESValueForm.cpp:36
 extern void* TESValueForm_vftable[];
@@ -46,8 +47,8 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 
 // @f4 0x140169a70  shared/formcomponents/TESValueForm.cpp:51
 // src: REASONED sets the field to the observed constant.
-void SetDwordAt8To0(uint32_t* fields) {
-    fields[2] = 0x0;
+void SetDwordAt8To0(TESValueForm* fields) {
+    fields->iValue = 0x0;
 }
 
 // @f4 0x140169a80  shared/formcomponents/TESValueForm.cpp:59

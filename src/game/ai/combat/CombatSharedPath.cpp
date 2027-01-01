@@ -17,6 +17,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "enums/BSContainer.h"
+#include "layout/BSPointerHandle_Actor.h"
 
 // @f4 0x1409b3f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
@@ -534,10 +535,10 @@ static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 }
 
 // src: PC_PDB_2019 0x1409b47d0
-int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
@@ -606,10 +607,10 @@ static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 }
 
 // src: PC_PDB_2019 0x1409b48a0
-int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const layout::BSPointerHandle_Actor* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
-    uint32_t target = *ahPartner;
+    uint32_t target = ahPartner->iBits;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));

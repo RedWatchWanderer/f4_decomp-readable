@@ -24,6 +24,18 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 #include "enums/Scaleform_GFx_AS3_Value_TraceNullType.h"
+#include "layout/AS3_AvmDisplayObj.h"
+#include "layout/AS3_SPtr_DisplayObject.h"
+#include "layout/AS3_Traits.h"
+#include "layout/AS3_VMAppDomain.h"
+#include "layout/AS3_Value.h"
+#include "layout/ArrayDataDH_Value.h"
+#include "layout/ArrayData_Pair.h"
+#include "layout/ArrayData_VMAppDomain.h"
+#include "layout/ArrayLH_Pair.h"
+#include "layout/ArrayLH_VMAppDomain.h"
+#include "layout/Render_Matrix2x4_float.h"
+#include "layout/ResourceId.h"
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
@@ -4959,13 +4971,17 @@ void* Scaleform_GFx_AS3_VMFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142077ec0
 namespace ns_Scaleform_GFx_AS3_VTable_scalar_deleting_dtor {
+struct ArrayData_Value { layout::AS3_Value* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct ArrayLH_Value { ArrayData_Value Data; };   // the members used here
+struct VTable { char pad00[0x8]; ArrayLH_Value VTMethods; };   // the members used here
+
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(uint64_t, uint64_t);
 
-int64_t Scaleform_GFx_AS3_VTable_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
+void* Scaleform_GFx_AS3_VTable_scalar_deleting_dtor(VTable* argument1,uint32_t argument2)
 {
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(*(uint64_t *)(argument1 + 0x10)));
-  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(*(uint64_t *)(argument1 + 8)));
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray((uint64_t)(argument1->VTMethods.Data.Data), (uint64_t)(argument1->VTMethods.Data.Size));
+  ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(argument1->VTMethods.Data.Data));
   if ((argument2 & 1) != 0) {
     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
   }
@@ -5580,12 +5596,12 @@ void Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value(__int64, __int64, __int64, i
 void Scaleform_GFx_AS3_Slots_Add(__int64, __int64, __int64);
 void Scaleform_GFx_AS3_Traits_UpdateVT4IM(__int64, __int64, __int64, __int64, int);
 
-void Scaleform_GFx_AS3_Traits_Add2VT_ASString(__int64 self, __int64 mn_name, __int64 mn_ns, __int64 nsi, __int64 v, int bt)
+void Scaleform_GFx_AS3_Traits_Add2VT_ASString(layout::AS3_Traits* self, __int64 mn_name, __int64 mn_ns, __int64 nsi, __int64 v, int bt)
 {
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
+    layout::AS3_Traits* v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1026;
@@ -5594,13 +5610,13 @@ void Scaleform_GFx_AS3_Traits_Add2VT_ASString(__int64 self, __int64 mn_name, __i
     __int64 v1029;
     __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
+    layout::AS3_Traits* v1032;
     __int64 v1033;
     __int64 v1034;
     v1007 = (__int64)((__int64)(mn_ns));
     v1008 = (__int64)((__int64)(mn_name));
     v1009 = (__int64)((__int64)(mn_name));
-    v1010 = (__int64)((__int64)(self));
+    v1010 = self;
     v1012 = (__int64)((__int64)(self) + (__int64)40);
     {
         int v_lh0;
@@ -5609,13 +5625,13 @@ void Scaleform_GFx_AS3_Traits_Add2VT_ASString(__int64 self, __int64 mn_name, __i
         v1026 = (unsigned int)(v_lh0);
     }
     v1027 = (unsigned int)((int)(bt));
-    v1028 = (__int64)(v1026 - (__int64)*(__int64*)((char*)(v1010) + 40));
+    v1028 = (__int64)(v1026 - (__int64)v1010->FirstOwnSlotNum);
     v1029 = (__int64)((__int64)(v));
     v1030 = (__int64)(v1007);
     v1031 = (__int64)(v1008);
-    v1032 = (__int64)(v1010);
+    v1032 = v1010;
     v1033 = (__int64)(v1028 * (__int64)56);
-    v1034 = (__int64)(v1033 + (__int64)*(__int64*)((char*)(v1010) + 56));
+    v1034 = (__int64)(v1033 + (__int64)v1010->VArray.Data.Data);
     Scaleform_GFx_AS3_Traits_UpdateVT4IM((__int64)(v1032), (__int64)(v1031), (__int64)(v1030), (__int64)(v1029), (int)((int)(v1027)));
     Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value((__int64)(v1010), (__int64)(v1034 + 16), (__int64)(v), (int)((int)(v1027)));
 }
@@ -7129,26 +7145,26 @@ inline TR::Block* Tracer::GetBlock(unsigned __int64 from)
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_VMAppDomain_AddChild(int64_t self,uint64_t childDomain)
+void Scaleform_GFx_AS3_VMAppDomain_AddChild(layout::AS3_VMAppDomain* self,layout::AS3_VMAppDomain* childDomain)
 {
   uint64_t *value1;
 
   if (childDomain != 0) {
-    *(uint32_t *)(childDomain + 0x20) = *(int *)(childDomain + 0x20) + 1U & 0x8fbfffff;
+    childDomain->RefCount = childDomain->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain((uint64_t)(self + 0x40), (uint64_t)(self + 0x40), (uint64_t)(*(int64_t *)(self + 0x48) + 1));
-  value1 = (uint64_t *)(*(int64_t *)(self + 0x40) + (*(int64_t *)(self + 0x48) + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain((uint64_t)(&self->ChildDomains.Data), (uint64_t)(reinterpret_cast<int64_t>(self) + 0x40), (uint64_t)(static_cast<int64_t>(self->ChildDomains.Data.Size) + 1));
+  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->ChildDomains.Data.Data) + (static_cast<int64_t>(self->ChildDomains.Data.Size) + -1) * 8);
   if (value1 != (uint64_t *)0x0) {
-    *value1 = childDomain;
+    *value1 = reinterpret_cast<uint64_t>(childDomain);
     if (childDomain == 0) goto finish;
-    *(uint32_t *)(childDomain + 0x20) = *(int *)(childDomain + 0x20) + 1U & 0x8fbfffff;
+    childDomain->RefCount = childDomain->RefCount + 1U & 0x8fbfffff;
   }
-  if (((childDomain != 0) && ((childDomain & 1) == 0)) && ((*(uint32_t *)(childDomain + 0x20) & 0x3fffff) != 0)) {
-    *(uint32_t *)(childDomain + 0x20) = *(uint32_t *)(childDomain + 0x20) - 1;
+  if (((childDomain != 0) && ((reinterpret_cast<uint64_t>(childDomain) & 1) == 0)) && ((static_cast<uint32_t>(childDomain->RefCount) & 0x3fffff) != 0)) {
+    childDomain->RefCount = childDomain->RefCount - 1;
     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(childDomain));
   }
 finish:
-  *(int64_t *)(childDomain + 0x28) = self;
+  childDomain->ParentDomain = self;
   return;
 }
 
@@ -9893,14 +9909,14 @@ void Scaleform_ArrayData_Append_Value(int64_t *self,uint64_t other,int64_t count
 extern void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayDataDH_Append_AS3(int64_t *self,uint64_t other,int64_t count)
+void Scaleform_ArrayDataDH_Append_AS3(layout::ArrayDataDH_Value* self,uint64_t other,int64_t count)
 {
   int64_t value1;
 
   if (count != 0) {
-    value1 = self[1];
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(count + value1));
-    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(value1 * 0x20 + *self), (uint64_t)(count), (uint64_t)(other));
+    value1 = self->Size;
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->pHeap), (uint64_t)(count + value1));
+    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(value1 * 0x20 + reinterpret_cast<int64_t>(self->Data)), (uint64_t)(count), (uint64_t)(other));
   }
   return;
 }
@@ -9933,10 +9949,10 @@ Object* Scaleform_Render_Matrix2x4_float_AppendScaling(Object* matrix, float sx,
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_AppendScaling
 
 // @f4 0x142080680  Scaleform/render/Render_Matrix2x4.h:703
-int64_t Scaleform_Render_Matrix2x4_float_AppendTranslation(int64_t self,float dx,float dy)
+layout::Render_Matrix2x4_float* Scaleform_Render_Matrix2x4_float_AppendTranslation(layout::Render_Matrix2x4_float* self,float dx,float dy)
 {
-  *(float *)(self + 0xc) = dx + *(float *)(self + 0xc);
-  *(float *)(self + 0x1c) = dy + *(float *)(self + 0x1c);
+  self->M[0][3] = dx + self->M[0][3];
+  self->M[1][3] = dy + self->M[1][3];
   return self;
 }
 
@@ -19210,12 +19226,12 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeShape(int64_t
 extern uint64_t Scaleform_GFx_AS3_AvmDisplayObj_CallCtor(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_AS3_AvmDisplayObj_CreateASInstanceNoCtor(void);
 
-uint64_t Scaleform_GFx_AS3_AvmDisplayObj_CreateASInstance(int64_t self,uint8_t execute)
+uint64_t Scaleform_GFx_AS3_AvmDisplayObj_CreateASInstance(layout::AS3_AvmDisplayObj* self,uint8_t execute)
 {
   char createASInstanceNoCtor;
   uint64_t callCtor;
 
-  if ((*(int64_t *)(self + 0x10) == 0) && (*(int64_t *)(self + 8) == 0)) {
+  if ((self->pAS3RawPtr == 0) && (self->pAS3CollectiblePtr.pObject == 0)) {
     createASInstanceNoCtor = (char)Scaleform_GFx_AS3_AvmDisplayObj_CreateASInstanceNoCtor();
     if (createASInstanceNoCtor != '\0') {
       callCtor = Scaleform_GFx_AS3_AvmDisplayObj_CallCtor((uint64_t)(self), (uint64_t)(execute));
@@ -19996,7 +20012,7 @@ public:
     // src: PC_PDB_2019 0x14208a590
     Scaleform::GFx::Sprite* CreateMovieClip(Scaleform::GFx::CharacterDef* pdef,
                                             Scaleform::GFx::MovieDefImpl* pdefImpl,
-                                            Scaleform::GFx::InteractiveObject* parent, int* pid,
+                                            Scaleform::GFx::InteractiveObject* parent, layout::ResourceId* pid,
                                             bool loadedSeparately);
 
     Scaleform::GFx::MovieImpl* GetMovieImpl() const { return this->pMovieImpl; }
@@ -20011,11 +20027,11 @@ private:
 Scaleform::GFx::Sprite* MovieRoot::CreateMovieClip(Scaleform::GFx::CharacterDef* pdef,
                                                    Scaleform::GFx::MovieDefImpl* pdefImpl,
                                                    Scaleform::GFx::InteractiveObject* parent,
-                                                   int* pid, bool loadedSeparately)
+                                                   layout::ResourceId* pid, bool loadedSeparately)
 {
     Scaleform::GFx::CharacterCreateInfo ccinfo;
     ccinfo.pCharDef = pdef;
-    int id = *pid;
+    int id = pid->Id;
     ccinfo.pBindDefImpl = pdefImpl;
     ccinfo.pResource = 0;
 

@@ -58,6 +58,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/MovementAvoidBoxResultSignal.h"
 #include "types/BSAwardsSystemUtility.h"
+#include "types/MenuCursor.h"
+#include "types/TESObjectCELL.h"
+#include "layout/BSTList_CollisionSoundHistoryItem.h"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -619,6 +622,8 @@ void NiCamera::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
 
 // @f4 0x140d4b600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSInputEnableLayer {
+struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -626,17 +631,17 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern uint32_t BSInputEnableLayer_DecRef(uint64_t);
 
-void BSTArray_Clear_BSInputEnableLayer(int64_t *self,char abFreeMemory)
+void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
   int64_t *value3;
   uint64_t value4;
 
-  value3 = (int64_t *)*self;
+  value3 = (int64_t *)self->pBuffer;
   if (value3 != (int64_t *)0x0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value4 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value4 = (uint64_t)self->iSize;
       do {
         value1 = *value3;
         if ((value1 != 0) && (value2 = BSInputEnableLayer_DecRef((uint64_t)(value1)), value2 == 0)) {
@@ -652,7 +657,7 @@ void BSTArray_Clear_BSInputEnableLayer(int64_t *self,char abFreeMemory)
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -744,19 +749,21 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool
 
 // @f4 0x140d4b7c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear {
+struct BSTArray_Data { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
+void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_Data* self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*self != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value1 = *self + 0x10;
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+  if (self->pBuffer != 0) {
+    if (self->iSize != 0) {
+      value1 = reinterpret_cast<int64_t>(self->pBuffer) + 0x10;
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -768,7 +775,7 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *self,
     if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
   return;
 }
@@ -1632,15 +1639,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_DestroyList_BGSImpactManager(void* apArg1)
+void BSTList_DestroyList_BGSImpactManager(layout::BSTList_CollisionSoundHistoryItem* apArg1)
 {
-    void* lValue = *(void**)apArg1;
+    void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
-    *(void**)apArg1 = 0;
+    apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BGSImpactManager
 
@@ -2203,19 +2210,18 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 
 // @f4 0x140d4d200  bsmenu/MenuCursor.h:59
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
+uint32_t MenuCursor_GetShouldForceOSCursor(MenuCursor* self)
 {
-    uint8_t breturn = *((self + 0x54));
-    *((self + 0x54)) = 0x0;
+    uint8_t breturn = self->bForceOSCursorPos;
+    self->bForceOSCursorPos = false;
     return breturn;
 }
 
 // @f4 0x140d4d210  shared/tesforms/world/TESObjectCELL.h:701
 // TESObjectCELL_GetSkyLightShadows: tests two status bits packed into the 16-bit word at offset 0x40.
 // src: reasoned name (the word holds flag bits 8 and 11 of the object's status).
-bool TESObjectCELL_GetSkyLightShadows(const void* object) {
-    uint16_t flags = *reinterpret_cast<const uint16_t*>(
-        static_cast<const char*>(object) + 0x40);
+bool TESObjectCELL_GetSkyLightShadows(const TESObjectCELL* object) {
+    uint16_t flags = object->sCellFlags;
 
     uint8_t first = static_cast<uint8_t>(flags >> 8);
     uint8_t second = static_cast<uint8_t>(flags >> 11);

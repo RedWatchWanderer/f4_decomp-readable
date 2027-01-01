@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "enums/CALENDAR_MONTH.h"
 #include "enums/HOLIDAY.h"
+#include "layout/Date.h"
 
 // @f4 0x1401ce2e0  shared/misc/Date.cpp:47
 namespace ns_Date_ctor {
@@ -149,12 +150,12 @@ struct Out {
     uint16_t unk06;
 };
 
-extern "C" Out* Date_GetFullDateYear(uint16_t* self, Out* out)
+extern "C" Out* Date_GetFullDateYear(layout::Date* self, Out* out)
 {
-    uint64_t result = Date_CalculateFullDate(*self);
+    uint64_t result = Date_CalculateFullDate(self->sDate);
     out->unk00 = static_cast<uint32_t>(result);
     out->unk04 = static_cast<uint16_t>(result >> 32);
-    out->unk06 = self[1];
+    out->unk06 = self->sYear;
     return out;
 }
 }   // namespace ns_Date_GetFullDateYear
@@ -186,9 +187,9 @@ struct IndexLocation
 
 extern IndexLocation Date_CalculateFullDate(unsigned short value);
 
-IndexLocation Date_GetMonth(const unsigned short* value)
+IndexLocation Date_GetMonth(const layout::Date* value)
 {
-    return Date_CalculateFullDate(*value);
+    return Date_CalculateFullDate(value->sDate);
 }
 }   // namespace ns_Date_GetMonth
 
@@ -336,9 +337,9 @@ extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* aDate)
 }   // namespace ns_Date_operator_eq
 
 // @f4 0x1401ce6e0  shared/misc/Date.cpp:281
-extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* aDate)
+extern "C" bool Date_operator_ne(layout::Date* self, layout::Date* aDate)
 {
-    if (self[0] == aDate[0] && self[1] == aDate[1])
+    if (self->sDate == aDate->sDate && self->sYear == aDate->sYear)
     {
         return false;
     }

@@ -55,6 +55,9 @@ unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int a
 }
 
 // @f4 0x141b10d80  bscore/BSTArray.cpp:553
+namespace ns_BSTArrayBase_AddUninitialized {
+struct BSTArrayBase { unsigned int iSize; };   // the members used here
+
 class DispatchInterface_60 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -66,18 +69,18 @@ public:
     virtual bool Allocate(uint32_t, uint32_t) = 0;
 };
 
-uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32_t auiAllocSize, uint32_t auiElemSize)
+uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, uint64_t arFunctor, uint32_t auiAllocSize, uint32_t auiElemSize)
 {
-    const uint32_t value91 = *reinterpret_cast<const uint32_t*>(self);
+    const uint32_t value91 = self->iSize;
     if (!(value91 >= auiAllocSize)) {
-        *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(static_cast<uint64_t>(value91) + 0x1);
+        self->iSize = static_cast<uint32_t>(static_cast<uint64_t>(value91) + 0x1);
         return value91;
     } else {
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
         if (!(auiAllocSize != 0)) {
             const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arFunctor)->Allocate(1, auiElemSize);
             if (!(static_cast<uint8_t>(callResult561) == 0)) {
-                *reinterpret_cast<uint32_t*>(self) = 1;
+                self->iSize = 1;
                 return 0;
             } else {
                 return (static_cast<uint32_t>(callResult561) | 0xffffffffu);
@@ -85,8 +88,8 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
         } else {
             const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(arFunctor)->Reallocate(static_cast<uint32_t>(static_cast<uint64_t>(value91) + 0x1), value91, 0, 0, auiElemSize);
             if (!(static_cast<uint8_t>(callResult961) == 0)) {
-                *reinterpret_cast<uint32_t*>(self) = (*reinterpret_cast<const uint32_t*>(self) + 1);
-                const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(self);
+                self->iSize = (self->iSize + 1);
+                const uint32_t value1051 = self->iSize;
                 return (value1051 - 1);
             } else {
                 return (static_cast<uint32_t>(callResult961) | 0xffffffffu);
@@ -94,6 +97,7 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
         }
     }
 }
+}   // namespace ns_BSTArrayBase_AddUninitialized
 
 // @f4 0x141b10f40  bscore/BSTArray.cpp:646
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiAllocSize, uint32_t auiNewAllocSize, uint32_t auiElemSize)
@@ -271,11 +275,11 @@ void BSScrapArrayAllocator::Deallocate()
 }
 
 // @f4 0x141b114f0  bscore/BSTArray.cpp:280
-void** BSTAlignedHeapArrayAllocatorBase_ctor(void** apThis)
+void** BSTAlignedHeapArrayAllocatorBase_ctor(BSTAlignedHeapArrayAllocatorBase* apThis)
 {
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
+	apThis->pBuffer = nullptr;
+	apThis->iAllocSize = 0;
+	return reinterpret_cast<void**>(apThis);
 }
 
 // @f4 0x141b11510  bscore/BSTArray.cpp:284
@@ -285,7 +289,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint32_t, uint64_t, uint8_t);
 
-bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
+bool BSTAlignedHeapArrayAllocatorBase_Allocate(BSTAlignedHeapArrayAllocatorBase* self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
 
 {
   int64_t allocate;
@@ -299,9 +303,9 @@ bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignmen
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
   allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint32_t)(inewSize * aiElemSize),(uint64_t)(aucAlignment),(uint8_t)(1));
-  *self = allocate;
+  self->pBuffer = reinterpret_cast<void*>(allocate);
   if (allocate != 0) {
-    *(uint32_t *)(self + 1) = inewSize;
+    self->iAllocSize = inewSize;
   }
   return allocate != 0;
 }
@@ -431,7 +435,7 @@ extern "C" BSTAlignedScrapArrayAllocatorBase* BSTAlignedScrapArrayAllocatorBase_
 namespace ns_BSTAlignedScrapArrayAllocatorBase_Allocate {
 uint64_t ScrapHeap_Allocate(uint64_t, uint64_t, uint64_t);
 
-bool BSTAlignedScrapArrayAllocatorBase_Allocate(uint64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
+bool BSTAlignedScrapArrayAllocatorBase_Allocate(BSTAlignedScrapArrayAllocatorBase* self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
 
 {
 
@@ -447,13 +451,13 @@ bool BSTAlignedScrapArrayAllocatorBase_Allocate(uint64_t *self,uint8_t aucAlignm
 
   }
 
-  allocate = ScrapHeap_Allocate((uint64_t)(*self),(uint64_t)(value2 * aiElemSize),(uint64_t)(aucAlignment));
+  allocate = ScrapHeap_Allocate((uint64_t)(self->pScrapHeap),(uint64_t)(value2 * aiElemSize),(uint64_t)(aucAlignment));
 
-  self[1] = allocate;
+  self->pBuffer = reinterpret_cast<void*>(allocate);
 
   if (allocate != 0) {
 
-    *(uint32_t *)(self + 2) = value2;
+    self->iAllocSize = value2;
 
   }
 

@@ -150,13 +150,16 @@ bool BSClothExtraData_KeepForExport(const BSClothExtraData*)
 
 // @f4 0x141da6c00  bshavok/BSClothExtraData.cpp:458
 namespace ns_BSClothExtraData_ReleaseInstances {
+struct BSTArray { char pad00[0x10]; unsigned int iSize; char pad14[0x4]; };   // the members used here
+struct BSClothExtraData { char pad00[0x60]; BSTArray ClothInstanceA; };   // the members used here
+
 void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(void* member, bool flag);
 
 // Answers whether the count at +0x70 was non-zero, after calling BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear on the member at +0x60 with the flag set.
-bool BSClothExtraData_ReleaseInstances(char* object)
+bool BSClothExtraData_ReleaseInstances(BSClothExtraData* object)
 {
-    bool had = *reinterpret_cast<uint32_t*>(object + 0x70) != 0;
-    BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(object + 0x60, true);
+    bool had = object->ClothInstanceA.iSize != 0;
+    BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(&object->ClothInstanceA, true);
     return had;
 }
 }   // namespace ns_BSClothExtraData_ReleaseInstances

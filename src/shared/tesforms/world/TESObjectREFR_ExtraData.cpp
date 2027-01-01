@@ -67,6 +67,16 @@
 #include "enums/BSVisit.h"
 #include "hknpCollisionTypes.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "types/ExtraLock.h"
+#include "types/REFR_LOCK.h"
+#include "types/ScrapHeap.h"
+#include "types/TESBoundObject.h"
+#include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/TESObjectREFR.h"
+#include "layout/bhkNPCollisionObject.h"
 
 // @f4 0x14047ba30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -2571,9 +2581,9 @@ extern "C" void* TESObjectCELL_GetEncounterZone(void* self);
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" void* TESWorldSpace_GetEncounterZone(void* self);
 
-extern "C" void* TESObjectREFR_GetLocationEncounterZone(void* self)
+extern "C" void* TESObjectREFR_GetLocationEncounterZone(layout::TESObjectREFR* self)
 {
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xB8);
+    void* cell = self->pParentCell;
     if (cell != nullptr) {
         return TESObjectCELL_GetEncounterZone(cell);
     }
@@ -3114,9 +3124,9 @@ extern "C" void* GetLinkedTeleportData(void* self);
 extern "C" void* DoorTeleportData_GetTeleportPosition(void* self);
 extern "C" void* NiPoint3_ZERO;
 
-extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(void* self)
+extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(layout::TESObjectREFR* self)
 {
-    void* p = ExtraDataList_GetTeleport(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x100));
+    void* p = ExtraDataList_GetTeleport(self->spExtraList.pPtr);
     void* ptel = GetLinkedTeleportData(p);
     if (ptel != nullptr) {
         return DoorTeleportData_GetTeleportPosition(ptel);
@@ -3404,15 +3414,15 @@ void TESObjectREFR_GetLockLevel(TESObjectREFR* object)
 }   // namespace ns_TESObjectREFR_GetLockLevel
 
 // @f4 0x14047ffe0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1938
-extern "C" void* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
+extern "C" ExtraLock* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
 extern "C" void REFR_LOCK_SetLocked(void* self, uint32_t flags);
 extern "C" void TESObjectREFR_AddLockChange(void* self);
 
 extern "C" void TESObjectREFR_UnLock(void* self)
 {
-    void* plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(self);
+    ExtraLock* plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(self);
     if (plock != nullptr) {
-        REFR_LOCK_SetLocked(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(plock) + 0x18), 0);
+        REFR_LOCK_SetLocked(plock->pLock, 0);
         TESObjectREFR_AddLockChange(self);
     }
 }
@@ -3420,15 +3430,15 @@ extern "C" void TESObjectREFR_UnLock(void* self)
 // @f4 0x140480020  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1928
 namespace ns_TESObjectREFR_Lock {
 class TESObjectREFR;
-extern "C" void* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
+extern "C" ExtraLock* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
 extern "C" void REFR_LOCK_SetLocked(void* self, bool flag);
 extern "C" void TESObjectREFR_AddLockChange(void* self);
 
 extern "C" void TESObjectREFR_Lock(TESObjectREFR* self)
 {
-    void* plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(self);
+    ExtraLock* plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(self);
     if (plock != nullptr) {
-        REFR_LOCK_SetLocked(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(plock) + 0x18), true);
+        REFR_LOCK_SetLocked(plock->pLock, true);
         TESObjectREFR_AddLockChange(self);
     }
 }
@@ -3540,23 +3550,23 @@ public:
     virtual void ReservedSlot13() = 0;
     virtual void RemoveChange(uint32_t) = 0;
 };
-uint64_t ExtraDataList_SetLeveledCreature(uint64_t, uint64_t, uint64_t);
+uint64_t ExtraDataList_SetLeveledCreature(ExtraDataList*, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_SetLeveledCreature(uint64_t self, uint64_t apOriginalBase, uint64_t appTemplateA)
+uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint8_t value281 = *reinterpret_cast<const uint8_t*>(value151 + 0x1a);
+    TESBoundObject* value151 = self->data.pObjectReference;
+    const uint8_t value281 = value151->cFormType;
     if (value281 != 0x2d) {
-        return value151;
+        return reinterpret_cast<uint64_t>(value151);
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
             const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_43*>(self)->RemoveChange(0x40000);
         } else {
-            TESForm_ForceChange(self, 0x40000);
+            TESForm_ForceChange(reinterpret_cast<uint64_t>(self), 0x40000);
         }
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+        ExtraDataList* value701 = self->spExtraList.pPtr;
         const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
         return callResult831;
     }
@@ -6048,11 +6058,11 @@ void TESObjectREFR::StoreRefAttachNodeInitialPosition()
 
 // @f4 0x140482d70  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3439
 namespace ns_TESObjectREFR_SetDroppedItemData {
-uint64_t TESObjectREFR_GetRefPersists(uint64_t);
-uint64_t TESObjectREFR_GetQuestObject(uint64_t);
-uint64_t ExtraDataList_AddDroppedItem(uint64_t, uint64_t);
-uint64_t TESObjectREFR_GetHandle(uint64_t, uint64_t);
-uint64_t ExtraDataList_SetItemDropper(uint64_t, uint64_t);
+uint64_t TESObjectREFR_GetRefPersists(layout::TESObjectREFR*);
+uint64_t TESObjectREFR_GetQuestObject(layout::TESObjectREFR*);
+uint64_t ExtraDataList_AddDroppedItem(ExtraDataList*, layout::TESObjectREFR*);
+uint64_t TESObjectREFR_GetHandle(layout::TESObjectREFR*, uint64_t);
+uint64_t ExtraDataList_SetItemDropper(ExtraDataList*, uint64_t);
 class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6073,23 +6083,23 @@ public:
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
 
-void TESObjectREFR_SetDroppedItemData(uint64_t apDropper, uint64_t apDroppedItem)
+void TESObjectREFR_SetDroppedItemData(layout::TESObjectREFR* apDropper, layout::TESObjectREFR* apDroppedItem)
 {
     uint32_t hdroppedRef;
     uint32_t outputValue2;
     if (!(apDroppedItem == 0)) {
         if (!(apDropper == 0)) {
             const uint64_t value301 = TESObjectREFR_pPlayerRefr;
-            if (!(apDropper == value301)) {
+            if (!(reinterpret_cast<uint64_t>(apDropper) == value301)) {
                 const uint64_t callResult421 = TESObjectREFR_GetRefPersists(apDroppedItem);
                 if (!(static_cast<uint8_t>(callResult421) != 0)) {
                     const uint64_t callResult541 = TESObjectREFR_GetQuestObject(apDroppedItem);
                     if (!(static_cast<uint8_t>(callResult541) != 0)) {
-                        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apDropper + 0x100);
+                        ExtraDataList* value631 = apDropper->spExtraList.pPtr;
                         ExtraDataList_AddDroppedItem(value631, apDroppedItem);
                         TESObjectREFR_GetHandle(apDropper, reinterpret_cast<uintptr_t>(&hdroppedRef));
                         const uint32_t value911 = hdroppedRef;
-                        const uint64_t value951 = *reinterpret_cast<const uint64_t*>(apDroppedItem + 0x100);
+                        ExtraDataList* value951 = apDroppedItem->spExtraList.pPtr;
                         outputValue2 = value911;
                         ExtraDataList_SetItemDropper(value951, reinterpret_cast<uintptr_t>(&outputValue2));
                         const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(apDroppedItem);
@@ -6106,9 +6116,8 @@ void TESObjectREFR_SetDroppedItemData(uint64_t apDropper, uint64_t apDroppedItem
 namespace ns_TESObjectREFR_GetPackageStartLocationWorld {
 extern void **ExtraDataList_GetPackageStartLocation(void *extraData);
 // src: reasoned — resolves an extra-data form only when its type matches.
-void *GetTypedExtraForm74(const void *object) {
-  void *extraData = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(object) + 0x100);
+void *GetTypedExtraForm74(const layout::TESObjectREFR* object) {
+  void *extraData = object->spExtraList.pPtr;
   void **holder = ExtraDataList_GetPackageStartLocation(extraData);
   if (holder && *holder) {
     void *form = *holder;
@@ -6122,9 +6131,8 @@ void *GetTypedExtraForm74(const void *object) {
 // @f4 0x140482e40  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3479
 extern void **ExtraDataList_GetPackageStartLocation(void *extraData);
 // src: reasoned — resolves an extra-data form only when its type matches.
-void *GetTypedExtraForm63(const void *object) {
-  void *extraData = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(object) + 0x100);
+void *GetTypedExtraForm63(const layout::TESObjectREFR* object) {
+  void *extraData = object->spExtraList.pPtr;
   void **holder = ExtraDataList_GetPackageStartLocation(extraData);
   if (holder && *holder) {
     void *form = *holder;
@@ -6573,15 +6581,15 @@ int TESObjectREFR_ExtraData_lambda_bd2b512d_helper_func_cdecl(void* apColObj)
 
 // @f4 0x140484360  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2925
 namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_operator_call {
-uint64_t bhkNPCollisionObject_IsBodyStaticOrKeyframed(uint64_t);
+uint64_t bhkNPCollisionObject_IsBodyStaticOrKeyframed(layout::bhkNPCollisionObject*);
 
-uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t self, uint64_t apColObj)
+uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t self, layout::bhkNPCollisionObject* apColObj)
 {
     const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed(apColObj);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return BSVisit::Continue;
     }
-    *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
+    apColObj->m_uFlags.Flags = (apColObj->m_uFlags.Flags | 8);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_operator_call
@@ -6590,13 +6598,13 @@ uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t self, ui
 namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl {
 uint64_t bhkNPCollisionObject_IsBodyStaticOrKeyframed();
 
-uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl(uint64_t apColObj)
+uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl(layout::bhkNPCollisionObject* apColObj)
 {
     const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return BSVisit::Continue;
     }
-    *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
+    apColObj->m_uFlags.Flags = (apColObj->m_uFlags.Flags | 8);
     return BSVisit::Continue;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl
@@ -6841,22 +6849,24 @@ void RemoveAttachedRefController(TESObjectREFR& arRef) throw()
 
 // @f4 0x140484550  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:4038
 namespace ns_TESObjectREFR_ExtraData_lambda_62b214dc_operator_call {
+struct lambda_62b214dc { bool* bvalid; int* esavetype; };   // the members used here
+
 uint64_t TESObjectREFR_GetRefSavedFormTypeForBaseObject(uint64_t);
 
-uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(uint64_t self, uint64_t apForm)
+uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(lambda_62b214dc* self, uint64_t apForm)
 {
     const uint64_t callResult221 = reinterpret_cast<TESForm*>(apForm)->IsBoundObject();
     if (!(static_cast<uint8_t>(callResult221) == 0)) {
         const uint64_t callResult351 = TESObjectREFR_GetRefSavedFormTypeForBaseObject(apForm);
-        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value401 = reinterpret_cast<uint64_t>(self->esavetype);
         const uint32_t value441 = *reinterpret_cast<const uint32_t*>(value401);
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value461 = reinterpret_cast<uint64_t>(self->bvalid);
         *reinterpret_cast<uint8_t*>(value461) = static_cast<uint8_t>(((value401 & 0xffffffffffffff00ULL) | static_cast<uint8_t>(static_cast<uint32_t>(callResult351) == value441)));
     } else {
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value561 = reinterpret_cast<uint64_t>(self->bvalid);
         *reinterpret_cast<uint8_t*>(value561) = 0;
     }
-    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value621 = reinterpret_cast<uint64_t>(self->bvalid);
     const uint8_t value721 = *reinterpret_cast<const uint8_t*>(value621);
     return static_cast<uint8_t>(value721 != static_cast<uint8_t>(0));
 }
@@ -8166,38 +8176,42 @@ Entry* BSTScatterTableBase_ctor_TESObjectREFR_bool(Entry* entry)
 
 // @f4 0x140485d40  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_uint_bool {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_uint_bool(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_uint_bool(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_bool
 
 // @f4 0x140485d80  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESObjectREFR_bool
@@ -8687,13 +8701,13 @@ struct Obj {
     volatile long refCount;
 };
 
-extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, void** arDoor)
+extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
 {
     if (self != nullptr) {
         uint32_t handle = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
         void* resolved = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
-        void* old = *arDoor;
+        void* old = arDoor->m_pObject;
         void* ptr = resolved;
         if (old != ptr) {
             if (ptr != nullptr) {
@@ -8701,7 +8715,7 @@ extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSm
                 _InterlockedIncrement(&obj->refCount);
                 ptr = resolved;
             }
-            *arDoor = ptr;
+            arDoor->m_pObject = reinterpret_cast<TESObjectREFR*>(ptr);
             if (old != nullptr) {
                 RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(old) + 0x20);
                 long prev = _InterlockedDecrement(&rc->refCount);
@@ -8723,10 +8737,10 @@ extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSm
             }
         }
     } else {
-        void* old = *arDoor;
+        void* old = arDoor->m_pObject;
         if (old != nullptr) {
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(old) + 0x20);
-            *arDoor = nullptr;
+            arDoor->m_pObject = nullptr;
             long prev = _InterlockedDecrement(&rc->refCount);
             long val = prev;
             if ((val & 0x3ff) == 0) {

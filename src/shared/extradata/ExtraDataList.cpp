@@ -68,6 +68,10 @@
 #include "types/ExtraDataList.h"
 #include "types/BSAnimationGraphManager.h"
 #include "enums/SOUL_LEVEL.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "types/REF_ACTIVATE_DATA.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/NiPointer_NiAVObject.h"
 
 // @f4 0x14007fc10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -442,7 +446,7 @@ BSExtraData*BaseExtraList::AddExtra(BSExtraData* apExtra)
 namespace ns_BaseExtraList_RemoveExtra_BSExtraData {
 uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
 
-void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,bool abDelete)
+void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,BSExtraData* apExtra,bool abDelete)
 
 {
 
@@ -450,7 +454,7 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,bool ab
 
   if (((apExtra != 0) &&
 
-      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(self),(uint64_t)(((fields::BSExtraData *)apExtra)->cEtype)),
+      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(self),(uint64_t)(apExtra->cEtype)),
 
       value1 != (uint64_t *)0x0)) && (abDelete != '\0')) {
 
@@ -596,28 +600,28 @@ void BaseExtraList_SetHasExtra(void* list, uint32_t type);
 }
 
 // src: reasoned name
-void InsertNodeByType(void* owner, uint8_t* apExtra, void** apNewList)
+void InsertNodeByType(void* owner, BSExtraData* apExtra, BaseExtraList* apNewList)
 {
     if (apExtra) {
         if (apNewList) {
-            BaseExtraList_UnlinkExtra(owner, apExtra[0x12]);
+            BaseExtraList_UnlinkExtra(owner, apExtra->cEtype);
 
-            void* head = apNewList[0];
+            void* head = apNewList->pHead;
             if (head) {
-                const uint32_t type = apExtra[0x12];
+                const uint32_t type = apExtra->cEtype;
                 if (((type - 0x0B) & 0xFFFFFFDDu) == 0 && type != 0x2D) {
-                    *reinterpret_cast<void**>(apExtra + 8) = head;
-                    apNewList[0] = apExtra;
-                    BaseExtraList_SetHasExtra(apNewList, apExtra[0x12]);
+                    apExtra->pNext = reinterpret_cast<BSExtraData*>(head);
+                    apNewList->pHead = apExtra;
+                    BaseExtraList_SetHasExtra(apNewList, apExtra->cEtype);
                     return;
                 }
             }
 
-            *static_cast<void**>(apNewList[1]) = apExtra;
-            void** next = reinterpret_cast<void**>(apExtra + 8);
-            apNewList[1] = next;
+            *reinterpret_cast<void**>(apNewList->ppTail) = apExtra;
+            void** next = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apExtra) + 8);
+            apNewList->ppTail = reinterpret_cast<BSExtraData**>(next);
             *next = 0;
-            BaseExtraList_SetHasExtra(apNewList, apExtra[0x12]);
+            BaseExtraList_SetHasExtra(apNewList, apExtra->cEtype);
         }
     }
 }
@@ -2127,10 +2131,10 @@ void ExtraDataList::SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, B
 namespace ns_ExtraDataList_SetPackageExtraTarget {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t x);
-void ExtraDataList_SetPackageExtraTarget(ExtraDataList* a, int* ahRef)
+void ExtraDataList_SetPackageExtraTarget(ExtraDataList* a, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     void* r = ExtraDataList_GetExtraData(a, EXTRA_PACKAGE);
-    if (r) *(int*)((char*)r + 0x24) = *ahRef;
+    if (r) *(int*)((char*)r + 0x24) = ahRef->iBits;
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraTarget
 
@@ -4180,7 +4184,7 @@ TESForm* ExtraDataList::GetOwner() const
 namespace ns_ExtraDataList_GetOwnerAsRef {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(const void* owner, uint8_t type);
-void* TESForm_GetFormByNumericID(uint32_t formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 }
 
 // src: reasoned name
@@ -4191,8 +4195,8 @@ void* ResolveType41FormFromExtraData(const void* owner)
     if (extra) {
         const uint32_t formID = *reinterpret_cast<const uint32_t*>(extra + 0x20);
         if (formID) {
-            void* form = TESForm_GetFormByNumericID(formID);
-            if (form && static_cast<const uint8_t*>(form)[0x1a] == 0x41)
+            TESForm* form = TESForm_GetFormByNumericID(formID);
+            if (form && form->cFormType == 0x41)
                 result = form;
         }
     }
@@ -7466,15 +7470,15 @@ namespace ns_ExtraDataList_GetActivateDelay {
 class ExtraDataList;
 class TESObjectREFR;
 extern "C" void* ExtraDataList_GetExtraData(void* self, uint8_t id);
-extern "C" void* ExtraActivateRef_GetData(void* p, void* arg);
+extern "C" REF_ACTIVATE_DATA* ExtraActivateRef_GetData(void* p, void* arg);
 
 float ExtraDataList_GetActivateDelay(ExtraDataList* self, TESObjectREFR* apRef)
 {
     float r = 0.0f;
     void* p = ExtraDataList_GetExtraData(self, 0x52);
     if (p) {
-        void* q = ExtraActivateRef_GetData(p, apRef);
-        if (q) r = *(float*)((char*)q + 4);
+        REF_ACTIVATE_DATA* q = ExtraActivateRef_GetData(p, apRef);
+        if (q) r = q->fActivateDelay;
     }
     return r;
 }
@@ -8912,7 +8916,7 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
 };
 
-uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *ahRef)
+uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     uint8_t *v1;
     int *v2;
@@ -8924,7 +8928,7 @@ uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *ahRef)
     v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10);
     if (v2 != (int *)0x0) {
         do {
-            if (*v2 == *ahRef) break;
+            if (*v2 == static_cast<int>(ahRef->iBits)) break;
             v2 = *(int **)(v2 + 2);
         } while (v2 != (int *)0x0);
     }
@@ -9898,7 +9902,7 @@ void* ExtraDataList_GetSeenData(void* a)
 namespace ns_ExtraDataList_RemoveScriptedAnimDependentRefr {
 class ExtraDataList;
 // src: RTTI / symbols in the executable
-extern "C" void*  ExtraDataList_GetExtraData(void* self, uint8_t type);
+extern "C" BSExtraData* ExtraDataList_GetExtraData(void* self, uint8_t type);
 extern "C" void*  TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" bool   ExtraScriptedAnimDependence_RemoveScriptedDependentManager(void* self, void* out);
 extern "C" void   BSReadWriteLock_LockForWrite(void* self);
@@ -9909,7 +9913,7 @@ struct Handle { uint64_t w; };
 
 void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* list, void* arRefr)
 {
-    void* extra = ExtraDataList_GetExtraData(list, 0xaf);
+    BSExtraData* extra = ExtraDataList_GetExtraData(list, 0xaf);
     if (!extra)
         return;
     Handle refrHandle;
@@ -9918,7 +9922,7 @@ void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* list, void* ar
         return;
     void* lock = (char*)list + 0x20;
     BSReadWriteLock_LockForWrite(lock);
-    uint8_t type = *(uint8_t*)((char*)extra + 0x12);
+    uint8_t type = extra->cEtype;
     void* unlinked = BaseExtraList_UnlinkExtra((char*)list + 8, type);
     if (unlinked) {
         delete reinterpret_cast<BSExtraData*>(unlinked);
@@ -11126,7 +11130,7 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t type) throw();
 public:
-    void SetSavedHavokData(const uint64_t* value);
+    void SetSavedHavokData(const BGSLoadGameSubBuffer* value);
 };
 
 class ExtraSavedHavokData : public BSExtraData
@@ -11140,10 +11144,10 @@ void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type) throw();
 void SaveGameWarning_char(void* arg) throw();
 void ExtraSavedHavokData_DeleteBuffer(BSExtraData* extra) throw();
 
-void ExtraDataList::SetSavedHavokData(const uint64_t* arBuffer)
+void ExtraDataList::SetSavedHavokData(const BGSLoadGameSubBuffer* arBuffer)
 {
     ScopedMemoryContext scope(0x5e);
-    if (*arBuffer == 0)
+    if (arBuffer->Buffer.pBuffer == 0)
     {
         ExtraDataList_RemoveExtra_uchar(this, EXTRA_SAVED_HAVOK_DATA);
     }
@@ -11163,7 +11167,7 @@ void ExtraDataList::SetSavedHavokData(const uint64_t* arBuffer)
             extra = memory ? new (memory) ExtraSavedHavokData() : 0;
             ExtraDataList_AddExtra(this, extra);
         }
-        extra->value = *arBuffer;
+        extra->value = reinterpret_cast<uint64_t>(arBuffer->Buffer.pBuffer);
     }
 }
 }   // namespace ns_ExtraDataList_SetSavedHavokData
@@ -12720,7 +12724,7 @@ struct ExtraDataList
     void* vtbl;
     char list[0x18];
     BSReadWriteLock ExtraRWLock;
-    void AddAttachedArrow3D(void** key, BGSProjectile* value);
+    void AddAttachedArrow3D(layout::NiPointer_NiAVObject* key, BGSProjectile* value);
 };
 
 struct ContextSave_ExtraDataList_AddAttachedArrow3D
@@ -12742,7 +12746,7 @@ void* ExtraAttachedArrows3D_ctor(void* memory, uint32_t id);
 void BaseExtraList_AddExtra(void* list, void* entry);
 void ExtraAttachedArrows3D_Add(void* entry, void* key, void* value);
 
-void ExtraDataList::AddAttachedArrow3D(void** arsp3D, BGSProjectile* apSource)
+void ExtraDataList::AddAttachedArrow3D(layout::NiPointer_NiAVObject* arsp3D, BGSProjectile* apSource)
 {
     ContextSave_ExtraDataList_AddAttachedArrow3D save(0x5e);
     LockGuard_ExtraDataList_AddAttachedArrow3D guard(&ExtraRWLock);
@@ -12758,7 +12762,7 @@ void ExtraDataList::AddAttachedArrow3D(void** arsp3D, BGSProjectile* apSource)
             entry = 0;
         BaseExtraList_AddExtra(list, entry);
     }
-    ExtraAttachedArrows3D_Add(entry, *arsp3D, apSource);
+    ExtraAttachedArrows3D_Add(entry, arsp3D->m_pObject, apSource);
     guard.Release();
     save.Restore();
 }
@@ -13829,13 +13833,13 @@ struct Entry
 
 // Stores the value in the entry for key 0xbb.
 // src: reasoned name
-bool ExtraDataList_SetPowerArmorHandle(ExtraDataList* self, int* arPowerArmorFurnitureHandle)
+bool ExtraDataList_SetPowerArmorHandle(ExtraDataList* self, layout::BSPointerHandle_TESObjectREFR* arPowerArmorFurnitureHandle)
 {
     bool result = false;
     Entry* entry = (Entry*)ExtraDataList_GetExtraData(self, 0xbb);
     if (entry != NULL)
     {
-        entry->m_i18 = *arPowerArmorFurnitureHandle;
+        entry->m_i18 = static_cast<int>(arPowerArmorFurnitureHandle->iBits);
         result = true;
     }
     return result;
@@ -13854,18 +13858,18 @@ struct Result
     int32_t m_iField18;   // 0x18
 };
 
-bool ExtraDataList_GetPowerArmorHandle(void* self, int* arPowerArmorFurnitureHandle)
+bool ExtraDataList_GetPowerArmorHandle(void* self, layout::BSPointerHandle_TESObjectREFR* arPowerArmorFurnitureHandle)
 {
     Result* p = (Result*)ExtraDataList_GetExtraData(self, 0xbb);
     bool ok = false;
     if (p)
     {
-        *arPowerArmorFurnitureHandle = p->m_iField18;
+        arPowerArmorFurnitureHandle->iBits = p->m_iField18;
         ok = true;
     }
     else
     {
-        *arPowerArmorFurnitureHandle = BSUntypedPointerHandle_21_5_hNull;
+        arPowerArmorFurnitureHandle->iBits = BSUntypedPointerHandle_21_5_hNull;
     }
     return ok;
 }

@@ -908,6 +908,8 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
 
 // @f4 0x141720d50  Havok/behavior/behavior/event/hkbEventQueue.inl:29
 namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent {
+struct hkbEvent { int m_id; };   // the members used here
+
 class hkbEventQueue;
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
@@ -920,11 +922,11 @@ struct hkbSymbolIdMap {
     VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* event, hkbSymbolIdMap* eventIdMap)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, hkbEvent* event, hkbSymbolIdMap* eventIdMap)
 {
     if (eventIdMap != nullptr) {
-        uint32_t result = eventIdMap->vtable->func20(eventIdMap, *event);
-        *event = result;
+        uint32_t result = eventIdMap->vtable->func20(eventIdMap, static_cast<uint32_t>(event->m_id));
+        event->m_id = result;
     }
     hkQueue_hkbEvent_enqueue(self, event);
 }

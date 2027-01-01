@@ -29,6 +29,8 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "types/BSAnimationGraphManager.h"
+#include "types/BShkbAnimationGraph.h"
+#include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 
 // @f4 0x14081cd10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -3515,10 +3517,10 @@ struct WorkItem
     bool flag18;
 };
 
-int AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call(WorkItem* item, void** aspGraph)
+int AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call(WorkItem* item, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    if (*aspGraph)
-        item->flag18 = BShkbAnimationGraph_SetVariableImpl_NiQuaternion(*aspGraph, item, &item->unk08) || item->flag18;
+    if (aspGraph->pPtr)
+        item->flag18 = BShkbAnimationGraph_SetVariableImpl_NiQuaternion(aspGraph->pPtr, item, &item->unk08) || item->flag18;
     return BSContainer::Continue;
 }
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call
@@ -3772,21 +3774,23 @@ uint32_t BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHol
 
 // @f4 0x140820ba0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
+struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
+
 char* BSTObjectArena_Reserve_BShkbAnimationGraph();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(char* self, char* arElem)
+uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(BSTObjectArena* self, layout::BSTSmartPointer_BShkbAnimationGraph* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BShkbAnimationGraph();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arElem);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arElem);
+        BShkbAnimationGraph* value2 = arElem->pPtr;
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        BShkbAnimationGraph* value3 = arElem->pPtr;
         if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x38));
+    uint32_t value6 = self->Size;
     uint32_t value7 = value6 - 1;
     return value7;
 }

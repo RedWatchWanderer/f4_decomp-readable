@@ -6,6 +6,10 @@
 #include "shared/ArrData.h"
 #include "shared/MemoryHeap.h"
 #include "types/Scaleform_GFx_DisplayObjectBase.h"
+#include "layout/ArrayData_DisplayEntry.h"
+#include "layout/ArrayLH_DisplayEntry.h"
+#include "layout/DisplayList.h"
+#include "layout/DisplayObjectBase.h"
 
 // @f4 0x142204cc0  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -19,9 +23,9 @@ void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t arr,uint64_t val,uin
 // @f4 0x142204ce0  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_DisplayEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_DisplayEntry(int64_t arr,uint64_t val,uint64_t less)
+void Scaleform_Alg_LowerBound_DisplayEntry(layout::ArrayLH_DisplayEntry* arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
+  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), (uint64_t)(arr->Data.Size), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 
@@ -1116,21 +1120,21 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_DisplayList
 
 // @f4 0x1422057b0  Scaleform/gfx/GFx_DisplayList.cpp:34
-uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *self,int64_t ch)
+uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(layout::DisplayList* self,int64_t ch)
 {
   uint64_t index;
   int64_t *value2;
 
   index = 0;
-  if (self[1] != 0) {
-    value2 = (int64_t *)*self;
+  if (self->DisplayObjectArray.Data.Size != 0) {
+    value2 = (int64_t *)self->DisplayObjectArray.Data.Data;
     do {
       if (*value2 == ch) {
         return index;
       }
       index = index + 1;
       value2 = value2 + 2;
-    } while (index < (uint64_t)self[1]);
+    } while (index < (uint64_t)self->DisplayObjectArray.Data.Size);
   }
   return 0xffffffffffffffff;
 }
@@ -2794,14 +2798,14 @@ bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
 extern void Scaleform_ArrayBase_RemoveAt_DisplayList(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayList_RemoveFromRenderTree(void);
 
-void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(int64_t self,uint64_t owner,uint64_t index)
+void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(layout::DisplayList* self,uint64_t owner,uint64_t index)
 {
   Scaleform_GFx_DisplayList_RemoveFromRenderTree();
   Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(self), (uint64_t)(index));
-  *(short *)(self + 0x28) = *(short *)(self + 0x28) + 1;
-  *(uint64_t *)(self + 0x20) = 0;
-  if ((*(uint8_t *)(self + 0x2a) & 2) != 0) {
-    *(uint8_t *)(self + 0x2a) = *(uint8_t *)(self + 0x2a) | 1;
+  self->ModId = static_cast<short>(self->ModId) + 1;
+  self->pCachedChar = nullptr;
+  if ((self->Flags & 2) != 0) {
+    self->Flags = self->Flags | 1;
   }
   return;
 }
@@ -2972,13 +2976,13 @@ struct DisplayList {
     uint64_t unk20;
     uint16_t unk28;
     uint8_t unk2a;
-    void ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, void* object);
+    void ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, layout::DisplayObjectBase* object);
 };
 void Scaleform_RefCountNTSImpl_Release(CountedPtr*);
 void Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(DisplayList* self, void* a, uint64_t index);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(DisplayList* self, void* a, uint64_t index);
 
-void DisplayList::ReplaceDisplayObjectAtIndex(void* owner, uint64_t index, void* ch)
+void DisplayList::ReplaceDisplayObjectAtIndex(void* owner, uint64_t index, layout::DisplayObjectBase* ch)
 {
     if (index >= capacity)
         return;
@@ -2992,7 +2996,7 @@ void DisplayList::ReplaceDisplayObjectAtIndex(void* owner, uint64_t index, void*
 
     slot->object = ch;
     if (ch)
-        ++*(int32_t*)((uint8_t*)ch + 8);
+        ++ch->RefCount;
 
     if (slot->unk08 != -1)
         Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(this, owner, index);

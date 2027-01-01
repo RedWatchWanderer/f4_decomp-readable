@@ -5,29 +5,31 @@
 #include <stdint.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x140390c00  shared/tesforms/world/BGSWorldLocation.cpp:30
 uint64_t BSPathingLocation_GetCell(uint64_t);
 uint64_t PathingCell_GetParentSpace(uint64_t);
 
-uint64_t BGSWorldLocation_ctor_BSPathingLocation(uint64_t self, uint64_t arPathingLocation)
+BGSWorldLocation* BGSWorldLocation_ctor_BSPathingLocation(BGSWorldLocation* self, uint64_t arPathingLocation)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arPathingLocation);
-    *reinterpret_cast<uint32_t*>(self) = value1;
+    *reinterpret_cast<uint32_t*>(&self->Point.x) = value1;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value3;
+    *reinterpret_cast<uint32_t*>(&self->Point.y) = value3;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
+    *reinterpret_cast<uint32_t*>(&self->Point.z) = value5;
     const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
     if (!(value8 == 0)) {
         const uint64_t callResult2 = BSPathingLocation_GetCell(arPathingLocation);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
         const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
-        *reinterpret_cast<uint64_t*>(self + 0x10) = callResult3;
+        self->pSpace = reinterpret_cast<TESForm*>(callResult3);
         return self;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
+    self->pSpace = nullptr;
     return self;
 }
 

@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "types/BSLODMultiIndexTriShape.h"
+#include "types/BSMeshLODTriShape.h"
 
 // @f4 0x1428dd2a0  bsshader/BSLODMultiIndexTriShape.cpp:34
 namespace ns_BSLODMultiIndexTriShape_CopyMembers {
@@ -52,19 +54,19 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *apTriShape,uint32_t *apNumIndices)
+BSLODMultiIndexTriShape* BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(BSLODMultiIndexTriShape* self,BSMeshLODTriShape* apTriShape,uint32_t *apNumIndices)
 {
 
-    BSMultiIndexTriShape_ctor_BSTriShape(self,apTriShape);
+    BSMultiIndexTriShape_ctor_BSTriShape(reinterpret_cast<uint8_t*>(self),reinterpret_cast<uint8_t*>(apTriShape));
     *(uint8_t ***)self = (uint8_t **)(&BSLODMultiIndexTriShape_vftable);
     MemoryContextScope ctx0(0x24);
-    *(uint32_t *)(self + 0x1f0) = *(uint32_t *)(apTriShape + 0x170);
-    *(uint32_t *)(self + 500) = *apNumIndices;
-    *(uint32_t *)(self + 0x1f8) = *(uint32_t *)(apTriShape + 0x174);
-    *(uint32_t *)(self + 0x1fc) = apNumIndices[1];
-    *(uint32_t *)(self + 0x200) = *(uint32_t *)(apTriShape + 0x178);
-    *(uint32_t *)(self + 0x204) = apNumIndices[2];
-    self[0x158] = (uint8_t)0x6;
+    self->uiNumPrimitivesA[0][0] = apTriShape->uiNumPrimitivesA[0];
+    self->uiNumPrimitivesA[0][1] = *apNumIndices;
+    self->uiNumPrimitivesA[1][0] = apTriShape->uiNumPrimitivesA[1];
+    self->uiNumPrimitivesA[1][1] = apNumIndices[1];
+    self->uiNumPrimitivesA[2][0] = apTriShape->uiNumPrimitivesA[2];
+    self->uiNumPrimitivesA[2][1] = apNumIndices[2];
+    self->ucType = 6;
     return self;
 }
 }   // namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape

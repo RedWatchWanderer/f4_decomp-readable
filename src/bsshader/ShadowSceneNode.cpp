@@ -62,6 +62,9 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/NiSwitchNode.h"
 #include "types/BSShadowLight.h"
+#include "layout/BSDeferredDecal_BSDFDecal.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/NiPointer_BSLight.h"
 
 // @f4 0x14280f220  bsshader/ShadowSceneNode.cpp:524
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -1444,7 +1447,7 @@ uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 uint8_t* BSLight_ctor(uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
+void ShadowSceneNode_SetLocalSunLight(ShadowSceneNode* self, uint8_t* apLight)
 {
     uint8_t* v0;
     uint8_t* v1;
@@ -1452,9 +1455,9 @@ void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
     uint8_t* v3;
     uint8_t* allocate;
     uint8_t* r1;
-    if ((*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight != (uint64_t)0)) {
-        delete (BSLight *)(*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight);
-        *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)0;
+    if ((self->pLocalSunLight != (uint64_t)0)) {
+        delete (BSLight *)(self->pLocalSunLight);
+        self->pLocalSunLight = nullptr;
     }
     if (((uint64_t)apLight != (uint64_t)0)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
@@ -1469,7 +1472,7 @@ void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
             v0 = 0;
             v1 = 0;
         }
-        *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)v1;
+        self->pLocalSunLight = reinterpret_cast<BSLight*>(v1);
         ((BSLight *)v1)->SetLight((NiLight *)apLight);
         v2 = v1;
         v3 = apLight;
@@ -2089,9 +2092,9 @@ void ShadowSceneNode_EnableTestLight()
 }
 
 // @f4 0x142811e10  bsshader/ShadowSceneNode.cpp:2914
-void ShadowSceneNode_ClearVisibilityData(void* self)
+void ShadowSceneNode_ClearVisibilityData(ShadowSceneNode* self)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x238) = 0;
+    self->pBSPortalGraph = nullptr;
 }
 
 // @f4 0x1428126c0  bsshader/ShadowSceneNode.cpp:3295
@@ -3097,9 +3100,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ShadowSceneNode_lambda_59a0ba7f_operator_call(HandleOwner* owner, void** aHandle)
+bool ShadowSceneNode_lambda_59a0ba7f_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -4147,6 +4150,8 @@ OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef**
 
 // @f4 0x142816f60
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {
+struct NiPointer_BSDFDecal { layout::BSDeferredDecal_BSDFDecal* m_pObject; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4161,13 +4166,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(NiPointer_BSDFDecal* self, uint32_t flags) {
+    layout::BSDeferredDecal_BSDFDecal* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -4189,13 +4194,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSLight_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSLight_scalar_deleting_dtor(layout::NiPointer_BSLight* self, uint32_t flags) {
+    BSLight* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

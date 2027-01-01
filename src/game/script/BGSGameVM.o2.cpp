@@ -17,6 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/BSTMessageQueue.h"
 #include "enums/BSContainer.h"
+#include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
 
 // @f4 0x1413838c0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Object {
@@ -231,6 +232,8 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatter
 
 // @f4 0x141383cc0  game/script/BGSGameVM.cpp:246
 namespace ns_BaseCallbackAdapter_StartMultiDispatch {
+struct BaseCallbackAdapter { char pad00[0x10]; BSSpinLock DataLock; unsigned int WaitingCalls; };   // the members used here
+
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -238,13 +241,13 @@ struct SpinLockGuard {
 };
 
 
-void BaseCallbackAdapter_StartMultiDispatch(int64_t self)
+void BaseCallbackAdapter_StartMultiDispatch(BaseCallbackAdapter* self)
 {
   uint32_t *value1;
 
-  value1 = (uint32_t *)(self + 0x10);
+  value1 = (uint32_t *)(&self->DataLock);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  *(int *)(self + 0x18) = *(int *)(self + 0x18) + 1;
+  self->WaitingCalls = self->WaitingCalls + 1;
 
   return;
 }
@@ -544,9 +547,9 @@ void BSTObjectArena_dtor_ReadableStringTable(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_unique_ptr_Delete_BSScript(void* apArg1)
+void std_unique_ptr_Delete_BSScript(layout::std_unique_ptr_BSTObjectArena_StringTableScrapPage* apArg1)
 {
-    void* arg1 = *(void**)apArg1;
+    void* arg1 = apArg1->_Myptr;
     if (arg1 != 0)
     {
         BSTObjectArena_dtor_ReadableStringTable(arg1);

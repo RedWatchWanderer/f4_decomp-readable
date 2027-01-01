@@ -979,13 +979,13 @@ struct EntryOwner
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
     unsigned char bresult;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
     bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
     while (bresult == 0)
@@ -2066,6 +2066,8 @@ unsigned int AnimationStanceData<AnimationBoneTransform>::AddFireLocationData(
 
 // @f4 0x1416b0650  bsanimation/AnimationStanceData.cpp:382
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData {
+struct BSTPoint2_char { char x; char y; };   // the members used here
+
 struct Item
 {
     uint8_t unknown000[0x1c];
@@ -2087,9 +2089,9 @@ struct Object
 
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(void* target, Item* item);
 
-void AnimationStanceData_AnimationBoneTransform_AddFireLocationData(Object* object, uint32_t auiFireLocationIndex, const int8_t* arGridLocation, void* arFireLocationTransformData)
+void AnimationStanceData_AnimationBoneTransform_AddFireLocationData(Object* object, uint32_t auiFireLocationIndex, const BSTPoint2_char* arGridLocation, void* arFireLocationTransformData)
 {
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, &object->entries[auiFireLocationIndex].unknown038[(uint32_t)(arGridLocation[0] * object->entries[auiFireLocationIndex].unknown025 + arGridLocation[1])]);
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, &object->entries[auiFireLocationIndex].unknown038[(uint32_t)(static_cast<int8_t>(arGridLocation->x) * object->entries[auiFireLocationIndex].unknown025 + static_cast<int8_t>(arGridLocation->y))]);
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData
 

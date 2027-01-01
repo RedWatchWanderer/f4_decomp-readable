@@ -20,6 +20,11 @@
 #include "types/Scaleform_Render_D3D1x_RenderSync.h"
 #include "enums/Scaleform_Render_DrawModeType.h"
 #include "enums/Scaleform_Render_RenderTargetStatus.h"
+#include "layout/MatrixPoolImpl_DataHeader.h"
+#include "layout/Render_Matrix2x4_float.h"
+#include "layout/Render_Matrix3x4_float.h"
+#include "layout/Render_Matrix4x4_float.h"
+#include "layout/Render_Rect_int.h"
 
 // @f4 0x142145990  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -467,6 +472,35 @@ void* Scaleform_Render_D3D1x_HAL_ctor(HAL* apArg1, void* commandQueue, void* arM
 
 // @f4 0x142146630
 namespace ns_Scaleform_Render_MatrixState_ctor_D3D1x_HAL {
+class HAL;
+class StereoImplBase;
+struct Ptr_StereoImplBase { StereoImplBase* pObject; };   // the members used here
+struct MatrixState   // the members used here
+{
+    char pad00[0x10];
+    layout::Render_Matrix2x4_float View2D;   // 0x10
+    layout::Render_Matrix3x4_float View3D;   // 0x30
+    layout::Render_Matrix4x4_float Proj3D;   // 0x60
+    layout::Render_Matrix4x4_float Proj3DLeft;   // 0xa0
+    layout::Render_Matrix4x4_float Proj3DRight;   // 0xe0
+    layout::Render_Matrix2x4_float User;   // 0x120
+    layout::Render_Matrix2x4_float User3D;   // 0x140
+    layout::Render_Matrix2x4_float Orient2D;   // 0x160
+    layout::Render_Matrix4x4_float Orient3D;   // 0x180
+    char pad1c0[0x20];
+    layout::Render_Matrix2x4_float UserView;   // 0x1e0
+    layout::Render_Matrix4x4_float UVPO;   // 0x200
+    layout::Render_Matrix4x4_float ViewRectCompensated3D;   // 0x240
+    bool UVPOChanged;   // 0x280
+    bool OrientationSet;   // 0x281
+    char pad282[0x2];
+    int S3DDisplay;   // 0x284
+    Ptr_StereoImplBase S3DImpl;   // 0x288
+    HAL* pHAL;   // 0x290
+    char pad298[0x8];
+    layout::Render_Matrix2x4_float FullViewportMVP;   // 0x2a0
+};
+
 extern uint8_t Scaleform_RefCountImplCore_vftable;
 extern uint8_t Scaleform_Render_MatrixState_vftable;
 void Scaleform_RefCountImpl_AddRef(uint8_t *);
@@ -484,178 +518,178 @@ struct Rect4 {
     Rect4 &operator=(const Rect4 &r) { Set(r.x1, r.y1, r.x2, r.y2); return *this; }
 };
 
-uint8_t * Scaleform_Render_MatrixState_ctor_D3D1x_HAL(uint8_t *self,uint8_t *a1)
+MatrixState* Scaleform_Render_MatrixState_ctor_D3D1x_HAL(MatrixState* self,MatrixState* a1)
 {
     RefCountHead *head = (RefCountHead *)self;
     head->vtable = &Scaleform_RefCountImplCore_vftable;
     head->refCount = 1;
     head->vtable = &Scaleform_Render_MatrixState_vftable;
-    *(uint32_t *)(self + 0x10) = *(uint32_t *)(a1 + 0x10);
-    *(uint32_t *)(self + 0x14) = *(uint32_t *)(a1 + 0x14);
-    *(uint32_t *)(self + 0x18) = *(uint32_t *)(a1 + 0x18);
-    *(uint32_t *)(self + 0x1c) = *(uint32_t *)(a1 + 0x1c);
-    *(uint32_t *)(self + 0x20) = *(uint32_t *)(a1 + 0x20);
-    *(uint32_t *)(self + 0x24) = *(uint32_t *)(a1 + 0x24);
-    *(uint32_t *)(self + 0x28) = *(uint32_t *)(a1 + 0x28);
-    *(uint32_t *)(self + 0x2c) = *(uint32_t *)(a1 + 0x2c);
-    *(uint32_t *)(self + 0x30) = *(uint32_t *)(a1 + 0x30);
-    *(uint32_t *)(self + 0x34) = *(uint32_t *)(a1 + 0x34);
-    *(uint32_t *)(self + 0x38) = *(uint32_t *)(a1 + 0x38);
-    *(uint32_t *)(self + 0x3c) = *(uint32_t *)(a1 + 0x3c);
-    *(uint32_t *)(self + 0x40) = *(uint32_t *)(a1 + 0x40);
-    *(uint32_t *)(self + 0x44) = *(uint32_t *)(a1 + 0x44);
-    *(uint32_t *)(self + 0x48) = *(uint32_t *)(a1 + 0x48);
-    *(uint32_t *)(self + 0x4c) = *(uint32_t *)(a1 + 0x4c);
-    *(uint32_t *)(self + 0x50) = *(uint32_t *)(a1 + 0x50);
-    *(uint32_t *)(self + 0x54) = *(uint32_t *)(a1 + 0x54);
-    *(uint32_t *)(self + 0x58) = *(uint32_t *)(a1 + 0x58);
-    *(uint32_t *)(self + 0x5c) = *(uint32_t *)(a1 + 0x5c);
-    *(uint32_t *)(self + 0x60) = *(uint32_t *)(a1 + 0x60);
-    *(uint32_t *)(self + 100) = *(uint32_t *)(a1 + 100);
-    *(uint32_t *)(self + 0x68) = *(uint32_t *)(a1 + 0x68);
-    *(uint32_t *)(self + 0x6c) = *(uint32_t *)(a1 + 0x6c);
-    *(uint32_t *)(self + 0x70) = *(uint32_t *)(a1 + 0x70);
-    *(uint32_t *)(self + 0x74) = *(uint32_t *)(a1 + 0x74);
-    *(uint32_t *)(self + 0x78) = *(uint32_t *)(a1 + 0x78);
-    *(uint32_t *)(self + 0x7c) = *(uint32_t *)(a1 + 0x7c);
-    *(uint32_t *)(self + 0x80) = *(uint32_t *)(a1 + 0x80);
-    *(uint32_t *)(self + 0x84) = *(uint32_t *)(a1 + 0x84);
-    *(uint32_t *)(self + 0x88) = *(uint32_t *)(a1 + 0x88);
-    *(uint32_t *)(self + 0x8c) = *(uint32_t *)(a1 + 0x8c);
-    *(uint32_t *)(self + 0x90) = *(uint32_t *)(a1 + 0x90);
-    *(uint32_t *)(self + 0x94) = *(uint32_t *)(a1 + 0x94);
-    *(uint32_t *)(self + 0x98) = *(uint32_t *)(a1 + 0x98);
-    *(uint32_t *)(self + 0x9c) = *(uint32_t *)(a1 + 0x9c);
-    *(uint32_t *)(self + 0xa0) = *(uint32_t *)(a1 + 0xa0);
-    *(uint32_t *)(self + 0xa4) = *(uint32_t *)(a1 + 0xa4);
-    *(uint32_t *)(self + 0xa8) = *(uint32_t *)(a1 + 0xa8);
-    *(uint32_t *)(self + 0xac) = *(uint32_t *)(a1 + 0xac);
-    *(uint32_t *)(self + 0xb0) = *(uint32_t *)(a1 + 0xb0);
-    *(uint32_t *)(self + 0xb4) = *(uint32_t *)(a1 + 0xb4);
-    *(uint32_t *)(self + 0xb8) = *(uint32_t *)(a1 + 0xb8);
-    *(uint32_t *)(self + 0xbc) = *(uint32_t *)(a1 + 0xbc);
-    *(uint32_t *)(self + 0xc0) = *(uint32_t *)(a1 + 0xc0);
-    *(uint32_t *)(self + 0xc4) = *(uint32_t *)(a1 + 0xc4);
-    *(uint32_t *)(self + 200) = *(uint32_t *)(a1 + 200);
-    *(uint32_t *)(self + 0xcc) = *(uint32_t *)(a1 + 0xcc);
-    *(uint32_t *)(self + 0xd0) = *(uint32_t *)(a1 + 0xd0);
-    *(uint32_t *)(self + 0xd4) = *(uint32_t *)(a1 + 0xd4);
-    *(uint32_t *)(self + 0xd8) = *(uint32_t *)(a1 + 0xd8);
-    *(uint32_t *)(self + 0xdc) = *(uint32_t *)(a1 + 0xdc);
-    *(uint32_t *)(self + 0xe0) = *(uint32_t *)(a1 + 0xe0);
-    *(uint32_t *)(self + 0xe4) = *(uint32_t *)(a1 + 0xe4);
-    *(uint32_t *)(self + 0xe8) = *(uint32_t *)(a1 + 0xe8);
-    *(uint32_t *)(self + 0xec) = *(uint32_t *)(a1 + 0xec);
-    *(uint32_t *)(self + 0xf0) = *(uint32_t *)(a1 + 0xf0);
-    *(uint32_t *)(self + 0xf4) = *(uint32_t *)(a1 + 0xf4);
-    *(uint32_t *)(self + 0xf8) = *(uint32_t *)(a1 + 0xf8);
-    *(uint32_t *)(self + 0xfc) = *(uint32_t *)(a1 + 0xfc);
-    *(uint32_t *)(self + 0x100) = *(uint32_t *)(a1 + 0x100);
-    *(uint32_t *)(self + 0x104) = *(uint32_t *)(a1 + 0x104);
-    *(uint32_t *)(self + 0x108) = *(uint32_t *)(a1 + 0x108);
-    *(uint32_t *)(self + 0x10c) = *(uint32_t *)(a1 + 0x10c);
-    *(uint32_t *)(self + 0x110) = *(uint32_t *)(a1 + 0x110);
-    *(uint32_t *)(self + 0x114) = *(uint32_t *)(a1 + 0x114);
-    *(uint32_t *)(self + 0x118) = *(uint32_t *)(a1 + 0x118);
-    *(uint32_t *)(self + 0x11c) = *(uint32_t *)(a1 + 0x11c);
-    *(uint32_t *)(self + 0x120) = *(uint32_t *)(a1 + 0x120);
-    *(uint32_t *)(self + 0x124) = *(uint32_t *)(a1 + 0x124);
-    *(uint32_t *)(self + 0x128) = *(uint32_t *)(a1 + 0x128);
-    *(uint32_t *)(self + 300) = *(uint32_t *)(a1 + 300);
-    *(uint32_t *)(self + 0x130) = *(uint32_t *)(a1 + 0x130);
-    *(uint32_t *)(self + 0x134) = *(uint32_t *)(a1 + 0x134);
-    *(uint32_t *)(self + 0x138) = *(uint32_t *)(a1 + 0x138);
-    *(uint32_t *)(self + 0x13c) = *(uint32_t *)(a1 + 0x13c);
-    *(uint32_t *)(self + 0x140) = *(uint32_t *)(a1 + 0x140);
-    *(uint32_t *)(self + 0x144) = *(uint32_t *)(a1 + 0x144);
-    *(uint32_t *)(self + 0x148) = *(uint32_t *)(a1 + 0x148);
-    *(uint32_t *)(self + 0x14c) = *(uint32_t *)(a1 + 0x14c);
-    *(uint32_t *)(self + 0x150) = *(uint32_t *)(a1 + 0x150);
-    *(uint32_t *)(self + 0x154) = *(uint32_t *)(a1 + 0x154);
-    *(uint32_t *)(self + 0x158) = *(uint32_t *)(a1 + 0x158);
-    *(uint32_t *)(self + 0x15c) = *(uint32_t *)(a1 + 0x15c);
-    *(uint32_t *)(self + 0x160) = *(uint32_t *)(a1 + 0x160);
-    *(uint32_t *)(self + 0x164) = *(uint32_t *)(a1 + 0x164);
-    *(uint32_t *)(self + 0x168) = *(uint32_t *)(a1 + 0x168);
-    *(uint32_t *)(self + 0x16c) = *(uint32_t *)(a1 + 0x16c);
-    *(uint32_t *)(self + 0x170) = *(uint32_t *)(a1 + 0x170);
-    *(uint32_t *)(self + 0x174) = *(uint32_t *)(a1 + 0x174);
-    *(uint32_t *)(self + 0x178) = *(uint32_t *)(a1 + 0x178);
-    *(uint32_t *)(self + 0x17c) = *(uint32_t *)(a1 + 0x17c);
-    *(uint32_t *)(self + 0x180) = *(uint32_t *)(a1 + 0x180);
-    *(uint32_t *)(self + 0x184) = *(uint32_t *)(a1 + 0x184);
-    *(uint32_t *)(self + 0x188) = *(uint32_t *)(a1 + 0x188);
-    *(uint32_t *)(self + 0x18c) = *(uint32_t *)(a1 + 0x18c);
-    *(uint32_t *)(self + 400) = *(uint32_t *)(a1 + 400);
-    *(uint32_t *)(self + 0x194) = *(uint32_t *)(a1 + 0x194);
-    *(uint32_t *)(self + 0x198) = *(uint32_t *)(a1 + 0x198);
-    *(uint32_t *)(self + 0x19c) = *(uint32_t *)(a1 + 0x19c);
-    *(uint32_t *)(self + 0x1a0) = *(uint32_t *)(a1 + 0x1a0);
-    *(uint32_t *)(self + 0x1a4) = *(uint32_t *)(a1 + 0x1a4);
-    *(uint32_t *)(self + 0x1a8) = *(uint32_t *)(a1 + 0x1a8);
-    *(uint32_t *)(self + 0x1ac) = *(uint32_t *)(a1 + 0x1ac);
-    *(uint32_t *)(self + 0x1b0) = *(uint32_t *)(a1 + 0x1b0);
-    *(uint32_t *)(self + 0x1b4) = *(uint32_t *)(a1 + 0x1b4);
-    *(uint32_t *)(self + 0x1b8) = *(uint32_t *)(a1 + 0x1b8);
-    *(uint32_t *)(self + 0x1bc) = *(uint32_t *)(a1 + 0x1bc);
-    *(Rect4 *)(self + 0x1c0) = *(Rect4 *)(a1 + 0x1c0);
-    *(Rect4 *)(self + 0x1d0) = *(Rect4 *)(a1 + 0x1d0);
-    *(uint32_t *)(self + 0x1e0) = *(uint32_t *)(a1 + 0x1e0);
-    *(uint32_t *)(self + 0x1e4) = *(uint32_t *)(a1 + 0x1e4);
-    *(uint32_t *)(self + 0x1e8) = *(uint32_t *)(a1 + 0x1e8);
-    *(uint32_t *)(self + 0x1ec) = *(uint32_t *)(a1 + 0x1ec);
-    *(uint32_t *)(self + 0x1f0) = *(uint32_t *)(a1 + 0x1f0);
-    *(uint32_t *)(self + 500) = *(uint32_t *)(a1 + 500);
-    *(uint32_t *)(self + 0x1f8) = *(uint32_t *)(a1 + 0x1f8);
-    *(uint32_t *)(self + 0x1fc) = *(uint32_t *)(a1 + 0x1fc);
-    *(uint32_t *)(self + 0x200) = *(uint32_t *)(a1 + 0x200);
-    *(uint32_t *)(self + 0x204) = *(uint32_t *)(a1 + 0x204);
-    *(uint32_t *)(self + 0x208) = *(uint32_t *)(a1 + 0x208);
-    *(uint32_t *)(self + 0x20c) = *(uint32_t *)(a1 + 0x20c);
-    *(uint32_t *)(self + 0x210) = *(uint32_t *)(a1 + 0x210);
-    *(uint32_t *)(self + 0x214) = *(uint32_t *)(a1 + 0x214);
-    *(uint32_t *)(self + 0x218) = *(uint32_t *)(a1 + 0x218);
-    *(uint32_t *)(self + 0x21c) = *(uint32_t *)(a1 + 0x21c);
-    *(uint32_t *)(self + 0x220) = *(uint32_t *)(a1 + 0x220);
-    *(uint32_t *)(self + 0x224) = *(uint32_t *)(a1 + 0x224);
-    *(uint32_t *)(self + 0x228) = *(uint32_t *)(a1 + 0x228);
-    *(uint32_t *)(self + 0x22c) = *(uint32_t *)(a1 + 0x22c);
-    *(uint32_t *)(self + 0x230) = *(uint32_t *)(a1 + 0x230);
-    *(uint32_t *)(self + 0x234) = *(uint32_t *)(a1 + 0x234);
-    *(uint32_t *)(self + 0x238) = *(uint32_t *)(a1 + 0x238);
-    *(uint32_t *)(self + 0x23c) = *(uint32_t *)(a1 + 0x23c);
-    *(uint32_t *)(self + 0x240) = *(uint32_t *)(a1 + 0x240);
-    *(uint32_t *)(self + 0x244) = *(uint32_t *)(a1 + 0x244);
-    *(uint32_t *)(self + 0x248) = *(uint32_t *)(a1 + 0x248);
-    *(uint32_t *)(self + 0x24c) = *(uint32_t *)(a1 + 0x24c);
-    *(uint32_t *)(self + 0x250) = *(uint32_t *)(a1 + 0x250);
-    *(uint32_t *)(self + 0x254) = *(uint32_t *)(a1 + 0x254);
-    *(uint32_t *)(self + 600) = *(uint32_t *)(a1 + 600);
-    *(uint32_t *)(self + 0x25c) = *(uint32_t *)(a1 + 0x25c);
-    *(uint32_t *)(self + 0x260) = *(uint32_t *)(a1 + 0x260);
-    *(uint32_t *)(self + 0x264) = *(uint32_t *)(a1 + 0x264);
-    *(uint32_t *)(self + 0x268) = *(uint32_t *)(a1 + 0x268);
-    *(uint32_t *)(self + 0x26c) = *(uint32_t *)(a1 + 0x26c);
-    *(uint32_t *)(self + 0x270) = *(uint32_t *)(a1 + 0x270);
-    *(uint32_t *)(self + 0x274) = *(uint32_t *)(a1 + 0x274);
-    *(uint32_t *)(self + 0x278) = *(uint32_t *)(a1 + 0x278);
-    *(uint32_t *)(self + 0x27c) = *(uint32_t *)(a1 + 0x27c);
-    self[0x280] = a1[0x280];
-    self[0x281] = a1[0x281];
-    *(uint32_t *)(self + 0x284) = *(uint32_t *)(a1 + 0x284);
-    if (*(uint8_t **)(a1 + 0x288) != 0) {
-        Scaleform_RefCountImpl_AddRef(*(uint8_t **)(a1 + 0x288));
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->View2D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->View2D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->View3D.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->View3D.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3D.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3D.M[3][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DLeft.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DLeft.M[3][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->Proj3DRight.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->Proj3DRight.M[3][3]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->User.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->User.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->User.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->User.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->User.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->User.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->User.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->User.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->User.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->User3D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->User3D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient2D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient2D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->Orient3D.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->Orient3D.M[3][3]);
+    *(Rect4 *)(reinterpret_cast<uint8_t*>(self) + 0x1c0) = *(Rect4 *)(reinterpret_cast<uint8_t*>(a1) + 0x1c0);
+    *(Rect4 *)(reinterpret_cast<uint8_t*>(self) + 0x1d0) = *(Rect4 *)(reinterpret_cast<uint8_t*>(a1) + 0x1d0);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->UserView.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->UserView.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->UVPO.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->UVPO.M[3][3]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[1][3]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[2][0]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[2][0]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[2][1]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[2][1]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[2][2]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[2][2]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[2][3]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[2][3]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[3][0]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[3][0]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[3][1]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[3][1]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[3][2]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[3][2]);
+    *reinterpret_cast<uint32_t*>(&self->ViewRectCompensated3D.M[3][3]) = *reinterpret_cast<uint32_t*>(&a1->ViewRectCompensated3D.M[3][3]);
+    self->UVPOChanged = a1->UVPOChanged;
+    self->OrientationSet = a1->OrientationSet;
+    self->S3DDisplay = a1->S3DDisplay;
+    if (a1->S3DImpl.pObject != 0) {
+        Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint8_t*>(a1->S3DImpl.pObject));
     }
-    *(uint64_t *)(self + 0x288) = *(uint64_t *)(a1 + 0x288);
-    *(uint64_t *)(self + 0x290) = *(uint64_t *)(a1 + 0x290);
-    *(uint32_t *)(self + 0x2a0) = *(uint32_t *)(a1 + 0x2a0);
-    *(uint32_t *)(self + 0x2a4) = *(uint32_t *)(a1 + 0x2a4);
-    *(uint32_t *)(self + 0x2a8) = *(uint32_t *)(a1 + 0x2a8);
-    *(uint32_t *)(self + 0x2ac) = *(uint32_t *)(a1 + 0x2ac);
-    *(uint32_t *)(self + 0x2b0) = *(uint32_t *)(a1 + 0x2b0);
-    *(uint32_t *)(self + 0x2b4) = *(uint32_t *)(a1 + 0x2b4);
-    *(uint32_t *)(self + 0x2b8) = *(uint32_t *)(a1 + 0x2b8);
-    *(uint32_t *)(self + 700) = *(uint32_t *)(a1 + 700);
+    self->S3DImpl.pObject = a1->S3DImpl.pObject;
+    self->pHAL = a1->pHAL;
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[0][0]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[0][0]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[0][1]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[0][1]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[0][2]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[0][2]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[0][3]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[0][3]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[1][0]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[1][0]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[1][1]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[1][1]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[1][2]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[1][2]);
+    *reinterpret_cast<uint32_t*>(&self->FullViewportMVP.M[1][3]) = *reinterpret_cast<uint32_t*>(&a1->FullViewportMVP.M[1][3]);
     return self;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_ctor_D3D1x_HAL
@@ -6117,11 +6151,11 @@ Cxform ProfileViews::GetCxform(const Cxform& cx) const
 // @f4 0x14214c7f0  Scaleform/render/Render_MatrixPool.h:242
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(int64_t self)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(layout::MatrixPoolImpl_DataHeader* self)
 {
   return (int64_t)
-         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)[(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5] << 4) +
-         0x10 + self;
+         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)[(uint64_t)(self->Format & 0xf) * 5] << 4) +
+         0x10 + reinterpret_cast<int64_t>(self);
 }
 
 // @f4 0x14214c820  Scaleform/render/Render_MatrixPool.h:271
@@ -6164,12 +6198,12 @@ namespace Scaleform
 // @f4 0x14214c850  Scaleform/render/Render_MatrixPool.h:237
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t self,int index)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(layout::MatrixPoolImpl_DataHeader* self,int index)
 {
   return (int64_t)
          (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)
-                           [(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5 + (int64_t)index] <<
-              4) + 0x10 + self;
+                           [(uint64_t)(self->Format & 0xf) * 5 + (int64_t)index] <<
+              4) + 0x10 + reinterpret_cast<int64_t>(self);
 }
 
 // @f4 0x14214c880  Scaleform/render/Render_MatrixPool.h:235
@@ -7772,12 +7806,16 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_StrideArray_Get
 }   // namespace ns_Scaleform_Render_StrideArray_GetSize
 
 // @f4 0x14214d230  Scaleform/render/render_buffer.h:188
-int * Scaleform_Render_RenderTarget_GetSize(int64_t argument1,int *argument2)
+namespace ns_Scaleform_Render_RenderTarget_GetSize {
+struct RenderTarget { char pad00[0x30]; layout::Render_Rect_int ViewRect; };   // the members used here
+
+int * Scaleform_Render_RenderTarget_GetSize(RenderTarget* argument1,int *argument2)
 {
-  *argument2 = *(int *)(argument1 + 0x38) - *(int *)(argument1 + 0x30);
-  argument2[1] = *(int *)(argument1 + 0x3c) - *(int *)(argument1 + 0x34);
+  *argument2 = argument1->ViewRect.x2 - argument1->ViewRect.x1;
+  argument2[1] = argument1->ViewRect.y2 - argument1->ViewRect.y1;
   return argument2;
 }
+}   // namespace ns_Scaleform_Render_RenderTarget_GetSize
 
 // @f4 0x14214d250  Scaleform/render/Render_Primitive.h:678
 namespace ns_Scaleform_Render_PrimitiveFill_GetSolidColor {
@@ -8050,12 +8088,12 @@ unsigned char Scaleform_Render_PrimitiveFillData_GetTextureMatrixCount(const Sca
 // @f4 0x14214d390  Scaleform/render/Render_MatrixPool.h:243
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t self,int e)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(layout::MatrixPoolImpl_DataHeader* self,int e)
 {
   return (int64_t)
          (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)
-                           [(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5 + (int64_t)e] <<
-              4) + 0x10 + self;
+                           [(uint64_t)(self->Format & 0xf) * 5 + (int64_t)e] <<
+              4) + 0x10 + reinterpret_cast<int64_t>(self);
 }
 
 // @f4 0x14214d3c0  Scaleform/render/Render_MatrixPool.h:273
@@ -8271,11 +8309,11 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserData(Holder** holder)
 // @f4 0x14214d4f0  Scaleform/render/Render_MatrixPool.h:239
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t self)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(layout::MatrixPoolImpl_DataHeader* self)
 {
   return (int64_t)
-         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5] << 4) +
-         0x10 + self;
+         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(self->Format & 0xf) * 5] << 4) +
+         0x10 + reinterpret_cast<int64_t>(self);
 }
 
 // @f4 0x14214d520  Scaleform/render/Render_MatrixPool.h:268

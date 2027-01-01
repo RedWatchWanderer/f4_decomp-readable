@@ -17,6 +17,7 @@
 #include "types/hkPackfileData.h"
 #include "types/hkBuiltinTypeRegistry.h"
 #include "types/hkDataObjectImpl.h"
+#include "types/hkDataObject_Value.h"
 
 // @f4 0x1417db800  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:480
 namespace ns_hkDataObjectUtil_toResource {
@@ -1393,11 +1394,11 @@ void hkPackfileData::addChunk(void* p, int n, HK_MEMORY_CLASS c) {
 // @f4 0x1417dd160  Havok/common/serialize/data/hkDataObject.inl:215
 namespace ns_hkDataObject_Value_asArray {
 
-int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
+int64_t * hkDataObject_Value_asArray(hkDataObject_Value* argument1,int64_t *argument2)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((hkDataObjectImpl *)*argument1)->asArray((const _hkDataObject_MemberHandle *)argument1[1]);
+  value1 = (uint64_t)((hkDataObjectImpl *)argument1->m_impl)->asArray((const _hkDataObject_MemberHandle *)argument1->m_handle);
   *argument2 = value1;
   if (value1 != 0) {
     *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
@@ -1408,69 +1409,82 @@ int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 }   // namespace ns_hkDataObject_Value_asArray
 
 // @f4 0x1417dd200  Havok/common/base/container/pointermap/hkMap.cxx:56
-void hkMapBase_clear_int(int64_t *self)
+namespace ns_hkMapBase_clear_int {
+struct Pair;
+struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_clear_int(hkMapBase_hkDataObject_Handle* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x18;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
+}   // namespace ns_hkMapBase_clear_int
 
 // @f4 0x1417dd230  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
-void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *self)
+struct Pair;
+struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase_hkDataObject_Handle* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x20;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd260  Havok/common/base/container/pointermap/hkMap.cxx:56
-void hkMapBase_clear_Copier(int64_t *self)
+namespace ns_hkMapBase_clear_Copier {
+struct Pair;
+struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+
+void hkMapBase_clear_Copier(hkMapBase_hkDataObject_Handle* self)
 {
   int value1;
   int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  value1 = self->m_hashMod + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
+      *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
       value3 = value3 + -1;
       index = index + 0x28;
     } while (value3 != 0);
   }
-  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
+  self->m_numElems = self->m_numElems & 0x80000000;
   return;
 }
+}   // namespace ns_hkMapBase_clear_Copier
 
 // @f4 0x1417dd290  Havok/common/serialize/util/hkserializemultimap.inl:68
 namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle {

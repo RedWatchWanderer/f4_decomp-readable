@@ -21,6 +21,42 @@
 #include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
 #include "types/Scaleform_Render_MeshProvider.h"
 #include "types/Scaleform_Render_ContextImpl_EntryData.h"
+#include "layout/AS3_Instances_fl_Namespace.h"
+#include "layout/AS3_SlotInfo.h"
+#include "layout/AS3_Value.h"
+#include "layout/AS3_ValueStack.h"
+#include "layout/ASStringNode.h"
+#include "layout/Abc_ClassTable.h"
+#include "layout/Abc_MbiInd.h"
+#include "layout/Abc_MetadataTable.h"
+#include "layout/Abc_MethodBodyTable.h"
+#include "layout/Abc_MethodTable.h"
+#include "layout/Abc_ScriptTable.h"
+#include "layout/Abc_TraitTable.h"
+#include "layout/ArrayData_ClassInfo.h"
+#include "layout/ArrayData_MetadataInfo.h"
+#include "layout/ArrayData_MethodBodyInfo.h"
+#include "layout/ArrayData_MethodInfo_AllocatorLH_POD_MethodInfo.h"
+#include "layout/ArrayData_ScriptInfo.h"
+#include "layout/ArrayData_TraitInfo.h"
+#include "layout/ArrayDefaultPolicy.h"
+#include "layout/ArrayLH_POD_ClassInfo.h"
+#include "layout/ArrayLH_POD_MetadataInfo.h"
+#include "layout/ArrayLH_POD_MethodBodyInfo.h"
+#include "layout/ArrayLH_POD_MethodInfo.h"
+#include "layout/ArrayLH_POD_ScriptInfo.h"
+#include "layout/ArrayLH_POD_TraitInfo.h"
+#include "layout/AutoPtr_ArrayLH_WeakPtr_DisplayObject.h"
+#include "layout/HashNode_int.h"
+#include "layout/InstanceTraits_Traits.h"
+#include "layout/KeyModifiers.h"
+#include "layout/Ptr_ASStringNode.h"
+#include "layout/Ptr_MovieDefImpl.h"
+#include "layout/Ptr_WeakPtrProxy.h"
+#include "layout/SlotContainerType_Pair.h"
+#include "layout/Slots_Pair.h"
+#include "layout/String.h"
+#include "layout/WeakPtr_DisplayObject.h"
 
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -1077,11 +1113,11 @@ struct Result {
     int64_t index;
 };
 
-extern "C" Result* Scaleform_HashSetBase_FindAlt_ulong(Cls* self, Result* result, void** key)
+extern "C" Result* Scaleform_HashSetBase_FindAlt_ulong(Cls* self, Result* result, layout::Ptr_ASStringNode* key)
 {
     void* node = self->unk00;
     if (node != nullptr) {
-        uint64_t hash = static_cast<uint64_t>(*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*key) + 0x1c)) & *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(node) + 8);
+        uint64_t hash = static_cast<uint64_t>(static_cast<uint32_t>(key->pObject->HashFlags)) & *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(node) + 8);
         int64_t idx = Scaleform_HashSetBase_findIndexCore_ulong(self, key, hash);
         if (idx >= 0) {
             result->index = idx;
@@ -11086,21 +11122,27 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef
 
 // @f4 0x14205b030  Scaleform/kernel/sf_hash.h:1147
-uint64_t Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All(uint64_t self, uint64_t src)
+namespace ns_Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All {
+struct Key { unsigned __int64 NsInd; __int64 NextMnInd; };   // the members used here
+struct SPtr_Namespace { layout::AS3_Instances_fl_Namespace* pObject; };   // the members used here
+struct HashNode { Key First; SPtr_Namespace Second; };   // the members used here
+
+uint64_t Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All(HashNode* self, HashNode* src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(src + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
+    const uint64_t value1 = src->First.NsInd;
+    self->First.NsInd = value1;
+    const uint64_t value3 = src->First.NextMnInd;
+    self->First.NextMnInd = value3;
+    layout::AS3_Instances_fl_Namespace* value5 = src->Second.pObject;
+    self->Second.pObject = value5;
     if (value5 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + 0x20);
-    *reinterpret_cast<uint32_t*>(value5 + 0x20) = ((value7 + 1) & 0x8fbfffffu);
-    return self;
+    const uint32_t value7 = value5->RefCount;
+    value5->RefCount = ((value7 + 1) & 0x8fbfffffu);
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All
 
 // @f4 0x14205b060  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_GFx_AS3_AbcMultinameHash_AS3_All_2 {
@@ -11559,36 +11601,47 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef
 
 // @f4 0x14205b340  Scaleform/kernel/sf_hash.h:1147
-uint64_t Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All(uint64_t self, uint64_t src)
+namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All {
+struct SPtr_Traits { layout::InstanceTraits_Traits* pObject; };   // the members used here
+struct HashNode_MbiInd { layout::Abc_MbiInd First; char pad04[0x4]; SPtr_Traits Second; };   // the members used here
+
+uint64_t Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All(HashNode_MbiInd* self, HashNode_MbiInd* src)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(src);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    const uint32_t value1 = src->First.Ind;
+    self->First.Ind = value1;
+    layout::InstanceTraits_Traits* value3 = src->Second.pObject;
+    self->Second.pObject = value3;
     if (value3 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value3 + 0x20);
-    *reinterpret_cast<uint32_t*>(value3 + 0x20) = ((value5 + 1) & 0x8fbfffffu);
-    return self;
+    const uint32_t value5 = value3->RefCount;
+    value3->RefCount = ((value5 + 1) & 0x8fbfffffu);
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All
 
 // @f4 0x14205b370  Scaleform/kernel/sf_hash.h:1148
-uint64_t Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All_2(uint64_t self, uint64_t src)
+namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All_2 {
+struct SPtr_Traits { layout::InstanceTraits_Traits* pObject; };   // the members used here
+struct HashNode_MbiInd { layout::Abc_MbiInd First; char pad04[0x4]; SPtr_Traits Second; };   // the members used here
+struct NodeRef { const layout::Abc_MbiInd* pFirst; const SPtr_Traits* pSecond; };   // the members used here
+
+uint64_t Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All_2(HashNode_MbiInd* self, NodeRef* src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
-    *reinterpret_cast<uint32_t*>(self) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value5;
+    const layout::Abc_MbiInd* value1 = src->pFirst;
+    const uint32_t value2 = value1->Ind;
+    self->First.Ind = value2;
+    const SPtr_Traits* value4 = src->pSecond;
+    layout::InstanceTraits_Traits* value5 = value4->pObject;
+    self->Second.pObject = value5;
     if (value5 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + 0x20);
-    *reinterpret_cast<uint32_t*>(value5 + 0x20) = ((value7 + 1) & 0x8fbfffffu);
-    return self;
+    const uint32_t value7 = value5->RefCount;
+    value5->RefCount = ((value7 + 1) & 0x8fbfffffu);
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All_2
 
 // @f4 0x14205b3a0  Scaleform/kernel/sf_hash.h:914
 Pointer* Scaleform_HashSet_ctor_ParagraphFormat(Pointer* ptr)
@@ -12086,18 +12139,24 @@ extern "C" Scaleform_HashsetCachedEntry_ctor_AS3_SPtr_GASRefCountBase_FixedSizeH
 }   // namespace ns_Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_AS3_All
 
 // @f4 0x14205b720  Scaleform/kernel/sf_hash.h:155
-uint64_t Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_fl_GlobalObjectScript_FixedSizeHash_int64(uint64_t self, uint64_t key, uint64_t next)
+namespace ns_Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_fl_GlobalObjectScript_FixedSizeHash_int64 {
+struct GlobalObjectScript { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_GlobalObjectScript { GlobalObjectScript* pObject; };   // the members used here
+struct HashsetCachedEntry { __int64 NextInChain; char pad08[0x8]; SPtr_GlobalObjectScript Value; };   // the members used here
+
+uint64_t Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_fl_GlobalObjectScript_FixedSizeHash_int64(HashsetCachedEntry* self, SPtr_GlobalObjectScript* key, uint64_t next)
 {
-    *reinterpret_cast<uint64_t*>(self) = next;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value2;
+    self->NextInChain = next;
+    GlobalObjectScript* value2 = key->pObject;
+    self->Value.pObject = value2;
     if (value2 == 0) {
-        return self;
+        return reinterpret_cast<uint64_t>(self);
     }
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2 + 0x20);
-    *reinterpret_cast<uint32_t*>(value2 + 0x20) = ((value4 + 1) & 0x8fbfffffu);
-    return self;
+    const uint32_t value4 = value2->RefCount;
+    value2->RefCount = ((value4 + 1) & 0x8fbfffffu);
+    return reinterpret_cast<uint64_t>(self);
 }
+}   // namespace ns_Scaleform_HashsetCachedEntry_ctor_GFx_AS3_SPtr_Instances_fl_GlobalObjectScript_FixedSizeHash_int64
 
 // @f4 0x14205b750  Scaleform/kernel/sf_hash.h:153
 struct Scaleform_HashsetCachedEntry_ctor_ASString_FixedSizeHash_Struct {
@@ -12758,6 +12817,10 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All(uint64_t 
 }
 
 // @f4 0x14205bc70  Scaleform/kernel/sf_hash.h:1201
+namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2 {
+struct HashsetNodeEntry { __int64 NextInChain; layout::HashNode_int Value; };   // the members used here
+struct NodeRef { const int* pFirst; const layout::AutoPtr_ArrayLH_WeakPtr_DisplayObject* pSecond; };   // the members used here
+
 // Stand-in for the entry's handle member: a pointer adopted from the source node plus a
 // one-byte counter that lives in the pointee. Assigning adopts the target, copies the
 // counter and clears the source's counter.
@@ -12777,17 +12840,18 @@ struct NodeHandle
   }
 };
 
-uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2(uint64_t *self,uint64_t *keyRef,uint64_t next)
+uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2(HashsetNodeEntry* self,NodeRef* keyRef,uint64_t next)
 {
   NodeHandle *value1;
-  NodeHandle &destHandle = *(NodeHandle *)&self[2];
+  NodeHandle &destHandle = *(NodeHandle *)&self->Value.Second;
 
-  *self = next;
-  *(uint32_t *)(self + 1) = *(uint32_t *)*keyRef;
-  value1 = (NodeHandle *)keyRef[1];
+  self->NextInChain = next;
+  self->Value.First = *(uint32_t *)keyRef->pFirst;
+  value1 = (NodeHandle *)keyRef->pSecond;
   destHandle = *value1;
-  return self;
+  return reinterpret_cast<uint64_t*>(self);
 }
+}   // namespace ns_Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2
 
 // @f4 0x14205bca0  Scaleform/kernel/sf_hash.h:1197
 struct Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_3_Struct
@@ -12849,13 +12913,18 @@ uintptr_t* InitializeWithIndirectQwordsAt0And8And10(uintptr_t* fields, const uin
 }
 
 // @f4 0x14205bd10  Scaleform/kernel/sf_hash.h:1197
+namespace ns_CopyQword0To0And8To8And10To10 {
+struct HashNode_ASStringNode { layout::ASStringNode* First; __int64 Second; };   // the members used here
+struct HashsetNodeEntry { __int64 NextInChain; HashNode_ASStringNode Value; };   // the members used here
+
 // src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8And10To10(uint64_t* dest, const uint64_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
-    return dest;
+uint64_t* CopyQword0To0And8To8And10To10(HashsetNodeEntry* dest, const HashsetNodeEntry* src) {
+    dest->NextInChain = src->NextInChain;
+    dest->Value.First = src->Value.First;
+    dest->Value.Second = src->Value.Second;
+    return reinterpret_cast<uint64_t*>(dest);
 }
+}   // namespace ns_CopyQword0To0And8To8And10To10
 
 // @f4 0x14205bd30  Scaleform/kernel/sf_hash.h:1199
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_MovieDefImpl_AS3_MovieRoot_LoadedMovieDefInfo_IdentityHash_int64 {
@@ -12890,6 +12959,9 @@ extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_GFx_MovieDefImpl_AS3_MovieRoot_L
 
 // @f4 0x14205bd80  Scaleform/kernel/sf_hash.h:1201
 namespace ns_Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef {
+struct LoadedMovieDefInfo { layout::Ptr_MovieDefImpl pMovieDef; unsigned int UseCnt; };   // the members used here
+struct NodeRef { layout::MovieDefImpl** pFirst; const LoadedMovieDefInfo* pSecond; };   // the members used here
+
 extern "C" void Scaleform_GFx_Resource_AddRef(void* self);
 
 struct Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef_Struct {
@@ -12900,18 +12972,18 @@ struct Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo
     uint32_t unk1c;
 };
 
-extern "C" Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef_Struct* Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef(Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef_Struct* self, void** keyRef, void* next)
+extern "C" Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef_Struct* Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef(Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef_Struct* self, NodeRef* keyRef, void* next)
 {
     self->unk00 = next;
-    void* p = *keyRef;
+    void* p = keyRef->pFirst;
     self->unk08 = *reinterpret_cast<void**>(p);
-    void** q = reinterpret_cast<void**>(keyRef[1]);
-    void* r = *q;
+    const LoadedMovieDefInfo* q = keyRef->pSecond;
+    void* r = q->pMovieDef.pObject;
     if (r != nullptr) {
         Scaleform_GFx_Resource_AddRef(r);
     }
-    self->unk10 = *q;
-    self->unk18 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(q) + 8);
+    self->unk10 = q->pMovieDef.pObject;
+    self->unk18 = q->UseCnt;
     return self;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_MovieDefImpl_MovieRoot_LoadedMovieDefInfo_NodeRef
@@ -13310,12 +13382,12 @@ extern "C" Cls* Scaleform_GFx_AS3_SH1_1_bool_ctor(uint8_t* out, Cls** _stack)
 // @f4 0x14205dc30  Scaleform/kernel/SF_RefCount.h:685
 extern "C" void* Scaleform_RefCountWeakSupportImpl_CreateWeakProxy(void* self);
 
-extern "C" void* Scaleform_WeakPtr_Scaleform_GFx_DisplayObject_ctor(void** self, void* arg)
+extern "C" void* Scaleform_WeakPtr_Scaleform_GFx_DisplayObject_ctor(layout::WeakPtr_DisplayObject* self, void* arg)
 {
     if (arg != nullptr) {
-        *self = Scaleform_RefCountWeakSupportImpl_CreateWeakProxy(arg);
+        self->pProxy.pObject = reinterpret_cast<layout::WeakPtrProxy*>(Scaleform_RefCountWeakSupportImpl_CreateWeakProxy(arg));
     } else {
-        *self = nullptr;
+        self->pProxy.pObject = nullptr;
     }
     return self;
 }
@@ -15563,6 +15635,23 @@ InitTarget* Scaleform_GFx_AS3_Abc_MethodBodyInfo_Exception_ctor(InitTarget* targ
 
 // @f4 0x14205fd60  Scaleform/gfx/as3/abc/AS3_Abc.h:1640
 namespace ns_Scaleform_GFx_AS3_Abc_File_ctor {
+struct ConstPool { char pad00[0xb8]; };   // the members used here
+struct File   // the members used here
+{
+    char pad00[0x10];
+    unsigned long DataSize;   // 0x10
+    char pad14[0x4];
+    layout::String Source;   // 0x18
+    char pad20[0x8];
+    ConstPool Const_Pool;   // 0x28
+    layout::Abc_MethodTable Methods;   // 0xe0
+    layout::Abc_MetadataTable Metadata;   // 0xf8
+    layout::Abc_TraitTable Traits;   // 0x110
+    layout::Abc_ClassTable AS3_Classes;   // 0x128
+    layout::Abc_ScriptTable Scripts;   // 0x140
+    layout::Abc_MethodBodyTable MethodBodies;   // 0x158
+};
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x14205fd60 (declaration types; members are read and written at byte offsets)
@@ -15578,32 +15667,32 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_GFx_AS3_Abc_File_ctor(uint8_t* self)
+uint64_t Scaleform_GFx_AS3_Abc_File_ctor(File* self)
 {
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
-    *(uint32_t*)(self + 0x10) = 0;
+    self->DataSize = 0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_AS3_Abc_File_vftable;
-    Scaleform_String_ctor_SF_String_2((self + 0x18));
-    Scaleform_GFx_AS3_Abc_ConstPool_ctor((self + 0x28));
-    *(uint64_t*)(self + 0xe0) = (uint64_t)0;
-    *(uint64_t*)(self + 0xe8) = (uint64_t)0;
-    *(uint64_t*)(self + 0xf0) = (uint64_t)0;
-    *(uint64_t*)(self + 0xf8) = (uint64_t)0;
-    *(uint64_t*)(self + 0x100) = (uint64_t)0;
-    *(uint64_t*)(self + 0x108) = (uint64_t)0;
-    *(uint64_t*)(self + 0x110) = (uint64_t)0;
-    *(uint64_t*)(self + 0x118) = (uint64_t)0;
-    *(uint64_t*)(self + 0x120) = (uint64_t)0;
-    *(uint64_t*)(self + 0x128) = (uint64_t)0;
-    *(uint64_t*)(self + 0x130) = (uint64_t)0;
-    *(uint64_t*)(self + 0x138) = (uint64_t)0;
-    *(uint64_t*)(self + 0x140) = (uint64_t)0;
-    *(uint64_t*)(self + 0x148) = (uint64_t)0;
-    *(uint64_t*)(self + 0x150) = (uint64_t)0;
-    *(uint64_t*)(self + 0x158) = (uint64_t)0;
-    *(uint64_t*)(self + 0x160) = (uint64_t)0;
-    *(uint64_t*)(self + 0x168) = (uint64_t)0;
+    Scaleform_String_ctor_SF_String_2((reinterpret_cast<uint8_t*>(&self->Source)));
+    Scaleform_GFx_AS3_Abc_ConstPool_ctor((reinterpret_cast<uint8_t*>(&self->Const_Pool)));
+    self->Methods.Info.Data.Data = nullptr;
+    self->Methods.Info.Data.Size = 0;
+    self->Methods.Info.Data.Policy.Capacity = 0;
+    self->Metadata.Info.Data.Data = nullptr;
+    self->Metadata.Info.Data.Size = 0;
+    self->Metadata.Info.Data.Policy.Capacity = 0;
+    self->Traits.TraitInfos.Data.Data = nullptr;
+    self->Traits.TraitInfos.Data.Size = 0;
+    self->Traits.TraitInfos.Data.Policy.Capacity = 0;
+    self->AS3_Classes.Info.Data.Data = nullptr;
+    self->AS3_Classes.Info.Data.Size = 0;
+    self->AS3_Classes.Info.Data.Policy.Capacity = 0;
+    self->Scripts.Info.Data.Data = nullptr;
+    self->Scripts.Info.Data.Size = 0;
+    self->Scripts.Info.Data.Policy.Capacity = 0;
+    self->MethodBodies.Info.Data.Data = nullptr;
+    self->MethodBodies.Info.Data.Size = 0;
+    self->MethodBodies.Info.Data.Policy.Capacity = 0;
     return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_File_ctor
@@ -16285,9 +16374,9 @@ Pair* Scaleform_GFx_AS3_MultinameHash_Key_ctor_bool_2_ASString(Pair* result, ASS
 
 // @f4 0x1420605c0  Scaleform/kernel/sf_keycodes.h:193
 // src: reasoned - stores a byte with its high bit set and returns its address.
-unsigned char* StoreByteWithHighBit(unsigned char* output, unsigned char value)
+layout::KeyModifiers* StoreByteWithHighBit(layout::KeyModifiers* output, unsigned char value)
 {
-    *output = value | 0x80;
+    output->States = value | 0x80;
     return output;
 }
 
@@ -17559,17 +17648,17 @@ ObjectInterface* Scaleform_GFx_Value_ObjectInterface_ctor(ObjectInterface* self,
 // @f4 0x142061ed0
 uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_AS3_All(uint64_t self, uint64_t arg2)
+layout::SlotContainerType_Pair* Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_AS3_All(layout::SlotContainerType_Pair* self, layout::SlotContainerType_Pair* arg2)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    layout::ASStringNode* value61 = arg2->Key.pObject;
     if (!(value61 == 0)) {
-        *reinterpret_cast<uint32_t*>(value61 + 0x18) = (*reinterpret_cast<const uint32_t*>(value61 + 0x18) + 1);
+        value61->RefCount = (value61->RefCount + 1);
     }
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = value201;
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>((arg2 + 16) - 0x8);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x8) = value351;
-    Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((self + 16), (arg2 + 16));
+    layout::ASStringNode* value201 = arg2->Key.pObject;
+    self->Key.pObject = value201;
+    const uint64_t value351 = arg2->Prev;
+    self->Prev = value351;
+    Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((reinterpret_cast<uint64_t>(&self->Value)), (reinterpret_cast<uint64_t>(&arg2->Value)));
     return self;
 }
 
@@ -17601,17 +17690,17 @@ Pair* Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_SlotInfo(Pair* container, vo
 // @f4 0x142061f50
 uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Slots_Pair_ctor_AS3_All(uint64_t self, uint64_t arg2)
+layout::Slots_Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_AS3_All(layout::Slots_Pair* self, layout::Slots_Pair* arg2)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    layout::ASStringNode* value61 = arg2->Key.pObject;
     if (!(value61 == 0)) {
-        *reinterpret_cast<uint32_t*>(value61 + 0x18) = (*reinterpret_cast<const uint32_t*>(value61 + 0x18) + 1);
+        value61->RefCount = (value61->RefCount + 1);
     }
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = value201;
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>((arg2 + 16) - 0x8);
-    *reinterpret_cast<uint64_t*>((self + 16) - 0x8) = value351;
-    Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((self + 16), (arg2 + 16));
+    layout::ASStringNode* value201 = arg2->Key.pObject;
+    self->Key.pObject = value201;
+    const uint64_t value351 = arg2->Prev;
+    self->Prev = value351;
+    Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((reinterpret_cast<uint64_t>(&self->Value)), (reinterpret_cast<uint64_t>(&arg2->Value)));
     return self;
 }
 
@@ -17626,13 +17715,13 @@ struct Pair {
     uint64_t Value_pNs;
 };
 
-extern "C" Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_SlotInfo(Pair* self, void* _1, void** _2)
+extern "C" Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_SlotInfo(Pair* self, void* _1, layout::Ptr_ASStringNode* _2)
 {
-    void* p = *_2;
+    layout::ASStringNode* p = _2->pObject;
     if (p != nullptr) {
-        ++*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
+        ++p->RefCount;
     }
-    void* q = *_2;
+    void* q = _2->pObject;
     uint8_t* rcx = reinterpret_cast<uint8_t*>(self) + 0x10;
     *reinterpret_cast<void**>(rcx - 0x10) = q;
     *reinterpret_cast<uint64_t*>(rcx - 8) = 0xFFFFFFFFFFFFFFFFULL;
@@ -18847,30 +18936,41 @@ void* Scaleform_GFx_AS3_TR_ReadObject_ctor(ReadObject* self, void* vm, State* s)
 }   // namespace ns_Scaleform_GFx_AS3_TR_ReadObject_ctor
 
 // @f4 0x142062c10  Scaleform/gfx/as3/as3_vmread.h:340
-uint64_t Scaleform_GFx_AS3_StackReader_CheckObject(uint64_t, uint64_t);
+namespace ns_Scaleform_GFx_AS3_ReadObjectRef_ctor {
+struct VM { char pad00[0x40]; layout::AS3_ValueStack OpStack; };   // the members used here
+struct ReadObjectRef { VM* VMRef; layout::AS3_ValueStack* OpStack; layout::AS3_Value* ArgObject; };   // the members used here
 
-uint64_t Scaleform_GFx_AS3_ReadObjectRef_ctor(uint64_t self, uint64_t vm)
+uint64_t Scaleform_GFx_AS3_StackReader_CheckObject(uint64_t, layout::AS3_Value*);
+
+ReadObjectRef* Scaleform_GFx_AS3_ReadObjectRef_ctor(ReadObjectRef* self, VM* vm)
 {
-    *reinterpret_cast<uint64_t*>(self) = vm;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = vm + 0x40;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(vm + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value3;
-    Scaleform_GFx_AS3_StackReader_CheckObject(self, value3);
+    self->VMRef = vm;
+    self->OpStack = reinterpret_cast<layout::AS3_ValueStack*>(reinterpret_cast<uint64_t>(vm) + 0x40);
+    layout::AS3_Value* value3 = vm->OpStack.pCurrent;
+    self->ArgObject = value3;
+    Scaleform_GFx_AS3_StackReader_CheckObject(reinterpret_cast<uint64_t>(self), value3);
     return self;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ReadObjectRef_ctor
 
 // @f4 0x142062c80  Scaleform/gfx/as3/as3_tracer.h:910
+namespace ns_Scaleform_GFx_AS3_TR_ReadValue_ctor {
+class State;
+class VM;
+struct ReadValue { VM* VMRef; State* StateRef; int Num; char pad14[0x4]; layout::AS3_Value ArgValue; };   // the members used here
+
 uint64_t Scaleform_ArrayBase_Pop_AS3(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_TR_ReadValue_ctor(uint64_t self, uint64_t vm, uint64_t s)
+ReadValue* Scaleform_GFx_AS3_TR_ReadValue_ctor(ReadValue* self, uint64_t vm, uint64_t s)
 {
-    *reinterpret_cast<uint64_t*>(self) = vm;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = s;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    Scaleform_ArrayBase_Pop_AS3(s + 0x38, self + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + 1);
+    self->VMRef = reinterpret_cast<VM*>(vm);
+    self->StateRef = reinterpret_cast<State*>(s);
+    self->Num = 0;
+    Scaleform_ArrayBase_Pop_AS3(s + 0x38, reinterpret_cast<uint64_t>(&self->ArgValue));
+    self->Num = (self->Num + 1);
     return self;
 }
+}   // namespace ns_Scaleform_GFx_AS3_TR_ReadValue_ctor
 
 // @f4 0x142062d30  Scaleform/gfx/as3/as3_tracer.h:987
 uint64_t Scaleform_ArrayBase_Pop_AS3(uint64_t, uint64_t);

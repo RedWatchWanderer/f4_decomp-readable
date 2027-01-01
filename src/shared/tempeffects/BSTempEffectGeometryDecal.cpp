@@ -27,16 +27,22 @@
 #include "types/BSTriShape.h"
 #include "types/NiNode.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "NiTransform.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1407305a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BSTempEffectGeometryDecal_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -904,12 +910,12 @@ void GeometryDecalLambda::operator()(uint32_t aSegment, uint32_t aSubSegment) co
 // @f4 0x140733650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -918,12 +924,12 @@ bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, uint
 // @f4 0x1407336d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_9af16878_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSTempEffectGeometryDecal_lambda_9af16878_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BSTempEffectGeometryDecal_lambda_9af16878_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1242,6 +1248,8 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor(uint64_t sel
 
 // @f4 0x140733c30  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor {
+struct BSTEAutoScrapPtr_unsigned_char { unsigned char* pBase; };   // the members used here
+
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1253,18 +1261,20 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTEAutoScrapPtr_unsigned_char_dtor(void* const* storage)
+void BSTEAutoScrapPtr_unsigned_char_dtor(const BSTEAutoScrapPtr_unsigned_char* storage)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, *storage);
+    ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor
 
 // @f4 0x140733c80  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor {
+struct BSTEAutoScrapPtr_unsigned_short { unsigned short* pBase; };   // the members used here
+
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1276,18 +1286,20 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTEAutoScrapPtr_unsigned_short_dtor(void* const* storage)
+void BSTEAutoScrapPtr_unsigned_short_dtor(const BSTEAutoScrapPtr_unsigned_short* storage)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, *storage);
+    ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor
 
 // @f4 0x140733cd0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor {
+struct BSTEAutoScrapPtr_unsigned_int { unsigned int* pBase; };   // the members used here
+
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1299,13 +1311,13 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTEAutoScrapPtr_unsigned_int_dtor(void* const* storage)
+void BSTEAutoScrapPtr_unsigned_int_dtor(const BSTEAutoScrapPtr_unsigned_int* storage)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, *storage);
+    ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor
 
@@ -1495,9 +1507,9 @@ void Obj::BSEffectShaderProperty_SetClampMode(uint8_t aeClampMode) {
 }
 
 // @f4 0x140733f80  gamebryo/corelibs/nimain/NiAVObject.inl:303
-void NiAVObject_SetWorldScale(void* self, float fScale)
+void NiAVObject_SetWorldScale(NiAVObject* self, float fScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xac) = fScale;
+    self->m_kWorld.m_fScale = fScale;
 }
 
 // @f4 0x140733f90  WindowsKits/8.0/include/um/directxmathconvert.inl:124

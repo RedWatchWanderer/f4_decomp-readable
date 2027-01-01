@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x1402abb20  shared/tesforms/character/BGSEquipIndex.cpp:27
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
@@ -13,10 +14,10 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* apSaveGameBuffer)
+extern "C" void BGSEquipIndex_SaveGame(BGSEquipIndex* value, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t val = *value;
+    uint32_t val = value->uiIndex;
     if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }

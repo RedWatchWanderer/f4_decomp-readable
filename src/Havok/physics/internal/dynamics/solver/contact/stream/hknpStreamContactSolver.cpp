@@ -17,16 +17,23 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpStreamContactJacobianUtil.h"
+#include "layout/hkArray_hknpBody.h"
+#include "layout/hkArray_hknpMotion.h"
+#include "layout/hknpBodyId.h"
+#include "layout/hknpBodyManager.h"
+#include "layout/hknpMotionManager.h"
+#include "layout/hknpStreamContactJacobian.h"
+#include "layout/hknpWorld.h"
 
 // @f4 0x1416b2a20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:313
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
-void *hknpStreamContactJacobianUtil_getJacModHdr(void *jh) {
-  const char *bytes = static_cast<const char *>(jh);
-  uint8_t third = bytes[3];
-  uint8_t second = bytes[2];
+void *hknpStreamContactJacobianUtil_getJacModHdr(layout::hknpStreamContactJacobian* jh) {
+  layout::hknpStreamContactJacobian* bytes = jh;
+  uint8_t third = bytes->m_frictionType;
+  uint8_t second = bytes->m_numPoints;
   int offset = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[third] + ((second + 2) << 5);
-  return static_cast<char *>(jh) + offset;
+  return reinterpret_cast<char *>(jh) + offset;
 }
 
 // @f4 0x1416b2a50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:346
@@ -729,24 +736,24 @@ void hknpStreamContactJacobianUtil::setDistances(const hknpSolverInfo& si, const
 }   // namespace ns_hknpStreamContactJacobianUtil_setDistances
 
 // @f4 0x1416b35e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:357
-uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh)
+uint32_t hknpStreamContactJacobianUtil_getCellIndexA(layout::hknpWorld* world, layout::hknpStreamContactJacobian* jh)
 {
-    const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(world + 0x20);
-    const int32_t value3 = *reinterpret_cast<const int32_t*>(value2 + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xe0);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
+    const int32_t value1 = jh->m_bodyA.m_value;
+    hknpBody* value2 = world->m_bodyManager.m_bodies.m_data;
+    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
+    hknpMotion* value4 = world->m_motionManager.m_motions.m_data;
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + reinterpret_cast<uint64_t>(value4) + 0x3e);
     return static_cast<uint32_t>(value5);
 }
 
 // @f4 0x1416b3610  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:362
-uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh)
+uint32_t hknpStreamContactJacobianUtil_getCellIndexB(layout::hknpWorld* world, layout::hknpStreamContactJacobian* jh)
 {
-    const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0xc);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(world + 0x20);
-    const int32_t value3 = *reinterpret_cast<const int32_t*>(value2 + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xe0);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
+    const int32_t value1 = jh->m_bodyB.m_value;
+    hknpBody* value2 = world->m_bodyManager.m_bodies.m_data;
+    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
+    hknpMotion* value4 = world->m_motionManager.m_motions.m_data;
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + reinterpret_cast<uint64_t>(value4) + 0x3e);
     return static_cast<uint32_t>(value5);
 }
 
@@ -13237,13 +13244,17 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Reader_access(
 }   // namespace ns_hkBlockStreamBase_Reader_access
 
 // @f4 0x1416d1840  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.h:319
-void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int sizeBytes, int numPoints)
+namespace ns_hknpCsContactJacWriter_SolveStateInfo_add {
+struct SolveStateInfo { int totalBytes; int maxNumPoints; };   // the members used here
+
+void hknpCsContactJacWriter_SolveStateInfo_add(SolveStateInfo* object, int sizeBytes, int numPoints)
 {
-    *object += sizeBytes;
-    if (object[1] > numPoints)
-        numPoints = object[1];
-    object[1] = numPoints;
+    object->totalBytes += sizeBytes;
+    if (object->maxNumPoints > numPoints)
+        numPoints = object->maxNumPoints;
+    object->maxNumPoints = numPoints;
 }
+}   // namespace ns_hknpCsContactJacWriter_SolveStateInfo_add
 
 // @f4 0x1416d1850  Havok/common/base/math/vector/hkSimdFloat32.inl:90
 // src: REASONED 0x1416d1850

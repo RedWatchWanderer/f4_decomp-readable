@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <cmath>
+#include "NiPoint3.h"
 
 // @f4 0x141ba8c10  gamebryo/corelibs/nimain/NiQuaternion.cpp:263
 namespace ns_NiQuaternion_Slerp {
@@ -189,8 +190,8 @@ NiQuaternion NiQuaternion::Intermediate(const NiQuaternion& q0,
 namespace ns_NiQuaternion_ToAngleAxis {
 // Reference: FNV niquaternion.cpp GetAngleAndAxis; target has native float math and no volatile intermediates.
 extern float acosf_2(float);
-struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,float* axis);};
-void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<0.001f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>-1.0f){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=3.1415927f;*angle=half*2.0f;float invLength=1.0f/length;axis[0]=invLength*x;axis[1]=invLength*y;axis[2]=invLength*z;}
+struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,NiPoint3* axis);};
+void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,NiPoint3* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<0.001f){*angle=0;axis->x = 0;axis->y = 0;axis->z = 0;return;}float scalar=w;float half;if(scalar>-1.0f){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=3.1415927f;*angle=half*2.0f;float invLength=1.0f/length;axis->x = invLength*x;axis->y = invLength*y;axis->z = invLength*z;}
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
 // @f4 0x141ba94c0  gamebryo/corelibs/nimain/NiQuaternion.cpp:131

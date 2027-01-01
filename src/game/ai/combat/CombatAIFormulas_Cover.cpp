@@ -18,16 +18,23 @@
 #include "types/ActorMover.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
+#include "types/CombatStyleCoverData.h"
+#include "types/TESCombatStyle.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x14123caa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Cover_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Cover_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Cover_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Cover_lambda_3917b636_operator_call
@@ -151,7 +158,7 @@ void CombatAIFormulas::CalcCoverRanges(Actor* apActor, const NiPoint3& arTargetL
 }
 
 // @f4 0x14123ccd0  game/ai/combat/CombatAIFormulas_Cover.cpp:101
-uint64_t Actor_GetCombatStyle();
+TESCombatStyle* Actor_GetCombatStyle();
 float CombatAIFormulas_Interpolate(float, float, float);
 
 extern float fCombatCoverSearchDistanceMax_uValue_str;
@@ -159,8 +166,8 @@ extern float fCombatCoverSearchDistanceMin_uValue_str;
 
 float CombatAIFormulas_CalcCoverSearchDistance()
 {
-    const uint64_t callResult41 = Actor_GetCombatStyle();
-    const float fbaseMult = *reinterpret_cast<const float*>(callResult41 + 0xbc);
+    TESCombatStyle* callResult41 = Actor_GetCombatStyle();
+    const float fbaseMult = callResult41->CoverData.fCoverSearchDistanceMult;
     if (!(fbaseMult > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return 0.0f;
     } else {
@@ -338,10 +345,10 @@ namespace ns_CombatAIFormulas_Cover_lambda_d96f07e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Cover_lambda_d96f07e3_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Cover_lambda_d96f07e3_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Cover_lambda_d96f07e3_operator_call
@@ -351,10 +358,10 @@ namespace ns_CombatAIFormulas_Cover_lambda_a893821c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Cover_lambda_a893821c_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatAIFormulas_Cover_lambda_a893821c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatAIFormulas_Cover_lambda_a893821c_operator_call

@@ -15,6 +15,12 @@
 #include "enums/hkbInternal_hks.h"
 #include "types/hkbInternal_hks_CompilerParseAcceptor.h"
 #include "enums/hkbInternal_hks_CompilerLexer_TextModes.h"
+#include "layout/hkbInternal_lua_State.h"
+#include "layout/hks_CodeGenerator.h"
+#include "layout/hks_CompilerToken.h"
+#include "layout/hks_GarbageCollector.h"
+#include "layout/hks_HksGlobal.h"
+#include "layout/hks_StringTable.h"
 
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -3806,13 +3812,23 @@ void hkbInternal_hks_BytecodeReader_Reader_readNumber(void* apArg1, void* apArg2
 }
 
 // @f4 0x141a1b080  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:264
+namespace ns_hkbInternal_hks_BytecodeReader_Reader_readString {
+struct Reader   // the members used here
+{
+    char pad00[0x8];
+    layout::hkbInternal_lua_State* m_state;   // 0x08
+    char pad10[0x30];
+    char* m_stringbuffer;   // 0x40
+    unsigned __int64 m_stringbuffersize;   // 0x48
+};
+
 void hkbInternal_hks_MemoryManager_release(__int64, __int64, __int64, int);
 __int64 hkbInternal_hks_StringTable_internPinned(__int64, __int64, __int64, __int64);
-int hkbInternal_hks_BytecodeReader_Reader_readSize(__int64, __int64);
-__int64 hkbInternal_hks_getMemoryNoHeader(__int64, __int64, int);
-int hkbInternal_hks_BytecodeReader_Reader_readBytes_1(__int64, __int64, __int64);
+int hkbInternal_hks_BytecodeReader_Reader_readSize(Reader*, __int64);
+__int64 hkbInternal_hks_getMemoryNoHeader(layout::hkbInternal_lua_State*, __int64, int);
+int hkbInternal_hks_BytecodeReader_Reader_readBytes_1(Reader*, __int64, __int64);
 
-int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
+int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
 {
     unsigned int value;
     __int64 value2;
@@ -3821,12 +3837,12 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
     unsigned int result;
     __int64 value5;
     __int64 value6;
-    __int64 value7;
+    layout::hkbInternal_lua_State* value7;
     __int64 value8;
-    __int64 ptr;
+    layout::hkbInternal_lua_State* ptr;
     __int64 value9;
     __int64 value10;
-    __int64 value11;
+    layout::hks_HksGlobal* value11;
     value = hkbInternal_hks_BytecodeReader_Reader_readSize(obj, (__int64)&value3);
     value2 = value3;
     value4 = value;
@@ -3837,25 +3853,25 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
             return result;
         }
     }
-    value5 = *(__int64*)(obj + 0x48);
+    value5 = obj->m_stringbuffersize;
     if ((unsigned __int64)value2 > (unsigned __int64)value5) {
-        value6 = *(__int64*)(obj + 0x40);
+        value6 = reinterpret_cast<__int64>(obj->m_stringbuffer);
         if (value6 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)*(__int64*)(obj + 8) + 0x10), value6, value5, hkbInternal::hks::Alloc_ByteCodeReader_Data);
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_state->m_global), value6, value5, hkbInternal::hks::Alloc_ByteCodeReader_Data);
         }
-        value7 = *(__int64*)(obj + 8);
+        value7 = obj->m_state;
         value8 = value2 + 16;
-        *(__int64*)(obj + 0x48) = value8;
-        *(__int64*)(obj + 0x40) = hkbInternal_hks_getMemoryNoHeader(value7, value8, hkbInternal::hks::Alloc_ByteCodeReader_Data);
+        obj->m_stringbuffersize = value8;
+        obj->m_stringbuffer = reinterpret_cast<char*>(hkbInternal_hks_getMemoryNoHeader(value7, value8, hkbInternal::hks::Alloc_ByteCodeReader_Data));
     }
     if (value4 != 0) {
-        if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, *(__int64*)(obj + 0x40), value2) != 0) {
-            ptr = *(__int64*)(obj + 8);
-            value9 = *(__int64*)(obj + 0x40);
+        if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, reinterpret_cast<__int64>(obj->m_stringbuffer), value2) != 0) {
+            ptr = obj->m_state;
+            value9 = reinterpret_cast<__int64>(obj->m_stringbuffer);
             value10 = value2 + -1;
-            value11 = *(__int64*)(ptr + 0x10);
+            value11 = ptr->m_global;
             value4 = 1;
-            *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(value11 + 424, ptr, value9, value10);
+            *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), value9, value10);
             goto done;
         }
         value4 = 0;
@@ -3864,6 +3880,7 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
     result = value4;
     return result;
 }
+}   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_readString
 
 // @f4 0x141a1b160  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:241
 void hkbInternal_hks_BytecodeReader_Reader_readVars(void*, void*, int, int);
@@ -4192,14 +4209,14 @@ void hkbInternal_hks_tryGetMemoryNoHeader(void)
 __int64 hkbInternal_hks_MemoryManager_allocate(__int64, __int64, int);
 __int64 hkbInternal_hks_MemoryManager_allocateNoHeader(__int64, __int64, int);
 void hkbInternal_hks_MemoryManager_release(__int64, __int64, __int64, int);
-__int64 hkbInternal_hks_GarbageCollector_checkStep(__int64, __int64, int);
-void hkbInternal_hks_GarbageCollector_stepNonIncremental(__int64, __int64, int);
-void hkbInternal_hks_OutOfMemoryError(__int64, __int64);
+__int64 hkbInternal_hks_GarbageCollector_checkStep(__int64, layout::hkbInternal_lua_State*, int);
+void hkbInternal_hks_GarbageCollector_stepNonIncremental(__int64, layout::hkbInternal_lua_State*, int);
+void hkbInternal_hks_OutOfMemoryError(layout::hkbInternal_lua_State*, __int64);
 void memset_2(__int64, int, __int64);
 
-void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
+void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
 {
-    __int64 value4;
+    layout::hks_HksGlobal* value4;
     __int64 value5;
     __int64 value6;
     __int64 value7;
@@ -4212,25 +4229,25 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
     __int64 value13;
     __int64 value14;
     __int64 value15;
-    value4 = *(__int64*)(obj + 0x10);
+    value4 = obj->m_global;
     value5 = value + value2 + value3;
-    value6 = value4 + 88;
+    value6 = reinterpret_cast<__int64>(&value4->m_collector);
     value7 = value5;
     hkbInternal_hks_GarbageCollector_checkStep(value6, obj, 3);
     value8 = 0;
     again:
     index = (unsigned int)value8;
     again2:
-    allocate = hkbInternal_hks_MemoryManager_allocate(value4, value, ::hkbInternal::hks::Alloc_Table_Hdr);
+    allocate = hkbInternal_hks_MemoryManager_allocate(reinterpret_cast<__int64>(value4), value, ::hkbInternal::hks::Alloc_Table_Hdr);
     *(__int64*)obj2 = allocate;
     value10 = (unsigned int)(unsigned char)(allocate != 0) & 1;
     if (value2 != 0) {
-        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value2, ::hkbInternal::hks::Alloc_Table_Hash);
+        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), value2, ::hkbInternal::hks::Alloc_Table_Hash);
         *(__int64*)(obj2 + 8) = allocateNoHeader;
         value10 &= (unsigned char)(allocateNoHeader != 0);
     }
     if (value3 != 0) {
-        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value3, ::hkbInternal::hks::Alloc_Table_Array);
+        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), value3, ::hkbInternal::hks::Alloc_Table_Array);
         *(__int64*)(obj2 + 0x10) = allocateNoHeader2;
         value10 &= (unsigned char)(allocateNoHeader2 != 0);
     }
@@ -4246,15 +4263,15 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
         }
         value14 = *(__int64*)(obj2 + 8);
         if (value14 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value14, value2, ::hkbInternal::hks::Alloc_Table_Hash);
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value14, value2, ::hkbInternal::hks::Alloc_Table_Hash);
             *(__int64*)(obj2 + 8) = value8;
         }
         value15 = *(__int64*)(obj2 + 0x10);
         if (value15 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value15, value3, ::hkbInternal::hks::Alloc_Table_Array);
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value15, value3, ::hkbInternal::hks::Alloc_Table_Array);
             *(__int64*)(obj2 + 0x10) = value8;
         }
-        hkbInternal_hks_GarbageCollector_stepNonIncremental(*(__int64*)(obj + 0x10) + 88, obj, ::hkbInternal::hks::GC_CALL_EMERGENCY);
+        hkbInternal_hks_GarbageCollector_stepNonIncremental(reinterpret_cast<__int64>(&obj->m_global->m_collector), obj, ::hkbInternal::hks::GC_CALL_EMERGENCY);
         ++index;
         if ((int)index < 3) goto again2;
         hkbInternal_hks_OutOfMemoryError(obj, value7);
@@ -7271,54 +7288,58 @@ void Parser::parseRepeat(unsigned int lineNumber)
 
 // @f4 0x141a20800  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:367
 namespace ns_hkbInternal_hks_Parser_parseFunctionName {
+class CompilerLexer;
+class CompilerParseAcceptor;
+struct Parser { char pad00[0x18]; CompilerLexer* m_lexer; CompilerParseAcceptor* m_acceptor; };   // the members used here
+
 typedef uint64_t code_t(...);
 
-void hkbInternal_hks_CompilerLexer_readToken(uint64_t);
-int64_t hkbInternal_hks_CompilerLexer_getCurrentToken(int64_t a1);
-void hkbInternal_hks_Parser_checkCurrentToken(int64_t a1,int a2);
+void hkbInternal_hks_CompilerLexer_readToken(CompilerLexer*);
+int64_t hkbInternal_hks_CompilerLexer_getCurrentToken(CompilerLexer* a1);
+void hkbInternal_hks_Parser_checkCurrentToken(Parser* a1,int a2);
 
-uint64_t hkbInternal_hks_Parser_parseFunctionName(int64_t self)
+uint64_t hkbInternal_hks_Parser_parseFunctionName(Parser* self)
 {
   int32_t i1;
-  int64_t *pl2;
+  CompilerParseAcceptor* pl2;
   int64_t l3;
-  uint64_t u4;
+  CompilerLexer* u4;
   int64_t currentToken;
   int * __restrict pi6;
   uint64_t res;
 
   hkbInternal_hks_Parser_checkCurrentToken(self,0x400022);
-  l3 = **(int64_t **)(self + 0x20);
-  pl2 = *(int64_t **)(self + 0x20);
-  currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(*(uint64_t *)(self + 0x18));
-  (**(code_t **)(l3 + 0x188))(pl2,*(uint64_t *)(currentToken + 8));
-  hkbInternal_hks_CompilerLexer_readToken(*(uint64_t *)(self + 0x18));
-  u4 = *(uint64_t *)(self + 0x18);
+  l3 = *reinterpret_cast<int64_t*>(self->m_acceptor);
+  pl2 = self->m_acceptor;
+  currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(self->m_lexer);
+  (**(code_t **)(l3 + 0x188))(reinterpret_cast<int64_t*>(pl2),*(uint64_t *)(currentToken + 8));
+  hkbInternal_hks_CompilerLexer_readToken(self->m_lexer);
+  u4 = self->m_lexer;
   pi6 = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(u4);
   i1 = *pi6;
   while (i1 == 0x2e) {
     hkbInternal_hks_CompilerLexer_readToken(u4);
     hkbInternal_hks_Parser_checkCurrentToken(self,0x400022);
-    pl2 = *(int64_t **)(self + 0x20);
-    l3 = *pl2;
-    currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(*(uint64_t *)(self + 0x18));
-    (**(code_t **)(l3 + 400))(pl2,*(uint64_t *)(currentToken + 8));
-    hkbInternal_hks_CompilerLexer_readToken(*(uint64_t *)(self + 0x18));
-    u4 = *(uint64_t *)(self + 0x18);
+    pl2 = self->m_acceptor;
+    l3 = *reinterpret_cast<int64_t*>(pl2);
+    currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(self->m_lexer);
+    (**(code_t **)(l3 + 400))(reinterpret_cast<int64_t*>(pl2),*(uint64_t *)(currentToken + 8));
+    hkbInternal_hks_CompilerLexer_readToken(self->m_lexer);
+    u4 = self->m_lexer;
     pi6 = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(u4);
     i1 = *pi6;
   }
-  u4 = *(uint64_t *)(self + 0x18);
+  u4 = self->m_lexer;
   pi6 = (int *)hkbInternal_hks_CompilerLexer_getCurrentToken(u4);
   res = 0;
   if (*pi6 == 0x3a) {
     hkbInternal_hks_CompilerLexer_readToken(u4);
     hkbInternal_hks_Parser_checkCurrentToken(self,0x400022);
-    pl2 = *(int64_t **)(0x20 + self);
-    l3 = *pl2;
-    currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(*(uint64_t *)(0x18 + self));
-    (**(code_t **)(l3 + 0x198))(pl2,*(uint64_t *)(currentToken + 8));
-    hkbInternal_hks_CompilerLexer_readToken(*(uint64_t *)(0x18 + self));
+    pl2 = self->m_acceptor;
+    l3 = *reinterpret_cast<int64_t*>(pl2);
+    currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(self->m_lexer);
+    (**(code_t **)(l3 + 0x198))(reinterpret_cast<int64_t*>(pl2),*(uint64_t *)(currentToken + 8));
+    hkbInternal_hks_CompilerLexer_readToken(self->m_lexer);
     res = 1;
   }
   return res;
@@ -10072,9 +10093,9 @@ void hkbInternal::hks::Parser::parseConstructor()
 }   // namespace ns_hkbInternal_hks_Parser_parseConstructor
 
 // @f4 0x141a219d0  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:1023
-int hkbInternal_hks_Parser_resolveUnOperator(void* unused, const int* value)
+int hkbInternal_hks_Parser_resolveUnOperator(void* unused, const layout::hks_CompilerToken* value)
 {
-    int code = *value;
+    int code = value->m_id;
     switch (code)
     {
     case 0x23:
@@ -13492,7 +13513,7 @@ extern void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_c
 extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t);
 extern uint64_t hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(uint64_t);
 
-void hkbInternal_hks_CodeGenerator_onReturnListStart(int64_t self)
+void hkbInternal_hks_CodeGenerator_onReturnListStart(layout::hks_CodeGenerator* self)
 {
   uint64_t expStack;
   int64_t value2;
@@ -13504,6 +13525,6 @@ void hkbInternal_hks_CodeGenerator_onReturnListStart(int64_t self)
   if (value2 == 0) {
     return;
   }
-  hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor((uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x10)));
+  hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor((uint64_t)(value2), (uint64_t)(self->m_state));
   return;
 }

@@ -559,15 +559,15 @@ bool ControlMap::IsEventDefined(const BSFixedString& arSearchString) {
 }   // namespace ns_ControlMap_IsEventDefined
 
 // @f4 0x141b28970  bsdevices/ControlMap.cpp:963
-void ControlMap_SetTextEntryMode(uint64_t self, uint64_t abAllow)
+void ControlMap_SetTextEntryMode(ControlMap* self, uint64_t abAllow)
 {
     if (!(static_cast<uint8_t>(abAllow) == 0)) {
-        *reinterpret_cast<uint8_t*>(self + 0x140) = (*reinterpret_cast<const uint8_t*>(self + 0x140) + 1);
+        self->byTextEntryCount = (self->byTextEntryCount + 1);
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x140);
+    const uint8_t value1 = self->byTextEntryCount;
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 0)) {
-        *reinterpret_cast<uint8_t*>(self + 0x140) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
+        self->byTextEntryCount = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
         return;
     }
     return;
@@ -1798,21 +1798,24 @@ UserEventMapping* ControlMap_UserEventMapping_ctor_2(UserEventMapping* self)
 }   // namespace ns_ControlMap_UserEventMapping_ctor_2
 
 // @f4 0x141b2afb0  bscore/BSTArray.inl:155
+namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor {
+struct BSTArray_LinkedMapping { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *self)
+void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(BSTArray_LinkedMapping* self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *self;
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
-    if (*(uint32_t *)(self + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(self + 2);
+    if (self->iSize != 0) {
+      value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 0x18));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1821,12 +1824,13 @@ void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *self)
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    self->iSize = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
+}   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141b2b020  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_dtor {

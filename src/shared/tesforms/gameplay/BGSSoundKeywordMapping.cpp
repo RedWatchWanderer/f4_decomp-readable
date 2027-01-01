@@ -43,6 +43,8 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "types/BGSSoundKeywordMapping.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_BGSSoundDescriptorForm.h"
 
 // @f4 0x1402dad70  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:31
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -205,13 +207,13 @@ void* ScatterTableFindValue(Owner* table, uint32_t auiReverbClass)
 // @f4 0x1402db150  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:42
 extern float fDefaultVATSDescriptorThreshold_uValue_str;
 
-float BGSSoundKeywordMapping_InitializeData(uint64_t self)
+float BGSSoundKeywordMapping_InitializeData(BGSSoundKeywordMapping* self)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
+    self->pDescriptor = nullptr;
+    self->pExteriorTail = nullptr;
+    self->pVATSDescriptor = nullptr;
     const float value4 = fDefaultVATSDescriptorThreshold_uValue_str;
-    *reinterpret_cast<float*>(self + 0x98) = value4;
+    self->fVATSDescThreshold = value4;
     return value4;
 }
 
@@ -2940,8 +2942,8 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping(Entry* apStart, 
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping
 
 // @f4 0x1402ddfa0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(layout::BSTScatterTableKernel_unsigned_int_BGSSoundDescriptorForm* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2952,8 +2954,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(voi
 }
 
 // @f4 0x1402ddfc0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(layout::BSTScatterTableKernel_unsigned_int_BGSSoundDescriptorForm* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2977,9 +2979,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeyword_BSTSetKeyValueP
 
 // @f4 0x1402de000  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(layout::BSTScatterTableKernel_unsigned_int_BGSSoundDescriptorForm* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1402de010  bscore/BSTScatterTable.h:213

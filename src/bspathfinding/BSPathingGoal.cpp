@@ -3,39 +3,43 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "BSPathingLocation.h"
+#include "NiPoint3.h"
+#include "types/BSPathingFaceTarget.h"
+#include "layout/BSPathingGoal.h"
 
 // @f4 0x1425035e0  bspathfinding/BSPathingGoal.cpp:132
-float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
+float BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarget* arTarget)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arTarget);
+    const uint32_t value1 = arTarget->eType;
     if (!(value1 == 0)) {
         if (!(value1 == 1)) {
             if (!((value1 + 0xfffffffeu) > 1)) {
-                const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
-                *reinterpret_cast<uint32_t*>(self) = value221;
-                const uint32_t value271 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
-                *reinterpret_cast<uint32_t*>(self + 0x4) = value271;
-                const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arTarget + 0xc);
-                *reinterpret_cast<uint32_t*>(self + 0x8) = value331;
-                const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arTarget);
-                const uint8_t value551 = *reinterpret_cast<const uint8_t*>(self + 0x3b);
-                *reinterpret_cast<uint8_t*>(self + 0x3b) = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
+                const uint32_t value221 = *reinterpret_cast<uint32_t*>(&arTarget->Point.x);
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value221;
+                const uint32_t value271 = *reinterpret_cast<uint32_t*>(&arTarget->Point.y);
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = value271;
+                const uint32_t value331 = *reinterpret_cast<uint32_t*>(&arTarget->Point.z);
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = value331;
+                const uint32_t value391 = arTarget->eType;
+                const uint8_t value551 = self->Location.uiClientData;
+                self->Location.uiClientData = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
             }
         } else {
-            *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xf7);
-            *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | 4);
-            const uint32_t value781 = *reinterpret_cast<const uint32_t*>(arTarget + 0x10);
-            *reinterpret_cast<uint32_t*>(self) = value781;
+            self->Location.uiClientData = (self->Location.uiClientData & 0xf7);
+            self->Location.uiClientData = (self->Location.uiClientData | 4);
+            const uint32_t value781 = *reinterpret_cast<uint32_t*>(&arTarget->fAngle);
+            *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value781;
         }
     } else {
-        *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xf3);
+        self->Location.uiClientData = (self->Location.uiClientData & 0xf3);
     }
-    const float value891 = *reinterpret_cast<const float*>(arTarget + 0x18);
-    const float value941 = *reinterpret_cast<const float*>(arTarget + 0x14);
+    const float value891 = arTarget->fAngleToleranceCW;
+    const float value941 = arTarget->fAngleToleranceCCW;
     if (!(value941 >= value891)) {
-        *reinterpret_cast<float*>(self + 0xc) = value941;
+        self->fTargetAngleTolerance = value941;
     } else {
-        *reinterpret_cast<float*>(self + 0xc) = value891;
+        self->fTargetAngleTolerance = value891;
     }
     return value891;
 }
@@ -124,22 +128,22 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
+uint64_t BSPathingGoal_Write(layout::BSPathingGoal* self, uint64_t arStream)
 {
-    BSPathingLocation_Write((self + 16));
-    const float value3 = *reinterpret_cast<const float*>(self + 0x44);
+    BSPathingLocation_Write((reinterpret_cast<uint64_t>(&self->Location)));
+    const float value3 = self->fGoalRadius;
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x40);
+    const float value6 = self->fZDelta;
     reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
-    const float value9 = *reinterpret_cast<const float*>(self);
+    const float value9 = self->TargetPoint.x;
     reinterpret_cast<DispatchInterface_3f*>(arStream)->DoWrite(value9);
-    const float value12 = *reinterpret_cast<const float*>(self + 0x4);
+    const float value12 = self->TargetPoint.y;
     reinterpret_cast<DispatchInterface_4d*>(arStream)->DoWrite(value12);
-    const float value15 = *reinterpret_cast<const float*>(self + 0x8);
+    const float value15 = self->TargetPoint.z;
     reinterpret_cast<DispatchInterface_5b*>(arStream)->DoWrite(value15);
-    const float value18 = *reinterpret_cast<const float*>(self + 0xc);
+    const float value18 = self->fTargetAngleTolerance;
     reinterpret_cast<DispatchInterface_69*>(arStream)->DoWrite(value18);
-    const float value21 = *reinterpret_cast<const float*>(self + 0x48);
+    const float value21 = self->fNormalizedSpeedAtGoal;
     return reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(value21);
 }
 

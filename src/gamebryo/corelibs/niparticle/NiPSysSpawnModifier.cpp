@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <float.h>
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
@@ -215,33 +217,33 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x30, 2);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0x34, 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
+    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(self + 0x38, 2);
-    *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
+    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_8b*>(value14)->Invoke(self + 0x3a, 2);
-    *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
+    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface_a9*>(value18)->Invoke(self + 0x3c, 4);
-    *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
-    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
+    layout::NiBinaryStream* value22 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult7 = reinterpret_cast<DispatchInterface_c7*>(value22)->Invoke(self + 0x40, 4);
-    *reinterpret_cast<uint64_t*>(value22 + 0x8) = (*reinterpret_cast<const uint64_t*>(value22 + 0x8) + callResult7);
-    const uint64_t value26 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value22->m_uiAbsoluteCurrentPos = (value22->m_uiAbsoluteCurrentPos + callResult7);
+    layout::NiBinaryStream* value26 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult8 = reinterpret_cast<DispatchInterface_e5*>(value26)->Invoke(self + 0x44, 4);
-    *reinterpret_cast<uint64_t*>(value26 + 0x8) = (*reinterpret_cast<const uint64_t*>(value26 + 0x8) + callResult8);
-    const uint64_t value30 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    value26->m_uiAbsoluteCurrentPos = (value26->m_uiAbsoluteCurrentPos + callResult8);
+    layout::NiBinaryStream* value30 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult9 = reinterpret_cast<DispatchInterface_103*>(value30)->Invoke(self + 0x48, 4);
-    *reinterpret_cast<uint64_t*>(value30 + 0x8) = (*reinterpret_cast<const uint64_t*>(value30 + 0x8) + callResult9);
+    value30->m_uiAbsoluteCurrentPos = (value30->m_uiAbsoluteCurrentPos + callResult9);
     return callResult9;
 }
 

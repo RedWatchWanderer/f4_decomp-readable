@@ -50,16 +50,23 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_EventRegistrationObjectList.h"
+#include "layout/BSTSmartPointer_Object.h"
 
 // @f4 0x141336580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call
@@ -262,12 +269,12 @@ struct MenuEventHandler
     BSSpinLock lock;                  // 0x28
     Table table;            // 0x30
 
-    void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(void** source, void* arg);
+    void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(layout::BSTSmartPointer_Object* source, void* arg);
 };
 
-void MenuEventHandler::GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(void** source, void* arMenuName)
+void MenuEventHandler::GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(layout::BSTSmartPointer_Object* source, void* arMenuName)
 {
-    if (*source)
+    if (source->pPtr)
     {
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
@@ -2274,6 +2281,8 @@ void BGSGameScriptMenuEventHandler_lambda_12aeae8b_operator_call(Self* self, Som
 
 // @f4 0x141339110  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:652
 namespace ns_BGSGameScriptMenuEventHandler_lambda_cf9010ab_operator_call {
+struct lambda_cf9010ab { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -2293,10 +2302,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptMenuEventHandler_lambda_cf9010ab_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptMenuEventHandler_lambda_cf9010ab_operator_call(const lambda_cf9010ab* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sMenu Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sMenu Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_cf9010ab_operator_call
@@ -2320,13 +2329,13 @@ struct Owner
     Named* source;
 };
 
-int BGSGameScriptMenuEventHandler_lambda_f544f7e4_operator_call(Owner* self, void* aMenuName, void** aspList)
+int BGSGameScriptMenuEventHandler_lambda_f544f7e4_operator_call(Owner* self, void* aMenuName, layout::BSTSmartPointer_EventRegistrationObjectList* aspList)
 {
-    if (*aspList)
+    if (aspList->pPtr)
     {
         const char* c = BSFixedString_QString(aMenuName);
         const char* n = self->source->name;
-        GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(*aspList, n ? n : "", "menu open/close events for", c, self->f0, self->f8, self->f10);
+        GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(aspList->pPtr, n ? n : "", "menu open/close events for", c, self->f0, self->f8, self->f10);
     }
     return BSContainer::Continue;
 }
@@ -2502,10 +2511,10 @@ namespace ns_BGSGameScriptMenuEventHandler_lambda_3a3c1c96_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptMenuEventHandler_lambda_3a3c1c96_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptMenuEventHandler_lambda_3a3c1c96_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_3a3c1c96_operator_call
@@ -2515,10 +2524,10 @@ namespace ns_BGSGameScriptMenuEventHandler_lambda_ea62e13a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptMenuEventHandler_lambda_ea62e13a_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptMenuEventHandler_lambda_ea62e13a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_ea62e13a_operator_call
@@ -4038,13 +4047,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptMenuEventHandler {
 void BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptMenuEventHandler(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BGSGameScriptMenuEventHandler(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -5128,12 +5137,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_EventRegistrationObjectList(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_EventRegistrationObjectList(TargetObject* object, void* aKey, layout::BSTSmartPointer_EventRegistrationObjectList* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_EventRegistrationObjectList
@@ -5938,14 +5947,14 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_EventRegistrationObjectList(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_EventRegistrationObjectList(TargetObject* apEntry, void* apNext, void* aKey, layout::BSTSmartPointer_EventRegistrationObjectList* aValue)
 {
     if (apEntry == NULL)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_EventRegistrationObjectList
@@ -6030,17 +6039,17 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_EventRegistrationObjectList(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_EventRegistrationObjectList(HashTable* table, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }

@@ -15,6 +15,10 @@
 #include "types/hkbSymbolIdMap.h"
 #include "types/hkbEventPayload.h"
 #include "types/hkClass.h"
+#include "layout/hkArray_char.h"
+#include "layout/hkArray_hkaBone.h"
+#include "layout/hkaSkeleton.h"
+#include "layout/hkbCharacter.h"
 
 // @f4 0x1419f7c70  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:63
 namespace ns_hkbLuaBase_initLua {
@@ -374,9 +378,11 @@ void LuaOptions::getLuaState()
 
 // @f4 0x1419f8390  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:2530
 namespace ns_hkbLuaBase_LuaBufferWriter_ctor {
-unsigned __int64* hkbLuaBase_LuaBufferWriter_ctor(unsigned __int64* destination, unsigned __int64 buffer)
+struct LuaBufferWriter { layout::hkArray_char* m_bytecode; };   // the members used here
+
+LuaBufferWriter* hkbLuaBase_LuaBufferWriter_ctor(LuaBufferWriter* destination, unsigned __int64 buffer)
 {
-    *destination = buffer;
+    destination->m_bytecode = reinterpret_cast<layout::hkArray_char*>(buffer);
     return destination;
 }
 }   // namespace ns_hkbLuaBase_LuaBufferWriter_ctor
@@ -781,18 +787,18 @@ int hkbLuaBase::hklua_hkbGetCharacterControllerSupportingNormal(hkbInternal::lua
 namespace ns_hkbLuaBase_hklua_hkbGetNumBones {
 extern void hkbLuaBase_checkNumArgs(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbLuaBase_getOptions(uint64_t);
-extern uint64_t hkbLuaBase_accessSkeleton_LuaOptions(uint64_t, uint64_t);
+extern layout::hkaSkeleton* hkbLuaBase_accessSkeleton_LuaOptions(uint64_t, uint64_t);
 extern void hkbInternal_lua_pushinteger(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetNumBones(uint64_t L)
 {
   uint64_t options;
-  int64_t luaOptions;
+  layout::hkaSkeleton* luaOptions;
 
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getNumBones"));
   options = hkbLuaBase_getOptions((uint64_t)(L));
   luaOptions = hkbLuaBase_accessSkeleton_LuaOptions((uint64_t)(L), (uint64_t)(options));
-  hkbInternal_lua_pushinteger((uint64_t)(L), (uint64_t)(*(uint32_t *)(luaOptions + 0x30)));
+  hkbInternal_lua_pushinteger((uint64_t)(L), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(luaOptions->m_bones.m_size)));
   return 1;
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbGetNumBones
@@ -2129,18 +2135,18 @@ namespace ns_hkbLuaBase_hklua_hkbGetUpAxis {
 extern uint64_t hkbWorld_getUp(uint64_t);
 extern void hkbLuaBase_checkNumArgs(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbLuaBase_getOptions(uint64_t);
-extern uint64_t hkbLuaBase_accessCharacter_LuaOptions(uint64_t, uint64_t);
+extern layout::hkbCharacter* hkbLuaBase_accessCharacter_LuaOptions(uint64_t, uint64_t);
 extern void hkbLuaBase_hkVector4_push(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetUpAxis(uint64_t L)
 {
   uint64_t value1;
-  int64_t luaOptions;
+  layout::hkbCharacter* luaOptions;
 
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getUpAxis"));
   value1 = hkbLuaBase_getOptions((uint64_t)(L));
   luaOptions = hkbLuaBase_accessCharacter_LuaOptions((uint64_t)(L), (uint64_t)(value1));
-  value1 = hkbWorld_getUp((uint64_t)(*(uint64_t *)(luaOptions + 0xa0)));
+  value1 = hkbWorld_getUp((uint64_t)(luaOptions->m_world));
   hkbLuaBase_hkVector4_push((uint64_t)(L), (uint64_t)(value1));
   return 1;
 }
@@ -2148,6 +2154,9 @@ uint64_t hkbLuaBase_hklua_hkbGetUpAxis(uint64_t L)
 
 // @f4 0x1419fab40  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:490
 namespace ns_hkbLuaBase_precompileFileContents {
+struct hkInplaceArray_char { char* m_data; char pad08[0x88]; };   // the members used here
+struct hkStringBuf { hkInplaceArray_char m_string; };   // the members used here
+
 struct LuaBufferWriter
 {
     void* array;
@@ -2175,12 +2184,12 @@ int hkbInternal_luaL_loadbuffer(void* state, const void* data, uint64_t size, co
 void hkbInternal_lua_pop(void* state, int n);
 char* hkbInternal_lua_tostring(void* state, int index);
 
-bool hkbLuaBase_precompileFileContents(void* vL, void* outBytecode, void* fullPath, void* fileContents)
+bool hkbLuaBase_precompileFileContents(void* vL, layout::hkArray_char* outBytecode, hkStringBuf* fullPath, layout::hkArray_char* fileContents)
 {
     void* luaState = hkbLuaBase_convertToLuaState(vL);
-    const char* name = *(const char**)fullPath;
-    int size = *(int*)((uint8_t*)fileContents + 8);
-    const void* data = *(void**)fileContents;
+    const char* name = fullPath->m_string.m_data;
+    int size = fileContents->m_size;
+    const void* data = fileContents->m_data;
     if (hkbInternal_luaL_loadbuffer(luaState, data, (uint64_t)(int64_t)size, name) != 0)
     {
         const char* errString = hkbInternal_lua_tostring(luaState, -1);
@@ -2196,7 +2205,7 @@ bool hkbLuaBase_precompileFileContents(void* vL, void* outBytecode, void* fullPa
         hkbInternal_lua_pop(luaState, 1);
         return false;
     }
-    *(uint32_t*)((uint8_t*)outBytecode + 8) = 0;
+    outBytecode->m_size = 0;
     LuaBufferWriter bufferWriter;
     hkbLuaBase_LuaBufferWriter_ctor(&bufferWriter, outBytecode);
     bool result = true;

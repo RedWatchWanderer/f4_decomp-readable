@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/NiColor.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x141bb57d0  gamebryo/corelibs/nimain/NiLight.cpp:65
 namespace ns_NiLight_CopyMembers {
@@ -319,9 +320,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* self, void* target, uint32_t key);
 
 // Forwards the key and the target pointer to BSResource_Streamer_RescheduleEntry_NiTexture when the target is set.
-bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** aHandle) {
-    if (*aHandle) {
-        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *key);
+bool NiLight_lambda_fde51393_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry) {
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *key);
     }
     return false;
 }

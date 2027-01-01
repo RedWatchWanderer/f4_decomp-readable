@@ -12,6 +12,7 @@
 #include "shared/RemovedEntry.h"
 #include "BSFixedString.h"
 #include "shared/ScatterEntry.h"
+#include "layout/BSTSmartPointer_BoundScript.h"
 
 // @f4 0x1412d4f20  game/script/BGSGameScriptFragmentSystem.cpp:49
 namespace ns_GameScript_FragmentSystem_GetQuestFragment {
@@ -4628,9 +4629,9 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(Cls* self, void** aRhs)
+extern "C" Cls* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(Cls* self, layout::BSTSmartPointer_BoundScript* aRhs)
 {
-    void* rax = *aRhs;
+    void* rax = aRhs->pPtr;
     void* rdi = self->ptr;
     if (rax != rdi) {
         if (rax != nullptr) {
@@ -4694,6 +4695,9 @@ extern "C" Cls* BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragme
 
 // @f4 0x1412dcd10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2 {
+struct Fragment { char pad00[0x8]; BSFixedString sObjectName; BSFixedString sFunctionName; };   // the members used here
+struct BSTSmartPointer_Fragment { Fragment* pPtr; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4709,21 +4713,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(void** self, long* apRhs) {
-    long* old = static_cast<long*>(*self);
-    if (apRhs != old) {
+void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(BSTSmartPointer_Fragment* self, long* apRhs) {
+    Fragment* old = self->pPtr;
+    if (apRhs != reinterpret_cast<long*>(old)) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(apRhs);
         }
-        *self = apRhs;
-        if (old != nullptr && _InterlockedDecrement(old) == 0) {
-            uint8_t* p = reinterpret_cast<uint8_t*>(old);
-            BSFixedString_dtor(p + 16);
-            BSFixedString_dtor(p + 8);
-            HeapFree(old);
+        self->pPtr = reinterpret_cast<Fragment*>(apRhs);
+        if (old != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(old)) == 0) {
+            Fragment* p = old;
+            BSFixedString_dtor(&p->sFunctionName);
+            BSFixedString_dtor(&p->sObjectName);
+            HeapFree(reinterpret_cast<long*>(old));
         }
     }
-    return self;
+    return reinterpret_cast<void**>(self);
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2
 

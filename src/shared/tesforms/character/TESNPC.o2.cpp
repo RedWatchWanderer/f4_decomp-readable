@@ -33,6 +33,9 @@
 #include "SEX.h"
 #include "types/BGSKeyword.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "types/TESNPC.h"
+#include "layout/BSTArray_BGSHeadPart.h"
+#include "layout/BSTBTreePolicy_Group.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -1297,22 +1300,24 @@ void BSTScatterTableHeapAllocator_Deallocate_BODY_MORPH_REGION(void*, void* apBl
 
 // @f4 0x1405cf2a0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BGSCharacterMorph {
+struct Node { char pad00[0x30]; Node* pNodes[7]; unsigned int uiUsedEntries; };   // the members used here
+
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BGSCharacterMorph(void* apArg1, void* apNode, uint8_t abFreeMemory)
+void BSTBTreePolicy_DeleteNode_BGSCharacterMorph(layout::BSTBTreePolicy_Group* apArg1, Node* apNode, uint8_t abFreeMemory)
 {
-    void* obj = apArg1;
+    layout::BSTBTreePolicy_Group* obj = apArg1;
     if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
+        obj->uiAllocatedSize -= 6;
     }
     else
     {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
-        *((void**)((uintptr_t)apNode + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apNode;
+        void* value = obj->pAvailNodes;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes[0] = reinterpret_cast<Node*>(value);
+        obj->pAvailNodes = apNode;
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BGSCharacterMorph
@@ -1736,14 +1741,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESNPC_3(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_TESNPC_3(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -1780,14 +1785,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESNPC_4(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+ScatterEntry24* BSTScatterTableKernel_GetAt_TESNPC_4(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* result = NULL;
     if (apTable) {
         ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
@@ -2078,16 +2083,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BoneBaseScales(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BoneBaseScales(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -3369,17 +3374,18 @@ void BSTBTreePolicy_MoveToNode_BGSCharacterMorph(uint64_t* destination, uint32_t
 
 // @f4 0x1405d09d0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BGSCharacterMorph {
+struct Node;
+
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BGSCharacterMorph(void* pool)
+void* BSTBTreePolicy_NewNode_BGSCharacterMorph(layout::BSTBTreePolicy_Group* pool)
 {
-    uint8_t* presult = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
+    uint8_t* presult = reinterpret_cast<uint8_t*>(pool->pAvailNodes);
     if (presult != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(presult + 0x30);
+        pool->pAvailNodes = reinterpret_cast<Node*>(*reinterpret_cast<void**>(presult + 0x30));
     } else {
         presult = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
+        pool->uiAllocatedSize += 6;
     }
     *reinterpret_cast<void**>(presult + 0x30) = nullptr;
     *reinterpret_cast<uint32_t*>(presult + 0x68) = 0;
@@ -4294,16 +4300,16 @@ void BSSimpleList_TESNPC_Remove(ListNode* list, void* const* item, NodeDeleter a
 }   // namespace ns_BSSimpleList_TESNPC_Remove
 
 // @f4 0x1405d1be0  bscore/BSTArray.inl:1040
-void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
+void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove(layout::BSTArray_BGSHeadPart* self, uint32_t index, uint32_t count)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
+    layout::BSTArray_BGSHeadPart* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     if (count == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
+        if (raw->pBuffer != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, index + count, base->size - index - count, 0x8);
+        base->MoveItems(raw->pBuffer, index, index + count, base->size - index - count, 0x8);
         base->size -= count;
     }
 }
@@ -4430,6 +4436,8 @@ uintptr_t BSTScatterTableKernel_Remove_TESNPC_float(void* self, void* apTable, v
 
 // @f4 0x1405d1df0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESNPC_RemoveAll {
+struct BSSimpleList_TESNPC { TESNPC* m_item; BSSimpleList_TESNPC* m_pkNext; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4444,26 +4452,26 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSSimpleList_TESNPC_RemoveAll(void** self, void (*apDeallocateFn)(void*, void*), void* apArg) {
-    if (self[1] != nullptr) {
+void BSSimpleList_TESNPC_RemoveAll(BSSimpleList_TESNPC* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
+    if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
-            void** node = static_cast<void**>(self[1]);
-            pkSave = node[1];
-            node[1] = nullptr;
+            BSSimpleList_TESNPC* node = self->m_pkNext;
+            pkSave = node->m_pkNext;
+            node->m_pkNext = nullptr;
             if (apDeallocateFn != nullptr) {
-                apDeallocateFn(self[1], apArg);
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
-                void* p = self[1];
+                void* p = self->m_pkNext;
                 if (p != nullptr) {
-                    BSSimpleList_TESNPC_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
+                    BSSimpleList_TESNPC_RemoveAll(reinterpret_cast<BSSimpleList_TESNPC*>(static_cast<void**>(p)), nullptr, nullptr);
                     HeapFree(p);
                 }
             }
-            self[1] = pkSave;
+            self->m_pkNext = reinterpret_cast<BSSimpleList_TESNPC*>(pkSave);
         } while (pkSave != nullptr);
     }
-    self[0] = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESNPC_RemoveAll
 
@@ -4859,13 +4867,13 @@ void BSTArray_RemoveFast_MenuOpenCloseEvent(void* storage, uint32_t aiIndex, uin
 }   // namespace ns_BSTArray_RemoveFast_MenuOpenCloseEvent
 
 // @f4 0x1405d2380  bscore/BSTArray.inl:1146
-void BSTArray_BGSHeadPart_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
+void BSTArray_BGSHeadPart_BSScrapArrayAllocator_RemoveFast(layout::BSTArray_BGSHeadPart* self, uint32_t index, uint32_t count)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
+    layout::BSTArray_BGSHeadPart* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     uint32_t tail = base->size - index - count;
     uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
 

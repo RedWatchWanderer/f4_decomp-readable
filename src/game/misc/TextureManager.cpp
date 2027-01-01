@@ -33,16 +33,22 @@
 #include "enums/BSVisit.h"
 #include "types/CellAttachDetachEvent.h"
 #include "types/ProcessObjectsLocal.h"
+#include "types/ProcessObjectsCheck.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140d69770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TextureManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool TextureManager_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_3917b636_operator_call
@@ -185,10 +191,10 @@ bool ProcessObjectsCheck::CheckFinished() {
 
 // @f4 0x140d69920  game/misc/TextureManager.cpp:1565
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_Run(char* self)
+void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
-    *((self + 0x8)) = 0x1;
-    char* value1 = *reinterpret_cast<char**>(self);
+    self->bRunning = true;
+    ProcessObjectsLocal* value1 = self->pProcess;
     reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
 }
 
@@ -1122,10 +1128,10 @@ namespace ns_TextureManager_lambda_3a5b564d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_3a5b564d_operator_call(unsigned int* apValue, void** aHandle)
+bool TextureManager_lambda_3a5b564d_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_3a5b564d_operator_call
@@ -1135,10 +1141,10 @@ namespace ns_TextureManager_lambda_68269666_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool TextureManager_lambda_68269666_operator_call(unsigned int* apValue, void** aHandle)
+bool TextureManager_lambda_68269666_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_TextureManager_lambda_68269666_operator_call
@@ -1285,6 +1291,8 @@ uint32_t BSTArray_ForEach_ProcessObjectsDecals(ItemArray* items, Context* functo
 
 // @f4 0x140d6ab80  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_2968b4ad {
+struct lambda_2968b4ad { int* eres; ProcessObjects* __this; };   // the members used here
+
 extern "C" int32_t ProcessObjects_UpdateRec(void* self, void* param);
 
 struct NiNode {
@@ -1294,16 +1302,16 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** aFunctor)
+extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, lambda_2968b4ad* aFunctor)
 {
     uint32_t econtinue = BSContainer::Continue;
     uint32_t uicurChild = 0;
     while (uicurChild < self->m_kChildren_m_usSize) {
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
-            *(int32_t*)aFunctor[0] = val;
-            econtinue = (*(int32_t*)aFunctor[0] == 0) ? BSContainer::Continue : BSContainer::Stop;
+            int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
+            *(int32_t*)aFunctor->eres = val;
+            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -1352,6 +1360,8 @@ int NiNode::NiNode_ForEachChild_lambda_16a078ab()
 
 // @f4 0x140d6ac50  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_5c1e66f3 {
+struct lambda_5c1e66f3 { int* eres; ProcessObjects* __this; };   // the members used here
+
 extern "C" int32_t ProcessObjects_UpdateRec(void* self, void* param);
 
 struct NiNode {
@@ -1361,16 +1371,16 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** aFunctor)
+extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, lambda_5c1e66f3* aFunctor)
 {
     uint32_t econtinue = BSContainer::Continue;
     uint32_t uicurChild = 0;
     while (uicurChild < self->m_kChildren_m_usSize) {
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
-            int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
-            *(int32_t*)aFunctor[0] = val;
-            econtinue = (*(int32_t*)aFunctor[0] == 0) ? BSContainer::Continue : BSContainer::Stop;
+            int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
+            *(int32_t*)aFunctor->eres = val;
+            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {

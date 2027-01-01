@@ -27,6 +27,13 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "types/Main.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140b7e5c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -53,16 +60,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PauseMenu_lambda_3763db3e_operator_call(void **item);
+    bool PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -77,13 +84,15 @@ unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned 
 
 // @f4 0x140b7e630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PauseMenu_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_3917b636_operator_call
@@ -714,15 +723,17 @@ void PauseMenu::PauseMenu_CheckIfSaveLoadPossible()
 
 // @f4 0x140b7fef0  game/interface/menus/PauseMenu.cpp:727
 namespace ns_PauseMenu_DoLoadGame {
+struct PauseMenu { char pad00[0x261]; bool HideScreen3D; };   // the members used here
+
 void UISaveLoadManager_LoadSavedGame(char*, uint32_t);
 void IMenu_SetMenuCanBeVisible(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PauseMenu_DoLoadGame(char* self, int aiSaveIndex)
+void PauseMenu_DoLoadGame(PauseMenu* self, int aiSaveIndex)
 {
-    *((self + 0x261)) = 0x0;
-    IMenu_SetMenuCanBeVisible(self, 0);
+    self->HideScreen3D = false;
+    IMenu_SetMenuCanBeVisible(reinterpret_cast<char*>(self), 0);
     char* value2 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
     UISaveLoadManager_LoadSavedGame(value2, aiSaveIndex);
 }
@@ -780,7 +791,7 @@ extern "C" uint8_t StartMenuBase_QuittingToMainMenu[];
 extern "C" uint8_t Main_bGameSystemsShouldUpdate[];
 extern "C" uint8_t* pSaveLoadManager;
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern "C" uint8_t* appMain;
+extern "C" Main* appMain;
 
 // The object being shut down: a completion byte at 0x261.  src: reasoned name
 struct ShutdownTarget {
@@ -807,7 +818,7 @@ void PerformCleanShutdown(ShutdownTarget* self)
         return;
     }
 
-    appMain[0x25] = 1;
+    appMain->bResetGame = true;
     StartMenuBase_QuittingToMainMenu[0] = 1;
 }
 }   // namespace ns_PauseMenu_QuitToMainMenu
@@ -1120,9 +1131,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PauseMenu_lambda_e13a1ee2_operator_call(HandleOwner* owner, void** aHandle)
+bool PauseMenu_lambda_e13a1ee2_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1136,10 +1147,10 @@ namespace ns_PauseMenu_lambda_18b7d32f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_18b7d32f_operator_call(unsigned int* apValue, void** aHandle)
+bool PauseMenu_lambda_18b7d32f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_18b7d32f_operator_call
@@ -1149,10 +1160,10 @@ namespace ns_PauseMenu_lambda_b2b5d316_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_b2b5d316_operator_call(unsigned int* apValue, void** aHandle)
+bool PauseMenu_lambda_b2b5d316_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_b2b5d316_operator_call
@@ -1162,10 +1173,10 @@ namespace ns_PauseMenu_lambda_915b11d6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_915b11d6_operator_call(unsigned int* apValue, void** aHandle)
+bool PauseMenu_lambda_915b11d6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_915b11d6_operator_call
@@ -1175,10 +1186,10 @@ namespace ns_PauseMenu_lambda_72221f39_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PauseMenu_lambda_72221f39_operator_call(unsigned int* apValue, void** aHandle)
+bool PauseMenu_lambda_72221f39_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PauseMenu_lambda_72221f39_operator_call
@@ -1757,6 +1768,8 @@ void BSUIMessageData_dtor(BSUIMessageData* apThis)
 
 // @f4 0x140b81450  game/interface/menus/PauseMenu.cpp:881
 namespace ns_ExitSurvivalModeCallback_operator_call {
+struct ExitSurvivalModeCallback { char pad00[0x10]; int eNewDifficulty; };   // the members used here
+
 // The game-side manager reached through a global.  src: reasoned name
 struct PlayerCharacter {
     virtual void m0();
@@ -2102,10 +2115,10 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* out, void* a, void* b);
 
 // Leaves survival mode: refreshes the menus, applies the INI name and commits.
 // src: reasoned name
-void ExitSurvivalModeCallback_operator_call(void* self, bool acButtonPressed)
+void ExitSurvivalModeCallback_operator_call(ExitSurvivalModeCallback* self, bool acButtonPressed)
 {
     if (acButtonPressed == true) {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, *((int*)((char*)self + 0x10)), 0, acButtonPressed);
+        PlayerCharacter_SetDifficultyLevel(pPlayer_2, self->eNewDifficulty, 0, acButtonPressed);
         MiscStatManager_SetVal(TESTrackedEvents_strSurvivalDenied, 1);
 
         void* first = InterfaceStrings_QRefreshMenu();

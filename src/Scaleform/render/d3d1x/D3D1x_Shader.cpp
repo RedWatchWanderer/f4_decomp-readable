@@ -1054,23 +1054,28 @@ template VertexFormat* MultiKeyCollection<VertexElement, VertexFormat, 32, 8>::A
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Add
 
 // @f4 0x14233b060  Scaleform/render/render_containers.h:669
+namespace ns_Scaleform_Render_PagedItemBuffer_AddItem {
+struct Page { char pad00[0x8]; unsigned int Count; };   // the members used here
+struct PagedItemBuffer { char pad00[0x8]; Page* pLast; };   // the members used here
+
 extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t, uint64_t);
 
-int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
+int64_t Scaleform_Render_PagedItemBuffer_AddItem(PagedItemBuffer* self)
 {
   int *value1;
   int64_t value2;
 
   Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection((uint64_t)(self), (uint64_t)(1));
-  value2 = *(int64_t *)(self + 8) +
-           ((uint64_t)*(uint32_t *)(*(int64_t *)(self + 8) + 8) * 5 + 2) * 8;
+  value2 = reinterpret_cast<int64_t>(self->pLast) +
+           ((uint64_t)self->pLast->Count * 5 + 2) * 8;
   if (value2 != 0) {
     *(uint64_t *)(value2 + 0x20) = 0;
   }
-  value1 = (int *)(*(int64_t *)(self + 8) + 8);
+  value1 = (int *)(reinterpret_cast<int64_t>(self->pLast) + 8);
   *value1 = *value1 + 1;
   return value2;
 }
+}   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItem
 
 // @f4 0x14233b0b0  Scaleform/render/render_containers.h:699
 namespace ns_Scaleform_Render_PagedItemBuffer_AddItems {
@@ -2697,6 +2702,9 @@ void DynamicBuffer::Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t of
 
 // @f4 0x14233c940  Scaleform/render/render_containers.h:607
 namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection {
+struct Page { Page* pNext; unsigned int Count; };   // the members used here
+struct PagedItemBuffer { Page* pPages; Page* pLast; };   // the members used here
+
 class DispatchInterface_58 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2736,31 +2744,31 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t self, uint64_t count)
+void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(PagedItemBuffer* self, uint64_t count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    Page* value1 = self->pLast;
     if (!(value1 != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->Invoke(self, 0x150, 0);
-        *reinterpret_cast<uint64_t*>(self) = callResult1;
-        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
+        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->Invoke(reinterpret_cast<uint64_t>(self), 0x150, 0);
+        self->pPages = reinterpret_cast<Page*>(callResult1);
+        self->pLast = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
         *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
+    const uint32_t value2 = value1->Count;
     if (!((value2 + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->Invoke(self, 0x150, 0);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
-        *reinterpret_cast<uint64_t*>(value1) = callResult1;
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->Invoke(reinterpret_cast<uint64_t>(self), 0x150, 0);
+        self->pLast = reinterpret_cast<Page*>(callResult1);
+        value1->pNext = reinterpret_cast<Page*>(callResult1);
+        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
         *reinterpret_cast<uint64_t*>(value8) = static_cast<uint64_t>(0);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        *reinterpret_cast<uint32_t*>(value10 + 0x8) = 0;
+        Page* value10 = self->pLast;
+        value10->Count = 0;
         return;
     }
     return;

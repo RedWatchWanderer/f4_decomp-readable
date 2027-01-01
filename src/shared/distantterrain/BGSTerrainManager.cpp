@@ -25,16 +25,24 @@
 #include "enums/BSContainer.h"
 #include "types/BGSTerrainChunk.h"
 #include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/TES.h"
+#include "layout/TESObjectCELL.h"
 
 // @f4 0x1407c0e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSTerrainManager_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1029,23 +1037,23 @@ bool BGSTerrainManager::QNodeIsFromBuffer(uint64_t apNode) const
 
 // @f4 0x1407c2e00  shared/distantterrain/BGSTerrainManager.cpp:1004
 namespace ns_BGSTerrainManager_GetLODWorld {
-extern void* tes_2;
+extern layout::TES* tes_2;
 extern void* TES_GetWorldSpace(void* context);
 extern void* ExtraDataList_GetInteriorLODWorldSpace(void* context);
 extern void* TESWorldSpace_GetParentWorld(void* object, unsigned int mode);
 // src: reasoned name; selects an object's cached or fallback reference and follows its mode-1 reference.
-void* ResolveEffectiveObjectReference(void* apCurrentCell)
+void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
 {
     void* pworld;
-    if (!*reinterpret_cast<void**>(static_cast<char*>(tes_2) + 0x58)) {
+    if (!reinterpret_cast<layout::TESObjectCELL*>(tes_2->pInteriorCell)) {
         pworld = TES_GetWorldSpace(tes_2);
     } else if (apCurrentCell) {
-        char* state = static_cast<char*>(apCurrentCell);
+        layout::TESObjectCELL* state = apCurrentCell;
         pworld = 0;
-        if (!(state[0x40] & 1))
-            pworld = *reinterpret_cast<void**>(state + 0xc8);
+        if (!(*reinterpret_cast<char*>(&state->sCellFlags) & 1))
+            pworld = *reinterpret_cast<void**>(reinterpret_cast<char*>(state) + 0xc8);
         if (!pworld)
-            pworld = ExtraDataList_GetInteriorLODWorldSpace(*reinterpret_cast<void**>(state + 0x48));
+            pworld = ExtraDataList_GetInteriorLODWorldSpace(state->spExtraList.pPtr);
     } else {
         return 0;
     }
@@ -1633,12 +1641,12 @@ uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNod
 }   // namespace ns_BGSTerrainManager_RunUpdate_CellGridShift
 
 // @f4 0x1407c3c50  shared/distantterrain/BGSTerrainManager.cpp:1151
-uint64_t BGSTerrainNode_UpdateFade(uint64_t);
+uint64_t BGSTerrainNode_UpdateFade(BGSTerrainNode*);
 
-uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t self, uint64_t apNode, uint64_t arRemove)
+uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t self, BGSTerrainNode* apNode, uint64_t arRemove)
 {
     BGSTerrainNode_UpdateFade(apNode);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apNode + 0x40);
+    const uint32_t value2 = apNode->uiNodeState;
     *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
     return 1;
 }
@@ -1647,10 +1655,10 @@ uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t self, uint64_t
 namespace ns_BGSTerrainManager_lambda_03b557a2_helper_func_cdecl {
 uint64_t BGSTerrainNode_UpdateFade();
 
-uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t apNode, uint64_t arRemove)
+uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(BGSTerrainNode* apNode, uint64_t arRemove)
 {
     BGSTerrainNode_UpdateFade();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apNode + 0x40);
+    const uint32_t value2 = apNode->uiNodeState;
     *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
     return BSContainer::Continue;
 }
@@ -1659,12 +1667,12 @@ uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t apNode, ui
 // @f4 0x1407c3cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_3d684896_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1673,12 +1681,12 @@ bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x1407c3d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_a79d7a53_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

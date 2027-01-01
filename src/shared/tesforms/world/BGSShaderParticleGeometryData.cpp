@@ -18,6 +18,7 @@
 #include "types/BSParticleShaderEmitter.h"
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSShaderParticleGeometryData.h"
+#include "layout/BSParticleShaderCubeEmitter.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -1611,9 +1612,9 @@ int BGSShaderParticleGeometryData_QDefaultBoxSize()
 }
 
 // @f4 0x140390990  bsshader/shaders/BSParticleShaderEmitter.h:269
-float BSParticleShaderCubeEmitter_QDensity(const void* self)
+float BSParticleShaderCubeEmitter_QDensity(const layout::BSParticleShaderCubeEmitter* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf60);
+    return self->fDensity;
 }
 
 // @f4 0x1403909a0  bsshader/shaders/BSEffectShaderProperty.h:288
@@ -1660,15 +1661,15 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { retu
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
 // @f4 0x1403909d0  bsshader/shaders/BSParticleShaderEmitter.h:259
-float BSParticleShaderCubeEmitter_QRotation(const void* self)
+float BSParticleShaderCubeEmitter_QRotation(const layout::BSParticleShaderCubeEmitter* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf58);
+    return self->fRotation;
 }
 
 // @f4 0x1403909e0  bsshader/shaders/BSParticleShaderEmitter.h:267
-float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
+float BSParticleShaderCubeEmitter_QRotationVelocity(const layout::BSParticleShaderCubeEmitter* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf5c);
+    return self->fRotationVelocity;
 }
 
 // @f4 0x1403909f0  bsshader/shaders/BSParticleShaderEmitter.h:263
@@ -1739,9 +1740,9 @@ void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEm
 }
 
 // @f4 0x140390a90  bsshader/shaders/BSParticleShaderEmitter.h:274
-void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float afSize)
+void BSParticleShaderCubeEmitter_SetEnvCubeSize(layout::BSParticleShaderCubeEmitter* self, float afSize)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf64) = afSize;
+    self->fEnvCubeSize = afSize;
 }
 
 // @f4 0x140390aa0  bsshader/shaders/BSParticleShaderEmitter.h:257
@@ -1794,15 +1795,15 @@ void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* aOffsetVe
 }
 
 // @f4 0x140390b30  bsshader/shaders/BSParticleShaderEmitter.h:260
-void BSParticleShaderCubeEmitter_SetRotation(void* self, float afRotation)
+void BSParticleShaderCubeEmitter_SetRotation(layout::BSParticleShaderCubeEmitter* self, float afRotation)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf58) = afRotation;
+    self->fRotation = afRotation;
 }
 
 // @f4 0x140390b40  bsshader/shaders/BSParticleShaderEmitter.h:268
-void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float afVelocity)
+void BSParticleShaderCubeEmitter_SetRotationVelocity(layout::BSParticleShaderCubeEmitter* self, float afVelocity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = afVelocity;
+    self->fRotationVelocity = afVelocity;
 }
 
 // @f4 0x140390b50  bscore/BSTArray.inl:380

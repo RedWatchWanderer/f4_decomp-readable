@@ -40,6 +40,11 @@
 #include "types/BSNavmesh.h"
 #include "types/NavMeshInfo.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTArray_BSNavmeshEdgeExtraInfo.h"
+#include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
+#include "layout/BSTSmartPointer_NavMesh.h"
 
 // @f4 0x14073d9d0  shared/pathfinding/navmesh/NavMesh.cpp:111
 namespace ns_NavMesh_ctor {
@@ -2069,12 +2074,12 @@ int NavMesh_lambda_8ece5a94_operator_call(Object* apArg1, unsigned short ausTria
 // @f4 0x1407423c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_lambda_3236ddfd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_lambda_3236ddfd_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool NavMesh_lambda_3236ddfd_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2083,12 +2088,12 @@ bool NavMesh_lambda_3236ddfd_operator_call(uint32_t* key, uint64_t* aHandle) {
 // @f4 0x140742440  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NavMesh_lambda_aa029c54_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool NavMesh_lambda_aa029c54_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool NavMesh_lambda_aa029c54_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4038,10 +4043,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_NavMesh(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_KillTable_NavMesh(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t uisize = self->uiSize;
         while (uisize != 0) {
             --uisize;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -4051,16 +4056,16 @@ void BSTScatterTableBase_KillTable_NavMesh(uint8_t* self, void (*aFunctor)(void*
             table += 16;
         }
         if (abFreeMemory) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
+            HeapFree(self->pTable);
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
+        self->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
+    uint32_t cap = self->uiSize;
+    self->uiFree = cap;
+    self->uiLastFree = cap;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NavMesh
 
@@ -4322,12 +4327,12 @@ extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableKernel(void* self, void* aKey, void* aValue, void* arPreviousValue)
+extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableKernel(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t local;
     BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(aKey), 0);
     uint32_t r14d = local;
-    while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), r14d, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(self, self->pTable, r14d, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(self);
     }
 }
@@ -4872,6 +4877,8 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
 
 // @f4 0x140745e00
 namespace ns_NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor {
+struct NiPointer_BSNavmeshObstacleUndoData { BSNavmeshObstacleUndoData* m_pObject; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4886,13 +4893,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
+void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavmeshObstacleUndoData* self, uint32_t flags) {
+    BSNavmeshObstacleUndoData* ref = self->m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5385,13 +5392,13 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_NavMesh(BSTObjectArena_Add_NavMesh_Struct* self, void** arElem)
+extern "C" uint32_t BSTObjectArena_Add_NavMesh(BSTObjectArena_Add_NavMesh_Struct* self, layout::BSTSmartPointer_NavMesh* arElem)
 {
     void* result = BSTObjectArena_Reserve_NavMesh(self);
     if (result != nullptr) {
-        void* p = *arElem;
+        void* p = arElem->pPtr;
         *reinterpret_cast<void**>(result) = p;
-        RefCounted* q = static_cast<RefCounted*>(*arElem);
+        RefCounted* q = reinterpret_cast<RefCounted*>(arElem->pPtr);
         if (q != nullptr) {
             _InterlockedIncrement(&q->refCount);
         }
@@ -6042,7 +6049,7 @@ void BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(ClosedDoorArrayData*
 
 // @f4 0x140746eb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo {
-void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount)
+void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(layout::BSTArray_BSNavmeshEdgeExtraInfo* self,uint64_t aiStartIndex,uint32_t aiCount)
 
 {
 
@@ -6052,7 +6059,7 @@ void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *self,uint64_
 
   uint64_t value3;
 
-  destination2 = (uint32_t *)(*self + (aiStartIndex & 0xffffffff) * 0xc);
+  destination2 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0xc);
 
   if (aiCount != 0) {
 
@@ -6472,7 +6479,7 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" bool NavMeshInfo_GetNavMesh(const NavMeshInfo* self, void** aReturnNavMeshPtr)
+extern "C" bool NavMeshInfo_GetNavMesh(const NavMeshInfo* self, layout::BSTSmartPointer_NavMesh* aReturnNavMeshPtr)
 {
     void* raw = self->pNavMesh;
     void* obj;
@@ -6481,12 +6488,12 @@ extern "C" bool NavMeshInfo_GetNavMesh(const NavMeshInfo* self, void** aReturnNa
     } else {
         obj = nullptr;
     }
-    void* old = *aReturnNavMeshPtr;
+    void* old = aReturnNavMeshPtr->pPtr;
     if (obj != old) {
         if (obj != nullptr) {
             _InterlockedIncrement(&static_cast<Ref*>(obj)->refCount);
         }
-        *aReturnNavMeshPtr = obj;
+        aReturnNavMeshPtr->pPtr = reinterpret_cast<NavMesh*>(obj);
         if (old != nullptr) {
             if (_InterlockedDecrement(&static_cast<Ref*>(old)->refCount) == 0) {
                 void** vt = *static_cast<void***>(old);
@@ -7376,13 +7383,13 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_ushort {
 extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(void* self, void* a, uint32_t b, void* c, void* d);
 
-extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(void* self, uint16_t* key, void* aValue)
+extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, uint16_t* key, void* aValue)
 {
     uint32_t local40;
     void* local48;
     BSCRC32_GenerateCRC_2(&local40, *key, 0);
     uint32_t r8d = local40;
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    void* rdx = self->pTable;
     local48 = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(self, rdx, r8d, key, &local48);
 }

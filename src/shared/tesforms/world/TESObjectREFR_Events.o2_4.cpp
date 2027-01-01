@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
+#include "layout/BSStorageDefs_StreamBuffer.h"
+#include "layout/MemoryManager_AutoScrapBuffer.h"
 
 // @f4 0x1404707f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESMagicWardHitEvent {
@@ -8285,13 +8287,13 @@ void BSTEventSource_TESHitEvent_UnregisterSink(ObjectLists* lists, ListedObject*
 }   // namespace ns_BSTEventSource_TESHitEvent_UnregisterSink
 
 // @f4 0x140479da0  bssystem/BSStorage.h:120
-void BSStorageDefs_StreamBuffer_Write(uint64_t self, uint64_t aSize, uint64_t apData)
+void BSStorageDefs_StreamBuffer_Write(layout::BSStorageDefs_StreamBuffer* self, uint64_t aSize, uint64_t apData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pHead);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->Buffer.pPtr);
+    const uint64_t value3 = self->Capacity;
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), static_cast<size_t>(((value2 - value1) + value3)), reinterpret_cast<const void*>(apData), static_cast<size_t>(aSize)));
-    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) + aSize);
+    self->pHead = reinterpret_cast<unsigned char*>(reinterpret_cast<uint64_t>(self->pHead) + aSize);
     return;
 }
 

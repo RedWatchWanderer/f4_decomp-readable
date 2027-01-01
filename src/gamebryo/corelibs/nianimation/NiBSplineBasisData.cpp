@@ -9,6 +9,8 @@
 #include <string.h>
 #include "types/NiRTTI.h"
 #include "types/NiBSplineBasisData.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
@@ -472,11 +474,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, uint64_t kStream)
+uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 

@@ -63,6 +63,7 @@
 #include "types/BoundAnimationData.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x14160e020  bsanimation/AnimationClipDataSingleton.cpp:92
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
@@ -263,11 +264,11 @@ void BShkbHkxDB_QueuedHandles_AddRequest(void* output, const char* path, void* r
 extern char SubgraphClipDataDBDataNameSC[];
 
 // src: strings "%llu.txt" and "Meshes\\AnimTextData\\AnimationOffsets" - load the animation offsets file for an id.
-void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(AnimationClipDataSingleton* unused, const uint64_t* arIdentifierC, void* arQueuedHandles)
+void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(AnimationClipDataSingleton* unused, const SubgraphIdentifier* arIdentifierC, void* arQueuedHandles)
 {
     FixedStringBuffer260 identifierFilename;
     FixedStringBuffer260 filePath;
-    FormatFixedString260(&identifierFilename, "%llu.txt", *arIdentifierC);
+    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationOffsets", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), NULL, SubgraphClipDataDBDataNameSC);
 }
@@ -1709,9 +1710,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationClipDataSingleton_lambda_aa190929_operator_call(HandleOwner* owner, void** aHandle)
+bool AnimationClipDataSingleton_lambda_aa190929_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -2485,7 +2486,7 @@ int SortedEntryGroupOwner::SortAll()
 
 // @f4 0x1416139f0  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
+                   const SubgraphIdentifier* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
     if (table != NULL) {
@@ -2493,7 +2494,7 @@ bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, Buc
         unsigned long long idx = (unsigned long long)(m & want);
         BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
         if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
+            unsigned long long key = keyp->ulIdentifier;
             do {
                 if (nd->key == key) {
                     hit = nd;
@@ -4233,15 +4234,17 @@ BSTTupleFloatBSFixedStringScrapArray* BSTTupleFloatBSFixedStringScrapArray::BSSc
 
 // @f4 0x1416151d0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_float_BSFixedString_ctor_AnimationClipDataSingleton {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_BSTTuple_float_BSFixedString_ctor(void** apThis)
+void** BSScrapArray_BSTTuple_float_BSFixedString_ctor(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_BSFixedString_ctor_AnimationClipDataSingleton
 
@@ -4304,29 +4307,33 @@ BSTTupleFloatNiQuaternionScrapArray* BSTTupleFloatNiQuaternionScrapArray::BSScra
 
 // @f4 0x141615310  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_float_NiQuaternion_ctor_AnimationClipDataSingleton {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_BSTTuple_float_NiQuaternion_ctor(void** apThis)
+void** BSScrapArray_BSTTuple_float_NiQuaternion_ctor(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_NiQuaternion_ctor_AnimationClipDataSingleton
 
 // @f4 0x141615340  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_AnimBoundDataTemp_ctor {
+struct BSScrapArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_AnimBoundDataTemp_ctor(void** apThis)
+void** BSScrapArray_AnimBoundDataTemp_ctor(BSScrapArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_AnimBoundDataTemp_ctor
 
@@ -4436,15 +4443,17 @@ BSTTupleFloatNiPoint3ScrapBSTArray* BSTTupleFloatNiPoint3ScrapBSTArray::BSTArray
 
 // @f4 0x141615480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_ctor_AnimationClipDataSingleton {
+struct BSTArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_ctor(void** apThis)
+void** BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_ctor(BSTArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_ctor_AnimationClipDataSingleton
 
@@ -4502,15 +4511,17 @@ Obj* BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_ctor(Obj* self)
 
 // @f4 0x141615550  bscore/BSTArray.inl:43
 namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ctor {
+struct BSTArray { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ctor(void** apThis)
+void** BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ctor(BSTArray* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ctor
 
@@ -4718,12 +4729,14 @@ BSTScatterTableBase<ClipDataTableTraits>::BSTScatterTableBase(unsigned int auiSi
 
 // @f4 0x141615a10  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BoundAnimationData_ctor {
+struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; BoundAnimationData* Value; };   // the members used here
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BoundAnimationData_ctor(void* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_BoundAnimationData_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    apArg1->Value = reinterpret_cast<BoundAnimationData*>(*(void**)(aValue));
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BoundAnimationData_ctor
@@ -4906,19 +4919,21 @@ uint64_t BSTScatterTableEntry_ctor_BSFixedString_BSTScatterTableDefaultKVStorage
 
 // @f4 0x141615d90  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSTTuple {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSTTuple(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSTTuple(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSTTuple
@@ -5758,23 +5773,25 @@ void LoadedGraphData_dtor(LoadedGraphData* object)
 
 // @f4 0x141616ea0  bsanimation/AnimationClipDataSingleton.cpp:1356
 namespace ns_SubgraphAndOffsetDBData_dtor {
+struct SubgraphAndOffsetDBData { char pad00[0x8]; SubgraphIdentifier IdentifierForData; };   // the members used here
+
 uint64_t BSAnimationDBData_dtor(uint64_t);
 uint64_t AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(uint64_t, uint64_t);
 
 extern unsigned char SubgraphAndOffsetDBData_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
-uint64_t SubgraphAndOffsetDBData_dtor(uint64_t self)
+uint64_t SubgraphAndOffsetDBData_dtor(SubgraphAndOffsetDBData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SubgraphAndOffsetDBData_vftable);
     const uint64_t value191 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (!(value191 == 0)) {
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value311 = self->IdentifierForData.ulIdentifier;
         if (!(value311 == 0)) {
-            AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(value191, self + 0x8);
+            AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(value191, reinterpret_cast<uint64_t>(&self->IdentifierForData));
         }
     }
-    return BSAnimationDBData_dtor(self);
+    return BSAnimationDBData_dtor(reinterpret_cast<uint64_t>(self));
 }
 }   // namespace ns_SubgraphAndOffsetDBData_dtor
 
@@ -7268,10 +7285,12 @@ void NiCamera::BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Clear(
 
 // @f4 0x141618120  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear {
+struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+
 void AnimBoundDataTemp_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
+void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear(BSTArray* self,char abFreeMemory)
 
 {
 
@@ -7279,13 +7298,13 @@ void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear(int64_t self,char ab
 
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
 
-    if (*(uint32_t *)(self + 0x18) != 0) {
+    if (self->iSize != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
+      value2 = (uint64_t)self->iSize;
 
       do {
 
@@ -7305,7 +7324,7 @@ void BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_Clear(int64_t self,char ab
 
     }
 
-    *(uint32_t *)(self + 0x18) = 0;
+    self->iSize = 0;
 
   }
 
@@ -7945,16 +7964,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_SubgraphClipData(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_SubgraphClipData(HashMap* map, const SubgraphIdentifier* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == aKey->ulIdentifier) {
                     found = entry;
                     break;
                 }
@@ -7985,16 +8004,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BoundAnimationData(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BoundAnimationData(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -8025,16 +8044,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_LoadedGraphData(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_LoadedGraphData(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -8168,10 +8187,10 @@ struct MapHeader {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 void BSFixedString_operator_assign(void* out, void* value);
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableHeapAllocator(MapHeader* self, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableHeapAllocator(MapHeader* self, BSFixedString* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     MapNode* found = nullptr;
     MapNode* buckets = self->buckets;
@@ -8179,7 +8198,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableHeapAllocator(Ma
         MapNode* node = &buckets[(size_t)(self->bucketCount - 1u) & hash];
         if (node && node->next) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -8691,14 +8710,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_LoadedGraphData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_LoadedGraphData(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -8724,14 +8743,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_float(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_float(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
                     found = entry;
                     break;
                 }

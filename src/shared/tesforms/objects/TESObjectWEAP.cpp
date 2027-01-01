@@ -95,6 +95,14 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSMod_Template_Items.h"
 #include "types/TESBoundObject.h"
+#include "types/AMMO_DATA.h"
+#include "types/BGSImpactData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/TESObjectWEAP.h"
+#include "layout/TESObjectWEAP_Data.h"
+#include "layout/TESObjectWEAP_InstanceData.h"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -123,16 +131,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectWEAP_lambda_3763db3e_operator_call(void **item);
+    bool TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESObjectWEAP_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -1091,6 +1099,9 @@ extern "C" void TESObjectWEAP_InstanceData_CreateEnchantmentArray(InstanceData* 
 
 // @f4 0x140349500  shared/tesforms/objects/TESObjectWEAP.cpp:2795
 namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray {
+struct BSTArray_EnchantmentItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct InstanceData { char pad00[0xa0]; BSTArray_EnchantmentItem* pEnchantments; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -1099,27 +1110,27 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(int64_t self)
+void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(InstanceData* self)
 
 {
-  int64_t *value1;
+  BSTArray_EnchantmentItem* value1;
 
-  value1 = *(int64_t **)(self + 0xa0);
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
+  value1 = self->pEnchantments;
+  if (value1 != 0) {
+    if (value1->pBuffer != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+      value1->iSize = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(value1 + 2));
+    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *(uint64_t *)(self + 0xa0) = 0;
+    self->pEnchantments = nullptr;
     return;
   }
-  *(uint64_t *)(self + 0xa0) = 0;
+  self->pEnchantments = nullptr;
   return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray
@@ -1207,6 +1218,9 @@ void TESObjectWEAP::InstanceData::CreateMaterialSwapArray()
 
 // @f4 0x140349640  shared/tesforms/objects/TESObjectWEAP.cpp:2816
 namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray {
+struct BSTArray_BGSMaterialSwap { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct InstanceData { char pad00[0xa8]; BSTArray_BGSMaterialSwap* pMaterialSwapA; };   // the members used here
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -1215,27 +1229,27 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(int64_t self)
+void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(InstanceData* self)
 
 {
-  int64_t *value1;
+  BSTArray_BGSMaterialSwap* value1;
 
-  value1 = *(int64_t **)(self + 0xa8);
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
+  value1 = self->pMaterialSwapA;
+  if (value1 != 0) {
+    if (value1->pBuffer != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+      value1->iSize = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(value1 + 2));
+    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *(uint64_t *)(self + 0xa8) = 0;
+    self->pMaterialSwapA = nullptr;
     return;
   }
-  *(uint64_t *)(self + 0xa8) = 0;
+  self->pMaterialSwapA = nullptr;
   return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray
@@ -1299,9 +1313,9 @@ unsigned int TESObjectWEAP_InstanceData_GetValue(C* self)
 
 // @f4 0x140349700  shared/tesforms/objects/TESObjectWEAP.cpp:2838
 namespace ns_TESObjectWEAP_InstanceData_GetColorRemappingIndex {
-float TESObjectWEAP_InstanceData_GetColorRemappingIndex(const void* self)
+float TESObjectWEAP_InstanceData_GetColorRemappingIndex(const layout::TESObjectWEAP_InstanceData* self)
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x100);
+    return self->fColorRemappingIndex;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetColorRemappingIndex
 
@@ -2900,6 +2914,8 @@ void TESObjectWEAP::SetFireSeconds(float afVal)
 
 // @f4 0x14034c870  shared/tesforms/objects/TESObjectWEAP.cpp:2099
 namespace ns_TESObjectWEAP_GetProjectile {
+struct TESAmmo { char pad00[0x160]; AMMO_DATA data; };   // the members used here
+
 inline void *ResolvePreferredOverrideValue(const void *primary,
                                            const void *overrideSource) {
   void *value = 0;
@@ -2919,12 +2935,11 @@ inline void *ResolvePreferredOverrideValue(const void *primary,
   return value;
 }
 // src: reasoned selection of an override value and two fallback sources.
-void *ResolveOverrideWithFallbacks(const void *primary, const void *apAmmo,
+void *ResolveOverrideWithFallbacks(const void *primary, const TESAmmo* apAmmo,
                                    const void *apData) {
   void *value = ResolvePreferredOverrideValue(primary, apData);
   if (!value && apAmmo)
-    value = *reinterpret_cast<void *const *>(
-        static_cast<const uint8_t *>(apAmmo) + 0x160);
+    value = apAmmo->data.pProjectile;
   return value;
 }
 }   // namespace ns_TESObjectWEAP_GetProjectile
@@ -2960,16 +2975,14 @@ namespace ns_TESObjectWEAP_GetIronSightFOV {
 extern const float BGSZoomData_fDefaultFOVMult;
 // src: reasoned — resolves a scalar from instance data, base data or the shared
 // default.
-float GetInstanceOrBaseScalar(const void *owner, const void *apData) {
+float GetInstanceOrBaseScalar(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* apData) {
   if (apData) {
-    const void *data = *reinterpret_cast<void *const *>(
-        static_cast<const uint8_t *>(apData) + 0x90);
+    const void *data = apData->pZoomData;
     if (data)
       return *reinterpret_cast<const float *>(
           static_cast<const uint8_t *>(data) + 0x20);
   }
-  const void *data = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(owner) + 0x228);
+  const void *data = owner->WeaponData.pZoomData;
   if (data)
     return *reinterpret_cast<const float *>(static_cast<const uint8_t *>(data) +
                                             0x20);
@@ -3057,20 +3070,20 @@ void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* apModel)
 // @f4 0x14034cc80  shared/tesforms/objects/TESObjectWEAP.cpp:2027
 namespace ns_TESObjectWEAP_GetDecalTextureSet {
 class TESObjectWEAP;
-extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* self);
+extern "C" BGSImpactData* BGSImpactDataSet_GetImpactData_uint(void* self);
 
-extern "C" void* TESObjectWEAP_GetDecalTextureSet(void* self, void* aehkMatType, void* apData)
+extern "C" void* TESObjectWEAP_GetDecalTextureSet(layout::TESObjectWEAP* self, void* aehkMatType, layout::TESObjectWEAP_InstanceData* apData)
 {
     void* pset;
     if (apData != nullptr) {
-        pset = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apData) + 0x58);
+        pset = apData->pImpactDataSet;
     } else {
-        pset = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1F0);
+        pset = self->WeaponData.pImpactDataSet;
     }
     if (pset != nullptr) {
-        void* pdata = BGSImpactDataSet_GetImpactData_uint(pset);
+        BGSImpactData* pdata = BGSImpactDataSet_GetImpactData_uint(pset);
         if (pdata != nullptr) {
-            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdata) + 0x68);
+            return pdata->pDecalTextureSet;
         }
     }
     return nullptr;
@@ -3082,14 +3095,13 @@ namespace ns_TESObjectWEAP_GetImpactData {
 extern void *BGSImpactDataSet_GetImpactData_uint(void *state);
 // src: reasoned — resolves state from an override object or the owner's
 // default.
-void *ResolveOverrideOrOwnerState(void *owner, void *aehkMatType,
-                                  const void *apData) {
+void *ResolveOverrideOrOwnerState(layout::TESObjectWEAP* owner, void *aehkMatType,
+                                  const layout::TESObjectWEAP_InstanceData* apData) {
   (void)aehkMatType;
   void *pset =
       apData
-          ? *reinterpret_cast<void *const *>(
-                static_cast<const uint8_t *>(apData) + 0x58)
-          : *reinterpret_cast<void **>(static_cast<uint8_t *>(owner) + 0x1F0);
+          ? apData->pImpactDataSet
+          : owner->WeaponData.pImpactDataSet;
   return pset ? BGSImpactDataSet_GetImpactData_uint(pset) : 0;
 }
 }   // namespace ns_TESObjectWEAP_GetImpactData
@@ -3589,8 +3601,8 @@ struct ScalarSetting {
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
 // src: reasoned — resolves one of twelve category settings with a unit default.
-float GetObjectCategoryFactor(const void *object) {
-  int8_t category = *(static_cast<const int8_t *>(object) + 0x2CF);
+float GetObjectCategoryFactor(const layout::TESObjectWEAP* object) {
+  int8_t category = object->WeaponData.eType;
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
   return 1.0f;
@@ -3598,18 +3610,19 @@ float GetObjectCategoryFactor(const void *object) {
 
 // @f4 0x14034d070  shared/tesforms/objects/TESObjectWEAP.cpp:2966
 namespace ns_TESObjectWEAP_CalculateAttackDamage {
+struct TESAmmo { char pad00[0x160]; AMMO_DATA data; };   // the members used here
+
 // src: reasoned — combines a stored base magnitude with an instance
 // contribution.
-float GetObjectBaseAndInstanceMagnitude(const void *arData,
-                                        const void *apAmmo) {
-  const uint8_t *data = static_cast<const uint8_t *>(arData);
+float GetObjectBaseAndInstanceMagnitude(const layout::TESObjectWEAP_InstanceData* arData,
+                                        const TESAmmo* apAmmo) {
+  const layout::TESObjectWEAP_InstanceData* data = arData;
   float value =
-      static_cast<float>(*reinterpret_cast<const uint16_t *>(data + 0x132));
+      static_cast<float>(data->usAttackDamage);
   if (apAmmo)
-    return value + *reinterpret_cast<const float *>(
-                       static_cast<const uint8_t *>(apAmmo) + 0x170);
-  if (data[0x137] == 9)
-    value = *reinterpret_cast<const float *>(data + 0xE4);
+    return value + apAmmo->data.fDamage;
+  if (static_cast<uint8_t>(data->eType) == 9)
+    value = data->fSecondaryDamage;
   return value;
 }
 }   // namespace ns_TESObjectWEAP_CalculateAttackDamage
@@ -8434,9 +8447,9 @@ bool GetWeaponPlayerOnlyProperty(const TBO_InstanceData* arData, BGSModPropertyV
 namespace ns_WeaponProperties_ModNPCUseAmmo {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModNPCUseAmmo(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModNPCUseAmmo(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 1;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8474,9 +8487,9 @@ bool WeaponProperties_GetNPCUseAmmo_Object::WeaponProperties_GetNPCUseAmmo(Weapo
 namespace ns_WeaponProperties_ModJam {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModJam(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModJam(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 2;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8489,9 +8502,9 @@ void WeaponProperties_ModJam(void* arData, void* arMod, unsigned int, void* acRa
 namespace ns_WeaponProperties_ModCharge {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModCharge(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModCharge(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 3;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8521,9 +8534,9 @@ bool GetWeaponChargingReloadProperty(const TBO_InstanceData* arData, BGSModPrope
 namespace ns_WeaponProperties_ModChargeAttack {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModChargeAttack(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModChargeAttack(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 9;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8553,9 +8566,9 @@ bool GetWeaponChargingAttackProperty(const TBO_InstanceData* arData, BGSModPrope
 namespace ns_WeaponProperties_ModCrime {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModCrime(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModCrime(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 4;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8585,9 +8598,9 @@ bool GetWeaponMinorCrimeProperty(const TBO_InstanceData* arData, BGSModPropertyV
 namespace ns_WeaponProperties_ModFixedRange {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModFixedRange(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModFixedRange(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 5;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8617,9 +8630,9 @@ bool GetWeaponFixedRangeProperty(const TBO_InstanceData* arData, BGSModPropertyV
 namespace ns_WeaponProperties_ModPreventUse {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModPreventUse(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModPreventUse(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 6;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8632,9 +8645,9 @@ void WeaponProperties_ModPreventUse(void* arData, void* arMod, unsigned int, voi
 namespace ns_WeaponProperties_ModOverrideDamage {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModOverrideDamage(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModOverrideDamage(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 7;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8647,9 +8660,9 @@ void WeaponProperties_ModOverrideDamage(void* arData, void* arMod, unsigned int,
 namespace ns_WeaponProperties_ModEffectOnDeath {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModEffectOnDeath(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModEffectOnDeath(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 8;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8678,9 +8691,9 @@ extern "C" uint8_t WeaponProperties_GetEffectOnDeath(InstanceData* arData, uint3
 namespace ns_WeaponProperties_ModAlternateRumble {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModAlternateRumble(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModAlternateRumble(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 10;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8828,9 +8841,9 @@ bool GetWeaponHoldInputToPowerProperty(const TBO_InstanceData* arData, BGSModPro
 namespace ns_WeaponProperties_ModRepeatableSingleFire {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModRepeatableSingleFire(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModRepeatableSingleFire(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 16;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8860,9 +8873,9 @@ bool GetWeaponRepeatableSingleFireProperty(const TBO_InstanceData* arData, BGSMo
 namespace ns_WeaponProperties_ModNonHostile {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModNonHostile(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModNonHostile(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 12;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8887,9 +8900,9 @@ bool ExportObjectFlag12(const void *arData, uint32_t *arDest) {
 namespace ns_WeaponProperties_ModBound {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModBound(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModBound(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 13;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8902,9 +8915,9 @@ void WeaponProperties_ModBound(void* arData, void* arMod, unsigned int, void* ac
 namespace ns_WeaponProperties_ModIgnoreResist {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModIgnoreResist(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModIgnoreResist(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 14;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8934,9 +8947,9 @@ bool GetWeaponIgnoreResistProperty(const TBO_InstanceData* arData, BGSModPropert
 namespace ns_WeaponProperties_ModAutomatic {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModAutomatic(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModAutomatic(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 15;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8966,9 +8979,9 @@ bool GetWeaponAutomaticProperty(const TBO_InstanceData* arData, BGSModPropertyVa
 namespace ns_WeaponProperties_ModCantDrop {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModCantDrop(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModCantDrop(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 17;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -8998,9 +9011,9 @@ bool GetWeaponCantDropProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 namespace ns_WeaponProperties_ModHidePackpack {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModHidePackpack(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModHidePackpack(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 18;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -9013,9 +9026,9 @@ void WeaponProperties_ModHidePackpack(void* arData, void* arMod, unsigned int, v
 namespace ns_WeaponProperties_ModNonPlayable {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModNonPlayable(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModNonPlayable(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 20;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -10827,9 +10840,9 @@ bool InstanceData::WeaponProperties_GetZDfFOVMult(Value* arDest)
 namespace ns_WeaponProperties_ModHasScope {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModHasScope(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModHasScope(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 21;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -12368,7 +12381,7 @@ bool GetWeaponSoundLevelMultProperty(const TBO_InstanceData* arData, BGSModPrope
 namespace ns_WeaponProperties_ModcAccuracyBonus {
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void WeaponProperties_ModcAccuracyBonus(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
+void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
 
 {
   uint8_t value1;
@@ -12384,8 +12397,8 @@ void WeaponProperties_ModcAccuracyBonus(int64_t arData,uint64_t arMod,int64_t *a
   }
   value1 = 0;
 finish:
-  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(*(uint8_t *)(arData + 0x136)),(uint64_t)(value1),(uint64_t)(acRank)));
-  *(uint8_t *)(arData + 0x136) = value1;
+  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->cAccuracyBonus),(uint64_t)(value1),(uint64_t)(acRank)));
+  arData->cAccuracyBonus = value1;
   return;
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
@@ -12912,9 +12925,9 @@ bool GetWeaponMinPowerPerShotProperty(const TBO_InstanceData* arData, BGSModProp
 namespace ns_WeaponProperties_ModBoltAction {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
-void WeaponProperties_ModBoltAction(void* arData, void* arMod, unsigned int, void* acRank)
+void WeaponProperties_ModBoltAction(layout::TESObjectWEAP_InstanceData* arData, void* arMod, unsigned int, void* acRank)
 {
-    uint32_t& flags = *reinterpret_cast<uint32_t*>(static_cast<char*>(arData) + 0x110);
+    uint32_t& flags = arData->uiFlags;
     const uint32_t mask = 1u << 22;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (flags & mask) != 0, 0, acRank))
         flags |= mask;
@@ -13234,10 +13247,12 @@ uint32_t ExcludeFilter::TESObjectWEAP_lambda_9cf8ae9f_operator_call(FormEntry* a
 
 // @f4 0x140352a50  shared/tesforms/objects/TESObjectWEAP.cpp:314
 namespace ns_TESObjectWEAP_lambda_6f217846_operator_call {
+struct lambda_6f217846 { bool* bresult; unsigned int* aiFormID; };   // the members used here
+
 uint64_t BGSMod_Container_ForEachPropertyMod_lambda_fb832080(uint64_t, uint64_t);
 uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_t);
 
-bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t self, uint64_t apItem)
+bool TESObjectWEAP_lambda_6f217846_operator_call(lambda_6f217846* self, uint64_t apItem)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -13245,16 +13260,16 @@ bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t self, uint64_t apItem)
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value101 = reinterpret_cast<uint64_t>(self->bresult);
     localState1.value1 = value101;
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value251 = reinterpret_cast<uint64_t>(self->aiFormID);
     localState1.value2 = value251;
     const uint64_t callResult421 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState1));
     if (!(static_cast<uint32_t>(callResult421) != 1)) {
         localState2 = reinterpret_cast<uintptr_t>(&localState1);
         BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState2));
     }
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value751 = reinterpret_cast<uint64_t>(self->bresult);
     const uint8_t value851 = *reinterpret_cast<const uint8_t*>(value751);
     return value851 == static_cast<uint8_t>(0);
 }
@@ -16733,10 +16748,10 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
+    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
@@ -17889,10 +17904,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -17901,14 +17916,16 @@ void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED
 
@@ -18012,11 +18029,12 @@ void* TESObjectWEAP_Data_operator_assign(void* apThis)
 
 // @f4 0x140358890  shared/tesforms/objects/BGSMod_Bridge.h:326
 namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP {
+struct Entry { char pad00[0x10]; const char* pName; };   // the members used here
+
 extern int (*imp_stricmp)(const char *, const char *);
 
-bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP(const void *object, const char *apName) {
-  const char *first = *reinterpret_cast<char *const *>(
-      static_cast<const char *>(object) + 0x10);
+bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP(const Entry* object, const char *apName) {
+  const char *first = object->pName;
   return first && apName ? imp_stricmp(first, apName) == 0 : false;
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP

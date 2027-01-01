@@ -35,16 +35,21 @@
 #include "types/BGSStoryTeller.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1407f88e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryTeller_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSStoryTeller_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1056,16 +1061,18 @@ int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x1407fb280  shared/radiant story/BGSStoryTeller.cpp:567
 namespace ns_BGSStoryTeller_lambda_76fa7e9d_operator_call {
+struct lambda_76fa7e9d { BGSStoryTeller* __this; bool* bqueststatechange; };   // the members used here
+
 extern "C" void BGSStoryTeller_ShutDownQuestHelper(void* a, void* b);
 
-extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(void** self, void** apQuest, uint8_t* abRemove)
+extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(lambda_76fa7e9d* self, void** apQuest, uint8_t* abRemove)
 {
     uint8_t* obj = static_cast<uint8_t*>(*apQuest);
     uint8_t flag = static_cast<uint8_t>((~obj[0xF4]) & 1);
     *abRemove = flag;
     if (flag != 0) {
-        BGSStoryTeller_ShutDownQuestHelper(*self, *apQuest);
-        uint8_t* p = static_cast<uint8_t*>(self[1]);
+        BGSStoryTeller_ShutDownQuestHelper(self->__this, *apQuest);
+        uint8_t* p = reinterpret_cast<uint8_t*>(self->bqueststatechange);
         *p = 1;
     }
     return BSContainer::Continue;
@@ -1397,12 +1404,12 @@ void LoadQuestArrayHelper(BGSLoadGameBuffer* apLoadGameBuffer, Unknown_Array& ar
 
 // @f4 0x1407fb7f0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1410,12 +1417,12 @@ bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, uint64_t* value
 // @f4 0x1407fb870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryTeller_lambda_e99c2b63_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryTeller_lambda_e99c2b63_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSStoryTeller_lambda_e99c2b63_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

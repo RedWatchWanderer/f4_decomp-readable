@@ -27,6 +27,8 @@
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
 #include "BSFixedString.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSStaticArray_unsigned_int.h"
 
 // @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -798,9 +800,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSCombinedTriShape_lambda_810dcafc_operator_call(HandleOwner* owner, void** aHandle)
+bool BSCombinedTriShape_lambda_810dcafc_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1804,9 +1806,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSStaticArray_unsigned_int_DeallocateElements(void* apArg1)
+void BSStaticArray_unsigned_int_DeallocateElements(layout::BSStaticArray_unsigned_int* apArg1)
 {
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1814,7 +1816,7 @@ void BSStaticArray_unsigned_int_DeallocateElements(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->pElements = nullptr;
     }
 }
 }   // namespace ns_BSStaticArray_unsigned_int_DeallocateElements

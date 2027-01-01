@@ -28,16 +28,21 @@
 #include "types/BGSScene.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
 #include "enums/EnemyHealthTargetType.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140ad99d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDTargetHealthModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDTargetHealthModel_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -168,21 +173,25 @@ Out Host::ReadAndClear() {
 
 // @f4 0x140ada6e0  game/interface/hud/HUDTargetHealthModel.cpp:101
 namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call {
+class BSTCachedCalculation;
+struct HUDTargetHealthModel { char pad00[0xa0]; int eCurrentTargetType; };   // the members used here
+struct lambda_07c84d5f { HUDTargetHealthModel* __this; BSTCachedCalculation* copyVatsEvent; };   // the members used here
+
 uint64_t BSTCachedCalculation_lambda_ab606b13_operator_call(uint64_t);
 
-uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(int64_t *self)
+uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(lambda_07c84d5f* self)
 
 {
 
   int64_t value1;
 
-  if (*(int *)(*self + 0xa0) == 0) {
+  if (self->__this->eCurrentTargetType == 0) {
 
-    value1 = BSTCachedCalculation_lambda_ab606b13_operator_call((uint64_t)(self[1]));
+    value1 = BSTCachedCalculation_lambda_ab606b13_operator_call((uint64_t)(self->copyVatsEvent));
 
     if (*(char *)(value1 + 8) != '\0') {
 
-      value1 = BSTCachedCalculation_lambda_ab606b13_operator_call((uint64_t)(self[1]));
+      value1 = BSTCachedCalculation_lambda_ab606b13_operator_call((uint64_t)(self->copyVatsEvent));
 
       if (*(char *)(value1 + 4) == '\0') {
 
@@ -4065,12 +4074,12 @@ bool HUDTargetHealthModel_lambda_c802a36f_operator_call(StampSourceHolder* holde
 // @f4 0x140adc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_0fcf9aec_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDTargetHealthModel_lambda_0fcf9aec_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDTargetHealthModel_lambda_0fcf9aec_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -4079,12 +4088,12 @@ bool HUDTargetHealthModel_lambda_0fcf9aec_operator_call(uint32_t* key, uint64_t*
 // @f4 0x140adc7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_de02b083_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDTargetHealthModel_lambda_de02b083_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDTargetHealthModel_lambda_de02b083_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

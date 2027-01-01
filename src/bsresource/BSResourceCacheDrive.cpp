@@ -3295,6 +3295,9 @@ extern "C" void BSResource_CleanFilesFunctor_operator_call(Holder* holder, void*
 
 // @f4 0x141b8bc30
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_CacheDrive {
+struct Op { char pad00[0x8]; unsigned int uiRefCount; };   // the members used here
+struct BSTSmartPointer_Op { Op* pPtr; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3309,13 +3312,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
+void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(BSTSmartPointer_Op* self, uint32_t flags) {
+    Op* ref = self->pPtr;
+    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&ref->uiRefCount)) == 0) {
         delete reinterpret_cast<BSResource::ICacheDriveOp*>(ref);
     }
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }

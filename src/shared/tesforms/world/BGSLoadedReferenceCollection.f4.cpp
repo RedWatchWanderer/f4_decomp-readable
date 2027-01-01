@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "fields/LoadedReferenceMap.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
 
 // @f4 0x140379a70  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:46
 namespace ns_LoadedReferenceMap_AddReference {
@@ -751,13 +752,13 @@ struct WeightedSlotArray {
 };
 
 // Constructs count slots from start onwards, each holding id, object and weight.
-void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const uint32_t* id, ObjectRecord object, float weight) {
+void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const layout::BSPointerHandle_TESObjectREFR* id, ObjectRecord object, float weight) {
     WeightedSlot* slot = array->slots + start;
     if (count) {
         size_t remaining = count;
         do {
             if (slot) {
-                new (slot) WeightedSlot(*id, object, weight);
+                new (slot) WeightedSlot(id->iBits, object, weight);
             }
             ++slot;
         } while (--remaining);

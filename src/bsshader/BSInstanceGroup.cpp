@@ -16,6 +16,12 @@
 #include "types/BSLightingShaderMaterialBase.h"
 #include "types/NiNode.h"
 #include "types/BSShaderProperty.h"
+#include "NiObject.h"
+#include "types/NiProperty.h"
+#include "layout/BSGeometry.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/NiPointer_NiProperty.h"
+#include "layout/NiTFlags_unsigned_int64.h"
 
 // @f4 0x1428a1180  bsshader/BSInstanceGroup.cpp:32
 namespace ns_BSInstanceGroup_ctor {
@@ -220,6 +226,9 @@ bool BSInstanceGroup::CullInstances(BSCullingProcess &arCuller) {
 }   // namespace ns_BSInstanceGroup_CullInstances_BSCullingProcess
 
 // @f4 0x1428a1b20  bsshader/BSInstanceGroup.cpp:242
+namespace ns_BSInstanceGroup_Add {
+struct BSInstanceGroup { char pad00[0x130]; layout::NiPointer_NiProperty spProperties[2]; };   // the members used here
+
 struct vc0 {
     virtual void s0();
     virtual void DeleteThis();
@@ -236,14 +245,14 @@ extern unsigned char NiObjectNET_ms_eCopyType[];
 extern "C" __int64 BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(__int64);
 extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(__int64);
 extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
-extern "C" __int64 NiObject_Clone_NiCloningProcess(void*, void*);
+extern "C" NiObject* NiObject_Clone_NiCloningProcess(void*, void*);
 
-__int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
+__int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
 {
     struct { __int64 q[17]; } lframe;
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
+    layout::BSGeometry* v1005;
+    BSInstanceGroup* v1006;
     unsigned int v1007;
     __int64 v1008;
     __int64 v1009;
@@ -262,10 +271,10 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
     __int64 v1034;
     unsigned int v1035;
     unsigned int v1036;
-    __int64 v1037;
+    NiProperty* v1037;
     __int64 v1038;
-    __int64 niCloningProcess;
-    __int64 v1052;
+    NiObject* niCloningProcess;
+    NiProperty* v1052;
     __int64 v1053;
     __int64 v1067;
     __int64 v1081;
@@ -280,8 +289,8 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
     int t19;
     __int64 v_w_rsp;
     v1004 = (__int64)((__int64)(self) + (__int64)352);
-    v1005 = (__int64)((__int64)(apGeom));
-    v1006 = (__int64)((__int64)(self));
+    v1005 = apGeom;
+    v1006 = self;
     v1007 = (unsigned int)(*(int*)((char*)(v1004) + 8));
     v1008 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     v1009 = (__int64)((__int64)&lframe);
@@ -300,8 +309,8 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
         }
     }
     v1028 = (__int64)((__int64)34359738368);
-    *(__int64*)((char*)(v1005) + 264) |= v1028;
-    if ((__int64)*(__int64*)((char*)(v1006) + 312) == (__int64)0) {
+    v1005->m_uFlags.Flags |= v1028;
+    if ((__int64)v1006->spProperties[1].m_pObject == (__int64)0) {
         v1029 = (float)((float)(*(float*)NiPoint3_UNIT_ALL));
         v1030 = (float)((float)(*(float*)NiPoint3_UNIT_ALL_y));
         v1031 = (unsigned int)((unsigned int)0);
@@ -322,19 +331,19 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
         v1036 = (unsigned int)((unsigned char)(*(unsigned char*)NiObjectNET_ms_cAppendCharacter));
         *(int*)((char*)((__int64)&lframe) + 84) = (int)((unsigned int)(v1031));
         *(__int64*)((char*)((__int64)&lframe) + 104) = (__int64)(v1031);
-        v1037 = (__int64)(*(__int64*)((char*)(v1005) + 312));
+        v1037 = v1005->spProperties[1].m_pObject;
         v1038 = (__int64)((__int64)&lframe + (__int64)16);
         *(unsigned char*)((char*)((__int64)&lframe) + 116) = (unsigned char)((unsigned char)(v1036));
-        niCloningProcess = (__int64)NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
-        v1052 = (__int64)(*(__int64*)((char*)(v1006) + 312));
-        if (v1052 != niCloningProcess) {
+        niCloningProcess = NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
+        v1052 = v1006->spProperties[1].m_pObject;
+        if (reinterpret_cast<__int64>(v1052) != reinterpret_cast<__int64>(niCloningProcess)) {
             if (niCloningProcess != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(niCloningProcess) + 8));
+                t13 = (__int64)((__int64)&niCloningProcess->m_uiRefCount);
                 t15 = (int)_InterlockedIncrement((long*)(t13));
             }
-            *(__int64*)((char*)(v1006) + 312) = (__int64)(niCloningProcess);
+            v1006->spProperties[1].m_pObject = reinterpret_cast<NiProperty*>((__int64)(niCloningProcess));
             if (v1052 != (__int64)0) {
-                t17 = (__int64)((__int64)&*(int*)((char*)(v1052) + 8));
+                t17 = (__int64)((__int64)&v1052->m_uiRefCount);
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == (int)0) {
                     v1053 = (__int64)(*(__int64*)((char*)(v1052)));
@@ -353,6 +362,7 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
     v_w_rsp = (__int64)(v1094);
     return (__int64)(v1028);
 }
+}   // namespace ns_BSInstanceGroup_Add
 
 // @f4 0x1428a1ca0  bsshader/BSInstanceGroup.cpp:255
 namespace ns_BSInstanceGroup_Remove {
@@ -666,10 +676,10 @@ namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void** aHandle)
+bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "layout/HeapPT_AllocBitSet2.h"
 
 // @f4 0x14241eb50  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:26
 void Scaleform_HeapPT_FreeBin_ctor(void* state);
@@ -414,9 +415,9 @@ __int64 Scaleform_Heap_BitSet2_GetBlockSize(void* table, __int64 page);
 
 // Converts an address inside a block to a page index (by the shift held in
 // the first member), looks the page up and returns the result as a byte offset.
-__int64 Scaleform_HeapPT_AllocBitSet2_GetUsableSize(__int64* shift, PageBlock* seg, __int64 ptr)
+__int64 Scaleform_HeapPT_AllocBitSet2_GetUsableSize(layout::HeapPT_AllocBitSet2* shift, PageBlock* seg, __int64 ptr)
 {
-    __int64 s = *shift;
+    __int64 s = shift->MinAlignShift;
     return Scaleform_Heap_BitSet2_GetBlockSize(seg->table, (ptr - seg->base) >> s) << s;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_GetUsableSize

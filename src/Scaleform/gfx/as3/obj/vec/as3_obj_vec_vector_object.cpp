@@ -9,6 +9,7 @@
 #include "shared/CheckResult.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "layout/ASStringNode.h"
 
 // @f4 0x1422abaa0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
@@ -1840,88 +1841,108 @@ void* Scaleform_GFx_AS3_Value_operator_assign_fl_vec_Vector_uint(void* apArg1)
 }
 
 // @f4 0x1422ad520  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_String {
+struct Vector_String { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Vector_String { Vector_String* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Vector_String(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Vector_String(uint64_t to,SPtr_Vector_String* from)
 {
-  uint64_t value1;
+  Vector_String* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_String
 
 // @f4 0x1422ad570  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_double {
+struct Vector_double { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Vector_double { Vector_double* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Vector_double(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Vector_double(uint64_t to,SPtr_Vector_double* from)
 {
-  uint64_t value1;
+  Vector_double* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_double
 
 // @f4 0x1422ad5c0  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_int {
+struct Vector_int { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Vector_int { Vector_int* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Vector_int(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Vector_int(uint64_t to,SPtr_Vector_int* from)
 {
-  uint64_t value1;
+  Vector_int* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_int
 
 // @f4 0x1422ad610  Scaleform/gfx/as3/as3_marshalling.h:1201
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_object {
+struct Vector_object { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Vector_object { Vector_object* pObject; };   // the members used here
+
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Vector_object(uint64_t to,uint64_t *from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Vector_object(uint64_t to,SPtr_Vector_object* from)
 {
-  uint64_t value1;
+  Vector_object* value1;
 
-  value1 = *from;
+  value1 = from->pObject;
   if (value1 != 0) {
-    *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
+    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
   Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
+  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
+  value1->RefCount = value1->RefCount - 1;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_object
 
 // @f4 0x1422ad6a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:938
 namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_Ptr {
@@ -2043,7 +2064,7 @@ extern "C" void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_double(VectorBase_
 // @f4 0x1422aee80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_String_6 {
 
-extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
+extern "C" layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
 struct SourceHolder
 {
@@ -2066,9 +2087,9 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_String(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
+    layout::ASStringNode* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
-    ++*(uint32_t*)((uint8_t*)result + 0x18);
+    ++result->RefCount;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_String_6
@@ -3014,7 +3035,7 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_String, 14, 0, const Value
 // @f4 0x1422af360  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_double_6 {
 
-extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
+extern "C" layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
 struct SourceHolder
 {
@@ -3037,9 +3058,9 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_double(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
+    layout::ASStringNode* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
-    ++*(uint32_t*)((uint8_t*)result + 0x18);
+    ++result->RefCount;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_double_6
@@ -3965,7 +3986,7 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_double, 14, 0, const Value
 // @f4 0x1422af820  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_int_6 {
 
-extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
+extern "C" layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
 struct SourceHolder
 {
@@ -3988,9 +4009,9 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_int(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
+    layout::ASStringNode* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
-    ++*(uint32_t*)((uint8_t*)result + 0x18);
+    ++result->RefCount;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_int_6
@@ -4810,7 +4831,7 @@ Value Impl::GetMethodDefArg<Instances::fl_vec::Vector_int, 14, 0, const Value&>(
 // @f4 0x1422afce0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:40
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_6_ASString {
 
-extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
+extern "C" layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
 struct SourceHolder
 {
@@ -4833,9 +4854,9 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_object(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
+    layout::ASStringNode* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
-    ++*(uint32_t*)((uint8_t*)result + 0x18);
+    ++result->RefCount;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_6_ASString
@@ -5861,7 +5882,7 @@ Value GetMethodDefArg<Instances::fl_vec::Vector_object, 14, 0, const Value&>(Str
 // @f4 0x1422b0240  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:39
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_uint_6 {
 
-extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
+extern "C" layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* source, void* data, uint32_t count, uint32_t flags);
 
 struct SourceHolder
 {
@@ -5884,9 +5905,9 @@ struct ResultHolder
 ResultHolder* Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_uint(ResultHolder* self, SourceHolder* sm)
 {
     void* provider = sm->provider;
-    void* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
+    layout::ASStringNode* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(provider, ",", 1, 0);
     self->result = result;
-    ++*(uint32_t*)((uint8_t*)result + 0x18);
+    ++result->RefCount;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Vector_uint_6

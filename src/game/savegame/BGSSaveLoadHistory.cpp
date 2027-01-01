@@ -17,6 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSContainer.h"
+#include "layout/BSTArray_char.h"
 
 // @f4 0x140ce9b70  game/savegame/BGSSaveLoadHistory.cpp:20
 void BSTArrayHeapAllocator_ctor();
@@ -269,9 +270,12 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 }   // namespace ns_BGSSaveLoadHistory_Rewind
 
 // @f4 0x140cea030  game/savegame/BGSSaveLoadHistory.cpp:122
+namespace ns_BGSSaveLoadHistory_AddHistory {
+struct BGSSaveLoadHistory { layout::BSTArray_char Notes; };   // the members used here
+
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
-void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
+void BGSSaveLoadHistory_AddHistory(uint64_t self,BGSSaveLoadHistory* apHistory)
 
 {
 
@@ -279,15 +283,15 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
 
   uint64_t value2;
 
-  if (*(uint32_t *)(apHistory + 2) != 0) {
+  if (apHistory->Notes.iSize != 0) {
 
-    value2 = (uint64_t)*(uint32_t *)(apHistory + 2);
+    value2 = (uint64_t)apHistory->Notes.iSize;
 
     index = 0;
 
     do {
 
-      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(*apHistory + index)));
+      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index)));
 
       index = index + 8;
 
@@ -300,6 +304,7 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
   return;
 
 }
+}   // namespace ns_BGSSaveLoadHistory_AddHistory
 
 // @f4 0x140cea0a0  game/savegame/BGSSaveLoadHistory.cpp:133
 // The note array: a heap-allocated block plus its element count.

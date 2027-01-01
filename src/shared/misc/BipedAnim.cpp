@@ -66,6 +66,12 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/NiShadeProperty.h"
+#include "types/ShadowSceneNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTObjectArena_BSFixedString.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/hkRefPtr_hclBSWorld.h"
 
 // @f4 0x1401bd4e0  bsmain/BSModelDB.h:365
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -95,16 +101,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BipedAnim_lambda_3763db3e_operator_call(void **item);
+    bool BipedAnim_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BipedAnim_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::BipedAnim_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -112,11 +118,13 @@ bool HolderStub::BipedAnim_lambda_3763db3e_operator_call(void **arEntry)
 
 // @f4 0x1401bd540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_3917b636_ctor {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BipedAnim_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
+unsigned int* BipedAnim_lambda_3917b636_ctor(lambda_3917b636* self, const unsigned int* _AeNewPriority)
 {
-    *self = *_AeNewPriority;
-    return self;
+    self->aeNewPriority = *_AeNewPriority;
+    return reinterpret_cast<unsigned int*>(self);
 }
 }   // namespace ns_BipedAnim_lambda_3917b636_ctor
 
@@ -2628,6 +2636,8 @@ int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* apChild)
 
 // @f4 0x1401c4ad0  shared/misc/BipedAnim.cpp:830
 namespace ns_BipedAnim_lambda_bb9b499b_operator_call {
+struct lambda_bb9b499b { ShadowSceneNode** pssn; Actor** pactor; const bool* bfirstPerson; };   // the members used here
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2667,23 +2677,23 @@ public:
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t pPlayer_2;
 
-uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
+uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t apObj)
 {
     uint64_t outputValue1;
     if (!(apObj == 0)) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
         const uint64_t callResult251 = reinterpret_cast<NiObject*>(apObj)->IsLight();
         if (!(callResult251 == 0)) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
+            const uint64_t value391 = reinterpret_cast<uint64_t>(self->pssn);
             const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
             ShadowSceneNode_RemoveLight_NiLight(value451, callResult251);
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value531 = reinterpret_cast<uint64_t>(self->pactor);
             const uint64_t value571 = TESObjectREFR_pPlayerRefr;
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value531);
             if (!(value641 != value571)) {
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+                const uint64_t value781 = reinterpret_cast<uint64_t>(self->bfirstPerson);
                 const uint64_t value821 = pPlayer_2;
                 const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
                 PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
@@ -5471,6 +5481,8 @@ void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* objec
 
 // @f4 0x1401c7f40
 namespace ns_OwnedController_scalar_deleting_dtor {
+struct OwnedController { char pad00[0x18]; layout::NiPointer_NiAVObject spAttachRootOverride; };   // the members used here
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -5486,14 +5498,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* OwnedController_scalar_deleting_dtor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[3]);
+void* OwnedController_scalar_deleting_dtor(OwnedController* self, uint32_t flags) {
+    NiAVObject* ref = self->spAttachRootOverride.m_pObject;
     if (ref != nullptr) {
         reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     ReferenceEffectController_dtor(self);
     if (flags & 1) {
-        HeapFree(self);
+        HeapFree(reinterpret_cast<void**>(self));
     }
     return self;
 }
@@ -5581,13 +5593,13 @@ namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add {
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-extern "C" uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add(void* self, const void* arElem)
+extern "C" uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add(layout::BSTObjectArena_BSFixedString* self, const void* arElem)
 {
     void* result = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(self);
     if (result != nullptr) {
         BSFixedString_ctor_2(result, arElem);
     }
-    return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38) - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add
 
@@ -6388,12 +6400,14 @@ void NiCloningProcess::SetScale(float afArg1)
 
 // @f4 0x1401c8ed0  bsmain/BSModelDB.h:403
 namespace ns_BSModelDB_HandleListHead_Swap {
+struct HandleListHead { layout::HandleListHead_HandleList* pHead; };   // the members used here
+
 // src: REASONED exchanges the selected fields after reading both values.
-void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* arWith) {
-    const uint64_t first = a[0];
-    const uint64_t second = arWith[0];
-    arWith[0] = first;
-    a[0] = second;
+void ExchangeQwordFieldsAt0And0(HandleListHead* a, HandleListHead* arWith) {
+    layout::HandleListHead_HandleList* first = a->pHead;
+    layout::HandleListHead_HandleList* second = arWith->pHead;
+    arWith->pHead = first;
+    a->pHead = second;
 }
 }   // namespace ns_BSModelDB_HandleListHead_Swap
 
@@ -6489,9 +6503,9 @@ extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(Sou
 // @f4 0x1401c8f70  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hclBSWorld_val {
 // Returns the pointer stored in the given slot.
-void* hkRefPtr_hclBSWorld_val(void* const* slot)
+void* hkRefPtr_hclBSWorld_val(const layout::hkRefPtr_hclBSWorld* slot)
 {
-    return *slot;
+    return slot->m_pntr;
 }
 }   // namespace ns_hkRefPtr_hclBSWorld_val
 

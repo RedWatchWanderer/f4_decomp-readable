@@ -30,6 +30,8 @@
 #include "types/BSFileEntry.h"
 #include "types/BSDirectoryEntry.h"
 #include "enums/ARCHIVE_TYPE.h"
+#include "layout/Archive.h"
+#include "layout/BSArchiveHeader_ArchiveFlag.h"
 
 // @f4 0x141b59f10  bssystem/Archive.cpp:78
 namespace ns_FindTexturePathOffset {
@@ -1455,21 +1457,21 @@ namespace ns_Archive_InvalidateFile {
 bool Archive_FindDirectory(__int64, __int64, __int64, int);
 __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, __int64, __int64, unsigned char);
 
-struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__int64 self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
+struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(layout::Archive* self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
 {
     U_lframe uidirectoryIndex;
     __int64 v1003;
     __int64 v1004;
     unsigned int v1005;
-    __int64 v1006;
+    layout::Archive* v1006;
     unsigned char directory;
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
-    __int64 v1023;
+    layout::Archive* v1023;
     __int64 v1024;
     unsigned char fileInDirectory;
-    __int64 v1038;
+    BSDirectoryEntry* v1038;
     __int64 v1039;
     __int64 v1040;
     __int64 v1041;
@@ -1480,17 +1482,17 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__i
     v1003 = (__int64)((__int64)(arFileNameHash));
     v1004 = (__int64)((__int64)&uidirectoryIndex);
     v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(self));
+    v1006 = self;
     directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(v1005)));
     if (directory != (unsigned char)0) {
         v1020 = (__int64)(v1003);
         v1021 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex)));
         v1022 = (__int64)((__int64)&uidirectoryIndex + (__int64)8);
-        v1023 = (__int64)(v1006);
+        v1023 = v1006;
         v1024 = (__int64)(v1021);
         fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
         if (fileInDirectory != (unsigned char)0) {
-            v1038 = (__int64)(*(__int64*)((char*)(v1006) + 488));
+            v1038 = v1006->pDirectories;
             v1039 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex) + 8));
             t13 = (__int64)(v1021 << (int)1);
             v1040 = (__int64)(v1021 + t13);
@@ -3814,9 +3816,9 @@ uint32_t BSArchive::BSArchive_QRetainDirectoryNames() const
 // @f4 0x141b606a0  bssystem/Archive.h:241
 namespace ns_Archive_QRetainDirectoryStringTable {
 extern int32_t ArchiveManager_iRetainDirectoryStringTable;
-bool Archive_QRetainDirectoryStringTable(const char* self) {
+bool Archive_QRetainDirectoryStringTable(const layout::Archive* self) {
     if (ArchiveManager_iRetainDirectoryStringTable == 1)
-        return (*(const uint32_t*)(self + 0x1CC) & 8) ? true : false;
+        return (self->oFlags.uiFlag & 8) ? true : false;
     return ArchiveManager_iRetainDirectoryStringTable ? true : false;
 }
 }   // namespace ns_Archive_QRetainDirectoryStringTable
@@ -3871,9 +3873,9 @@ uint32_t BSArchive::BSArchive_QRetainFileNames() const
 namespace ns_Archive_QRetainFilenameOffsetTable {
 extern int32_t ArchiveManager_iRetainFilenameOffsetTable;
 
-bool Archive_QRetainFilenameOffsetTable(const char* self) {
+bool Archive_QRetainFilenameOffsetTable(const layout::Archive* self) {
     if (ArchiveManager_iRetainFilenameOffsetTable == 1)
-        return (*(const uint32_t*)(self + 0x1CC) & 0x20) ? true : false;
+        return (self->oFlags.uiFlag & 0x20) ? true : false;
     return ArchiveManager_iRetainFilenameOffsetTable ? true : false;
 }
 }   // namespace ns_Archive_QRetainFilenameOffsetTable

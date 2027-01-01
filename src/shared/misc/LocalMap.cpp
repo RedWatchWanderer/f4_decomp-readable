@@ -41,6 +41,17 @@
 #include "types/ShadowSceneNode.h"
 #include "types/BSFadeNode.h"
 #include "enums/BSContainer.h"
+#include "shared/NiColor.h"
+#include "types/BSEffectShaderProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/LocalMapCamera.h"
+#include "types/LocalMapRenderer.h"
+#include "layout/BSGraphics_RendererShadowState.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSShaderAccumulator.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_NiAVObject.h"
+#include "layout/TESWorldSpace.h"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -69,16 +80,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool LocalMap_lambda_3763db3e_operator_call(void **item);
+    bool LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::LocalMap_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -385,23 +396,23 @@ void LocalMapCamera::SetZRotation(float afRot)
 namespace ns_LocalMapCamera_SetExtents {
 extern float fMapLocalHeight_G_uValue_str;
 
-uint32_t LocalMapCamera_SetExtents(uint64_t self, uint64_t arMaxExtent, uint64_t arMinExtent)
+uint32_t LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arMaxExtent);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value1;
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = value1;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value3;
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.y) = value3;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value5;
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.z) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arMinExtent);
-    *reinterpret_cast<uint32_t*>(self + 0x44) = value7;
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.x) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value9;
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.y) = value9;
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = value11;
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.z) = value11;
     const float value13 = fMapLocalHeight_G_uValue_str;
-    const float value14 = *reinterpret_cast<const float*>(self + 0x40);
-    *reinterpret_cast<float*>(self + 0x40) = (value13 + value14);
+    const float value14 = self->MaxExtent.z;
+    self->MaxExtent.z = (value13 + value14);
     return value11;
 }
 }   // namespace ns_LocalMapCamera_SetExtents
@@ -1482,26 +1493,28 @@ void* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 
 // @f4 0x1401df450  shared/misc/LocalMap.cpp:328
 namespace ns_AccumulateSceneFunctor_ctor {
-extern uint64_t tes_2;
-uint64_t TES_GetWorldSpace(uint64_t);
+struct AccumulateSceneFunctor { LocalMapRenderer* Renderer; bool bAccumulateLand; };   // the members used here
 
-uint64_t * AccumulateSceneFunctor_ctor(uint64_t *self,uint64_t arRenderer)
+extern uint64_t tes_2;
+layout::TESWorldSpace* TES_GetWorldSpace(uint64_t);
+
+uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arRenderer)
 
 {
-  int64_t worldSpace;
+  layout::TESWorldSpace* worldSpace;
 
-  *self = arRenderer;
-  *(uint8_t *)(self + 1) = 1;
+  self->Renderer = reinterpret_cast<LocalMapRenderer*>(arRenderer);
+  self->bAccumulateLand = true;
   worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
   if (worldSpace != 0) {
     worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
-    if ((*(uint8_t *)(worldSpace + 0x88) & 0x40) != 0) {
-      *(uint8_t *)(self + 1) = 0;
-      return self;
+    if ((worldSpace->cFlags & 0x40) != 0) {
+      self->bAccumulateLand = false;
+      return reinterpret_cast<uint64_t*>(self);
     }
   }
-  *(uint8_t *)(self + 1) = 1;
-  return self;
+  self->bAccumulateLand = true;
+  return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_AccumulateSceneFunctor_ctor
 
@@ -1627,6 +1640,8 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* 
 
 // @f4 0x1401df780  shared/misc/LocalMap.cpp:65
 namespace ns_ScopedCull_dtor {
+struct ScopedCull { bool bOriginalState; char pad01[0x7]; layout::NiPointer_NiAVObject spObject; };   // the members used here
+
 typedef uint64_t (*MemberCallback_17)(uint64_t, uint32_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1643,22 +1658,22 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-void ScopedCull_dtor(uint64_t self)
+void ScopedCull_dtor(ScopedCull* self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    NiAVObject* value131 = self->spObject.m_pObject;
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint8_t value201 = *reinterpret_cast<const uint8_t*>(self);
-    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(value131, static_cast<uint32_t>(value201));
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint8_t value201 = self->bOriginalState;
+    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(value201));
+    NiAVObject* value291 = self->spObject.m_pObject;
     if (!(value291 == 0)) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+        self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
-    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    NiAVObject* value581 = self->spObject.m_pObject;
     if (!(value581 == 0)) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (!(atomicValue671 != 0)) {
@@ -2878,18 +2893,18 @@ namespace ns_NiColor_Linearize {
 float powf_2(float, float);
 
 
-uint64_t NiColor_Linearize(uint64_t arg1, uint64_t arg2)
+uint64_t NiColor_Linearize(NiColor* arg1, uint64_t arg2)
 {
     const float value1 = 2.2f;
-    const float value2 = *reinterpret_cast<const float*>(arg1);
+    const float value2 = arg1->r;
     const float callResult1 = powf_2(value2, value1);
     const float value4 = 2.2f;
     *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
+    const float value6 = arg1->g;
     const float callResult2 = powf_2(value6, value4);
     const float value8 = 2.2f;
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
+    const float value10 = arg1->b;
     const float callResult3 = powf_2(value10, value8);
     *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
     return arg2;
@@ -3044,17 +3059,17 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 }   // namespace ns_TESCameraState_SaveGame
 
 // @f4 0x1401e0e20  bsshader/shaders/BSEffectShaderProperty.h:213
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBaseColor)
+uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    BSShaderMaterial* value1 = self->pMaterial;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aBaseColor);
-    *reinterpret_cast<uint32_t*>(value1 + 0x48) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x48) = value2;
+    BSShaderMaterial* value4 = self->pMaterial;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
-    *reinterpret_cast<uint32_t*>(value4 + 0x4c) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value4) + 0x4c) = value5;
+    BSShaderMaterial* value7 = self->pMaterial;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
-    *reinterpret_cast<uint32_t*>(value7 + 0x50) = value8;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + 0x50) = value8;
     return value8;
 }
 
@@ -3107,9 +3122,9 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
 // src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(unsigned int* flags, unsigned int aiFlag)
+void SetIndexedFlag(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
 {
-    *flags |= 1u << aiFlag;
+    flags->uiDirty |= 1u << aiFlag;
 }
 
 // @f4 0x1401e0e90  bsshader/ShadowSceneNode.h:390
@@ -3444,10 +3459,10 @@ void NiTexture::SetRendererTexture(void* apRendererTexture) {
 
 // @f4 0x1401e0f80  bsshader/BSShaderAccumulator.h:198
 namespace ns_BSShaderAccumulator_SetShadowSceneNode {
-void BSShaderAccumulator_SetShadowSceneNode(void* record, uintptr_t apShadowSceneNode)
+void BSShaderAccumulator_SetShadowSceneNode(layout::BSShaderAccumulator* record, uintptr_t apShadowSceneNode)
 {
-    char* data = static_cast<char*>(record);
-    *reinterpret_cast<uintptr_t*>(data + 0x558) = apShadowSceneNode;
+    layout::BSShaderAccumulator* data = record;
+    data->pActiveShadowSceneNode = reinterpret_cast<ShadowSceneNode*>(apShadowSceneNode);
 }
 }   // namespace ns_BSShaderAccumulator_SetShadowSceneNode
 

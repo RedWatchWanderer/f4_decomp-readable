@@ -8,6 +8,9 @@
 #include "enums/Scaleform_GFx.h"
 #include "types/Scaleform_Render_Font.h"
 #include "types/Scaleform_GFx_CharacterDef.h"
+#include "layout/DisplayList.h"
+#include "layout/Ptr_DrawingContext.h"
+#include "layout/Sprite.h"
 
 // @f4 0x14226af00  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
@@ -1190,10 +1193,10 @@ void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* po
 // @f4 0x14226bad0  Scaleform/gfx/GFx_Sprite.cpp:1536
 extern void Scaleform_GFx_Sprite_ExecuteFrameTags(uint64_t, uint64_t);
 
-void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
+void Scaleform_GFx_Sprite_DefaultOnEventLoad(layout::Sprite* self)
 {
   Scaleform_GFx_Sprite_ExecuteFrameTags((uint64_t)(self), (uint64_t)(0));
-  *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x20;
+  self->Flags = self->Flags | 0x20;
   return;
 }
 
@@ -1962,13 +1965,13 @@ void* Scaleform_GFx_Sprite_GetRectBounds(Sprite* apArg1, void* apArg2)
 // @f4 0x14226c2f0  Scaleform/gfx/GFx_Sprite.cpp:1676
 extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
-uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
+uint64_t Scaleform_GFx_Sprite_GetRenderContainer(layout::Sprite* self)
 {
   uint64_t value1;
   uint64_t *value2;
 
   value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
-  if (*(int64_t *)(self + 0x120) != 0) {
+  if (self->pDrawingAPI.pObject != 0) {
     value2 = (uint64_t *)
              (*(int64_t *)
                (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
@@ -4993,16 +4996,16 @@ bool Sprite::OnMouseEvent(const EventId& id)
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayList_UnloadAll(uint64_t, uint64_t);
 
-void Scaleform_GFx_Sprite_OnUnloading(int64_t self)
+void Scaleform_GFx_Sprite_OnUnloading(layout::Sprite* self)
 {
   int64_t *value1;
   uint8_t unloadAll;
 
-  unloadAll = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(self + 0xd8), (uint64_t)(self));
-  if (*(uint8_t *)(self + 0x6d) == 0) {
+  unloadAll = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(&self->mDisplayList), (uint64_t)(self));
+  if (self->AvmObjOffset == 0) {
     return;
   }
-  value1 = (int64_t *)(self + (uint64_t)*(uint8_t *)(self + 0x6d) * 4);
+  value1 = (int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)self->AvmObjOffset * 4);
                      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(unloadAll));
   return;
 }

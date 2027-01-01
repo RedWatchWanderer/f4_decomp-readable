@@ -5,6 +5,11 @@
 #include <stdint.h>
 #include <new>
 #include "types/bhkPhysicsSystem.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
+#include "layout/NiPointer_bhkPhysicsSystem.h"
+#include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
+#include "layout/bhkNPCollisionObject.h"
 
 // @f4 0x141d7e8b0  bshavok/bhkNPCollisionObject.cpp:156
 uint64_t NiCollisionObject_CopyMembers();
@@ -48,21 +53,21 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t arCloneData)
+void bhkNPCollisionObject_CopyMembers(layout::bhkNPCollisionObject* self, layout::bhkNPCollisionObject* apDest, uint64_t arCloneData)
 {
     NiCollisionObject_CopyMembers();
-    const uint16_t value291 = *reinterpret_cast<const uint16_t*>(self + 0x18);
-    *reinterpret_cast<uint16_t*>(apDest + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value291));
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint16_t value291 = self->m_uFlags.Flags;
+    apDest->m_uFlags.Flags = static_cast<uint16_t>(static_cast<uint32_t>(value291));
+    bhkPhysicsSystem* value371 = self->spSystem.m_pObject;
     if (!(value371 == 0)) {
         const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value371);
         const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->CreateClone(arCloneData);
-        const uint64_t value581 = *reinterpret_cast<const uint64_t*>(apDest + 0x20);
-        if (!(value581 == callResult521)) {
+        bhkPhysicsSystem* value581 = apDest->spSystem.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(value581) == callResult521)) {
             if (!(callResult521 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult521)->value);
             }
-            *reinterpret_cast<uint64_t*>(apDest + 0x20) = callResult521;
+            apDest->spSystem.m_pObject = reinterpret_cast<bhkPhysicsSystem*>(callResult521);
             if (!(value581 == 0)) {
                 const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
                 if (!(atomicValue851 != 0)) {
@@ -71,8 +76,8 @@ void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t a
                 }
             }
         }
-        const uint32_t value971 = *reinterpret_cast<const uint32_t*>(self + 0x28);
-        *reinterpret_cast<uint32_t*>(apDest + 0x28) = value971;
+        const uint32_t value971 = self->uiSystemBodyIdx;
+        apDest->uiSystemBodyIdx = value971;
     }
 }
 
@@ -267,17 +272,17 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t bhkNPCollisionObject_SaveBinary(uint64_t self, uint64_t arStream)
+uint64_t bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
 {
     NiCollisionObject_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x18, 2);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(value7);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_5c*>(value9)->Invoke(self + 0x28, 4);
-    *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult4);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    bhkPhysicsSystem* value7 = self->spSystem.m_pObject;
+    reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
+    layout::NiBinaryStream* value9 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_5c*>(value9)->Invoke(reinterpret_cast<uint64_t>(self) + 0x28, 4);
+    value9->m_uiAbsoluteCurrentPos = (value9->m_uiAbsoluteCurrentPos + callResult4);
     return callResult4;
 }
 

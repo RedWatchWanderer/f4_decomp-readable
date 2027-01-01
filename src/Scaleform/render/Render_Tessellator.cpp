@@ -187,16 +187,18 @@ namespace Scaleform
 
 // @f4 0x14236f1f0  Scaleform/render/render_math2d.h:136
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex {
+struct TessVertex { float x; float y; };   // the members used here
+
 uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, float, float, float);
 
-void Scaleform_Render_Math2D_LinePointDistance_TessVertex(uint64_t v1, uint64_t v2, uint64_t v)
+void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVertex* v2, TessVertex* v)
 {
-    const float value1 = *reinterpret_cast<const float*>(v + 0x4);
-    const float value2 = *reinterpret_cast<const float*>(v);
-    const float value3 = *reinterpret_cast<const float*>(v2 + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(v2);
-    const float value5 = *reinterpret_cast<const float*>(v1);
-    const float value6 = *reinterpret_cast<const float*>(v1 + 0x4);
+    const float value1 = v->y;
+    const float value2 = v->x;
+    const float value3 = v2->y;
+    const float value4 = v2->x;
+    const float value5 = v1->x;
+    const float value6 = v1->y;
     Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
     return;
 }
@@ -5888,90 +5890,134 @@ void Tessellator::addTriangleAA(MonoVertexType* self,
 
 // @f4 0x142375fe0  Scaleform/render/render_containers.h:453
 namespace ns_Scaleform_Render_ArrayJagged_allocPage {
+class LinearHeap;
+struct TriangleType;
+struct ArrayJagged_TriangleType { LinearHeap* pHeap; };   // the members used here
+struct ArrayType   // the members used here
+{
+    char pad00[0x8];
+    unsigned __int64 NumPages;   // 0x08
+    unsigned __int64 MaxPages;   // 0x10
+    TriangleType** Pages;   // 0x18
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 // src: REASONED from the split arena and table arguments, doubling growth, and installed pointer.
-void InsertSplitArenaPointerTableBlock(void* const* arena, uintptr_t* a, size_t nb) {
-    if(nb >= a[2]) {
-        if(a[3]) {
-            void* storage=Scaleform_Render_LinearHeap_Alloc(*arena, 16*a[2]);
-            memcpy(storage,reinterpret_cast<const void*>(a[3]),8*a[1]);
-            a[3]=reinterpret_cast<uintptr_t>(storage);
-            a[2]*=2;
+void InsertSplitArenaPointerTableBlock(const ArrayJagged_TriangleType* arena, ArrayType* a, size_t nb) {
+    if(nb >= a->MaxPages) {
+        if(a->Pages) {
+            void* storage=Scaleform_Render_LinearHeap_Alloc(arena->pHeap, 16*a->MaxPages);
+            memcpy(storage,reinterpret_cast<const void*>(a->Pages),8*a->NumPages);
+            a->Pages = reinterpret_cast<TriangleType**>(storage);
+            a->MaxPages *= 2;
         } else {
-            a[2]=16;
-            a[3]=reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(*arena,128));
+            a->MaxPages = 16;
+            a->Pages = reinterpret_cast<TriangleType**>(Scaleform_Render_LinearHeap_Alloc(arena->pHeap,128));
         }
     }
-    void* entry=Scaleform_Render_LinearHeap_Alloc(*arena,0x180);
-    reinterpret_cast<void**>(a[3])[nb]=entry;
-    ++a[1];
+    void* entry=Scaleform_Render_LinearHeap_Alloc(arena->pHeap,0x180);
+    reinterpret_cast<void**>(a->Pages)[nb]=entry;
+    ++a->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_allocPage
 
 // @f4 0x142376090  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage {
+class LinearHeap;
+struct ArrayPaged_unsigned_int   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    unsigned int** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize20(ArrayPaged_unsigned_int* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<unsigned int**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<unsigned int**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage
 
 // @f4 0x142376130  Scaleform/render/render_containers.h:250
+namespace ns_InsertArenaPointerTableBlockOfSize40 {
+class LinearHeap;
+struct ArrayPaged_unsigned_int   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    unsigned int** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize40(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize40(ArrayPaged_unsigned_int* fields, size_t index) {
+    if (index >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<unsigned int**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<unsigned int**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x40);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x40);
+    reinterpret_cast<void**>(fields->Pages)[index] = entry;
+    ++fields->NumPages;
 }
+}   // namespace ns_InsertArenaPointerTableBlockOfSize40
 
 // @f4 0x1423761d0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8 {
+class LinearHeap;
+struct MonoChainType;
+struct ArrayPaged_MonoChainType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    MonoChainType*** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize80(ArrayPaged_MonoChainType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<MonoChainType***>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x8;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x40));
+            fields->MaxPages = 0x8;
+            fields->Pages = reinterpret_cast<MonoChainType***>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x40));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8
 
@@ -6008,139 +6054,205 @@ void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(PointerTable* self, 
 
 // @f4 0x142376310  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8 {
+class LinearHeap;
+struct MonoVertexType;
+struct ArrayPaged_MonoVertexType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    MonoVertexType*** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize80(ArrayPaged_MonoVertexType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<MonoVertexType***>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x8;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x40));
+            fields->MaxPages = 0x8;
+            fields->Pages = reinterpret_cast<MonoVertexType***>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x40));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8
 
 // @f4 0x1423763b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType {
+struct BaseLineType;
+class LinearHeap;
+struct ArrayPaged_BaseLineType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    BaseLineType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize1C0(ArrayPaged_BaseLineType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<BaseLineType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<BaseLineType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x1c0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x1c0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType
 
 // @f4 0x142376450  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType {
+struct EdgeType;
+class LinearHeap;
+struct ArrayPaged_EdgeType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    EdgeType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize80(ArrayPaged_EdgeType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<EdgeType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<EdgeType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType
 
 // @f4 0x1423764f0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType {
+struct InnerQuadType;
+class LinearHeap;
+struct ArrayPaged_InnerQuadType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    InnerQuadType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize100(ArrayPaged_InnerQuadType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<InnerQuadType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<InnerQuadType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x100);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType
 
 // @f4 0x142376590  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType {
+struct IntersectionType;
+class LinearHeap;
+struct ArrayPaged_IntersectionType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    IntersectionType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSizeC0(ArrayPaged_IntersectionType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<IntersectionType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<IntersectionType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0xc0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType
 
 // @f4 0x142376630  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType {
+class LinearHeap;
+struct MonoChainType;
+struct ArrayPaged_MonoChainType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    MonoChainType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize2C0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize2C0(ArrayPaged_MonoChainType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<MonoChainType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<MonoChainType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x2c0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x2c0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType
 
@@ -6183,92 +6295,138 @@ void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 
 // @f4 0x142376770  Scaleform/render/render_containers.h:250
+namespace ns_InsertArenaPointerTableBlockOfSize200 {
+class LinearHeap;
+struct MonotoneType;
+struct ArrayPaged_MonotoneType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    MonotoneType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize200(uintptr_t* fields, size_t index) {
-    if (index >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize200(ArrayPaged_MonotoneType* fields, size_t index) {
+    if (index >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<MonotoneType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<MonotoneType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x200);
-    reinterpret_cast<void**>(fields[4])[index] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x200);
+    reinterpret_cast<void**>(fields->Pages)[index] = entry;
+    ++fields->NumPages;
 }
+}   // namespace ns_InsertArenaPointerTableBlockOfSize200
 
 // @f4 0x142376810  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType {
+class LinearHeap;
+struct OuterEdgeType;
+struct ArrayPaged_OuterEdgeType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    OuterEdgeType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize100(ArrayPaged_OuterEdgeType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<OuterEdgeType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<OuterEdgeType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x100);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType
 
 // @f4 0x1423768b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType {
+class LinearHeap;
+struct PathType;
+struct ArrayPaged_PathType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    PathType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize100(ArrayPaged_PathType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<PathType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<PathType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x100);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType
 
 // @f4 0x142376950  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType {
+class LinearHeap;
+struct PendingEndType;
+struct ArrayPaged_PendingEndType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    PendingEndType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize100(ArrayPaged_PendingEndType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<PendingEndType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<PendingEndType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x100);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x100);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType
 
@@ -6352,24 +6510,35 @@ void BlockTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType
 
 // @f4 0x142376b30  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType {
+class LinearHeap;
+struct StarVertexType;
+struct ArrayPaged_StarVertexType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    StarVertexType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize80(ArrayPaged_StarVertexType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<StarVertexType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<StarVertexType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType
 
@@ -6407,70 +6576,103 @@ void BlockArray::Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t 
 
 // @f4 0x142376c70  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage {
+class LinearHeap;
+struct TessMesh;
+struct ArrayPaged_TessMesh   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    TessMesh** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize1C0(ArrayPaged_TessMesh* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<TessMesh**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<TessMesh**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x1c0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x1c0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage
 
 // @f4 0x142376d10  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage {
+class LinearHeap;
+struct TessVertex;
+struct ArrayPaged_TessVertex   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    TessVertex** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize140(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSize140(ArrayPaged_TessVertex* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<TessVertex**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x10;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x80));
+            fields->MaxPages = 0x10;
+            fields->Pages = reinterpret_cast<TessVertex**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x80));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x140);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x140);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage
 
 // @f4 0x142376db0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType {
+class LinearHeap;
+struct TmpEdgeAAType;
+struct ArrayPaged_TmpEdgeAAType   // the members used here
+{
+    LinearHeap* pHeap;   // 0x00
+    char pad08[0x8];
+    unsigned __int64 NumPages;   // 0x10
+    unsigned __int64 MaxPages;   // 0x18
+    TmpEdgeAAType** Pages;   // 0x20
+};
+
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
-    if (nb >= fields[3]) {
-        if (fields[4]) {
-            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
-            memcpy(table, reinterpret_cast<const void*>(fields[4]), 8 * fields[2]);
-            fields[4] = reinterpret_cast<uintptr_t>(table);
-            fields[3] *= 2;
+void InsertArenaPointerTableBlockOfSizeC0(ArrayPaged_TmpEdgeAAType* fields, size_t nb) {
+    if (nb >= fields->MaxPages) {
+        if (fields->Pages) {
+            void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
+            memcpy(table, reinterpret_cast<const void*>(fields->Pages), 8 * fields->NumPages);
+            fields->Pages = reinterpret_cast<TmpEdgeAAType**>(table);
+            fields->MaxPages *= 2;
         } else {
-            fields[3] = 0x4;
-            fields[4] = reinterpret_cast<uintptr_t>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0x20));
+            fields->MaxPages = 0x4;
+            fields->Pages = reinterpret_cast<TmpEdgeAAType**>(Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0x20));
         }
     }
-    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 0xc0);
-    reinterpret_cast<void**>(fields[4])[nb] = entry;
-    ++fields[2];
+    void* entry = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 0xc0);
+    reinterpret_cast<void**>(fields->Pages)[nb] = entry;
+    ++fields->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType
 
@@ -7062,19 +7264,25 @@ bool Scaleform_Render_Tessellator_cmpMonoChains(const MonoChainType* a, const Mo
 }   // namespace ns_Scaleform_Render_Tessellator_cmpMonoChains
 
 // @f4 0x142377490  Scaleform/render/Render_Tessellator.cpp:255
-bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
+namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges {
+struct MonoVertexType;
+struct EdgeAAType { MonoVertexType* cntVer; MonoVertexType* rayVer; };   // the members used here
+struct OuterEdgeType { EdgeAAType* edge; };   // the members used here
+
+bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType* b)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(a);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(b);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+    EdgeAAType* value1 = a->edge;
+    EdgeAAType* value2 = b->edge;
+    MonoVertexType* value3 = value1->cntVer;
+    MonoVertexType* value4 = value2->cntVer;
     if (value3 != value4) {
-        return value3 < value4;
+        return reinterpret_cast<uint64_t>(value3) < reinterpret_cast<uint64_t>(value4);
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    return value6 < value5;
+    MonoVertexType* value5 = value2->rayVer;
+    MonoVertexType* value6 = value1->rayVer;
+    return reinterpret_cast<uint64_t>(value6) < reinterpret_cast<uint64_t>(value5);
 }
+}   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
 // @f4 0x1423774b0  Scaleform/render/Render_Tessellator.cpp:263
 struct FormIdPair
@@ -13771,37 +13979,48 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
 
 // @f4 0x142380ff0  Scaleform/render/Render_Tessellator.cpp:994
 namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType {
-uint64_t Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
+struct BaseLineType;
+struct MonoVertexType;
+struct MonotoneType   // the members used here
+{
+    MonoVertexType* start;   // 0x00
+    char pad08[0xc];
+    unsigned int style;   // 0x14
+    BaseLineType* lowerBase;   // 0x18
+};
+struct PendingEndType { char pad00[0x8]; MonotoneType* monotone; };   // the members used here
 
-void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,int64_t pe,unsigned int style)
+MonotoneType* Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
+
+void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,PendingEndType* pe,unsigned int style)
 
 {
-  uint64_t *value1;
+  MonotoneType* value1;
   uint64_t startMonotone;
-  uint64_t *destination3;
-  int64_t *destination4;
+  MonotoneType* destination3;
+  MonotoneType* destination4;
 
   if (style != 0) {
-    destination4 = *(int64_t **)(pe + 8);
-    if (destination4 == (int64_t *)0x0) {
-      startMonotone = Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
-      *(uint64_t *)(pe + 8) = startMonotone;
+    destination4 = pe->monotone;
+    if (destination4 == 0) {
+      startMonotone = reinterpret_cast<uint64_t>(Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style)));
+      pe->monotone = reinterpret_cast<MonotoneType*>(startMonotone);
       return;
     }
-    if ((*(int *)((int64_t)destination4 + 0x14) != style) && (*destination4 != 0)) {
-      destination3 = (uint64_t *)Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
-      value1 = *(uint64_t **)(pe + 8);
-      *destination3 = *value1;
-      destination3[1] = value1[1];
-      destination3[2] = value1[2];
-      destination3[3] = value1[3];
-      destination4 = *(int64_t **)(pe + 8);
-      *destination4 = 0;
-      destination4[1] = -1;
-      *(uint32_t *)(destination4 + 2) = 0xffffffff;
-      destination4[3] = 0;
+    if ((static_cast<int>(destination4->style) != style) && (destination4->start != 0)) {
+      destination3 = Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
+      value1 = pe->monotone;
+      destination3->start = value1->start;
+      reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(value1)[1];
+      reinterpret_cast<uint64_t*>(destination3)[2] = reinterpret_cast<uint64_t*>(value1)[2];
+      destination3->lowerBase = value1->lowerBase;
+      destination4 = pe->monotone;
+      destination4->start = nullptr;
+      reinterpret_cast<int64_t*>(destination4)[1] = -1;
+      *(uint32_t *)(reinterpret_cast<int64_t*>(destination4) + 2) = 0xffffffff;
+      destination4->lowerBase = nullptr;
     }
-    *(int *)((int64_t)destination4 + 0x14) = style;
+    destination4->style = style;
   }
   return;
 }

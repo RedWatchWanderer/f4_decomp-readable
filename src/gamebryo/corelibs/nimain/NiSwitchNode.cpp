@@ -39,6 +39,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiAlphaProperty.h"
 #include "NiRefObject.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141ba72e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:381
 namespace ns_NiSwitchNode_CopyMembers {
@@ -85,6 +86,10 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 }   // namespace ns_NiSwitchNode_CopyMembers
 
 // @f4 0x141ba7350  gamebryo/corelibs/nimain/NiSwitchNode.cpp:398
+namespace ns_NiSwitchNode_LoadBinary {
+struct NiTFlags_unsigned_short { unsigned short Flags; };   // the members used here
+struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short m_uFlags; };   // the members used here
+
 uint64_t NiNode_LoadBinary();
 class DispatchInterface141ba7350_39 {
 public:
@@ -105,18 +110,19 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiSwitchNode_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
 {
     NiNode_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba7350_39*>(value2)->Invoke(self + 0x140, 2);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba7350_5a*>(value6)->Invoke(self + 0x144, 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    *reinterpret_cast<uint16_t*>(self + 0x140) = (*reinterpret_cast<const uint16_t*>(self + 0x140) | 2);
+    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba7350_39*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
+    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba7350_5a*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x144, 4);
+    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
+    self->m_uFlags.Flags = (self->m_uFlags.Flags | 2);
     return callResult3;
 }
+}   // namespace ns_NiSwitchNode_LoadBinary
 
 // @f4 0x141ba73e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:408
 void NiNode_LinkObject();

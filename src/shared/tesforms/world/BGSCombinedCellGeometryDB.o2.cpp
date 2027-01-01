@@ -23,6 +23,12 @@
 #include "types/BSThread.h"
 #include "shared/IOTask.h"
 #include "enums/BSVisit.h"
+#include "shared/BSSemaphore.h"
+#include "types/BSSafeSleep.h"
+#include "types/BSSemaphoreBase.h"
+#include "layout/BGSCombinedCellGeometryDB_CDXInfoKey.h"
+#include "layout/NiPointer_BSFadeNode.h"
+#include "layout/NiPointer_NiNode.h"
 
 // @f4 0x140370730  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -465,9 +471,9 @@ extern "C" {
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
 }
 
-bool BSSemaphore_Test(void* self)
+bool BSSemaphore_Test(BSSemaphore* self)
 {
-    void* handle = *reinterpret_cast<void**>(self);
+    void* handle = self->hSemaphore;
     uint32_t result = imp_WaitForSingleObject(handle, 0);
 
     return (result == 0x102);
@@ -479,9 +485,9 @@ extern "C" {
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
 }
 
-bool BSSemaphoreBase_Test(void* self)
+bool BSSemaphoreBase_Test(BSSemaphoreBase* self)
 {
-    void* handle = *reinterpret_cast<void**>(self);
+    void* handle = self->hSemaphore;
     uint32_t result = imp_WaitForSingleObject(handle, 0);
 
     return (result == 0x102);
@@ -503,12 +509,12 @@ struct SpinWaitValue {
 struct SpinLockState {
     volatile long owner;
 
-    bool TryLock(uint32_t* spins);
+    bool TryLock(BSSafeSleep* spins);
 };
 
 // Tries to take the lock by swapping 1 for the busy bit, and backs off with a
 // yielding or sleeping wait when the lock is already held.  src: reasoned name
-bool SpinLockState::TryLock(uint32_t* arSleeper)
+bool SpinLockState::TryLock(BSSafeSleep* arSleeper)
 {
     SpinWaitValue desired;
     SpinWaitValue expected;
@@ -518,8 +524,8 @@ bool SpinLockState::TryLock(uint32_t* arSleeper)
     bool ok = _InterlockedCompareExchange(&owner, desired.value, expected.value) == 1;
     if (!ok) {
         _InterlockedDecrement(&owner);
-        if (*arSleeper < 10000) {
-            *arSleeper += 1;
+        if (arSleeper->uiCounter < 10000) {
+            arSleeper->uiCounter += 1;
             Sleep(0);
         } else {
             Sleep(1);
@@ -539,7 +545,7 @@ union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB(LockVal* lockVal, uint32_t* arSleeper) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -547,8 +553,8 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB
     bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
     if (!ok) {
         _InterlockedDecrement(&lockVal->raw);
-        if (*arSleeper < 10000) {
-            ++(*arSleeper);
+        if (arSleeper->uiCounter < 10000) {
+            ++(arSleeper->uiCounter);
             Sleep(0);
         } else {
             Sleep(1);
@@ -738,7 +744,7 @@ struct Cls {
     uint32_t unk_ffc;
 };
 
-extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* apNode, const void* arEntry, uint32_t auiPos)
+extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* apNode, const layout::BGSCombinedCellGeometryDB_CDXInfoKey* arEntry, uint32_t auiPos)
 {
     uint32_t ebx = apNode->unk_ffc;
     ebx &= 0x7FFFFFFFU;
@@ -752,8 +758,8 @@ extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* a
         }
         uint8_t* dest = reinterpret_cast<uint8_t*>(apNode) + (static_cast<uint64_t>(auiPos) << 4);
         if (dest != nullptr) {
-            *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<const uint64_t*>(arEntry);
-            *reinterpret_cast<uint64_t*>(dest + 8) = *reinterpret_cast<const uint64_t*>(static_cast<const uint8_t*>(arEntry) + 8);
+            *reinterpret_cast<uint64_t*>(dest) = arEntry->HighBits;
+            *reinterpret_cast<uint64_t*>(dest + 8) = arEntry->LowBits;
         }
         apNode->unk_ffc = (ebx + 1) | 0x80000000U;
         return true;
@@ -1232,9 +1238,9 @@ struct BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct
     long counter;
 };
 
-extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* self, void** ptr)
+extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* self, layout::NiPointer_NiNode* ptr)
 {
-    void* value = *ptr;
+    void* value = ptr->m_pObject;
     BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* local = self;
     BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(value, reinterpret_cast<void**>(&local));
     _mm_mfence();
@@ -1461,9 +1467,9 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr
 
 // @f4 0x140372660  gamebryo/corelibs/nimain/nismartpointer.h:191
 // Returns the first field of the object it is given.
-void* NiPointer_BSFadeNode_getPtr(void* const* object)
+void* NiPointer_BSFadeNode_getPtr(const layout::NiPointer_BSFadeNode* object)
 {
-    return *object;
+    return object->m_pObject;
 }
 
 // @f4 0x140372670  gamebryo/corelibs/nimain/nismartpointer.h:191

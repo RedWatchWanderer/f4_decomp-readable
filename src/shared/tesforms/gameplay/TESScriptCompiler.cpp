@@ -53,6 +53,8 @@
 #include "enums/COMPILER_NAME.h"
 #include "enums/SCRIPT_ERROR.h"
 #include "enums/SCRIPT_OUTPUT.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1404e7250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -2906,7 +2908,7 @@ struct ScriptLineNode {
 struct ScriptCompiler {
     uint8_t pad00[0x78];
     ScriptLineNode lines;
-    int CountIfLines(ScriptCompiler* compiler, const uint32_t* line);
+    int CountIfLines(ScriptCompiler* compiler, const SCRIPT_LINE* line);
 };
 
 
@@ -2915,14 +2917,14 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ..
 // Counts the lines after the given one up to the else/elseif/endif that closes its block, skipping nested
 // if blocks (at most 10 deep) and lines of types 0x12-0x14. Reports an error and returns -1 when the block
 // is never closed, nests too deep or meets a mismatched if/else/endif.
-int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* apStartingLine)
+int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const SCRIPT_LINE* apStartingLine)
 {
     int count = 0;
     int nested = 0;
     int done = 0;
     for (ScriptLineNode* pList = &apCompileData->lines; pList && (pList->next || pList->item) && !done; pList = pList->next) {
         ScriptLine* pCurrentLine = pList->item;
-        if (pCurrentLine->lineNumber > *apStartingLine) {
+        if (pCurrentLine->lineNumber > apStartingLine->uiLineNumber) {
             switch (pCurrentLine->token) {
             case 0x12:
             case 0x13:
@@ -2962,7 +2964,7 @@ int ScriptCompiler::CountIfLines(ScriptCompiler* apCompileData, const uint32_t* 
     }
     if (done)
         return count;
-    ScriptCompiler_ScriptError(apCompileData, "Mismatched if/else/endif block starting on line %u.", *apStartingLine);
+    ScriptCompiler_ScriptError(apCompileData, "Mismatched if/else/endif block starting on line %u.", apStartingLine->uiLineNumber);
     return -1;
 }
 }   // namespace ns_ScriptCompiler_CountIfLines
@@ -3499,12 +3501,12 @@ bool TESScriptCompiler_lambda_70a65a26_operator_call(const uint32_t& key, void* 
 // @f4 0x1404edc80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptCompiler_lambda_c54b83fc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -3513,12 +3515,12 @@ bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x1404edd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptCompiler_lambda_b2238477_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -3706,14 +3708,15 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSl
 namespace ns_SCRIPT_LINE_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t SCRIPT_LINE_ctor(uint64_t self)
+SCRIPT_LINE* SCRIPT_LINE_ctor(SCRIPT_LINE* self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x204) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x40c) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x418) = 0;
-    memset_2((self + 4), 0, 0x200);
-    memset_2(self + 0x20c, 0, 0x200);
+    self->uiLineNumber = 0;
+    self->uiSize = 0;
+    self->uiOffset = 0;
+    self->uiOutputSize = 0;
+    self->eScriptError = 0;
+    memset_2((reinterpret_cast<uint64_t>(&self->pLine)), 0, 0x200);
+    memset_2(reinterpret_cast<uint64_t>(&self->pOutput), 0, 0x200);
     return self;
 }
 }   // namespace ns_SCRIPT_LINE_ctor

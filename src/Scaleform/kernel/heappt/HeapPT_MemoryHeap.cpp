@@ -67,15 +67,17 @@ extern "C" void* Scaleform_MemoryHeapPT_scalar_deleting_dtor(TargetObject* self,
 
 // @f4 0x1421200e0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:293
 namespace ns_Scaleform_MemoryHeapPT_AddRef {
+struct MemoryHeapPT { char pad00[0x20]; unsigned int RefCount; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
 extern "C" void* Scaleform_HeapPT_GlobalRoot;
 
-extern "C" void Scaleform_MemoryHeapPT_AddRef(void* self)
+extern "C" void Scaleform_MemoryHeapPT_AddRef(MemoryHeapPT* self)
 {
     void* global = Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection(reinterpret_cast<uint8_t*>(global) + 0x888);
-    ++*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    ++self->RefCount;
     LeaveCriticalSection(reinterpret_cast<uint8_t*>(global) + 0x888);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AddRef
@@ -549,6 +551,10 @@ void Scaleform_MemoryHeap_InitPT(void* sysAlloc)
 
 // @f4 0x142120fd0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:274
 namespace ns_Scaleform_MemoryHeapPT_SetLimitHandler {
+struct AllocEngine { char pad00[0x748]; void* pLimHandler; };   // the members used here
+struct Lock { char pad00[0x28]; };   // the members used here
+struct MemoryHeapPT { char pad00[0x98]; Lock HeapLock; char padc0[0x8]; AllocEngine* pEngine; };   // the members used here
+
 // Scaleform::MemoryHeapPT::SetLimitHandler  // src: PDB 1.10.155
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
@@ -560,10 +566,10 @@ struct CriticalSectionGuard {
     void* target;
 };
 
-void Scaleform_MemoryHeapPT_SetLimitHandler(void* heap, void* handler)
+void Scaleform_MemoryHeapPT_SetLimitHandler(MemoryHeapPT* heap, void* handler)
 {
-    CriticalSectionGuard guard((char*)heap + 0x98);
-    *(void**)((char*)(*(void**)((char*)heap + 0xc8)) + 0x748) = handler;
+    CriticalSectionGuard guard(reinterpret_cast<char*>(&heap->HeapLock));
+    heap->pEngine->pLimHandler = handler;
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_SetLimitHandler
 

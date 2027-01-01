@@ -20,6 +20,7 @@
 #include "types/CombatPathRequestWeightedMultiGoal.h"
 #include "types/CombatPathDestinationRefs.h"
 #include "enums/BSCRC32.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
 
 // @f4 0x141227a10  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
@@ -4834,9 +4835,11 @@ __int64 GetPtr_PathingRequestFlyOrbit(const __int64* aPtr)
 
 // @f4 0x14122aee0  game/ai/combat/CombatPath.h:293
 namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow {
-__int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow(const __int64* value)
+struct CombatPathRequest { layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
+__int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow(const CombatPathRequest* value)
 {
-    return *value;
+    return reinterpret_cast<__int64>(value->spRequest.pPtr);
 }
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow
 

@@ -8,6 +8,12 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "types/EffectShaderData.h"
+#include "types/TESTexture.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_BSGeometry.h"
+#include "layout/TESEffectShader.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -36,16 +42,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESEffectShader_lambda_3763db3e_operator_call(void **item);
+    bool TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -285,17 +291,17 @@ uint64_t TESTexture_ctor(uint64_t);
 extern unsigned char TESEffectShader_vftable_TESForm[];
 extern unsigned char TESEffectShader_vftable_TESModel[];
 
-uint64_t TESEffectShader_ctor(uint64_t self)
+layout::TESEffectShader* TESEffectShader_ctor(layout::TESEffectShader* self)
 {
     TESForm_ctor();
-    TESModel_ctor(self + 0x20);
+    TESModel_ctor(reinterpret_cast<uint64_t>(self) + 0x20);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESModel);
-    TESTexture_ctor(self + 0xf8);
-    TESTexture_ctor(self + 0x108);
-    TESTexture_ctor(self + 0x118);
-    *reinterpret_cast<uint64_t*>(self + 0x128) = 0;
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x58;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESModel);
+    TESTexture_ctor(reinterpret_cast<uint64_t>(&self->TextureShaderTexture));
+    TESTexture_ctor(reinterpret_cast<uint64_t>(&self->BlockOutTexture));
+    TESTexture_ctor(reinterpret_cast<uint64_t>(&self->PaletteTexture));
+    self->spShareableGeometry.m_pObject = nullptr;
+    self->cFormType = 0x58;
     return self;
 }
 }   // namespace ns_TESEffectShader_ctor
@@ -1077,11 +1083,11 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
-float EvaluateObjectSineWave(const void *object, float phase) {
-  const uint8_t *data = static_cast<const uint8_t *>(object);
+float EvaluateObjectSineWave(const layout::TESEffectShader* object, float phase) {
+  const layout::TESEffectShader* data = object;
   return sinf(NI_TWO_PI_TESEffectShader * phase *
-              *reinterpret_cast<const float *>(data + 0x9C)) *
-         *reinterpret_cast<const float *>(data + 0x98);
+              data->Data.fEdgeAlphaPulseFrequency) *
+         data->Data.fEdgeAlphaPulseAmplitude;
 }
 
 // @f4 0x140312490  shared/tesforms/objects/TESEffectShader.cpp:673
@@ -1089,11 +1095,11 @@ namespace ns_TESEffectShader_CalculateFillEffectPulse {
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
-float EvaluateSecondarySineWave(const void *object, float afTime) {
-  const uint8_t *data = static_cast<const uint8_t *>(object);
+float EvaluateSecondarySineWave(const layout::TESEffectShader* object, float afTime) {
+  const layout::TESEffectShader* data = object;
   return sinf(NI_TWO_PI_TESEffectShader * afTime *
-              *reinterpret_cast<const float *>(data + 0x74)) *
-         *reinterpret_cast<const float *>(data + 0x70);
+              data->Data.fFillAlphaPulseFrequency) *
+         data->Data.fFillAlphaPulseAmplitude;
 }
 }   // namespace ns_TESEffectShader_CalculateFillEffectPulse
 

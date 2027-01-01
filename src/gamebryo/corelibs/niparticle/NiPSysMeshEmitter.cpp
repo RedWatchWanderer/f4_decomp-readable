@@ -1781,17 +1781,17 @@ void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { A
 // @f4 0x141c5bd80  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:73
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
-float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
+float ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
     const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
-    *reinterpret_cast<float*>(aPoint) = callResult1;
+    aPoint->x = callResult1;
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x2);
     const float callResult2 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value4));
-    *reinterpret_cast<float*>(aPoint + 0x4) = callResult2;
+    aPoint->y = callResult2;
     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x4);
     const float callResult3 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value7));
-    *reinterpret_cast<float*>(aPoint + 0x8) = callResult3;
+    aPoint->z = callResult3;
     return callResult3;
 }
 

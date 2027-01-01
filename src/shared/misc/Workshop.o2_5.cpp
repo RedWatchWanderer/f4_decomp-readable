@@ -54,6 +54,8 @@
 #include "enums/BSVisit.h"
 #include "types/NiTimeController.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/TESObjectREFR.h"
 
 // @f4 0x1401edcb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_Workshop {
@@ -3185,8 +3187,11 @@ extern "C" int32_t Workshop_lambda_d513ff40_operator_call(void** self, void* apC
 }   // namespace ns_Workshop_lambda_d513ff40_operator_call
 
 // @f4 0x140219a50  shared/misc/Workshop.cpp:13210
-uint64_t ExtraDataList_IsPowerLink(uint64_t, uint32_t);
-uint64_t ExtraDataList_AddPowerLink(uint64_t, uint64_t, uint32_t);
+namespace ns_Workshop_lambda_292d6e88_operator_call {
+struct lambda_292d6e88 { layout::TESObjectREFR* arConnection; layout::TESObjectREFR** pwire; };   // the members used here
+
+uint64_t ExtraDataList_IsPowerLink(ExtraDataList*, uint32_t);
+uint64_t ExtraDataList_AddPowerLink(ExtraDataList*, uint64_t, uint32_t);
 class DispatchInterface_56 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3205,31 +3210,32 @@ public:
     virtual bool AddChange(uint32_t) = 0;
 };
 
-void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)
+void Workshop_lambda_292d6e88_operator_call(lambda_292d6e88* self, layout::TESObjectREFR* apEndPoint)
 {
     if (!(apEndPoint == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-        const uint32_t value161 = *reinterpret_cast<const uint32_t*>(value131 + 0x14);
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(apEndPoint + 0x14);
+        layout::TESObjectREFR* value131 = self->arConnection;
+        const uint32_t value161 = value131->iFormID;
+        const uint32_t value191 = apEndPoint->iFormID;
         if (!(value191 != value161)) {
-            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x100);
+            const uint64_t value241 = reinterpret_cast<uint64_t>(self->pwire);
+            ExtraDataList* value281 = value131->spExtraList.pPtr;
             const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value241);
             const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
             const uint64_t callResult411 = ExtraDataList_IsPowerLink(value281, value381);
             if (!(static_cast<uint8_t>(callResult411) != 0)) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self);
+                const uint64_t value501 = reinterpret_cast<uint64_t>(self->pwire);
+                layout::TESObjectREFR* value541 = self->arConnection;
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value501);
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value541 + 0x100);
+                ExtraDataList* value631 = value541->spExtraList.pPtr;
                 ExtraDataList_AddPowerLink(value631, value601, 0);
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self);
+                layout::TESObjectREFR* value751 = self->arConnection;
                 const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
                 reinterpret_cast<DispatchInterface_56*>(value751)->AddChange(0x200);
             }
         }
     }
 }
+}   // namespace ns_Workshop_lambda_292d6e88_operator_call
 
 // @f4 0x140219ae0  shared/misc/Workshop.cpp:13372
 namespace ns_Workshop_lambda_f78f5459_operator_call {

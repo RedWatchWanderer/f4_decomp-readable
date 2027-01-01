@@ -13,6 +13,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "types/BSPathingSolution.h"
 #include "IMovementState.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x14253fca0  bspathfinding/MovementAgentPathFollowerFlight.cpp:86
 namespace ns_MovementAgentPathFollowerFlight_dtor {
@@ -509,9 +510,9 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataL
 
 // @f4 0x142540440  bspathfinding/MovementAgentPathFollowerFlight.cpp:334
 // MovementAgentPathFollowerFlight virtual slot 3 (src: RTTI): clears the output value.
-void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, uint32_t* arReturnData)
+void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, MovementPathManagerAgentReturnData* arReturnData)
 {
-    *arReturnData = 0;
+    arReturnData->eResult = 0;
 }
 
 // @f4 0x142540530  bspathfinding/MovementAgentPathFollowerFlight.cpp:784

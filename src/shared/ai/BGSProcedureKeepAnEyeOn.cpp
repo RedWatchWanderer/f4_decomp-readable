@@ -27,6 +27,14 @@
 #include "types/CustomActorPackageData.h"
 #include "enums/BSContainer.h"
 #include "shared/IAIWorldLocation.h"
+#include "Actor.h"
+#include "types/TESQuest.h"
+#include "layout/BGSProcessContext.h"
+#include "layout/BGSProcessParams.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x1406e6e70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -53,16 +61,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call(void **item);
+    bool BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::BGSProcedureKeepAnEyeOn_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -77,13 +85,15 @@ unsigned int* BGSProcedureKeepAnEyeOn_lambda_3917b636_ctor(unsigned int* self, c
 
 // @f4 0x1406e6ee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureKeepAnEyeOn_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureKeepAnEyeOn_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -310,10 +320,10 @@ typedef __int64 (*Callback2)(__int64, __int64, __int64);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
 __int64 ObjectListIterInterface_Begin(__int64, __int64);
 __int64 ObjectListIterInterface_End(__int64, __int64);
-__int64 BGSProcedureBase_ParameterArray_GetParam_2(__int64, int, __int64);
-unsigned char BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(__int64, __int64, __int64);
+__int64 BGSProcedureBase_ParameterArray_GetParam_2(__int64, int, BGSPackageDataList*);
+unsigned char BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(__int64, __int64, layout::BGSProcessContext*);
 
-void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
+void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContext* obj)
 {
     struct Locals {
         __int64 first;
@@ -322,10 +332,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
         __int64 fourth;
         __int64 fifth;
     } spref;
-    __int64 ptr;
-    __int64 ptr2;
+    layout::BGSProcessParams* ptr;
+    Actor* ptr2;
     __int64 ptr3;
-    __int64 value2;
+    TESQuest* value2;
     __int64 value3;
     __int64 value4;
     __int64 ptr4;
@@ -346,14 +356,14 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
     __int64 ptr8;
     __int64 value15;
     __int64 ptr9;
-    ptr = *(__int64*)obj;
-    ptr2 = *(__int64*)ptr;
-    if (((unsigned char)((unsigned int)*(int*)(ptr2 + 0x10) >> 11) & 1) == 0) {
-        if (*(int*)(ptr + 0x2c) == 0) {
-            ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, *(__int64*)(ptr + 0x10)));
-            value2 = *(__int64*)((char*)*(__int64*)obj + 8);
-            spref.fourth = ptr2;
-            spref.fifth = value2;
+    ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
+    ptr2 = ptr->rProcessingActor;
+    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0) {
+        if (ptr->eProcessLevel == 0) {
+            ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
+            value2 = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
+            spref.fourth = reinterpret_cast<__int64>(ptr2);
+            spref.fifth = reinterpret_cast<__int64>(value2);
             if (ptr3 != 0) {
                 value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
                 value4 = value3;
@@ -1203,12 +1213,12 @@ void DestroyNamedEntry() {
 // @f4 0x1406e7a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_79b31705_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureKeepAnEyeOn_lambda_79b31705_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSProcedureKeepAnEyeOn_lambda_79b31705_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1217,12 +1227,12 @@ bool BGSProcedureKeepAnEyeOn_lambda_79b31705_operator_call(uint32_t* key, uint64
 // @f4 0x1406e7a90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_2228a893_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureKeepAnEyeOn_lambda_2228a893_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSProcedureKeepAnEyeOn_lambda_2228a893_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1355,9 +1365,9 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* aOwner, int aI
 
 // Looks the element up and returns its container.
 // src: reasoned name
-void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* self, void** arContext, int auiParamIndex)
+void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* self, layout::BGSProcessContext* arContext, int auiParamIndex)
 {
-    void* key = *(void**)((char*)*arContext + 0x10);
+    void* key = (reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams))->PackageData;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, key);
     if (result != NULL)
         return (char*)result - 8;

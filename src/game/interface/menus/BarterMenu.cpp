@@ -55,16 +55,24 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/InventoryInterface_Handle.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -2758,12 +2766,12 @@ unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, uns
 // @f4 0x140afee20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_dfb6d433_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_dfb6d433_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_dfb6d433_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2772,12 +2780,12 @@ bool BarterMenu_lambda_dfb6d433_operator_call(uint32_t* key, uint64_t* aHandle) 
 // @f4 0x140afeea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_a29e8bdc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_a29e8bdc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_a29e8bdc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2786,12 +2794,12 @@ bool BarterMenu_lambda_a29e8bdc_operator_call(uint32_t* key, uint64_t* aHandle) 
 // @f4 0x140afef20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_878d8d55_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_878d8d55_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_878d8d55_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2800,12 +2808,12 @@ bool BarterMenu_lambda_878d8d55_operator_call(uint32_t* key, uint64_t* aHandle) 
 // @f4 0x140afefa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_4a8b385c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_4a8b385c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_4a8b385c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2814,12 +2822,12 @@ bool BarterMenu_lambda_4a8b385c_operator_call(uint32_t* key, uint64_t* aHandle) 
 // @f4 0x140aff020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_150f0d16_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BarterMenu_lambda_150f0d16_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool BarterMenu_lambda_150f0d16_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -3348,7 +3356,7 @@ struct Table {
 void InventoryInterface_Handle_dtor(Entry* entry);
 
 // Removes the entry for the key from the slot array and reports its value.
-bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, Entry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
+bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, Entry* apTable, uint32_t auiHashValue, const layout::InventoryInterface_Handle* arKey, uint64_t** arFunctor)
 {
     bool bresult = false;
     if (apTable)
@@ -3357,7 +3365,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, 
         Entry* entry = &apTable[index];
         if (entry->next)
         {
-            uint32_t wanted = *arKey;
+            uint32_t wanted = arKey->uiID;
             Entry* prev = 0;
             do
             {
@@ -5710,7 +5718,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const layout::InventoryInterface_Handle* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
 	if (apTable)
@@ -5720,7 +5728,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->key == aKey->uiID)
 				{
 					found = entry;
 					break;
@@ -6187,14 +6195,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(Object* object, void* first, uint32_t key, layout::InventoryInterface_Handle* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_InventoryInterface(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(Object* object, layout::InventoryInterface_Handle* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->uiID, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_InventoryInterface(object);
@@ -6607,6 +6615,17 @@ void BSTScatterTableBase_dtor_InventoryInterface(EntryTable* table)
 
 // @f4 0x140b02850  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_int {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -6622,10 +6641,10 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_dtor_uint_int(uint8_t* self) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
+void BSTScatterTableBase_dtor_uint_int(BSTScatterTableBase* self) {
+    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
+        uint32_t i = self->uiSize;
         while (i != 0) {
             --i;
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
@@ -6634,14 +6653,16 @@ void BSTScatterTableBase_dtor_uint_int(uint8_t* self) {
             }
             table += 0x10;
         }
-        HeapFree(*reinterpret_cast<void**>(self + 0x20));
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        HeapFree(self->pTable);
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 4) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_int
 
@@ -6694,77 +6715,85 @@ uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* self,
 
 // @f4 0x140b02ce0  game/interface/menus/BarterMenu.cpp:129
 namespace ns_nsBarterMenu_CancelTradeInProgressCallback_operator_call {
-void BarterMenu_ClearTradingData(char*);
+struct CancelTradeInProgressCallback { char pad00[0x10]; BarterMenu* pThisMenu; };   // the members used here
+
+void BarterMenu_ClearTradingData(BarterMenu*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_CancelTradeInProgressCallback_operator_call(char* arg0, uint8_t acButtonPressed)
+void nsBarterMenu_CancelTradeInProgressCallback_operator_call(CancelTradeInProgressCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+        BarterMenu* value1 = arg0->pThisMenu;
         BarterMenu_ClearTradingData(value1);
     }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
+    BarterMenu* value3 = arg0->pThisMenu;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
 }
 }   // namespace ns_nsBarterMenu_CancelTradeInProgressCallback_operator_call
 
 // @f4 0x140b02d10  game/interface/menus/BarterMenu.cpp:195
 namespace ns_nsBarterMenu_ConfirmInvestmentCallback_operator_call {
-void BarterMenu_CompleteInvestment(char*, uint32_t);
+struct ConfirmInvestmentCallback { char pad00[0x10]; BarterMenu* pThisMenu; unsigned int NumCaps; };   // the members used here
+
+void BarterMenu_CompleteInvestment(BarterMenu*, uint32_t);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_ConfirmInvestmentCallback_operator_call(char* arg0, uint8_t acButtonPressed)
+void nsBarterMenu_ConfirmInvestmentCallback_operator_call(ConfirmInvestmentCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
+        uint32_t value1 = arg0->NumCaps;
+        BarterMenu* value2 = arg0->pThisMenu;
         BarterMenu_CompleteInvestment(value2, value1);
     }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value4, 0);
+    BarterMenu* value4 = arg0->pThisMenu;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value4), 0);
 }
 }   // namespace ns_nsBarterMenu_ConfirmInvestmentCallback_operator_call
 
 // @f4 0x140b02d40  game/interface/menus/BarterMenu.cpp:151
 namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call {
-void BarterMenu_CompleteTrade(char*);
+struct ConfirmTradeCallback { char pad00[0x10]; BarterMenu* pThisMenu; };   // the members used here
+
+void BarterMenu_CompleteTrade(BarterMenu*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_ConfirmTradeCallback_operator_call(char* arg0, uint8_t acButtonPressed)
+void nsBarterMenu_ConfirmTradeCallback_operator_call(ConfirmTradeCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+        BarterMenu* value1 = arg0->pThisMenu;
         BarterMenu_CompleteTrade(value1);
     }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *((value5 + 0x578)) = 0;
+    BarterMenu* value3 = arg0->pThisMenu;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
+    BarterMenu* value5 = arg0->pThisMenu;
+    value5->ConfirmingTrade = false;
 }
 }   // namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call
 
 // @f4 0x140b02d80  game/interface/menus/BarterMenu.cpp:174
 namespace ns_nsBarterMenu_HideMenuCallback_operator_call {
+struct HideMenuCallback { char pad00[0x10]; BarterMenu* pThisMenu; };   // the members used here
+
 char* InterfaceStrings_QBarterMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_HideMenuCallback_operator_call(char* arg0, uint8_t acButtonPressed)
+void nsBarterMenu_HideMenuCallback_operator_call(HideMenuCallback* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
         char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result2 = InterfaceStrings_QBarterMenu();
         UIMessageQueue_AddMessage(value1, result2, UIMT_HIDE);
     }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value4, 0);
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *((value6 + 0x578)) = 0;
+    BarterMenu* value4 = arg0->pThisMenu;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value4), 0);
+    BarterMenu* value6 = arg0->pThisMenu;
+    value6->ConfirmingTrade = false;
 }
 }   // namespace ns_nsBarterMenu_HideMenuCallback_operator_call
 
@@ -6899,33 +6928,39 @@ bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID
 }   // namespace ns_nsBarterMenu_ValidFunc_operator_call
 
 // @f4 0x140b02f70  game/interface/menus/BarterMenu.cpp:106
-void BarterMenu_CompleteTrade(char*);
+namespace ns_nsBarterMenu_VendorCapsTooLowCallback_operator_call {
+struct VendorCapsTooLowCallback { char pad00[0x10]; BarterMenu* pThisMenu; };   // the members used here
+
+void BarterMenu_CompleteTrade(BarterMenu*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsBarterMenu_VendorCapsTooLowCallback_operator_call(char* arg0, uint8_t arg1)
+void nsBarterMenu_VendorCapsTooLowCallback_operator_call(VendorCapsTooLowCallback* arg0, uint8_t arg1)
 {
     if (arg1 == 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+        BarterMenu* value1 = arg0->pThisMenu;
         BarterMenu_CompleteTrade(value1);
     }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    *((value5 + 0x578)) = 0;
+    BarterMenu* value3 = arg0->pThisMenu;
+    ContainerMenuBase_SetMessageBoxMode(reinterpret_cast<char*>(value3), 0);
+    BarterMenu* value5 = arg0->pThisMenu;
+    value5->ConfirmingTrade = false;
 }
+}   // namespace ns_nsBarterMenu_VendorCapsTooLowCallback_operator_call
 
 // @f4 0x140b02fd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InventoryInterface {
+struct BSTScatterTableEntry_Handle { char pad00[0x10]; BSTScatterTableEntry_Handle* pNext; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void InventoryInterface_Handle_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_InventoryInterface(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_InventoryInterface(BSTScatterTableEntry_Handle* apArg1, int apArg2)
 {
-    *(void**)((char*)apArg1 + 0x10) = 0;
+    apArg1->pNext = nullptr;
     InventoryInterface_Handle_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {

@@ -19,6 +19,9 @@
 #include "types/TESWeather.h"
 #include "types/TaskQueueInterface.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/Sky.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSScript_Variable.h"
 
 // @f4 0x14144f930  game/script/bindings/BGSTESWeatherBindings.cpp:28
 namespace ns_GameScript_mem_Weather_ForceActive {
@@ -364,8 +367,8 @@ struct Ret {
     void* m_value;
 };
 
-extern "C" void* Sky_GetInstance();
-void* GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather() { return *(void**)((char*)Sky_GetInstance() + 0x48); }
+extern "C" Sky* Sky_GetInstance();
+void* GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather() { return Sky_GetInstance()->pCurrentWeather; }
 }   // namespace ns_GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather
 
 // @f4 0x1414500a0  game/script/bindings/BGSTESWeatherBindings.cpp:80
@@ -442,9 +445,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSTESWeatherBindings_lambda_47ed4aaa_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSTESWeatherBindings_lambda_47ed4aaa_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1334,7 +1337,7 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESWeather(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, layout::BSScript_Variable* arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1346,12 +1349,12 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeath
     const uint64_t value12 = localState1.value1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
     *reinterpret_cast<uint64_t*>(arRetValue) = value12;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
+    const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
+    arRetValue->uiValue = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uint64_t>(arRetValue));
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather
@@ -1362,7 +1365,7 @@ typedef uint64_t (*HelperCallback_19)(uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESWeather(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t p1, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
+uint8_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t p1, uint64_t apVM, uint64_t auiStackID, layout::BSScript_Variable* arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1374,12 +1377,12 @@ uint8_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeath
     const uint64_t value12 = localState1.value1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
     *reinterpret_cast<uint64_t*>(arRetValue) = value12;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
+    const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
+    arRetValue->uiValue = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uint64_t>(arRetValue));
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather

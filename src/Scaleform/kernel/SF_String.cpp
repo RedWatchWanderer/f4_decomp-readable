@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "layout/StringBuffer.h"
 
 // @f4 0x142122a00  Scaleform/kernel/SF_String.h:169
 struct Obj
@@ -554,14 +555,14 @@ Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, StringBuffer* src,
 // @f4 0x142122f40  Scaleform/kernel/SF_String.cpp:858
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
 
-uint64_t * Scaleform_StringBuffer_ctor_String(uint64_t *self,uint64_t *src,uint64_t pheap)
+layout::StringBuffer* Scaleform_StringBuffer_ctor_String(layout::StringBuffer* self,uint64_t *src,uint64_t pheap)
 {
-  self[5] = pheap;
-  self[3] = 0x200;
-  *self = 0;
-  self[1] = 0;
-  self[2] = 0;
-  *(uint8_t *)(self + 4) = 0;
+  self->pHeap = reinterpret_cast<layout::MemoryHeap*>(pheap);
+  self->GrowSize = 0x200;
+  self->pData = nullptr;
+  self->Size = 0;
+  self->BufferSize = 0;
+  self->LengthIsSize = false;
   Scaleform_StringBuffer_AppendString_char((uint64_t)(self), (uint64_t)((int64_t)(*src & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*src & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return self;
 }
@@ -668,24 +669,24 @@ extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-uint64_t * Scaleform_StringBuffer_ctor_wchar_t(uint64_t *self,uint8_t *data,uint64_t pheap)
+layout::StringBuffer* Scaleform_StringBuffer_ctor_wchar_t(layout::StringBuffer* self,uint8_t *data,uint64_t pheap)
 {
   uint64_t encodeStringSize;
   uint8_t *value2;
 
-  self[3] = 0x200;
-  self[5] = pheap;
-  *self = 0;
-  self[1] = 0;
-  self[2] = 0;
-  *(uint8_t *)(self + 4) = 0;
+  self->GrowSize = 0x200;
+  self->pHeap = reinterpret_cast<layout::MemoryHeap*>(pheap);
+  self->pData = nullptr;
+  self->Size = 0;
+  self->BufferSize = 0;
+  self->LengthIsSize = false;
   value2 = str_empty_69;
   if (data != (uint8_t *)0x0) {
     value2 = data;
   }
   encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(encodeStringSize));
-  Scaleform_UTF8Util_EncodeString((uint64_t)(*self), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
+  Scaleform_UTF8Util_EncodeString((uint64_t)(self->pData), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   return self;
 }
 
@@ -1923,29 +1924,29 @@ namespace Scaleform
 extern uint8_t str_empty[];
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_SF_String(uint64_t *argument1,uint64_t *argument2)
+void Scaleform_StringBuffer_operator_assign_SF_String(layout::StringBuffer* argument1,layout::StringBuffer* argument2)
 {
   uint8_t *value1;
 
-  argument1[5] = argument2[5];
-  argument1[3] = argument2[3];
-  Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2[1]));
+  argument1->pHeap = argument2->pHeap;
+  argument1->GrowSize = argument2->GrowSize;
+  Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2->Size));
   value1 = str_empty;
-  if ((uint8_t *)*argument2 != (uint8_t *)0x0) {
-    value1 = (uint8_t *)*argument2;
+  if ((uint8_t *)argument2->pData != (uint8_t *)0x0) {
+    value1 = (uint8_t *)argument2->pData;
   }
-  memcpy((void *)(*argument1), (const void *)(value1), (size_t)(argument2[1]));
-  *(uint8_t *)(argument1 + 4) = *(uint8_t *)(argument2 + 4);
+  memcpy((void *)(argument1->pData), (const void *)(value1), (size_t)(argument2->Size));
+  argument1->LengthIsSize = argument2->LengthIsSize;
   return;
 }
 
 // @f4 0x142123b10  Scaleform/kernel/SF_String.cpp:1001
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t *argument2)
+void Scaleform_StringBuffer_operator_assign_String(layout::StringBuffer* argument1,uint64_t *argument2)
 {
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
-  memcpy((void *)(*argument1), (const void *)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (size_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
+  memcpy((void *)(argument1->pData), (const void *)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (size_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return;
 }
 
@@ -1974,7 +1975,7 @@ extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_wchar_t(uint64_t *argument1,uint8_t *argument2)
+void Scaleform_StringBuffer_operator_assign_wchar_t(layout::StringBuffer* argument1,uint8_t *argument2)
 {
   uint64_t encodeStringSize;
   uint8_t *value2;
@@ -1985,7 +1986,7 @@ void Scaleform_StringBuffer_operator_assign_wchar_t(uint64_t *argument1,uint8_t 
   }
   encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(encodeStringSize));
-  Scaleform_UTF8Util_EncodeString((uint64_t)(*argument1), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
+  Scaleform_UTF8Util_EncodeString((uint64_t)(argument1->pData), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   return;
 }
 
@@ -2747,7 +2748,7 @@ namespace Scaleform
 // @f4 0x142124340  Scaleform/kernel/SF_String.cpp:970
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int64_t utf8StrSz)
+void Scaleform_StringBuffer_AppendString_char(layout::StringBuffer* self,int64_t putf8str,int64_t utf8StrSz)
 {
   int64_t value1;
 
@@ -2758,9 +2759,9 @@ void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int
         utf8StrSz = utf8StrSz + 1;
       } while (*(char *)(putf8str + utf8StrSz) != '\0');
     }
-    value1 = self[1];
+    value1 = self->Size;
     Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + utf8StrSz));
-    memcpy((void *)(*self + value1), (const void *)(putf8str), (size_t)(utf8StrSz));
+    memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + value1), (const void *)(putf8str), (size_t)(utf8StrSz));
   }
   return;
 }
@@ -2770,16 +2771,16 @@ extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_AppendString_wchar_t(int64_t *self,int64_t pstr,uint64_t len)
+void Scaleform_StringBuffer_AppendString_wchar_t(layout::StringBuffer* self,int64_t pstr,uint64_t len)
 {
   int64_t value1;
   int64_t encodeStringSize;
 
   if (pstr != 0) {
     encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(pstr), (uint64_t)(len));
-    value1 = self[1];
+    value1 = self->Size;
     Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + encodeStringSize));
-    Scaleform_UTF8Util_EncodeString((uint64_t)(*self + value1), (uint64_t)(pstr), (uint64_t)(len));
+    Scaleform_UTF8Util_EncodeString((uint64_t)(reinterpret_cast<int64_t>(self->pData) + value1), (uint64_t)(pstr), (uint64_t)(len));
   }
   return;
 }
@@ -3715,16 +3716,16 @@ uint64_t Scaleform_String_GetLength(uint64_t *self)
 // @f4 0x142124fa0  Scaleform/kernel/SF_String.cpp:893
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
-int64_t Scaleform_StringBuffer_GetLength(uint64_t *self)
+int64_t Scaleform_StringBuffer_GetLength(layout::StringBuffer* self)
 {
   int64_t length;
 
-  if (*(char *)(self + 4) != '\0') {
-    return self[1];
+  if (static_cast<char>(self->LengthIsSize) != '\0') {
+    return self->Size;
   }
-  length = Scaleform_UTF8Util_GetLength((uint64_t)(*self), (uint64_t)(self[1]));
-  if (length == self[1]) {
-    *(uint8_t *)(self + 4) = 1;
+  length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pData), (uint64_t)(self->Size));
+  if (length == self->Size) {
+    self->LengthIsSize = true;
   }
   return length;
 }

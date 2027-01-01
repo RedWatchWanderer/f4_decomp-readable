@@ -31,6 +31,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
 #include "types/hkDataObjectImpl.h"
+#include "layout/hknpBodyId.h"
 
 // @f4 0x141f93850  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:22
 namespace ns_hknpPhysicsSceneData_ctor {
@@ -1686,13 +1687,13 @@ struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
     Segment** m_systemDatas_m_data;
     int32_t m_systemDatas_m_size;
-    Segment* getBodySystem(int32_t* offset) const;
+    Segment* getBodySystem(layout::hknpBodyId* offset) const;
 };
 
-Segment*hknpPhysicsSceneData::getBodySystem(int32_t* offset) const
+Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* offset) const
 {
     int64_t count = m_systemDatas_m_size;
-    int32_t target = *offset;
+    int32_t target = offset->m_value;
     int32_t base = 0;
     int64_t i = 0;
     if (count > 0) {
@@ -1702,7 +1703,7 @@ Segment*hknpPhysicsSceneData::getBodySystem(int32_t* offset) const
             int32_t relative = target - base;
             int32_t length = segment->length;
             if (relative >= 0 && relative < length) {
-                *offset = relative;
+                offset->m_value = relative;
                 return segment;
             }
             ++i;

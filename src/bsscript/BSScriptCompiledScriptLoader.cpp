@@ -41,6 +41,9 @@
 #include "types/BSScript_IStore.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_ByteCode_Argument_Type.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_BSTScrapHashMap_BSFixedString.h"
+#include "layout/BSTScatterTableKernel_BSFixedString_Function.h"
+#include "layout/UnlinkedTypes_Object.h"
 
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -255,12 +258,14 @@ int CompiledScriptLoader::ReadStringTable()
 
 // @f4 0x142724640  bsscript/BSScriptCompiledScriptLoader.cpp:74
 namespace ns_BSScriptCompiledScriptLoader_lambda_de202769_operator_call {
+struct lambda_de202769 { const char** asName; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptCompiledScriptLoader_lambda_de202769_operator_call(void* apArg1, void* arsError)
+void BSScriptCompiledScriptLoader_lambda_de202769_operator_call(lambda_de202769* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->asName;
     void* v2 = *(void**)v1;
     char serror[1024];
     FormatTextBuffer(serror, sizeof(serror), "Cannot load class \"%s\" without a store", v2);
@@ -270,12 +275,14 @@ void BSScriptCompiledScriptLoader_lambda_de202769_operator_call(void* apArg1, vo
 
 // @f4 0x1427246a0  bsscript/BSScriptCompiledScriptLoader.cpp:86
 namespace ns_BSScriptCompiledScriptLoader_lambda_2f1b5f21_operator_call {
+struct lambda_2f1b5f21 { const char** asName; };   // the members used here
+
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 void BSFixedString_operator_shl(void*, const char*);
 
-void BSScriptCompiledScriptLoader_lambda_2f1b5f21_operator_call(void* apArg1, void* arsError)
+void BSScriptCompiledScriptLoader_lambda_2f1b5f21_operator_call(lambda_2f1b5f21* apArg1, void* arsError)
 {
-    void* v1 = *(void**)apArg1;
+    void* v1 = apArg1->asName;
     void* v2 = *(void**)v1;
     char serror[1024];
     FormatTextBuffer(serror, sizeof(serror), "Cannot open store for class \"%s\", missing file?", v2);
@@ -353,11 +360,14 @@ void BSScriptCompiledScriptLoader_lambda_c5582e3d_operator_call(Reader* reader, 
 
 // @f4 0x142724850  bsscript/BSScriptCompiledScriptLoader.cpp:489
 namespace ns_BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call {
+struct PropertyGroupInfo { char pad00[0x8]; BSFixedString sGroupName; };   // the members used here
+struct lambda_ad73c806 { BSFixedString* spropertyName; PropertyGroupInfo* newGroupInfo; };   // the members used here
+
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(uint64_t *self,uint64_t arsWarning)
+void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(lambda_ad73c806* self,uint64_t arsWarning)
 
 {
   uint64_t string;
@@ -365,9 +375,9 @@ void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(uint64_t *self,u
   uint64_t string3;
   uint8_t swarningText [1024];
 
-  string = BSFixedString_QString((uint64_t)(self[1]));
-  string2 = BSFixedString_QString((uint64_t)(self[1] + 8));
-  string3 = BSFixedString_QString((uint64_t)(*self));
+  string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
+  string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
+  string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
   BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
   return;
@@ -521,15 +531,17 @@ void DuplicateProperty::BSScriptCompiledScriptLoader_lambda_6d057e03_operator_ca
 
 // @f4 0x142724bd0  bsscript/BSScriptCompiledScriptLoader.cpp:851
 namespace ns_BSScriptCompiledScriptLoader_lambda_4d2c9b90_operator_call {
+struct lambda_4d2c9b90 { BSFixedString* sname; layout::UnlinkedTypes_Object* arUnlinkedClass; };   // the members used here
+
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
 
-extern "C" void BSScriptCompiledScriptLoader_lambda_4d2c9b90_operator_call(void* self, void* arsError)
+extern "C" void BSScriptCompiledScriptLoader_lambda_4d2c9b90_operator_call(lambda_4d2c9b90* self, void* arsError)
 {
     char serrorString[0x400];
-    void* a = BSFixedString_QString(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8)) + 0xC0);
-    void* b = BSFixedString_QString(*reinterpret_cast<void**>(self));
+    void* a = BSFixedString_QString(&self->arUnlinkedClass->sName);
+    void* b = BSFixedString_QString(self->sname);
     BSsprintf_char_uint64(serrorString, 0x400, "Duplicate variable \"%s\" in object \"%s\"", b, a);
     BSFixedString_operator_shl(arsError, serrorString);
 }
@@ -4651,114 +4663,126 @@ GuardedStub *GuardedStub::Initialise(void *apNext, void *aKey, void *aValue)
 
 // @f4 0x1427294c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_ObjStruct {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_ObjStruct(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_ObjStruct(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ObjStruct
 
 // @f4 0x142729500  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_Property {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_Property(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_Property(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_Property
 
 // @f4 0x142729540  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSTScrapHashMap_Function {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSTScrapHashMap_Function(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSTScrapHashMap_Function(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSTScrapHashMap_Function
 
 // @f4 0x142729580  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_UnlinkedTypes_Function {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_UnlinkedTypes_Function(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_UnlinkedTypes_Function(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_UnlinkedTypes_Function
 
 // @f4 0x1427295c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_ObjVariable {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_ObjVariable(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_ObjVariable(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ObjVariable
 
 // @f4 0x142729600  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_ByteCode {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_ByteCode(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_ByteCode(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ByteCode
@@ -8298,10 +8322,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_BSScript_UnlinkedTypes_Function(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_BSScript_UnlinkedTypes_Function(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -8310,7 +8334,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_BSScript_UnlinkedTypes_Functi
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -8369,16 +8393,16 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSScript_UnlinkedTypes_Function(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSScript_UnlinkedTypes_Function(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = entry;
                     break;
                 }
@@ -9435,8 +9459,10 @@ Node* BSTScatterTableKernel_GetOccupied_UnlinkedTypes_Function(Node* apStart, No
 
 // @f4 0x14272dc20  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_uchar {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_uchar(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_uchar(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9449,8 +9475,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_uchar(void* rcx, uint64_t 
 
 // @f4 0x14272dc40  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_ObjStruct {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ObjStruct(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ObjStruct(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9463,8 +9491,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ObjStruct(void* rcx, uint6
 
 // @f4 0x14272dc60  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_Property {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Property(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Property(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9477,8 +9507,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Property(void* rcx, uint64
 
 // @f4 0x14272dc80  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader(layout::BSTScatterTableKernel_BSFixedString_BSTScrapHashMap_BSFixedString* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9491,8 +9521,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoad
 
 // @f4 0x14272dca0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoader_2(layout::BSTScatterTableKernel_BSFixedString_BSTScrapHashMap_BSFixedString* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9505,8 +9535,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptCompiledScriptLoad
 
 // @f4 0x14272dcc0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader(layout::BSTScatterTableKernel_BSFixedString_Function* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9519,8 +9549,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
 // @f4 0x14272dce0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(layout::BSTScatterTableKernel_BSFixedString_Function* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -9594,54 +9624,62 @@ unsigned int BSTScatterTableKernel_HashToIndex_uchar(ScatterTableKernel* kernel,
 
 // @f4 0x14272dd50  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_ObjStruct {
-uint32_t BSTScatterTableKernel_HashToIndex_ObjStruct(const void *object, uint32_t auiHashValue) {
-  const char *bytes = static_cast<const char *>(object);
-  return (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & auiHashValue;
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
+uint32_t BSTScatterTableKernel_HashToIndex_ObjStruct(const BSTScatterTableKernel* object, uint32_t auiHashValue) {
+  const BSTScatterTableKernel* bytes = object;
+  return (bytes->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_ObjStruct
 
 // @f4 0x14272dd60  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_Property {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_Property(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_Property(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_Property
 
 // @f4 0x14272dd70  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BSTScrapHashMap {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTScrapHashMap(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTScrapHashMap(layout::BSTScatterTableKernel_BSFixedString_BSTScrapHashMap_BSFixedString* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTScrapHashMap
 
 // @f4 0x14272dd80  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_UnlinkedTypes_Function {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_UnlinkedTypes_Function(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_UnlinkedTypes_Function(layout::BSTScatterTableKernel_BSFixedString_Function* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_UnlinkedTypes_Function
 
 // @f4 0x14272dd90  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_ObjVariable {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_ObjVariable(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_ObjVariable(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_ObjVariable
 
 // @f4 0x14272dda0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_ByteCode {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_ByteCode(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_ByteCode(BSTScatterTableKernel* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_ByteCode
 
@@ -9778,6 +9816,8 @@ void Table::BSTScatterTableKernel_InitializeTable_UnlinkedTypes_Function(Entry* 
 
 // @f4 0x14272de50  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_ObjVariable {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry20
 {
 	void* pA;
@@ -9786,17 +9826,19 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_ObjVariable(char* apThis, Entry20* apTable)
+void BSTScatterTableKernel_InitializeTable_ObjVariable(BSTScatterTableKernel* apThis, Entry20* apTable)
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ObjVariable
 
 // @f4 0x14272de70  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_ByteCode {
+struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
+
 struct Entry20
 {
 	void* pA;
@@ -9805,11 +9847,11 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_ByteCode(char* apThis, Entry20* apTable)
+void BSTScatterTableKernel_InitializeTable_ByteCode(BSTScatterTableKernel* apThis, Entry20* apTable)
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pD = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ByteCode
@@ -9997,14 +10039,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSTScrapHashMap(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
+bool BSTScatterTableKernel_QContainsKey_BSTScrapHashMap(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
         HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
                     found = entry;
                     break;
                 }

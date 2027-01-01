@@ -265,14 +265,14 @@ Arg4* MenuCursor::GetCursorConstraints(Arg1* arLeftPct, Arg2* arRightPct, Arg3* 
 // @f4 0x142113d40  bsmenu/MenuCursor.cpp:103
 uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
-uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
+uint64_t MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x28);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x24);
-    *reinterpret_cast<float*>(self + 0x3c) = afLeftPct;
-    *reinterpret_cast<float*>(self + 0x40) = afRightPct;
-    *reinterpret_cast<float*>(self + 0x44) = afTopPct;
-    *reinterpret_cast<float*>(self + 0x48) = afBottomPct;
+    const uint32_t value1 = self->iCursorPosY;
+    const uint32_t value2 = self->iCursorPosX;
+    self->fLeftConstraintPct = afLeftPct;
+    self->fRightConstraintPct = afRightPct;
+    self->fTopConstraintPct = afTopPct;
+    self->fBottomConstraintPct = afBottomPct;
     return MenuCursor_SetCursorPos(afBottomPct, value2, value1);
 }
 

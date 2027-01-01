@@ -2712,6 +2712,8 @@ BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach
 
 // @f4 0x1400799f0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 // addr: 0x141c9e280
 // src: reasoned name
 
@@ -2731,7 +2733,7 @@ struct Item {
     uint32_t state;
 };
 
-uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* self, uint32_t* aFunctor)
+uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* self, lambda_3917b636* aFunctor)
 {
     uint32_t* link = &self->index;
     uint32_t idx = *link;
@@ -2747,7 +2749,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, item2, *aFunctor);
+                    BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -4298,12 +4300,14 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2(void* self) {
 
 // @f4 0x14007b280  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2 {
+struct BSQueuedResourceCollection { char pad00[0x78]; unsigned int uiBusyCount; };   // the members used here
+
 extern "C" void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(void* a, void* b);
-void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(char* self)
+void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(BSQueuedResourceCollection* self)
 {
     uint64_t out;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(self, &out);
-    *(uint32_t*)(self + 0x78) = 0;
+    self->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2
 

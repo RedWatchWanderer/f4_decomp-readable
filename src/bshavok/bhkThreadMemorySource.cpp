@@ -615,14 +615,19 @@ bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* objec
 }   // namespace ns_bhkThreadMemorySource_ShouldTrySmallBlockPools
 
 // @f4 0x141e229b0  bshavok/bhkThreadMemorySource.cpp:122
-uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
+namespace ns_bhkThreadMemorySource_BlockPage_PopBlock {
+struct FreeBlock { FreeBlock* pNext; };   // the members used here
+struct BlockPage { char pad00[0x10]; FreeBlock* pBlocks; char pad18[0x2]; unsigned short usFreeElem; };   // the members used here
+
+FreeBlock* bhkThreadMemorySource_BlockPage_PopBlock(BlockPage* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value2;
-    *reinterpret_cast<uint16_t*>(self + 0x1a) = (*reinterpret_cast<const uint16_t*>(self + 0x1a) + static_cast<uint16_t>(0xffff));
+    FreeBlock* value1 = self->pBlocks;
+    FreeBlock* value2 = value1->pNext;
+    self->pBlocks = value2;
+    self->usFreeElem = (self->usFreeElem + static_cast<uint16_t>(0xffff));
     return value1;
 }
+}   // namespace ns_bhkThreadMemorySource_BlockPage_PopBlock
 
 // @f4 0x141e229d0  bshavok/bhkThreadMemorySource.cpp:132
 struct FreeList {
@@ -1415,7 +1420,7 @@ HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* 
 // @f4 0x141e23720  bshavok/bhkThreadMemorySource.cpp:1407
 namespace ns_bhkThreadMemorySource_BaseNonRowBlockFree {
 extern "C" void bhkThreadMemorySource_AddFreeBlock(void* self, void* block, int64_t size);
-extern "C" void* bhkThreadMemorySource_MergeBlocksAdjacentTo(void* self, void* block);
+extern "C" HeapBlock* bhkThreadMemorySource_MergeBlocksAdjacentTo(void* self, void* block);
 extern "C" void bhkThreadMemorySource_CleanEndBlocks(void* self);
 extern "C" void* imp_VirtualFree;
 
@@ -1436,16 +1441,16 @@ extern "C" void bhkThreadMemorySource_BaseNonRowBlockFree(bhkThreadMemorySource*
     bhkThreadMemorySource_AddFreeBlock(self, header, size);
     self->iTotalAllocated -= static_cast<uint32_t>(size);
     if (self->bAllowDecommits != 0) {
-        uint8_t* base = static_cast<uint8_t*>(bhkThreadMemorySource_MergeBlocksAdjacentTo(self, header));
-        uint64_t start = *reinterpret_cast<uint64_t*>(base) & 0x1fffffffffffffffULL;
-        uint64_t end = reinterpret_cast<uint64_t>(base + 0x4003f) & 0xfffffffffffc0000ULL;
+        HeapBlock* base = bhkThreadMemorySource_MergeBlocksAdjacentTo(self, header);
+        uint64_t start = base->uiMemSize & 0x1fffffffffffffffULL;
+        uint64_t end = reinterpret_cast<uint64_t>(reinterpret_cast<uint8_t*>(base) + 0x4003f) & 0xfffffffffffc0000ULL;
         start += 0x20;
         start += reinterpret_cast<uint64_t>(base);
         start &= 0xfffffffffffc0000ULL;
         if (end < start) {
             uint64_t regionSize = start - end;
             reinterpret_cast<VirtualFreeFn>(imp_VirtualFree)(reinterpret_cast<void*>(end), static_cast<size_t>(regionSize), 0x4000);
-            *reinterpret_cast<uint64_t*>(base) |= 0x2000000000000000ULL;
+            base->uiMemSize |= 0x2000000000000000ULL;
         }
     } else {
         bhkThreadMemorySource_MergeBlocksAdjacentTo(self, header);
@@ -1953,13 +1958,13 @@ __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned l
 // DecommitRegionTail: releases the decommitable tail of a growable region and
 // marks the region released.  src: reasoned name from VirtualFree(MEM_DECOMMIT)
 // and the packed release bit in the region's state word.
-void DecommitRegionTail(int /* managerState */, uint64_t* apBlock) {
-    uint64_t used = *apBlock & 0x1fffffffffffffffULL;
+void DecommitRegionTail(int /* managerState */, HeapBlock* apBlock) {
+    uint64_t used = apBlock->uiMemSize & 0x1fffffffffffffffULL;
     uintptr_t uimemStart = ((uintptr_t)apBlock + 0x4003fULL) & ~0x3ffffULL;
     uintptr_t uimemEnd = ((uintptr_t)apBlock + 0x20ULL + used) & ~0x3ffffULL;
     if (uimemStart < uimemEnd) {
         VirtualFree((void*)uimemStart, uimemEnd - uimemStart, 0x4000UL);
-        *apBlock |= 0x2000000000000000ULL;
+        apBlock->uiMemSize |= 0x2000000000000000ULL;
     }
 }
 

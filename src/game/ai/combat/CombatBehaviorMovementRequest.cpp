@@ -60,6 +60,11 @@
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
 #include "types/CombatMovementRequest.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatFlagsT_int.h"
+#include "layout/HandleListHead_HandleList.h"
+#include "layout/NiPointer_CombatPath.h"
 
 // @f4 0x140882380  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -89,16 +94,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMovementRequest_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorMovementRequest_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::CombatBehaviorMovementRequest_lambda_3763db3e_operator_call(void **arEntry)
+bool HolderStub::CombatBehaviorMovementRequest_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = arEntry;
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -826,6 +831,19 @@ CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(uint64_t *se
 
 // @f4 0x140882ab0  game/ai/combat/CombatBehaviorMovementRequest.cpp:224
 namespace ns_CombatMovementRequestFollowActor_ctor_CombatPath {
+struct CombatMovementRequestFollowActor   // the members used here
+{
+    char pad00[0x8];
+    unsigned int m_uiRefCount;   // 0x08
+    char pad0c[0x4];
+    layout::CombatFlagsT_int Flags;   // 0x10
+    char pad14[0x4];
+    layout::NiPointer_CombatPath spPath;   // 0x18
+    layout::BSPointerHandle_Actor hActor;   // 0x20
+    layout::BSPointerHandle_Actor hTarget;   // 0x24
+    float fDistance;   // 0x28
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -835,28 +853,28 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char CombatMovementRequestFollowActor_vftable[];
 
-uint64_t CombatMovementRequestFollowActor_ctor_CombatPath(uint64_t self, uint64_t ahActor, uint64_t ahTarget, float afDistance, uint64_t apPath, uint64_t aePriority)
+CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPath(CombatMovementRequestFollowActor* self, layout::BSPointerHandle_Actor* ahActor, layout::BSPointerHandle_Actor* ahTarget, float afDistance, uint64_t apPath, uint64_t aePriority)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    self->m_uiRefCount = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (static_cast<uint32_t>(aePriority) << 0x1b);
+    self->Flags.Flags = (static_cast<uint32_t>(aePriority) << 0x1b);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatMovementRequestFollowActor_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = apPath;
+    self->spPath.m_pObject = reinterpret_cast<CombatPath*>(apPath);
     if (apPath == 0) {
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(ahActor);
-        *reinterpret_cast<uint32_t*>(self + 0x20) = value7;
-        const uint32_t value9 = *reinterpret_cast<const uint32_t*>(ahTarget);
-        *reinterpret_cast<uint32_t*>(self + 0x24) = value9;
-        *reinterpret_cast<float*>(self + 0x28) = afDistance;
+        const uint32_t value7 = ahActor->iBits;
+        self->hActor.iBits = value7;
+        const uint32_t value9 = ahTarget->iBits;
+        self->hTarget.iBits = value9;
+        self->fDistance = afDistance;
         return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apPath)->value);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(ahActor);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(ahTarget);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value10;
-    *reinterpret_cast<float*>(self + 0x28) = afDistance;
+    const uint32_t value8 = ahActor->iBits;
+    self->hActor.iBits = value8;
+    const uint32_t value10 = ahTarget->iBits;
+    self->hTarget.iBits = value10;
+    self->fDistance = afDistance;
     return self;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatPath
@@ -4734,9 +4752,9 @@ struct CombatBlackboardMemberBase {
 
 // src: reasoned name (one instance of a comparison template). Whether the object's pointer at +0x8 is the one
 // the handle holds.
-bool FindCombatBlackboardMember(const CombatBlackboardMemberBase* apMember, void* const* arName)
+bool FindCombatBlackboardMember(const CombatBlackboardMemberBase* apMember, const BSFixedString* arName)
 {
-    return apMember->Name == *arName;
+    return apMember->Name == reinterpret_cast<void*>(arName->pData);
 }
 }   // namespace ns_FindCombatBlackboardMember
 
@@ -5350,9 +5368,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_SaveGame(voi
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame {
 void CombatObjectT_Save_CombatSharedObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame(void* apUnused, char* apThread, void* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120)));
+	CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame
 

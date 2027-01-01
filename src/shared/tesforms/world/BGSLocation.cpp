@@ -3402,13 +3402,16 @@ bool Lambda::BGSLocation_lambda_05377137_operator_call(uint64_t apType)
 
 // @f4 0x140382860  shared/tesforms/world/BGSLocation.cpp:1045
 namespace ns_BGSLocation_lambda_6abf1cb5_operator_call {
+struct QueuedPromoteLocationReferencesTask { char pad00[0x78]; BGSLocation* pLocation; };   // the members used here
+struct lambda_6abf1cb5 { QueuedPromoteLocationReferencesTask* __this; };   // the members used here
+
 extern uint64_t BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern uint64_t pSaveLoadGame;
 uint64_t TESForm_GetFormByNumericID(uint64_t);
 void BGSSaveLoadGame_LoadCreatedReference(uint64_t, uint64_t);
 void BGSDynamicPersistenceManager_PromoteReference(uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *self,uint32_t auiRefID)
+uint64_t BGSLocation_lambda_6abf1cb5_operator_call(lambda_6abf1cb5* self,uint32_t auiRefID)
 
 {
   int64_t *formByNumericID;
@@ -3424,7 +3427,7 @@ uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *self,uint32_t auiRef
   }
   value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
   if (value2 != 0) {
-    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(*(uint64_t *)(*self + 0x78)));
+    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
   }
   return BSContainer::Continue;
 }
@@ -3461,17 +3464,19 @@ int BGSLocation_lambda_765fab1f_operator_call(Self* self, Object* apForm)
 
 // @f4 0x140382950  shared/tesforms/world/BGSLocation.cpp:1153
 namespace ns_BGSLocation_lambda_9034dfe2_operator_call {
+struct lambda_9034dfe2 { BGSLocation* __this; };   // the members used here
+
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void BGSDynamicPersistenceManager_DemoteReference(void* a, void* b, void* c, void* d);
 extern "C" void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-extern "C" uint32_t BGSLocation_lambda_9034dfe2_operator_call(void** self, uint32_t auiRefID)
+extern "C" uint32_t BGSLocation_lambda_9034dfe2_operator_call(lambda_9034dfe2* self, uint32_t auiRefID)
 {
     void* pform = TESForm_GetFormByNumericID(auiRefID);
     if (pform != nullptr) {
         void* result = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (result != nullptr) {
-            void* a = *self;
+            void* a = self->__this;
             void* b = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
             BGSDynamicPersistenceManager_DemoteReference(b, pform, a, nullptr);
         }
@@ -3571,9 +3576,11 @@ uint32_t FindAcceptedForm::BGSLocation_lambda_e4c28a65_operator_call(Form* apFor
 
 // @f4 0x140382b40  shared/tesforms/world/BGSLocation.cpp:1334
 namespace ns_BGSLocation_lambda_6733fb5b_operator_call {
+struct lambda_6733fb5b { const BGSLocation* __this; unsigned int* uibosscount; };   // the members used here
+
 uint64_t BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(uint64_t, uint64_t);
 
-uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t self, uint64_t apForm)
+uint32_t BGSLocation_lambda_6733fb5b_operator_call(lambda_6733fb5b* self, TESForm* apForm)
 {
     uint64_t localRecord1;
     struct LocalRecord2 {
@@ -3586,18 +3593,18 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t self, uint64_t apFor
     uint32_t uicount;
     uint64_t localRecord5;
     if (!(apForm == 0)) {
-        const uint8_t value161 = *reinterpret_cast<const uint8_t*>(apForm + 0x1a);
+        const uint8_t value161 = apForm->cFormType;
         if (!(value161 != 5)) {
-            const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self);
-            localRecord5 = apForm;
+            const BGSLocation* value221 = self->__this;
+            localRecord5 = reinterpret_cast<uint64_t>(apForm);
             localRecord1 = reinterpret_cast<uintptr_t>(&uicount);
             localRecord2.value0 = reinterpret_cast<uintptr_t>(&localRecord5);
             localRecord3 = 0;
             localRecord2.value8 = reinterpret_cast<uintptr_t>(&localRecord3);
             uicount = 0;
             localRecord2.value10 = reinterpret_cast<uintptr_t>(&localRecord1);
-            BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(value221, reinterpret_cast<uintptr_t>(&localRecord2));
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(reinterpret_cast<uint64_t>(value221), reinterpret_cast<uintptr_t>(&localRecord2));
+            const uint64_t value831 = reinterpret_cast<uint64_t>(self->uibosscount);
             const uint32_t value871 = uicount;
             *reinterpret_cast<uint32_t*>(value831) = (*reinterpret_cast<const uint32_t*>(value831) + value871);
         }
@@ -4050,6 +4057,8 @@ bool BGSLocation_lambda_927fc9ce_helper_func_cdecl(void* const& aHandle)
 
 // @f4 0x1403836f0  shared/tesforms/world/BGSLocation.h:408
 namespace ns_BGSLocation_lambda_8bef89a6_operator_call {
+struct BSTTuple_BGSLocationRefType { BGSLocationRefType* First; unsigned int Second; };   // the members used here
+
 extern "C" uint32_t BGSLocation_lambda_5dbb4ee0_operator_call(void* self, void* param);
 
 struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
@@ -4058,13 +4067,13 @@ struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
     void* unk10;
 };
 
-extern "C" uint32_t BGSLocation_lambda_8bef89a6_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, void* arNewData)
+extern "C" uint32_t BGSLocation_lambda_8bef89a6_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, BSTTuple_BGSLocationRefType* arNewData)
 {
-    uint64_t value = *reinterpret_cast<uint64_t*>(arNewData);
+    BGSLocationRefType* value = arNewData->First;
     uint8_t* dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint64_t*>(dst) = value;
+    *reinterpret_cast<uint64_t*>(dst) = reinterpret_cast<uint64_t>(value);
     dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arNewData) + 8);
+    *reinterpret_cast<uint32_t*>(dst + 8) = arNewData->Second;
     uint32_t result = BGSLocation_lambda_5dbb4ee0_operator_call(self->unk10, self->unk00);
     *self->unk08 = result;
     return *self->unk08;
@@ -4073,6 +4082,8 @@ extern "C" uint32_t BGSLocation_lambda_8bef89a6_operator_call(BGSLocation_lambda
 
 // @f4 0x140383750  shared/tesforms/world/BGSLocation.h:376
 namespace ns_BGSLocation_lambda_66e72416_operator_call {
+struct BSTTuple_BGSLocationRefType { BGSLocationRefType* First; unsigned int Second; };   // the members used here
+
 extern "C" uint32_t RefTypeFlagCheckCounter_operator_call(void* self, void* param);
 
 struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
@@ -4081,13 +4092,13 @@ struct BGSLocation_lambda_8bef89a6_operator_call_Struct {
     void* unk10;
 };
 
-extern "C" uint32_t BGSLocation_lambda_66e72416_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, void* arNewData)
+extern "C" uint32_t BGSLocation_lambda_66e72416_operator_call(BGSLocation_lambda_8bef89a6_operator_call_Struct* self, BSTTuple_BGSLocationRefType* arNewData)
 {
-    uint64_t value = *reinterpret_cast<uint64_t*>(arNewData);
+    BGSLocationRefType* value = arNewData->First;
     uint8_t* dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint64_t*>(dst) = value;
+    *reinterpret_cast<uint64_t*>(dst) = reinterpret_cast<uint64_t>(value);
     dst = reinterpret_cast<uint8_t*>(self->unk00);
-    *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arNewData) + 8);
+    *reinterpret_cast<uint32_t*>(dst + 8) = arNewData->Second;
     uint32_t result = RefTypeFlagCheckCounter_operator_call(self->unk10, self->unk00);
     *self->unk08 = result;
     return *self->unk08;
@@ -6692,7 +6703,7 @@ struct HashTable {
     HashEntry* end;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSLocation_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BGSLocation_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, SpecialRefMetaData* aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
@@ -6710,8 +6721,8 @@ bool BSTScatterTableKernel_GetAt_BGSLocation_2(HashTable* table, HashEntry* apTa
     }
     bool ok = found != 0;
     if (ok) {
-        aValue[0] = found->value0;
-        aValue[1] = found->value1;
+        aValue->uiFlags = found->value0;
+        aValue->uiLastSeenTime = found->value1;
     }
     return ok;
 }
@@ -7843,6 +7854,8 @@ void BSTScatterTableBase_SetAtImpl_uint_SpecialRefMetaData_BSTScatterTableKernel
 
 // @f4 0x1403870b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation {
+struct BSPointerHandle_TESObjectREFR { unsigned int iBits; };   // the members used here
+
 struct Key {
     uint32_t value;
 };
@@ -7853,14 +7866,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSLocation(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BGSLocation(Object* object, void* first, uint32_t key, BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSLocation(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSLocation(Object* object, BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSLocation(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(object);

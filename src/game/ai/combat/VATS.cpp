@@ -72,16 +72,29 @@
 #include "enums/BGSBodyPartDefs.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/WEAPON_TYPE.h"
+#include "types/bhkCharacterController.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc.h"
+#include "layout/BSTSmartPointer_VATSCommand.h"
+#include "layout/NiPointer_Actor.h"
+#include "layout/NiPointer_Projectile.h"
+#include "layout/NiPointer_TESObjectREFR.h"
+#include "layout/VATS.h"
 
 // @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool VATS_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool VATS_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_VATS_lambda_3917b636_operator_call
@@ -2532,7 +2545,13 @@ void VATS::CreateVATSLight()
 
 // @f4 0x140fe4e60  game/ai/combat/VATS.cpp:2840
 namespace ns_VATS_DestroyVATSLight {
-uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
+class NiLight;
+struct NiPointer_NiLight { NiLight* m_pObject; };   // the members used here
+struct BSLight { char pad00[0xb8]; NiPointer_NiLight spLight; };   // the members used here
+struct NiPointer_BSLight { BSLight* m_pObject; };   // the members used here
+struct VATS { char pad00[0x78]; NiPointer_BSLight spVATSLight; };   // the members used here
+
+uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, NiLight*);
 typedef uint64_t (*MemberCallback_3a)(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -2546,21 +2565,21 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void VATS_DestroyVATSLight(uint64_t self)
+void VATS_DestroyVATSLight(VATS* self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x78);
+    BSLight* value61 = self->spVATSLight.m_pObject;
     if (!(value61 == 0)) {
-        const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value61 + 0xb8);
+        NiLight* value181 = value61->spLight.m_pObject;
         const uint64_t value251 = BSShaderManager_St;
         ShadowSceneNode_RemoveLight_NiLight(value251, value181);
         const uint64_t value371 = BSShaderManager_St;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x78);
+        BSLight* value441 = self->spVATSLight.m_pObject;
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value371);
-        const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0xb8);
-        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(value371, value511);
-        const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x78);
+        NiLight* value511 = value441->spLight.m_pObject;
+        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(value371, reinterpret_cast<uint64_t>(value511));
+        BSLight* value641 = self->spVATSLight.m_pObject;
         if (!(value641 == 0)) {
-            *reinterpret_cast<uint64_t*>(self + 0x78) = 0;
+            self->spVATSLight.m_pObject = nullptr;
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
             if (!(atomicValue811 != 0)) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value641);
@@ -3199,10 +3218,21 @@ void VATS::FreeHeadAction()
 
 // @f4 0x140fe6220  game/ai/combat/VATS.cpp:2756
 namespace ns_VATS_EvaluateCommand {
+struct HitData { char pad00[0xc4]; unsigned int uiFlags; char padc8[0x18]; };   // the members used here
+struct VATSCommand { char pad00[0x4]; int eAction; char pad08[0x18]; HitData hitData; };   // the members used here
+struct BSTSmartPointer_VATSCommand { VATSCommand* pPtr; };   // the members used here
+struct VATS   // the members used here
+{
+    char pad00[0x68];
+    float fFakeShotCounter;   // 0x68
+    char pad6c[0x5c];
+    bool bProjectileNearTarget;   // 0xc8
+};
+
 uint64_t ActionPoints_IsAttackAction(uint32_t);
 uint64_t HitData_ClearData(uint64_t);
 uint64_t ActionPoints_IsMeleeAttackAction(uint32_t);
-uint64_t HitData_InitializeHitData_BSTSmartPointer(uint64_t, uint64_t);
+uint64_t HitData_InitializeHitData_BSTSmartPointer(uint64_t, BSTSmartPointer_VATSCommand*);
 uint64_t Actor_GetAttackDataMap(uint64_t);
 uint64_t BGSAttackDataMap_GetBestAttackData(uint64_t, uint64_t);
 uint64_t HitData_SetAttackData(uint64_t, uint64_t);
@@ -3218,30 +3248,30 @@ public:
 
 extern uint64_t pPlayer_2;
 
-void VATS_EvaluateCommand(uint64_t self, uint64_t aspCommand)
+void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
 {
     uint64_t spattackData;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(aspCommand);
+    VATSCommand* value101 = aspCommand->pPtr;
     if (!(value101 == 0)) {
-        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(value101 + 0x4);
+        const uint32_t value281 = value101->eAction;
         const uint64_t callResult311 = ActionPoints_IsAttackAction(value281);
         if (!(static_cast<uint8_t>(callResult311) == 0)) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(aspCommand);
-            HitData_ClearData((value441 + 0x20));
-            const uint64_t value561 = *reinterpret_cast<const uint64_t*>(aspCommand);
-            const uint32_t value591 = *reinterpret_cast<const uint32_t*>(value561 + 0x4);
+            VATSCommand* value441 = aspCommand->pPtr;
+            HitData_ClearData((reinterpret_cast<uint64_t>(&value441->hitData)));
+            VATSCommand* value561 = aspCommand->pPtr;
+            const uint32_t value591 = value561->eAction;
             const uint64_t callResult621 = ActionPoints_IsMeleeAttackAction(value591);
             if (!(static_cast<uint8_t>(callResult621) == 0)) {
-                const uint64_t value711 = *reinterpret_cast<const uint64_t*>(aspCommand);
-                const uint8_t value741 = *reinterpret_cast<const uint8_t*>(value711 + 0x122);
+                VATSCommand* value711 = aspCommand->pPtr;
+                const uint8_t value741 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value711) + 0x122);
                 if (!((value741 & 2) == 0)) {
                     const uint64_t value831 = pPlayer_2;
                     spattackData = 0;
                     const uint64_t callResult991 = Actor_GetAttackDataMap(value831);
                     const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(callResult991);
                     BGSAttackDataMap_GetBestAttackData(value1091, reinterpret_cast<uintptr_t>(&spattackData));
-                    const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(aspCommand);
-                    HitData_SetAttackData((value1171 + 0x20), reinterpret_cast<uintptr_t>(&spattackData));
+                    VATSCommand* value1171 = aspCommand->pPtr;
+                    HitData_SetAttackData((reinterpret_cast<uint64_t>(&value1171->hitData)), reinterpret_cast<uintptr_t>(&spattackData));
                     const uint64_t value1341 = spattackData;
                     if (!(value1341 == 0)) {
                         const uint32_t atomicValue1441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1341)->value));
@@ -3252,15 +3282,15 @@ void VATS_EvaluateCommand(uint64_t self, uint64_t aspCommand)
                     }
                 }
             }
-            const uint64_t value1561 = *reinterpret_cast<const uint64_t*>(aspCommand);
-            HitData_InitializeHitData_BSTSmartPointer((value1561 + 0x20), aspCommand);
-            const uint64_t value1711 = *reinterpret_cast<const uint64_t*>(aspCommand);
-            const uint8_t value1741 = *reinterpret_cast<const uint8_t*>(value1711 + 0x121);
+            VATSCommand* value1561 = aspCommand->pPtr;
+            HitData_InitializeHitData_BSTSmartPointer((reinterpret_cast<uint64_t>(&value1561->hitData)), aspCommand);
+            VATSCommand* value1711 = aspCommand->pPtr;
+            const uint8_t value1741 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value1711) + 0x121);
             if (!((value1741 & 1) == 0)) {
-                *reinterpret_cast<uint32_t*>(value1711 + 0xe4) = (*reinterpret_cast<const uint32_t*>(value1711 + 0xe4) | 0x20);
+                value1711->hitData.uiFlags = (value1711->hitData.uiFlags | 0x20);
             }
-            *reinterpret_cast<uint32_t*>(self + 0x68) = 0;
-            *reinterpret_cast<uint8_t*>(self + 0xc8) = 0;
+            self->fFakeShotCounter = 0.0f;
+            self->bProjectileNearTarget = false;
         }
     }
 }
@@ -3269,15 +3299,15 @@ void VATS_EvaluateCommand(uint64_t self, uint64_t aspCommand)
 // @f4 0x140fe64a0  game/ai/combat/VATS.cpp:3518
 namespace ns_VATS_CanPlayerStartVATS {
 uint64_t Actor_IsOnMount(uint64_t);
-uint64_t Actor_GetCharController(uint64_t);
+bhkCharacterController* Actor_GetCharController(uint64_t);
 
 extern uint8_t bVATSDisable_uValue_str;
 extern uint64_t pPlayer_2;
 
-bool VATS_CanPlayerStartVATS(uint64_t self)
+bool VATS_CanPlayerStartVATS(layout::VATS* self)
 {
     bool result;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x40);
+    const uint32_t value61 = self->eMode;
     if (!(value61 != 0)) {
         const uint8_t value151 = bVATSDisable_uValue_str;
         if (!(value151 != 0)) {
@@ -3285,11 +3315,11 @@ bool VATS_CanPlayerStartVATS(uint64_t self)
             const uint64_t callResult311 = Actor_IsOnMount(value241);
             if (!(static_cast<uint8_t>(callResult311) != 0)) {
                 const uint64_t value401 = pPlayer_2;
-                const uint64_t pcon = Actor_GetCharController(value401);
+                bhkCharacterController* pcon = Actor_GetCharController(value401);
                 if (!(pcon == 0)) {
-                    const uint32_t value571 = *reinterpret_cast<const uint32_t*>(pcon + 0x300);
+                    const uint32_t value571 = pcon->iFlags;
                     if (!((static_cast<uint8_t>((value571 >> 8)) & 1) == 0)) {
-                        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0xa8);
+                        Projectile* value701 = self->spPredictionProjectile.m_pObject;
                         result = value701 == 0;
                     } else {
                         result = static_cast<bool>(0);
@@ -4024,16 +4054,16 @@ namespace ns_VATSUtils_WarpAttacker {
 extern "C" void Actor_SetHeading_TESObjectREFR(void* a, void* b);
 extern "C" void Actor_SettleActorAtLocation(void* self);
 
-extern "C" void VATSUtils_WarpAttacker(void** aspVATSAttacker, void** aspTargetRef, void* arNewPos)
+extern "C" void VATSUtils_WarpAttacker(layout::NiPointer_Actor* aspVATSAttacker, layout::NiPointer_TESObjectREFR* aspTargetRef, void* arNewPos)
 {
-    void* obj = *aspVATSAttacker;
-    if (obj != nullptr && *aspTargetRef != nullptr) {
+    void* obj = aspVATSAttacker->m_pObject;
+    if (obj != nullptr && aspTargetRef->m_pObject != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void(*Fn)(void*, void*, uint8_t);
         Fn fn = reinterpret_cast<Fn>(vtable[0x650 / 8]);
         fn(obj, arNewPos, 1);
-        Actor_SetHeading_TESObjectREFR(*aspVATSAttacker, *aspTargetRef);
-        Actor_SettleActorAtLocation(*aspVATSAttacker);
+        Actor_SetHeading_TESObjectREFR(aspVATSAttacker->m_pObject, aspTargetRef->m_pObject);
+        Actor_SettleActorAtLocation(aspVATSAttacker->m_pObject);
     }
 }
 }   // namespace ns_VATSUtils_WarpAttacker
@@ -4837,9 +4867,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool VATS_lambda_47f40be4_operator_call(HandleOwner* owner, void** aHandle)
+bool VATS_lambda_47f40be4_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -4857,9 +4887,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* en
 
 // Files the slot's entry in the store's table under the owner's identity word.
 // Nothing was consumed either way, so the answer is always false.
-bool VATS_lambda_7cb89c0d_operator_call(uint32_t* owner, void** aHandle)
+bool VATS_lambda_7cb89c0d_operator_call(uint32_t* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
 
     if (entry)
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, *owner);
@@ -4872,10 +4902,10 @@ namespace ns_VATS_lambda_d6f8a9fa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool VATS_lambda_d6f8a9fa_operator_call(unsigned int* apValue, void** aHandle)
+bool VATS_lambda_d6f8a9fa_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_VATS_lambda_d6f8a9fa_operator_call
@@ -6481,11 +6511,11 @@ struct MatchCounter {
 };
 
 // Adds the sampled value to the running total when the target's tag matches.  src: reasoned name
-int32_t MatchCounter_Sample(MatchCounter* self, void** aspCommand)
+int32_t MatchCounter_Sample(MatchCounter* self, layout::BSTSmartPointer_VATSCommand* aspCommand)
 {
-    TargetEntry* entry = (TargetEntry*)*aspCommand;
+    TargetEntry* entry = (TargetEntry*)aspCommand->pPtr;
     if (entry != NULL && entry->type == self->type) {
-        float fdamage = HitData_PredictVATSCommandHealthDamage(aspCommand);
+        float fdamage = HitData_PredictVATSCommandHealthDamage(reinterpret_cast<void**>(aspCommand));
         self->total += Actor_DifficultyLevelAdjustHealthModifier(self->target, fdamage);
     }
     return BSContainer::Continue;
@@ -6776,14 +6806,14 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& aValue)
 // @f4 0x140feba00  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
-int BSTObjectArena_Add_VATS(void* apArg1, void* arElem)
+int BSTObjectArena_Add_VATS(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc* apArg1, layout::BSPointerHandle_TESObjectREFR* arElem)
 {
     void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, arElem);
     if (result != 0)
     {
-        *(int*)result = *(int*)arElem;
+        *(int*)result = arElem->iBits;
     }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    int value = apArg1->Size;
     value--;
     return value;
 }
@@ -8137,16 +8167,18 @@ Iterator Array::BSTArray_RemoveFast_VATSCommand_BSTArrayIterator(Iterator aWhere
 
 // @f4 0x140fed6a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint {
+struct BSTArray { void* pBuffer; };   // the members used here
+
 extern void BSTArray_DestructItems_VATSCommand(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(void* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(BSTArray* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
+    BSTArray* raw = self;
+    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
     uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_VATSCommand(self, aiIndex, aiHowMany);
-    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x8);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint

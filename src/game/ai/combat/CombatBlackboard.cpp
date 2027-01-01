@@ -24,6 +24,7 @@
 #include "shared/CombatBlackboardMemberBase.h"
 #include "types/CombatBlackboardFlag.h"
 #include "enums/BSContainer.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x141001360  game/ai/combat/CombatBlackboard.cpp:20
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -1411,9 +1412,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void CombatBehaviorStack_dtor(void* const* storage)
+void CombatBehaviorStack_dtor(const CombatBehaviorStack* storage)
 {
-    void* block = *storage;
+    void* block = storage->pBuffer;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1702,10 +1703,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1714,7 +1715,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase(Hash
         HashEntry *entry = &buckets[index];
         if (entry && entry->next) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }

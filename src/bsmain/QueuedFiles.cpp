@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "fields/QueuedFile.h"
 #include "enums/BS_TASK_STATE.h"
+#include "layout/NiPointer_QueuedFile.h"
 
 // @f4 0x141ca7d00  bsmain/QueuedFiles.cpp:159
 namespace ns_QueuedFile_GetChildCount {
@@ -840,7 +841,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* pThis, void** aValue) {
+uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* pThis, layout::NiPointer_QueuedFile* aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
     functor.m_o8 = pThis;
@@ -850,8 +851,8 @@ uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* p
         void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
         void** slot = &arr[idx];
         if (slot) {
-            *slot = *aValue;
-            void* obj = *aValue;
+            *slot = aValue->m_pObject;
+            void* obj = aValue->m_pObject;
             if (obj) {
                 _InterlockedIncrement((long*)((char*)obj + 0x30));
             }

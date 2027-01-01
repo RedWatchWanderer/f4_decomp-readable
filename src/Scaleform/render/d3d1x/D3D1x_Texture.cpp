@@ -10,6 +10,7 @@
 #include "types/Scaleform_Render_D3D1x_TextureManager.h"
 #include "types/Scaleform_Render_Texture.h"
 #include "types/Scaleform_Render_TextureFormat.h"
+#include "layout/Lock.h"
 
 // @f4 0x142142490  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
@@ -2422,17 +2423,22 @@ void Texture::Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const
 
 // @f4 0x142143d70  Scaleform/render/Render_Image.h:894
 namespace ns_Scaleform_Render_Texture_ImageLost {
+class ImageBase;
+struct TextureManagerLocks { char pad00[0x18]; layout::Lock ImageLock; };   // the members used here
+struct Ptr_TextureManagerLocks { TextureManagerLocks* pObject; };   // the members used here
+struct Texture { char pad00[0x20]; Ptr_TextureManagerLocks pManagerLocks; ImageBase* pImage; };   // the members used here
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void Scaleform_Render_Texture_ImageLost(int64_t self)
+void Scaleform_Render_Texture_ImageLost(Texture* self)
 {
-  int64_t value1;
+  TextureManagerLocks* value1;
 
-  value1 = *(int64_t *)(self + 0x20);
-  EnterCriticalSection((void *)(value1 + 0x18));
-  *(uint64_t *)(self + 0x28) = 0;
-                     LeaveCriticalSection((void *)(value1 + 0x18));
+  value1 = self->pManagerLocks.pObject;
+  EnterCriticalSection((void *)(&value1->ImageLock));
+  self->pImage = nullptr;
+                     LeaveCriticalSection((void *)(&value1->ImageLock));
   return;
 }
 }   // namespace ns_Scaleform_Render_Texture_ImageLost

@@ -39,16 +39,25 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/SetValueCondition.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ActiveEffect.h"
+#include "layout/PlayerRadiationDamageData.h"
 
 // @f4 0x140aa9e70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDRadiationModel_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -134,9 +143,9 @@ extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void* EffectSetting_GetResistanceVariable(void* self);
 
-extern "C" bool PlayerRadiationDamageData_IsIngestionDamage(void** self)
+extern "C" bool PlayerRadiationDamageData_IsIngestionDamage(layout::PlayerRadiationDamageData* self)
 {
-    void* p = *self;
+    void* p = self->spEffect.pPtr;
     if (p != nullptr) {
         void* a = ActiveEffect_QEffectSetting(p);
         void* b = BSTSingletonImplicit_ActorValue_QInstance();
@@ -1124,12 +1133,12 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_ar
 // @f4 0x140aab840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_780b43f6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_780b43f6_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDRadiationModel_lambda_780b43f6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1138,12 +1147,12 @@ bool HUDRadiationModel_lambda_780b43f6_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140aab8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_e24a9382_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_e24a9382_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDRadiationModel_lambda_e24a9382_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1151,12 +1160,12 @@ bool HUDRadiationModel_lambda_e24a9382_operator_call(uint32_t* key, uint64_t* aH
 
 // @f4 0x140aab940  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
     }
     return false;
 }
@@ -1164,12 +1173,12 @@ bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, uint64_t* va
 // @f4 0x140aab9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_c45697cc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, layout::BSResource_Entry_NiTexture* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_c45697cc_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *aHandle, *key);
+bool HUDRadiationModel_lambda_c45697cc_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiTexture* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1178,12 +1187,12 @@ bool HUDRadiationModel_lambda_c45697cc_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140aaba40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_34350a85_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_34350a85_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *aHandle, *key);
+bool HUDRadiationModel_lambda_34350a85_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1662,13 +1671,13 @@ struct ListenerArray {
     uint32_t count;
 };
 
-uint32_t Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray(ListenerArray* arArray, void** arValue)
+uint32_t Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray(ListenerArray* arArray, layout::PlayerRadiationDamageData* arValue)
 {
     uint32_t found = UINT32_MAX;
     uint32_t count = arArray->count;
     for (uint32_t i = 0; i < count && found == UINT32_MAX; ++i) {
         void** storage = (arArray->unk00 & 0x80000000) ? (void**)&arArray->unk08 : arArray->unk08;
-        if (storage[i] == *arValue)
+        if (storage[i] == arValue->spEffect.pPtr)
             found = i;
     }
     return found;
@@ -3749,7 +3758,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(void* pThis, void** aValue) {
+uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(void* pThis, layout::PlayerRadiationDamageData* aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.m_o8 = pThis;
@@ -3759,8 +3768,8 @@ uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(v
         void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
         void** slot = &arr[idx];
         if (slot) {
-            *slot = *aValue;
-            void* obj = *aValue;
+            *slot = aValue->spEffect.pPtr;
+            void* obj = aValue->spEffect.pPtr;
             if (obj) {
                 _InterlockedIncrement((long*)((char*)obj + 8));
             }

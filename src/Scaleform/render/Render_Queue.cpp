@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <string.h>
 #include "enums/Scaleform_Render_RenderQueueProcessor_QueueProcessMode.h"
+#include "layout/Render_RQCacheInterface.h"
 
 // @f4 0x14232f770  Scaleform/render/Render_Queue.h:96
 namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor {
@@ -26,10 +27,10 @@ Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pq, uint32_
 
 // @f4 0x14232f780  Scaleform/render/Render_Primitive.h:793
 // src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields10And0And8(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
+layout::Render_RQCacheInterface* InitializeFields10And0And8(layout::Render_RQCacheInterface* fields) {
+    fields->LockFlags = 0;
+    fields->pCaches[0] = nullptr;
+    fields->pCaches[1] = nullptr;
     return fields;
 }
 

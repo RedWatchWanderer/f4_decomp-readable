@@ -90,16 +90,28 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "types/ActionInput.h"
 #include "types/GameScript_DelayFunctor.h"
+#include "types/ScrapHeap.h"
+#include "layout/Actor.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/NiTFlags_unsigned_int.h"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSActorBindings_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_BGSActorBindings_lambda_3917b636_operator_call
@@ -987,16 +999,16 @@ void GameScript_mem_Actor_ChangeHeadPart(IVirtualMachine* apVM, int auiStackID, 
 
 // @f4 0x141387e30  game/script/bindings/BGSActorBindings.cpp:781
 namespace ns_GameScript_mem_Actor_ClearArrested {
-uint64_t AIProcess_GetArrested(uint64_t);
-uint64_t AIProcess_SetArrested(uint64_t, uint32_t);
-uint64_t Actor_EvaluatePackage(uint64_t, uint32_t, uint32_t);
-uint64_t ProcessLists_StopCombatandAlarmonActor(uint64_t, uint64_t, uint8_t);
+uint64_t AIProcess_GetArrested(AIProcess*);
+uint64_t AIProcess_SetArrested(AIProcess*, uint32_t);
+uint64_t Actor_EvaluatePackage(Actor*, uint32_t, uint32_t);
+uint64_t ProcessLists_StopCombatandAlarmonActor(uint64_t, Actor*, uint8_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
+void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Actor* apSelf)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    AIProcess* value1 = apSelf->pCurrentProcess;
     if (value1 == 0) {
         return;
     }
@@ -1203,19 +1215,21 @@ void mem_Actor_Dismember(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 
 // @f4 0x1413885e0  game/script/bindings/BGSActorBindings.cpp:971
 namespace ns_BGSActorBindings_lambda_7c024ea4_operator_call {
-uint8_t ExtraDataList_GetQuickkeyIndex(char*);
+struct lambda_7c024ea4 { char* copenHotkey; };   // the members used here
+
+uint8_t ExtraDataList_GetQuickkeyIndex(ExtraDataList*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(char* self, char* arStack)
+uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(lambda_7c024ea4* self, layout::BGSInventoryItem_Stack* arStack)
 {
-    char* value1 = *reinterpret_cast<char**>((arStack + 0x18));
+    ExtraDataList* value1 = arStack->spExtra.pPtr;
     uint8_t result2 = ExtraDataList_GetQuickkeyIndex(value1);
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* value3 = self->copenHotkey;
     uint8_t value4 = *value3;
     if (result2 == value4) {
         *value3 = 0xFF;
     }
-    char* value5 = *reinterpret_cast<char**>(self);
+    char* value5 = self->copenHotkey;
     uint8_t value6 = *value5;
     bool value7 = value6 != 0xFF;
     return value7;
@@ -3140,19 +3154,19 @@ bool PlayIdleAction(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Ac
 
 // @f4 0x14138a680  game/script/bindings/BGSActorBindings.cpp:2046
 namespace ns_GameScript_mem_Actor_SendAssaultAlarm {
-void Actor_AttackAlarm(char*, char*, uint32_t);
-uint32_t AIProcess_EnterCombat(char*, char*, char*, uint32_t);
+void Actor_AttackAlarm(layout::Actor*, char*, uint32_t);
+uint32_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, char*, uint32_t);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, char* apSelf)
+uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, layout::Actor* apSelf)
 {
     char* value1 = pPlayer_2;
     Actor_AttackAlarm(apSelf, value1, 0);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((apSelf + 0x2D0));
+    uint32_t value3 = apSelf->m_uFlags.Flags;
     uint32_t value4 = value3 >> 0x1e;
     if ((value4 & 1) == 0) {
-        char* value5 = *reinterpret_cast<char**>((apSelf + 0x300));
+        AIProcess* value5 = apSelf->pCurrentProcess;
         if (value5 != 0) {
             char* value6 = pPlayer_2;
             return AIProcess_EnterCombat(value5, apSelf, value6, 0);
@@ -3410,13 +3424,13 @@ namespace PapyrusActor
 
 // @f4 0x14138ac00  game/script/bindings/BGSActorBindings.cpp:2205
 namespace ns_GameScript_mem_Actor_SetEssential {
-void ExtraDataList_OverrideEssential(char*, uint8_t);
-void Actor_CalculateEssentialProtected(char*);
+void ExtraDataList_OverrideEssential(ExtraDataList*, uint8_t);
+void Actor_CalculateEssentialProtected(layout::Actor*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, char* apSelf, uint8_t arg1)
+void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
+    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
     ExtraDataList_OverrideEssential(v1, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
@@ -3886,13 +3900,13 @@ void GameScript_mem_Actor_SetPlayerResistingArrest(void*, void*, void* apSelf)
 
 // @f4 0x14138b090  game/script/bindings/BGSActorBindings.cpp:2380
 namespace ns_GameScript_mem_Actor_SetProtected {
-void ExtraDataList_OverrideProtected(char*, uint8_t);
-void Actor_CalculateEssentialProtected(char*);
+void ExtraDataList_OverrideProtected(ExtraDataList*, uint8_t);
+void Actor_CalculateEssentialProtected(layout::Actor*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, char* apSelf, uint8_t arg1)
+void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
-    char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
+    ExtraDataList* v1 = apSelf->spExtraList.pPtr;
     ExtraDataList_OverrideProtected(v1, arg1);
     Actor_CalculateEssentialProtected(apSelf);
 }
@@ -3956,16 +3970,16 @@ bool GameScript_mem_Actor_SetRestrained(void*, uint32_t, void* apSelf, bool arg1
 // @f4 0x14138b370  game/script/bindings/BGSActorBindings.cpp:2496
 namespace ns_GameScript_mem_Actor_SetAvoidPlayer {
 uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t AIProcess_SetAvoidPlayer(uint64_t, uint8_t);
+uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 
 
-uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
+uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    AIProcess* value101 = apSelf->pCurrentProcess;
     if (!(value101 == 0)) {
         return AIProcess_SetAvoidPlayer(value101, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(apSelf, reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
+        const uint64_t callResult561 = GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
         return callResult561;
     }
 }
@@ -4104,14 +4118,14 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
 // @f4 0x14138b600  game/script/bindings/BGSActorBindings.cpp:2595
 namespace ns_GameScript_mem_Actor_SetVehicle {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
-void ExtraDataList_SetHorse(char*, char*);
+void ExtraDataList_SetHorse(ExtraDataList*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, char* apSelf, char* arg3)
+void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor* apSelf, char* arg3)
 {
     uint64_t out1;
     if (arg3 != 0) {
-        char* value1 = *reinterpret_cast<char**>((apSelf + 0x100));
+        ExtraDataList* value1 = apSelf->spExtraList.pPtr;
         char* result2 = TESObjectREFR_GetHandle(arg3, &out1);
         ExtraDataList_SetHorse(value1, result2);
     }
@@ -7688,9 +7702,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSActorBindings_lambda_dd279885_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSActorBindings_lambda_dd279885_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -7704,10 +7718,10 @@ namespace ns_BGSActorBindings_lambda_d8aee1e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActorBindings_lambda_d8aee1e9_operator_call
@@ -7716,10 +7730,10 @@ bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, void*
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -7728,10 +7742,10 @@ namespace ns_BGSActorBindings_lambda_a67df666_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_a67df666_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSActorBindings_lambda_a67df666_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActorBindings_lambda_a67df666_operator_call
@@ -7741,10 +7755,10 @@ namespace ns_BGSActorBindings_lambda_a2afee74_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_a2afee74_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSActorBindings_lambda_a2afee74_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSActorBindings_lambda_a2afee74_operator_call
@@ -10163,15 +10177,17 @@ ScriptEntryArray* ScriptEntryArray::BSScrapArray_BGSEquipSlot_ctor()
 
 // @f4 0x1413951a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor {
+struct BSTArray_BGSEquipSlot { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(void** apThis)
+void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(BSTArray_BGSEquipSlot* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor
 

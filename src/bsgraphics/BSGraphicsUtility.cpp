@@ -78,6 +78,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -4702,6 +4703,9 @@ uint32_t RefVisitor::BSGraphicsUtility_lambda_fc0c40fc_operator_call(NiObject* a
 
 // @f4 0x141d2e460  bsgraphics/BSGraphicsUtility.cpp:3271
 namespace ns_BSGraphicsUtility_lambda_9468df09_operator_call {
+struct BSScrapArray_BSTriShape { char pad00[0x8]; void* pBuffer; };   // the members used here
+struct lambda_9468df09 { BSScrapArray_BSTriShape* ashapes; };   // the members used here
+
 struct BSGeometry;
 struct BSShaderProperty;
 
@@ -4772,7 +4776,7 @@ static __forceinline uint32_t AddUninitialized(void* arr)
     return (uint32_t)BSTArrayBase_AddUninitialized((uint8_t*)arr + 0x18, &frame, *(int*)((uint8_t*)arr + 0x10), 8);
 }
 
-void* BSGraphicsUtility_lambda_9468df09_operator_call(void* aArray, NiObject* apGeometry)
+void* BSGraphicsUtility_lambda_9468df09_operator_call(lambda_9468df09* aArray, NiObject* apGeometry)
 {
     BSGeometry* item = apGeometry->IsTriShape();
     if (item == 0 || item->IsBSCombinedTriShape() != 0 || (item->flags & 1) != 0)
@@ -4780,11 +4784,11 @@ void* BSGraphicsUtility_lambda_9468df09_operator_call(void* aArray, NiObject* ap
     BSShaderProperty* sub = item->sub;
     if (sub == 0 || sub->GetKind() != 8)
         return 0;
-    void* arr = *(void**)aArray;
+    BSScrapArray_BSTriShape* arr = aArray->ashapes;
     uint32_t index = AddUninitialized(arr);
     if (index == 0xFFFFFFFF)
         return 0;
-    BSGeometry** slot = (BSGeometry**)((uint8_t*)*(void**)((uint8_t*)arr + 8) + (uint64_t)index * 8);
+    BSGeometry** slot = (BSGeometry**)((uint8_t*)arr->pBuffer + (uint64_t)index * 8);
     if (slot == 0)
         return 0;
     *slot = item;
@@ -4917,9 +4921,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, void** handle)
+bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* handle)
 {
-    void* entry = *handle;
+    void* entry = handle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -5631,15 +5635,17 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 
 // @f4 0x141d2f000  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTriShape_ctor_BSGraphicsUtility {
+struct BSScrapArray_BSTriShape { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSScrapArray_BSTriShape_ctor_BSGraphicsUtility(void** apThis)
+void** BSScrapArray_BSTriShape_ctor_BSGraphicsUtility(BSScrapArray_BSTriShape* apThis)
 {
-	apThis[0] = 0;
-	apThis[1] = 0;
-	*reinterpret_cast<int*>(apThis + 2) = 0;
-	BSTArrayBase_ctor(apThis + 3);
-	return apThis;
+	apThis->pScrapHeap = nullptr;
+	apThis->pBuffer = nullptr;
+	apThis->uiAllocSize = 0;
+	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
+	return reinterpret_cast<void**>(apThis);
 }
 }   // namespace ns_BSScrapArray_BSTriShape_ctor_BSGraphicsUtility
 
@@ -6623,10 +6629,10 @@ void Record::NiPick_Record_SetTriangleIndex(uint16_t usIndex)
 
 // @f4 0x141d30720  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:44
 // Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
-void NiBinaryExtraData_SetValue(char *obj, int uiSize, void *pcBinaryData)
+void NiBinaryExtraData_SetValue(NiBinaryExtraData* obj, int uiSize, void *pcBinaryData)
 {
-    *(int *)&((fields::NiBinaryExtraData *)obj)->m_uiSize = uiSize;
-    *(void * *)&((fields::NiBinaryExtraData *)obj)->m_pcBinaryData = pcBinaryData;
+    obj->m_uiSize = uiSize;
+    obj->m_pcBinaryData = reinterpret_cast<char*>(pcBinaryData);
 }
 
 // @f4 0x141d30730  WindowsKits/8.0/include/um/directxmathconvert.inl:548

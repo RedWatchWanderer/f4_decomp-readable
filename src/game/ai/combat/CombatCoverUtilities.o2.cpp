@@ -56,6 +56,14 @@
 #include "enums/COVER_TYPE.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/CombatCoverEdgeLocation.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/CombatCoverData.h"
+#include "layout/BSPointerHandle_Actor.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatPathingGoalPolicyFindCover.h"
+#include "layout/CombatPathingSearchPolicyStandard.h"
+#include "layout/NiPointer_CombatCoverSearch.h"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -372,9 +380,11 @@ long long CombatPathT_GetPathingRequest_CombatCoverUtilities(void* self) { retur
 
 // @f4 0x14101f8f0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
+struct CombatPathT { char pad00[0x98]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 // CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover: qword getter at far offset 0x98.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self) { return *(long long*)((char*)self + 0x98); }
+long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPathT* self) { return reinterpret_cast<long long>(self->spRequest.pPtr); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101f900  game/ai/combat/CombatPath.h:275
@@ -435,9 +445,11 @@ long long CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 
 // @f4 0x14101f940  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
+struct CombatPathT { char pad00[0x98]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 // CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover: qword getter at far offset 0x98.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self) { return *(long long*)((char*)self + 0x98); }
+CombatPathingRequest* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPathT* self) { return self->spRequest.pPtr; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101f950  game/ai/combat/CombatPath.h:274
@@ -1003,9 +1015,11 @@ unsigned CombatCoverLocation::QActive() { return (Flags >> 13) & 1; }
 
 // @f4 0x1410205e0  game/ai/combat/CombatCoverUtilities.h:264
 namespace ns_CombatCoverSearchData_QActor {
+struct CombatCoverSearchData { layout::BSPointerHandle_Actor hActor; };   // the members used here
+
 // CombatCoverSearchData_QActor: copy dword from arg1 to arg2, return arg2.
 // src: reasoned â€” load/store/return-second shape (L42 companion).
-int* CombatCoverSearchData_QActor(int* src, int* out) { *out = *src; return out; }
+int* CombatCoverSearchData_QActor(CombatCoverSearchData* src, int* out) { *out = src->hActor.iBits; return out; }
 }   // namespace ns_CombatCoverSearchData_QActor
 
 // @f4 0x1410205f0  game/ai/combat/CombatCoverUtilities.h:267
@@ -1262,9 +1276,9 @@ unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const
 
 
 // @f4 0x1410206e0  game/ai/combat/CombatCoverUtilities.h:231
-unsigned short CombatCoverEdgeLocation_QCoverEdgeIndex(const unsigned short* value)
+unsigned short CombatCoverEdgeLocation_QCoverEdgeIndex(const CombatCoverEdgeLocation* value)
 {
-    return *value;
+    return value->usCoverEdgeIndex;
 }
 
 // @f4 0x1410206f0  game/ai/combat/CombatCoverUtilities.h:148
@@ -1423,9 +1437,9 @@ float CombatCoverEdgeLocation_QCoverOffset(ScalarHolder* self)
 
 // @f4 0x141020770  game/ai/combat/CombatCoverUtilities.h:110
 namespace ns_CombatCoverData_QCoverType {
-int CombatCoverData_QCoverType(int *value)
+int CombatCoverData_QCoverType(CombatCoverData* value)
 {
-    return *value;
+    return value->eCoverType;
 }
 }   // namespace ns_CombatCoverData_QCoverType
 
@@ -1878,8 +1892,8 @@ float CombatCoverEdgeSegment::QLOSOffset(unsigned int auiDirection) const
 
 // @f4 0x1410209e0  game/ai/combat/CombatCoverUtilities.h:113
 // src: REASONED tests whether the leading 32-bit value is one.
-bool IsLeadingValueOne(const uint32_t* value) {
-    return *value == 1;
+bool IsLeadingValueOne(const CombatCoverData* value) {
+    return value->eCoverType == 1;
 }
 
 // @f4 0x1410209f0  game/ai/combat/CombatCoverUtilities.h:278
@@ -1967,9 +1981,11 @@ unsigned int CombatCoverData::QMaxCoverHeight() {
 
 // @f4 0x141020a40  game/ai/combat/CombatCoverUtilities.cpp:1617
 namespace ns_CoverHeightArray_QMaxHeight {
+struct CoverHeightArray { char pad00[0x211]; unsigned char ucMaxHeight; };   // the members used here
+
 // CoverHeightArray_QMaxHeight: byte getter at far offset 0x211.
 // src: reasoned â€” movzx via byte arithmetic (Q4).
-unsigned char CoverHeightArray_QMaxHeight(void* self) { return *(unsigned char*)((char*)self + 0x211); }
+unsigned char CoverHeightArray_QMaxHeight(CoverHeightArray* self) { return self->ucMaxHeight; }
 }   // namespace ns_CoverHeightArray_QMaxHeight
 
 // @f4 0x141020a50  game/ai/combat/CombatCoverUtilities.h:280
@@ -2059,9 +2075,9 @@ unsigned int CombatCoverLocation::CombatCoverLocation_QNarrowCover() const
 }   // namespace ns_CombatCoverLocation_QNarrowCover
 
 // @f4 0x141020aa0  game/ai/combat/CombatCoverUtilities.h:167
-__int64 CombatCoverEdge_QNavmesh(const __int64* value)
+BSNavmeshInfo* CombatCoverEdge_QNavmesh(const CombatCoverEdge* value)
 {
-    return *value;
+    return value->hEdge.pNavMeshInfo;
 }
 
 // @f4 0x141020ab0  game/ai/combat/CombatCoverUtilities.h:146
@@ -2420,14 +2436,16 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover(BSPathingRequest**
 
 // @f4 0x141020c90  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
+struct CombatPathT { char pad00[0xd0]; layout::BSTSmartPointer_CombatPathingRequest spRequest; };   // the members used here
+
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(uint8_t* self)
+uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPathT* self)
 {
-    void* p = *reinterpret_cast<void**>(self + 0xd0);
+    void* p = self->spRequest.pPtr;
     if (p) {
         _InterlockedIncrement(static_cast<long*>(p) + 2);
     }
@@ -2658,7 +2676,7 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_t arVal)
+uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavmeshTriHandle* arVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -2668,14 +2686,14 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
-        *reinterpret_cast<uint64_t*>(arVal) = callResult2;
+        arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arVal) = 0;
+    arVal->pNavMeshInfo = nullptr;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read
@@ -2726,6 +2744,8 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
 
 // @f4 0x1410210a0  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
+struct CombatPathT { char pad00[0xb8]; int eInternalState; };   // the members used here
+
 extern "C" {
 void CombatSharedPathT_CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(void* p, void* arg);
@@ -2740,11 +2760,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyFindCover(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyFindCover(CombatPathT* self, void* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 208, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 184) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(reinterpret_cast<uint8_t*>(self) + 208, apSaveGameBuffer);
+    if (self->eInternalState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -2804,6 +2824,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFindCover(uin
 
 // @f4 0x141021240  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
+struct CombatPathT_CombatCoveredPath { char pad00[0x40]; int eInternalState; };   // the members used here
+
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(void* p, void* arg);
@@ -2818,11 +2840,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(uint8_t* self, void* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(CombatPathT_CombatCoveredPath* self, void* apSaveGameBuffer)
 {
     CombatCoveredPath_SaveGame(self, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(self + 120, apSaveGameBuffer);
-    if (*reinterpret_cast<uint32_t*>(self + 64) == 8) {
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover(reinterpret_cast<uint8_t*>(self) + 120, apSaveGameBuffer);
+    if (self->eInternalState == 8) {
         typedef void (*VFn)(void*, void**);
         VFn* stream[2];
         PathingStreamSaveGame_ctor(stream, apSaveGameBuffer);
@@ -3618,8 +3640,8 @@ void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 // @f4 0x141021eb0  game/ai/combat/combatpathingrequestgeneric.inl:30
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover {
 extern "C" bool CombatPathingRequest_SetupSearch(void* self, void* a);
-extern "C" void* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(void* sink);
-extern "C" void* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* sink);
+extern "C" layout::CombatPathingGoalPolicyFindCover* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(void* sink);
+extern "C" layout::CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* sink);
 
 struct Cls {
     uint8_t unk00[0x168];
@@ -3634,25 +3656,25 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyF
 {
     bool bresult = CombatPathingRequest_SetupSearch(self, apSearch);
     if (bresult) {
-        void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(apSearch);
+        layout::CombatPathingGoalPolicyFindCover* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover(apSearch);
         if (pgoalPolicy != nullptr) {
-            *reinterpret_cast<void**>(pgoalPolicy) = self->unk_168;
-            void* old = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pgoalPolicy) + 8);
+            pgoalPolicy->pSearch = reinterpret_cast<CombatNavmeshSearch*>(self->unk_168);
+            void* old = pgoalPolicy->spCoverSearch.m_pObject;
             void* nw = self->unk_170;
             if (old != nw) {
                 if (nw != nullptr) {
                     _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
                 }
-                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pgoalPolicy) + 8) = nw;
+                pgoalPolicy->spCoverSearch.m_pObject = reinterpret_cast<CombatCoverSearch*>(nw);
                 if (old != nullptr) {
                     reinterpret_cast<NiRefObject*>(old)->DecRefCount();
                 }
             }
         }
-        void* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        layout::CombatPathingSearchPolicyStandard* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (psearchPolicy != nullptr) {
-            *reinterpret_cast<void**>(psearchPolicy) = self->unk_178;
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psearchPolicy) + 8) = self->unk_180;
+            psearchPolicy->pSearch = reinterpret_cast<CombatNavmeshSearch*>(self->unk_178);
+            psearchPolicy->pRequest = reinterpret_cast<CombatPathingRequest*>(self->unk_180);
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(psearchPolicy) + 0x10) = self->unk_188;
         }
     }

@@ -19,16 +19,23 @@
 #include "types/EffectItem.h"
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/EffectSetting.h"
+#include "layout/EffectSetting_EffectSettingData.h"
 
 // @f4 0x140c8a780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool ValueModifierEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_3917b636_operator_call
@@ -55,24 +62,24 @@ bool ValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x140c8a820  game/magic/ValueModifierEffect.cpp:45
 namespace ns_ValueModifierEffect_ctor {
-uint64_t ActiveEffect_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t ActiveEffect_ctor(uint64_t, uint64_t, uint64_t, EffectItem*);
 
 extern unsigned char ValueModifierEffect_vftable[];
 
-uint64_t ValueModifierEffect_ctor(uint64_t self, uint64_t apCaster, uint64_t apSpell, uint64_t apEffect)
+ValueModifierEffect* ValueModifierEffect_ctor(ValueModifierEffect* self, uint64_t apCaster, uint64_t apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(self, apCaster, apSpell, apEffect);
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    ActiveEffect_ctor(reinterpret_cast<uint64_t>(self), apCaster, apSpell, apEffect);
+    self->fLastAVDelta = 0.0f;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0xd8);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value7 + 0x70);
+    layout::EffectSetting* value4 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
+    layout::ActorValueInfo* value5 = value4->data.pPrimaryAV;
+    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value5);
+    layout::EffectSetting* value7 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
+    const uint32_t value8 = value7->data.iFlags;
     if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
         return self;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
+    self->fMagnitude = 1.0f;
     return self;
 }
 }   // namespace ns_ValueModifierEffect_ctor
@@ -1026,10 +1033,10 @@ int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, void** appObject)
+bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -1038,10 +1045,10 @@ namespace ns_ValueModifierEffect_lambda_5066df53_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_5066df53_operator_call(unsigned int* apValue, void** aHandle)
+bool ValueModifierEffect_lambda_5066df53_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_5066df53_operator_call
@@ -1051,10 +1058,10 @@ namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_7887cee1_operator_call(unsigned int* apValue, void** aHandle)
+bool ValueModifierEffect_lambda_7887cee1_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call

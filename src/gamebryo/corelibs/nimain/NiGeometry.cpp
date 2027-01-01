@@ -33,6 +33,8 @@
 #include "types/NiRTTI.h"
 #include "types/NiGeometry.h"
 #include "types/NiShadeProperty.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_VertexDist.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141bc69c0  gamebryo/corelibs/nimain/NiGeometry.cpp:284
 namespace ns_NiGeometry_CopyMembers {
@@ -92,11 +94,11 @@ namespace ns_NiGeometry_LoadBinary {
 
 void BSFixedString_ctor(uint8_t*);
 void BSFixedString_dtor(uint8_t*);
-void NiAVObject_LoadBinary(uint8_t*, uint8_t*);
-void NiStream_LoadFixedString(uint8_t*, uint8_t*);
-void NiStream_ReadLinkID(uint8_t*);
+void NiAVObject_LoadBinary(uint8_t*, NiStream*);
+void NiStream_LoadFixedString(NiStream*, uint8_t*);
+void NiStream_ReadLinkID(NiStream*);
 
-void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
+void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
 {
     uint8_t m_uiActiveMaterial_notused[4];
     uint64_t kName[1];
@@ -104,32 +106,32 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
     uint32_t uiNumMaterials;
     uint8_t uiMaterialExtraData[4];
     uint64_t v0;
-    uint64_t v1;
+    layout::NiBinaryStream* v1;
     uint32_t v2;
-    uint64_t v3;
+    layout::NiBinaryStream* v3;
     uint32_t v4;
-    uint64_t t0;
+    layout::NiBinaryStream* t0;
     uint64_t t1;
     uint64_t r2;
     uint8_t* t3;
-    uint64_t t4;
+    layout::NiBinaryStream* t4;
     uint64_t t5;
     uint64_t r6;
-    uint64_t t7;
+    layout::NiBinaryStream* t7;
     uint64_t t8;
     uint64_t r9;
-    uint64_t t10;
+    layout::NiBinaryStream* t10;
     uint64_t t11;
     uint64_t r12;
     NiAVObject_LoadBinary(self, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    t0 = *(uint64_t*)(kStream + 0x398);
+    t0 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     uiNumMaterials = 0;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (uint8_t*)&uiNumMaterials, (0 + 4));
+    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(reinterpret_cast<uint64_t>(t0), (uint8_t*)&uiNumMaterials, (0 + 4));
     t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
+    t0->m_uiAbsoluteCurrentPos = (t0->m_uiAbsoluteCurrentPos + r2);
     if ((uiNumMaterials > 0)) {
         v0 = r2;
         v1 = t0;
@@ -137,10 +139,10 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
         do {
             BSFixedString_ctor(((uint8_t*)kName));
             NiStream_LoadFixedString(kStream, ((uint8_t*)kName));
-            t4 = *(uint64_t*)(kStream + 0x398);
+            t4 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
-            r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(t4, (uiMaterialExtraData), 4);
-            *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) + r6);
+            r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(reinterpret_cast<uint64_t>(t4), (uiMaterialExtraData), 4);
+            t4->m_uiAbsoluteCurrentPos = (t4->m_uiAbsoluteCurrentPos + r6);
             BSFixedString_dtor(((uint8_t*)kName));
             v1 = t4;
             v2 = (v2 + 1);
@@ -151,15 +153,15 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
         v3 = t0;
         v4 = 0;
     }
-    t7 = *(uint64_t*)(kStream + 0x398);
+    t7 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7);
-    r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(t7, (m_uiActiveMaterial_notused), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) + r9);
-    t10 = *(uint64_t*)(kStream + 0x398);
+    r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(reinterpret_cast<uint64_t>(t7), (m_uiActiveMaterial_notused), 4);
+    t7->m_uiAbsoluteCurrentPos = (t7->m_uiAbsoluteCurrentPos + r9);
+    t10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     bDefaultMaterialDirtyFlag = (uint8_t)0x0;
     t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
-    r12 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x28))(t10, (uint8_t*)&bDefaultMaterialDirtyFlag, 1);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t10 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t10 + 0x8) + r12);
+    r12 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x28))(reinterpret_cast<uint64_t>(t10), (uint8_t*)&bDefaultMaterialDirtyFlag, 1);
+    t10->m_uiAbsoluteCurrentPos = (t10->m_uiAbsoluteCurrentPos + r12);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
 }
@@ -1838,6 +1840,17 @@ void BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKer
 
 // @f4 0x141bc8e60  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiGeometry {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_NiGeometry(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1846,11 +1859,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_NiGeometry(uint8_t* self)
+void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
@@ -1859,17 +1872,19 @@ void BSTScatterTableBase_dtor_NiGeometry(uint8_t* self)
             }
             entries += 24;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiGeometry
@@ -2297,8 +2312,8 @@ void* NiGeometryData::GetVertices() {
 
 // @f4 0x141bc95b0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry(layout::BSTScatterTableKernel_unsigned_int_VertexDist* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2310,8 +2325,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
 // @f4 0x141bc95d0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2(layout::BSTScatterTableKernel_unsigned_int_VertexDist* rcx, uint64_t apTable, uint32_t auiHashValue) {
+    uint32_t val = rcx->uiSize;
 
     uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
@@ -2324,9 +2339,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
 // @f4 0x141bc95f0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiGeometry(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_NiGeometry(layout::BSTScatterTableKernel_unsigned_int_VertexDist* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry
 

@@ -13,6 +13,7 @@
 #include "types/BSFurnitureMarkerNode.h"
 #include "types/NiStream.h"
 #include "enums/FurnitureAnimationFilterTypes.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cc6620  bsmain/BSFurnitureMarker.cpp:31
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
@@ -37,11 +38,11 @@ void BSFurnitureMarkerUtils_InitSDM()
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString {
 extern uint64_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 
-uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const uint64_t* arString)
+uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const BSFixedString* arString)
 {
     uint32_t index;
     for (index = 0; index < 5; ++index)
-        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[index] == *arString)
+        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[index] == reinterpret_cast<uint64_t>(arString->pData))
             break;
     uint32_t ereturnVal = ANIMATION_FILTER_NONE;
     if (index < 5)

@@ -2210,16 +2210,16 @@ void hkaSplineCompressedAnimation::sampleScale<1>(
 // @f4 0x141ec7620  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:532
 // src: PC_PDB_2019 0x141ec7620 (declaration types; members are read and written at byte offsets)
 
-void hkaSplineCompressedAnimation_readNURBSCurve_1(uint8_t*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
+void hkaSplineCompressedAnimation_readNURBSCurve_1(hkaSplineCompressedAnimation*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
 
-void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float time, uint8_t quantizedTime, uint8_t mask, uint8_t* dataInOut, uint8_t* out)
+void hkaSplineCompressedAnimation_sampleTranslation_1(hkaSplineCompressedAnimation* self, float time, uint8_t quantizedTime, uint8_t mask, uint8_t* dataInOut, uint8_t* out)
 {
     __m128 l18;
     float t0;
     if ((mask == (uint8_t)0x0)) {
         *(__m128*)((uint8_t*)(uint8_t*)out) = _mm_setzero_ps();
     } else {
-        t0 = ((fields::hkaSplineCompressedAnimation *)self)->m_frameDuration;
+        t0 = self->m_frameDuration;
         l18 = _mm_setzero_ps();
         hkaSplineCompressedAnimation_readNURBSCurve_1(self, dataInOut, quantizedTime, t0, time, mask, (uint8_t*)(uint8_t*)&l18, out);
     }

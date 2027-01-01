@@ -48,6 +48,8 @@
 #include "shared/ScatterEntry.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "layout/BSScript_MergedBoundScript.h"
+#include "layout/BSTSmartPointer_BoundScript.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -9686,6 +9688,8 @@ uint32_t BSScriptObjectBindPolicy_lambda_478989ba_operator_call(Context* context
 
 // @f4 0x1426e6620  bsscript/BSScriptObjectBindPolicy.cpp:283
 namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call {
+struct CalculateAttachmentSizeFunctor { unsigned int uiSize; };   // the members used here
+
 // A counted reference the accumulator reads through.  src: reasoned name
 struct RefHolder
 {
@@ -9696,9 +9700,9 @@ struct RefHolder
 extern "C" int BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(void* aValue);
 
 // Accumulates one term and keeps going.  src: reasoned name
-int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call(int* aAccumulator, RefHolder* akObj)
+int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call(CalculateAttachmentSizeFunctor* aAccumulator, RefHolder* akObj)
 {
-    *aAccumulator += BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(akObj->m_pValue);
+    aAccumulator->uiSize += BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(akObj->m_pValue);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call
@@ -9733,9 +9737,9 @@ struct Pair {
 void BSScript_ObjectBindPolicy_WriteBoundInfo(void* first, void* second, void* value);
 
 // Calls BSScript_ObjectBindPolicy_WriteBoundInfo with the pair and the value the second argument points to; answers 1.
-uint32_t BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call(Pair* pair, void** apObj)
+uint32_t BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call(Pair* pair, layout::BSTSmartPointer_BoundScript* apObj)
 {
-    BSScript_ObjectBindPolicy_WriteBoundInfo(pair->first, pair->second, *apObj);
+    BSScript_ObjectBindPolicy_WriteBoundInfo(pair->first, pair->second, apObj->pPtr);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call
@@ -10765,6 +10769,8 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WritePropert
 
 // @f4 0x1426e7510  bsscript/BSScriptBoundScript.h:302
 namespace ns_BSScript_BoundScript_ForEachProperty_CalculatePropertySizeFunctor {
+struct CalculatePropertySizeFunctor { unsigned int uiSize; };   // the members used here
+
 struct Entry
 {
     char data[0x20];
@@ -10779,13 +10785,13 @@ struct Table
     Entry entries[1]; // 0x18
 };
 
-uint32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(uint32_t* accumulator, void* first, void* second);
+uint32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(CalculatePropertySizeFunctor* accumulator, void* first, void* second);
 
-int BSScript_BoundScript_ForEachProperty(Table* table, uint32_t* arFunc)
+int BSScript_BoundScript_ForEachProperty(Table* table, CalculatePropertySizeFunctor* arFunc)
 {
     uint32_t count = table->sizeBits >> 3;
     for (uint32_t i = 0; i < count; ++i)
-        *arFunc += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(arFunc, &table->entries[i].data[0], &table->entries[i].data[8]);
+        arFunc->uiSize += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(arFunc, &table->entries[i].data[0], &table->entries[i].data[8]);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_BoundScript_ForEachProperty_CalculatePropertySizeFunctor
@@ -10939,13 +10945,13 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy {
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue) {
+bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, ChainNode* apTable, uint32_t auiHashValue, const BSFixedString* aKey, void* aValue) {
     ChainNode* found = 0;
     if (apTable != 0) {
         ChainNode* node = &apTable[(table->bucket_count - 1) & auiHashValue];
         if (node != 0 && node->next != 0) {
             do {
-                if (node->key == *aKey) {
+                if (node->key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = node;
                     break;
                 }
@@ -12219,12 +12225,12 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript(TargetObject* object, void* aKey, void** aValue)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript(TargetObject* object, void* aKey, layout::BSTSmartPointer_BoundScript* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    object->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     return object;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript
@@ -12323,28 +12329,35 @@ extern "C" Result* BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiv
 
 // @f4 0x1426e8c80  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_MergedBoundScript {
+struct BSTScatterTableEntry_BSFixedString   // the members used here
+{
+    char pad00[0x8];
+    layout::BSScript_MergedBoundScript Value;   // 0x08
+    BSTScatterTableEntry_BSFixedString* pNext;   // 0x18
+};
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 struct InterlockedWord4At0 {
     volatile long value;
 };
 
-uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
+uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(BSTScatterTableEntry_BSFixedString* self, uint64_t apNext, uint64_t aKey, layout::BSScript_MergedBoundScript* aValue)
 {
-    BSFixedString_ctor_2(self, aKey);
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(aValue);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value321;
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(aValue);
+    BSFixedString_ctor_2(reinterpret_cast<uint64_t>(self), aKey);
+    layout::BSScript_BoundScript* value321 = aValue->pkChildScript.pPtr;
+    self->Value.pkChildScript.pPtr = value321;
+    layout::BSScript_BoundScript* value391 = aValue->pkChildScript.pPtr;
     if (!(value391 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value501;
-    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
+    layout::BSScript_BoundScript* value501 = aValue->pkParentScript.pPtr;
+    self->Value.pkParentScript.pPtr = value501;
+    layout::BSScript_BoundScript* value581 = aValue->pkParentScript.pPtr;
     if (!(value581 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x18) = apNext;
-    return self;
+    self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString*>(apNext);
+    return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_MergedBoundScript
 
@@ -12372,38 +12385,42 @@ extern "C" Cls* BSTScatterTableEntry_ctor_SimpleValue(Cls* self, void* apNext, c
 
 // @f4 0x1426e8e90  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript
 
 // @f4 0x1426e8ed0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_MergedBoundScript {
+struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_MergedBoundScript(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_MergedBoundScript(BSTScatterTableScrapAllocator* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *reinterpret_cast<void**>(apArg1) = result;
+    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_MergedBoundScript
@@ -13580,14 +13597,14 @@ void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript(TargetObject* apEntry, void* apNext, void* aKey, void** aValue)
+void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript(TargetObject* apEntry, void* apNext, void* aKey, layout::BSTSmartPointer_BoundScript* aValue)
 {
     if (apEntry == NULL)
         return;
     BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unknown008 = *aValue;
-    if (*aValue != NULL)
-        _InterlockedIncrement((long*)*aValue);
+    apEntry->unknown008 = aValue->pPtr;
+    if (aValue->pPtr != NULL)
+        _InterlockedIncrement((long*)aValue->pPtr);
     apEntry->unknown010 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript

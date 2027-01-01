@@ -2622,9 +2622,11 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetAddsPerk() const
 
 // @f4 0x1403380c0  shared/tesforms/objects/TESObjectBOOK.h:240
 namespace ns_TESObjectBOOK_GetAdvancesActorValue {
+struct TESObjectBOOK { char pad00[0x170]; OBJ_BOOK Data; };   // the members used here
+
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt170By1(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[368]) & 0x1;
+uint32_t MaskByteAt170By1(const TESObjectBOOK* fields) {
+    return static_cast<uint32_t>(fields->Data.cFlags) & 0x1;
 }
 }   // namespace ns_TESObjectBOOK_GetAdvancesActorValue
 
@@ -2750,16 +2752,18 @@ void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 arOutStrin
 }   // namespace ns_TESObjectBOOK_GetText
 
 // @f4 0x140338160  shared/tesforms/objects/TESObjectBOOK.h:116
-bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
+bool OBJ_BOOK_IsFlagSet(OBJ_BOOK* flags, uint32_t aeFlag)
 {
-    return (*flags & (1 << aeFlag)) != 0;
+    return (flags->cFlags & (1 << aeFlag)) != 0;
 }
 
 // @f4 0x140338180  shared/tesforms/objects/TESObjectBOOK.cpp:179
 namespace ns_OLD_DATA_IsFlagSet {
-bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
+struct OLD_DATA { unsigned char cFlags; };   // the members used here
+
+bool OLD_DATA_IsFlagSet(OLD_DATA* flags, uint32_t aeFlag)
 {
-    return (*flags & (1 << aeFlag)) != 0;
+    return (flags->cFlags & (1 << aeFlag)) != 0;
 }
 }   // namespace ns_OLD_DATA_IsFlagSet
 

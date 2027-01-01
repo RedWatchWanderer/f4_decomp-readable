@@ -4,6 +4,8 @@
 #include <math.h>
 #include "types/Scaleform_LongFormatter.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "layout/AS3_StringManager.h"
+#include "layout/ASStringNode.h"
 
 // @f4 0x14215b210  Scaleform/gfx/as3/obj/as3_obj_function.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto {
@@ -1688,30 +1690,34 @@ void Scaleform::GFx::AS3::Instances::fl::Date::GetCurrentTimeValue(double* timeV
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetCurrentTimeValue
 
 // @f4 0x142192780  Scaleform/gfx/as3/obj/as3_obj_function.cpp:803
+namespace ns_Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName {
+struct VM { char pad00[0x10]; layout::AS3_StringManager* StringManagerRef; };   // the members used here
+struct Function { char pad00[0x80]; VM* pVM; };   // the members used here
+
 // src: PC_PDB_2019 0x142192780 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];
 extern uint8_t str_Function[];
-uint8_t* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
 void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(uint8_t* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(Function* self, uint8_t* a1, uint8_t* a2)
 {
     uint8_t l78[96];
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t2;
-    uint8_t* createConstStringNode;
+    VM* t0;
+    layout::AS3_StringManager* t1;
+    layout::ASStringManager* t2;
+    layout::ASStringNode* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x28) + 0xf0));
-    t0 = *(uint64_t*)(self + 0x80);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
+    t0 = self->pVM;
+    t1 = t0->StringManagerRef;
+    t2 = t1->pStringManager;
     createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
-    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
+    createConstStringNode->RefCount = (createConstStringNode->RefCount + 1);
     *(uint32_t*)(l78 + 0x30) = ((*(uint32_t*)(l78 + 0x30) & 0xfffffff0u) | 0x10);
     ((Scaleform::LongFormatter *)l78)->Convert();
     v0 = 0xffffffffffffffffull;
@@ -1723,6 +1729,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(uint8_t* self
     Scaleform_Formatter_dtor((l78));
     return a1;
 }
+}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName
 
 // @f4 0x142192b60  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1077
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA {
@@ -1893,30 +1900,33 @@ ASString MethodInd::GetMethodIndName(const Value& _this) const
 
 // @f4 0x1421944d0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:555
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName {
+struct VM { char pad00[0x10]; layout::AS3_StringManager* StringManagerRef; };   // the members used here
+struct Thunk { char pad00[0x80]; VM* pVM; };   // the members used here
+
 // src: PC_PDB_2019 0x1421944d0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];
 extern uint8_t str_Function[];
-uint8_t* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
 void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(uint8_t* self, uint8_t* a1, uint8_t* _this)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(Thunk* self, uint8_t* a1, uint8_t* _this)
 {
     uint8_t f[96];
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t2;
-    uint8_t* createConstStringNode;
+    VM* t0;
+    layout::AS3_StringManager* t1;
+    layout::ASStringManager* t2;
+    layout::ASStringNode* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong((f), *(uint32_t*)(_this + 0x10));
-    t0 = *(uint64_t*)(self + 0x80);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
+    t0 = self->pVM;
+    t1 = t0->StringManagerRef;
+    t2 = t1->pStringManager;
     createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
-    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
+    createConstStringNode->RefCount = (createConstStringNode->RefCount + 1);
     *(uint32_t*)(f + 0x30) = ((*(uint32_t*)(f + 0x30) & 0xfffffff0u) | 0x10);
     ((Scaleform::LongFormatter *)f)->Convert();
     v0 = 0xffffffffffffffffull;
@@ -1931,30 +1941,34 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(uint8_t* self, uint
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName
 
 // @f4 0x1421945a0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:712
+namespace ns_Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName {
+struct VM { char pad00[0x10]; layout::AS3_StringManager* StringManagerRef; };   // the members used here
+struct ThunkFunction { char pad00[0x80]; VM* pVM; };   // the members used here
+
 // src: PC_PDB_2019 0x1421945a0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];
 extern uint8_t str_Function[];
-uint8_t* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
+layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint8_t*, uint8_t*, uint64_t, uint32_t);
 void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(uint8_t* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFunction* self, uint8_t* a1, uint8_t* a2)
 {
     uint8_t l78[96];
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t2;
-    uint8_t* createConstStringNode;
+    VM* t0;
+    layout::AS3_StringManager* t1;
+    layout::ASStringManager* t2;
+    layout::ASStringNode* createConstStringNode;
     Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x48));
-    t0 = *(uint64_t*)(self + 0x80);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x208);
+    t0 = self->pVM;
+    t1 = t0->StringManagerRef;
+    t2 = t1->pStringManager;
     createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint8_t*)t2, str_Function, (uint64_t)9, 0);
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
-    *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
+    createConstStringNode->RefCount = (createConstStringNode->RefCount + 1);
     *(uint32_t*)(l78 + 0x30) = ((*(uint32_t*)(l78 + 0x30) & 0xfffffff0u) | 0x10);
     ((Scaleform::LongFormatter *)l78)->Convert();
     v0 = 0xffffffffffffffffull;
@@ -1966,6 +1980,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(uint8_t* se
     Scaleform_Formatter_dtor((l78));
     return a1;
 }
+}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName
 
 // @f4 0x1421a3ec0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1005
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg {

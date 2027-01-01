@@ -68,16 +68,28 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
 #include "types/BGSPerkEntry.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSInventoryItem_Stack.h"
+#include "layout/BSBinarySerializer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTList_StackEntry.h"
+#include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "layout/PipboyPrimitiveValue_unsigned_int.h"
 
 // @f4 0x140c0a670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryData_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryData_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_PipboyInventoryData_lambda_3917b636_operator_call
@@ -2344,36 +2356,38 @@ void PipboyInventoryData::AddComponents(const BGSInventoryItem* apInventoryItem)
 
 // @f4 0x140c0e500  game/interface/PipboyInventoryData.cpp:2103
 namespace ns_PipboyInventoryData_UpdateMergeableData {
+struct PipboyPrimitiveValue_int { char pad00[0x18]; int Value; };   // the members used here
+
 // src: PC_PDB_2019 0x140c0e500 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t PipboyInventoryData_CountKeySC[];
 extern uint8_t PipboyInventoryData_FavoriteKeySC[];
 int8_t ExtraDataList_GetQuickkeyIndex(uint8_t*);
-uint8_t* PipboyObject_GetMember_PipboyPrimitiveValue_int(uint8_t*, uint8_t*);
-uint8_t* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(uint8_t*, uint8_t*);
+PipboyPrimitiveValue_int* PipboyObject_GetMember_PipboyPrimitiveValue_int(uint8_t*, uint8_t*);
+layout::PipboyPrimitiveValue_unsigned_int* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(uint8_t*, uint8_t*);
 
-void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* apStack, uint8_t* apData)
+void PipboyInventoryData_UpdateMergeableData(uint8_t* self, layout::BGSInventoryItem_Stack* apStack, uint8_t* apData)
 {
-    uint8_t* pipboyInventoryData;
-    uint64_t t1;
+    layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
+    ExtraDataList* t1;
     int8_t quickkeyIdx;
-    uint8_t* r3;
+    PipboyPrimitiveValue_int* r3;
     uint64_t t4;
     if (((uint64_t)apStack != (uint64_t)0)) {
         if (((uint64_t)apData != (uint64_t)0)) {
             pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(apData, PipboyInventoryData_CountKeySC);
-            if ((*(uint32_t*)(pipboyInventoryData + 0x18) != (*(uint32_t*)(apStack + 0x20) + *(uint32_t*)(pipboyInventoryData + 0x18)))) {
-                *(uint32_t*)(pipboyInventoryData + 0x18) = (*(uint32_t*)(apStack + 0x20) + *(uint32_t*)(pipboyInventoryData + 0x18));
-                ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pipboyInventoryData) + 0x28))(pipboyInventoryData);
+            if ((pipboyInventoryData->Value != (apStack->uiCount + pipboyInventoryData->Value))) {
+                pipboyInventoryData->Value = (apStack->uiCount + pipboyInventoryData->Value);
+                ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pipboyInventoryData) + 0x28))(reinterpret_cast<uint8_t*>(pipboyInventoryData));
             }
-            t1 = *(uint64_t*)(apStack + 0x18);
+            t1 = apStack->spExtra.pPtr;
             quickkeyIdx = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
             if (((int8_t)quickkeyIdx >= (int8_t)0x0)) {
                 r3 = PipboyObject_GetMember_PipboyPrimitiveValue_int(apData, PipboyInventoryData_FavoriteKeySC);
-                if ((*(uint32_t*)(r3 + 0x18) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx)) {
+                if ((static_cast<uint32_t>(r3->Value) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx)) {
                     t4 = *(uint64_t*)(r3);
-                    *(uint32_t*)(r3 + 0x18) = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx;
-                    ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(r3);
+                    r3->Value = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIdx;
+                    ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(reinterpret_cast<uint8_t*>(r3));
                     return;
                 } else {
                     return;
@@ -2529,24 +2543,24 @@ uint64_t PipboyArray_CreateElement_bool(uint64_t, uint32_t);
 
 extern unsigned char PipboyInventoryData_PaperdollKeySC[];
 
-void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, uint64_t apInventoryItem, uint64_t apItemEntry)
+void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, BGSInventoryItem* apInventoryItem, uint64_t apItemEntry)
 {
     if (apInventoryItem == 0) {
         return;
     } else {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apInventoryItem);
+        TESBoundObject* value101 = apInventoryItem->pObject;
         if (value101 == 0) {
             return;
         } else {
-            const uint8_t value211 = *reinterpret_cast<const uint8_t*>(value101 + 0x1a);
+            const uint8_t value211 = value101->cFormType;
             if (value211 != 0x1d) {
                 return;
             } else {
                 const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(apItemEntry, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
                 uint32_t loopValue1 = 0;
                 for (;;) {
-                    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(apInventoryItem);
-                    const uint64_t callResult691 = PipboyInventoryUtils_MatchesSlot(value641, loopValue1);
+                    TESBoundObject* value641 = apInventoryItem->pObject;
+                    const uint64_t callResult691 = PipboyInventoryUtils_MatchesSlot(reinterpret_cast<uint64_t>(value641), loopValue1);
                     PipboyArray_CreateElement_bool(callResult471, static_cast<uint32_t>(static_cast<uint8_t>(callResult691)));
                     loopValue1 = (loopValue1 + 1);
                     if (loopValue1 < 9) {
@@ -4239,42 +4253,51 @@ int PipboyInventoryData_lambda_3d2fbbf5_operator_call(InventoryAddClosure* self,
 
 // @f4 0x140c12d70  game/interface/PipboyInventoryData.cpp:803
 namespace ns_PipboyInventoryData_lambda_b561313f_operator_call {
+class PipboyInventoryData;
+struct BSScrapArray_StackEntry { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct lambda_b561313f   // the members used here
+{
+    int* aItemTypeID;   // 0x00
+    PipboyInventoryData* __this;   // 0x08
+    BSScrapArray_StackEntry* aComparisonItems;   // 0x10
+};
+
 // src: PC_PDB_2019 0x140c12d70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-bool BGSInventoryItem_IsEquipped_uint(uint8_t*, uint32_t);
-uint32_t BGSInventoryItem_GetEquippedStackID(uint8_t*);
+bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, uint32_t);
+uint32_t BGSInventoryItem_GetEquippedStackID(BGSInventoryItem*);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
-uint8_t* BGSInventoryItem_GetStackAt(uint8_t*, uint32_t);
-uint8_t* PipboyInventoryData_GetMergeableStackEntry(uint8_t*, uint8_t*, uint8_t*);
+uint8_t* BGSInventoryItem_GetStackAt(BGSInventoryItem*, uint32_t);
+uint8_t* PipboyInventoryData_GetMergeableStackEntry(uint8_t*, BGSInventoryItem*, uint8_t*);
 
-uint32_t PipboyInventoryData_lambda_b561313f_operator_call(uint8_t* self, uint8_t* arItem)
+uint32_t PipboyInventoryData_lambda_b561313f_operator_call(lambda_b561313f* self, BGSInventoryItem* arItem)
 {
     uint64_t l18[2];
     bool uint;
     uint32_t equippedStackID;
     uint8_t* stackAt;
-    uint64_t t3;
+    PipboyInventoryData* t3;
     uint8_t* mergeableStackEntry;
-    uint64_t t5;
+    BSScrapArray_StackEntry* t5;
     uint32_t t6;
     uint32_t addUninitialized;
-    if (((uint32_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arItem) + 0x1a) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)))) {
+    if (((uint32_t)arItem->pObject->cFormType == *(uint32_t*)((uint8_t*)(uint8_t*)self->aItemTypeID))) {
         uint = BGSInventoryItem_IsEquipped_uint(arItem, 0);
         if (((uint8_t)uint != (uint8_t)0x0)) {
             equippedStackID = BGSInventoryItem_GetEquippedStackID(arItem);
             stackAt = BGSInventoryItem_GetStackAt(arItem, equippedStackID);
-            t3 = *(uint64_t*)(self + 0x8);
+            t3 = self->__this;
             mergeableStackEntry = PipboyInventoryData_GetMergeableStackEntry((uint8_t*)t3, arItem, stackAt);
             if (((uint64_t)mergeableStackEntry != (uint64_t)0)) {
-                t5 = *(uint64_t*)(self + 0x10);
-                t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x10);
+                t5 = self->aComparisonItems;
+                t6 = t5->uiAllocSize;
                 *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
-                addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
+                *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t5);
+                addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t5) + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
                 if ((addUninitialized != 0xffffffffu)) {
-                    if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                        *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)mergeableStackEntry;
+                    if (((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                        *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)mergeableStackEntry;
                         return BSContainer::Continue;
                     } else {
                         return BSContainer::Continue;
@@ -5146,9 +5169,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PipboyInventoryData_lambda_e7f582eb_operator_call(HandleOwner* owner, void** aHandle)
+bool PipboyInventoryData_lambda_e7f582eb_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -5162,10 +5185,10 @@ namespace ns_PipboyInventoryData_lambda_7dc1a13e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryData_lambda_7dc1a13e_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryData_lambda_7dc1a13e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyInventoryData_lambda_7dc1a13e_operator_call
@@ -5175,10 +5198,10 @@ namespace ns_PipboyInventoryData_lambda_2d2985a7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyInventoryData_lambda_2d2985a7_operator_call(unsigned int* apValue, void** aHandle)
+bool PipboyInventoryData_lambda_2d2985a7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_PipboyInventoryData_lambda_2d2985a7_operator_call
@@ -8390,9 +8413,9 @@ namespace ns_BSBinarySerializer_Serialize_int {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
-uint32_t BSBinarySerializer_Serialize_int(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_int(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 4);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 4);
     return 4;
 }
 }   // namespace ns_BSBinarySerializer_Serialize_int
@@ -8401,9 +8424,9 @@ uint32_t BSBinarySerializer_Serialize_int(void** holder, void* aValue)
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
-uint32_t BSBinarySerializer_Serialize_float(void** holder, void* aValue)
+uint32_t BSBinarySerializer_Serialize_float(layout::BSBinarySerializer* holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, aValue, 4);
+    BSByteBuffer_Write(holder->rByteBuffer, aValue, 4);
     return 4;
 }
 
@@ -9084,10 +9107,10 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(void* apArg1)
+void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BSTList_StackEntry* apArg1)
 {
     BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(apArg1);
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->pList;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9095,7 +9118,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(void* apAr
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->pList = nullptr;
     }
 }
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor
@@ -9202,16 +9225,18 @@ void PipboyPrimitiveValue<BSFixedStringCS>::PipboyPrimitiveValue_BSFixedStringCS
 
 // @f4 0x140c18a90
 namespace ns_PipboyInventoryData_ItemEntry_dtor {
+struct ItemEntry { layout::BSTList_StackEntry StackEntries; };   // the members used here
+
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void PipboyInventoryData_ItemEntry_dtor(void* apArg1)
+void PipboyInventoryData_ItemEntry_dtor(ItemEntry* apArg1)
 {
     BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(apArg1);
-    void* obj = *(void**)apArg1;
+    void* obj = apArg1->StackEntries.pList;
     if (obj != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9219,7 +9244,7 @@ void PipboyInventoryData_ItemEntry_dtor(void* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
-        *(void**)apArg1 = nullptr;
+        apArg1->StackEntries.pList = nullptr;
     }
 }
 }   // namespace ns_PipboyInventoryData_ItemEntry_dtor
@@ -10101,15 +10126,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(void* apArg1)
+void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(layout::BSTList_StackEntry* apArg1)
 {
-    void* lValue = *(void**)apArg1;
+    void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
-    *(void**)apArg1 = 0;
+    apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList
 

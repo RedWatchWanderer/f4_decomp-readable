@@ -43,14 +43,21 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "types/CombatBehaviorThread.h"
+#include "layout/BSTSmartPointer_CombatPathingRequest.h"
+#include "layout/CombatNavmeshSearch.h"
+#include "layout/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "layout/CombatPathingGoalPolicyLocation.h"
+#include "layout/CombatPathingSearchPolicyStandard.h"
+#include "layout/NiPointer_CombatCoverSearch.h"
 
 // @f4 0x1411b6760  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame(void* apUnused, char* apThread, void* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThread) + *reinterpret_cast<unsigned int*>(apThread + 0x120)));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame
 
@@ -207,9 +214,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(Sav
 // @f4 0x1411b6870  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_SaveGame(void* apUnused, char* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
 {
-	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
+	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition));
 }
 
 // @f4 0x1411b6890  game/ai/combat/CombatPath.inl:175
@@ -2639,19 +2646,19 @@ void CombatNavmeshSearchNode_SetUserData(UnkObject* self, uint16_t ausUserData) 
 }
 
 // @f4 0x1411b8dc0  game/ai/combat/CombatBehaviorSearch.cpp:657
-uint64_t CombatCoverSearch_SetRequest(uint64_t, uint64_t);
-uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, uint64_t);
+uint64_t CombatCoverSearch_SetRequest(CombatCoverSearch*, CombatPathingRequest*);
+uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, CombatPathingRequest*);
 
-void CombatPathingGoalPolicyInvestigateLocation_Setup(uint64_t self, uint64_t apSearch)
+void CombatPathingGoalPolicyInvestigateLocation_Setup(layout::CombatPathingGoalPolicyInvestigateLocation* self, layout::CombatNavmeshSearch* apSearch)
 {
-    *reinterpret_cast<uint64_t*>(self) = apSearch;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apSearch + 0x170);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
+    CombatPathingRequest* value2 = apSearch->spRequest.pPtr;
+    CombatCoverSearch* value3 = self->spCoverSearch.m_pObject;
     CombatCoverSearch_SetRequest(value3, value2);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apSearch;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x170);
-    CombatPathingGoalPolicyLocation_SetupGoal(self + 0x10, value7);
+    layout::CombatNavmeshSearch* value5 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
+    self->GoalLocation.pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
+    CombatPathingRequest* value7 = value5->spRequest.pPtr;
+    CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value7);
     return;
 }
 
@@ -3002,7 +3009,7 @@ extern "C" void* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearch
 extern "C" void CombatPathingGoalPolicySearch_operator_assign(void* handle, void* slot);
 
 // Returns the target record carried by the request, or NULL.  src: traced callee
-extern "C" void* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* request);
+extern "C" layout::CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* request);
 
 // Copies the owner's transform into the request's target record.  src: reasoned name
 bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(StateOwner* self, void* apSearch)
@@ -3013,11 +3020,11 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(State
         if (pgoalPolicy != NULL)
             CombatPathingGoalPolicySearch_operator_assign(pgoalPolicy, &self->handle168);
 
-        void** target = static_cast<void**>(CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch));
+        layout::CombatPathingSearchPolicyStandard* target = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (target != NULL) {
-            target[0] = self->value1b8;
-            target[1] = self->value1c0;
-            target[2] = self->value1c8;
+            target->pSearch = reinterpret_cast<CombatNavmeshSearch*>(self->value1b8);
+            target->pRequest = reinterpret_cast<CombatPathingRequest*>(self->value1c0);
+            reinterpret_cast<void**>(target)[2] = self->value1c8;
         }
     }
     return bresult;

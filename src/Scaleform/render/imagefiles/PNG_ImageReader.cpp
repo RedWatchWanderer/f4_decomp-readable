@@ -706,6 +706,8 @@ int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
 
 // @f4 0x142422230  Scaleform/render/imagefiles/PNG_ImageReader.cpp:502
 namespace ns_Scaleform_Render_PNG_FileReader_ReadImageSource {
+struct ImageCreateArgs { char pad00[0x20]; int Format; };   // the members used here
+
 struct MemoryHeap {
     virtual void Unk_00();
     virtual void CreateArena();
@@ -726,7 +728,7 @@ extern __int64 Scaleform_Memory_pGlobalHeap;
 unsigned char Scaleform_Render_PNG_PNGFileImageSource_ReadHeader(__int64);
 void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 
-__int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 file, __int64 args)
+__int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 file, ImageCreateArgs* args)
 {
     __int64 ptr;
     __int64 result;
@@ -736,7 +738,7 @@ __int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 
             ptr = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0A((int)(unsigned int)(0 + 72), 0);
             result = ptr;
             if (ptr != 0) {
-                Scaleform_Render_FileImageSource_ctor(ptr, file, (unsigned int)*(int*)(args + 0x20), 0);
+                Scaleform_Render_FileImageSource_ctor(ptr, file, (unsigned int)args->Format, 0);
                 value = result;
                 *(int*)(result + 0x38) = 0;
                 *(__int64*)(result + 0x40) = 0;

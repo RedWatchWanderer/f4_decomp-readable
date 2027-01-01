@@ -19,6 +19,8 @@
 #include "types/hkDataObjectImpl.h"
 #include "enums/hkSerializeUtil_ErrorDetails_ErrorID.h"
 #include "enums/hkSerializeUtil_FormatType.h"
+#include "layout/hkIstream.h"
+#include "layout/hkRefPtr_hkStreamReader.h"
 
 // @f4 0x1415007d0  Havok/common/serialize/util/hkSerializeUtil.cpp:397
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
@@ -432,7 +434,7 @@ struct Scratch40 {
     unsigned char bytes[0x20];
 };
 
-void* hkIstream_ctor_char(Scratch40* self, void* a);
+layout::hkIstream* hkIstream_ctor_char(Scratch40* self, void* a);
 void* hkSerializeUtil_loadOnHeap_hkStreamReader(void* self, void* b, Key24* key);
 void hkIstream_dtor(Scratch40* self);
 
@@ -442,8 +444,8 @@ void* hkSerializeUtil_loadOnHeap_char(void* filename, void* errorOut, const Key2
     local.v = _mm_loadu_ps(reinterpret_cast<const float*>(options));
     local.d = options->d;
     Scratch40 tmp;
-    void* node = hkIstream_ctor_char(&tmp, filename);
-    void* result = hkSerializeUtil_loadOnHeap_hkStreamReader(*(void**)((char*)node + 0x10), errorOut, &local);
+    layout::hkIstream* node = hkIstream_ctor_char(&tmp, filename);
+    void* result = hkSerializeUtil_loadOnHeap_hkStreamReader(node->m_streamReader.m_pntr, errorOut, &local);
     hkIstream_dtor(&tmp);
     return result;
 }

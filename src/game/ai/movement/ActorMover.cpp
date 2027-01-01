@@ -44,9 +44,14 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/MovementControllerNPC.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters.h"
 
 // @f4 0x140f1ebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 struct ActorMover_lambda_3917b636_operator_call_Target;
 
 struct ActorMover_lambda_3917b636_operator_call_Registry {
@@ -59,10 +64,10 @@ void BSResource_Streamer_RescheduleEntry_NiNode(void* table, ActorMover_lambda_3
 extern ActorMover_lambda_3917b636_operator_call_Registry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // Registers the target under the given id when one is supplied; always reports false.
-bool ActorMover_lambda_3917b636_operator_call(const uint32_t* id, ActorMover_lambda_3917b636_operator_call_Target** aHandle)
+bool ActorMover_lambda_3917b636_operator_call(const lambda_3917b636* id, ActorMover_lambda_3917b636_operator_call_Target** aHandle)
 {
     if (*aHandle) {
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, *aHandle, *id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, *aHandle, id->aeNewPriority);
     }
     return false;
 }
@@ -1823,9 +1828,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool ActorMover_lambda_d42345d7_operator_call(HandleOwner* owner, void** aHandle)
+bool ActorMover_lambda_d42345d7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -1848,14 +1853,14 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* handles, void* 
 struct LocalVisitor {
     uint32_t id;
 
-    bool ActorMover_lambda_88cab728_operator_call(void* const* object);
+    bool ActorMover_lambda_88cab728_operator_call(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* object);
 };
 
-bool LocalVisitor::ActorMover_lambda_88cab728_operator_call(void* const* aHandle)
+bool LocalVisitor::ActorMover_lambda_88cab728_operator_call(const layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    if (*aHandle != NULL)
+    if (aHandle->pEntry != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *aHandle, id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, aHandle->pEntry, id);
     }
     return false;
 }
@@ -2016,12 +2021,12 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 // @f4 0x140f230b0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* self, VisitFn fn, bool resetCount)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* base = self;
+    uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
     if (entries != nullptr) {
-        uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
+        uint32_t cap = base->uiSize;
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
@@ -2031,15 +2036,15 @@ void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, b
             entries += 0x18;
         }
         if (resetCount) {
-            *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
-            *reinterpret_cast<void**>(base + 0x618) = nullptr;
+            base->uiSize = 0;
+            base->pTable = nullptr;
         }
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+        base->uiSize = 0;
     }
-    uint32_t cap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
+    uint32_t cap = base->uiSize;
+    base->uiFree = cap;
+    base->uiLastFree = cap;
 }
 
 // @f4 0x140f23140  bscore/BSTScatterTable.h:438
@@ -2127,16 +2132,16 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_IMovementParameters(char* map);
+void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover(char* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* map, unsigned int* aKey, void* aValue, bool* arPreviousValue)
 {
     unsigned int hashOut;
     BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_ActorMover(map, *(void**)(map + 0x618), hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_ActorMover(reinterpret_cast<char*>(map), map->pTable, hash, aKey, aValue, arPreviousValue))
     {
         BSTScatterTableBase_Rehash_IMovementParameters(map);
     }
@@ -3402,17 +3407,17 @@ namespace ns_BSTScatterTableBase_Rehash_IMovementParameters {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_ActorMover_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_IMovementParameters(void* self)
+void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* self)
 {
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x618);
+    layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* base = self;
+    uint32_t oldCap = base->uiSize;
+    uint8_t* oldEntries = reinterpret_cast<uint8_t*>(base->pTable);
     uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x40;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x618) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
+    uint8_t* newEntries = reinterpret_cast<uint8_t*>(base) + 0x18;
+    base->uiSize = newCap;
+    base->uiFree = newCap;
+    base->pTable = reinterpret_cast<layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_IMovementParameters*>(newEntries);
+    base->uiLastFree = newCap;
     if (newEntries != nullptr && newCap != 0) {
         uint8_t* p = newEntries + 0x10;
         uint32_t n = newCap;
@@ -3429,7 +3434,7 @@ void BSTScatterTableBase_Rehash_IMovementParameters(void* self)
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_ActorMover_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
+                BSTScatterTableKernel_SetAt_ActorMover_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
@@ -3497,17 +3502,17 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
 // @f4 0x140f242c0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_IMovementParameters(char* a_map);
+void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
 	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_ActorMover(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_ActorMover(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
 		BSTScatterTableBase_Rehash_IMovementParameters(a_map);
 	}
 }

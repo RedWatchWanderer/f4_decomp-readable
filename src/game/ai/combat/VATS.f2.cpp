@@ -42,6 +42,7 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/BGSEntryPoint.h"
 #include "types/bhkCharacterController.h"
+#include "layout/NiPointer_TESObjectREFR.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -872,7 +873,7 @@ unsigned char GetTimesForClipFromEventOnActor_NiPointer_Actor(__int64, __int64, 
 __int64 BSFixedString_ctor_char(__int64, __int64);
 int BSFixedString_dtor(__int64);
 
-unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATSTarget, __int64 arHitFrameSec, unsigned char abSyncedAnim, unsigned char abAutomaticMelee)
+unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPointer_TESObjectREFR* arVATSTarget, __int64 arHitFrameSec, unsigned char abSyncedAnim, unsigned char abAutomaticMelee)
 {
     unsigned char ret_p2;
     struct { __int64 q[1]; } lframe;
@@ -905,7 +906,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
       std::atomic_signal_fence(std::memory_order_seq_cst);
       ((float*)arHitFrameSec)[0] = 3.402823466e+38f;
       if ((unsigned char)(abSyncedAnim) != (bool)0) {
-          v1001 = (__int64)(*(__int64*)((char*)((__int64)(arVATSTarget))));
+          v1001 = (__int64)(arVATSTarget->m_pObject);
           v1009 = (unsigned int)((unsigned int)0);
           v1010 = (__int64)(((unsigned char)(&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009);
           sptarget = (__int64)(v1010);

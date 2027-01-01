@@ -31,16 +31,21 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/QuickContainerStateEvent.h"
 #include "enums/BSEventNotifyControl.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x140a89ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainer_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool HUDQuickContainer_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -683,12 +688,12 @@ void HUDQuickContainer::RefreshRolloverIconsFromMappings()
 // @f4 0x140a8ad90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_22cb7304_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainer_lambda_22cb7304_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool HUDQuickContainer_lambda_22cb7304_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -697,12 +702,12 @@ bool HUDQuickContainer_lambda_22cb7304_operator_call(uint32_t* key, uint64_t* aH
 // @f4 0x140a8ae10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_145fdcd0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainer_lambda_145fdcd0_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool HUDQuickContainer_lambda_145fdcd0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2565,33 +2570,35 @@ void QuickContainerStateData_dtor(QuickContainerStateData* object)
 
 // @f4 0x140a8cf50  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_QuickContainerStateData_operator_assign {
+struct BSTOptional_QuickContainerStateData { char pad00[0xb8]; bool hasValue; };   // the members used here
+
 uint64_t BSFixedStringCS_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(uint64_t);
 uint64_t QuickContainerStateData_ctor();
 uint64_t QuickContainerStateData_operator_assign();
 
-uint64_t BSTOptional_QuickContainerStateData_operator_assign(uint64_t self, uint64_t arRHS)
+BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operator_assign(BSTOptional_QuickContainerStateData* self, BSTOptional_QuickContainerStateData* arRHS)
 {
     if (!(arRHS == self)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arRHS + 0xb8);
+        const uint8_t value1 = arRHS->hasValue;
         if (!(value1 == 0)) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
+            const uint8_t value2 = self->hasValue;
             if (!(value2 == 0)) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
                 return self;
             }
             const uint64_t callResult1 = QuickContainerStateData_ctor();
-            *reinterpret_cast<uint8_t*>(self + 0xb8) = 1;
+            self->hasValue = true;
             return self;
         }
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
+        const uint8_t value2 = self->hasValue;
         if (!(value2 == 0)) {
-            const uint64_t callResult1 = BSFixedStringCS_dtor((self + 0xa0));
-            BSFixedString_dtor(self + 0x98);
-            BSFixedStringCS_dtor(self + 0x90);
-            BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(self);
-            *reinterpret_cast<uint8_t*>(self + 0xb8) = 0;
+            const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(self) + 0xa0));
+            BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x98);
+            BSFixedStringCS_dtor(reinterpret_cast<uint64_t>(self) + 0x90);
+            BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(reinterpret_cast<uint64_t>(self));
+            self->hasValue = false;
             return self;
         }
         return self;

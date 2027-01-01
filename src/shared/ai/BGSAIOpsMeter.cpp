@@ -15,16 +15,21 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "types/BGSAIOperationsMeter.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1406a2c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIOpsMeter_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAIOpsMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSAIOpsMeter_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -64,23 +69,27 @@ extern uint32_t iPathRequestsAllowedPerFrame_uValue_str;
 extern uint32_t iEnumRefsAllowedPerFrame_uValue_str;
 extern uint32_t iUpdateDetectionsAllowedPerFrame_uValue_str;
 
-uint64_t BGSAIOperationsMeter_ctor(uint64_t self)
+BGSAIOperationsMeter* BGSAIOperationsMeter_ctor(BGSAIOperationsMeter* self)
 {
-    BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = self;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0;
+    BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = reinterpret_cast<uint64_t>(self);
+    self->uiPathRequestsAllowedThisFrame = 0;
     const uint32_t value3 = iPathRequestsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = 0;
+    self->uiPathRequestsDeniedTotal = 0;
+    self->uiMaxPathRequestsAllowed = 0;
+    self->uiPathRequestsAllowedPerFrame = value3;
+    self->uiPathRequestsDeniedThisFrame = 0;
+    self->uiEnumRefsAllowedThisFrame = 0;
     const uint32_t value8 = iEnumRefsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint64_t*>(self + 0x24) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value8;
+    self->uiEnumRefsDeniedThisFrame = 0;
+    self->uiEnumRefsDeniedTotal = 0;
+    self->uiEnumRefsAllowedPerFrame = value8;
     const uint32_t value11 = iUpdateDetectionsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value11;
-    *reinterpret_cast<uint64_t*>(self + 0x34) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x3c) = static_cast<uint64_t>(0);
+    self->uiUpdateDetectionsAllowedThisFrame = 0;
+    self->uiUpdateDetectionsAllowedPerFrame = value11;
+    self->uiWanderRequestsMade = 0;
+    self->uiWanderExpensiveRequestsMade = 0;
+    self->uiWanderPointsTried = 0;
+    self->uiWanderWorstNumberOfPointsTried = 0;
     return self;
 }
 
@@ -206,10 +215,10 @@ bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
 void BGSAIOperationsMeter::LogUpdateDetection() { uiUpdateDetectionsAllowedThisFrame++; }
 
 // @f4 0x1406a2e80  shared/ai/BGSAIOpsMeter.cpp:231
-bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  uint32_t value = *reinterpret_cast<const uint32_t *>(bytes + 0x30);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0x2c) < value;
+bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(const BGSAIOperationsMeter* object) {
+  const BGSAIOperationsMeter* bytes = object;
+  uint32_t value = bytes->uiUpdateDetectionsAllowedPerFrame;
+  return bytes->uiUpdateDetectionsAllowedThisFrame < value;
 }
 
 // @f4 0x1406a2e90  shared/ai/BGSAIOpsMeter.cpp:248
@@ -245,12 +254,12 @@ unsigned int* BGSAIOpsMeter_lambda_bb91451c_ctor(unsigned int* self, const unsig
 // @f4 0x1406a2ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIOpsMeter_lambda_bb91451c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAIOpsMeter_lambda_bb91451c_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSAIOpsMeter_lambda_bb91451c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -258,12 +267,12 @@ bool BGSAIOpsMeter_lambda_bb91451c_operator_call(uint32_t* key, uint64_t* aHandl
 
 // @f4 0x1406a2f50  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSAIOpsMeter_lambda_9b016173_operator_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
+bool BGSAIOpsMeter_lambda_9b016173_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
+    if (value->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
     }
     return false;
 }

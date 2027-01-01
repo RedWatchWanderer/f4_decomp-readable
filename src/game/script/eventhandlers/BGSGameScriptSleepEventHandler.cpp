@@ -11,6 +11,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSScript_IVirtualMachine.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x141353b60  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:35
 namespace ns_GameScript_SleepEventHandler_ctor {
@@ -424,6 +426,8 @@ bool BGSGameScriptSleepEventHandler_lambda_ea9bd934_operator_call(ArgsSource* ar
 
 // @f4 0x141354310  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:149
 namespace ns_BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call {
+struct lambda_4edbfa5e { const char* apLinePrefix; };   // the members used here
+
 class BSFixedString
 {
 public:
@@ -443,10 +447,10 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call(const char** a_prefix, BSFixedString* arMessage)
+void BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call(const lambda_4edbfa5e* a_prefix, BSFixedString* arMessage)
 {
     FormatBuffer buffer;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sSleep Events:", *a_prefix);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sSleep Events:", a_prefix->apLinePrefix);
     *arMessage = buffer.result ? buffer.result : "";
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call
@@ -462,9 +466,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptSleepEventHandler_lambda_5fa6222b_operator_call(HandleOwner* owner, void** aHandle)
+bool BGSGameScriptSleepEventHandler_lambda_5fa6222b_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -478,10 +482,10 @@ namespace ns_BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call

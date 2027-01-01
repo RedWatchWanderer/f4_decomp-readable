@@ -287,18 +287,18 @@ uint16_t* hkClassMemberAccessor_asUint16(StrView16* self, int32_t index) {
 // hkClassMemberAccessor_asInt8: hkClassMemberAccessor::asInt8(int index) const.
 // m_address holds the base of the member data; index selects a signed byte in it.
 // Returns a reference to that byte (base + index), without reading its value.
-signed char& hkClassMemberAccessor_asInt8(void* self, int index)
+signed char& hkClassMemberAccessor_asInt8(hkClassMemberAccessor* self, int index)
 {
-    return ((signed char*)(*(void**)self))[index];
+    return ((signed char*)(self->m_address))[index];
 }
 
 // @f4 0x141938b80  Havok/common/base/reflection/hkClassMemberAccessor.cpp:156
 // src: PC_PDB_2019 0x141938b80
 // The first argument points at the accessor; its first field is the base
 // address of the reflected member's storage. Index it as bytes.
-unsigned char& hkClassMemberAccessor_asUint8(void* self, int index)
+unsigned char& hkClassMemberAccessor_asUint8(hkClassMemberAccessor* self, int index)
 {
-    return (*static_cast<unsigned char**>(self))[index];
+    return reinterpret_cast<unsigned char*>(self->m_address)[index];
 }
 
 // @f4 0x141938b90  Havok/common/base/reflection/hkClassMemberAccessor.cpp:186

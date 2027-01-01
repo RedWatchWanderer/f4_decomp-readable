@@ -11,6 +11,7 @@
 #include "SEX.h"
 #include "MemoryManager.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "layout/FaceEmotionalIdles_InstanceData.h"
 
 // @f4 0x1409c1030  game/ai/FaceEmotionalIdles.cpp:628
 struct Object
@@ -31,9 +32,9 @@ Object* Object::FaceEmotionalIdles_InstanceData_ctor()
 namespace ns_FaceEmotionalIdles_InstanceData_dtor {
 void ReleaseInternalHandle_uint(int index);
 
-void FaceEmotionalIdles_InstanceData_dtor(unsigned* value)
+void FaceEmotionalIdles_InstanceData_dtor(layout::FaceEmotionalIdles_InstanceData* value)
 {
-    ReleaseInternalHandle_uint(*value);
+    ReleaseInternalHandle_uint(value->uiInstanceHandle);
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_dtor
 
@@ -78,11 +79,11 @@ void ReleaseInternalHandle_uint(uint32_t id);  // releases the old id
 uint32_t RetrieveInternalHandle_FaceEmotionalIdles();         // takes a new id
 
 // src: reasoned name. Replaces the id with a fresh one; 0 on success, -1 when none was available.
-int32_t FaceEmotionalIdles_RequestInstanceHandle(uint32_t* id)
+int32_t FaceEmotionalIdles_RequestInstanceHandle(layout::FaceEmotionalIdles_InstanceData* id)
 {
-    ReleaseInternalHandle_uint(*id);
+    ReleaseInternalHandle_uint(id->uiInstanceHandle);
     uint32_t uihandle = RetrieveInternalHandle_FaceEmotionalIdles();
-    *id = uihandle;
+    id->uiInstanceHandle = uihandle;
     return (uihandle != 0xffffffff) - 1;
 }
 
@@ -175,12 +176,12 @@ extern uint32_t state_uiNumStates;
 extern uint64_t* state_pStateNamesA;
 extern uint32_t* state_pStateDataA;
 
-bool FaceEmotionalIdles_GetValuesForState(uint64_t* arState, Record* apInto)
+bool FaceEmotionalIdles_GetValuesForState(BSFixedString* arState, Record* apInto)
 {
     bool bresult = false;
     if (apInto) {
         for (uint32_t i = 0; i < state_uiNumStates; ++i) {
-            if (state_pStateNamesA[i] == *arState) {
+            if (state_pStateNamesA[i] == reinterpret_cast<uint64_t>(arState->pData)) {
                 bresult = true;
                 memcpy_s(apInto, sizeof(Record), state_pStateDataA + i * 0x36, sizeof(Record));
             }
@@ -412,10 +413,10 @@ int atexit_atonexit(void (*destructor)());
 BSFixedString* BSFixedString_QEmptyString();
 
 // Resolves a pool slot index to the name the slot currently holds.
-BSFixedString* FaceEmotionalIdles_GetCurrentExpression(uint32_t* arData)
+BSFixedString* FaceEmotionalIdles_GetCurrentExpression(layout::FaceEmotionalIdles_InstanceData* arData)
 {
-    if (*arData != 0xFFFFFFFF) {
-        uint32_t nameIndex = pInternalDataA[*arData].nameIndex;
+    if (arData->uiInstanceHandle != 0xFFFFFFFF) {
+        uint32_t nameIndex = pInternalDataA[arData->uiInstanceHandle].nameIndex;
         if (nameIndex < state_uiNumStates)
             return &state_pStateNamesA[nameIndex];
         return BSFixedString_QEmptyString();

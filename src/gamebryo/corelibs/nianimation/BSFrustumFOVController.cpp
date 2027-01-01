@@ -13,6 +13,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 #include "types/NiRTTI.h"
+#include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c4a720  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:70
 extern "C" {
@@ -300,6 +301,8 @@ void CreateNS_BSFrustumFOVController_Create(void)
 
 // @f4 0x141c4ab10
 namespace ns_BSFrustumFOVController_dtor {
+struct BSFrustumFOVController { char pad00[0x48]; layout::NiPointer_NiInterpolator m_spInterpolator; };   // the members used here
+
 struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -309,9 +312,9 @@ struct NiRefObject
 
 void NiTimeController_dtor(void* apThis);
 
-void BSFrustumFOVController_dtor(char* apThis)
+void BSFrustumFOVController_dtor(BSFrustumFOVController* apThis)
 {
-	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x48);
+	NiRefObject* pObject = reinterpret_cast<NiRefObject*>(apThis->m_spInterpolator.m_pObject);
 	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiTimeController_dtor(apThis);

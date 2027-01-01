@@ -10,6 +10,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "Setting.h"
+#include "layout/BSSystemFile.h"
 
 // @f4 0x1400462d0  shared/fileio/BGSPluginsFile.cpp:36
 namespace ns_PluginsFile_GetPluginsFileAndPath {
@@ -417,10 +418,10 @@ uint32_t BSFixedStringArray::AddUninitialized()
 // @f4 0x140046b00  bssystem/BSSystemFile.h:141
 extern "C" uint32_t BSSystemFile_DoFlush();
 
-void BSSystemFile_Flush(uint32_t* self)
+void BSSystemFile_Flush(layout::BSSystemFile* self)
 {
     uint32_t v = BSSystemFile_DoFlush();
-    *self = (*self & 0x80000000u) | v;
+    self->uiFlags = (self->uiFlags & 0x80000000u) | v;
 }
 
 // @f4 0x140046b70  bscore/bsstring.h:813

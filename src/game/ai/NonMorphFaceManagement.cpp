@@ -14,6 +14,7 @@
 #include "shared/RegistryKey.h"
 #include "types/LipSynchAnim.h"
 #include "enums/BSContainer.h"
+#include "layout/NonMorphFaceManagement_InstanceData.h"
 
 // @f4 0x1409c4330  game/ai/NonMorphFaceManagement.cpp:185
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
@@ -22,20 +23,20 @@ extern bool bInitialized_3;  // whether the call is enabled
 void ReleaseInternalHandle_NMFM_InternalInstanceData(void* object);  // the call
 
 // src: reasoned name. Calls 0x1409c4a10 on the held object while bInitialized_3 is set.
-void NonMorphFaceManagement_InstanceData_dtor(void* const* holder)
+void NonMorphFaceManagement_InstanceData_dtor(const layout::NonMorphFaceManagement_InstanceData* holder)
 {
     if (bInitialized_3) {
-        ReleaseInternalHandle_NMFM_InternalInstanceData(*holder);
+        ReleaseInternalHandle_NMFM_InternalInstanceData(holder->pInstanceData);
     }
 }
 }   // namespace ns_NonMorphFaceManagement_InstanceData_dtor
 
 // @f4 0x1409c4350  game/ai/NonMorphFaceManagement.cpp:193
-void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* arData)
+void* NonMorphFaceManagement_InstanceData_ctor(layout::NonMorphFaceManagement_InstanceData* rcx, layout::NonMorphFaceManagement_InstanceData* arData)
 {
-    void* temp = *static_cast<void**>(arData);
-    *static_cast<void**>(rcx) = temp;
-    *static_cast<void**>(arData) = nullptr;
+    void* temp = arData->pInstanceData;
+    rcx->pInstanceData = temp;
+    arData->pInstanceData = nullptr;
     return rcx;
 }
 

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "shared/HandleOwner.h"
 #include "NiBound.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428b0b80
 namespace Umbra_QueryState_ctor {
@@ -436,9 +437,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner, void** aHandle)
+bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);

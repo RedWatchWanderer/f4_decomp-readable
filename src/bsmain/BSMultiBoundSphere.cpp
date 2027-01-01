@@ -11,6 +11,8 @@
 #include <xmmintrin.h>
 #include "NiObject.h"
 #include "types/BSMultiBoundShape.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141cc7320  bsmain/BSMultiBoundSphere.cpp:58
 class Arg1;
@@ -117,14 +119,14 @@ struct Obj {
     uint32_t unk24;
 };
 
-extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, void* arg)
+extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arg)
 {
     BSMultiBoundShape_LoadBinary(self);
     NiPoint3_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x18, arg);
-    void* stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x398);
+    layout::NiBinaryStream* stream = reinterpret_cast<layout::NiBinaryStream*>(arg->m_pkIstr);
     VTable* vtbl = *reinterpret_cast<VTable**>(stream);
     uint64_t written = vtbl->unk28(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(stream) + 8) += written;
+    stream->m_uiAbsoluteCurrentPos += written;
 }
 
 // @f4 0x141cc73b0  bsmain/BSMultiBoundSphere.cpp:86

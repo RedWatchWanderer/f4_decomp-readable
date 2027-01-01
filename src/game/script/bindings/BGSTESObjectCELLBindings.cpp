@@ -12,6 +12,8 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSTSmartPointer_IVirtualMachine.h"
 
 // @f4 0x1413f7b70  game/script/bindings/BGSTESObjectCELLBindings.cpp:30
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
@@ -140,8 +142,8 @@ struct VirtualObject {
   virtual bool RegisterObjectType(int value, const char *text);
 };
 
-void GameScript_BindTESObjectCELLTypeToScript(void *object) {
-  VirtualObject *nested = *reinterpret_cast<VirtualObject **>(object);
+void GameScript_BindTESObjectCELLTypeToScript(layout::BSTSmartPointer_IVirtualMachine* object) {
+  VirtualObject *nested = reinterpret_cast<VirtualObject*>(object->pPtr);
   nested->RegisterObjectType(0x3f, "Cell");
 }
 
@@ -474,10 +476,10 @@ namespace ns_BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call(unsigned int* apValue, void** aHandle)
+bool BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call

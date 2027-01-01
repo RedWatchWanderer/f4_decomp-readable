@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "shared/NiFrustum.h"
 #include "types/BSFadeNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1428d9510  bsshader/BSShadowFrustumLight.cpp:62
 namespace ns_BSShadowFrustumLight_dtor {
@@ -521,10 +522,10 @@ namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, void** aHandle)
+bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call

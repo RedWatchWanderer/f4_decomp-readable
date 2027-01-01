@@ -1,5 +1,6 @@
 // Functions of Scaleform/render/Render_TextLayout in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "layout/Render_Rect_float.h"
 
 // @f4 0x1423e61e0  Scaleform/render/Render_TextLayout.cpp:255
 namespace ns_Scaleform_Render_TextLayout_Builder_AddCursor {
@@ -63,7 +64,7 @@ void TextLayout::Builder::AddCursor(const Rect<float>& r, unsigned long color)
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(uint8_t*, uint8_t*);
 
-void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r, uint32_t color)
+void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, layout::Render_Rect_float* r, uint32_t color)
 {
     uint8_t l28[24];
     uint8_t* v0;
@@ -72,14 +73,14 @@ void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r,
     float t1;
     float t2;
     float t3;
-    t0 = *(float*)(r);
-    t1 = *(float*)(r + 0x4);
+    t0 = r->x1;
+    t1 = r->y1;
     ((uint32_t*)(l28))[0] = 5;
     ((uint32_t*)(l28 + 0x4))[0] = color;
     ((float*)(l28 + 0x8))[0] = t0;
-    t2 = *(float*)(r + 0x8);
+    t2 = r->x2;
     ((float*)(l28 + 0xc))[0] = t1;
-    t3 = *(float*)(r + 0xc);
+    t3 = r->y2;
     ((float*)(l28 + 0x10))[0] = t2;
     ((float*)(l28 + 0x14))[0] = t3;
     v0 = (l28);

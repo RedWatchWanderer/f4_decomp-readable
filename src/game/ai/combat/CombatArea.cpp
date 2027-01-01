@@ -52,6 +52,8 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatGroup.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x140ffb2d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -1163,6 +1165,8 @@ void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(Act
 
 // @f4 0x140ffd120  game/ai/combat/CombatArea.cpp:723
 namespace ns_CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent {
+struct CombatGroupMergedEvent { CombatGroup* rNewGroup; };   // the members used here
+
 extern "C" void* CombatAreaInvalidatedAreaSetKey;
 extern "C" bool CombatBlackboard_HasData(void* self, void* a, void* b);
 extern "C" void CombatAreaHoldPosition_SetActiveArea(void* self, int index);
@@ -1176,7 +1180,7 @@ struct CombatAreaHoldPosition {
     int iActiveAreaIndex;
 };
 
-extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(CombatAreaHoldPosition* self, void** arEvent)
+extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(CombatAreaHoldPosition* self, CombatGroupMergedEvent* arEvent)
 {
     if (self->bEnabled != 0) {
         int idx = self->iActiveAreaIndex;
@@ -1184,8 +1188,8 @@ extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(Comba
             uint64_t off = static_cast<uint64_t>(static_cast<uint32_t>(idx)) * 0xb8;
             uint8_t* r8 = static_cast<uint8_t*>(self->HoldAreaArray_pBuffer) + off;
             if (*reinterpret_cast<int*>(r8) == 2) {
-                void* rax = *arEvent;
-                void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x78);
+                CombatGroup* rax = arEvent->rNewGroup;
+                void* rcx = rax->pCombatBlackboard;
                 if (CombatBlackboard_HasData(rcx, &CombatAreaInvalidatedAreaSetKey, r8 + 0xb0)) {
                     CombatAreaHoldPosition_SetActiveArea(self, self->iActiveAreaIndex - 1);
                 }
@@ -1644,10 +1648,10 @@ namespace ns_CombatArea_lambda_b33a9f2a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatArea_lambda_b33a9f2a_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatArea_lambda_b33a9f2a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatArea_lambda_b33a9f2a_operator_call
@@ -1657,10 +1661,10 @@ namespace ns_CombatArea_lambda_7be1ccda_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatArea_lambda_7be1ccda_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatArea_lambda_7be1ccda_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatArea_lambda_7be1ccda_operator_call
@@ -3772,13 +3776,16 @@ Object* Object::BSTSetBase_ctor_TESObjectREFR(void* aRhs)
 
 // @f4 0x140fffcc0  bscore/bsttuple.h:35
 namespace ns_BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea {
+struct Area { char pad00[0xb0]; };   // the members used here
+struct BSTTuple_HOLD_AREA { int First; char pad04[0x4]; Area Second; };   // the members used here
+
 void CombatAreaHoldPosition_Area_ctor(void* apThis, void* apOther);
 
-char* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea(char* apThis, char* amOtherPair)
+char* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea(BSTTuple_HOLD_AREA* apThis, char* amOtherPair)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(amOtherPair);
-	CombatAreaHoldPosition_Area_ctor(apThis + 8, amOtherPair + 8);
-	return apThis;
+	apThis->First = *reinterpret_cast<int*>(amOtherPair);
+	CombatAreaHoldPosition_Area_ctor(&apThis->Second, amOtherPair + 8);
+	return reinterpret_cast<char*>(apThis);
 }
 }   // namespace ns_BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea
 
@@ -5837,18 +5844,18 @@ struct Shape {
     uint8_t ucType;
 };
 
-extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* arShape, float* arLocation)
+extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* arShape, NiPoint3* arLocation)
 {
     uint8_t idx = arShape->ucType;
     if (idx < 0xFF) {
         uint64_t offset = static_cast<uint64_t>(idx) << 6;
         void (*fn)(Shape*, float*) = *reinterpret_cast<void (**)(Shape*, float*)>(
             reinterpret_cast<uint8_t*>(CombatMathUtilities_pShapeDataArray) + offset + 8);
-        fn(arShape, arLocation);
+        fn(arShape, reinterpret_cast<float*>(arLocation));
     } else {
-        arLocation[0] = NiPoint3_ZERO;
-        arLocation[1] = NiPoint3_ZERO_y;
-        arLocation[2] = NiPoint3_ZERO_z;
+        arLocation->x = NiPoint3_ZERO;
+        arLocation->y = NiPoint3_ZERO_y;
+        arLocation->z = NiPoint3_ZERO_z;
     }
     return arShape->ucType < 0xFF;
 }

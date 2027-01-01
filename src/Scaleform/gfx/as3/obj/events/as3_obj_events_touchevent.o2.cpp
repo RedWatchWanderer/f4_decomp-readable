@@ -14,6 +14,7 @@
 #include "shared/ASStringNode.h"
 #include "shared/Container.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "layout/InstanceTraits_Traits.h"
 
 // @f4 0x14221be60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor {
@@ -4686,37 +4687,46 @@ void Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent::ForEachChild_
 
 // @f4 0x142221840  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC {
+class Object;
+struct SPtr_Object { Object* pObject; };   // the members used here
+struct Event { char pad00[0x48]; SPtr_Object CurrentTarget; SPtr_Object Target; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC(Event* self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x48) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x48));
+  if (self->CurrentTarget.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->CurrentTarget));
   }
-  if (*(int64_t *)(self + 0x50) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
+  if (self->Target.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->Target));
   }
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC
 
 // @f4 0x142221890  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1195
+namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC {
+struct SPtr_Traits { layout::InstanceTraits_Traits* pObject; };   // the members used here
+struct EventDispatcher { char pad00[0x50]; SPtr_Traits EventTraits; SPtr_Traits MouseEventTraits; };   // the members used here
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Class_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
+void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(EventDispatcher* self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Class_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x50) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
+  if (self->EventTraits.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->EventTraits));
   }
-  if (*(int64_t *)(self + 0x58) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x58));
+  if (self->MouseEventTraits.pObject != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(&self->MouseEventTraits));
   }
   return;
 }
+}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC
 
 // @f4 0x1422218e0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:435
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC {
@@ -11021,25 +11031,28 @@ void StatusEvent::SetLevel(wchar_t ch)
 
 // @f4 0x1422253d0  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_events {
+struct Event { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_Event { Event* pObject; };   // the members used here
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t* self, uint64_t p)
+SPtr_Event* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(SPtr_Event* self, Event* p)
 {
-    uint64_t value1;
-    if (p != *self) {
+    Event* value1;
+    if (p != self->pObject) {
         if (p != 0) {
-            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
+            p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
+        value1 = self->pObject;
         if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
+            if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
+                self->pObject = reinterpret_cast<Event*>(reinterpret_cast<uint64_t>(value1) - 1);
+            } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
+                value1->RefCount = value1->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *self = p;
+        self->pObject = p;
     }
     return self;
 }
@@ -11047,25 +11060,28 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t* self, uint64_t p)
 
 // @f4 0x142225450  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject {
+struct InteractiveObject { char pad00[0x20]; unsigned long RefCount; };   // the members used here
+struct SPtr_InteractiveObject { InteractiveObject* pObject; };   // the members used here
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(uint64_t* self, uint64_t p)
+SPtr_InteractiveObject* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(SPtr_InteractiveObject* self, InteractiveObject* p)
 {
-    uint64_t value1;
-    if (p != *self) {
+    InteractiveObject* value1;
+    if (p != self->pObject) {
         if (p != 0) {
-            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
+            p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
+        value1 = self->pObject;
         if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
+            if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
+                self->pObject = reinterpret_cast<InteractiveObject*>(reinterpret_cast<uint64_t>(value1) - 1);
+            } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
+                value1->RefCount = value1->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *self = p;
+        self->pObject = p;
     }
     return self;
 }
@@ -14914,14 +14930,16 @@ void MouseEvent::localXSet(const Value&, double value)
 
 // @f4 0x142228110  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:212
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_localXSet {
+struct TouchEvent { char pad00[0x70]; double LocalX; };   // the members used here
+
 // src: PC_PDB_2019 0x142228110
 // TouchEvent::localXSet: refresh the local coordinates, then store the value scaled to twips.
 void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(void *self);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_localXSet(char *self, const void *result, double value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_localXSet(TouchEvent* self, const void *result, double value)
 {
 	Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(self);
-	*reinterpret_cast<double *>(self + 0x70) = value * 20.0;
+	self->LocalX = value * 20.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_localXSet
 

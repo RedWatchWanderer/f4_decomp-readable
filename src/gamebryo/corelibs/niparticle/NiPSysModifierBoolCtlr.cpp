@@ -9,6 +9,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysModifierBoolCtlr.h"
 #include "types/NiStream.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c80810  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:109
 void NiPSysModifierCtlr_CopyMembers();
@@ -83,13 +84,13 @@ struct NiPSysModifierActiveCtlr {
 
 bool NiTimeController_DontDoUpdate(void* self, float value);
 
-void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, void* arg)
+void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, NiUpdateData* arg)
 {
     unsigned char active = (self->flags >> 5) & 1;
     if (active) {
         self->value30 = NiInterpController_INVALID_TIME;
     } else {
-        if (NiTimeController_DontDoUpdate(self, *reinterpret_cast<float*>(arg))) {
+        if (NiTimeController_DontDoUpdate(self, arg->fTime)) {
             void* obj = self->ptr48;
             if (!obj) return;
             void** vt = *reinterpret_cast<void***>(obj);

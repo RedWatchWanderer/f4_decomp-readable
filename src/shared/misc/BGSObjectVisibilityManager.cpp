@@ -20,6 +20,8 @@
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "layout/BSTScatterTableKernel_unsigned_int_ObjectVisibilityData.h"
 
 // @f4 0x1401b8850  shared/misc/BGSObjectVisibilityManager.cpp:24
 namespace ns_BGSObjectVisibilityManager_ctor {
@@ -1369,14 +1371,14 @@ struct Object {
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_CombatMathUtilities(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_CombatMathUtilities(object);
@@ -1385,6 +1387,17 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(Object* object, 
 
 // @f4 0x1401ba6c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSObjectVisibilityManager {
+struct BSTScatterTableEntry_unsigned_int;
+struct BSTScatterTableBase   // the members used here
+{
+    char pad00[0x4];
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;   // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    char pad10[0x10];
+    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
+};
+
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1393,11 +1406,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(BSTScatterTableBase* self)
 {
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
+    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
+        uint32_t count = self->uiSize;
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
@@ -1406,17 +1419,19 @@ void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(uint8_t* self)
             }
             entries += 40;
         }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
+        void* buf = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSObjectVisibilityManager
@@ -2218,18 +2233,18 @@ Entry* BSTScatterTableKernel_GetOccupied_CombatMathUtilities(Entry* apStart, Ent
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_CombatMathUtilities
 
 // @f4 0x1401bb150  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager(void* self, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager(layout::BSTScatterTableKernel_unsigned_int_ObjectVisibilityData* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
+    uint32_t val = self->uiSize;
     uint64_t masked = static_cast<uint64_t>(val - 1) & auiHashValue;
     uint64_t offset = masked + (masked * 4);
     return apTable + (offset * 8);
 }
 
 // @f4 0x1401bb170  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2(void* self, uint64_t apTable, uint32_t auiHashValue)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2(layout::BSTScatterTableKernel_unsigned_int_ObjectVisibilityData* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
+    uint32_t val = self->uiSize;
     uint64_t masked = static_cast<uint64_t>(val - 1) & auiHashValue;
     uint64_t offset = masked + (masked * 4);
     return apTable + (offset * 8);
@@ -2259,9 +2274,9 @@ Bucket* Table::BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* apT
 
 // @f4 0x1401bb1b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(unsigned int* ring, unsigned int auiHashValue)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(layout::BSTScatterTableKernel_unsigned_int_ObjectVisibilityData* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & auiHashValue;
+    return (ring->uiSize - 1) & auiHashValue;
 }
 
 // @f4 0x1401bb1c0  bscore/BSTScatterTable.h:213

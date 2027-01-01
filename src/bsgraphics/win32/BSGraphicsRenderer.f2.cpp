@@ -21,6 +21,7 @@
 #include "enums/DXGI_SWAP_EFFECT.h"
 #include "enums/DXGI_MODE_SCALING.h"
 #include "enums/_NvAPI_Status.h"
+#include "types/D3D11_VIEWPORT.h"
 
 // @f4 0x141d11160  bsgraphics/win32/BSGraphicsRenderer.cpp:8534
 namespace ns_BSGraphics_Renderer_SetPerFrameConstants {
@@ -614,14 +615,14 @@ void CreateD3DAndSwapChain() {
 }   // namespace ns_BSGraphics_CreateD3DAndSwapChain
 
 // @f4 0x141d1dce0  WindowsKits/8.0/include/um/d3d11.h:1125
-extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other)
+extern "C" bool operator_eq_D3D11_VIEWPORT(const D3D11_VIEWPORT* self, const D3D11_VIEWPORT* other)
 {
-    if (self[0] == other[0] &&
-        self[1] == other[1] &&
-        self[2] == other[2] &&
-        self[3] == other[3] &&
-        self[4] == other[4] &&
-        self[5] == other[5])
+    if (self->TopLeftX == other->TopLeftX &&
+        self->TopLeftY == other->TopLeftY &&
+        self->Width == other->Width &&
+        self->Height == other->Height &&
+        self->MinDepth == other->MinDepth &&
+        self->MaxDepth == other->MaxDepth)
     {
         return true;
     }

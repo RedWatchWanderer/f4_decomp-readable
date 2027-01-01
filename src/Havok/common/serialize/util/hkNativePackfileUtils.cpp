@@ -15,6 +15,7 @@
 #include "types/hkPackfileSectionHeader.h"
 #include "types/hkClassNameRegistry.h"
 #include "types/hkResource.h"
+#include "layout/hkArray_char.h"
 
 // @f4 0x14174a0e0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:129
 namespace ns_hkNativePackfileUtils_load {
@@ -145,10 +146,10 @@ namespace ns_hkNativePackfileUtils_getRequiredBufferSize {
 typedef int64_t code_t(...);
 
 
-uint64_t hkPackfileHeader_getSectionHeader(uint64_t a1,int64_t a2,int a3) throw();
+hkPackfileSectionHeader* hkPackfileHeader_getSectionHeader(uint64_t a1,int64_t a2,int a3) throw();
 int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData)
 {
-  uint64_t sectionHeader;
+  hkPackfileSectionHeader* sectionHeader;
   uint32_t u2;
   int32_t i4;
   uint32_t u3;
@@ -159,8 +160,8 @@ int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData)
   if (0 < *(int *)(0x14 + packfileData)) {
     do {
       sectionHeader = hkPackfileHeader_getSectionHeader(packfileData,packfileData,i4);
-      u3 = u3 + (*(int *)(sectionHeader + 36) - *(int *)(sectionHeader + 0x20)) / 0xc;
-      u2 = u2 + ((*(int *)(sectionHeader + 0x2c) + *(int *)(sectionHeader + 24)) - *(int32_t *)(0x24 + sectionHeader));
+      u3 = u3 + (sectionHeader->m_exportsOffset - sectionHeader->m_virtualFixupsOffset) / 0xc;
+      u2 = u2 + ((sectionHeader->m_endOffset + sectionHeader->m_localFixupsOffset) - sectionHeader->m_exportsOffset);
       i4 = i4 + 1;
     } while (i4 < *(int *)(20 + packfileData));
   }
@@ -2164,20 +2165,20 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 
 // @f4 0x14174c590  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_char_hkContainerHeapAllocator_swap {
-void hkArray_char_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+void hkArray_char_hkContainerHeapAllocator_swap(layout::hkArray_char* self,layout::hkArray_char* a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = reinterpret_cast<uint64_t>(self->m_data);
+  self->m_data = a->m_data;
+  a->m_data = reinterpret_cast<char*>(value2);
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_swap

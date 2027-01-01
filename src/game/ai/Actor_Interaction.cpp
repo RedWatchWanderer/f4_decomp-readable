@@ -18,16 +18,22 @@
 #include "shared/Handler.h"
 #include "shared/RefCounted.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/BSTSmartPointer_RefrInteraction.h"
 
 // @f4 0x140e0ea00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Interaction_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool Actor_Interaction_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_Actor_Interaction_lambda_3917b636_operator_call
@@ -635,9 +641,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool Actor_Interaction_lambda_48d4baaa_operator_call(HandleOwner* owner, void** aHandle)
+bool Actor_Interaction_lambda_48d4baaa_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -650,10 +656,10 @@ bool Actor_Interaction_lambda_48d4baaa_operator_call(HandleOwner* owner, void** 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Interaction_lambda_fba2d57f_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Interaction_lambda_fba2d57f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	if (appObject->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
 	return false;
 }
 
@@ -767,21 +773,21 @@ struct Cls {
 };
 
 
-extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, void** aspInteraction)
+extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout::BSTSmartPointer_RefrInteraction* aspInteraction)
 {
-    void* rcx = *aspInteraction;
+    void* rcx = aspInteraction->pPtr;
     int result = 1;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         int r = reinterpret_cast<int(*)(void*)>(vtbl[3])(rcx);
         if (r == result) {
-            void* rdx = *aspInteraction;
+            void* rdx = aspInteraction->pPtr;
             if (rdx != nullptr) {
                 result = Actor_Interaction_lambda_1947092a_operator_call(self->unk00, rdx);
             }
         }
     }
-    RefCounted* rc = static_cast<RefCounted*>(*aspInteraction);
+    RefCounted* rc = reinterpret_cast<RefCounted*>(aspInteraction->pPtr);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);

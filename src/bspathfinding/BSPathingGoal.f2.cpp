@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSPathingLocation.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x142503660  bspathfinding/BSPathingGoal.cpp:63
 
@@ -109,19 +111,19 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 }   // namespace ns_BSPathingGoal_ComputeTargetAngle
 
 // @f4 0x142503940  bspathfinding/BSPathingGoal.cpp:49
-uint32_t BSPathingGoal_SetPointToFace(uint64_t self, uint64_t arPoint, float afTolerance)
+uint32_t BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, float afTolerance)
 {
-    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfb);
-    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | 8);
+    self->Location.uiClientData = (self->Location.uiClientData & 0xfb);
+    self->Location.uiClientData = (self->Location.uiClientData | 8);
     const float value81 = 1.17549435e-38f;
     const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arPoint);
-    *reinterpret_cast<uint32_t*>(self) = value151;
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value151;
     const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value191;
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = value191;
     const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value251;
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = value251;
     if (!(afTolerance == value81)) {
-        *reinterpret_cast<float*>(self + 0xc) = afTolerance;
+        self->fTargetAngleTolerance = afTolerance;
     }
     return value251;
 }

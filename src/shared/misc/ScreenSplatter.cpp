@@ -448,24 +448,26 @@ void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_
 
 // @f4 0x1401e6700  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup {
+struct BSTArray_unsigned_short { char pad00[0x10]; unsigned int iSize; };   // the members used here
+
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
+void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(BSTArray_unsigned_short* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = self;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    localState1.value2 = reinterpret_cast<uint64_t>(self);
+    self->iSize = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 2);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x10, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 2);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         if (!(aiInitialSize == 0)) {
-            *reinterpret_cast<uint32_t*>(self + 0x10) = aiInitialSize;
+            self->iSize = aiInitialSize;
             return;
         }
         return;

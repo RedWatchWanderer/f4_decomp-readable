@@ -35,6 +35,10 @@
 #include "types/CombatCoverReservation.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/CombatCoverLocation.h"
 
 // @f4 0x141003950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
@@ -47,9 +51,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool CombatCoverMap_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandle)
+bool CombatCoverMap_lambda_3917b636_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -908,33 +912,35 @@ void AddCoverOffset(Obj* arOffsetArray, float afOffset, uint32_t auiDirection, b
 
 // @f4 0x141005a60  game/ai/combat/CombatCoverMap.cpp:525
 namespace ns_CombatCoverMap_lambda_df021635_operator_call {
+struct CombatCoverSegment { layout::CombatCoverLocation* pCoverLocation; };   // the members used here
+
 struct CombatCoverSegment;
 
-__int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegment *arCoverSegment, __int64 *a2)
+__int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegment *arCoverSegment, CombatCoverSegment* a2)
 {
-    __int64 v2 = *a2;
-    if (*a2 != 0)
+    layout::CombatCoverLocation* v2 = a2->pCoverLocation;
+    if (a2->pCoverLocation != 0)
     {
         __int64 pCoverLocation = *(__int64 *)arCoverSegment;
-        *(__int64 *)(v2 + 0x10) = *(__int64 *)pCoverLocation;
-        *(uint16_t *)(v2 + 0x18) = *(uint16_t *)(pCoverLocation + 8);
-        *(uint32_t *)(v2 + 0x20) = *(uint32_t *)(pCoverLocation + 0x10);
-        *(uint32_t *)(v2 + 0x28) = *(uint32_t *)(pCoverLocation + 0x18);
-        *(uint32_t *)(v2 + 0x2C) = *(uint32_t *)(pCoverLocation + 0x1C);
-        *(uint32_t *)(v2 + 0x30) = *(uint32_t *)(pCoverLocation + 0x20);
-        *(uint32_t *)(v2 + 0x34) = *(uint32_t *)(pCoverLocation + 0x24);
-        *(uint32_t *)(v2 + 0x38) = *(uint32_t *)(pCoverLocation + 0x28);
-        *(uint32_t *)(v2 + 0x3C) = *(uint32_t *)(pCoverLocation + 0x2C);
-        *(uint32_t *)(v2 + 0x40) = *(uint32_t *)(pCoverLocation + 0x30);
-        *(uint32_t *)(v2 + 0x44) = *(uint32_t *)(pCoverLocation + 0x34);
-        *(uint32_t *)(v2 + 0x48) = *(uint32_t *)(pCoverLocation + 0x38);
-        *(uint32_t *)(v2 + 0x4C) = *(uint32_t *)(pCoverLocation + 0x3C);
-        *(uint32_t *)(v2 + 0x50) = *(uint32_t *)(pCoverLocation + 0x40);
-        *(uint32_t *)(v2 + 0x54) = *(uint32_t *)(pCoverLocation + 0x44);
-        *(uint32_t *)(v2 + 0x58) = *(uint32_t *)(pCoverLocation + 0x48);
-        *(uint32_t *)(v2 + 0x5C) = *(uint32_t *)(pCoverLocation + 0x4C);
-        *(uint16_t *)(v2 + 0x60) = *(uint16_t *)(pCoverLocation + 0x50);
-        *(uint16_t *)(v2 + 0x62) = *(uint16_t *)(pCoverLocation + 0x52);
+        v2->CoverEdge.hEdge.pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(*(__int64 *)pCoverLocation);
+        v2->CoverEdge.hEdge.usTriangle = *(uint16_t *)(pCoverLocation + 8);
+        v2->CoverEdge.hEdge.iEdgeIndex = *(uint32_t *)(pCoverLocation + 0x10);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].x) = *(uint32_t *)(pCoverLocation + 0x18);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].y) = *(uint32_t *)(pCoverLocation + 0x1C);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].z) = *(uint32_t *)(pCoverLocation + 0x20);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].x) = *(uint32_t *)(pCoverLocation + 0x24);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].y) = *(uint32_t *)(pCoverLocation + 0x28);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].z) = *(uint32_t *)(pCoverLocation + 0x2C);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.x) = *(uint32_t *)(pCoverLocation + 0x30);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.y) = *(uint32_t *)(pCoverLocation + 0x34);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.z) = *(uint32_t *)(pCoverLocation + 0x38);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.x) = *(uint32_t *)(pCoverLocation + 0x3C);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.y) = *(uint32_t *)(pCoverLocation + 0x40);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.z) = *(uint32_t *)(pCoverLocation + 0x44);
+        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.fLength) = *(uint32_t *)(pCoverLocation + 0x48);
+        v2->CoverEdge.uiCoverKey = *(uint32_t *)(pCoverLocation + 0x4C);
+        v2->CoverEdge.usCoverEdgeIndexArray[0] = *(uint16_t *)(pCoverLocation + 0x50);
+        v2->CoverEdge.usCoverEdgeIndexArray[1] = *(uint16_t *)(pCoverLocation + 0x52);
     }
     return BSContainer::Continue;
 }
@@ -1047,10 +1053,10 @@ namespace ns_CombatCoverMap_lambda_c41c8535_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatCoverMap_lambda_c41c8535_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatCoverMap_lambda_c41c8535_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatCoverMap_lambda_c41c8535_operator_call
@@ -1060,10 +1066,10 @@ namespace ns_CombatCoverMap_lambda_537e6419_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, void** aHandle)
+bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_CombatCoverMap_lambda_537e6419_operator_call

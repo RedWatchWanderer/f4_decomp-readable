@@ -15,6 +15,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "shared/RefStub.h"
+#include "layout/BSByteBuffer.h"
 
 // @f4 0x141b0a550  bscompanion/BSByteBuffer.cpp:31
 namespace ns_BSByteBuffer_ctor {
@@ -84,31 +85,31 @@ BSByteBuffer::~BSByteBuffer()
 }
 
 // @f4 0x141b0a730  bscompanion/BSByteBuffer.cpp:74
-uint64_t BSByteBuffer_HandleExpansion(uint64_t, uint64_t);
+uint64_t BSByteBuffer_HandleExpansion(layout::BSByteBuffer*, uint64_t);
 
-uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
+uint32_t BSByteBuffer_Write(layout::BSByteBuffer* self, uint64_t apSource, uint64_t aSize)
 {
     BSByteBuffer_HandleExpansion(self, aSize);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = self->Capacity;
+    const uint64_t value3 = reinterpret_cast<uint64_t>(self->pData);
+    const uint64_t value4 = self->Offset;
+    const uint64_t value5 = self->Offset;
     const uint32_t callResult2 = static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((value3 + value5)), static_cast<size_t>((value2 - value4)), reinterpret_cast<const void*>(apSource), static_cast<size_t>(aSize)));
-    *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + aSize);
+    self->Offset = (self->Offset + aSize);
     return callResult2;
 }
 
 // @f4 0x141b0a790  bscompanion/BSByteBuffer.cpp:85
-void BSByteBuffer_Clear(void* self)
+void BSByteBuffer_Clear(layout::BSByteBuffer* self)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
+    self->Offset = 0;
 }
 
 // @f4 0x141b0a7a0  bscompanion/BSByteBuffer.cpp:93
-uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize)
+uint32_t BSByteBuffer_CopyDataTo(layout::BSByteBuffer* self, uint64_t aBuffer, uint64_t aSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value1 = self->Offset;
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pData);
     return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1)));
 }
 

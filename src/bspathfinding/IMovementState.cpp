@@ -949,14 +949,14 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, float* arRetLocation)
+void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, NiPoint3* arRetLocation)
 {
     float val0 = NiPoint3_ZERO;
-    arRetLocation[0] = val0;
+    arRetLocation->x = val0;
     float val1 = NiPoint3_ZERO_y;
-    arRetLocation[1] = val1;
+    arRetLocation->y = val1;
     float val2 = NiPoint3_ZERO_z;
-    arRetLocation[2] = val2;
+    arRetLocation->z = val2;
 }
 }   // namespace ns_NullMovementState_DoGetLocation
 
@@ -1019,14 +1019,14 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, float* arOutRotationSpeed)
+void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, NiPoint3* arOutRotationSpeed)
 {
     float val0 = NiPoint3_ZERO;
-    arOutRotationSpeed[0] = val0;
+    arOutRotationSpeed->x = val0;
     float val1 = NiPoint3_ZERO_y;
-    arOutRotationSpeed[1] = val1;
+    arOutRotationSpeed->y = val1;
     float val2 = NiPoint3_ZERO_z;
-    arOutRotationSpeed[2] = val2;
+    arOutRotationSpeed->z = val2;
 }
 }   // namespace ns_NullMovementState_DoGetRotationSpeed
 

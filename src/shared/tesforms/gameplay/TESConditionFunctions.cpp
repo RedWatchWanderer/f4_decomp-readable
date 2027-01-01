@@ -87,6 +87,13 @@
 #include "enums/OBJECT_ACTION.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/PackageNS.h"
+#include "types/TESQuest.h"
+#include "layout/ConditionCheckParams.h"
+#include "layout/DetectionLevels.h"
+#include "layout/DetectionState.h"
+#include "layout/OBJ_REFR.h"
+#include "layout/TESObjectREFR.h"
+#include "layout/Template_Item.h"
 
 // @f4 0x1404c6d20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -2822,17 +2829,17 @@ uint32_t TESObjectREFR_GetKeywordItemCount(void* object, void* arg, uint32_t a, 
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
 // Counts the keyword items the calling reference holds.  src: reasoned name
-bool Script_GetKeywordItemCountConditionFunction(void** arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_GetKeywordItemCountConditionFunction(layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0;
 
-    if (TESObjectREFR_HasContainer(*arData) == NULL) {
+    if (TESObjectREFR_HasContainer(arData->pActionRef) == NULL) {
         if (Script_m_bSystemOutput != 0)
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Calling Reference is not a Container Object");
         return true;
     }
 
-    uint32_t count = TESObjectREFR_GetKeywordItemCount(*arData, apParam1, NO_FORM, 0, 0);
+    uint32_t count = TESObjectREFR_GetKeywordItemCount(arData->pActionRef, apParam1, NO_FORM, 0, 0);
     float value = (float)count;
     *afReturnValue = value;
     if (Script_m_bSystemOutput != 0)
@@ -3393,12 +3400,12 @@ bool Cmd_HasVMScript_Eval(ConditionCheckParams& arData, void* apParam1, void* pa
 
 // @f4 0x1404c9890  shared/tesforms/gameplay/TESConditionFunctions.cpp:1979
 namespace ns_Script_GetVMScriptVariableConditionFunction {
-uint64_t FindPapyrusObjectOnRef(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t FindPapyrusObjectOnRef(TESObjectREFR*, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
+uint8_t Script_GetVMScriptVariableConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData);
+    TESObjectREFR* value2 = arData->pActionRef;
     if (value2 == 0) {
         return 1;
     }
@@ -3408,8 +3415,8 @@ uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arData, uint64_t ap
     if (apParam2 == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-    FindPapyrusObjectOnRef(value2, value3, apParam1, apParam2, afReturnValue);
+    const TESQuest* value3 = arData->pScopeQuest;
+    FindPapyrusObjectOnRef(value2, reinterpret_cast<uint64_t>(value3), apParam1, apParam2, afReturnValue);
     return 1;
 }
 }   // namespace ns_Script_GetVMScriptVariableConditionFunction
@@ -3955,7 +3962,7 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Returns the weather object for the arguments.  src: reasoned name
-extern "C" void* Sky_GetInstance(void* a1, void* a2, void* a3);
+extern "C" Sky* Sky_GetInstance(void* a1, void* a2, void* a3);
 
 // Logs a formatted message.  src: reasoned name
 extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
@@ -3964,8 +3971,8 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 // src: reasoned name
 bool Script_GetWeatherPercentConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    void* weather = Sky_GetInstance(arData, apParam1, apParam2);
-    float value = *(float*)((char*)weather + 0x360);
+    Sky* weather = Sky_GetInstance(arData, apParam1, apParam2);
+    float value = weather->fCurrentWeatherPct;
     *afReturnValue = value;
 
     if (Script_m_bSystemOutput)
@@ -7244,9 +7251,9 @@ struct HealthForm {
 
 // Writes the form's health percentage to the out value.
 // src: reasoned name
-bool HealthForm_GetPercentage(void** arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool HealthForm_GetPercentage(layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    HealthForm* form = (HealthForm*)*arData;
+    HealthForm* form = (HealthForm*)arData->pActionRef;
     if (form != NULL) {
         HealthForm* found = form->formType == 0x41 ? form : NULL;
         if (found != NULL) {
@@ -8358,12 +8365,12 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
 // Condition function GetLocked (src: STRING "GetLocked >> %0.f"): 2 when REFR_LOCK_IsBroken accepts the lock,
 // 1 when the lock is set, else 0.
-bool Script_GetLockedConditionFunction(void** arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_GetLockedConditionFunction(layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    if (*arData)
+    if (arData->pActionRef)
     {
-        Lock* lock = TESObjectREFR_GetLock(*arData);
+        Lock* lock = TESObjectREFR_GetLock(arData->pActionRef);
         if (lock)
         {
             if (REFR_LOCK_IsBroken(lock))
@@ -8430,11 +8437,11 @@ extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Answers whether the lock referenced by the request is broken and writes the
 // answer as 0.0f/1.0f through the result pointer; the call itself always succeeds.
-bool Script_GetIsLockBrokenConditionFunction(void** arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_GetIsLockBrokenConditionFunction(layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    if (*arData != 0) {
-        void* pLock = TESObjectREFR_GetLock(*arData);
+    if (arData->pActionRef != 0) {
+        void* pLock = TESObjectREFR_GetLock(arData->pActionRef);
         if (pLock != 0) {
             *afReturnValue = (float)REFR_LOCK_IsBroken(pLock);
         }
@@ -9162,10 +9169,10 @@ bool Script_GetVATSQueuedTargetCountUniqueConditionFunction(void* arData, void* 
 }   // namespace ns_Script_GetVATSQueuedTargetCountUniqueConditionFunction
 
 // @f4 0x1404cdf70  shared/tesforms/gameplay/TESConditionFunctions.cpp:4955
-uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
+uint8_t Script_GetTargetHeightConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData);
+    layout::TESObjectREFR* value2 = reinterpret_cast<layout::TESObjectREFR*>(arData->pActionRef);
     if (value2 == 0) {
         return 1;
     }
@@ -9173,7 +9180,7 @@ uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apPara
         return 1;
     }
     const float value3 = *reinterpret_cast<const float*>(apParam1 + 0xd8);
-    const float value4 = *reinterpret_cast<const float*>(value2 + 0xd8);
+    const float value4 = value2->data.Location.z;
     *reinterpret_cast<float*>(afReturnValue) = (value3 - value4);
     return 1;
 }
@@ -10652,11 +10659,11 @@ bool Cmd_IsInDangerousWater_Eval(ConditionCheckParams& arData, void* apParam1, v
 }   // namespace ns_Script_IsInDangerousWaterConditionFunction
 
 // @f4 0x1404cf9c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5766
-uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
+uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData);
+    TESObjectREFR* value1 = arData->pActionRef;
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
+    const uint32_t value3 = value1->iFormFlags;
     if ((1 & static_cast<uint8_t>((value3 >> 0x14))) == 0) {
         return 1;
     }
@@ -11969,9 +11976,9 @@ unsigned char Script_ExistsConditionFunction(Object* arData, unsigned __int64 ap
 
 // @f4 0x1404d0480  shared/tesforms/gameplay/TESConditionFunctions.cpp:6293
 // Reasoned: a script condition: 1 when the reference is empty, else 0.
-bool Script_DoesNotExistConditionFunction(void* const* arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_DoesNotExistConditionFunction(const layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    if (*arData)
+    if (arData->pActionRef)
         *afReturnValue = 0.0f;
     else
         *afReturnValue = 1.0f;
@@ -14332,7 +14339,7 @@ static __forceinline void Help_2(__int64& t11, __int64& v1064, int& t13, __int64
     v1064 = (__int64)(v_lh3);
 }
 
-unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
+unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionCheckParams* arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     unsigned int v1007;
     __int64 v1008;
@@ -14363,7 +14370,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
     unsigned int v1085;
     unsigned int interlockedDecrement2;
     __int64 v1088;
-    __int64 v1102;
+    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
@@ -14389,8 +14396,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
     *(int*)((char*)((__int64)(afReturnValue))) = (int)((int)0);
     v1007 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
     v1008 = (__int64)((__int64)(apParam1));
-    __int64 v1009;
-    v1009 = (__int64)((__int64)(arData));
+    layout::ConditionCheckParams* v1009;
+    v1009 = arData;
     {
       __int64 spcompref;
     v1010 = (__int64)((__int64)&spcompref);
@@ -14455,7 +14462,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
     v1063 = (__int64)(spcompref);
     }
     LocalL:;
-    v1102 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1102 = v1009->pActionRef;
     v1103 = (__int64)(v1013);
     v1104 = (__int64)(v1063);
     v1109 = (unsigned char)CompareRefFilteredEditorLocations((__int64)(v1102), (__int64)(v1104), (__int64)(v1103));
@@ -14543,7 +14550,7 @@ static __forceinline void Help_2(__int64& t11, __int64& v1064, int& t13, __int64
     v1064 = (__int64)(v_lh3);
 }
 
-unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
+unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::ConditionCheckParams* arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     unsigned int v1007;
     __int64 v1008;
@@ -14574,7 +14581,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
     unsigned int v1085;
     unsigned int interlockedDecrement2;
     __int64 v1088;
-    __int64 v1102;
+    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
@@ -14600,8 +14607,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
     *(int*)((char*)((__int64)(afReturnValue))) = (int)((int)0);
     v1007 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
     v1008 = (__int64)((__int64)(apParam1));
-    __int64 v1009;
-    v1009 = (__int64)((__int64)(arData));
+    layout::ConditionCheckParams* v1009;
+    v1009 = arData;
     {
       __int64 spcompref;
     v1010 = (__int64)((__int64)&spcompref);
@@ -14666,7 +14673,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
     v1063 = (__int64)(spcompref);
     }
     LocalL:;
-    v1102 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1102 = v1009->pActionRef;
     v1103 = (__int64)(v1013);
     v1104 = (__int64)(v1063);
     v1109 = (unsigned char)CompareRefFilteredCurrentLocations((__int64)(v1102), (__int64)(v1104), (__int64)(v1103));
@@ -17678,15 +17685,15 @@ extern "C" __declspec(thread) char Script_m_bSystemOutput;
 
 // Reports whether the caster's held form is dual casting, and writes the magnitude it casts with. The magnitude is
 // zero unless the form is the one kind the dual casting check accepts and that check passes.
-bool Script_IsDualCastingConditionFunction(void **arData, void *apParam1, void *apParam2, float *arReturnValue)
+bool Script_IsDualCastingConditionFunction(layout::ConditionCheckParams* arData, void *apParam1, void *apParam2, float *arReturnValue)
 {
     *arReturnValue = 0.0f;
 
     void *pactor = 0;
 
-    if (*arData != 0) {
-        void *form = *arData;
-        pactor = (*(char *)((char *)form + 0x1a) == 'A') ? form : 0;
+    if (arData->pActionRef != 0) {
+        TESObjectREFR* form = arData->pActionRef;
+        pactor = (static_cast<char>(form->cFormType) == 'A') ? form : 0;
     }
 
     float value;
@@ -18543,11 +18550,11 @@ struct LinkedRefCandidate {
 
 // Answers whether the reference reaches the keyword through a linked reference.
 // func: the flag result is written as 0.0f or 1.0f and the call always succeeds.
-bool Script_HasLinkedRefConditionFunction(void** arData, void* apParam1, bool apParam2, float* afReturnValue)
+bool Script_HasLinkedRefConditionFunction(layout::ConditionCheckParams* arData, void* apParam1, bool apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    if (*arData != 0) {
-        LinkedRefCandidate* candidate = (LinkedRefCandidate*)*arData;
+    if (arData->pActionRef != 0) {
+        LinkedRefCandidate* candidate = (LinkedRefCandidate*)arData->pActionRef;
         if (ExtraDataList_GetLinkedRef(candidate->listOwner, apParam1, false) != 0) {
             *afReturnValue = 1.0f;
         }
@@ -20570,15 +20577,15 @@ bool GetPlayerActivated(TESObjectREFR** arData, void*, void*, ConditionValue* af
 namespace ns_Script_ObjectTemplateItemHasKeywordConditionFunction {
 uint64_t BGSMod_Template_Item_HasNameKeyword(uint64_t);
 
-uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
+uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apParam1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+        layout::Template_Item* value2 = arData->pObjectTemplateItem;
         if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x34);
+            const uint8_t value3 = value2->cKeywords;
             if (!(value3 == 0)) {
-                const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(value2);
+                const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(reinterpret_cast<uint64_t>(value2));
                 if (!(static_cast<uint8_t>(callResult1) == 0)) {
                     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                     return 1;
@@ -20597,11 +20604,11 @@ uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(uint64_t arData, ui
 namespace ns_Script_ObjectTemplateItemCheckNameConditionFunction {
 extern "C" bool BGSMod_Template_Item_HasNameKeyword(void* self);
 
-extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(void* arData, void* apParam1, uint32_t apParam2, uint32_t* afReturnValue)
+extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(layout::ConditionCheckParams* arData, void* apParam1, uint32_t apParam2, uint32_t* afReturnValue)
 {
     *afReturnValue = 0;
     if (apParam1 != nullptr) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arData) + 0x30);
+        void* p = arData->pObjectTemplateItem;
         if (p != nullptr) {
             if (BGSMod_Template_Item_HasNameKeyword(p)) {
                 *afReturnValue = 0x3F800000;
@@ -20972,10 +20979,10 @@ inline void* AsCommandFormType65(void* form)
     return 0;
 }
 // src: executable string TypeofCommand: %0.f identifies the command result.
-bool ExecuteTypeofCommand(void** arData, void* apParam1, void* apParam2, void* afReturnValue)
+bool ExecuteTypeofCommand(layout::ConditionCheckParams* arData, void* apParam1, void* apParam2, void* afReturnValue)
 {
     *static_cast<unsigned int*>(afReturnValue) = 0;
-    void* pcommand = AsCommandFormType65(*arData);
+    void* pcommand = AsCommandFormType65(arData->pActionRef);
     if (!pcommand)
         pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
     if (pcommand) {
@@ -21766,7 +21773,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue)
+bool Script_GetDialogueTargetDistanceConditionFunction(layout::ConditionCheckParams* arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue)
 {
     uint8_t *v2;
     uint8_t *self;
@@ -21775,14 +21782,14 @@ bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *
     uint64_t home_8;
     uint8_t *sptar [2];
 
-    self = (uint8_t *)(*(TESObjectREFR **)arData)->GetCurrentScene();
+    self = (uint8_t *)(arData->pActionRef)->GetCurrentScene();
     if (self != (uint8_t *)0x0) {
         lastTarget = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
         sptar[0] = (uint8_t *)0x0;
         ResolveHandle((unsigned int const *)(lastTarget), *(SmartPtr *)(sptar));
         v2 = sptar[0];
         if (sptar[0] != (uint8_t *)0x0) {
-            v5 = ((TESObjectREFR *)(*(uint8_t **)arData))->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
+            v5 = ((TESObjectREFR *)(arData->pActionRef))->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
             *afReturnValue = v5;
             DecRefCount(v2 + 0x20);
         }
@@ -22093,7 +22100,7 @@ struct ObjectRefHandle
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ObjectRefHandle& handle, RefPointer& out);
-void* Actor_GetDetectionState(TESObjectREFR* actor, TESObjectREFR* target);
+layout::DetectionState* Actor_GetDetectionState(TESObjectREFR* actor, TESObjectREFR* target);
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* fmt, ...);
 
 static inline TESObjectREFR* GetCombatTarget(TESObjectREFR* actor)
@@ -22118,9 +22125,9 @@ bool GetAudioDetectionValue(ConditionTarget* arData, void* apParam1, void* apPar
         TESObjectREFR* ref = GetCombatTarget(actor);
         if (ref)
         {
-            char* data = (char*)Actor_GetDetectionState(actor, ref);
+            layout::DetectionState* data = Actor_GetDetectionState(actor, ref);
             if (data)
-                *afReturnValue = (float)*(int16_t*)(data + 0x4e);
+                *afReturnValue = (float)data->DetectionLevel.sSoundLevel;
             ref->DecRefCount();
         }
     }
@@ -23026,11 +23033,11 @@ void* TESConditionFunctions_lambda_c8ef73ce_ctor(void** self, void* value) { *se
 // @f4 0x1404da620  shared/tesforms/character/BGSEquipSlot.h:67
 // Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
 
-int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, void* other)
+int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, BGSEquipSlot* other)
 {
     void* p = *(void**)self;
     p = *(void**)p;
-    return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
+    return other->pConditionActorValue != p;
 }
 
 // @f4 0x1404da640  game/ai/AIProcess.h:1380

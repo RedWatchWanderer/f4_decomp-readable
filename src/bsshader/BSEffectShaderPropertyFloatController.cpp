@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "types/BSEffectShaderPropertyFloatController.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1428c5b20  bsshader/BSEffectShaderPropertyFloatController.cpp:23
 namespace ns_BSEffectShaderPropertyFloatController_CreateClone {
@@ -470,12 +471,12 @@ bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 // @f4 0x1428c6000  bsshader/BSEffectShaderPropertyFloatController.cpp:132
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
-uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self, uint64_t fValue)
+uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x50);
+    const uint32_t value1 = self->uiType;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x58);
+    NiObjectNET* value3 = self->m_pkTarget;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;
     return value5;

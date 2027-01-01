@@ -23,16 +23,25 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
 #include "enums/BSContainer.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "layout/BGSProcessContext.h"
+#include "layout/BGSProcessParams.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
 // @f4 0x1406cbb70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEat_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureEat_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -253,9 +262,9 @@ int32_t Actor_GetProcessLevel(void *object);
 void BGSProcedureEatExecState_ProcessHigh(void *object, void *input);
 void BGSProcessContext_SetNodeSucceeded(void *input);
 
-void BGSProcedureEatExecState_Process(void *object, void *arContext) {
-  void *root = *static_cast<void **>(arContext);
-  void *nested = *static_cast<void **>(root);
+void BGSProcedureEatExecState_Process(void *object, layout::BGSProcessContext* arContext) {
+  layout::BGSProcessParams* root = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
+  void *nested = root->rProcessingActor;
   int32_t status = Actor_GetProcessLevel(nested);
   switch (status) {
   case 0:
@@ -453,10 +462,10 @@ struct Outer {
 
 uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 
-bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, uint64_t* arItem)
+bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, BGSInventoryItem* arItem)
 {
     Inner* inner = obj->inner;
-    if (inner->key && *arItem == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(*arItem, *(int*)((uint8_t*)inner + 0x10)))
+    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), *(int*)((uint8_t*)inner + 0x10)))
         *obj->flag = 1;
     return *obj->flag == 0;
 }
@@ -544,12 +553,12 @@ void DestroyNamedEntry() {
 // @f4 0x1406cc6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_7a471d4e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
-void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEat_lambda_7a471d4e_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *aHandle, *key);
+bool BGSProcedureEat_lambda_7a471d4e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -558,12 +567,12 @@ bool BGSProcedureEat_lambda_7a471d4e_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x1406cc740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_fc9b0d25_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEat_lambda_fc9b0d25_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *aHandle, *key);
+bool BGSProcedureEat_lambda_fc9b0d25_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -572,12 +581,12 @@ bool BGSProcedureEat_lambda_fc9b0d25_operator_call(uint32_t* key, uint64_t* aHan
 // @f4 0x1406cc7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_7cc675f7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureEat_lambda_7cc675f7_operator_call(uint32_t* key, uint64_t* aHandle) {
-    if (*aHandle != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *aHandle, *key);
+bool BGSProcedureEat_lambda_7cc675f7_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

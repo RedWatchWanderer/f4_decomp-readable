@@ -14,6 +14,7 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSSystemFile.h"
 #include "enums/BSStorageDefs.h"
+#include "layout/std_unique_ptr_unsigned_char_0.h"
 
 // @f4 0x141b616d0  bssystem/BSBTar.cpp:225
 namespace ns_BTar_SourceFile_ctor_BSBTar {
@@ -518,9 +519,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(void* const* storage)
+void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(const layout::std_unique_ptr_unsigned_char_0* storage)
 {
-    void* block = *storage;
+    void* block = storage->_Myptr;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -572,6 +573,8 @@ void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b62820  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add {
+struct BSTArray_FileInfo { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -582,13 +585,13 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(void* pThis, void* amValue) {
+uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(BSTArray_FileInfo* pThis, void* amValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 0x10);
+    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 0x10);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x10;
+    uint8_t* elem = reinterpret_cast<uint8_t*>(pThis->pBuffer) + static_cast<uint64_t>(idx) * 0x10;
     if (elem) {
         BSFixedString_ctor_2(elem, amValue);
         *reinterpret_cast<uint64_t*>(elem + 8) = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(amValue) + 8);
@@ -685,9 +688,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete(void* const* storage)
+void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete(const layout::std_unique_ptr_unsigned_char_0* storage)
 {
-    void* block = *storage;
+    void* block = storage->_Myptr;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

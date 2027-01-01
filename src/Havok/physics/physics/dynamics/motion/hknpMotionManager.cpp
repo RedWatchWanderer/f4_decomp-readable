@@ -1854,22 +1854,27 @@ HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve
 
 // @f4 0x141760dc0  Havok/common/base/container/array/hkarray.inl:590
-void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
+namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap {
+struct CellData;
+struct hkArray_CellData { CellData* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+
+void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(hkArray_CellData* self,hkArray_CellData* a)
 {
   uint32_t value1;
-  uint64_t value2;
+  CellData* value2;
 
-  value2 = *self;
-  *self = *a;
-  *a = value2;
-  value1 = *(uint32_t *)(self + 1);
-  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
-  *(uint32_t *)(a + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)self + 0xc);
-  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
-  *(uint32_t *)((int64_t)a + 0xc) = value1;
+  value2 = self->m_data;
+  self->m_data = a->m_data;
+  a->m_data = value2;
+  value1 = self->m_size;
+  self->m_size = a->m_size;
+  a->m_size = value1;
+  value1 = self->m_capacityAndFlags;
+  self->m_capacityAndFlags = a->m_capacityAndFlags;
+  a->m_capacityAndFlags = value1;
   return;
 }
+}   // namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap
 
 // @f4 0x141760df0  Havok/common/base/types/hkBaseTypes.h:868
 namespace ns_hkPadSpu_hknpMotionId_val {

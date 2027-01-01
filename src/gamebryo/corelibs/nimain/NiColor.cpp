@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/Vector3.h"
+#include "types/NiStream.h"
+#include "layout/NiBinaryStream.h"
 
 // @f4 0x141ba9920  gamebryo/corelibs/nimain/NiColor.cpp:61
 
@@ -238,20 +240,20 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiColorA_SaveBinary(uint64_t self, uint64_t stream)
+uint64_t NiColorA_SaveBinary(uint64_t self, NiStream* stream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9c70_2b*>(value1)->Invoke(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::NiBinaryStream* value5 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba9c70_49*>(value5)->Invoke(self + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    value5->m_uiAbsoluteCurrentPos = (value5->m_uiAbsoluteCurrentPos + callResult2);
+    layout::NiBinaryStream* value9 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba9c70_67*>(value9)->Invoke(self + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    value9->m_uiAbsoluteCurrentPos = (value9->m_uiAbsoluteCurrentPos + callResult3);
+    layout::NiBinaryStream* value13 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface141ba9c70_85*>(value13)->Invoke(self + 0xc, 4);
-    *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
+    value13->m_uiAbsoluteCurrentPos = (value13->m_uiAbsoluteCurrentPos + callResult4);
     return callResult4;
 }
 
@@ -292,11 +294,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiColorA_SaveBinary_uint(uint64_t stream, uint64_t pkValues, uint64_t uiNumValues)
+uint64_t NiColorA_SaveBinary_uint(NiStream* stream, uint64_t pkValues, uint64_t uiNumValues)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9d60_17*>(value1)->Invoke(pkValues, (static_cast<uint32_t>(uiNumValues) << 4));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 

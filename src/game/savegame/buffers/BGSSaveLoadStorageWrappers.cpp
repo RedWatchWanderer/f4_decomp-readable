@@ -313,18 +313,23 @@ void* std_move_unique_ptr(void* value)
 void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x140d0a730  bssystem/BSStorage.h:68
+namespace ns_BSStorageDefs_StreamBuffer_ctor {
+struct AutoScrapBuffer { void* pPtr; };   // the members used here
+struct StreamBuffer { unsigned __int64 Capacity; AutoScrapBuffer Buffer; unsigned char* pHead; };   // the members used here
+
 void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStorageDefs_StreamBuffer_ctor(char* self, char* aCapacity)
+StreamBuffer* BSStorageDefs_StreamBuffer_ctor(StreamBuffer* self, char* aCapacity)
 {
-    *reinterpret_cast<char**>(self) = aCapacity;
-    uint64_t value1 = reinterpret_cast<uint64_t>(self) + 8;
+    *reinterpret_cast<char**>(&self->Capacity) = aCapacity;
+    uint64_t value1 = reinterpret_cast<uint64_t>(&self->Buffer);
     MemoryManager_AutoScrapBuffer_ctor_uint64(value1, aCapacity, 8);
-    char* value3 = *reinterpret_cast<char**>((self + 0x8));
-    *reinterpret_cast<char**>((self + 0x10)) = value3;
+    char* value3 = reinterpret_cast<char*>(self->Buffer.pPtr);
+    self->pHead = reinterpret_cast<unsigned char*>(value3);
     return self;
 }
+}   // namespace ns_BSStorageDefs_StreamBuffer_ctor
 
 // @f4 0x140d0a770  VC/Memory:1381
 void std_unique_ptr_reset_BSStorageDefs(char*, char*);
@@ -365,6 +370,16 @@ void* LoadStorageWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d0a800
 namespace ns_SaveStorageWrapper_scalar_deleting_dtor {
+struct AutoScrapBuffer { void* pPtr; };   // the members used here
+struct StreamBuffer { char pad00[0x8]; AutoScrapBuffer Buffer; unsigned char* pHead; };   // the members used here
+struct unique_ptr_StreamBuffer { StreamBuffer* _Myptr; };   // the members used here
+struct SaveStorageWrapper   // the members used here
+{
+    char pad00[0x10];
+    unique_ptr_StreamBuffer upStreamBuffer;   // 0x10
+    bool UseStreamBuffer;   // 0x18
+};
+
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x140d0a800 (declaration types; members are read and written at byte offsets)
@@ -373,7 +388,7 @@ extern uint8_t SaveStorageWrapper_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 extern uint8_t* SaveStorageWrapper_dtor_data;
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
+void MemoryManager_Deallocate(uint8_t*, void*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSStorage_dtor(uint8_t*);
 
@@ -383,25 +398,25 @@ struct Vol_10_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t SaveStorageWrapper_scalar_deleting_dtor(uint8_t* a0, uint32_t a1)
+uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_t a1)
 {
     uint64_t v0;
     uint8_t* v1;
-    uint64_t t0;
+    StreamBuffer* t0;
     uint64_t t1;
-    uint64_t t2;
+    StreamBuffer* t2;
     uint64_t t3;
-    t0 = *(uint64_t*)(a0 + 0x10);
+    t0 = a0->upStreamBuffer._Myptr;
     *(uint64_t*)(a0) = (uint64_t)SaveStorageWrapper_vftable;
     if ((t0 != (uint64_t)0)) {
         t1 = ((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-        if ((t1 != *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8))) {
-            *(uint8_t*)(a0 + 0x18) = (uint8_t)0x0;
-            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(a0, (((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f - *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8)), *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            t2 = *(uint64_t*)(a0 + 0x10);
-            *(uint8_t*)(a0 + 0x18) = (uint8_t)0x1;
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8);
-            *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x10) = t3;
+        if ((t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr))) {
+            a0->UseStreamBuffer = false;
+            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
+            t2 = a0->upStreamBuffer._Myptr;
+            a0->UseStreamBuffer = true;
+            t3 = reinterpret_cast<uint64_t>(t2->Buffer.pPtr);
+            t2->pHead = reinterpret_cast<unsigned char*>(t3);
             v0 = t3;
         } else {
             v0 = t1;
@@ -410,7 +425,7 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(uint8_t* a0, uint32_t a1)
     } else {
         v1 = SaveStorageWrapper_vftable;
     }
-    BSStorage_dtor(a0);
+    BSStorage_dtor(reinterpret_cast<uint8_t*>(a0));
     if (((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);

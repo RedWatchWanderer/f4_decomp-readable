@@ -16,6 +16,11 @@
 #include "BSTSingletonImplicit.h"
 #include "enums/EffectArchetypes.h"
 #include "enums/BSContainer.h"
+#include "types/AccumulatingValueModifierEffect.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140c4cfc0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -42,16 +47,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(void **item);
+    bool AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
 };
 
-bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = reinterpret_cast<void**>(item);
 
     return *this->slot == 0;
 }
@@ -66,13 +71,15 @@ unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int*
 
 // @f4 0x140c4d030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call {
+struct lambda_3917b636 { int aeNewPriority; };   // the members used here
+
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
+bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call
@@ -188,10 +195,10 @@ void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectVie
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AccumulatingValueModifierEffect_BeginHold(char* self)
+void AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* self)
 {
     float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
-    *reinterpret_cast<float*>((self + 0xB0)) = value1;
+    self->fHoldTimer = value1;
 }
 
 // @f4 0x140c4d390  game/magic/AccumulatingValueModifierEffect.cpp:136
@@ -540,10 +547,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int* apValue, void** aHandle)
+bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call
@@ -553,10 +560,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int* apValue, void** aHandle)
+bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call
@@ -566,10 +573,10 @@ namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int* apValue, void** aHandle)
+bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call

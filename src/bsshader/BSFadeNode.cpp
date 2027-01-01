@@ -26,6 +26,8 @@
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
 #include "types/NiTimeController.h"
+#include "types/ShadowSceneNode.h"
+#include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
@@ -1154,9 +1156,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSFadeNode_lambda_0eb890f7_operator_call(HandleOwner* owner, void** aHandle)
+bool BSFadeNode_lambda_0eb890f7_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = *aHandle;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1369,14 +1371,16 @@ template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::~BS
 
 // @f4 0x1427d2e30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_dtor {
+struct BSTArray_NiBound { void* pBuffer; };   // the members used here
+
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*static_cast<void**>(array)) {
+void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(BSTArray_NiBound* array) {
+    auto bytes = reinterpret_cast<unsigned char*>(array);
+    if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
@@ -1706,9 +1710,9 @@ const NiRTTI* BSFadeNode::GetRTTI() const
 }
 
 // @f4 0x1427d32a0  bsshader/ShadowSceneNode.h:392
-uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
+uint32_t ShadowSceneNode_QAlwaysUpdateLights(const ShadowSceneNode* self)
 {
-    return *(static_cast<const unsigned char*>(self) + 0x228);
+    return static_cast<unsigned char>(self->bAlwaysUpdateLights);
 }
 
 // @f4 0x1427d32b0  gamebryo/corelibs/nimain/NiObject.h:132

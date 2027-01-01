@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "types/BSiStateTaggingListenerSingleton.h"
+#include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x1416fd500  bsanimation/BSiStateTaggingListenerSingleton.cpp:14
 namespace ns_BSiStateTaggingListenerSingleton_ctor {
@@ -153,10 +154,10 @@ namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int* apValue, void** aHandle)
+bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (*aHandle)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *aHandle, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call

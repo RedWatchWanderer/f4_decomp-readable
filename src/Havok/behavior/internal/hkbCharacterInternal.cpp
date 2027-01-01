@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <cstdint>
 #include "shared/Scratch.h"
+#include "layout/hkStringPtr.h"
+#include "layout/hkbCharacter.h"
 
 // @f4 0x14198c900  Havok/behavior/internal/hkbCharacterInternal.cpp:57
 namespace ns_hkbCharacter_clearLuaState {
@@ -201,14 +203,14 @@ extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern uint64_t hkbLuaBase_getFileInfoFromFunction(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argument2,uint64_t *argument3)
+uint64_t hkbCharacter_getFilenameFromFunction(layout::hkbCharacter* argument1,uint64_t argument2,layout::hkStringPtr* argument3)
 {
   int fileInfoFromFunction;
   uint8_t buffer18 [16];
 
-  if (*(int64_t *)(argument1 + 0xc0) != 0) {
+  if (argument1->m_characterLuaState != 0) {
     hkStringPtr_ctor((uint64_t)(buffer18));
-    fileInfoFromFunction = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(*(uint64_t *)(argument1 + 0xc0)), (uint64_t)(*argument3 & 0xfffffffffffffffe), (uint64_t)(buffer18));
+    fileInfoFromFunction = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(argument1->m_characterLuaState), (uint64_t)(reinterpret_cast<uint64_t>(argument3->m_stringAndFlag) & 0xfffffffffffffffe), (uint64_t)(buffer18));
     if (fileInfoFromFunction != 0) {
       hkStringPtr_ctor_2((uint64_t)(argument2), (uint64_t)(buffer18));
       hkStringPtr_dtor((uint64_t)(buffer18));
@@ -225,7 +227,7 @@ namespace ns_hkbCharacter_getLineNumberFromFunction {
 struct hkbCharacter {
     uint8_t unk00[0xc0];
     void* container;
-    int getLineNumberFromFunction(uint64_t* keyPtr);
+    int getLineNumberFromFunction(layout::hkStringPtr* keyPtr);
 };
 
 struct LookupResult {
@@ -237,7 +239,7 @@ void hkStringPtr_ctor(LookupResult* result);
 void hkStringPtr_dtor(LookupResult* result);
 int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
 
-int hkbCharacter::getLineNumberFromFunction(uint64_t* functionName)
+int hkbCharacter::getLineNumberFromFunction(layout::hkStringPtr* functionName)
 {
     if (container == 0)
         return -1;
@@ -245,7 +247,7 @@ int hkbCharacter::getLineNumberFromFunction(uint64_t* functionName)
     LookupResult nativeResultFileInfo;
     hkStringPtr_ctor(&nativeResultFileInfo);
 
-    uint64_t key = *functionName & 0xfffffffffffffffe;
+    uint64_t key = reinterpret_cast<uint64_t>(functionName->m_stringAndFlag) & 0xfffffffffffffffe;
     if (hkbLuaBase_getFileInfoFromFunction(container, key, &nativeResultFileInfo))
     {
         uint32_t value = nativeResultFileInfo.value08;

@@ -767,8 +767,8 @@ int BSSystemFile::DoClose() const
 
 // @f4 0x141b47d80  bssystem/win32/BSSystemFile_Win32.cpp:32
 // src: REASONED sets the field to the observed constant.
-void SetQwordAt8ToFFFFFFFFFFFFFFFF(uint64_t* fields) {
-    fields[1] = 0xffffffffffffffff;
+void SetQwordAt8ToFFFFFFFFFFFFFFFF(BSSystemFile* fields) {
+    fields->hFile = reinterpret_cast<void*>(0xffffffffffffffff);
 }
 
 // @f4 0x141b47d90  bssystem/win32/BSSystemFile_Win32.cpp:566
