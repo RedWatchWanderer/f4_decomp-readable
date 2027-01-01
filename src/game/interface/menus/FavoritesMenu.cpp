@@ -6235,10 +6235,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_FavoritesMenu {
 extern float fHk2BSScaleSC_FavoritesMenu;
 extern float fBS2HkScaleSC_FavoritesMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_FavoritesMenu()
+void init_bhkConvert_fBS2HkScaleSC_FavoritesMenu()
 {
     fBS2HkScaleSC_FavoritesMenu = 1.0f / fHk2BSScaleSC_FavoritesMenu;
-    return 1.0f / fHk2BSScaleSC_FavoritesMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FavoritesMenu
 
@@ -6294,14 +6293,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_CreateMenu();
 
-uint64_t init_g_FavoritesMenuFactory()
+void init_g_FavoritesMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FavoritesMenu", (void*)&TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FavoritesMenu", (void*)&TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_FavoritesMenuFactory
 

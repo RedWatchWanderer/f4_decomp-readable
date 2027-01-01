@@ -1421,7 +1421,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1430,7 +1430,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Compan
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener
 
@@ -1557,10 +1557,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CompanionListener {
 extern float fHk2BSScaleSC_CompanionListener;
 extern float fBS2HkScaleSC_CompanionListener;
 
-float init_bhkConvert_fBS2HkScaleSC_CompanionListener()
+void init_bhkConvert_fBS2HkScaleSC_CompanionListener()
 {
     fBS2HkScaleSC_CompanionListener = 1.0f / fHk2BSScaleSC_CompanionListener;
-    return 1.0f / fHk2BSScaleSC_CompanionListener;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CompanionListener
 

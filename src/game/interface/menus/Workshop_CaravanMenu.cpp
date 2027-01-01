@@ -1919,20 +1919,20 @@ public:
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
+void nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (value7 == 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
     const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
@@ -1940,13 +1940,12 @@ uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
-        return callResult1;
+        return;
     }
-    const uint64_t callResult2 = reinterpret_cast<IVirtualMachine*>(value7)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
+    reinterpret_cast<IVirtualMachine*>(value7)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
     *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
-    return callResult2;
 }
 }   // namespace ns_nsWS_Caravan_MessageData_Clear
 
@@ -2074,7 +2073,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2083,7 +2082,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu
 
@@ -2277,10 +2276,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu()
+void init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_Workshop_CaravanMenu, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu
 
@@ -2307,10 +2306,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu()
+void init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_Workshop_CaravanMenu, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu
 
@@ -2323,10 +2322,10 @@ void atexit_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu()
+void init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu()
 {
     BSFixedString_ctor_char(&sStateVarNameC_Workshop_CaravanMenu, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu
 

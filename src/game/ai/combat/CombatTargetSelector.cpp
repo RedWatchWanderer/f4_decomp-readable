@@ -722,7 +722,7 @@ struct CombatTargetSelectorStandard
 	unsigned int hTarget;
 	char pad1c[0x10];
 	unsigned int UpdateTimer_fTargetTime;
-    BSPointerHandle_Actor* ProcessEvent(const CombatUnreachableTargetAddedEvent& apArg1);
+    void ProcessEvent(const CombatUnreachableTargetAddedEvent& apArg1);
 };
 
 struct BSPointerHandle_Actor
@@ -732,7 +732,7 @@ struct BSPointerHandle_Actor
 
 BSPointerHandle_Actor* Actor_GetActorHandle(unsigned __int64, void*);
 
-BSPointerHandle_Actor* CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent& arEvent)
+void CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent& arEvent)
 {
 	Local8 kLocal8;
 	BSPointerHandle_Actor* actorHandle = Actor_GetActorHandle(arEvent.pUnreachableTarget, &kLocal8);
@@ -740,7 +740,6 @@ BSPointerHandle_Actor* CombatTargetSelectorStandard::ProcessEvent(const CombatUn
 	{
 	UpdateTimer_fTargetTime = 0xbf800000;
 	}
-	return actorHandle;
 }
 }   // namespace ns_CombatTargetSelectorStandard_ProcessEvent
 
@@ -3529,7 +3528,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3538,7 +3537,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector);
 }
 
 // @f4 0x142abad50  bsmain/bspointerhandlemanager.h:614
@@ -3707,10 +3706,10 @@ void atexit_registerCombatTargetSelectorFixed();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetSelectorFixed()
+void init_registerCombatTargetSelectorFixed()
 {
     AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor(&registerCombatTargetSelectorFixed);
-    return atexit_atonexit(atexit_registerCombatTargetSelectorFixed);
+    atexit_atonexit(atexit_registerCombatTargetSelectorFixed);
 }
 }   // namespace ns_init_registerCombatTargetSelectorFixed
 
@@ -3722,10 +3721,10 @@ void atexit_registerCombatTargetSelectorPreferred();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetSelectorPreferred()
+void init_registerCombatTargetSelectorPreferred()
 {
     AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(&registerCombatTargetSelectorPreferred);
-    return atexit_atonexit(atexit_registerCombatTargetSelectorPreferred);
+    atexit_atonexit(atexit_registerCombatTargetSelectorPreferred);
 }
 
 // @f4 0x142abaf60  game/ai/combat/CombatTargetSelector.cpp:96
@@ -3737,10 +3736,10 @@ void atexit_registerCombatTargetSelectorRandom();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetSelectorRandom()
+void init_registerCombatTargetSelectorRandom()
 {
     AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor(&registerCombatTargetSelectorRandom);
-    return atexit_atonexit(atexit_registerCombatTargetSelectorRandom);
+    atexit_atonexit(atexit_registerCombatTargetSelectorRandom);
 }
 }   // namespace ns_init_registerCombatTargetSelectorRandom
 
@@ -3753,10 +3752,10 @@ void atexit_registerCombatTargetSelectorStandard();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTargetSelectorStandard()
+void init_registerCombatTargetSelectorStandard()
 {
     AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(&registerCombatTargetSelectorStandard);
-    return atexit_atonexit(atexit_registerCombatTargetSelectorStandard);
+    atexit_atonexit(atexit_registerCombatTargetSelectorStandard);
 }
 }   // namespace ns_init_registerCombatTargetSelectorStandard
 

@@ -4069,13 +4069,12 @@ public:
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
+void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
     bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
     reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
-    const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
-    return callResult3;
+    bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
 
 // @f4 0x140fd0c70  game/ai/combat/Projectile.cpp:668
@@ -13326,7 +13325,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -13335,7 +13334,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile
 

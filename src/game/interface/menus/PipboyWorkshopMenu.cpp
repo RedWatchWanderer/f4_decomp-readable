@@ -328,7 +328,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -337,7 +337,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu);
 }
 
 // @f4 0x142a89a00  bsmain/bspointerhandlemanager.h:614
@@ -426,10 +426,10 @@ void atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "mapMarkerID" string and schedules its release.  src: STRING "mapMarkerID"
-int init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC()
+void init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC, "mapMarkerID");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC
 
@@ -442,10 +442,10 @@ void atexit_PipboyWorkshopMenu_ScaleformRaiderKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "raider" string and schedules its release.  src: STRING "raider"
-int init_PipboyWorkshopMenu_ScaleformRaiderKeySC()
+void init_PipboyWorkshopMenu_ScaleformRaiderKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformRaiderKeySC, "raider");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRaiderKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRaiderKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformRaiderKeySC
 
@@ -458,10 +458,10 @@ void atexit_PipboyWorkshopMenu_ScaleformRatingKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "rating" string and schedules its release.  src: STRING "rating"
-int init_PipboyWorkshopMenu_ScaleformRatingKeySC()
+void init_PipboyWorkshopMenu_ScaleformRatingKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformRatingKeySC, "rating");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRatingKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRatingKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformRatingKeySC
 
@@ -473,10 +473,10 @@ void atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "WorkshopsList" string and schedules its release.  src: STRING "WorkshopsList"
-int init_PipboyWorkshopMenu_ScaleformRootObjKeySC()
+void init_PipboyWorkshopMenu_ScaleformRootObjKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformRootObjKeySC, "WorkshopsList");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC);
 }
 
 // @f4 0x142a89b50  game/interface/menus/PipboyWorkshopMenu.cpp:9
@@ -488,10 +488,10 @@ void atexit_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "workshopData" string and schedules its release.  src: STRING "workshopData"
-int init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC()
+void init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC, "workshopData");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC
 
@@ -504,10 +504,10 @@ void atexit_PipboyWorkshopMenu_ScaleformTextKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "text" string and schedules its release.  src: STRING "text"
-int init_PipboyWorkshopMenu_ScaleformTextKeySC()
+void init_PipboyWorkshopMenu_ScaleformTextKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformTextKeySC, "text");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformTextKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformTextKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformTextKeySC
 
@@ -520,10 +520,10 @@ void atexit_PipboyWorkshopMenu_ScaleformValueKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "value" string and schedules its release.  src: STRING "value"
-int init_PipboyWorkshopMenu_ScaleformValueKeySC()
+void init_PipboyWorkshopMenu_ScaleformValueKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformValueKeySC, "value");
-    return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformValueKeySC);
+    atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformValueKeySC);
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformValueKeySC
 

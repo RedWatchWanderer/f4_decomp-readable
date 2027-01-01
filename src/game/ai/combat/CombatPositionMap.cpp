@@ -409,10 +409,10 @@ void* Actor_GetActorHandle(void* key, LookupScratch* scratch);           // look
 void* CombatPositionMap_UnreservePosition_BSPointerHandle(void* owner, void* found, uint32_t flags);    // handles what was found
 
 // src: reasoned name. Looks the key up and hands the result to the owner with the flags.
-void* CombatPositionMap_UnreservePosition(void* owner, void* apActor, uint32_t aePosition)
+void CombatPositionMap_UnreservePosition(void* owner, void* apActor, uint32_t aePosition)
 {
     LookupScratch scratch;
-    return CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(apActor, &scratch), aePosition);
+    CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(apActor, &scratch), aePosition);
 }
 
 // @f4 0x1408c1790  game/ai/combat/CombatPositionMap.cpp:605
@@ -2916,7 +2916,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2925,7 +2925,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap
 
@@ -3068,10 +3068,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPositionMap {
 extern float fHk2BSScaleSC_CombatPositionMap;
 extern float fBS2HkScaleSC_CombatPositionMap;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatPositionMap()
+void init_bhkConvert_fBS2HkScaleSC_CombatPositionMap()
 {
     fBS2HkScaleSC_CombatPositionMap = 1.0f / fHk2BSScaleSC_CombatPositionMap;
-    return 1.0f / fHk2BSScaleSC_CombatPositionMap;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPositionMap
 

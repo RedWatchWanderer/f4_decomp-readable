@@ -19,12 +19,12 @@ void DestroyINISetting_fBookLightDiffuseColorB_Interface();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_UI3DSceneManager_fBookLightDiffuseColorB()
+void init_UI3DSceneManager_fBookLightDiffuseColorB()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLightDiffuseColorB);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBookLightDiffuseColorB_Interface);
+	atexit_atonexit(DestroyINISetting_fBookLightDiffuseColorB_Interface);
 }

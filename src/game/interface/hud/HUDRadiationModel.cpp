@@ -4353,9 +4353,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate
 
@@ -4372,9 +4372,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate
 

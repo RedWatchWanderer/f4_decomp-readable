@@ -256,7 +256,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl>.
 // src: PC_PDB_2019 0x142aaf700
-int InitMovementPlannerAgentDirectControlCreator() {
+void InitMovementPlannerAgentDirectControlCreator() {
     {
         if ((S2_MovementPlannerAgentDirectControl & 1) == 0) {
             S2_MovementPlannerAgentDirectControl |= 1;
@@ -270,5 +270,5 @@ int InitMovementPlannerAgentDirectControlCreator() {
         autoRegisterMovementPlannerAgentDirectControl = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl));
         MovementAgent::RegisterSaveType(136, typeString_MovementPlannerAgentDirectControl);
     }
-    return atexit(atexit_autoRegisterMovementPlannerAgentDirectControl);
+    atexit(atexit_autoRegisterMovementPlannerAgentDirectControl);
 }

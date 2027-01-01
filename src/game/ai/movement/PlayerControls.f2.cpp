@@ -2638,7 +2638,7 @@ namespace ns_ToggleRunHandler_HandleEvent {
 struct PlayerControlsData { char pad00[0x45]; bool bRunning; };   // the members used here
 struct ToggleRunHandler { char pad00[0x10]; PlayerControlsData* rData; };   // the members used here
 
-__m128 ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
+void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* apEvent)
 {
     const float value31 = apEvent->fValue;
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
@@ -2650,7 +2650,7 @@ __m128 ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent*
         }
     }
     apEvent->eHandled = 2;
-    return _mm_setzero_ps();
+    _mm_setzero_ps();
 }
 }   // namespace ns_ToggleRunHandler_HandleEvent
 

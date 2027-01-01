@@ -3056,7 +3056,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3065,7 +3065,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExp
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel
 
@@ -3121,9 +3121,9 @@ typedef void (*ExitCallback)();
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel();
 int atexit_atonexit(ExitCallback callback);
 
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel
 
@@ -3163,10 +3163,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel {
 extern float fHk2BSScaleSC_HUDExplosivesDataModel;
 extern float fBS2HkScaleSC_HUDExplosivesDataModel;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
+void init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
 {
     fBS2HkScaleSC_HUDExplosivesDataModel = 1.0f / fHk2BSScaleSC_HUDExplosivesDataModel;
-    return 1.0f / fHk2BSScaleSC_HUDExplosivesDataModel;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel
 

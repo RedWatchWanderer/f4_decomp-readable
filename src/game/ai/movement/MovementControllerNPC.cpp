@@ -2148,15 +2148,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLand(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenLand(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 2;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLand
 
@@ -2166,15 +2165,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenFlight(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 3;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlight
 
@@ -2421,25 +2419,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            return callResult2;
+            return;
         }
         *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
-        return callResult2;
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
     const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
-    return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation
 
@@ -2461,25 +2458,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            return callResult2;
+            return;
         }
         *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
-        return callResult2;
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
     const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
-    return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation
 
@@ -2514,15 +2510,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetDirectControl(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 7;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetDirectControl
 
@@ -2532,15 +2527,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetPlannerDirectControl(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetPlannerDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 8;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetPlannerDirectControl
 
@@ -2562,15 +2556,16 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return MovementControllerAI_ActivateSet(self, value3);
+        MovementControllerAI_ActivateSet(self, value3);
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
-    return MovementControllerAI_ActivateSet(self, value4);
+    MovementControllerAI_ActivateSet(self, value4);
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation
 
@@ -2579,15 +2574,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenLandLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 10;
-    return callResult1;
 }
 
 // @f4 0x140f2a9d0  game/ai/movement/MovementControllerNPC.cpp:625
@@ -2596,15 +2590,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenFlightLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 11;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlightLow
 
@@ -9475,7 +9468,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9484,7 +9477,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC
 
@@ -9611,10 +9604,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC {
 extern float fHk2BSScaleSC_MovementControllerNPC;
 extern float fBS2HkScaleSC_MovementControllerNPC;
 
-float init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC()
+void init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC()
 {
     fBS2HkScaleSC_MovementControllerNPC = 1.0f / fHk2BSScaleSC_MovementControllerNPC;
-    return 1.0f / fHk2BSScaleSC_MovementControllerNPC;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC
 

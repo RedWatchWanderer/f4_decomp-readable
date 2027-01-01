@@ -3539,10 +3539,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyQuestData {
 extern float fHk2BSScaleSC_PipboyQuestData;
 extern float fBS2HkScaleSC_PipboyQuestData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyQuestData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyQuestData()
 {
     fBS2HkScaleSC_PipboyQuestData = 1.0f / fHk2BSScaleSC_PipboyQuestData;
-    return 1.0f / fHk2BSScaleSC_PipboyQuestData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyQuestData
 

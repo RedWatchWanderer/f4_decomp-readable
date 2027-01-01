@@ -1560,7 +1560,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1569,7 +1569,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData
 
@@ -1794,10 +1794,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData()
 extern float fHk2BSScaleSC_PipboyPerksData;
 extern float fBS2HkScaleSC_PipboyPerksData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
 {
     fBS2HkScaleSC_PipboyPerksData = 1.0f / fHk2BSScaleSC_PipboyPerksData;
-    return 1.0f / fHk2BSScaleSC_PipboyPerksData;
 }
 
 // @f4 0x142a91ff0  bspathfinding/MovementDefines.h:247

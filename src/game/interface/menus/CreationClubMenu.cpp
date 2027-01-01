@@ -496,10 +496,10 @@ namespace ns_CreationClubMenu_UpdateCreationClub_RenderLock {
 void CreationClub_ProcessPendingImageLoads();
 void* CreationClub_TryCleanUpTextureData();
 
-void* CreationClubMenu_UpdateCreationClub_RenderLock()
+void CreationClubMenu_UpdateCreationClub_RenderLock()
 {
     CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
+    CreationClub_TryCleanUpTextureData();
 }
 }   // namespace ns_CreationClubMenu_UpdateCreationClub_RenderLock
 
@@ -510,10 +510,10 @@ namespace ns_CreationClubMenu_PreDisplay {
 void CreationClub_ProcessPendingImageLoads();
 void* CreationClub_TryCleanUpTextureData();
 
-void* CreationClubMenu_PreDisplay()
+void CreationClubMenu_PreDisplay()
 {
     CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
+    CreationClub_TryCleanUpTextureData();
 }
 }   // namespace ns_CreationClubMenu_PreDisplay
 
@@ -12126,12 +12126,12 @@ struct std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const;
+    void std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const
+void std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const
 {
-    return function(*id, *object);
+    function(*id, *object);
 }
 
 // @f4 0x140b5e520  VC/functional:239
@@ -12165,12 +12165,12 @@ struct std_Func_impl_Do_call_Callable_fun_int_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object, uint32_t value); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const;
+    void std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const
+void std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const
 {
-    return function(*id, *object, *value);
+    function(*id, *object, *value);
 }
 
 // @f4 0x140b5e5c0  VC/functional:239
@@ -12180,12 +12180,12 @@ struct std_Func_impl_Do_call_Callable_fun_char_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object, void* value); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const;
+    void std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const
+void std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const
 {
-    return function(*id, *object, *value);
+    function(*id, *object, *value);
 }
 
 // @f4 0x140b5e5e0  VC/xrefwrap:321
@@ -13638,7 +13638,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cre
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -13647,7 +13647,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Creati
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu
 
@@ -13768,10 +13768,10 @@ void atexit_CreationClub_CurrentCreation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_CreationClub_CurrentCreation()
+void init_CreationClub_CurrentCreation()
 {
     BSPlatform_BSCreation_ctor(&CreationClub_CurrentCreation);
-    return atexit_atonexit(atexit_CreationClub_CurrentCreation);
+    atexit_atonexit(atexit_CreationClub_CurrentCreation);
 }
 }   // namespace ns_init_CreationClub_CurrentCreation
 
@@ -13921,14 +13921,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu();
 
-uint64_t init_g_CreationClubMenuFactory()
+void init_g_CreationClubMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", (void*)&TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", (void*)&TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_CreationClubMenuFactory
 

@@ -3569,7 +3569,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3578,7 +3578,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Active
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect
 
@@ -3701,10 +3701,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActiveEffect {
 extern float fHk2BSScaleSC_ActiveEffect;
 extern float fBS2HkScaleSC_ActiveEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ActiveEffect()
+void init_bhkConvert_fBS2HkScaleSC_ActiveEffect()
 {
     fBS2HkScaleSC_ActiveEffect = 1.0f / fHk2BSScaleSC_ActiveEffect;
-    return 1.0f / fHk2BSScaleSC_ActiveEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActiveEffect
 

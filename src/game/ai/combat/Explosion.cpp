@@ -815,21 +815,21 @@ public:
 	char pad08[0x8];
 	unsigned int iFormFlags;
 public:
-    unsigned int Kill();
+    void Kill();
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueSet3DNull(unsigned __int64, Explosion*);
 
-unsigned int Explosion::Kill()
+void Explosion::Kill()
 {
 	if (!((unsigned char)(iFormFlags >> 5) & 1))
 	{
 	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, this);
-	return V40(1);
+	V40(1);
+	return;
 
 	}
-	return iFormFlags >> 5;
 }
 }   // namespace ns_Explosion_Kill
 
@@ -4249,7 +4249,7 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+void BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
   Node* pnode = *appNode;
   if (pnode != nullptr) {
     unsigned int uientry = pnode->uiUsedEntries;
@@ -4265,16 +4265,15 @@ int BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, vo
       BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->uiAllocatedSize -= 8;
       *appNode = nullptr;
-      return 0;
+      return;
     }
     pnode->pNodes[0] = pool->pAvailNodes;
     pnode->uiUsedEntries = 0;
     pool->pAvailNodes = pnode;
     *appNode = nullptr;
-    return 0;
+    return;
   }
   *appNode = nullptr;
-  return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId
 
@@ -7374,7 +7373,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exp
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7383,7 +7382,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explos
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion
 

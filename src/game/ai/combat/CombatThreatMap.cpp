@@ -4642,7 +4642,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -4663,7 +4663,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6945c082
 
@@ -4675,7 +4674,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -4696,7 +4695,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_9c04280e
 
@@ -8652,7 +8650,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8661,7 +8659,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap
 
@@ -8810,10 +8808,10 @@ void atexit_registerCombatThreatExplosion();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatExplosion()
+void init_registerCombatThreatExplosion()
 {
     AutoRegisterCombatObject_CombatThreatExplosion_ctor(&registerCombatThreatExplosion);
-    return atexit_atonexit(atexit_registerCombatThreatExplosion);
+    atexit_atonexit(atexit_registerCombatThreatExplosion);
 }
 }   // namespace ns_init_registerCombatThreatExplosion
 
@@ -8825,10 +8823,10 @@ void atexit_registerCombatThreatLOF();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatLOF()
+void init_registerCombatThreatLOF()
 {
     AutoRegisterCombatObject_CombatThreatLOF_ctor(&registerCombatThreatLOF);
-    return atexit_atonexit(atexit_registerCombatThreatLOF);
+    atexit_atonexit(atexit_registerCombatThreatLOF);
 }
 
 // @f4 0x142abb200  game/ai/combat/CombatThreatMap.cpp:72
@@ -8840,10 +8838,10 @@ void atexit_registerCombatThreatMelee();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatMelee()
+void init_registerCombatThreatMelee()
 {
     AutoRegisterCombatObject_CombatThreatMelee_ctor(&registerCombatThreatMelee);
-    return atexit_atonexit(atexit_registerCombatThreatMelee);
+    atexit_atonexit(atexit_registerCombatThreatMelee);
 }
 }   // namespace ns_init_registerCombatThreatMelee
 
@@ -8856,10 +8854,10 @@ void atexit_registerCombatThreatProjectile();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatThreatProjectile()
+void init_registerCombatThreatProjectile()
 {
     AutoRegisterCombatObject_CombatThreatProjectile_ctor(&registerCombatThreatProjectile);
-    return atexit_atonexit(atexit_registerCombatThreatProjectile);
+    atexit_atonexit(atexit_registerCombatThreatProjectile);
 }
 }   // namespace ns_init_registerCombatThreatProjectile
 

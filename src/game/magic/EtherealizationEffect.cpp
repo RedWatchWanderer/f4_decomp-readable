@@ -307,7 +307,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Eth
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -316,7 +316,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ethere
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect
 
@@ -408,10 +408,9 @@ void init_ehterealizeRegistrar()
 extern float fHk2BSScaleSC_EtherealizationEffect;
 extern float fBS2HkScaleSC_EtherealizationEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect()
+void init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect()
 {
     fBS2HkScaleSC_EtherealizationEffect = 1.0f / fHk2BSScaleSC_EtherealizationEffect;
-    return 1.0f / fHk2BSScaleSC_EtherealizationEffect;
 }
 
 // @f4 0x142a95eb0  bspathfinding/MovementDefines.h:247

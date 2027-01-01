@@ -1809,7 +1809,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loc
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1818,7 +1818,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lockpi
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
@@ -1960,10 +1960,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_LockpickingMenu {
 extern float fHk2BSScaleSC_LockpickingMenu;
 extern float fBS2HkScaleSC_LockpickingMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_LockpickingMenu()
+void init_bhkConvert_fBS2HkScaleSC_LockpickingMenu()
 {
     fBS2HkScaleSC_LockpickingMenu = 1.0f / fHk2BSScaleSC_LockpickingMenu;
-    return 1.0f / fHk2BSScaleSC_LockpickingMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LockpickingMenu
 
@@ -2007,14 +2006,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu();
 
-uint64_t init_g_LockpickingMenuFactory()
+void init_g_LockpickingMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
 }
 
 // @f4 0x142acd9c0  game/interface/menus/LockpickingMenu.cpp:130

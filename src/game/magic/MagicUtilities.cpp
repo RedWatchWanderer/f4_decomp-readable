@@ -1574,15 +1574,14 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 
     int BSTArray_ForEach_CountActorValueEffects(CountActorValueEffects& search);
-    int ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search);
+    void ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search);
 };
 
-int ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& arFunctor)
+void ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& arFunctor)
 {
     ++ucIterating;
-    int result = BSTArray_ForEach_CountActorValueEffects(arFunctor);
+    BSTArray_ForEach_CountActorValueEffects(arFunctor);
     --ucIterating;
-    return result;
 }
 }   // namespace ns_ActiveEffectList_ForEach_CountActorValueEffects
 
@@ -1835,7 +1834,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1844,7 +1843,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicU
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicUtilities
 
@@ -1927,10 +1926,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicUtilities {
 extern float fHk2BSScaleSC_MagicUtilities;
 extern float fBS2HkScaleSC_MagicUtilities;
 
-float init_bhkConvert_fBS2HkScaleSC_MagicUtilities()
+void init_bhkConvert_fBS2HkScaleSC_MagicUtilities()
 {
     fBS2HkScaleSC_MagicUtilities = 1.0f / fHk2BSScaleSC_MagicUtilities;
-    return 1.0f / fHk2BSScaleSC_MagicUtilities;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicUtilities
 

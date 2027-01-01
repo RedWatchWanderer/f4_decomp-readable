@@ -39,13 +39,13 @@ void DestroyINISetting_fMaxLinearSpeedAfterExplosion_Explosion();  // src: symbo
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxLinearSpeedAfterExplosion()
+void init_fMaxLinearSpeedAfterExplosion()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxLinearSpeedAfterExplosion);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxLinearSpeedAfterExplosion_Explosion);
+	atexit_atonexit(DestroyINISetting_fMaxLinearSpeedAfterExplosion_Explosion);
 }
 }   // namespace ns_init_fMaxLinearSpeedAfterExplosion

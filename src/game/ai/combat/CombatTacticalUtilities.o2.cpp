@@ -55,7 +55,7 @@ uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t
 uint64_t CombatFlagsT_int_LoadGame(uint64_t, uint64_t);
 uint64_t AITimer_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
@@ -63,7 +63,7 @@ uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGa
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x20);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x2c, 4, 4);
     CombatFlagsT_int_LoadGame(self + 0x30, apLoadGameBuffer);
-    return AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
+    AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 
 // @f4 0x1409b5510  game/ai/combat/CombatTacticalUtilities.cpp:69
@@ -4021,7 +4021,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4030,7 +4030,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities
 
@@ -4179,10 +4179,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities {
 extern float fHk2BSScaleSC_CombatTacticalUtilities;
 extern float fBS2HkScaleSC_CombatTacticalUtilities;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities()
+void init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities()
 {
     fBS2HkScaleSC_CombatTacticalUtilities = 1.0f / fHk2BSScaleSC_CombatTacticalUtilities;
-    return 1.0f / fHk2BSScaleSC_CombatTacticalUtilities;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTacticalUtilities
 

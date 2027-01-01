@@ -3747,7 +3747,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3756,7 +3756,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDir
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel
 
@@ -3852,10 +3852,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel {
 extern float fHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;
 extern float fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel()
+void init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel()
 {
     fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel = 1.0f / fHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;
-    return 1.0f / fHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel
 

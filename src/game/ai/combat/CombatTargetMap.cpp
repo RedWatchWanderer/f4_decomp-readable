@@ -295,12 +295,12 @@ extern "C" void CombatTargetLocationAngle_SaveGame(Src* src, Dst* apSaveGameBuff
 namespace ns_CombatTargetLocationAngle_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatTargetLocationAngle_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatTargetLocationAngle_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
 }
 }   // namespace ns_CombatTargetLocationAngle_LoadGame
 
@@ -330,20 +330,20 @@ void CombatTargetLocation_dtor(CombatTargetLocation* apThis)
 namespace ns_CombatTargetLocation_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-uint64_t CombatTargetLocationAngle_LoadGame(uint64_t, uint64_t);
+void CombatTargetLocationAngle_LoadGame(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatTargetMap_ReserveTarget_CombatTargetLocation(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
-uint64_t CombatTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x10);
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x14);
     CombatTargetLocationAngle_LoadGame(self + 0x18, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
-    return CombatTargetMap_ReserveTarget_CombatTargetLocation(value5, self);
+    CombatTargetMap_ReserveTarget_CombatTargetLocation(value5, self);
 }
 }   // namespace ns_CombatTargetLocation_LoadGame
 
@@ -1626,26 +1626,27 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t apLoadGameBuffer)
+void CombatPathingGoalPolicyFindTargetLocation_LoadGame(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t apLoadGameBuffer)
 {
     const uint64_t callResult121 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     CombatTargetLocationSearch* value171 = self->spTargetLocationSearch.m_pObject;
     if (reinterpret_cast<uint64_t>(value171) == callResult121) {
-        return callResult121;
+        return;
     } else {
         if (!(callResult121 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult121)->value);
         }
         self->spTargetLocationSearch.m_pObject = reinterpret_cast<CombatTargetLocationSearch*>(callResult121);
         if (value171 == 0) {
-            return callResult121;
+            return;
         } else {
             const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value171)->value));
             if (atomicValue441 != 0) {
-                return callResult121;
+                return;
             } else {
                 const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value171);
-                return reinterpret_cast<NiRefObject*>(value171)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(value171)->DeleteThis();
+                return;
             }
         }
     }
@@ -14528,9 +14529,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_Co
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 208, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
@@ -14540,9 +14541,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTar
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 152, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap
 
@@ -14552,9 +14553,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 120, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
@@ -14564,9 +14565,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationActor_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(char* rcx)
 {
-    return CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
+    CombatPathDestinationActor_SetupRequest(rcx + 64, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
