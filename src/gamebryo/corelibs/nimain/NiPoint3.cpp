@@ -193,6 +193,12 @@ struct SubObject
     virtual void unknown020();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Object
@@ -204,8 +210,7 @@ struct Object
 void NiStreamLoadBinary_float_NiStream(Object* kStream, uint64_t value)
 {
     SubObject* subObject = kStream->m_pkIstr;
-    uint64_t result = subObject->DoRead(value, 4);
-    subObject->m_uiAbsoluteCurrentPos += result;
+    subObject->Read(value, 4);
 }
 
 // @f4 0x141b8fd90  gamebryo/corelibs/nimain/NiStream.inl:48

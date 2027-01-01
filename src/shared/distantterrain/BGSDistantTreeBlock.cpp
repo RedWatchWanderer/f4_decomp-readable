@@ -1964,12 +1964,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_unsigned_int_NiBinaryStream(NiBinaryStream* binstream, uint64_t value)
 {
-    uint64_t result = binstream->DoRead(value, 4);
-    binstream->m_uiAbsoluteCurrentPos += result;
+    binstream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_NiBinaryStream
 

@@ -659,6 +659,12 @@ public:
 	virtual void GetBufferInfo();
 	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Local8
@@ -684,8 +690,7 @@ void NiStream::ReadLinkID()
 {
 	Local8 uiLinkID;
 	NiBinaryStream* p3982 = m_pkIstr;
-	unsigned __int64 r0 = p3982->DoRead(&uiLinkID, 4);
-	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	p3982->Read(&uiLinkID, 4);
 	Type* v1 = pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
