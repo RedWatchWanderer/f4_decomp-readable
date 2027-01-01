@@ -61,6 +61,20 @@ NiParticlesData::SortData::~SortData()
 
 // @f4 0x141d2f7c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_BSGraphicsUtility {
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 // src: PC_PDB_2019 0x141d2f7c0 (BSGraphics/BSGraphicsUtility.cpp)
 // BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::AddUninitialized()
 
@@ -72,17 +86,11 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
 	unsigned int AddUninitialized()
 	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
+		Functor<A> functor(this);
+		return BSTArrayBase::AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T));
 	}
 };
 
 template unsigned int BSTArray<const NiAVObject*, BSTArrayHeapAllocator>::AddUninitialized();
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_BSGraphicsUtility
+

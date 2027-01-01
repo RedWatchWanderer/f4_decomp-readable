@@ -2301,86 +2301,25 @@ CreationResultFunction::CreationResultFunction(CreationResultLambda0334f482&& _F
 
 // @f4 0x1425cb0a0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a {
-extern char std_Func_impl_vftable_lambda_07bd1a2a[];
-
-struct Lambda {
-    void* eresult;
-};
-
-struct FuncImpl {
-    void* vtable;
-    void* capture;
-    char pad[8];
-    void* self;
-};
-
-FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a(FuncImpl* obj, Lambda* _Func)
+// The lambda that hands the result to the waiting caller.
+struct ResultLambda
 {
-    try
-    {
-        FuncImpl* impl;
-        if (obj)
-        {
-            obj->vtable = std_Func_impl_vftable_lambda_07bd1a2a;
-            obj->capture = _Func->eresult;
-            impl = obj;
-        }
-        else
-        {
-            impl = 0;
-        }
-        obj->self = impl;
-        return obj;
-    }
-    catch (...)
-    {
-        __assume(0);
-    }
-}
+    BSPlatform::BNetResult* presult;
+    void operator()(BSPlatform::BNetResult aeResult, unsigned __int64) const { *presult = aeResult; }
+};
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a
+template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a::ResultLambda&&);
 
 // @f4 0x1425cb100  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f {
-extern char std_Func_impl_vftable_lambda_0bac696f[];
-
-struct Lambda
+// The lambda that hands the result to the waiting caller.
+struct ResultLambda
 {
-    void* eresult;
+    BSPlatform::BNetResult* presult;
+    void operator()(BSPlatform::BNetResult aeResult, unsigned __int64) const { *presult = aeResult; }
 };
-
-struct FuncImpl
-{
-    void* vtable;
-    void* capture;
-    char pad[8];
-    void* self;
-};
-
-// src: PC_PDB_2019 0x1425cb100
-FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f(FuncImpl* obj, Lambda* _Func)
-{
-    try
-    {
-        FuncImpl* impl;
-        if (obj)
-        {
-            obj->vtable = std_Func_impl_vftable_lambda_0bac696f;
-            obj->capture = _Func->eresult;
-            impl = obj;
-        }
-        else
-        {
-            impl = 0;
-        }
-        obj->self = impl;
-        return obj;
-    }
-    catch (...)
-    {
-        __assume(0);
-    }
-}
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f
+template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f::ResultLambda&&);
 
 // @f4 0x1425cb140  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager_2 {
@@ -2737,126 +2676,36 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 
 // @f4 0x1425cb780  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a {
-extern char std_Func_impl_vftable_lambda_a48f425a[];
-
-struct Lambda {
-    void* eresult;
-};
-
-struct FuncImpl {
-    void* vtable;
-    void* capture;
-    char pad[8];
-    void* self;
-};
-
-FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a(FuncImpl* obj, Lambda* _Func)
+// The lambda that hands the result to the waiting caller.
+struct ResultLambda
 {
-    try
-    {
-        FuncImpl* impl;
-        if (obj)
-        {
-            obj->vtable = std_Func_impl_vftable_lambda_a48f425a;
-            obj->capture = _Func->eresult;
-            impl = obj;
-        }
-        else
-        {
-            impl = 0;
-        }
-        obj->self = impl;
-        return obj;
-    }
-    catch (...)
-    {
-        __assume(0);
-    }
-}
+    BSPlatform::BNetResult* presult;
+    void operator()(BSPlatform::BNetResult aeResult, unsigned __int64) const { *presult = aeResult; }
+};
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a
+template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a::ResultLambda&&);
 
 // @f4 0x1425cb7e0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae {
-extern char std_Func_impl_vftable_lambda_a4dff8ae[];
-
-struct Lambda
+// The lambda that hands the result to the waiting caller.
+struct ResultLambda
 {
-    void* eresult;
+    BSPlatform::BNetResult* presult;
+    void operator()(BSPlatform::BNetResult aeResult, unsigned __int64) const { *presult = aeResult; }
 };
-
-struct FuncImpl
-{
-    void* vtable;
-    void* capture;
-    char pad[8];
-    void* self;
-};
-
-// src: PC_PDB_2019 0x1425cb7e0
-FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae(FuncImpl* obj, Lambda* _Func)
-{
-    try
-    {
-        FuncImpl* impl;
-        if (obj)
-        {
-            obj->vtable = std_Func_impl_vftable_lambda_a4dff8ae;
-            obj->capture = _Func->eresult;
-            impl = obj;
-        }
-        else
-        {
-            impl = 0;
-        }
-        obj->self = impl;
-        return obj;
-    }
-    catch (...)
-    {
-        __assume(0);
-    }
-}
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae
+template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae::ResultLambda&&);
 
 // @f4 0x1425cb840  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384 {
-extern char std_Func_impl_vftable_lambda_a9ebd384[];
-
-struct Lambda {
-    void* eresult;
-};
-
-struct FuncImpl {
-    void* vtable;
-    void* capture;
-    char pad[8];
-    void* self;
-};
-
-FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384(FuncImpl* obj, Lambda* _Func)
+// The lambda that hands the result to the waiting caller.
+struct ResultLambda
 {
-    try
-    {
-        FuncImpl* impl;
-        if (obj)
-        {
-            obj->vtable = std_Func_impl_vftable_lambda_a9ebd384;
-            obj->capture = _Func->eresult;
-            impl = obj;
-        }
-        else
-        {
-            impl = 0;
-        }
-        obj->self = impl;
-        return obj;
-    }
-    catch (...)
-    {
-        __assume(0);
-    }
-}
+    BSPlatform::BNetResult* presult;
+    void operator()(BSPlatform::BNetResult aeResult, unsigned __int64) const { *presult = aeResult; }
+};
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384
+template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384::ResultLambda&&);
 
 // @f4 0x1425cb8c0  VC/functional:673
 namespace ns_std_function_ctor_lambda_ac270bf7 {

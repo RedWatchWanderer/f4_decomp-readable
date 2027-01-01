@@ -259,13 +259,27 @@ template class BSTArrayCopy<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocato
 
 // @f4 0x142571480  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSStringT {
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 // src: PC_PDB_2019 0x142571480
 // bool BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
 
 
 // BSTArrayBase::SetAllocSize, 0x141b10f40: not declared in the shared header, so the helper is
 // called as a free function on the base subobject.
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const IAllocatorFunctor& functor,
 				   unsigned int capacity, unsigned int allocSize, unsigned int itemSize);
 
 class BSStringT
@@ -279,16 +293,9 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
 	bool SetAllocSize(unsigned int aiAllocSize)
 	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
+		Functor<A> functor(this);
+		return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
 													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
 	}
 };
 
@@ -297,13 +304,27 @@ template bool BSTArray<BSStringT, BSTArrayHeapAllocator>::SetAllocSize(unsigned 
 
 // @f4 0x1425714d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetAllocSize {
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 // src: PC_PDB_2019 0x1425714d0
 // bool BSTArray<BSPlatform::BNetImage,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
 
 
 // BSTArrayBase::SetAllocSize, 0x141b10f40: not declared in the shared header, so the helper is
 // called as a free function on the base subobject.
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const IAllocatorFunctor& functor,
 				   unsigned int capacity, unsigned int allocSize, unsigned int itemSize);
 
 namespace BSPlatform
@@ -320,16 +341,9 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
 	bool SetAllocSize(unsigned int aiAllocSize)
 	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
+		Functor<A> functor(this);
+		return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
 													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
 	}
 };
 
@@ -382,13 +396,27 @@ template bool BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAlloc
 
 // @f4 0x1425715c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetAllocSize {
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 // src: PC_PDB_2019 0x1425715c0
 // bool BSTArray<BSPlatform::BSUserContent::DLC,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
 
 
 // BSTArrayBase::SetAllocSize, 0x141b10f40: not declared in the shared header, so the helper is
 // called as a free function on the base subobject.
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const IAllocatorFunctor& functor,
 				   unsigned int capacity, unsigned int allocSize, unsigned int itemSize);
 
 namespace BSPlatform
@@ -408,18 +436,12 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
 	bool SetAllocSize(unsigned int aiAllocSize)
 	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
+		Functor<A> functor(this);
+		return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
 													 + sizeof(BSTArrayHeapAllocator)), functor, capacity, aiAllocSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
 	}
 };
 
 template bool BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetAllocSize
+

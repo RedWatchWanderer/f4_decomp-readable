@@ -22121,7 +22121,6 @@
 }
 ],
 "symbols":{
-"??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "?AddBack@?$BSTList@PEAUTargetHandle@RenderTargetManager@BSGraphics@ns_BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties@@VBSTListHeapAllocator@4@@ns_BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties@@QEAA_NAEBQEAUTargetHandle@RenderTargetManager@BSGraphics@2@@Z":"0x141d34660",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
@@ -22248,7 +22247,10 @@
 "MemoryManager_Instance_uiinitFence":"0x1438cce00",
 "MemoryManager_UpdateInitState":"0x141b0f450",
 "__ImageBase":"0x140000000",
-"_tls_index":"0x1467347b4"
+"_tls_index":"0x1467347b4",
+"??_7?$Functor@VBSTArrayHeapAllocator@@@ns_BSTArray_AddUninitialized_CubeMapRenderTargetProperties@@6B@":"0x142c4a948",
+"??_7?$Functor@VBSTArrayHeapAllocator@@@ns_BSTArray_AddUninitialized_DepthStencilTargetProperties@@6B@":"0x142c4a948",
+"??_7?$Functor@VBSTArrayHeapAllocator@@@ns_BSTArray_AddUninitialized_RenderTargetProperties@@6B@":"0x142c4a948"
 }
 },
 {
@@ -24193,7 +24195,6 @@
 ],
 "symbols":{
 "??1BSTObjectArenaScrapAllocBase@ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor@@QEAA@XZ":"0x141b13890",
-"??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?BSStringT_char_10_FixedLengthMemoryManagementPol_Set@ns_BSStaticStringT_10_ctor@@YAXPEAUObject@1@_KI@Z":"0x141d30490",
 "?BSStringT_char_10_FixedLengthMemoryManagementPol_Set@ns_BSStringT_char_10_FixedLengthMemoryManagementPol_ctor@@YAXPEAUObject@1@_KI@Z":"0x141d30490",
@@ -24219,7 +24220,8 @@
 "__imp_memmove_s":"0x142c18040",
 "__real@3727c5ac":"0x142c89518",
 "__real@b727c5ac":"0x142e1bf00",
-"__xmm@3f8000003f8000003f8000003f800000":"0x142c48f60"
+"__xmm@3f8000003f8000003f8000003f800000":"0x142c48f60",
+"??_7?$Functor@VBSTArrayHeapAllocator@@@ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_BSGraphicsUtility@@6B@":"0x142c4a948"
 }
 },
 {

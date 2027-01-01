@@ -182,53 +182,31 @@ uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t a
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425c43d0  bsplatform/BSCreationClubManager.cpp:235
-extern unsigned char std_Func_impl_vftable_lambda_a48f425a[];
-
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
-__int64 BSPlatform_BSCreationClubManager_PurchaseCreationAsync(__int64, __int64, __int64);
+__int64 BSPlatform_BSCreationClubManager_PurchaseCreationAsync(__int64, __int64, std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
+// Sends the request and waits for its answer.
 int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCreation)
 {
-    __int64 lframe[4];
-    __int64 parent;
-    __int64 acct;
-    __int64 uirequestId;
-    int eresult;
-
-    try
+    BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
+    __int64 parent = *(__int64*)self;
+    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
     {
-        eresult = 4;
-        parent = *(__int64*)self;
-        if (parent != 0)
+        __int64 acct = *(__int64*)(self + 8);
+        if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            if (*(unsigned char*)(parent + 0xa) != 0)
+            __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
+                [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
+            if (uirequestId != -1)
             {
-                acct = *(__int64*)(self + 8);
-                if (acct != 0)
-                {
-                    if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
-                    {
-                        lframe[0] = (__int64)std_Func_impl_vftable_lambda_a48f425a;
-                        lframe[1] = (__int64)&eresult;
-                        lframe[3] = (__int64)&lframe[0];
-                        uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation, (__int64)&lframe[0]);
-                        if (uirequestId != -1)
-                        {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
-                            return eresult;
-                        }
-                        return BSPlatform::BNET_INVALID_REQUEST_ID;
-                    }
-                }
+                BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
+                return eresult;
             }
+            return BSPlatform::BNET_INVALID_REQUEST_ID;
         }
-        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
-    catch (...)
-    {
-        throw;
-    }
+    return BSPlatform::BNET_NOT_LOGGED_IN;
 }
 
 // @f4 0x1425c4480  bsplatform/BSCreationClubManager.cpp:270
@@ -699,16 +677,15 @@ namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements {
 // src: PC_PDB_2019 0x1425c4a80
 
 namespace BSPlatform {
-enum BNetResult { BNET_SUCCESS = 0, BNET_IN_PROGRESS = 1, BNET_INVALID_REQUEST_ID = 2, BNET_NOT_LOGGED_IN = 7 };
+using ::BSPlatform::BNetResult;
 struct BSBethesdaPlatform;
 struct BSBNetAccountManager;
 struct BSCreationClubManager;
 }
 
-extern "C" const void* const std_Func_impl_vftable_lambda_0bac696f;
-extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* accountManager, bool b) throw(...);
-extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(void* pThis, void* fn) throw(...);
-extern "C" BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request) throw(...);
+extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* accountManager, bool b);
+extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(void* pThis, std::function<void(::BSPlatform::BNetResult, unsigned __int64)> aCallback);
+extern "C" ::BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request);
 
 namespace BSPlatform {
 
@@ -717,42 +694,24 @@ struct BSCreationClubManager
     void* pParent;
     BSBNetAccountManager* pAccountManager;
     char pad[0x20];
-    BNetResult RefreshBNetEntitlements() throw(...);
+    BNetResult RefreshBNetEntitlements();
 };
 
-// std::function's inline _Func_impl frame for a one-pointer callable.
-struct FuncFrame
+// Sends the request and waits for its answer.
+BNetResult BSCreationClubManager::RefreshBNetEntitlements()
 {
-    void* vptr;   // _Func_impl vftable
-    void* arg;    // captured &eresult
-    char  pad[0x8];
-    void* _Impl;   // _Ptr back-pointer
-};
-
-BNetResult BSCreationClubManager::RefreshBNetEntitlements() throw(...)
-{
-    BNetResult eresult = (BNetResult)4;
-    try
+    BNetResult eresult = ::BSPlatform::BNET_UNKNOWN_ERROR;
+    if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
-        if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
+        unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(this, [&eresult](BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
+        if (uirequestId != (unsigned long long)-1)
         {
-            FuncFrame frame;
-            frame.vptr = (void*)&std_Func_impl_vftable_lambda_0bac696f;
-            frame.arg = &eresult;
-            frame._Impl = &frame;
-            unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(this, &frame);
-            if (uirequestId != (unsigned long long)-1)
-            {
-                BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
-                return eresult;
-            }
-            return BNET_INVALID_REQUEST_ID;
+            BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
+            return eresult;
         }
+        return ::BSPlatform::BNET_INVALID_REQUEST_ID;
     }
-    catch (...)
-    {
-    }
-    return BNET_NOT_LOGGED_IN;
+    return ::BSPlatform::BNET_NOT_LOGGED_IN;
 }
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements
@@ -992,16 +951,15 @@ namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements {
 // src: PC_PDB_2019 0x1425c4d70
 
 namespace BSPlatform {
-enum BNetResult { BNET_SUCCESS = 0, BNET_IN_PROGRESS = 1, BNET_INVALID_REQUEST_ID = 2, BNET_NOT_LOGGED_IN = 7 };
+using ::BSPlatform::BNetResult;
 struct BSBethesdaPlatform;
 struct BSBNetAccountManager;
 struct BSCreationClubManager;
 }
 
-extern "C" const void* const std_Func_impl_vftable_lambda_686312c7;
-extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* accountManager, bool b) throw(...);
-extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(void* pThis, void* fn) throw(...);
-extern "C" BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request) throw(...);
+extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* accountManager, bool b);
+extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(void* pThis, std::function<void(::BSPlatform::BNetResult, unsigned __int64)> aCallback);
+extern "C" ::BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request);
 
 namespace BSPlatform {
 
@@ -1010,42 +968,24 @@ struct BSCreationClubManager
     void* pParent;
     BSBNetAccountManager* pAccountManager;
     char pad[0x20];
-    BNetResult RefreshSteamEntitlements() throw(...);
+    BNetResult RefreshSteamEntitlements();
 };
 
-// std::function's inline _Func_impl frame for a one-pointer callable.
-struct FuncFrame
+// Sends the request and waits for its answer.
+BNetResult BSCreationClubManager::RefreshSteamEntitlements()
 {
-    void* vptr;   // _Func_impl vftable
-    void* arg;    // captured &eresult
-    char  pad[0x8];
-    void* _Impl;   // _Ptr back-pointer
-};
-
-BNetResult BSCreationClubManager::RefreshSteamEntitlements() throw(...)
-{
-    BNetResult eresult = (BNetResult)4;
-    try
+    BNetResult eresult = ::BSPlatform::BNET_UNKNOWN_ERROR;
+    if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
-        if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
+        unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(this, [&eresult](BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
+        if (uirequestId != (unsigned long long)-1)
         {
-            FuncFrame frame;
-            frame.vptr = (void*)&std_Func_impl_vftable_lambda_686312c7;
-            frame.arg = &eresult;
-            frame._Impl = &frame;
-            unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(this, &frame);
-            if (uirequestId != (unsigned long long)-1)
-            {
-                BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
-                return eresult;
-            }
-            return BNET_INVALID_REQUEST_ID;
+            BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
+            return eresult;
         }
+        return ::BSPlatform::BNET_INVALID_REQUEST_ID;
     }
-    catch (...)
-    {
-    }
-    return BNET_NOT_LOGGED_IN;
+    return ::BSPlatform::BNET_NOT_LOGGED_IN;
 }
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements
@@ -1238,13 +1178,12 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::RefreshSteamEntitlemen
 
 // @f4 0x1425c52e0  bsplatform/BSCreationClubManager.cpp:660
 namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4Entitlements {
-extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data(void*, int);
-extern uint8_t std_Func_impl_vftable_lambda_7f629fda[];
+__declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data(std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback, int);
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 
 struct BSBethesdaPlatform {
     uint8_t pad[0xa];
-    uint8_t bInitialized; // +0xa
+    uint8_t flag; // +0xa
 };
 
 struct BSCreationClubManager {
@@ -1253,27 +1192,12 @@ struct BSCreationClubManager {
     uint8_t pad[0x20];     // +0x10
 };
 
-struct Callback {
-    void* vftable;     // +0x0
-    void* context;     // +0x8
-    uint8_t pad[0x8];  // +0x10
-    void* self;        // +0x18
-};
-
 int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManager* self)
 {
-    int eresult = BSPlatform::BNET_UNKNOWN_ERROR;
-    try {
-        if (self->pParent && self->pParent->bInitialized && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
-            Callback cb;
-            cb.vftable = std_Func_impl_vftable_lambda_7f629fda;
-            cb.context = &eresult;
-            cb.self = &cb.vftable;
-            BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data(&cb, 0);
-            return BSPlatform::BNET_INVALID_REQUEST_ID;
-        }
-    } catch (...) {
-        throw;
+    BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
+    if (self->pParent && self->pParent->flag && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
+        BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data([&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; }, 0);
+        return BSPlatform::BNET_INVALID_REQUEST_ID;
     }
     return BSPlatform::BNET_NOT_LOGGED_IN;
 }
@@ -1316,13 +1240,12 @@ int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* conte
 
 // @f4 0x1425c53c0  bsplatform/BSCreationClubManager.cpp:725
 namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements {
-extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data(void*, int);
-extern uint8_t std_Func_impl_vftable_lambda_07bd1a2a[];
+__declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data(std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback, int);
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 
 struct BSBethesdaPlatform {
     uint8_t pad[0xa];
-    uint8_t bInitialized; // +0xa
+    uint8_t flag; // +0xa
 };
 
 struct BSCreationClubManager {
@@ -1331,27 +1254,12 @@ struct BSCreationClubManager {
     uint8_t pad[0x20];     // +0x10
 };
 
-struct Callback {
-    void* vftable;     // +0x0
-    void* context;     // +0x8
-    uint8_t pad[0x8];  // +0x10
-    void* self;        // +0x18
-};
-
 int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubManager* self)
 {
-    int eresult = BSPlatform::BNET_UNKNOWN_ERROR;
-    try {
-        if (self->pParent && self->pParent->bInitialized && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
-            Callback cb;
-            cb.vftable = std_Func_impl_vftable_lambda_07bd1a2a;
-            cb.context = &eresult;
-            cb.self = &cb.vftable;
-            BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data(&cb, 0);
-            return BSPlatform::BNET_INVALID_REQUEST_ID;
-        }
-    } catch (...) {
-        throw;
+    BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
+    if (self->pParent && self->pParent->flag && self->pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(self->pAccountManager, true)) {
+        BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data([&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; }, 0);
+        return BSPlatform::BNET_INVALID_REQUEST_ID;
     }
     return BSPlatform::BNET_NOT_LOGGED_IN;
 }
@@ -2382,103 +2290,59 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations
 
 // @f4 0x1425c7b20  bsplatform/BSCreationClubManager.cpp:1791
-extern unsigned char std_Func_impl_vftable_lambda_a4dff8ae[];
-
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
-__int64 BSPlatform_BSCreationClubManager_UpdateCreationAsync(__int64, __int64, __int64);
+__int64 BSPlatform_BSCreationClubManager_UpdateCreationAsync(__int64, __int64, std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
+// Sends the request and waits for its answer.
 int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCreation)
 {
-    __int64 lframe[4];
-    __int64 parent;
-    __int64 acct;
-    __int64 uirequestId;
-    int eresult;
-
-    try
+    BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
+    __int64 parent = *(__int64*)self;
+    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
     {
-        eresult = 4;
-        parent = *(__int64*)self;
-        if (parent != 0)
+        __int64 acct = *(__int64*)(self + 8);
+        if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            if (*(unsigned char*)(parent + 0xa) != 0)
+            __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
+                [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
+            if (uirequestId != -1)
             {
-                acct = *(__int64*)(self + 8);
-                if (acct != 0)
-                {
-                    if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
-                    {
-                        lframe[0] = (__int64)std_Func_impl_vftable_lambda_a4dff8ae;
-                        lframe[1] = (__int64)&eresult;
-                        lframe[3] = (__int64)&lframe[0];
-                        uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation, (__int64)&lframe[0]);
-                        if (uirequestId != -1)
-                        {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
-                            return eresult;
-                        }
-                        return BSPlatform::BNET_INVALID_REQUEST_ID;
-                    }
-                }
+                BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
+                return eresult;
             }
+            return BSPlatform::BNET_INVALID_REQUEST_ID;
         }
-        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
-    catch (...)
-    {
-        throw;
-    }
+    return BSPlatform::BNET_NOT_LOGGED_IN;
 }
 
 // @f4 0x1425c8070  bsplatform/BSCreationClubManager.cpp:1897
-extern unsigned char std_Func_impl_vftable_lambda_a9ebd384[];
-
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
-__int64 BSPlatform_BSCreationClubManager_DeleteCreationAsync(__int64, __int64, __int64);
+__int64 BSPlatform_BSCreationClubManager_DeleteCreationAsync(__int64, __int64, std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
+// Sends the request and waits for its answer.
 int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apContentId)
 {
-    __int64 lframe[4];
-    __int64 parent;
-    __int64 acct;
-    __int64 uirequestId;
-    int eresult;
-
-    try
+    BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
+    __int64 parent = *(__int64*)self;
+    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
     {
-        eresult = 4;
-        parent = *(__int64*)self;
-        if (parent != 0)
+        __int64 acct = *(__int64*)(self + 8);
+        if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            if (*(unsigned char*)(parent + 0xa) != 0)
+            __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
+                [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
+            if (uirequestId != -1)
             {
-                acct = *(__int64*)(self + 8);
-                if (acct != 0)
-                {
-                    if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
-                    {
-                        lframe[0] = (__int64)std_Func_impl_vftable_lambda_a9ebd384;
-                        lframe[1] = (__int64)&eresult;
-                        lframe[3] = (__int64)&lframe[0];
-                        uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId, (__int64)&lframe[0]);
-                        if (uirequestId != -1)
-                        {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
-                            return eresult;
-                        }
-                        return BSPlatform::BNET_INVALID_REQUEST_ID;
-                    }
-                }
+                BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
+                return eresult;
             }
+            return BSPlatform::BNET_INVALID_REQUEST_ID;
         }
-        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
-    catch (...)
-    {
-        throw;
-    }
+    return BSPlatform::BNET_NOT_LOGGED_IN;
 }
 
 // @f4 0x1425c8120  bsplatform/BSCreationClubManager.cpp:1932
