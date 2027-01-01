@@ -68,6 +68,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/TESQuest.h"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -1253,7 +1254,7 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
                         apOutGroupFORM->iFormID = 10;
                         apOutGroupFORM->form = value1321;
                         const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
-                        const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1471 + 0x14);
+                        const uint32_t value1511 = reinterpret_cast<TESQuest*>(value1471)->iFormID;
                         apOutGroupFORM->length = 0;
                         apOutGroupFORM->iVersionControl = 0;
                         apOutGroupFORM->flags = value1511;

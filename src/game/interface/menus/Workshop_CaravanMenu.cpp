@@ -1876,6 +1876,20 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 
 // @f4 0x140c03e30  game/interface/menus/Workshop_CaravanMenu.h:41
 namespace ns_nsWS_Caravan_MessageData_Clear {
+namespace nsWS_Caravan
+{
+struct MessageData
+{
+    char pad0[0x20];
+    uint64_t pResultKW; // +0x20
+    uint64_t apIncludeList; // +0x28
+    uint64_t apExcludeList; // +0x30
+    uint64_t pHighlightLoc; // +0x38
+    uint64_t spVM; // +0x40
+    unsigned int uiStackID; // +0x48
+};
+}
+
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 class IVirtualMachine {
 public:
@@ -1887,19 +1901,20 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
+    nsWS_Caravan::MessageData* pMessageData = reinterpret_cast<nsWS_Caravan::MessageData*>(self);
     *reinterpret_cast<uint32_t*>(self + 0x18) = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    pMessageData->pResultKW = static_cast<uint64_t>(0);
+    pMessageData->apIncludeList = static_cast<uint64_t>(0);
+    pMessageData->apExcludeList = static_cast<uint64_t>(0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (oldVm == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
-        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+        pMessageData->uiStackID = 0;
+        pMessageData->pHighlightLoc = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    pMessageData->spVM = static_cast<uint64_t>(0);
     const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(oldVm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;

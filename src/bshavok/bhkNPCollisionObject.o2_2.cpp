@@ -18,6 +18,12 @@
 
 // @f4 0x141d82040  bshavok/bhkNPCollisionObject.cpp:1185
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
+struct bhkPhysicsSystem
+{
+    char pad0[0x18];
+    void* spSystemInstance; // +0x18
+};
+
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkNPCollisionObject_AccessBody(void* self);
 
@@ -53,7 +59,7 @@ struct bhkNPCollisionObject {
 extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPCollisionObject* arColObj)
 {
     void* p = arColObj->spSystem;
-    if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
+    if (p != nullptr && reinterpret_cast<bhkPhysicsSystem*>(p)->spSystemInstance != nullptr) {
         if (bhkNPCollisionObject_GetBody(arColObj) != nullptr) {
             Inner* r = static_cast<Inner*>(bhkNPCollisionObject_AccessBody(arColObj));
             r->m_userData = 0;

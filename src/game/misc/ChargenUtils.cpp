@@ -1828,6 +1828,12 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
 
 // @f4 0x140cadd70  game/misc/ChargenUtils.cpp:535
 namespace ns_BGSChargenUtils_GetFacialBoneRegionID {
+struct TESNPC
+{
+    char pad0[0x1B8];
+    void* pFormRace; // +0x1B8
+};
+
 struct FacialBoneRegion { char pad00[0x88]; unsigned int uiID; };   // the members used here
 
 extern "C" uint32_t TESActorBase_GetSex(void* self);
@@ -1836,7 +1842,7 @@ extern "C" FacialBoneRegion* TESRace_GetFacialBoneRegionByIndex(void* self, uint
 extern "C" int BGSChargenUtils_GetFacialBoneRegionID(const BGSChargenUtils* self, uint32_t auiIndex)
 {
     void* p = self->pTargetNPC;
-    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x1b8);
+    void* q = reinterpret_cast<TESNPC*>(p)->pFormRace;
     uint32_t v = TESActorBase_GetSex(p);
     FacialBoneRegion* pregion = TESRace_GetFacialBoneRegionByIndex(q, v, auiIndex);
     if (pregion != nullptr) {
@@ -4055,6 +4061,18 @@ void* BGSChargenUtils_GetSkinToneColor_Object::BGSChargenUtils_GetSkinToneColor(
 
 // @f4 0x140caf8d0  game/misc/ChargenUtils.cpp:1171
 namespace ns_BGSChargenUtils_GetSkinToneColorIndex {
+namespace BGSCharacterTint
+{
+namespace Template
+{
+struct Palette
+{
+    char pad0[0x1C];
+    unsigned short usUniqueID; // +0x1C
+};
+}
+}
+
 __int64 BGSCharacterTint_Entries_GetEntryByID(__int64, int);
 
 int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
@@ -4072,7 +4090,7 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
     __int64 ptr = *(__int64 *)&((fields::BGSChargenUtils *)obj)->pSkinToneCustomizationPalette;
     unsigned int uiindex = value | -1;
     if (ptr != 0) {
-        value2 = *(unsigned short*)(ptr + 0x1c);
+        value2 = reinterpret_cast<BGSCharacterTint::Template::Palette*>(ptr)->usUniqueID;
         tintingData = *(__int64*)((char*)*(__int64 *)&((fields::BGSChargenUtils *)obj)->pTargetNPC + 0x300);
         if (tintingData == 0) goto done;
         ptr2 = BGSCharacterTint_Entries_GetEntryByID(tintingData, value2);
@@ -4711,6 +4729,15 @@ unsigned int BGSChargenUtils::GetFacePartCustomizationGroupIndexFromBoneRegion(u
 // @f4 0x140cafd70  game/misc/ChargenUtils.cpp:1344
 namespace ns_BGSChargenUtils_GetFacePartCustomizationEntryValue {
 // A refcounted element with a virtual value accessor.  src: reasoned name
+namespace BGSCharacterTint
+{
+struct Entry
+{
+    char pad0[0x12];
+    unsigned char cTintingValue; // +0x12
+};
+}
+
 class Entry
 {
 public:
@@ -4769,7 +4796,7 @@ float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex
         {
             void* pentry = BGSCharacterTint_Entries_GetEntryByID(pTable, pElement->usUniqueID);
             if (pentry != NULL)
-                return (float)*(uint8_t*)((char*)pentry + 0x12) * 0.01f;
+                return (float)reinterpret_cast<BGSCharacterTint::Entry*>(pentry)->cTintingValue * 0.01f;
         }
 
         return pElement->GetDefaultValue();

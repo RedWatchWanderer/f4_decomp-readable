@@ -54,9 +54,15 @@ BGSColorForm* BGSColorForm_ctor(BGSColorForm* apThis)
 
 // @f4 0x1404a8810  shared/tesforms/gameplay/BGSColorForm.cpp:32
 // src: PDB 1.10.155 name BGSColorForm::InitializeData; description (ours): initializes the selected object fields to their observed default values.
+struct BGSColorForm
+{
+    char pad0[0x40];
+    unsigned int uiFlags; // +0x40
+};
+
 void BGSColorForm_InitializeData(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 64) = 0;
+    reinterpret_cast<BGSColorForm*>(fields)->uiFlags = 0;
 }
 
 // @f4 0x1404a8820  shared/tesforms/gameplay/BGSColorForm.cpp:39

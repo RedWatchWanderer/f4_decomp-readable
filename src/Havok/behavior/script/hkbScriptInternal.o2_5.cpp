@@ -74,6 +74,18 @@ void Debugger::Init(void* allocator, void* allocatorUserData)
 
 // @f4 0x141a12400  Havok/script/vm/debugger/Debugger.cpp:326
 namespace ns_hkbInternal_hks_Debugger_UnRegister {
+namespace hkbInternal
+{
+namespace hks
+{
+struct HksGlobal
+{
+    char pad0[0x498];
+    uint64_t m_debugger; // +0x498
+};
+}
+}
+
 struct DebugInstance
 {
     uint64_t unk00;
@@ -124,7 +136,7 @@ void hkbInternal_hks_Debugger_UnRegister(Debugger* owner, hkbInternal_hks_DebugI
             *link = node->m_next;
             void* inner = instance->m_mainState;
             void* slot = *(void**)((uint8_t*)inner + 0x10);
-            *(uint64_t*)((uint8_t*)slot + 0x498) = 0;
+            reinterpret_cast<hkbInternal::hks::HksGlobal*>(slot)->m_debugger = 0;
             hkbInternal_hks_DebugInstance_dtor(node);
             hkbInternal_hks_Debugger_Allocate(owner, node, (void*)0x508, 0);
             return;
@@ -10953,9 +10965,25 @@ void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_dtor
 
 // @f4 0x141a22460  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:108
+namespace hkbInternal
+{
+namespace hks
+{
+struct CodeGenerator
+{
+    char pad0[0x7DC0];
+    __int64 m_fungenStack_m_firstNode; // +0x7DC0
+    char pad7DC8[0x8];
+    __int64 m_fungenStack_m_bufferCurrentPlace; // +0x7DD0
+    __int64 m_fungenStack_m_bufferNextPlace; // +0x7DD8
+};
+}
+}
+
 typedef void (*Callback)(__int64, __int64);
 void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
 {
+    hkbInternal::hks::CodeGenerator* pCodeGenerator = reinterpret_cast<hkbInternal::hks::CodeGenerator*>(obj);
     __int64 ptr;
     __int64 cursor;
     __int64 value3;
@@ -10967,8 +10995,8 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
         ((Callback)value)(*(__int64*)(obj + 0x10), parseResult);
         return;
     }
-    if (*(__int64*)(obj + 0x7dd0) != 0) {
-        ptr = *(__int64*)(obj + 0x7dc0);
+    if (pCodeGenerator->m_fungenStack_m_bufferCurrentPlace != 0) {
+        ptr = pCodeGenerator->m_fungenStack_m_firstNode;
         cursor = *(__int64*)(ptr + 0x7840);
         if (cursor != 0) {
             again:
@@ -11013,7 +11041,7 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
                 cursor += 7696;
             }
             done3:
-            if (cursor != *(__int64*)(obj + 0x7dd8)) {
+            if (cursor != pCodeGenerator->m_fungenStack_m_bufferNextPlace) {
                 if (cursor != 0) goto again;
             }
         }

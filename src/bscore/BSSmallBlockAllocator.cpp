@@ -1292,6 +1292,13 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
 
 // @f4 0x141b1cd20  bscore/BSSmallBlockAllocator.cpp:700
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
+struct BSSmallBlockAllocator
+{
+    char pad0[0x1250];
+    uint64_t pMegaBlockPageList; // +0x1250
+    uint64_t pMegaBlockCurrAlloc; // +0x1258
+};
+
 void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
     *reinterpret_cast<uint64_t*>(apPage + 0x8) = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
@@ -1315,11 +1322,11 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
                 *reinterpret_cast<uint64_t*>(left + 0x1fffe8) = apOwner;
                 const uint64_t value21 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 *reinterpret_cast<uint64_t*>(value21 + 0x1fffe0) = apOwner;
-                *reinterpret_cast<uint64_t*>(self + 0x1250) = apOwner;
+                reinterpret_cast<BSSmallBlockAllocator*>(self)->pMegaBlockPageList = apOwner;
                 *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
                 const uint64_t value25 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
                 if (value25 == 0) {
-                    *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
+                    reinterpret_cast<BSSmallBlockAllocator*>(self)->pMegaBlockCurrAlloc = apOwner;
                     return;
                 }
                 return;

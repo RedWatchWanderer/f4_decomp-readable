@@ -3649,12 +3649,23 @@ int AssetVisitor::BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_F
 
 // @f4 0x14275e330  bsscript/BSScriptInternalVirtualMachine.cpp:120
 namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack {
+namespace BSScript
+{
+namespace Internal
+{
+struct SuspendedStack
+{
+    uint64_t pStack; // +0x0
+};
+}
+}
+
 uint64_t BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Stack_DumpDebugInfo_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = reinterpret_cast<BSScript::Internal::SuspendedStack*>(arg2)->pStack;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x58);
     if (value2 != 0) {
         return BSContainer::Continue;

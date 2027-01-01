@@ -1370,7 +1370,7 @@ uint32_t VATS::GetFrontRequestId()
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char abForce1st) {
     void* inner = *&((fields::VATS *)self)->rCameraContext;
-    *(unsigned char*)((char*)inner + 0x6d) = abForce1st;
+    reinterpret_cast<unsigned char&>(reinterpret_cast<VATSCameraContext*>(inner)->bForce1stPerson) = abForce1st;
 }
 
 // @f4 0x140fe2070  game/ai/combat/VATS.cpp:1807

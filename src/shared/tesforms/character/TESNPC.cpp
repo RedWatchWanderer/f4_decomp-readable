@@ -1955,6 +1955,12 @@ TESNPC* TESNPC_GetRootFaceNPC_2(TESNPC* node)
 
 // @f4 0x1405b37d0  shared/tesforms/character/TESNPC.cpp:5766
 namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage {
+struct TESNPC
+{
+    char pad0[0x1C8];
+    void* pSpectatorOverRidePackList; // +0x1C8
+};
+
 class TESNPC;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(void* extraData, void* ref);
@@ -1969,7 +1975,7 @@ extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Ac
             return poverride;
         }
     }
-    return TESNPC_ComputePackage(self, apActor, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1c8));
+    return TESNPC_ComputePackage(self, apActor, self->pSpectatorOverRidePackList);
 }
 }   // namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage
 
@@ -6104,6 +6110,14 @@ void* TESNPC_QDefaultMorphWeight()
 
 // @f4 0x1405bad60  shared/tesforms/character/TESNPC.cpp:2663
 namespace ns_TESNPC_GetObjectVoiceType {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x78];
+    void* pObjectArray_11; // +0x78
+    char pad80[0x8];
+    void* pObjectArray_13; // +0x88
+};
+
 extern "C" int TESActorBase_GetSex(void* self);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
@@ -6125,14 +6139,14 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
         if (TESActorBase_GetSex(self) == SEX_FEMALE) {
             BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-            pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x88);
+            pretvoice = reinterpret_cast<BGSDefaultObjectManager*>(p)->pObjectArray_13;
             if (pretvoice != nullptr) {
                 return pretvoice;
             }
         }
         BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x78);
+        pretvoice = reinterpret_cast<BGSDefaultObjectManager*>(p)->pObjectArray_11;
         if (pretvoice != nullptr) {
             return pretvoice;
         }
@@ -7235,6 +7249,15 @@ TESPackage* TESNPC::ComputePackage(Actor* apActor, BGSListForm* apFormList)
 // @f4 0x1405bdb50  shared/tesforms/character/TESNPC.cpp:6100
 namespace ns_TESNPC_FreeTintingData {
 // src: PC_PDB_2019 0x1405bdb50 (declaration types; members are read and written at byte offsets)
+namespace BGSCharacterTint
+{
+struct Entries
+{
+    char pad0[0x10];
+    unsigned int EntriesA_iSize; // +0x10
+};
+}
+
 
 extern uint8_t BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7402,7 +7425,7 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
                 BGSCharacterTint_Entries_Clear((uint8_t*)t8);
                 if (*(uint64_t*)((uint8_t*)t8) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)t8);
-                    *(uint32_t*)((uint8_t*)t8 + 0x10) = 0;
+                    reinterpret_cast<BGSCharacterTint::Entries*>(t8)->EntriesA_iSize = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(t8 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)t8);

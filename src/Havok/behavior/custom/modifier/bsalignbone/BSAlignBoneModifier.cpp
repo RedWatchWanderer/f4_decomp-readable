@@ -54,6 +54,12 @@ BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : m_targetName(mode)
 
 // @f4 0x141f5b470  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:89
 namespace ns_BSAlignBoneModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -72,7 +78,7 @@ void* BSAlignBoneModifier_ctor(void* memory, const BSAlignBoneModifier* source);
 void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xE0);
+    void* memory = (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockAlloc(0xE0);
     if (memory) {
         return BSAlignBoneModifier_ctor(memory, object);
     }

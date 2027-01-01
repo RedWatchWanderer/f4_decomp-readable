@@ -1455,6 +1455,11 @@ void** CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAtta
 
 // @f4 0x14120ac00  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
+struct CombatPathRequestHover
+{
+    char* spRequest; // +0x0
+};
+
 void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -1464,7 +1469,7 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_Comba
 {
     CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
     *reinterpret_cast<char**>((self + 0x98)) = *reinterpret_cast<char**>(arRequest);
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
@@ -5368,6 +5373,11 @@ template CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationR
 
 // @f4 0x14120ce50  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor {
+struct CombatPathRequestFlyingAttack
+{
+    char* spRequest; // +0x0
+};
+
 void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
 
@@ -5376,7 +5386,7 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestin
 {
     CombatPath_ctor(self, apActor, aParameters);
     *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(arRequest);
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestFlyingAttack*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
@@ -5466,6 +5476,11 @@ CombatPathT* CombatPathT::CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAtt
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack
 
 // @f4 0x14120cf10  game/ai/combat/CombatPath.h:254
+struct CombatPathRequestHover
+{
+    char* spRequest; // +0x0
+};
+
 void CombatPath_ctor(char*, void*, void*);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -5475,7 +5490,7 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNo
 {
     CombatPath_ctor(self, apActor, aParameters);
     *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(arRequest);
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
@@ -11417,13 +11432,19 @@ void CombatPathingGoalPolicyFollow_dtor(CombatPathingGoalPolicyFollow* apThis)
 }   // namespace ns_CombatPathingGoalPolicyFollow_dtor
 
 // @f4 0x141211c00
+struct CombatPathingSolution
+{
+    char pad0[0x8];
+    int32_t fPosition; // +0x8
+};
+
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*, void*);
 
 void* CombatPathingSolution_operator_assign(void* apArg1, void* apArg2)
 {
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<CombatPathingSolution*>(apArg2)->fPosition;
+    reinterpret_cast<CombatPathingSolution*>(apArg1)->fPosition = value;
     return apArg1;
 }
 

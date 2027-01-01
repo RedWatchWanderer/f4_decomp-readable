@@ -316,6 +316,18 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 
 // @f4 0x14005cc80  shared/havok/CellHfCollision.cpp:83
 namespace ns_CellHfCollision_lambda_99ec5571_operator_call {
+struct NiAVObject
+{
+    char pad0[0x100];
+    uint64_t m_spCollisionObject; // +0x100
+};
+
+struct bhkNPCollisionObject
+{
+    char pad0[0x10];
+    uint64_t m_pkSceneObject; // +0x10
+};
+
 class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -368,17 +380,18 @@ public:
 
 uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    const uint64_t value61 = reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->m_pkSceneObject;
+    NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(value61);
     if (value61 != 0) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        const uint64_t value151 = pNiAVObject->m_spCollisionObject;
         if (value151 != 0) {
-            *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
+            pNiAVObject->m_spCollisionObject = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        const uint64_t value501 = pNiAVObject->m_spCollisionObject;
         if (value501 != 0) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
             if (value621 != value61) {
@@ -392,6 +405,18 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
 
 // @f4 0x14005ccf0  shared/havok/CellHfCollision.cpp:87
 namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl {
+struct NiAVObject
+{
+    char pad0[0x100];
+    uint64_t m_spCollisionObject; // +0x100
+};
+
+struct bhkNPCollisionObject
+{
+    char pad0[0x10];
+    uint64_t m_pkSceneObject; // +0x10
+};
+
 class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -444,11 +469,11 @@ public:
 
 uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    const uint64_t value61 = reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->m_pkSceneObject;
     if (value61 != 0) {
         const uint64_t oldCollisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
         if (oldCollisionObject != 0) {
-            *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
+            reinterpret_cast<NiAVObject*>(value61)->m_spCollisionObject = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCollisionObject + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
                 reinterpret_cast<NiRefObject*>(oldCollisionObject)->DeleteThis();

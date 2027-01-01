@@ -1222,6 +1222,12 @@ void Main_OnIdle_PostThreadsProcess()
 
 // @f4 0x140d3b4e0  game/misc/Main.cpp:4832
 namespace ns_Main_UpdateNonRenderSafeAITasks {
+struct ShadowSceneNode
+{
+    char pad0[0x238];
+    void* pBSPortalGraph; // +0x238
+};
+
 extern "C" void TaskQueueInterface_ProcessQueues(void* self, float value, uint32_t count);
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" void BGSStoryEventManager_ProcessEvents(void* self);
@@ -1260,7 +1266,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
     TESObjectCELL_PerformQueuedLoadedRefArrayOperations();
     BGSGrassManager_ProcessAttachQueue(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
     void* p = BSShaderManager_St;
-    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x238);
+    void* q = reinterpret_cast<ShadowSceneNode*>(p)->pBSPortalGraph;
     if (q != nullptr) {
         BSPortalGraph_ProcessQueue(q);
     }

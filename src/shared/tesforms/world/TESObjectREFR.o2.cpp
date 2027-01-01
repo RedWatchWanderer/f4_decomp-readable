@@ -2064,6 +2064,12 @@ extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* apObj
 
 // @f4 0x140416260  shared/tesforms/world/TESObjectREFR.cpp:10742
 namespace ns_TESObjectREFR_lambda_a0a352cc_operator_call {
+struct Actor
+{
+    char pad0[0x300];
+    uint64_t pCurrentProcess; // +0x300
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2088,7 +2094,7 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
             TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apChild);
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             if (value8 != 0) {
-                const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
+                const uint64_t value9 = reinterpret_cast<Actor*>(value8)->pCurrentProcess;
                 if (value9 != 0) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
                     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
@@ -18774,7 +18780,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** visi
         } else {
             void* pnode = this->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {
@@ -18954,7 +18960,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** visi
         } else {
             void* pnode = this->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {

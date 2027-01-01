@@ -1375,7 +1375,7 @@ void IteratorAB_next(__int64 self)
     __int64 v1005;
     v1005 = reinterpret_cast<__int64&>(pThis->m_potentialPtr);
     do {
-        v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
+        v1007 = (unsigned int)(reinterpret_cast<hkAabb16*>(v1003)->m_max[0]);
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));
         if ((int)(v1008) < (int)(v1007)) {
             v1009 = (unsigned int)(*(int*)((char*)(v1003) + 2));

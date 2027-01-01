@@ -2298,6 +2298,12 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
 
 // @f4 0x1410283a0  game/ai/combat/CombatGroup.cpp:2059
 namespace ns_CombatGroup_GetTargetLost {
+struct CombatTarget
+{
+    char pad0[0xC];
+    uint32_t Flags; // +0xC
+};
+
 class Actor;
 class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
@@ -2311,7 +2317,7 @@ extern "C" bool CombatGroup_GetTargetLost(void* self, Actor* arg)
         void* entry = Actor_GetActorHandle(arg, &key);
         void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, entry);
         if (pcombatTarget != nullptr) {
-            result = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xC) >> 0x11) & 1) != 0;
+            result = ((reinterpret_cast<CombatTarget*>(pcombatTarget)->Flags >> 0x11) & 1) != 0;
         }
     }
     return result;

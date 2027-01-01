@@ -6634,6 +6634,12 @@ void TESPackage_GetSecondLocationRadius(void)
 }   // namespace ns_TESPackage_GetSecondLocationRadius
 
 // @f4 0x14071eb10  shared/ai/Package.cpp:9505
+struct GetObjectbyPackObjTypeFunctor
+{
+    char pad0[0x10];
+    unsigned int uiCount; // +0x10
+};
+
 uint64_t TESPackage_FormMatchesPackageObjectType(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
@@ -6644,7 +6650,7 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arI
     if (static_cast<uint8_t>(callResult1) != 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = *reinterpret_cast<const uint64_t*>(arItem);
         const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(callResult2);
+        reinterpret_cast<GetObjectbyPackObjTypeFunctor*>(arg1)->uiCount = static_cast<uint32_t>(callResult2);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;

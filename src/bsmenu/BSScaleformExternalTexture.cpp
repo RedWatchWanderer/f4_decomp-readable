@@ -239,7 +239,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t self, uint64_t arName, uint64_t auiTarget)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(auiTarget);
+    reinterpret_cast<fields::BSScaleformExternalTexture*>(self)->uiRenderTarget = static_cast<uint32_t>(auiTarget);
     BSFixedString_operator_assign((self + 16));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x28);
     return BSScaleformImageLoader_AddTexture(value4, self);

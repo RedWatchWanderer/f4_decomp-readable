@@ -2626,7 +2626,7 @@ int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visi
         }
         void* pnode = this->IsNode();
         if (pnode) {
-            uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+            uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
             if (icount != 0) {
                 do {
                     if (econtrol == 1) {

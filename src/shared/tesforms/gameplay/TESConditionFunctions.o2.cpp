@@ -2173,6 +2173,12 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm*
 
 // @f4 0x1404dd760  shared/tesforms/gameplay/TESConditionFunctions.cpp:252
 namespace ns_FindAliasWithScript_operator_call {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    int64_t pOwningQuest; // +0x10
+};
+
 class MemoryManager;
 namespace BSScript {
 class Object;
@@ -2209,7 +2215,7 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
     char *v6;
     uint8_t *home_8;
 
-    if (*(int64_t *)(arRefAlias + 0x10) == *(int64_t *)(a1 + 8)) {
+    if (reinterpret_cast<BGSRefAlias*>(arRefAlias)->pOwningQuest == *(int64_t *)(a1 + 8)) {
         v4 = (int64_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(a1 + 0x20) + 0x198))(*(int64_t **)(a1 + 0x20));
         hcurAlias = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
         v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x18)))->QLength();

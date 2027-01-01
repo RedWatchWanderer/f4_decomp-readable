@@ -9075,6 +9075,29 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_ctor(URLRequest* apArg1
 
 // @f4 0x1421c3100  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:94
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_net
+{
+struct URLRequest
+{
+    char pad0[0x48];
+    unsigned long DataObj_Flags; // +0x48
+    char pad4C[0x4];
+    __int64 DataObj_Bonus; // +0x50
+};
+}
+}
+}
+}
+}
+
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLRequest_vftable[];
 __int64 Scaleform_GFx_AS3_VM_MakeArray(__int64, __int64);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
@@ -9088,8 +9111,8 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
     *(__int64*)(obj + 0x40) = ptr;
     *(int*)(ptr + 0x18) += 1;
-    *(int*)(obj + 0x48) = 0;
-    *(__int64*)(obj + 0x50) = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_net::URLRequest*>(obj)->DataObj_Flags = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_net::URLRequest*>(obj)->DataObj_Bonus = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
     layout::ASStringNode* stringNode = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
     *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(stringNode);

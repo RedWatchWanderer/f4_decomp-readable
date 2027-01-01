@@ -1824,6 +1824,21 @@ float CombatInventory_GetMaximumScore(CombatInventory* key)
 
 // @f4 0x14103f8d0  game/ai/combat/CombatInventory.cpp:1657
 namespace ns_CombatInventory_ForceEquipmentUpdate {
+struct CombatEquippedItem
+{
+    uint64_t spItem; // +0x0
+};
+
+struct CombatInventory
+{
+    char pad0[0x190];
+    uint64_t EquippedItemArray_pBuffer; // +0x190
+    char pad198[0x8];
+    unsigned int EquippedItemArray_iSize; // +0x1A0
+    char pad1A4[0x8];
+    uint32_t UpdateTimer_fTargetTime; // +0x1AC
+};
+
 uint64_t CombatEquipment_Clear(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1837,15 +1852,16 @@ public:
 
 void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
+    CombatInventory* pCombatInventory = reinterpret_cast<CombatInventory*>(self);
     CombatEquipment_Clear((self + 0x160), arg2, arg3, arg4);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x190);
+    const uint64_t value251 = pCombatInventory->EquippedItemArray_pBuffer;
     if (value251 == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x1ac) = 0xbf800000u;
+        pCombatInventory->UpdateTimer_fTargetTime = 0xbf800000u;
         return;
     } else {
-        const uint32_t value371 = *reinterpret_cast<const uint32_t*>(self + 0x1a0);
+        const uint32_t value371 = pCombatInventory->EquippedItemArray_iSize;
         if (value371 == 0) {
-            *reinterpret_cast<uint32_t*>(self + 0x1a0) = 0;
+            pCombatInventory->EquippedItemArray_iSize = 0;
             *reinterpret_cast<uint32_t*>(self + 0x1ac) = 0xbf800000u;
             return;
         } else {
@@ -1853,7 +1869,7 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
             uint64_t loopValue2 = value251;
             uint64_t loopValue3 = static_cast<uint64_t>(value371);
             for (;;) {
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(loopValue2);
+                const uint64_t value541 = reinterpret_cast<CombatEquippedItem*>(loopValue2)->spItem;
                 if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
                     if (atomicValue621 == 0) {
@@ -3781,7 +3797,7 @@ uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, ui
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer));
     const uint32_t value381 = *reinterpret_cast<const uint32_t*>(uicount);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer);
-    const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
+    const uint32_t value461 = reinterpret_cast<BGSSaveFormBuffer*>(value431)->iBufferPosition;
     const uint32_t value521 = *reinterpret_cast<const uint32_t*>(value431 + 0x10);
     if (!((value461 + 4) <= value521)) {
         BGSSaveGameBuffer_ExpandBuffer(value431, (value461 + 4));
@@ -4411,6 +4427,12 @@ int CombatInventory_lambda_e7ac98fb_operator_call(void* apArg1)
 // @f4 0x141046730  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_CombatInventory_lambda_cd692fed_operator_call {
 // src: PC_PDB_2019 0x141046730 (declaration types; members are read and written at byte offsets)
+struct BGSInventoryItem
+{
+    char pad0[0x8];
+    uint64_t spStackData; // +0x8
+};
+
 
 void BGSInventoryItem_ForEachStack_lambda_26edd084(uint64_t, uint8_t*);
 
@@ -4427,7 +4449,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
         *(uint64_t*)((uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
-        t2 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+        t2 = reinterpret_cast<BGSInventoryItem*>(t0)->spStackData;
         if (t2 != (uint64_t)0) {
             *(uint32_t*)((uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;

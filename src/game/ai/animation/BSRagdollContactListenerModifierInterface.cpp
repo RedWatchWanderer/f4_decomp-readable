@@ -320,6 +320,12 @@ bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BS
 
 // @f4 0x140f9c390  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:64
 namespace ns_ShouldBodiesCollide {
+struct TESObjectREFR
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 struct bhkNPCollisionObject { char pad[0x10]; void* m_pkSceneObject; };
 struct BSPointerHandle_TESObjectREFR { uint32_t m0; };
 
@@ -349,9 +355,9 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
         TESObjectREFR* pragdollRefr = TESObjectREFR_FindReferenceFor3D(pragdollFade);
         TESObjectREFR* potherRefr = TESObjectREFR_FindReferenceFor3D(potherFade);
         if (!pragdollRefr || !potherRefr || potherRefr == pragdollRefr) {
-        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)potherRefr + 0x100), EXTRA_ITEMDROPPER)) {
+        } else if (!ExtraDataList_HasExtra(reinterpret_cast<ExtraDataList*&>(potherRefr->spExtraList), EXTRA_ITEMDROPPER)) {
         } else {
-            ExtraDataList* extra2 = *(ExtraDataList**)((uint8_t*)potherRefr + 0x100);
+            ExtraDataList* extra2 = reinterpret_cast<ExtraDataList*&>(potherRefr->spExtraList);
             uint32_t h1[2]; uint32_t h2[2];
             uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(pragdollRefr, h1);
             uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);

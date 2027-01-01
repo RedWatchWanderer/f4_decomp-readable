@@ -59,30 +59,56 @@ struct BnetStringRecord {
 BnetStringRecord::BnetStringRecord(const BnetStringRecord& other) : id(other.id), name(other.name), type(other.type), label(other.label), description(other.description), tag(other.tag), enabled(other.enabled), active(other.active) {}
 
 // @f4 0x142612150
+namespace bnet
+{
+namespace VCCS
+{
+namespace Fulfillment
+{
+struct Entitlement
+{
+    char pad0[0x8];
+    uint64_t m_name_m_dynamicBuffer__Myfirst; // +0x8
+    uint64_t m_name_m_dynamicBuffer__Mylast; // +0x10
+    uint64_t m_name_m_dynamicBuffer__Myend; // +0x18
+    char pad20[0x48];
+    uint64_t m_businessId_m_dynamicBuffer__Myfirst; // +0x68
+    uint64_t m_businessId_m_dynamicBuffer__Mylast; // +0x70
+    uint64_t m_businessId_m_dynamicBuffer__Myend; // +0x78
+    char pad80[0x168];
+    uint64_t m_categoryName_m_dynamicBuffer__Myfirst; // +0x1E8
+    uint64_t m_categoryName_m_dynamicBuffer__Mylast; // +0x1F0
+    uint64_t m_categoryName_m_dynamicBuffer__Myend; // +0x1F8
+};
+}
+}
+}
+
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 void bnet_VCCS_Fulfillment_Entitlement_dtor(uint64_t arg1)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1e8);
+    bnet::VCCS::Fulfillment::Entitlement* pEntitlement = reinterpret_cast<bnet::VCCS::Fulfillment::Entitlement*>(arg1);
+    const uint64_t value131 = pEntitlement->m_categoryName_m_dynamicBuffer__Myfirst;
     if (value131 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value131);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x1e8) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x1f0) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x1f8) = static_cast<uint64_t>(0);
+        pEntitlement->m_categoryName_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pEntitlement->m_categoryName_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pEntitlement->m_categoryName_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    const uint64_t value541 = pEntitlement->m_businessId_m_dynamicBuffer__Myfirst;
     if (value541 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value541);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x68) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
+        pEntitlement->m_businessId_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pEntitlement->m_businessId_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pEntitlement->m_businessId_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value811 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value811 = pEntitlement->m_name_m_dynamicBuffer__Myfirst;
     if (value811 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value811);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
+        pEntitlement->m_name_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pEntitlement->m_name_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pEntitlement->m_name_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
 }
 

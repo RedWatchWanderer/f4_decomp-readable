@@ -996,6 +996,13 @@ int SegmentedPointerArray_IndexOf(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectA
 // @f4 0x141db7190  bshavok/bhkPhysicsSystem.h:124
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+struct hknpPhysicsSystem
+{
+    char pad0[0x20];
+    int64_t m_bodyIds_m_data; // +0x20
+    int m_bodyIds_m_size; // +0x28
+};
+
 
 extern void hknpWorld_disableBodyFlags(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t bhkNPCollisionObject_Getbhk_hknpBSWorld(uint64_t, uint64_t);
@@ -1016,7 +1023,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
   int64_t value1_copy = spSystemInstance_m_pntr2;
   if ((spSystemInstance_m_pntr2) && (value6 = 0, 0 < *(int *)(spSystemInstance_m_pntr2 + 0x28))) {
     do {
-      uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
+      uint64_t arg2 = (uint64_t)(reinterpret_cast<hknpPhysicsSystem*>(spSystemInstance_m_pntr2)->m_bodyIds_m_data + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
       pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
       if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody(pcolObj), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
@@ -1025,7 +1032,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
         hknpWorld_disableBodyFlags(accessWorld, (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
       ++value6;
-    } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
+    } while (value6 < reinterpret_cast<hknpPhysicsSystem*>(spSystemInstance_m_pntr2)->m_bodyIds_m_size);
   }
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27

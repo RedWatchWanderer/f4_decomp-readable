@@ -56,6 +56,18 @@ unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 apBuffer)
 
 // @f4 0x1427ad340  bsshader/visibility/BSPrecomputedVisibility.cpp:2114
 namespace ns_BSPrecomputedVisibility_TomeCollection_dtor {
+namespace BSPrecomputedVisibility
+{
+struct TomeCollection
+{
+    char pad0[0x8];
+    uint8_t * pUmbraTomeCollection; // +0x8
+    int64_t CellVisibilityDataA_pBuffer; // +0x10
+    char pad18[0x8];
+    unsigned int CellVisibilityDataA_iSize; // +0x20
+};
+}
+
 void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self);
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -68,17 +80,18 @@ void Umbra_TomeCollection_dtor(uint8_t *);
 
 void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self)
 {
+    BSPrecomputedVisibility::TomeCollection* pTomeCollection = reinterpret_cast<BSPrecomputedVisibility::TomeCollection*>(self);
     struct { uint32_t v; } w_v1;
 
     w_v1.v = etMemContextS;
     etMemContextS = 0x27;
-    Umbra_TomeCollection_dtor(*(uint8_t **)(self + 8));
+    Umbra_TomeCollection_dtor(pTomeCollection->pUmbraTomeCollection);
     MemoryManager::Instance().Deallocate((void *)(*(uint8_t **)(self + 8)), true);
     etMemContextS = w_v1.v;
-    if (*(int64_t *)(self + 0x10) != 0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x10,0,*(uint32_t *)(self + 0x20));
+    if (pTomeCollection->CellVisibilityDataA_pBuffer != 0) {
+        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x10,0,pTomeCollection->CellVisibilityDataA_iSize);
         BSTArrayHeapAllocator_Deallocate(self + 0x10);
-        *(uint32_t *)(self + 0x20) = 0;
+        pTomeCollection->CellVisibilityDataA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x20);
     BSTArrayHeapAllocator_dtor(self + 0x10);

@@ -1007,6 +1007,18 @@ void TreeCacheRoot::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth
 
 // @f4 0x142360c50  Scaleform/render/Render_TreeCacheNode.cpp:2000
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheRoot
+{
+    char pad0[0x4A];
+    unsigned short Flags; // +0x4A
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1055,7 +1067,7 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     unsigned int value3;
     __int64 value4;
     int value5;
-    unsigned int value = *(unsigned short*)(obj + 0x4a);
+    unsigned int value = reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(obj)->Flags;
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }

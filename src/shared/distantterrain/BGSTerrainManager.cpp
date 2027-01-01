@@ -41,6 +41,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.inl"
 #include "types/TESObjectCELL.h"
+#include "types/BSDistantObjectInstanceRenderer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -498,7 +499,7 @@ void BGSTerrainManager_Show()
 {
     BGSTerrainChunk_AttachWater(1);
     const uint64_t callResult2 = BSDistantObjectInstanceRenderer_QInstance();
-    *reinterpret_cast<uint8_t*>(callResult2 + 0x70) = 1;
+    reinterpret_cast<BSDistantObjectInstanceRenderer*>(callResult2)->bEnabled = 1;
     const uint64_t activeManager = BGSTerrainManager_pActiveManager;
     if (activeManager == 0) {
         BGSTerrainManager_bUpgradeLODTextures = 1;

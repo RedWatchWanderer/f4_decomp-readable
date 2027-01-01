@@ -2016,6 +2016,20 @@ void PlayerCamera::StopPipboyMode()
 
 // @f4 0x14124aa30  game/ai/camera/PlayerCamera.cpp:676
 namespace ns_PlayerCamera_StartVATSMode {
+struct PlayerCamera
+{
+    char pad0[0x28];
+    void* spCurrentState; // +0x28
+    char pad30[0x34];
+    int32_t hCameraTarget; // +0x64
+    char pad68[0x88];
+    void* CameraStatesA_2; // +0xF0
+    char padF8[0x18];
+    void* CameraStatesA_6; // +0x110
+    char pad118[0x28];
+    void* CameraStatesA_12; // +0x140
+};
+
 extern int32_t hPlayer;
 
 bool PlayerCamera_IsInVATSState(char* self);
@@ -2044,25 +2058,26 @@ struct TESCameraState {
 
 // Refreshes the object's cached item when its generation counter is current and it is not disabled.
 void PlayerCamera_StartVATSMode(char* self) {
-    if (*reinterpret_cast<int32_t*>(self + 0x64) != hPlayer) {
+    PlayerCamera* pPlayerCamera = reinterpret_cast<PlayerCamera*>(self);
+    if (pPlayerCamera->hCameraTarget != hPlayer) {
         return;
     }
     if (PlayerCamera_IsInVATSState(self)) {
         return;
     }
-    void* owner = *reinterpret_cast<void**>(self + 0x28);
+    void* owner = pPlayerCamera->spCurrentState;
     void* currentCameraPos[2];
     typedef void (*ItemSlot)(void* self, void** out);
     reinterpret_cast<TESCameraState*>(owner)->GetTranslation(currentCameraPos);
-    void* current = *reinterpret_cast<void**>(self + 0x28);
-    if (current != nullptr && current == *reinterpret_cast<void**>(self + 0x140)) {
+    void* current = pPlayerCamera->spCurrentState;
+    if (current != nullptr && current == pPlayerCamera->CameraStatesA_12) {
         DialogueCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0x140), currentCameraPos);
     } else {
-        VATSCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0xf0), currentCameraPos);
+        VATSCameraState_SetCameraTranslation(pPlayerCamera->CameraStatesA_2, currentCameraPos);
     }
     void* value = *reinterpret_cast<void**>(self + 0xf0);
-    current = *reinterpret_cast<void**>(self + 0x28);
-    if (current != nullptr && current == *reinterpret_cast<void**>(self + 0x110)) {
+    current = pPlayerCamera->spCurrentState;
+    if (current != nullptr && current == pPlayerCamera->CameraStatesA_6) {
         BSTArray_Add_PlayerCamera(self + 0x68, value);
         return;
     }
@@ -4006,6 +4021,12 @@ bool PlayerCamera::GetCameraTarget()
 
 // @f4 0x14124d2f0  game/ai/camera/PlayerCamera.cpp:1809
 namespace ns_PlayerCamera_SetCameraTarget {
+struct PlayerCamera
+{
+    char pad0[0x64];
+    uint32_t hCameraTarget; // +0x64
+};
+
 class PlayerCamera;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
@@ -4016,12 +4037,12 @@ extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
         return;
     }
     if ((arg->m_uiRefCount & 0x3FF) == 0) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64) = BSUntypedPointerHandle_21_5_hNull;
+        self->hCameraTarget = BSUntypedPointerHandle_21_5_hNull;
         return;
     }
     uint32_t value;
     BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&value);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64) = value;
+    self->hCameraTarget = value;
 }
 }   // namespace ns_PlayerCamera_SetCameraTarget
 

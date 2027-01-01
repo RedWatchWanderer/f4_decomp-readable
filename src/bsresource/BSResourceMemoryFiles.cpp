@@ -16,6 +16,16 @@
 
 // @f4 0x141b8ced0  bsresource/BSResourceMemoryFiles.cpp:236
 namespace ns_BSResource_MemoryFileLocation_ctor {
+namespace BSResource
+{
+struct MemoryFileLocation
+{
+    char pad0[0x24];
+    unsigned int BufferMap_uiLastFree; // +0x24
+    __int64 BufferMap_pTerminator; // +0x28
+};
+}
+
 extern unsigned char BSResource_MemoryFileLocation_vftable[];
 extern unsigned char BSTScatterTableKernel_deadbeef_MemoryFileBuffer[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -61,8 +71,8 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
     v1010 = (__int64)BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
     *(int*)((char*)(self) + 28) = (int)(v1007);
     *(int*)((char*)(self) + 32) = (int)(v1007);
-    *(__int64*)((char*)(self) + 40) = v1010;
-    *(int*)((char*)(self) + 36) = (int)(v1007);
+    reinterpret_cast<BSResource::MemoryFileLocation*>(self)->BufferMap_pTerminator = v1010;
+    reinterpret_cast<BSResource::MemoryFileLocation*>(self)->BufferMap_uiLastFree = (int)(v1007);
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         v1012 = (__int64)MemoryManager_Instance_cbuffer;
         MemoryManager_UpdateInitState(v1012, (__int64)MemoryManager_Instance_uiinitFence, (int)(v1008));

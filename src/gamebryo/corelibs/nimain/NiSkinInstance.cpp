@@ -201,7 +201,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v6 = uint;
     }
     uint64_t t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
-    uint32_t t11 = *(uint32_t*)((uint8_t*)t10 + 0x58);
+    uint32_t t11 = reinterpret_cast<NiSkinData*>(t10)->m_uiBones;
     uint8_t* uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if (t11 != 0) {

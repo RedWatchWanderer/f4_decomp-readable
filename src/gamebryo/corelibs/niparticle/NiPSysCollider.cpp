@@ -35,6 +35,12 @@
 
 // @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
+struct NiPSysCollider
+{
+    char pad0[0x38];
+    uint64_t m_spNext; // +0x38
+};
+
 uint64_t NiObject_CopyMembers();
 class NiObject {
 public:
@@ -92,7 +98,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
             if (callResult641 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
-            *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
+            reinterpret_cast<NiPSysCollider*>(pkDest)->m_spNext = callResult641;
             if (oldNext != 0) {
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
                 if (atomicValue971 == 0) {

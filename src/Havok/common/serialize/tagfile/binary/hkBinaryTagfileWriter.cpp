@@ -712,7 +712,7 @@ int64_t * hkDataArray_Value_asObject(hkDataArray_Value* argument1,int64_t *argum
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataObjectImpl*>(value1)->m_count;
   }
   return argument2;
 }
@@ -726,7 +726,7 @@ int64_t * hkDataObject_Value_asObject(hkDataObject_Value* argument1,int64_t *arg
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataObjectImpl*>(value1)->m_count;
   }
   return argument2;
 }

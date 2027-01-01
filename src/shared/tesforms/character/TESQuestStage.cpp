@@ -782,7 +782,7 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
     }
     if (m_bHasLogEntry) {
         ((PlayerCharacter*)pPlayer)->AddQuestStageItem(this);
-        m_pOwner->SetCurrentJournalText(*(unsigned short*)((char*)pOwningStage + 0x18), ucIndex);
+        m_pOwner->SetCurrentJournalText(reinterpret_cast<TESQuestStage*>(pOwningStage)->m_Data.usIndex, ucIndex);
     }
 
     if (m_pOwner && pOwningStage) {
@@ -809,7 +809,7 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
 done:
         if (m_pOwner && pOwningStage)
             TESObjectREFR_Events::SendQuestStageItemDone(m_pOwner->iFormID,
-                *(unsigned short*)((char*)pOwningStage + 0x18), ucIndex);
+                reinterpret_cast<TESQuestStage*>(pOwningStage)->m_Data.usIndex, ucIndex);
     }
 }
 }   // namespace ns_TESQuestStageItem_Resolve
@@ -898,7 +898,7 @@ extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, TESQuestSt
     if (self->bspecial != 0) {
         void* p = self->__this;
         uint32_t r9 = apItem->ucIndex;
-        uint32_t r8 = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
+        uint32_t r8 = reinterpret_cast<TESQuestStage*>(p)->m_Data.usIndex;
         void* p2 = self->apQuest;
         uint32_t edx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p2) + 0x14);
         BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, edx, r8, r9);

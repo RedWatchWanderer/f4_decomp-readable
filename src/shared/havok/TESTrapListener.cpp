@@ -200,6 +200,12 @@ TESTrapListener::TESTrapListener()
 }   // namespace ns_TESTrapListener_ctor
 
 // @f4 0x140641000  shared/havok/TESTrapListener.cpp:820
+struct bhkWorld
+{
+    char pad0[0x160];
+    void* pTrapListener; // +0x160
+};
+
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 struct Cell {
@@ -214,7 +220,7 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
         if (pcell != nullptr) {
             void* pw = TESObjectCELL_GetbhkWorld(pcell);
             if (pw != nullptr) {
-                void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pw) + 0x160);
+                void* p = reinterpret_cast<bhkWorld*>(pw)->pTrapListener;
                 if (p != nullptr) {
                     return reinterpret_cast<uint8_t*>(p) - 0x10;
                 }

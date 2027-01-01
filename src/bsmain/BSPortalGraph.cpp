@@ -952,6 +952,13 @@ void BSPortalGraph::RemoveRoom(BSMultiBoundRoom* apRoom) {
 
 // @f4 0x141cbc970  bsmain/BSPortalGraph.cpp:278
 namespace ns_BSPortalGraph_AddPortal {
+struct BSPortalGraph
+{
+    char pad0[0x28];
+    uint64_t lPortalList_m_pkHead; // +0x28
+    uint64_t lPortalList_m_pkTail; // +0x30
+};
+
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
@@ -965,10 +972,10 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
         if (oldPortalListTail != 0) {
             *reinterpret_cast<uint64_t*>(oldPortalListTail) = callResult301;
         } else {
-            *reinterpret_cast<uint64_t*>(self + 0x28) = callResult301;
+            reinterpret_cast<BSPortalGraph*>(self)->lPortalList_m_pkHead = callResult301;
         }
         *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) + 1);
-        *reinterpret_cast<uint64_t*>(self + 0x30) = callResult301;
+        reinterpret_cast<BSPortalGraph*>(self)->lPortalList_m_pkTail = callResult301;
     }
 }
 }   // namespace ns_BSPortalGraph_AddPortal

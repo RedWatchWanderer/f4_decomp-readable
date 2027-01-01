@@ -3928,6 +3928,19 @@ int InventoryUserUIInterface_lambda_32713eb1_operator_call(Object3* apArg1, Effe
 // @f4 0x140af2f80  game/interface/InventoryUserUIInterface.cpp:1517
 namespace ns_InventoryUserUIInterface_lambda_6a92c181_operator_call {
 // src: PC_PDB_2019 0x140af2f80 (declaration types; members are read and written at byte offsets)
+namespace InventoryUserUIUtils
+{
+struct TheBestFunctor
+{
+    char pad0[0x98];
+    uint64_t pBestOneHanded; // +0x98
+    uint64_t pBestTwoHanded; // +0xA0
+    uint64_t pBestBow; // +0xA8
+    char padB0[0x100];
+    uint64_t pBestAmmo; // +0x1B0
+};
+}
+
 
 extern uint8_t str_bestInClass[];
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(uint8_t*, uint8_t*, uint32_t, uint8_t*);
@@ -3979,7 +3992,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint64_t t0 = *(uint64_t*)(self);
     *bestObj = (uint64_t)0;
     *(uint32_t*)((uint8_t*)bestObj + 0x8) = 0;
-    if (*(uint64_t*)((uint8_t*)t0 + 0x98) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t0)->pBestOneHanded == arEntry) {
         t1 = *(uint64_t*)(self + 0x8);
         t2 = *(uint64_t*)(self + 0x10);
         t3 = *(uint64_t*)((uint8_t*)t1 + 0x10);
@@ -3991,7 +4004,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v0 = t0;
     }
     uint64_t t7 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t7 + 0xa0) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t7)->pBestTwoHanded == arEntry) {
         t8 = *(uint64_t*)(self + 0x8);
         t9 = *(uint64_t*)(self + 0x10);
         t10 = *(uint64_t*)((uint8_t*)t8 + 0x10);
@@ -4003,7 +4016,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v1 = t7;
     }
     uint64_t t14 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t14 + 0xa8) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t14)->pBestBow == arEntry) {
         t15 = *(uint64_t*)(self + 0x8);
         t16 = *(uint64_t*)(self + 0x10);
         t17 = *(uint64_t*)((uint8_t*)t15 + 0x10);
@@ -4015,7 +4028,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v2 = t14;
     }
     uint64_t t21 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t21 + 0x1b0) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t21)->pBestAmmo == arEntry) {
         t22 = *(uint64_t*)(self + 0x8);
         t23 = *(uint64_t*)(self + 0x10);
         t24 = *(uint64_t*)((uint8_t*)t22 + 0x10);

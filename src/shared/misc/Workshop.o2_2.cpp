@@ -7550,6 +7550,15 @@ template void hkArrayBase<ns_hkArrayBase_hkAabb_pushBack::hkAabb>::_pushBack(hkM
 
 // @f4 0x140251290  shared/misc/Workshop.cpp:10318
 namespace ns_Workshop_ForwardCastCollector_addHit {
+namespace Workshop
+{
+struct ForwardCastCollector
+{
+    char pad0[0x90];
+    void* pPhysicsWorld; // +0x90
+};
+}
+
 extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" bool TESObjectREFR_IsSpline(void* self);
 extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
@@ -7557,7 +7566,7 @@ extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
 extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arHit)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arHit) + 0x40);
-    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
+    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(reinterpret_cast<Workshop::ForwardCastCollector*>(self)->pPhysicsWorld, id);
     if (pdetectRefr != nullptr && TESObjectREFR_IsSpline(pdetectRefr)) {
         return;
     }

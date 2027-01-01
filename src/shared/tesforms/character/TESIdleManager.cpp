@@ -48,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "types/TESIdleForm.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3000,7 +3001,7 @@ uint32_t ObjectEventFinder_operator_call(uint8_t* a0, uint64_t apIdle)
 {
     uint8_t* form = (uint8_t*)apIdle;
     uint32_t result = 0;
-    if (form != 0 && ((uint8_t)(*(uint32_t*)(form + 0x10) >> 5) & 1) == 0) {
+    if (form != 0 && ((uint8_t)(reinterpret_cast<TESIdleForm*>(form)->iFormFlags >> 5) & 1) == 0) {
         uint64_t paramdata[14];
         ConditionCheckParams_ctor_TESForm((uint8_t*)paramdata, *(uint8_t**)(a0), *(uint8_t**)(a0 + 0x8), 0);
         uint64_t itemchecker = *(uint64_t*)(a0 + 0x18);

@@ -309,6 +309,12 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 // @f4 0x14191b6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:80
 
 
+struct hknpHybridBroadPhaseTaskContext
+{
+    char pad0[0x10];
+    void* m_bodies; // +0x10
+};
+
 struct Object;
 struct Object2;
 
@@ -372,13 +378,13 @@ void hknpHBPUpdateTreeTask::process()
     {
         if (*(bp + index + 0x50) != 0)
         {
-            hknpHybridBroadPhase_updateVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index);
+            hknpHybridBroadPhase_updateVolatileTree(bp, reinterpret_cast<hknpHybridBroadPhaseTaskContext*>(tree)->m_bodies, index);
         }
         else
         {
             if (*(bp + index + 0x58) != 0)
             {
-                hknpHybridBroadPhase_updateNonVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index, 0);
+                hknpHybridBroadPhase_updateNonVolatileTree(bp, reinterpret_cast<hknpHybridBroadPhaseTaskContext*>(tree)->m_bodies, index, 0);
             }
         }
     }

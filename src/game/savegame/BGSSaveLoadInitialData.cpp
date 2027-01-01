@@ -103,6 +103,11 @@ void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInit
 
 // @f4 0x140cea770  game/savegame/BGSSaveLoadInitialData.cpp:82
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort {
+struct CellInitialData
+{
+    unsigned int iWorldSpaceID; // +0x0
+};
+
 uint32_t BGSSaveLoadFormIDMap_GetFormID(char*, uint16_t);
 extern char* pSaveLoadGame;
 
@@ -117,7 +122,7 @@ void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* a
     *reinterpret_cast<uint32_t*>((self + 0xC)) = detachTime;
     uint16_t worldSpaceIDIndex = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
     uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((pSaveLoadGame + 0x30), worldSpaceIDIndex);
-    *reinterpret_cast<uint32_t*>(self) = result6;
+    reinterpret_cast<CellInitialData*>(self)->iWorldSpaceID = result6;
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
 

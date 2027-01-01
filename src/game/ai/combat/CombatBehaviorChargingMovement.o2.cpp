@@ -1961,6 +1961,12 @@ void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyCharge::CombatPath
 namespace ns_CombatSharedPathT_CombatPath_dtor {
 // src: PC_PDB_2019 0x140862e70
 // CombatSharedPathT<CombatPath>::~CombatSharedPathT<CombatPath>
+struct Actor
+{
+    char pad0[0x328];
+    void* pCombatController; // +0x328
+};
+
 
 template<class T>
 class __declspec(align(16)) NiPointer {
@@ -1998,7 +2004,7 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&h, &spactor);
         pObject = spactor.m_pObject;
         if (pObject != 0) {
-            void* v1023 = *(void**)((char*)pObject + 0x328);
+            void* v1023 = reinterpret_cast<Actor*>(pObject)->pCombatController;
             if (v1023 != 0) {
                 void* v1025 = *(void**)((char*)v1023 + 0x58);
                 *(int*)((char*)v1025 + 0x48) &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;

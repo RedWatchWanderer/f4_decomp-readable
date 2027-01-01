@@ -2257,6 +2257,12 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
 
 // @f4 0x14001ae50  shared/ai/BGSProcedureRange.cpp:2449
 namespace ns_BGSRangeFormationsSingleton_Revert {
+struct BGSRangeFormationsSingleton
+{
+    char pad0[0x1C];
+    unsigned int FollowerInfoMap_uiSize; // +0x1C
+};
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(__int64, __int64, int);
@@ -2278,7 +2284,7 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
         __int64 v_lh0;
     followerInfoMapTable = *(__int64*)((char*)(self) + 56);
     if (followerInfoMapTable != (__int64)0) {
-        v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
+        v1009 = (unsigned int)(reinterpret_cast<BGSRangeFormationsSingleton*>(self)->FollowerInfoMap_uiSize);
         if (v1009 != (unsigned int)0) {
             v1010 = followerInfoMapTable + (__int64)16;
             v1011 = (unsigned int)0;

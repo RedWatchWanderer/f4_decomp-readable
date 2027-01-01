@@ -100,6 +100,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "types/VATSMenu.h"
+#include "types/TESObjectCELL.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -769,7 +770,7 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
     TESObjectREFR* pRefr = sptarget.m_pObject;
     if (pRefr) {
         void* pB8 = *(void**)((char*)pRefr + 0xb8);
-        if (pB8 && *(uint8_t*)((char*)pB8 + 0x44) == 8) {
+        if (pB8 && reinterpret_cast<TESObjectCELL*>(pB8)->cCellState == 8) {
             ptargetActor = (*(uint8_t*)((char*)pRefr + 0x1a) == 0x41) ? (Actor*)pRefr : 0;
             if (ptargetActor) {
                 bvalidTarget = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_Actor(ptargetActor->Actor_GetActorHandle(), abCheckAccumulated);
@@ -8435,14 +8436,22 @@ void* TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor(void* object, void
 // @f4 0x140be3750
 namespace ns_VATSMenuPrivate_ActionInfo_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+namespace VATSMenuPrivate
+{
+struct ActionInfo
+{
+    char* spTarget; // +0x0
+};
+}
+
 char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
 {
     *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value2 = reinterpret_cast<VATSMenuPrivate::ActionInfo*>(arg1)->spTarget;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(self) = value2;
+    reinterpret_cast<VATSMenuPrivate::ActionInfo*>(self)->spTarget = value2;
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>((arg1 + 0x8));
     *reinterpret_cast<char**>((self + 0x10)) = *reinterpret_cast<char**>((arg1 + 0x10));
     char* aimObj = *reinterpret_cast<char**>((arg1 + 0x10));
@@ -12122,6 +12131,14 @@ void ThumbstickInputHandler::Process(float afXInput, float afYInput)
 
 // @f4 0x140be7790  game/interface/menus/VATSMenu.cpp:762
 namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries {
+struct hknpCollisionResult
+{
+    char pad0[0x40];
+    int32_t m_hitBodyInfo_m_bodyId; // +0x40
+    char pad44[0x4];
+    uint32_t m_hitBodyInfo_m_shapeKey; // +0x48
+};
+
 struct hknpThreadSafetyCheck { char pad00[0x38]; };   // the members used here
 
 struct bhkCollisionQueryRequest;
@@ -12294,7 +12311,7 @@ bool PartInfo::ProcessOcclusionQueries() const
                         layout::hknpBSWorld* physicsSystem = reinterpret_cast<layout::hknpBSWorld*>(pworld->spWorldNP.m_pntr);
                         if (physicsSystem != 0)
                         {
-                            int32_t index = *(int32_t*)(hits + 0x40);
+                            int32_t index = reinterpret_cast<hknpCollisionResult*>(hits)->m_hitBodyInfo_m_bodyId;
                             void* safety = reinterpret_cast<uint8_t*>(&physicsSystem->m_threadSafetyCheck);
                             hknpThreadSafetyCheck_acquireReadAccess(safety);
                             uint8_t* bodyData = reinterpret_cast<uint8_t*>(physicsSystem->m_bodyManager.m_bodies.m_data) +
@@ -12306,7 +12323,7 @@ bool PartInfo::ProcessOcclusionQueries() const
                             {
                                 uint32_t material = *(uint32_t*)((uint8_t*)VATSGlassOccludeMaterial_pForm + 0x68);
                                 part->bRaycastSuccess =
-                                    bhkUtilFunctions_GetMaterialForShape(shape, *(uint32_t*)(hits + 0x48)) != material;
+                                    bhkUtilFunctions_GetMaterialForShape(shape, reinterpret_cast<hknpCollisionResult*>(hits)->m_hitBodyInfo_m_shapeKey) != material;
                             }
                         }
                     }

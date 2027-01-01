@@ -1509,6 +1509,12 @@ extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
 
 // @f4 0x14048b0d0  shared/tesforms/world/TESWaterForm.cpp:715
 namespace ns_TESWaterForm_TryReleaseWaterMaterial {
+struct BSWaterShaderMaterial
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 
@@ -1521,7 +1527,7 @@ struct TESWaterForm {
 extern "C" void TESWaterForm_TryReleaseWaterMaterial(TESWaterForm* self)
 {
     void* ptr = self->pWaterShaderMaterial;
-    if (ptr != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 8) == 1) {
+    if (ptr != nullptr && reinterpret_cast<BSWaterShaderMaterial*>(ptr)->uiRefCount == 1) {
         BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, ptr);
         self->pWaterShaderMaterial = nullptr;
     }

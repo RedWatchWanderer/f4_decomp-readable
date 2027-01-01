@@ -2257,13 +2257,19 @@ void TESBoundObject_OnRemove3D()
 
 // @f4 0x14006b160  shared/ai/ActorValue.h:196
 namespace ns_ActorValue_QALCHEMY {
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QALCHEMY()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    return reinterpret_cast<ActorValue*>(resources)->pALCHEMY;
 }
 }   // namespace ns_ActorValue_QALCHEMY
 

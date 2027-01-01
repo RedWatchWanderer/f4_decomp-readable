@@ -54,6 +54,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/CombatManager.h"
+#include "fields/CombatGroup.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -854,7 +855,7 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
   if (l6 == 0) {
     return 0;
   }
-  uint32_t itargetCount = *(uint32_t *)(l6 + 0x18);
+  uint32_t itargetCount = reinterpret_cast<fields::CombatGroup*>(l6)->TargetArray_iSize;
   uint32_t i = 0;
   if (itargetCount != 0) {
     index = 0;
@@ -1952,7 +1953,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                             }
                         }
                         v1015 = v1015 + (unsigned int)1;
-                    } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
+                    } while (v1015 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize);
                 }
             }
             combatGroupsSize = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
@@ -2034,7 +2035,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
                             }
                         }
                         v1013 = v1013 + (unsigned int)1;
-                    } while (v1013 < (unsigned int)*(int*)((char*)(v1012) + 48));
+                    } while (v1013 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize);
                 }
             }
             combatGroupsSize = (unsigned int)(*(unsigned short*)((char*)(self) + 26));

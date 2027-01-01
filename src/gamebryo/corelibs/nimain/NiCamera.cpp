@@ -407,9 +407,9 @@ void NiCamera_dtor(DispatchObject* self)
 // @f4 0x141bac520  gamebryo/corelibs/nimain/NiCamera.cpp:55
 void NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 {
-    const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
-    *reinterpret_cast<float*>(self + 0x170) = value1;
-    const float value131 = *reinterpret_cast<const float*>(kFrustum + 0x14);
+    const float value1 = reinterpret_cast<NiFrustum*>(kFrustum)->m_fNear;
+    reinterpret_cast<NiCamera*>(self)->m_kViewFrustum.m_fNear = value1;
+    const float value131 = reinterpret_cast<NiFrustum*>(kFrustum)->m_fFar;
     const float maxFarNearRatio = *reinterpret_cast<const float*>(self + 0x180);
     if (!(value1 >= (value131 / maxFarNearRatio))) {
         *reinterpret_cast<float*>(self + 0x170) = (value131 / maxFarNearRatio);
@@ -958,11 +958,11 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
     float * a3 = &fBy;
     float v1;
 
-    float v2 = *(float *)a1 * *(float *)(self + 0x150) + *(float *)(a1 + 4) * *(float *)(self + 0x154) + *(float *)(a1 + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
+    float v2 = *(float *)a1 * *(float *)(self + 0x150) + reinterpret_cast<NiPoint3*>(a1)->y * *(float *)(self + 0x154) + reinterpret_cast<NiPoint3*>(a1)->z * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
     if (fZeroTolerance < v2) {
         v2 = 1.0f / v2;
         *a2 = *(float *)a1 * *(float *)(self + 0x120) + *(float *)(a1 + 4) * *(float *)(self + 0x124) + *(float *)(a1 + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
-        *a3 = *(float *)(self + 0x134) * *(float *)(a1 + 4) + *(float *)(self + 0x130) * *(float *)a1 + *(float *)(self + 0x138) * *(float *)(a1 + 8) + *(float *)(self + 0x13c);
+        *a3 = *(float *)(self + 0x134) * reinterpret_cast<NiPoint3*>(a1)->y + *(float *)(self + 0x130) * *(float *)a1 + *(float *)(self + 0x138) * reinterpret_cast<NiPoint3*>(a1)->z + *(float *)(self + 0x13c);
         *a2 = v2 * *a2;
         v2 *= *a3;
         *a3 = v2;

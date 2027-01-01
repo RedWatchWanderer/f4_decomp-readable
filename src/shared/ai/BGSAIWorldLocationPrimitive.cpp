@@ -195,6 +195,12 @@ float* BGSAIWorldLocationPrimitive_GetLocationCoord(BGSAIWorldLocationPrimitive*
 
 // @f4 0x140008f10  shared/ai/BGSAIWorldLocationPrimitive.cpp:228
 namespace ns_BGSAIWorldLocationPrimitive_GetParentCell {
+struct TESObjectREFR
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
 struct Cls {
@@ -209,7 +215,7 @@ extern "C" void* BGSAIWorldLocationPrimitive_GetParentCell(Cls* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
+        void* rbx = reinterpret_cast<TESObjectREFR*>(ptr)->pParentCell;
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;

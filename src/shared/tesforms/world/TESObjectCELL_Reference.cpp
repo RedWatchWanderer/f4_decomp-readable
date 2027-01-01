@@ -5082,6 +5082,12 @@ BSChildLockExtra* BSChildLockExtra_ctor(BSChildLockExtra* p)
 
 // @f4 0x1403e72d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:217
 namespace ns_QueuedAttachData_ctor {
+struct NiAVObject
+{
+    char pad0[0x28];
+    void* m_pkParent; // +0x28
+};
+
 extern "C" void TESObjectREFR_GetHandle(void* self, void* other);
 extern "C" void LockChildAccess(void* self);
 
@@ -5095,7 +5101,7 @@ extern "C" QueuedAttachData* QueuedAttachData_ctor(QueuedAttachData* self, void*
     TESObjectREFR_GetHandle(aChildRef, self);
     self->RunMultiboundTest = aRunMultiboundTest;
     void* result = reinterpret_cast<TESObjectREFR*>(aChildRef)->Get3D();
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x28);
+    void* p = reinterpret_cast<NiAVObject*>(result)->m_pkParent;
     if (p != nullptr) {
         LockChildAccess(p);
     }

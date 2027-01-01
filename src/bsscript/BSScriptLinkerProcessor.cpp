@@ -9184,13 +9184,25 @@ extern "C" void* BSTScrapHashMap_operator_new_IFunction(void* auiBytes)
 
 // @f4 0x1427a7180
 namespace ns_BSScript_UnlinkedTypes_ObjVariable_operator_assign {
+namespace BSScript
+{
+namespace UnlinkedTypes
+{
+struct ObjVariable
+{
+    char pad0[0x8];
+    unsigned int uiUserFlags; // +0x8
+};
+}
+}
+
 void BSFixedString_operator_assign(void*, void*);
 
 void* BSScript_UnlinkedTypes_ObjVariable_operator_assign(void* apArg1, void* apArg2)
 {
     BSFixedString_operator_assign(apArg1, apArg2);
-    int value = *(int*)((uint8_t*)apArg2 + 8);
-    *(int*)((uint8_t*)apArg1 + 8) = value;
+    int value = reinterpret_cast<BSScript::UnlinkedTypes::ObjVariable*>(apArg2)->uiUserFlags;
+    reinterpret_cast<BSScript::UnlinkedTypes::ObjVariable*>(apArg1)->uiUserFlags = value;
     uint8_t flag = *((uint8_t*)apArg2 + 0xc);
     *((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;

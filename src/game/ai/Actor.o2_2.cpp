@@ -3125,6 +3125,12 @@ int Actor_lambda_c535e4f1_operator_call(void* apArg1, void* arItem)
 
 // @f4 0x140dce550  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_Actor_lambda_36dd7852_operator_call {
+struct BGSInventoryItem
+{
+    char pad0[0x8];
+    __int64 spStackData; // +0x8
+};
+
 struct TESForm {
     virtual void s0();
     virtual void s1();
@@ -3335,7 +3341,7 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     unsigned int v1007;
     v1007 = (unsigned int)(*(int*)((char*)(apContObj)));
     *(__int64*)((char*)(v1005)) = v1006;
-    v1008 = *(__int64*)((char*)(v1005) + 8);
+    v1008 = reinterpret_cast<BGSInventoryItem*>(v1005)->spStackData;
     if (v1008 != (__int64)0) {
         v1007 = (v1007 < v1004) ? v1004 : v1007;
         *(int*)((char*)(v1008) + 32) = (int)(v1007);
@@ -4256,13 +4262,18 @@ uint32_t EquipVisitor::Actor_lambda_80a476fc_operator_call(uint32_t aSlotIndex)
 
 // @f4 0x140dcf4a0  game/ai/AIProcess.h:1441
 namespace ns_Actor_lambda_1bb1f159_operator_call {
+struct EquippedItem
+{
+    char* Item_pObject; // +0x0
+};
+
 void Actor_AdjustArrowsInQuiver(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_1bb1f159_operator_call(char* self, char* arEquippedItem)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
+    char* value2 = reinterpret_cast<EquippedItem*>(arEquippedItem)->Item_pObject;
     uint8_t value3 = *value1;
     uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
@@ -8426,7 +8437,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
             aeFormType = *(__int64*)((char*)(functor));
             rz_v2 = *(__int64*)((char*)(v1010.rz_v));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(aeFormType)));
-            if (*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
+            if (reinterpret_cast<TESForm*>(rz_v2)->cFormType == (unsigned char)(v1015)) {
                 v1016 = *(__int64*)((char*)(functor) + 8);
                 v1017 = *(__int64*)((char*)(v1010.rz_v) + 32);
                 v1018 = *(__int64*)((char*)(v1016));

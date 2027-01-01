@@ -4457,13 +4457,24 @@ AnimationEventArguments* GameScript_AnimationEventArguments_ctor_TESObjectREFR(A
 }   // namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR
 
 // @f4 0x1412cf9b0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:60
+namespace GameScript
+{
+namespace Internal
+{
+struct AnimationEventCallback
+{
+    unsigned int uiRefCount; // +0x0
+};
+}
+}
+
 void BSScript_Object_IncRef(char*);
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer(char* self, char* apTargetObj, uint32_t auiSenderFormID, char* asEventName)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
+    reinterpret_cast<GameScript::Internal::AnimationEventCallback*>(self)->uiRefCount = 0;
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(apTargetObj);
     char* targetObj = *reinterpret_cast<char**>(apTargetObj);
     if (targetObj != 0) {
@@ -5758,12 +5769,28 @@ uint32_t GameScript_CleanupCallbacksFunctor_operator_call(uint8_t* self, uint64_
 
 // @f4 0x1412d0e60  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:191
 namespace ns_GameScript_CleanupListFunctor_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct CallbackList
+{
+    char pad0[0x20];
+    unsigned int kLatentCallbacks_iSize; // +0x20
+    char pad24[0x10];
+    unsigned int kEventCallbacks_uiSize; // +0x34
+    unsigned int kEventCallbacks_uiFree; // +0x38
+};
+}
+}
+
 extern void GameScript_Internal_CallbackList_RemoveEvent(void* a, void* b, void** c, unsigned char* d);
 
 int GameScript_CleanupListFunctor_operator_call(void* a, void* unused, void** aspWaitingObjects, unsigned char* arRemove) {
     GameScript_Internal_CallbackList_RemoveEvent(*aspWaitingObjects, a, aspWaitingObjects, arRemove);
     char* o = (char*)*aspWaitingObjects;
-    if (*(int*)(o + 0x20) == 0 && *(int*)(o + 0x34) - *(int*)(o + 0x38) == 0) {
+    GameScript::Internal::CallbackList* pCallbackList = reinterpret_cast<GameScript::Internal::CallbackList*>(o);
+    if (pCallbackList->kLatentCallbacks_iSize == 0 && pCallbackList->kEventCallbacks_uiSize - pCallbackList->kEventCallbacks_uiFree == 0) {
         *arRemove = 1;
     } else {
         *arRemove = 0;

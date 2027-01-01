@@ -352,6 +352,12 @@ BodyPart* PowerArmor_GetInternalBodyPartForDamage(Actor* apActor, BGSBodyPart* a
 
 // @f4 0x1409cb7a0  game/ai/PowerArmor.cpp:493
 namespace ns_PowerArmor_GetInternalHeadCondition {
+struct BGSBodyPart
+{
+    char pad0[0x100];
+    void* Data_pActorValue; // +0x100
+};
+
 extern "C" void* TESRace_GetBodyPartData(void* self);
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int flag);
 
@@ -364,7 +370,7 @@ extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& arActor)
         void* b = TESRace_GetBodyPartData(arActor.pRace);
         void* pheadPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(b, BGSBodyPartDefs::LIMB_HEAD_1);
         if (pheadPart != nullptr) {
-            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pheadPart) + 0x100);
+            return reinterpret_cast<BGSBodyPart*>(pheadPart)->Data_pActorValue;
         }
     }
     return nullptr;
@@ -3560,6 +3566,12 @@ Result* GetEquippedObjectInstanceExtra()
 
 // @f4 0x1409d2d80  game/ai/PowerArmor.cpp:1279
 namespace ns_PowerArmor_lambda_8a9b1853_operator_call {
+struct BGSInventoryItem
+{
+    char pad0[0x8];
+    void* spStackData; // +0x8
+};
+
 extern "C" bool TESObjectARMO_Protects(void* a, void* b, uint32_t c);
 extern "C" void* BGSKeywordForm_GetFormAsKeywordForm(void* self);
 extern "C" void* PowerArmor_GetArmorKeyword();
@@ -3590,7 +3602,7 @@ extern "C" int PowerArmor_lambda_8a9b1853_operator_call(Cls* self, Sub** arItem)
                 } else {
                     rsi = nullptr;
                 }
-                void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arItem) + 8);
+                void* rbx = reinterpret_cast<BGSInventoryItem*>(arItem)->spStackData;
                 void* rax = PowerArmor_GetArmorKeyword();
                 bool r = BGSInventoryItem_Stack_HasKeyword(rbx, rax, rsi);
                 *self->blimbCovered = r;

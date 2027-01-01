@@ -594,6 +594,12 @@ bool TESSound::Load(TESFile* apFile)
 
 // @f4 0x140559d60  shared/tesforms/gameplay/TESSound.cpp:124
 namespace ns_TESSound_InitItemImpl {
+struct TESSound
+{
+    char pad0[0x68];
+    uint64_t pDescriptor; // +0x68
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -615,7 +621,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
             const uint64_t callResult551 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult871 = RTDynamicCast(callResult551, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x68) = callResult871;
+            reinterpret_cast<TESSound*>(self)->pDescriptor = callResult871;
         }
         TESForm_SetInitialized(self, 1);
     }

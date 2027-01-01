@@ -581,6 +581,12 @@ void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerato
 
 // @f4 0x141f64780  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:348
 namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate {
+struct hkbCharacter
+{
+    char pad0[0x80];
+    void* m_behaviorGraph; // +0x80
+};
+
 class BSCyclicBlendTransitionGenerator;
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* self, void* arg);
 
@@ -594,7 +600,7 @@ extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(B
     void* rcx = arContext->m_rootBehavior;
     if (rcx == nullptr) {
         void* rax = arContext->m_character;
-        rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x80);
+        rcx = reinterpret_cast<hkbCharacter*>(rax)->m_behaviorGraph;
         if (rcx == nullptr) {
             return nullptr;
         }

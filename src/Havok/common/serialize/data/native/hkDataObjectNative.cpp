@@ -2311,7 +2311,7 @@ extern "C" void hkVariantDataUtil_setReal(hkClassMember::Type type, void* data, 
 void hkDataObjectNative_7da8e0::assign(const _hkDataObject_MemberHandle* handle, hkHalf r)
 {
     hkClassMemberAccessor acc;
-    hkClassMemberAccessor_ctor_hkClassMember(&acc, *(void**)((uint8_t*)this + 0x10), (const hkClassMember*)handle);
+    hkClassMemberAccessor_ctor_hkClassMember(&acc, reinterpret_cast<fields::hkDataObjectNative*>(this)->m_object_m_variant_m_object, (const hkClassMember*)handle);
     int bits = (int)r.m_value << 16;
     hkClassMember::Type type = (hkClassMember::Type)((const uint8_t*)handle + 0x18)[0];
     void* address = hkClassMemberAccessor_getAddress(&acc);

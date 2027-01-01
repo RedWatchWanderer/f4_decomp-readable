@@ -6045,15 +6045,24 @@ void hksi_hksL_checkstruct(lua_State* s, int narg, const char* protoName, int st
 
 // @f4 0x141a05a60  Havok/script/vm/virtualmachine/vm-core_struct.cpp:156
 namespace ns_hkbInternal_hksi_hks_createstruct {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x48];
+    uint32_t * m_apistack_top; // +0x48
+};
+}
+
 extern uint64_t hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(void);
 
 void hkbInternal_hksi_hks_createstruct(int64_t s)
 {
   uint64_t hkbScriptInternal = hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal();
-  uint32_t *value1 = *(uint32_t **)(s + 0x48);
+  uint32_t *value1 = reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top;
   *(uint64_t *)(value1 + 2) = hkbScriptInternal;
   *value1 = 0xc;
-  *(uint32_t **)(s + 0x48) = value1 + 4;
+  reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top = value1 + 4;
 }
 }   // namespace ns_hkbInternal_hksi_hks_createstruct
 
@@ -6485,20 +6494,37 @@ void MemoryManager::allocateNoHeader(uint64_t new_size)
 // @f4 0x141a061d0  Havok/script/vm/virtualmachine/memory/MemoryManager.cpp:137
 // src: PC_PDB_2019 0x141a061d0 (declaration types; members are read and written at byte offsets)
 
+namespace hkbInternal
+{
+namespace hks
+{
+struct MemoryManager
+{
+    uint8_t* m_allocator; // +0x0
+    char pad8[0x10];
+    unsigned __int64 m_used; // +0x18
+    unsigned __int64 m_highwatermark; // +0x20
+    char pad28[0x8];
+    uint64_t m_allocationList_m_head_m_next; // +0x30
+};
+}
+}
+
 uint8_t* hkbInternal_hks_MemoryManager_allocateMainState(uint8_t* self)
 {
+    hkbInternal::hks::MemoryManager* pMemoryManager = reinterpret_cast<hkbInternal::hks::MemoryManager*>(self);
     int32_t t3;
     uint64_t t0 = *(uint64_t*)(self + 0x8);
     uint64_t r1 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t, uint32_t))*(uint8_t**)(self))(t0, 0, 0, 0xe8);
-    uint8_t* t2 = *(uint8_t**)(self);
+    uint8_t* t2 = pMemoryManager->m_allocator;
     if (r1 != (uint64_t)0) {
-        *(uint64_t*)(self + 0x18) = (*(uint64_t*)(self + 0x18) + (uint64_t)0xe8);
-        *(uint64_t*)(self + 0x20) = (*(uint64_t*)(self + 0x20) + (uint64_t)0xe8);
+        pMemoryManager->m_used = (pMemoryManager->m_used + (uint64_t)0xe8);
+        pMemoryManager->m_highwatermark = (pMemoryManager->m_highwatermark + (uint64_t)0xe8);
         t3 = *(int32_t*)(self + 0x10);
         *(uint64_t*)(self + 0x50) = r1;
         *(uint64_t*)((uint8_t*)r1) = ((uint64_t)(int64_t)t3 | (uint64_t)0x3a038);
         *(uint64_t*)((uint8_t*)r1 + 0x8) = ((uint64_t*)(self + 0x30))[0];
-        *(uint64_t*)(self + 0x30) = r1;
+        pMemoryManager->m_allocationList_m_head_m_next = r1;
         return (uint8_t*)r1;
     } else {
         return (uint8_t*)(uint64_t)0;

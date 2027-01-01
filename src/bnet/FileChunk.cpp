@@ -11,14 +11,28 @@
 #include "enums/bnet_BNetError.h"
 
 // @f4 0x1425de040
+namespace bnet
+{
+struct FileChunk
+{
+    char pad0[0x8];
+    uint64_t m_fileDownloaderMutex; // +0x8
+    uint64_t m_buffer; // +0x10
+    unsigned __int64 m_bytesRead; // +0x18
+    char pad20[0x8];
+    uint8_t m_chunkRequested; // +0x28
+};
+}
+
 uint64_t bnet_FileChunk_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
 {
+    bnet::FileChunk* pFileChunk = reinterpret_cast<bnet::FileChunk*>(arg1);
     *reinterpret_cast<uint64_t*>(arg1) = arg2;
     *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg5;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg6;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg3;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg4;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x28) = 0;
+    pFileChunk->m_fileDownloaderMutex = arg6;
+    pFileChunk->m_buffer = arg3;
+    pFileChunk->m_bytesRead = arg4;
+    pFileChunk->m_chunkRequested = 0;
     reinterpret_cast<std::atomic<uint32_t>*>(arg6 + 0x8)->fetch_add(1);
     return arg1;
 }

@@ -1730,18 +1730,28 @@ void CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank_LoadGame(BGS
 // @f4 0x14111c840  game/ai/combat/CombatBehaviorFlankingMovement.cpp:766
 namespace ns_CombatPathingSearchPolicyFlank_operator_assign {
 // src: PC_PDB_2019 0x14111c840 (declaration types; members are read and written at byte offsets)
+struct CombatPathingSearchPolicyFlank
+{
+    uint64_t pSearch; // +0x0
+    char pad8[0x10];
+    uint64_t spSearchData; // +0x18
+    uint64_t spTargetLocationSearch; // +0x20
+};
+
 
 void BSTHashMapBase_CopyTo_BSTTuple(uint8_t*, uint8_t*);
 
 void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPolicy)
 {
+    CombatPathingSearchPolicyFlank* pCombatPathingSearchPolicyFlank = reinterpret_cast<CombatPathingSearchPolicyFlank*>(self);
+    CombatPathingSearchPolicyFlank* pCombatPathingSearchPolicyFlank2 = reinterpret_cast<CombatPathingSearchPolicyFlank*>(arPolicy);
     uint64_t v0;
     uint64_t v1;
-    *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
+    pCombatPathingSearchPolicyFlank->pSearch = pCombatPathingSearchPolicyFlank2->pSearch;
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
-    uint64_t t0 = *(uint64_t*)(self + 0x20);
-    uint64_t t1 = *(uint64_t*)(arPolicy + 0x20);
+    uint64_t t0 = pCombatPathingSearchPolicyFlank->spTargetLocationSearch;
+    uint64_t t1 = pCombatPathingSearchPolicyFlank2->spTargetLocationSearch;
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -1749,13 +1759,13 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         } else {
             v0 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x20) = v0;
+        pCombatPathingSearchPolicyFlank->spTargetLocationSearch = v0;
         if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    uint64_t t3 = *(uint64_t*)(self + 0x18);
-    uint64_t t4 = *(uint64_t*)(arPolicy + 0x18);
+    uint64_t t3 = pCombatPathingSearchPolicyFlank->spSearchData;
+    uint64_t t4 = pCombatPathingSearchPolicyFlank2->spSearchData;
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
@@ -1763,7 +1773,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x18) = v1;
+        pCombatPathingSearchPolicyFlank->spSearchData = v1;
         if (t3 != (uint64_t)0) {
             ((NiRefObject *)t3)->DecRefCount();
         }

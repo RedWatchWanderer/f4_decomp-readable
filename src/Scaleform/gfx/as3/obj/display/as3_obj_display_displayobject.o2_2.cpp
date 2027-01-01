@@ -2105,7 +2105,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
                 if ((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0) {
-                    *(uint32_t*)((uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)t2 + 0x20) - 1);
+                    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(t2)->RefCount = (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(t2)->RefCount - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
             }

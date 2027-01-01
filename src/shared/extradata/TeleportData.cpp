@@ -236,6 +236,12 @@ void* DoorTeleportData::GetTeleportRotation() {
 
 // @f4 0x1400dffb0  shared/extradata/TeleportData.cpp:157
 namespace ns_DoorTeleportData_GetTeleportCell {
+struct TESObjectREFR
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
 struct DoorTeleportData {
@@ -250,7 +256,7 @@ extern "C" void* DoorTeleportData_GetTeleportCell(DoorTeleportData* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&key, &spdoor);
     void* ptr = spdoor;
     if (ptr != nullptr) {
-        void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
+        void* rbx = reinterpret_cast<TESObjectREFR*>(ptr)->pParentCell;
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;

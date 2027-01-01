@@ -172,6 +172,12 @@ void NavMesh_GetSaveParentCell(NavMesh* apThis)
 
 // @f4 0x14073daf0  shared/pathfinding/navmesh/NavMesh.cpp:174
 namespace ns_NavMesh_GetParentSpace {
+struct TESObjectCELL
+{
+    char pad0[0xC8];
+    uint64_t pWorldSpace; // +0xC8
+};
+
 uint64_t Pathing_GetCell(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -182,7 +188,7 @@ uint64_t NavMesh_GetParentSpace(uint64_t self)
     if (callResult231 != 0) {
         const uint64_t callResult431 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
-        if (((value481 & 1) == 0) && ((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) != 0)) {
+        if (((value481 & 1) == 0) && ((reinterpret_cast<TESObjectCELL*>(callResult431)->pWorldSpace) != 0)) {
             const uint64_t callResult741 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
             if ((value791 & 1) == 0) {

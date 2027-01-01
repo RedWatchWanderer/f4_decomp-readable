@@ -6927,6 +6927,18 @@ void* Scaleform_GFx_TextField_GetRectBounds(TextField* apArg1, void* apArg2)
 
 // @f4 0x142294580  Scaleform/gfx/GFx_ResourceHandle.h:299
 namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ResourceHandle
+{
+    char pad0[0x8];
+    unsigned int BindIndex; // +0x8
+};
+}
+}
+
 void Scaleform_GFx_Resource_AddRef(void* payload);
 void Scaleform_GFx_Resource_Release(void* ptr);
 
@@ -6963,7 +6975,7 @@ ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(v
     result->pBinding = 0;
 
     if (h->HType == 1) {
-        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, *(int*)((char*)h + 8));
+        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, reinterpret_cast<Scaleform::GFx::ResourceHandle*>(h)->BindIndex);
         return result;
     }
 

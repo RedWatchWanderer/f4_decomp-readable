@@ -1445,13 +1445,14 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    CombatBehaviorFlyingAttack* pCombatBehaviorFlyingAttack = reinterpret_cast<CombatBehaviorFlyingAttack*>(self);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x8));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x10));
     AITimer_SaveGame(self + 0x24, apSaveGameBuffer);
-    const float value791 = *reinterpret_cast<const float*>(self + 0x18);
-    const float value841 = *reinterpret_cast<const float*>(self + 0x1c);
-    const float value891 = *reinterpret_cast<const float*>(self + 0x20);
+    const float value791 = pCombatBehaviorFlyingAttack->TargetLocation.x;
+    const float value841 = pCombatBehaviorFlyingAttack->TargetLocation.y;
+    const float value891 = pCombatBehaviorFlyingAttack->TargetLocation.z;
     const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 12) <= bufferSize)) {

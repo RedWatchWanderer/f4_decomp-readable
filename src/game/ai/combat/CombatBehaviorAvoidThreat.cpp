@@ -770,6 +770,12 @@ void CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBu
 }   // namespace ns_CombatBehaviorAvoidThreatBase_LoadGame
 
 // @f4 0x1410e0ad0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:288
+struct CombatBehaviorAvoidThreatBase
+{
+    char pad0[0x8];
+    uint64_t spInterruptedPath; // +0x8
+};
+
 class DispatchInterface_44 {
 public:
 
@@ -778,20 +784,21 @@ public:
 
 void CombatBehaviorAvoidThreatBase_RestartInterruptedPath(uint64_t self, uint64_t arStartLocation, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    CombatBehaviorAvoidThreatBase* pCombatBehaviorAvoidThreatBase = reinterpret_cast<CombatBehaviorAvoidThreatBase*>(self);
+    const uint64_t value1 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
     if (value1 == 0) {
         return;
     }
     *reinterpret_cast<uint32_t*>(value1 + 0x10) = *reinterpret_cast<const uint32_t*>(arStartLocation);
     *reinterpret_cast<uint32_t*>(value1 + 0x14) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x4);
     *reinterpret_cast<uint32_t*>(value1 + 0x18) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value8 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
     *reinterpret_cast<uint8_t*>(value8 + 0x3a) = (*reinterpret_cast<const uint8_t*>(value8 + 0x3a) | 2);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value10 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
     if (value10 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+    pCombatBehaviorAvoidThreatBase->spInterruptedPath = 0;
     const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(value10 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue12 != 0) {
         return;

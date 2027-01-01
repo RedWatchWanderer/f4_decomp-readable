@@ -2148,17 +2148,41 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mu
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_ctor
 
 // @f4 0x142404890  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouchinputmode.cpp:38
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_ui
+{
+struct MultitouchInputMode
+{
+    char pad0[0x50];
+    char* GESTURE; // +0x50
+    char* NONE; // +0x58
+    char* TOUCH_POINT; // +0x60
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_Class_ctor(void* self);
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
 
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    Scaleform::GFx::AS3::Classes::fl_ui::MultitouchInputMode* pMultitouchInputMode = reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_ui::MultitouchInputMode*>(p);
     Scaleform_GFx_AS3_Class_ctor(self);
     *reinterpret_cast<void**>(p) = &Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
-    *reinterpret_cast<const char**>(p + 0x50) = "gesture";
-    *reinterpret_cast<const char**>(p + 0x58) = "none";
-    *reinterpret_cast<const char**>(p + 0x60) = "touchPoint";
+    pMultitouchInputMode->GESTURE = "gesture";
+    pMultitouchInputMode->NONE = "none";
+    pMultitouchInputMode->TOUCH_POINT = "touchPoint";
     return self;
 }
 
@@ -2429,6 +2453,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_dtor(Keyboard* self) {
 
 // @f4 0x142404c70
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Array
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_Class_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 
@@ -2446,9 +2491,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_dtor(Keyboard* self)
             Scaleform_GFx_AS3_Class_dtor(self);
             return;
         }
-        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+        uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(p)->RefCount;
         if ((v & 0x3FFFFF) != 0) {
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v - 1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(p)->RefCount = v - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
         }
     }

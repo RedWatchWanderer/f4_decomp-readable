@@ -67,6 +67,7 @@
 #include "layout/NiPointer_EquippedItemData.h"
 #include "fields/Actor.h"
 #include "types/EquippedWeapon.h"
+#include "types/EquippedWeaponData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ActorInventoryEvent;
@@ -2046,7 +2047,7 @@ void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData));
     const uint64_t value281 = spequippedWeaponData;
     if (static_cast<uint8_t>(callResult231) != 0) {
-        *reinterpret_cast<uint32_t*>(value281 + 0x18) = auiCount;
+        reinterpret_cast<EquippedWeaponData*>(value281)->uiAmmoCount = auiCount;
     }
     if (value281 == 0) {
         return;
@@ -2830,6 +2831,12 @@ bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* arspAnimRespo
 
 // @f4 0x140e710a0  game/ai/AIProcess_MiddleHigh.cpp:1860
 namespace ns_AIProcess_GetAnimationGraphManager {
+struct MiddleHighProcessData
+{
+    char pad0[0x258];
+    void* spAnimationGraphManager; // +0x258
+};
+
 struct BSTSmartPointer_BSAnimationGraphManager { BSAnimationGraphManager* pPtr; };   // the members used here
 
 class MiddleHighProcessData;
@@ -2843,7 +2850,7 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, BSTSma
     void* rax = self->pMiddleHigh;
     void* rcx = arspAnimGraphMgr->pPtr;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x258);
+        rax = reinterpret_cast<MiddleHighProcessData*>(rax)->spAnimationGraphManager;
         if (rax != rcx) {
             if (rax != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
@@ -5001,6 +5008,14 @@ void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Targ
 
 // @f4 0x140e73370  game/ai/AIProcess_MiddleHigh.cpp:3083
 namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+    char pad47C[0x18];
+    short iAnimActionSuccess; // +0x494
+};
+
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
@@ -5017,14 +5032,14 @@ extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self
     if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
         uint8_t* p = self->pMiddleHigh;
         if (p != nullptr) {
-            if (*reinterpret_cast<int*>(p + 0x478) == -1) {
+            if (reinterpret_cast<MiddleHighProcessData*>(p)->iCurrentFurnitureMarkerId == -1) {
                 Actor_StopInteractingQuick(arActor, 1, 1, 1);
                 return;
             }
             if (!AIProcess_SitOrSleep(self, arActor)) {
                 uint8_t* q = self->pMiddleHigh;
                 if (q != nullptr) {
-                    *reinterpret_cast<uint16_t*>(q + 0x494) = 0;
+                    reinterpret_cast<MiddleHighProcessData*>(q)->iAnimActionSuccess = 0;
                 }
             }
         }

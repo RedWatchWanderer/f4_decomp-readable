@@ -38,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "fields/BGSHazard.h"
+#include "fields/TESObjectCELL.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -979,13 +981,13 @@ void Hazard::Update(float afDelta)
     fAge = delta + fAge;
     fTargetTimer = delta + fTargetTimer;
 
-    if (!(fTargetTimer >= *(float*)((char*)pHazard + 0xd0)))
+    if (!(fTargetTimer >= reinterpret_cast<fields::BGSHazard*>(pHazard)->Data_fTargetInterval))
         return;
 
     void* cell = pParentCell;
     if (!cell)
         return;
-    if (*(uint8_t*)((char*)cell + 0x44) != 8)
+    if (reinterpret_cast<fields::TESObjectCELL*>(cell)->cCellState != 8)
         return;
     fTargetTimer = 0.0f;
     Hazard_FindTargets(this);
@@ -1004,6 +1006,14 @@ bool Hazard_GetAllowPromoteToPersistent(const Hazard*)
 
 // @f4 0x140fbbac0  game/ai/combat/Hazard.cpp:317
 namespace ns_Hazard_InitItemImpl {
+struct Hazard
+{
+    char pad0[0x120];
+    uint32_t fLifetime; // +0x120
+    char pad124[0xC];
+    uint64_t pHazard; // +0x130
+};
+
 uint64_t TESObjectREFR_InitItemImpl();
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t Hazard_Manager_Add(uint64_t, uint64_t);
@@ -1017,8 +1027,8 @@ void Hazard_InitItemImpl(uint64_t self)
     TESObjectREFR_InitItemImpl();
     const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t callResult2 = RTDynamicCast(objectReference, 0, reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSHazard_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint32_t*>(self + 0x120) = 0xbf800000u;
-    *reinterpret_cast<uint64_t*>(self + 0x130) = callResult2;
+    reinterpret_cast<Hazard*>(self)->fLifetime = 0xbf800000u;
+    reinterpret_cast<Hazard*>(self)->pHazard = callResult2;
     *reinterpret_cast<uint32_t*>(self + 0x128) = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
     Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_Hazard, self);
 }
@@ -1543,6 +1553,12 @@ void Hazard::SetActorCause(ActorCause* apActorCause)
 // @f4 0x140fbbef0  game/ai/combat/Hazard.cpp:884
 namespace ns_Hazard_AttachLight {
 // src: PC_PDB_2019 0x140fbbef0
+struct BGSHazard
+{
+    char pad0[0xE0];
+    void* Data_pLight; // +0xE0
+};
+
 
 class NiAVObject {
 public:
@@ -1707,7 +1723,7 @@ void Hazard::AttachLight()
 {
     NiAVObject* p3d = GetLight();
     if (p3d == nullptr) return;
-    void* lightdata = *(void**)((uint8_t*)pHazard + 0xe0);
+    void* lightdata = reinterpret_cast<BGSHazard*>(pHazard)->Data_pLight;
     if (lightdata == nullptr) return;
     NiAVObject* result = TESObjectLIGH_GenDynamic(lightdata, this, p3d, true, true, false, nullptr, 0.0f, false);
     NiAVObject* old = spLight_m_pObject;

@@ -5139,17 +5139,33 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_ExecuteFrameTags() {
 }
 
 // @f4 0x142097ac0  Scaleform/gfx/as3/as3_avmsprite.cpp:438
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AvmSprite
+{
+    char pad0[0x18];
+    uint64_t pDispObj; // +0x18
+};
+}
+}
+}
+
 extern void Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(uint64_t);
 extern uint64_t Scaleform_GFx_InteractiveObject_IsInPlayList(uint64_t);
 
 void Scaleform_GFx_AS3_AvmSprite_ExecuteFrameTags(int64_t self)
 {
+  Scaleform::GFx::AS3::AvmSprite* pAvmSprite = reinterpret_cast<Scaleform::GFx::AS3::AvmSprite*>(self);
   *(uint8_t *)(self + 0x68) |= 2;
-  char inPlayList = (char)Scaleform_GFx_InteractiveObject_IsInPlayList(*(uint64_t *)(self + 0x18));
+  char inPlayList = (char)Scaleform_GFx_InteractiveObject_IsInPlayList(pAvmSprite->pDispObj);
   if (inPlayList != '\0') {
-    Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(*(uint64_t *)(self + 0x18));
+    Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(pAvmSprite->pDispObj);
   }
-  uint16_t *value1 = (uint16_t *)(*(int64_t *)(self + 0x18) + 0x6a);
+  uint16_t *value1 = (uint16_t *)(pAvmSprite->pDispObj + 0x6a);
   *value1 &= 0xffdf;
 }
 
@@ -5699,6 +5715,21 @@ AbsoluteIndex SlotContainerType::FindOrAdd(const ASString& k, const SlotInfo& v)
 
 // @f4 0x142099ea0  Scaleform/gfx/as3/as3_traits.cpp:157
 namespace ns_Scaleform_GFx_AS3_Slots_FindAddOwnSlotInfo {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x8];
+    uint64_t pNs; // +0x8
+};
+}
+}
+}
+
 struct Slots { unsigned __int64 FirstOwnSlotNum; char pad08[0x8]; layout::ArrayLH_Pair VArray; };   // the members used here
 
 extern uint64_t Scaleform_GFx_AS3_Slots_Add(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -5709,7 +5740,7 @@ int64_t Scaleform_GFx_AS3_Slots_FindAddOwnSlotInfo(Slots* self,uint64_t name,int
   uint64_t *add;
   uint8_t buffer8 [8];
 
-  int64_t *slotInfoIndex = (int64_t *)Scaleform_GFx_AS3_Slots_FindSlotInfoIndex((uint64_t)(self), (uint64_t)(buffer8), name, *(uint64_t *)(v + 8));
+  int64_t *slotInfoIndex = (int64_t *)Scaleform_GFx_AS3_Slots_FindSlotInfoIndex((uint64_t)(self), (uint64_t)(buffer8), name, reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(v)->pNs);
   int64_t value1 = *slotInfoIndex;
   ind->Index = value1;
   if (value1 < 0) {
@@ -9099,16 +9130,32 @@ void Scaleform::GFx::AS3::InstanceTraits::CTraits::ForEachChild_GC(
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_ForEachChild_GC
 
 // @f4 0x14209d430  Scaleform/gfx/as3/as3_object.cpp:2002
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Class
+{
+    char pad0[0x40];
+    int64_t ParentClass; // +0x40
+    int64_t pPrototype; // +0x48
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Class_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x40) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Class*>(self)->ParentClass != 0) {
     (*op)(prcc, (uint64_t)(self + 0x40));
   }
-  if (*(int64_t *)(self + 0x48) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Class*>(self)->pPrototype != 0) {
     (*op)(prcc, (uint64_t)(self + 0x48));
   }
 }
@@ -9410,6 +9457,22 @@ void Object::ForEachChild_GC(RefCountCollector<328>* prcc,
 }   // namespace ns_Scaleform_GFx_AS3_Object_ForEachChild_GC
 
 // @f4 0x14209d710  Scaleform/gfx/as3/as3_slot.cpp:998
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotContainerType
+{
+    char pad0[0x8];
+    int64_t VArray_Data_Data; // +0x8
+    unsigned __int64 VArray_Data_Size; // +0x10
+};
+}
+}
+}
+
 typedef uint64_t vfunc_t(...);
 
 void Scaleform_GFx_AS3_SlotContainerType_ForEachChild_GC(uint8_t *self,uint8_t *prcc, vfunc_t *op)
@@ -9418,11 +9481,11 @@ void Scaleform_GFx_AS3_SlotContainerType_ForEachChild_GC(uint8_t *self,uint8_t *
     uint8_t **v2;
     int64_t index;
 
-    int64_t v3 = *(int64_t *)(self + 0x10);
+    int64_t v3 = reinterpret_cast<Scaleform::GFx::AS3::SlotContainerType*>(self)->VArray_Data_Size;
     if (v3 != 0) {
         index = 0;
         do {
-            v1 = *(int64_t *)(self + 8);
+            v1 = reinterpret_cast<Scaleform::GFx::AS3::SlotContainerType*>(self)->VArray_Data_Data;
             v2 = (uint8_t **)(v1 + 0x28 + index);
             if (*v2 != nullptr) {
                 (*op)(prcc,v2);
@@ -9549,17 +9612,35 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_ForEachChild_GC_Object
 
 // @f4 0x14209d870  Scaleform/gfx/as3/as3_slot.cpp:979
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x8];
+    int64_t pNs; // +0x8
+    int64_t CTraits; // +0x10
+    int64_t File; // +0x18
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SlotInfo_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
-  if (*(int64_t *)(self + 0x18) != 0) {
+  Scaleform::GFx::AS3::SlotInfo* pSlotInfo = reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self);
+  if (pSlotInfo->File != 0) {
     (*op)(prcc, (uint64_t)(self + 0x18));
   }
-  if (*(int64_t *)(self + 8) != 0) {
+  if (pSlotInfo->pNs != 0) {
     (*op)(prcc, (uint64_t)(self + 8));
   }
-  if (*(int64_t *)(self + 0x10) != 0) {
+  if (pSlotInfo->CTraits != 0) {
     (*op)(prcc, (uint64_t)(self + 0x10));
   }
 }
@@ -13712,6 +13793,18 @@ uint8_t * Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAS3ChildByName(AvmDisplayO
 
 // @f4 0x1420a08c0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:723
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Parent {
+namespace Scaleform
+{
+namespace GFx
+{
+struct InteractiveObject
+{
+    char pad0[0x6D];
+    unsigned char AvmObjOffset; // +0x6D
+};
+}
+}
+
 struct AvmDisplayObjBase {
     virtual void Unk_00();
     virtual __int64 ToAvmInteractiveObjBase();
@@ -13728,7 +13821,7 @@ __int64 Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Parent(layout::AS3_AvmDisplayObj* 
     __int64 result;
     __int64 ptr = *(__int64*)((char*)obj->pDispObj + 0x38);
     if (ptr != 0) {
-        value = (unsigned int)*(unsigned char*)(ptr + 0x6d);
+        value = (unsigned int)reinterpret_cast<Scaleform::GFx::InteractiveObject*>(ptr)->AvmObjOffset;
         value2 = ((Callback)*(__int64*)((char*)*(__int64*)(ptr + value * 4) + 8))(ptr + (value << 2), ptr);
         if (value2 != 0) {
             if (value2 - 56 != 0) {
@@ -16318,9 +16411,24 @@ void DisplayObjContainer::GetChildByName(void* name)
 
 // @f4 0x1420a2e10  Scaleform/gfx/as3/as3_traits.h:923
 
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Object
+{
+    char pad0[0x28];
+    int64_t * pTraits; // +0x28
+};
+}
+}
+}
+
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x28);
+  int64_t *value1 = reinterpret_cast<Scaleform::GFx::AS3::Object*>(self)->pTraits;
   if (value1[0x11] == 0) {
     ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
@@ -16331,7 +16439,7 @@ int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All_2(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x28);
+  int64_t *value1 = reinterpret_cast<Scaleform::GFx::AS3::Object*>(self)->pTraits;
   if (value1[0x11] == 0) {
     ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
@@ -19249,9 +19357,24 @@ unsigned short DisplayList::GetCurModId() const
 }   // namespace ns_Scaleform_GFx_DisplayList_GetCurModId
 
 // @f4 0x1420a3cd0  Scaleform/gfx/as3/as3_vm.h:1863
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0xF0];
+    unsigned __int64 CallStack_Size; // +0xF0
+};
+}
+}
+}
+
 int64_t Scaleform_GFx_AS3_VM_GetCurrCallFrame(int64_t self)
 {
-  uint64_t value1 = *(int64_t *)(self + 0xf0) - 1;
+  uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->CallStack_Size - 1;
   return (uint64_t)((uint32_t)value1 & 0x3f) * 0x88 +
          *(int64_t *)(*(int64_t *)(self + 0x108) + (value1 >> 6) * 8);
 }

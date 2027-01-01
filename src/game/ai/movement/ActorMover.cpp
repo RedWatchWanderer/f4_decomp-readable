@@ -677,7 +677,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
                 if (v3 != nullptr) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
                     ft.f1 = *(float *)a1;
-                    ft.f2 = *(float *)(a1 + 4);
+                    ft.f2 = reinterpret_cast<NiPoint3*>(a1)->y;
                     ft.f0 = 2;
                     ft.f3 = *(float *)(a1 + 8);
                     ft.f4 = 0.0f;

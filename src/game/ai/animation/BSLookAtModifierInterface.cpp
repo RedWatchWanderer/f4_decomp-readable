@@ -81,6 +81,18 @@ extern "C" BSLookAtModifierInterface* BSLookAtModifierInterface_ctor(BSLookAtMod
 }   // namespace ns_BSLookAtModifierInterface_ctor
 
 // @f4 0x140834960  game/ai/animation/BSLookAtModifierInterface.cpp:194
+struct hkbBehaviorGraph
+{
+    char pad0[0x30];
+    void* m_userData; // +0x30
+};
+
+struct hkbCharacter
+{
+    char pad0[0x80];
+    void* m_behaviorGraph; // +0x80
+};
+
 extern "C" bool Actor_GetLookAt(void* self);
 extern "C" float* Actor_GetLookAtLocation(void* self);
 
@@ -104,12 +116,12 @@ extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* 
     void* prootBehavior = b->m_rootBehavior;
     if (prootBehavior == nullptr) {
         prootBehavior = b->m_character;
-        prootBehavior = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prootBehavior) + 0x80);
+        prootBehavior = reinterpret_cast<hkbCharacter*>(prootBehavior)->m_behaviorGraph;
         if (prootBehavior == nullptr) {
             return;
         }
     }
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prootBehavior) + 0x30);
+    void* rbx = reinterpret_cast<hkbBehaviorGraph*>(prootBehavior)->m_userData;
     if (rbx == nullptr) {
         return;
     }

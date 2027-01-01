@@ -18,6 +18,7 @@
 #include "types/hkBuiltinTypeRegistry.h"
 #include "types/hkDataObjectImpl.h"
 #include "types/hkDataObject_Value.h"
+#include "types/hkDataArrayImpl.h"
 
 // @f4 0x1417db800  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:480
 namespace ns_hkDataObjectUtil_toResource {
@@ -1223,7 +1224,7 @@ int64_t * hkDataObject_Value_asArray(hkDataObject_Value* argument1,int64_t *argu
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataArrayImpl*>(value1)->m_count;
   }
   return argument2;
 }

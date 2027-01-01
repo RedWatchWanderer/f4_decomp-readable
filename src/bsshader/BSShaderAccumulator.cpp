@@ -747,6 +747,13 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Standard
 
 // @f4 0x14282d670  bsshader/BSShaderAccumulator.cpp:306
+struct BSShaderAccumulator
+{
+    char pad0[0x18];
+    uint64_t m_kItems_m_pkHead; // +0x18
+    uint64_t m_kItems_m_pkTail; // +0x20
+};
+
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry, BSShaderProperty*)
@@ -755,11 +762,11 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
     *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
+    const uint64_t value491 = reinterpret_cast<BSShaderAccumulator*>(apAccumulator)->m_kItems_m_pkTail;
     if (value491 != 0) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
     } else {
-        *reinterpret_cast<uint64_t*>(apAccumulator + 0x18) = callResult251;
+        reinterpret_cast<BSShaderAccumulator*>(apAccumulator)->m_kItems_m_pkHead = callResult251;
     }
     *reinterpret_cast<uint32_t*>(apAccumulator + 0x28) = (*reinterpret_cast<const uint32_t*>(apAccumulator + 0x28) + 1);
     *reinterpret_cast<uint64_t*>(apAccumulator + 0x20) = callResult251;

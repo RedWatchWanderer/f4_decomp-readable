@@ -19,6 +19,12 @@
 #include "MemoryManager.h"
 
 // @f4 0x140cbe130  game/misc/JobListManager.cpp:1297
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void* pPlayer;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void bhkWorld_FinishClothStep(void* self);
@@ -26,7 +32,7 @@ extern "C" void BSClothJobs_Clear();
 
 extern "C" void JobListManager_FinishClothStep()
 {
-    void* pcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xB8);
+    void* pcell = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
     if (pcell != nullptr) {
         void* pworld = TESObjectCELL_GetbhkWorld(pcell);
         if (pworld != nullptr) {

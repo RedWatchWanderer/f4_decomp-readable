@@ -2592,6 +2592,18 @@ namespace BSSystemFileStreamer
 
 // @f4 0x141b4a9e0  bssystem/BSSystemFileStreamer.cpp:969
 namespace ns_AcquireMatchingCacheEntry {
+namespace BSSystemFileStreamer
+{
+struct Entry
+{
+    char pad0[0x10];
+    unsigned __int64 uiPageNo; // +0x10
+    void* uiTotalBytes; // +0x18
+    char pad20[0x18];
+    void* uiFileVersion; // +0x38
+};
+}
+
 struct ID { unsigned int uiID; };   // the members used here
 
 struct CacheEntryConcurrentState { volatile unsigned int state; };
@@ -2605,14 +2617,15 @@ void* AcquireMatchingCacheEntry(layout::BSSystemFileStreamer_Streamer* cache, co
     layout::BSSystemFileStreamer_Streamer* state = cache;
     if (pentry && pentry != state->pTombstone) {
         char* node = static_cast<char*>(pentry);
+        BSSystemFileStreamer::Entry* pEntry = reinterpret_cast<BSSystemFileStreamer::Entry*>(node);
         long* lock = reinterpret_cast<long*>(node + 0x50);
         unsigned int uioldCtrl = *lock & 0x7fffffff;
         if (_InterlockedCompareExchange(lock, uioldCtrl + 1, uioldCtrl) == uioldCtrl) {
             if (*reinterpret_cast<unsigned int*>(node + 0x48) == key->uiID &&
-                *reinterpret_cast<unsigned __int64*>(node + 0x10) == uipageNo &&
+                pEntry->uiPageNo == uipageNo &&
                 reinterpret_cast<CacheEntryConcurrentState*>(node + 0x4c)->state == 0 &&
-                *reinterpret_cast<void**>(node + 0x18) &&
-                *reinterpret_cast<void**>(node + 0x38) == context) {
+                pEntry->uiTotalBytes &&
+                pEntry->uiFileVersion == context) {
                 _InterlockedIncrement(reinterpret_cast<long*>(node + 0x54));
                 presult = pentry;
                 _InterlockedIncrement64(reinterpret_cast<__int64*>(&state->PinHits.Value));
@@ -3799,9 +3812,18 @@ bool BSSystemFileStreamer_AsyncParams_QCompleted(const BSSystemFileStreamer_Asyn
 // @f4 0x141b4c160  bssystem/BSSystemFileStreamer.cpp:689
 // movzx eax, byte ptr [rcx + 0x275]. // src: reasoned name
 
+namespace BSSystemFileStreamer
+{
+struct Streamer
+{
+    char pad0[0x275];
+    unsigned char bEnabled; // +0x275
+};
+}
+
 unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x275);
+    return reinterpret_cast<BSSystemFileStreamer::Streamer*>(self)->bEnabled;
 }
 
 // @f4 0x141b4c170  bscore/bstsingleton.h:412

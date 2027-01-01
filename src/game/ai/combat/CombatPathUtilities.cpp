@@ -1649,6 +1649,12 @@ int Actor::CombatPathUtilities_GetCurrentSpeed()
 
 // @f4 0x1411f8f90  game/ai/combat/CombatPathUtilities.cpp:503
 namespace ns_CombatPathUtilities_GetDesiredSpeed {
+struct BSPathingRequest
+{
+    char pad0[0x100];
+    void* spDefaultParameters; // +0x100
+};
+
 class Actor;
 extern "C" bool Actor_GetWantSprinting(void* self);
 extern "C" bool Actor_IsPathing(void* self);
@@ -1669,7 +1675,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
     void* sprequest = nullptr;
     if (Actor_IsPathing(apActor)) {
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
-            void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
+            void* inner = reinterpret_cast<BSPathingRequest*>(sprequest)->spDefaultParameters;
             void** vtbl = *reinterpret_cast<void***>(inner);
             espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<IMovementParameters*>(inner)->GetMaxSpeed());
         }
@@ -2560,6 +2566,12 @@ CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPa
 
 // @f4 0x1411fadb0  game/ai/combat/CombatPathUtilities.cpp:1092
 namespace ns_CombatPathingGoalPolicyFollow_operator_assign {
+struct CombatPathingSolution
+{
+    char pad0[0x8];
+    uint32_t fPosition; // +0x8
+};
+
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* dst, void* src);
 
 struct CombatPathingGoalPolicyFollow {
@@ -2595,8 +2607,8 @@ extern "C" void CombatPathingGoalPolicyFollow_operator_assign(CombatPathingGoalP
     self->fTargetAimHeading = arPolicy->fTargetAimHeading;
     self->fDistance = arPolicy->fDistance;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(dst58, src58);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dst58) + 8) =
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src58) + 8);
+    reinterpret_cast<CombatPathingSolution*>(dst58)->fPosition =
+        reinterpret_cast<CombatPathingSolution*>(src58)->fPosition;
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_operator_assign
 
@@ -21679,6 +21691,11 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlig
 
 // @f4 0x141209a10  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor {
+struct CombatPathRequestFlyingAttack
+{
+    char* spRequest; // +0x0
+};
+
 void CombatSharedPathT_CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack[];
 
@@ -21687,7 +21704,7 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyi
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
     *reinterpret_cast<char**>((self + 0xD0)) = *reinterpret_cast<char**>(arRequest);
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestFlyingAttack*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }

@@ -1199,6 +1199,11 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
 
 // @f4 0x1427cbe60  bsshader/shaders/BSEffectShaderProperty.cpp:814
 namespace ns_DoSetColor_operator_call {
+struct DoSetColor
+{
+    uint64_t kColor; // +0x0
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1236,7 +1241,7 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
                     if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
-                    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
+                    const uint64_t value931 = reinterpret_cast<DoSetColor*>(arg1)->kColor;
                     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
                     *reinterpret_cast<uint32_t*>(value961 + 0x48) = *reinterpret_cast<const uint32_t*>(value931);
                     *reinterpret_cast<uint32_t*>(value961 + 0x4c) = *reinterpret_cast<const uint32_t*>(value931 + 0x4);

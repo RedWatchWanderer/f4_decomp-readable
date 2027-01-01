@@ -188,6 +188,7 @@
 #include "layout/BSTSmartPointer_MovementControllerNPC.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/OBJ_REFR.h"
+#include "types/ExtraDismemberedLimbs.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -5279,6 +5280,12 @@ bool ResourceOwner::Actor_CheckBreathTimer()
 }
 
 // @f4 0x140d71940  game/ai/Actor.cpp:8530
+struct TESWaterForm
+{
+    char pad0[0x1C8];
+    void* pContactSpell; // +0x1C8
+};
+
 extern "C" void* TESObjectCELL_GetWaterType(void* self);
 extern "C" void Actor_RemoveSpell(void* self, void* arg);
 
@@ -5303,7 +5310,7 @@ extern "C" void Actor_ClearWaterEffects(Actor* self)
         }
     }
 label34:
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x1c8);
+    void* rdx = reinterpret_cast<TESWaterForm*>(rax)->pContactSpell;
     if (rdx == nullptr) {
         return;
     }
@@ -15301,6 +15308,12 @@ char* Actor_GetCurrentPackageTarget(Actor* arg0, char* arg1)
 
 // @f4 0x140d7f780  game/ai/Actor.cpp:3157
 namespace ns_Actor_GetCurrentEditorPackage {
+struct AIProcess
+{
+    char pad0[0x20];
+    void* CurrentPackage_pPackage; // +0x20
+};
+
 extern "C" bool TESPackage_IsInterruptPackage(void* self);
 extern "C" void* ExtraDataList_GetPackageExtra(void* self);
 
@@ -15315,7 +15328,7 @@ extern "C" void* Actor_GetCurrentEditorPackage(Actor* self)
 {
     void* p = self->pCurrentProcess;
     if (p != nullptr) {
-        void* ppack = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20);
+        void* ppack = reinterpret_cast<AIProcess*>(p)->CurrentPackage_pPackage;
         if (ppack == nullptr || TESPackage_IsInterruptPackage(ppack)) {
             return ExtraDataList_GetPackageExtra(self->spExtraList);
         }
@@ -16687,7 +16700,7 @@ extern "C" float Actor_GetFlightRadius(Actor* self)
 {
     void* prace = self->pRace;
     if (prace != nullptr) {
-        float scale = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(prace) + 0x1CC);
+        float scale = reinterpret_cast<::TESRace*>(prace)->Data.fFlightRadius;
         return TESObjectREFR_GetScale(self) * scale;
     }
     return 0.0f;
@@ -24606,7 +24619,7 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
 
     TESPackage* package = TESPackage_CreatePackage((PTYPE)0);
     TESPackage_SetPackType(package, (PTYPE)0);
-    *(unsigned int*)((char*)package + 0x20) &= 0xfffffff9;
+    package->PackData.iPackFlags &= 0xfffffff9;
 
     PackageLocation loc;
     PackageLocation_ctor(&loc);
@@ -24618,10 +24631,10 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
     TESPackage_SetPackageTarget(package, &target);
 
     *(unsigned int*)((char*)package + 0xc0) = 3;
-    PackageTarget_SetTargType(*(PackageTarget**)((char*)package + 0x40), (PACK_TARG_TYPE)2);
-    PackageTarget_SetTargValue(*(PackageTarget**)((char*)package + 0x40), aiNumber);
+    PackageTarget_SetTargType(package->pPackTarg, (PACK_TARG_TYPE)2);
+    PackageTarget_SetTargValue(package->pPackTarg, aiNumber);
     if (!baArrow)
-        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), POTYPE_WEAP);
+        PackageTarget_SetTargObjectType(package->pPackTarg, POTYPE_WEAP);
     else
         PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), POTYPE_AMMO);
 
@@ -24891,6 +24904,12 @@ extern "C" float Actor_CalcArmorRating_BGSInventoryItem(void* src, void* arItem,
 
 // @f4 0x140d971b0  game/ai/Actor.cpp:36151
 namespace ns_Actor_GetArmorBaseFactorSum {
+struct ActorValue
+{
+    char pad0[0xA8];
+    void* pDAMAGE_RESISTANCE; // +0xA8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void ActorValueStorage_RemoveBaseActorValue(void* self, void* arg);
 extern "C" void Actor_CalcArmorRating(void* self);
@@ -24908,7 +24927,7 @@ extern "C" float Actor_GetArmorBaseFactorSum(Actor* self)
         self->fArmorRating = -1.0f;
         self->fArmorBaseFactorSum = -1.0f;
         void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-        ActorValueStorage_RemoveBaseActorValue(&self->AVStorage, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xa8));
+        ActorValueStorage_RemoveBaseActorValue(&self->AVStorage, reinterpret_cast<ActorValue*>(rax)->pDAMAGE_RESISTANCE);
         Actor_CalcArmorRating(self);
     }
     return self->fArmorBaseFactorSum;
@@ -27743,7 +27762,7 @@ void Actor_ClearDismemberedLimbs(__int64 self)
                 }
                 __int64 spExtraList_pPtr2 = ExtraDataList_GetDismembermentExtra(*(__int64 *)&((fields::Actor *)self)->spExtraList_pPtr);
                 if (spExtraList_pPtr2 != 0) {
-                    *(unsigned short*)((char*)spExtraList_pPtr2 + 0x1a) = 0;
+                    reinterpret_cast<ExtraDismemberedLimbs*>(spExtraList_pPtr2)->AppliedTo3D = 0;
                 }
             }
         }

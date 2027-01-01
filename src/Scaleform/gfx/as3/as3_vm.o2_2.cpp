@@ -39,6 +39,24 @@
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace InstanceTraits
+{
+struct Function
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
@@ -54,10 +72,10 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_InstanceT
         if (reinterpret_cast<uintptr_t>(p) & 1) {
             self->Second = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::Function*>(p)->RefCount;
             if ((v & 0x3FFFFF) != 0) {
                 --v;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
+                reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::Function*>(p)->RefCount = v;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -154,6 +172,39 @@ TaggedValueHolder* TaggedValueHolder::Scaleform_HashNode_scalar_deleting_dtor_Ab
 
 // @f4 0x1420756e0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_ClassTraits {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ASStringNode
+{
+    char pad0[0x18];
+    unsigned long RefCount; // +0x18
+};
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Namespace
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
@@ -170,16 +221,16 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_ClassTrai
         if (reinterpret_cast<uintptr_t>(p) & 1) {
             self->First_pNs = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(p)->RefCount;
             if ((v & 0x3FFFFF) != 0) {
                 --v;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(p)->RefCount = v;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
     void* q = self->First_Name;
-    if (--*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(q) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(q)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(q);
     }
     if (flags & 1) {
@@ -191,6 +242,39 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_ClassTrai
 
 // @f4 0x142075750
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_MultinameHash_bool {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ASStringNode
+{
+    char pad0[0x18];
+    unsigned long RefCount; // +0x18
+};
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Namespace
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
@@ -207,16 +291,16 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Multiname
         if (reinterpret_cast<uintptr_t>(p) & 1) {
             self->First_pNs = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(p)->RefCount;
             if ((v & 0x3FFFFF) != 0) {
                 --v;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(p)->RefCount = v;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
     void* q = self->First_Name;
-    if (--*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(q) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(q)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(q);
     }
     if (flags & 1) {
@@ -8371,6 +8455,18 @@ void MovieRoot::AddToAccelerometers(uint64_t pAccelerometer)
 
 // @f4 0x14207f2b0  Scaleform/gfx/as3/as3_movieroot.cpp:2745
 namespace ns_Scaleform_GFx_AS3_MovieRoot_AddToExtensionContexts {
+namespace Scaleform
+{
+namespace GFx
+{
+struct MovieImpl
+{
+    char pad0[0x40];
+    void* pHeap; // +0x40
+};
+}
+}
+
 struct ExtensionContext;
 struct ArrayDataBase;
 extern "C" void Scaleform_ArrayDataBase_Reserve_fl_external(ArrayDataBase* self, const void* heapAddr, uint64_t newCapacity);
@@ -8448,7 +8544,7 @@ void MovieRoot::AddToExtensionContexts(ExtensionContext* pExtensionContext)
     uint64_t index = 0;
     if (ext->pObject == 0) {
         void** obj = *(void***)(this + 0x10);
-        MemoryHeap* heap = (MemoryHeap*)*(void**)((char*)obj + 0x40);
+        MemoryHeap* heap = (MemoryHeap*)reinterpret_cast<Scaleform::GFx::MovieImpl*>(obj)->pHeap;
         Scaleform_AutoPtr_operator_assign_fl_external(ext, CreateArray(heap));
     }
 
@@ -16953,6 +17049,21 @@ void Scaleform_GFx_AS3_ClassTraits_Traits_Coerce(void)
 
 // @f4 0x1420852c0  Scaleform/gfx/as3/as3_vm.cpp:6302
 namespace ns_Scaleform_GFx_AS3_Impl_CoerceInternal {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAbcFile
+{
+    char pad0[0x30];
+    int64_t AppDomain; // +0x30
+};
+}
+}
+}
+
 typedef uint64_t code_t(...);
 
 struct VM
@@ -16985,7 +17096,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* vm, int64_t ti, int64_t to, int64
         int64_t** pages = vm->CallStack_Pages;
         int64_t page = (int64_t)(pages[last >> 6]);
         int64_t elem = *(int64_t*)(page + (last & 0x3f) * 0x88 + 0x28);
-        domain = *(int64_t*)(elem + 0x30);
+        domain = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(elem)->AppDomain;
     } else {
         domain = vm->CurrentDomain;
     }

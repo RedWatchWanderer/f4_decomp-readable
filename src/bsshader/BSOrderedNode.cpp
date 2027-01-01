@@ -75,6 +75,12 @@ bool BSOrderedNode_RegisterStreamables()
 }
 
 // @f4 0x1428be820  bsshader/BSOrderedNode.cpp:181
+struct NiBinaryStream
+{
+    char pad0[0x8];
+    unsigned __int64 m_uiAbsoluteCurrentPos; // +0x8
+};
+
 extern "C" void NiNode_SaveBinary(void* self, void* arg);
 extern "C" void NiBound_SaveBinary(void* self, void* arg);
 
@@ -97,7 +103,7 @@ extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* kStream)
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* Fn)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn>(vtable[6])(obj, self->field150, 1);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
+    reinterpret_cast<NiBinaryStream*>(obj)->m_uiAbsoluteCurrentPos += result;
 }
 
 // @f4 0x1428beb80  bsshader/BSOrderedNode.cpp:66

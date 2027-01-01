@@ -96,6 +96,12 @@ void bhkCollisionQuery_InitSDM()
 
 // @f4 0x141dbcc20  bshavok/bhkCollisionQuery.cpp:325
 namespace ns_bhkCollisionQuery_KillSDM {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -118,7 +124,7 @@ void bhkCollisionQuery_KillSDM()
     if (instance) {
         hkSemaphore_dtor(instance);
         char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockFree(instance, 8);
+        (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockFree(instance, 8);
     }
     pBusyWaitSema = 0;
 }

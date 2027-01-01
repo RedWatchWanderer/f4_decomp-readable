@@ -4170,6 +4170,12 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTran
 
 // @f4 0x140edde00  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_call {
+struct QuestTargetArray
+{
+    char pad0[0x10];
+    unsigned int iSize; // +0x10
+};
+
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -4187,7 +4193,7 @@ extern "C" int BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_cal
     if (apItem != nullptr) {
         if (apItem->pBuffer != nullptr) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apItem));
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apItem) + 0x10) = 0;
+            reinterpret_cast<QuestTargetArray*>(apItem)->iSize = 0;
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);

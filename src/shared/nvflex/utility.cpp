@@ -139,6 +139,12 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 }   // namespace ns_NVFlex_expandPredictedAabb
 
 // @f4 0x140274b10  shared/nvflex/utility.cpp:202
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" layout::bhkWorld* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer;
 
@@ -148,7 +154,7 @@ extern "C" void* NVFlex_getHavokWorld()
     if (global == nullptr) {
         return nullptr;
     }
-    void* parentCell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
+    void* parentCell = reinterpret_cast<PlayerCharacter*>(global)->pParentCell;
     if (parentCell == nullptr) {
         return nullptr;
     }

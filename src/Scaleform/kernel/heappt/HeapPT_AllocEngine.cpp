@@ -411,7 +411,7 @@ void Scaleform::HeapPT::AllocEngine::Free(Scaleform::Heap::HeapSegment* seg, voi
         *((void**)(block->pTail)) = ptr;
         block->pTail = ptr;
         unsigned int amount = (unsigned int)(seg->SegType + 1) << MinAlignShift;
-        *(unsigned __int64*)((char*)this + 0x720) += amount;
+        reinterpret_cast<Scaleform::HeapPT::AllocEngine*>(this)->TinyFreeSpace += amount;
         if (--seg->UseCount == 0) return freeSegmentTiny(seg);
         return;
     }
@@ -666,6 +666,18 @@ uint64_t AllocEngine::GetUsableSize(HeapSegment* seg)
 
 // @f4 0x1422f5040  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:957
 namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize {
+namespace Scaleform
+{
+namespace Heap
+{
+struct HeapSegment
+{
+    char pad0[0x18];
+    unsigned long SegType; // +0x18
+};
+}
+}
+
 namespace Scaleform { namespace HeapPT { class PageTable; } }
 extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
 extern "C" unsigned long long Scaleform_HeapPT_AllocBitSet2_GetUsableSize(void*, const void*, const void*);
@@ -682,7 +694,7 @@ unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long lon
     p = *(void**)((char*)p + d * 8);
     unsigned long long e = ((ptr >> 0xc) & 0xff);
     p = *(void**)((char*)p + e * 8);
-    unsigned int v = *(unsigned int*)((char*)p + 0x18);
+    unsigned int v = reinterpret_cast<Scaleform::Heap::HeapSegment*>(p)->SegType;
     if (v <= 7) return ((unsigned long long)(v + 1)) << self->MinAlignShift;
     if (v == 0xa) return Scaleform_HeapPT_AllocBitSet2_GetUsableSize((char*)self + 0x28, p, (const void*)ptr);
     return *(unsigned long long*)((char*)p + 0x30);

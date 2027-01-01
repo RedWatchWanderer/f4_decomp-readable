@@ -5815,6 +5815,12 @@ uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAct
 
 // @f4 0x140f6e090  game/ai/animation/AnimationEventHandlers.cpp:3037
 namespace ns_DisableCharacterPitchHandler_executeHandler {
+struct bhkCharacterController
+{
+    char pad0[0x334];
+    uint32_t fPitchAngle; // +0x334
+};
+
 uint64_t Actor_GetCharController(uint64_t);
 
 uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -5824,7 +5830,7 @@ uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAc
         return 1;
     }
     *reinterpret_cast<uint32_t*>(pcon + 0x300) = (*reinterpret_cast<const uint32_t*>(pcon + 0x300) & 0xfdffffffu);
-    *reinterpret_cast<uint32_t*>(pcon + 0x334) = 0;
+    reinterpret_cast<bhkCharacterController*>(pcon)->fPitchAngle = 0;
     return 1;
 }
 }   // namespace ns_DisableCharacterPitchHandler_executeHandler
@@ -7617,7 +7623,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
         value2 = ((TESForm *)ptr)->IsBoundObject();
         if ((unsigned char)value2 != 0) {
             if (value3 != 0) {
-                if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)(ptr + 0x14), 0) != 0) {
+                if (TESObjectREFR_HasObjectId(value3, (unsigned int)reinterpret_cast<TESForm*>(ptr)->iFormID, 0) != 0) {
                     BGSObjectInstance_ctor_TESForm((__int64)&locals, ptr, 0);
                     equipObject = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
                     ptr2 = locals.second;
@@ -7631,7 +7637,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
                     return result;
                 }
             }
-            ptr3 = TESObjectREFR_HasObjectId(arActor, (unsigned int)*(int*)(ptr + 0x14), 0);
+            ptr3 = TESObjectREFR_HasObjectId(arActor, (unsigned int)reinterpret_cast<TESForm*>(ptr)->iFormID, 0);
             if ((unsigned char)ptr3 != 0) {
                 BGSObjectInstance_ctor_TESForm((__int64)&locals.third, ptr, 0);
                 ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arActor, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);

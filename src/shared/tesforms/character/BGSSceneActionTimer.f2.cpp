@@ -1,21 +1,23 @@
 // Functions of shared/tesforms/character/BGSSceneActionTimer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/BGSSceneActionTimer.h"
 
 // @f4 0x14059d200  shared/tesforms/character/BGSSceneActionTimer.cpp:201
 float CombatFormulas_GetRandomBetween(float, float);
 
 void BGSSceneActionTimer_StartAction(uint64_t self)
 {
-    const float value61 = *reinterpret_cast<const float*>(self + 0x20);
-    const float value111 = *reinterpret_cast<const float*>(self + 0x24);
+    BGSSceneActionTimer* pBGSSceneActionTimer = reinterpret_cast<BGSSceneActionTimer*>(self);
+    const float value61 = pBGSSceneActionTimer->fSeconds;
+    const float value111 = pBGSSceneActionTimer->fMinSeconds;
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
     *reinterpret_cast<float*>(self + 0x30) = value61;
     if (value61 == value111) {
         return;
     } else {
         const float callResult331 = CombatFormulas_GetRandomBetween(value111, value61);
-        *reinterpret_cast<float*>(self + 0x30) = callResult331;
+        pBGSSceneActionTimer->fCurrentSeconds = callResult331;
         return;
     }
 }

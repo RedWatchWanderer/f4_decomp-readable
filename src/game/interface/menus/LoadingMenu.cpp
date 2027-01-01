@@ -54,6 +54,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/Main.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1871,7 +1872,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 t22;
     __int64 t29;
     v1004 = *(__int64*)appMain;
-    if (*(unsigned char*)((char*)(v1004) + 37) != (unsigned char)0) {
+    if (reinterpret_cast<Main*>(v1004)->bResetGame != (unsigned char)0) {
         formFlags = (unsigned int)(static_cast<int>(apForm->iFormFlags));
         v1009 = (unsigned char)((unsigned char)(formFlags >> (unsigned char)10) & (unsigned char)1);
     } else {

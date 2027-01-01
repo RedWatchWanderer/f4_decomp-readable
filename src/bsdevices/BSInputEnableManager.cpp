@@ -1505,7 +1505,7 @@ extern "C" uint8_t BSInputEnableManager_lambda_6bafdd82_operator_call(Cls* self)
         uint32_t* rax2 = self->auiLayer;
         uint8_t* rdx2 = self->__this;
         uint32_t ecx = *rax2;
-        if (ecx < *reinterpret_cast<uint32_t*>(rdx2 + 0x170)) {
+        if (ecx < reinterpret_cast<fields::BSInputEnableManager*>(rdx2)->kDebugNames_iSize) {
             uint8_t* rax3 = *reinterpret_cast<uint8_t**>(rdx2 + 0x160);
             uint64_t* rbx = reinterpret_cast<uint64_t*>(rax3 + static_cast<uint64_t>(ecx) * 8);
             void* r = BSFixedString_QEmptyString();

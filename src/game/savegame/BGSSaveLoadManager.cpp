@@ -1140,8 +1140,8 @@ void BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
 {
     BGSSaveLoadManager_BuildSaveGameList();
     ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
-    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
+    reinterpret_cast<fields::BGSSaveLoadManager*>(self)->bIsSaveListBuilt = 0;
+    reinterpret_cast<fields::BGSSaveLoadManager*>(self)->iSaveGameCount = 0;
 }
 }   // namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers
 
@@ -2339,23 +2339,42 @@ void BGSSaveLoadManager::BGSSaveLoadManager_ClearPlayerIDNameMap() {
 
 // @f4 0x140cf1980  game/savegame/BGSSaveLoadManager.cpp:4780
 namespace ns_BGSSaveLoadManager_SetCurrentPlayerID {
+struct BSSaveDataSystemUtility
+{
+    char pad0[0x18];
+    void* FilterID; // +0x18
+};
+
+struct BGSSaveLoadManager
+{
+    char pad0[0x28];
+    unsigned int iCurrentSaveGameNumber; // +0x28
+    char pad2C[0x4];
+    void* SaveGameListBuildID; // +0x30
+    unsigned int uiCurrentAutoSaveNumber; // +0x38
+    char pad3C[0x94];
+    void* CurrentPlayerID; // +0xD0
+    void* DisplayPlayerID; // +0xD8
+};
+
 class BGSSaveLoadManager;
 extern "C" void* BSSaveDataSystemUtility_QInstance(void* self);
 
 extern "C" void BGSSaveLoadManager_SetCurrentPlayerID(BGSSaveLoadManager* self, void* aPlayerID)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (*reinterpret_cast<void**>(p + 0xD0) != aPlayerID) {
-        *reinterpret_cast<void**>(p + 0xD0) = aPlayerID;
-        if (*reinterpret_cast<void**>(p + 0x30) != aPlayerID) {
-            *reinterpret_cast<uint32_t*>(p + 0x28) = 0;
-            *reinterpret_cast<uint32_t*>(p + 0x38) = 0;
+    BGSSaveLoadManager* pBGSSaveLoadManager = reinterpret_cast<BGSSaveLoadManager*>(p);
+    if (pBGSSaveLoadManager->CurrentPlayerID != aPlayerID) {
+        pBGSSaveLoadManager->CurrentPlayerID = aPlayerID;
+        if (pBGSSaveLoadManager->SaveGameListBuildID != aPlayerID) {
+            pBGSSaveLoadManager->iCurrentSaveGameNumber = 0;
+            pBGSSaveLoadManager->uiCurrentAutoSaveNumber = 0;
         }
     }
-    if (aPlayerID != *reinterpret_cast<void**>(p + 0xD8)) {
-        *reinterpret_cast<void**>(p + 0xD8) = aPlayerID;
+    if (aPlayerID != pBGSSaveLoadManager->DisplayPlayerID) {
+        pBGSSaveLoadManager->DisplayPlayerID = aPlayerID;
         void* result = BSSaveDataSystemUtility_QInstance(self);
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x18) = aPlayerID;
+        reinterpret_cast<BSSaveDataSystemUtility*>(result)->FilterID = aPlayerID;
     }
 }
 }   // namespace ns_BGSSaveLoadManager_SetCurrentPlayerID

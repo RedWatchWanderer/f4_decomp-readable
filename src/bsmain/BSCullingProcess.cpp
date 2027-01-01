@@ -3457,6 +3457,17 @@ template unsigned int BSTArray<ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArr
 
 // @f4 0x141cd0880  bsmain/BSCullingProcess.cpp:883
 namespace ns_CullingJob_BatchCull_AddGroupToBatch {
+namespace CullingJob
+{
+struct BatchCull
+{
+    char pad0[0x10];
+    unsigned int BatchParamA_iAllocSize; // +0x10
+    char pad14[0x4];
+    unsigned int BatchParamA_iSize; // +0x18
+};
+}
+
 typedef uint64_t code_t(...);
 
 extern "C" uint64_t BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add(int64_t *a1);
@@ -3468,7 +3479,7 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
     uint64_t *pu4;
     int64_t *pl2;
 
-    if (*(uint32_t *)(self + 0x18) < *(uint32_t *)(self + 0x10)) {
+    if (reinterpret_cast<CullingJob::BatchCull*>(self)->BatchParamA_iSize < reinterpret_cast<CullingJob::BatchCull*>(self)->BatchParamA_iAllocSize) {
         u3 = (uint32_t)BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add((int64_t *)(self + 8));
         pu4 = (uint64_t *)((uint64_t)u3 * 0x68 + *(int64_t *)(self + 8));
         *(pu4 + 1) = apCustomCamera;

@@ -11972,6 +11972,11 @@ extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(KeywordDispelF
 
 // @f4 0x140c727f0  game/magic/MagicTarget.cpp:239
 namespace ns_KeywordDispelFunctor_operator_call_BGSKeyword {
+struct KeywordDispelFunctor
+{
+    char* spThisEffect; // +0x0
+};
+
 uint8_t BGSKeyword_IsType(char*, uint32_t);
 void BSTArray_ForEach_KeywordDispelFunctor(char*, char*);
 
@@ -11981,7 +11986,7 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeywo
     if (apKeyword != 0) {
         uint8_t isType = BGSKeyword_IsType(apKeyword, BGSKeyword::DispelEffect);
         if (isType != 0) {
-            char* value2 = *reinterpret_cast<char**>(arg0);
+            char* value2 = reinterpret_cast<KeywordDispelFunctor*>(arg0)->spThisEffect;
             char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
             if (value3 != 0) {
                 *reinterpret_cast<char**>((arg0 + 0x8)) = apKeyword;

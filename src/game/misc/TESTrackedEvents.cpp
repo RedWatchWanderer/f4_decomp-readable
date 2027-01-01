@@ -3199,6 +3199,15 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
 // @f4 0x140d689e0  game/misc/TESTrackedEvents.cpp:212
 namespace ns_ActorKillToMiscStatHandler_ProcessEvent {
 // src: PC_PDB_2019 0x140d689e0 (declaration types; members are read and written at byte offsets)
+namespace ActorKill
+{
+struct Event
+{
+    uint64_t pKiller; // +0x0
+    uint64_t pVictim; // +0x8
+};
+}
+
 struct Actor
 {
     char pad0[0x418];
@@ -3222,6 +3231,7 @@ void BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler(uint64_t, uint64_t
 
 uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
 {
+    ActorKill::Event* pEvent = reinterpret_cast<ActorKill::Event*>(arEvt);
     uint64_t v0;
     uint32_t v1;
     uint64_t v2;
@@ -3253,9 +3263,9 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
     uint64_t t17;
     bool legendaryNPC;
     int32_t increment3;
-    uint64_t t0 = *(uint64_t*)(arEvt + 0x8);
+    uint64_t t0 = pEvent->pVictim;
     if (t0 != (uint64_t)0) {
-        t1 = *(uint64_t*)(arEvt);
+        t1 = pEvent->pKiller;
         if (t1 != (uint64_t)0) {
             if (t1 == TESObjectREFR_pPlayerRefr) {
                 t2 = ((Actor*)t0)->pRace;
@@ -3265,7 +3275,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                     if (*((uint8_t*)self + 0x8) == (uint8_t)0x0) {
                         MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilled, true);
                     }
-                    t3 = *(uint64_t*)(arEvt + 0x8);
+                    t3 = pEvent->pVictim;
                     t4 = ActorTypeCreatureDLC03_DO_pForm;
                     t5 = ActorTypeCreatureNukaWorld_DO_pForm;
                     t6 = *(uint64_t*)((uint8_t*)t3 + 0x50);
@@ -3276,7 +3286,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                     } else {
                         v0 = (uint64_t)0;
                     }
-                    t9 = *(uint64_t*)(arEvt + 0x8);
+                    t9 = pEvent->pVictim;
                     t10 = *(uint64_t*)((uint8_t*)t9 + 0x50);
                     r11 = reinterpret_cast<IKeywordFormBase*>((t9 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t5), 0);
                     t12 = *(uint8_t**)((uint8_t*)t10 + 0x8);
@@ -4176,6 +4186,12 @@ template void BSTEventSource<InventoryInterface::CountChangedEvent>::UnregisterS
 
 // @f4 0x140d696b0  game/misc/TESTrackedEvents.cpp:421
 namespace ns_InventoryToMiscStatHandler_UpdateMaxGold {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x38];
+    void* pObjectArray_3; // +0x38
+};
+
 extern "C" int MiscStatManager_ModVal(void* self, int count, bool flag);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" int TESObjectREFR_GetInventoryObjectCount(void* a, void* b);
@@ -4187,7 +4203,7 @@ extern "C" int InventoryToMiscStatHandler_UpdateMaxGold()
 {
     int imax = MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, 0, true);
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    int iwholeCount = TESObjectREFR_GetInventoryObjectCount(pPlayer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x38));
+    int iwholeCount = TESObjectREFR_GetInventoryObjectCount(pPlayer, reinterpret_cast<BGSDefaultObjectManager*>(rax)->pObjectArray_3);
     if (iwholeCount > imax) {
         return MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, iwholeCount - imax, true);
     }

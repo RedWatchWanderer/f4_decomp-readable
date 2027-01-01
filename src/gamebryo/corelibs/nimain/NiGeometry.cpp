@@ -1512,6 +1512,14 @@ void NiGeometry::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelective
 // @f4 0x141bc85e0  gamebryo/corelibs/nimain/NiGeometry.cpp:666
 namespace ns_NiGeometry_CreateWorldNormals {
 // src: PC_PDB_2019 0x141bc85e0 (declaration types; members are read and written at byte offsets)
+struct NiGeometryData
+{
+    char pad0[0x10];
+    unsigned short m_usVertices; // +0x10
+    char pad12[0x26];
+    uint8_t* NormalA; // +0x38
+};
+
 
 void NiMatrix3_TransformVectors(uint8_t*, uint16_t, uint8_t*, uint8_t*);
 
@@ -1530,7 +1538,7 @@ uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
         return 0;
     Point3Slot* preturn = new Point3Slot[n];
     uint8_t* d = *(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject;
-    NiMatrix3_TransformVectors(self + 0x70, *(uint16_t*)(d + 0x10), *(uint8_t**)(d + 0x38), (uint8_t*)preturn);
+    NiMatrix3_TransformVectors(self + 0x70, reinterpret_cast<NiGeometryData*>(d)->m_usVertices, reinterpret_cast<NiGeometryData*>(d)->NormalA, (uint8_t*)preturn);
     return (uint8_t*)preturn;
 }
 }   // namespace ns_NiGeometry_CreateWorldNormals

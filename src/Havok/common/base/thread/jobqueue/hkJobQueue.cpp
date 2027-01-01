@@ -464,7 +464,7 @@ private:
 void hkJobQueue::releaseWaitingThreads(DynamicData* data)
 {
     int index = 0;
-    if (*(int*)((uint8_t*)this + 0xc8) <= 0)
+    if (reinterpret_cast<fields::hkJobQueue*>(this)->m_numQueueSemaphores <= 0)
         return;
 
     uint16_t* counts = data->m_numThreadsWaiting;
@@ -484,7 +484,7 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
         ++index;
         ++counts;
         ++semaphores;
-    } while (index < *(int*)((uint8_t*)this + 0xc8));
+    } while (index < reinterpret_cast<fields::hkJobQueue*>(this)->m_numQueueSemaphores);
 }
 }   // namespace ns_hkJobQueue_releaseWaitingThreads
 

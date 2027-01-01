@@ -1427,13 +1427,19 @@ void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
 
 // @f4 0x140316d00  shared/tesforms/objects/TESFurniture.cpp:800
 namespace ns_TESFurniture_SetupSpecial {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x708];
+    uint64_t pObjectArray_221; // +0x708
+};
+
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 void TESFurniture_SetupSpecial(int64_t self)
 
 {
   int64_t instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  bool bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  bool bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(reinterpret_cast<BGSDefaultObjectManager*>(instance)->pObjectArray_221), nullptr));
   if (bval) {
     ((fields::TESFurniture *)self)->iFurnFlags |= 0x20000000;
     return;

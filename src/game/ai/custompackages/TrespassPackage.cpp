@@ -186,6 +186,12 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
 
 // @f4 0x140f5bdf0  game/ai/custompackages/TrespassPackage.cpp:82
 namespace ns_TrespassPackage_dtor {
+struct PlayerCharacter
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 extern "C" void* TrespassPackage_vftable;
 extern "C" void* pPlayer;
 extern "C" void ExtraDataList_ClearTrespassPackage(void* self, void* obj);
@@ -196,7 +202,7 @@ extern "C" void TrespassPackage_dtor(void* self)
     *reinterpret_cast<void**>(self) = &TrespassPackage_vftable;
     void* global = pPlayer;
     if (global != nullptr) {
-        ExtraDataList_ClearTrespassPackage(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x100), self);
+        ExtraDataList_ClearTrespassPackage(reinterpret_cast<PlayerCharacter*>(global)->spExtraList, self);
     }
     TESPackage_dtor(self);
 }

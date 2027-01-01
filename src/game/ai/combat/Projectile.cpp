@@ -11213,6 +11213,12 @@ void BSTEventSource_ProjectileBeginUpdateEvent_dtor(BSTEventSource_ProjectileBeg
 
 // @f4 0x140fdd5b0  game/ai/combat/Projectile.cpp:2876
 namespace ns_ApplyTypedDamageFunctor_operator_call {
+struct EffectSetting
+{
+    char pad0[0x78];
+    void* data_pAssociatedForm; // +0x78
+};
+
 extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void TESObjectREFR_DamageObject_BGSDamageType(void* self, void* a, float f, int c);
 
@@ -11231,7 +11237,7 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
     if (apItem != nullptr) {
         uint8_t* p = apItem->pEffectSetting;
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
-            void* pdamageType = *reinterpret_cast<void**>(p + 0x78);
+            void* pdamageType = reinterpret_cast<EffectSetting*>(p)->data_pAssociatedForm;
             float f = EffectItem_GetMagnitude(apItem);
             TESObjectREFR_DamageObject_BGSDamageType(self->pTarget, pdamageType, f, 0);
         }

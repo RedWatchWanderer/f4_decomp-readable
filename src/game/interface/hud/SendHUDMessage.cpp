@@ -32,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HUDNotificationEvent.h"
 #include "BSTEventSource.inl"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140ae1ff0  game/interface/hud/SendHUDMessage.cpp:210
 namespace ns_SendHUDMessage_PushHudMode {
@@ -568,7 +569,7 @@ extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int aCharGenMode)
 {
     uint8_t* base = static_cast<uint8_t*>(pPlayer);
-    *reinterpret_cast<int*>(base + 0xdf8) = aCharGenMode;
+    reinterpret_cast<fields::PlayerCharacter*>(base)->CharGenHUDMode = aCharGenMode;
 
     void* p1 = nsHUDModes_GetCharGenHUDMode(1);
     void* q1 = HUDMode_QInvalid();

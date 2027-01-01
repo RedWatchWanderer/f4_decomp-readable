@@ -780,7 +780,7 @@ extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t a = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x44);
+    uint32_t a = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self)->iScreenshotWidth;
     BGSSaveLoadFileEntry_LoadData(self);
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     return (a * b) << 2;

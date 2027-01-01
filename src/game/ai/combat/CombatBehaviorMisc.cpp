@@ -2304,6 +2304,12 @@ uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor,
 // @f4 0x14116fd90  game/ai/combat/CombatBehaviorMisc.cpp:622
 // src: PC_PDB_2019 0x14116fd90 (declaration types; members are read and written at byte offsets)
 
+struct CombatNavmeshSearch
+{
+    char pad0[0x170];
+    uint64_t spRequest; // +0x170
+};
+
 struct CombatNavmeshSearchNode
 {
     uint64_t pNavMesh; // +0x0
@@ -2343,7 +2349,7 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
         *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = pCombatNavmeshSearchNode->Location_z;
         BSPathingLocation_ctor_BSFastNavmeshTriLocation(((uint8_t*)l38), arNode);
         t3 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatPathingGoalPolicyReturnToCombatArea*>(self)->pSearch);
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x170);
+        t4 = reinterpret_cast<CombatNavmeshSearch*>(t3)->spRequest;
         t5 = *(uint8_t*)((uint8_t*)(uint8_t*)t4 + 0xdc);
         t6 = *(float*)((uint8_t*)(uint8_t*)t4 + 0xc0);
         validNavmeshLocation = CombatUtilities_FindValidNavmeshLocation(((uint8_t*)l38), t6, (uint8_t)t5, ((uint8_t*)l38));

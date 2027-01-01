@@ -35,6 +35,15 @@ bnet_AuthenticationFlow_dtor::~bnet_AuthenticationFlow_dtor(){bnet_impl_Observab
 
 // @f4 0x1426bf970
 namespace ns_bnet_AuthenticationFlow_AssignSystem {
+namespace bnet
+{
+struct HttpResponseInfo
+{
+    int m_status; // +0x0
+    int m_code; // +0x4
+};
+}
+
 extern "C" void bnet_impl_detail_FixedString_Append_char_256(void* self, void* src);
 
 struct Cls {
@@ -50,8 +59,8 @@ struct Cls {
 extern "C" void bnet_AuthenticationFlow_AssignSystem(Cls* self, void* a2, uint8_t* a3)
 {
     self->field08 = a2;
-    self->m_httpCode = *reinterpret_cast<uint32_t*>(a3 + 4);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = *reinterpret_cast<uint32_t*>(a3);
+    self->m_httpCode = reinterpret_cast<bnet::HttpResponseInfo*>(a3)->m_code;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = reinterpret_cast<bnet::HttpResponseInfo*>(a3)->m_status;
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x18;
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     p[0x20] = 0;

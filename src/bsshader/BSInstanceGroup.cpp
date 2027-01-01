@@ -348,6 +348,12 @@ __int64 BSInstanceGroup_Add(BSInstanceGroup* self, layout::BSGeometry* apGeom)
 
 // @f4 0x1428a1ca0  bsshader/BSInstanceGroup.cpp:255
 namespace ns_BSInstanceGroup_Remove {
+struct BSGeometry
+{
+    char pad0[0x108];
+    uint64_t m_uFlags; // +0x108
+};
+
 class BSGeometry;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
@@ -390,7 +396,7 @@ extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* apGeom
     uint32_t srcIndex = count - n;
     BSTArrayBase_MoveItems(pSize, data, idx, srcIndex, n, 8);
     --*pSize;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(apGeom) + 0x108) &= 0xfffffff7ffffffffULL;
+    apGeom->m_uFlags &= 0xfffffff7ffffffffULL;
 }
 }   // namespace ns_BSInstanceGroup_Remove
 

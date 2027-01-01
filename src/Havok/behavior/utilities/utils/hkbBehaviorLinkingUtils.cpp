@@ -1045,6 +1045,12 @@ char* BSConvertStringData(char* string)
 }
 
 // @f4 0x1418b55d0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1062
+struct hkbCharacter
+{
+    char pad0[0x80];
+    void* m_behaviorGraph; // +0x80
+};
+
 extern "C" void hkStringPtr_ctor(void* self);
 extern "C" void hkStringPtr_dtor(void* self);
 
@@ -1114,7 +1120,7 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
         void* rax = self->m_rootBehavior;
         if (rax == nullptr) {
             void* p = *reinterpret_cast<void**>(self);
-            rax = *reinterpret_cast<void**>((uint8_t*)p + 0x80);
+            rax = reinterpret_cast<hkbCharacter*>(p)->m_behaviorGraph;
         }
         if (reinterpret_cast<Obj*>(rax)->unk1ae != 0) {
             void* p2 = *reinterpret_cast<void**>(self);

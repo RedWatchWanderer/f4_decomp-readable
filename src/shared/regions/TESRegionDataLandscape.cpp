@@ -127,13 +127,19 @@ unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 
 // @f4 0x14028cf80  shared/regions/TESRegionDataLandscape.cpp:96
 namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
+struct TESRegionDataLandscape
+{
+    char pad0[0x10];
+    void* pCanopyShadowTexture; // +0x10
+};
+
 class TESRegionDataLandscape;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
 
 extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* aDest)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    void* ptr = reinterpret_cast<TESRegionDataLandscape*>(self)->pCanopyShadowTexture;
     if (ptr == nullptr) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, "", 0);
         return;

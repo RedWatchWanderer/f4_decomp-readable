@@ -47,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
+#include "types/UI.h"
 
 // @f4 0x140b37fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -1131,7 +1132,7 @@ extern "C" void nsLevelUpMenu_ShowMenu(bool abFromPipboy)
 {
     if (abFromPipboy == 0) {
         void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-        if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rbx) + 0x1e0) > 0) {
+        if (reinterpret_cast<UI*>(rbx)->uiMenuMode > 0) {
             return;
         }
         void* rax = BSTSingletonSDMBase_pinstanceS_VATS;

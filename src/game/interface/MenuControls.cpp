@@ -48,6 +48,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "fields/PipboyManager.h"
+#include "types/UI.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSAppPausedEvent;
@@ -3341,8 +3343,8 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
             validPipboyOpenEvent = PipboyHandler_IsValidPipboyOpenEvent(self, userEvent);
             if (validPipboyOpenEvent != (unsigned char)0) {
                 v1045 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                if (*(unsigned char*)((char*)(v1045) + 454) == (unsigned char)0) {
-                    if (*(unsigned char*)((char*)(v1045) + 455) == (unsigned char)0) {
+                if (reinterpret_cast<fields::PipboyManager*>(v1045)->bPipboyOpening == (unsigned char)0) {
+                    if (reinterpret_cast<fields::PipboyManager*>(v1045)->bPipboyClosing == (unsigned char)0) {
                         if (*(int*)((char*)(v1045) + 424) == 0) {
                             pipboyActive = (unsigned char)PipboyManager_QPipboyActive(v1045);
                             if (pipboyActive == (unsigned char)0) {
@@ -3351,7 +3353,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
                                 bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString(v1059, vATSMenu);
                                 if (bSFixedString == (unsigned char)0) {
                                     v1088 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-                                    if ((unsigned int)*(int*)((char*)(v1088) + 480) <= (unsigned int)0) {
+                                    if ((unsigned int)reinterpret_cast<UI*>(v1088)->uiMenuMode <= (unsigned int)0) {
                                         v1089 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                                         cameraEquals = PlayerCamera_QCameraEquals(v1089, (int)(12));
                                         if (cameraEquals == (unsigned char)0) {

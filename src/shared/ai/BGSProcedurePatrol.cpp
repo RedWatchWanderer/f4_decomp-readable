@@ -1527,6 +1527,12 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
 // @f4 0x1406f0450  shared/ai/BGSProcedurePatrol.cpp:2235
 namespace ns_BGSProcedurePatrolExecState_CleanUp {
+struct BGSProcedurePatrolExecState
+{
+    char pad0[0x48];
+    uint64_t spPathRequest; // +0x48
+};
+
 uint64_t Actor_DoesFly(uint64_t);
 uint64_t Actor_StartFlight(uint64_t, uint32_t);
 struct InterlockedWord4At8 {
@@ -1552,7 +1558,7 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, BGSProcedureCleanUpConte
                 Actor_StartFlight(actor, FLY_STATE_CRUISING);
                 const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x48);
                 if (oldPathRequest != 0) {
-                    *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
+                    reinterpret_cast<BGSProcedurePatrolExecState*>(self)->spPathRequest = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
                     if (atomicValue851 == 0) {
                         delete reinterpret_cast<PathingRequest*>(oldPathRequest);

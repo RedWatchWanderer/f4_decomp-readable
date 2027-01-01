@@ -16835,7 +16835,7 @@ XMLElement::XMLElement(InstanceTraits::Traits& t, Namespace& ns, ASString const&
     vptr = &Scaleform_GFx_AS3_Instances_fl_XML_vftable;
     void* namePtr = n.pNode;
     Text = namePtr;
-    ++*(uint32_t*)((char*)namePtr + 0x18);
+    ++reinterpret_cast<::Scaleform::GFx::ASStringNode*>(namePtr)->RefCount;
     Parent = parentPtr;
     if (parentPtr) {
         uint32_t count = *(uint32_t*)((char*)parentPtr + 0x20);
@@ -16870,10 +16870,10 @@ XMLElement::XMLElement(InstanceTraits::Traits& t, Namespace& ns, ASString const&
             if ((uintptr_t)old & 1) {
                 Ns = (void*)((char*)old - 1);
             } else {
-                uint32_t count = *(uint32_t*)((char*)old + 0x20);
+                uint32_t count = reinterpret_cast<::Scaleform::GFx::AS3::Instances::fl::Namespace*>(old)->RefCount;
                 if (count & 0x3fffff) {
                     --count;
-                    *(uint32_t*)((char*)old + 0x20) = count;
+                    reinterpret_cast<::Scaleform::GFx::AS3::Instances::fl::Namespace*>(old)->RefCount = count;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
                 }
             }

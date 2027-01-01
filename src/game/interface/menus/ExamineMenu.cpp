@@ -4767,6 +4767,12 @@ uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(layout::BSTTuple_TESBound
 
 // @f4 0x140b27590  game/interface/menus/ExamineMenu.cpp:4270
 namespace ns_ExamineMenu_lambda_f5a114ca_operator_call {
+struct BGSConstructibleObject
+{
+    char pad0[0x50];
+    void* pRequiredItemA; // +0x50
+};
+
 struct Self
 {
     uint64_t m_uField0;
@@ -4784,7 +4790,7 @@ int ExamineMenu_lambda_f5a114ca_operator_call(Self* self, void* arMod)
     {
         Pair tmp;
         tmp.a = self->m_uField0;
-        BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(&tmp, *(void**)((char*)precipe + 0x50));
+        BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(&tmp, reinterpret_cast<BGSConstructibleObject*>(precipe)->pRequiredItemA);
     }
     return BSContainer::Continue;
 }

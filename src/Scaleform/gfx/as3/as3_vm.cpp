@@ -11069,6 +11069,21 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1,
 
 // @f4 0x14205af90  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x8];
+    uint64_t Bonus; // +0x8
+};
+}
+}
+}
+
 struct ObservedLayout2 {
     uint64_t pFirst;
     uint64_t pSecond;
@@ -11100,7 +11115,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
     const uint32_t flags = *reinterpret_cast<const uint32_t*>(value221);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
-            const uint64_t value771 = *reinterpret_cast<const uint64_t*>(value221 + 0x8);
+            const uint64_t value771 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value221)->Bonus;
             *reinterpret_cast<uint32_t*>(value771) = (*reinterpret_cast<const uint32_t*>(value771) + 1);
         } else {
             if ((flags & 0x1f) != 10) {
@@ -11537,6 +11552,21 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed
 
 // @f4 0x14205b2b0  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x8];
+    uint64_t Bonus; // +0x8
+};
+}
+}
+}
+
 struct ObservedLayout2 {
     uint64_t pFirst;
     uint64_t pSecond;
@@ -11564,7 +11594,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
     const uint32_t flags = *reinterpret_cast<const uint32_t*>(value161);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
+            const uint64_t value711 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value161)->Bonus;
             *reinterpret_cast<uint32_t*>(value711) = (*reinterpret_cast<const uint32_t*>(value711) + 1);
         } else {
             if ((flags & 0x1f) != 10) {
@@ -18672,6 +18702,24 @@ ReadMn::ReadMn(VMAbcFile& file, State& s, unsigned long mn_index)
 // @f4 0x142062aa0  Scaleform/gfx/as3/as3_tracer.h:948
 namespace ns_Scaleform_GFx_AS3_TR_ReadMnCtValue_ctor {
 // src: PC_PDB_2019 0x142062aa0
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct File
+{
+    char pad0[0xB0];
+    void* Const_Pool_const_multiname_Data_Data; // +0xB0
+};
+}
+}
+}
+}
+
 void Scaleform_ArrayBase_Pop_AS3(void* a, void* b);
 
 struct VMAbcFile
@@ -18711,7 +18759,7 @@ ReadMnCtValue::ReadMnCtValue(VMAbcFile& file, State& s, unsigned long mn_index)
     this->f10 = 0;
     this->f18 = &file;
     void* arr = file.File;
-    this->f20 = (uint8_t*)*(void**)((uint8_t*)arr + 0xb0) + (uint64_t)mn_index * 16;
+    this->f20 = (uint8_t*)reinterpret_cast<Scaleform::GFx::AS3::Abc::File*>(arr)->Const_Pool_const_multiname_Data_Data + (uint64_t)mn_index * 16;
     Scaleform_ArrayBase_Pop_AS3(&s.OpStack, &this->value);
     ++this->f10;
 }

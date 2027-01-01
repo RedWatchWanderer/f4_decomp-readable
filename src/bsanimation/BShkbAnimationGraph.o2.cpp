@@ -2798,13 +2798,22 @@ void hkRefPtr_hkbProjectData_operator_assign(SharedObject** slot, SharedObject* 
 
 // @f4 0x141639c60
 namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign {
+namespace BShkbUtils
+{
+struct ClipGeneratorSaveData
+{
+    char pad0[0x8];
+    int32_t fClipLocalTime; // +0x8
+};
+}
+
 void BSFixedString_operator_assign(void*, void*);
 
 void* BShkbUtils_ClipGeneratorSaveData_operator_assign(void* apArg1, void* apArg2)
 {
     BSFixedString_operator_assign(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg2)->fClipLocalTime;
+    reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg1)->fClipLocalTime = value;
     return apArg1;
 }
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign

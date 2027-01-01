@@ -79,6 +79,12 @@ TESIdleForm* TESIdleForm_ctor(TESIdleForm* apThis)
 // @f4 0x1405a8410  shared/tesforms/character/TESIdleForm.cpp:65
 namespace ns_TESIdleForm_dtor {
 // src: PC_PDB_2019 0x1405a8410 (declaration types; members are read and written at byte offsets)
+struct TESDataHandler
+{
+    char pad0[0x100D];
+    uint8_t bClearingData; // +0x100D
+};
+
 struct TESIdleForm
 {
     char pad0[0x30];
@@ -126,7 +132,7 @@ void TESIdleForm_dtor(uint8_t* self)
     *(uint64_t*)(self) = (uint64_t)TESIdleForm_vftable;
     TESIdleForm_ClearData(self);
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != (uint64_t)0) {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == (uint8_t)0x0) {
+        if (reinterpret_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->bClearingData == (uint8_t)0x0) {
             t0 = *(uint64_t *)&((fields::TESIdleForm *)self)->pParentIdle;
             if (t0 != (uint64_t)0) {
                 t1 = ((TESIdleForm*)t0)->pChildIdles;

@@ -8305,6 +8305,30 @@ void Scaleform_GFx_AS3_ClassTraits_fl_text_Font_dtor(Font* object) {
 
 // @f4 0x1423acd40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct Font
+{
+    char pad0[0x40];
+    void* pFont; // +0x40
+    void* fontName; // +0x48
+    void* fontStyle; // +0x50
+    void* fontType; // +0x58
+};
+}
+}
+}
+}
+}
+
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 extern void Scaleform_RefCountImpl_Release(void* object);
 extern void Scaleform_GFx_AS3_Instance_dtor(void* object);
@@ -8318,10 +8342,11 @@ inline void ReleaseOwnedResource(void* object)
 void DestroyThreeResourceOwner(void* object)
 {
     char* state = static_cast<char*>(object);
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x58));
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x50));
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x48));
-    void* owned = *reinterpret_cast<void**>(state + 0x40);
+    Scaleform::GFx::AS3::Instances::fl_text::Font* pFont = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::Font*>(state);
+    ReleaseOwnedResource(pFont->fontType);
+    ReleaseOwnedResource(pFont->fontStyle);
+    ReleaseOwnedResource(pFont->fontName);
+    void* owned = pFont->pFont;
     if (owned)
         Scaleform_RefCountImpl_Release(owned);
     Scaleform_GFx_AS3_Instance_dtor(object);

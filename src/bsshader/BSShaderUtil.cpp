@@ -2341,6 +2341,12 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
 
 // @f4 0x142822640  bsshader/BSShaderUtil.cpp:4099
 namespace ns_BSShaderUtil_PrepareObjectWithNoLightingRecurse {
+struct BSGeometry
+{
+    char pad0[0x138];
+    __int64 spProperties_1; // +0x138
+};
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void BSGeometry_AttachProperty_NiShadeProperty(__int64, __int64);
@@ -2360,7 +2366,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
     __int64 ptr = (__int64)((NiAVObject *)apObject)->IsGeometry();
     __int64 value = ptr;
     if (ptr != 0) {
-        if (*(__int64*)(ptr + 0x138) == 0) {
+        if (reinterpret_cast<BSGeometry*>(ptr)->spProperties_1 == 0) {
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
@@ -2379,7 +2385,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
     if (ptr2 != 0) {
         if (*(int*)(ptr2 + 0xbc) != 0) {
             index = 0;
-            if ((unsigned short)index < *(unsigned short*)(ptr2 + 0x132)) {
+            if ((unsigned short)index < reinterpret_cast<NiNode*>(ptr2)->m_kChildren.m_usSize) {
                 do {
                     value4 = *(__int64*)((char*)*(__int64*)(ptr2 + 0x128) + (__int64)index * 8);
                     if (value4 != 0) {

@@ -1035,6 +1035,12 @@ void WorldCameraMode::SwitchWorldToLOD()
 
 // @f4 0x1408415c0  game/ai/camera/WorldCameraMode.cpp:181
 
+struct PlayerCharacter
+{
+    char pad0[0x8B0];
+    TESWorldSpace* pCachedWorldspace; // +0x8B0
+};
+
 struct GridCellArray
 {
     char pad0[0x10];
@@ -1073,7 +1079,7 @@ static inline void CullNode(void* node)
 void WorldCameraMode::ReturnWorldToNormal()
 {
     TESWorldSpace* pworld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
-    TESWorldSpace* pnonMapworld = *(TESWorldSpace**)((uint8_t*)pPlayer + 0x8b0);
+    TESWorldSpace* pnonMapworld = reinterpret_cast<PlayerCharacter*>(pPlayer)->pCachedWorldspace;
 
     while (pnonMapworld != 0 && pnonMapworld != pworld &&
         TESWorldSpace_GetTerrainManager(pnonMapworld, false) != 0)
@@ -1113,7 +1119,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         {
             uint32_t index = *indices;
             void* node3D = TESObjectCELL_Get3D(cell);
-            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+            if (node3D != 0 && index < reinterpret_cast<NiNode*>(node3D)->m_kChildren.m_usSize)
             {
                 void* nodes = *(void**)((uint8_t*)node3D + 0x128);
                 void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
@@ -1147,7 +1153,7 @@ void WorldCameraMode::ReturnWorldToNormal()
                         {
                             uint32_t index = *indices;
                             void* node3D = TESObjectCELL_Get3D(gridCell);
-                            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+                            if (node3D != 0 && index < reinterpret_cast<NiNode*>(node3D)->m_kChildren.m_usSize)
                             {
                                 void* nodes = *(void**)((uint8_t*)node3D + 0x128);
                                 void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);

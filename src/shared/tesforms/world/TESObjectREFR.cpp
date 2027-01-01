@@ -13149,7 +13149,7 @@ void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* ext
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &poriginalRef);
         void* originalRef = poriginalRef.get();
         if (originalRef) {
-            formId = *(uint32_t*)((char*)originalRef + 0x14);
+            formId = reinterpret_cast<TESObjectREFR*>(originalRef)->iFormID;
             void* obj = (char*)originalRef + 0x20;
             long* counter = (long*)((char*)obj + 8);
             long previous = _InterlockedExchangeAdd(counter, -1);
@@ -19261,7 +19261,7 @@ extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D()
                 } else {
                     void* rax = obj->pLoadedData;
                     if (rax != nullptr) {
-                        *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(rax) + 0x20) |= 0x4000;
+                        reinterpret_cast<LOADED_REF_DATA*>(rax)->iFlags |= 0x4000;
                     }
                 }
             } else {
@@ -21258,6 +21258,12 @@ extern "C" void TESObjectREFR_SetLimbRemoved(layout::TESObjectREFR* self, uint32
 
 // @f4 0x1404099d0  shared/tesforms/world/TESObjectREFR.cpp:10221
 namespace ns_TESObjectREFR_GetDismembered {
+struct TESObjectREFR
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 class TESObjectREFR;
 extern "C" void* ExtraDataList_GetDismembermentExtra(const void* extraDataList);
 
@@ -21270,7 +21276,7 @@ struct ExtraDismemberedLimbs {
 
 extern "C" bool TESObjectREFR_GetDismembered(TESObjectREFR* self, uint32_t aeLimb)
 {
-    ExtraDismemberedLimbs* pextraLimbs = static_cast<ExtraDismemberedLimbs*>(ExtraDataList_GetDismembermentExtra(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x100)));
+    ExtraDismemberedLimbs* pextraLimbs = static_cast<ExtraDismemberedLimbs*>(ExtraDataList_GetDismembermentExtra(self->spExtraList));
     if (pextraLimbs == nullptr) {
         return false;
     }
@@ -24042,7 +24048,7 @@ uint64_t ExtraDataList_GetPersistentCell(uint64_t, uint32_t, uint32_t, uint64_t)
 
 uint64_t TESObjectREFR_GetSaveParentCell(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value1 = reinterpret_cast<TESObjectREFR*>(self)->iFormFlags;
     const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(self + 0xb8);
     if ((static_cast<uint8_t>((value1 >> 10)) & 1) != 0) {
         if (parentCell == 0) {

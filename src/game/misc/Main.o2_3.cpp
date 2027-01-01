@@ -1756,6 +1756,12 @@ void Main::OnIdle()
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
 
+struct SceneGraph
+{
+    char pad0[0x140];
+    void* spCamera; // +0x140
+};
+
 extern "C" {
 float PlayerCamera_GetAdjustedWorldFOV(void* self);
 unsigned char UI_UseFreezeFrameMenuBackground(void* self);
@@ -1800,7 +1806,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (bFreezeFrameTargetCopied != 0) return;
     L95:
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
-        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
+        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, reinterpret_cast<SceneGraph*>(Main_spWorldRoot)->spCamera);
     }
 }
 

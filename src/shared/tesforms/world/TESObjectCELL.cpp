@@ -13965,6 +13965,12 @@ void TESObjectCELL_CullChildrenOfMultibounds(TESObjectCELL* apCell, bool abCull,
 
 // @f4 0x1403c2980  shared/tesforms/world/TESObjectCELL.cpp:3976
 namespace ns_TESObjectCELL_GetPortalGraph {
+struct LOADED_CELL_DATA
+{
+    char pad0[0x1B8];
+    void* spPortalGraph; // +0x1B8
+};
+
 extern "C" void* TESWorldSpace_GetPortalGraph(void* self);
 
 class LOADED_CELL_DATA;
@@ -13980,7 +13986,7 @@ extern "C" void* TESObjectCELL_GetPortalGraph(const TESObjectCELL* self)
 {
     void* result = self->pLoadedData;
     if (result != nullptr) {
-        result = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x1B8);
+        result = reinterpret_cast<LOADED_CELL_DATA*>(result)->spPortalGraph;
         if (result != nullptr) {
             return result;
         }
@@ -17906,6 +17912,12 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(layout::NiPointer_NiNod
 }
 
 // @f4 0x1403c84b0  shared/tesforms/world/TESObjectCELL.cpp:5034
+struct hknpBody
+{
+    char pad0[0x44];
+    unsigned int m_collisionFilterInfo; // +0x44
+};
+
 extern "C" bool bhkNPCollisionObject_HasInstance(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 
@@ -17916,7 +17928,7 @@ extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* apC
         bhkNPCollisionObject_GetBody(apColObj) != nullptr)
     {
         void* rax = bhkNPCollisionObject_GetBody(apColObj);
-        uint32_t layer = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x44) & 0x7f;
+        uint32_t layer = reinterpret_cast<hknpBody*>(rax)->m_collisionFilterInfo & 0x7f;
         if (layer == L_WATER) {
             *reinterpret_cast<void**>(*out) = apColObj;
             return static_cast<int>(layer - 0xa);

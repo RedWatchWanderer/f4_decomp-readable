@@ -13,6 +13,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/hkbNodeType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "fields/hkbStateMachine.h"
 
 // @f4 0x141883f70  bsanimation/AnimationSpeedInformationUtils.cpp:57
 struct StackObj30
@@ -197,6 +198,12 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl(ManagedObj
 }
 
 // @f4 0x141884220  bsanimation/AnimationSpeedInformationUtils.cpp:34
+struct hkbContext
+{
+    char pad0[0x10];
+    uint8_t * m_behavior; // +0x10
+};
+
 bool AnimationSpeedInformation_GetContourForStateMachine(uint8_t *, uint8_t *, uint8_t *);
 void BShkbUtils_CreateBehaviorPrependedName(uint8_t *, uint8_t *, uint8_t *);
 bool BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
@@ -217,7 +224,7 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
 
     m_s138.f1 = nullptr;
     m_s138.f2 = 0;
-    BShkbUtils_CreateBehaviorPrependedName (*(uint8_t **)(a2 + 0x10),a3 + 0x38,m_s138.f0);
+    BShkbUtils_CreateBehaviorPrependedName (reinterpret_cast<hkbContext*>(a2)->m_behavior,a3 + 0x38,m_s138.f0);
     char *v4 = "";
     if (m_s138.f1 != nullptr) {
         v4 = m_s138.f1;
@@ -227,7 +234,7 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
     bool result = AnimationSpeedInformation_GetContourForStateMachine (*(uint8_t **)(a1 + 8),v3, (uint8_t *) &home_8);
     BSFixedString_dtor((uint8_t *)(&home_10));
     if (result) {
-        *(uint64_t *)(a3 + 0x30) |= 4;
+        reinterpret_cast<fields::hkbStateMachine*>(a3)->m_userData |= 4;
     }
     result = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,a2,a3,a4,a5);
     if (home_8 != nullptr) {

@@ -197,6 +197,15 @@ uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(lambda_07c84d5f* self
 }   // namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call
 
 // @f4 0x140ada740  game/interface/hud/HUDTargetHealthModel.cpp:103
+struct HUDTargetHealthModel
+{
+    char pad0[0x28];
+    uint32_t PlayerAutoAimActor_EventDataStruct_OptionalValue_AlignedBuffer; // +0x28
+    char PlayerAutoAimActor_EventDataStruct_OptionalValue_hasValue; // +0x2C
+    char pad2D[0x3];
+    uint8_t PlayerAutoAimActor_EventDataStruct_EventReceived; // +0x30
+};
+
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -219,14 +228,15 @@ uint32_t * HUDTargetHealthModel_lambda_b43d9181_operator_call(int64_t *argument1
   OutputData *out = (OutputData *)argument2;
 
   int64_t value2 = *argument1;
+  HUDTargetHealthModel* pHUDTargetHealthModel = reinterpret_cast<HUDTargetHealthModel*>(value2);
   SpinLockGuard guard((BSSpinLock *)(value2 + 0x34));
   out->valid = 0;
-  if (*(char *)(value2 + 0x2c) != '\0') {
-    out->value = *(uint32_t *)(value2 + 0x28);
+  if (pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_OptionalValue_hasValue != '\0') {
+    out->value = pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_OptionalValue_AlignedBuffer;
     out->valid = 1;
   }
-  *(uint8_t *)(argument2 + 2) = *(uint8_t *)(value2 + 0x30);
-  *(uint8_t *)(value2 + 0x30) = 0;
+  *(uint8_t *)(argument2 + 2) = pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_EventReceived;
+  pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_EventReceived = 0;
 
   return argument2;
 }

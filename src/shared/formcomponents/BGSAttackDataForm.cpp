@@ -166,6 +166,12 @@ void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* apCo
 }   // namespace ns_BGSAttackDataForm_CopyComponent
 
 // @f4 0x140138210  shared/formcomponents/BGSAttackDataForm.cpp:64
+struct BGSAttackDataForm
+{
+    char pad0[0x8];
+    void* spAttackDataMap; // +0x8
+};
+
 extern "C" void BGSAttackDataForm_AllocateData(void* self);
 extern "C" void BGSAttackDataMap_Load(void* self, void* a, void* b);
 
@@ -175,7 +181,7 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* apOwner, void* apFile)
         return;
     }
     BGSAttackDataForm_AllocateData(self);
-    BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), apOwner, apFile);
+    BGSAttackDataMap_Load(reinterpret_cast<BGSAttackDataForm*>(self)->spAttackDataMap, apOwner, apFile);
 }
 
 // @f4 0x140138380  shared/formcomponents/BGSAttackDataForm.cpp:105

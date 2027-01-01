@@ -233,17 +233,25 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 // @f4 0x1400e0ef0  shared/fileio/ModelLoader.cpp:309
 namespace ns_QueuedModel_RequestBaseModel {
+struct QueuedModel
+{
+    char pad0[0xC0];
+    unsigned int HandlesA_iSize; // +0xC0
+    char padC4[0xC];
+    unsigned int uiBaseModelIndex; // +0xD0
+};
+
 uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
 void QueuedModel_RequestBaseModel(uint64_t self)
 {
-    const uint32_t uioldSize = *reinterpret_cast<const uint32_t*>(self + 0xc0);
+    const uint32_t uioldSize = reinterpret_cast<QueuedModel*>(self)->HandlesA_iSize;
     TESModelDB_TESQueuedHandles_AddRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     if (uioldSize >= value3) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xd0) = uioldSize;
+    reinterpret_cast<QueuedModel*>(self)->uiBaseModelIndex = uioldSize;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
 
@@ -340,6 +348,12 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
 
 // @f4 0x1400e0fd0  shared/fileio/ModelLoader.cpp:345
 namespace ns_QueuedReference_dtor {
+struct TESObjectREFR
+{
+    char pad0[0xF0];
+    __int64 pLoadedData; // +0xF0
+};
+
 struct QueuedReference
 {
     char pad0[0x308];
@@ -417,7 +431,7 @@ void QueuedReference_dtor(__int64 self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
     v1026 = spref;
     if (v1026 != (__int64)0) {
-        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+        if (reinterpret_cast<TESObjectREFR*>(v1026)->pLoadedData == v1010) {
             v1028 = v1026 + (__int64)72;
             hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
@@ -3235,6 +3249,14 @@ unsigned int GetExternalCountCallback()
 }   // namespace ns_GetExternalCountCallback
 
 // @f4 0x1400e6910  shared/fileio/ModelLoader.cpp:1727
+struct BackgroundProcessThread
+{
+    char pad0[0x40];
+    unsigned int m_ThreadID; // +0x40
+    char pad44[0x133C];
+    void* PauseEvent; // +0x1380
+};
+
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSTaskThread_SignalTask(void* worker);
@@ -3247,10 +3269,10 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(
 void WaitForWorkerThread()
 {
     uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t threadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint32_t threadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        WaitForSingleObjectEx(*reinterpret_cast<void**>(worker + 0x1380), 0xffffffffUL, 0);
+        WaitForSingleObjectEx(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent, 0xffffffffUL, 0);
     }
 }
 
@@ -3266,10 +3288,10 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void SignalWorkerFromOtherThread()
 {
     uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t workerThreadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint32_t workerThreadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (workerThreadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        SetEvent(*reinterpret_cast<void**>(worker + 0x1380));
+        SetEvent(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent);
     }
 }
 
@@ -10562,6 +10584,15 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResour
 
 // @f4 0x1400ee490  bsmain/BSTextureDB.h:289
 // src: PDB 1.10.155 name BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished.
+namespace BSTextureDB
+{
+struct QueuedHandlesWithCallback
+{
+    char pad0[0xD0];
+    void* pArg; // +0xD0
+};
+}
+
 typedef void (*CompletionCallback)(void*);
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
@@ -10574,7 +10605,7 @@ void BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished(void* self)
     unsigned char* object = static_cast<unsigned char*>(self);
     CompletionCallback callback = *reinterpret_cast<CompletionCallback*>(object + 0xd8);
     if (callback)
-        callback(*reinterpret_cast<void**>(object + 0xd0));
+        callback(reinterpret_cast<BSTextureDB::QueuedHandlesWithCallback*>(object)->pArg);
 }
 
 // @f4 0x1400ee4c0  shared/fileio/ModelLoader.cpp:251

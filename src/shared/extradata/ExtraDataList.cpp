@@ -11600,6 +11600,12 @@ void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
 
 // @f4 0x140096330  shared/extradata/ExtraDataList.cpp:7324
 namespace ns_ExtraDataList_SetStartingWorldOrCellForRef {
+struct TESObjectCELL
+{
+    char pad0[0xC8];
+    void* pWorldSpace; // +0xC8
+};
+
 extern "C" void ExtraDataList_SetStartingWorldOrCell(void* receiver, void* object);
 
  // src: reasoned name
@@ -11611,7 +11617,7 @@ void ForwardResolvedObject(void* receiver, void* apRef)
     if (object) {
         void* pworld;
         if ((object[0x40] & 1) != 0 ||
-            (pworld = *reinterpret_cast<void**>(object + 0xC8)) == 0) {
+            (pworld = reinterpret_cast<TESObjectCELL*>(object)->pWorldSpace) == 0) {
             pworld = object;
         }
         ExtraDataList_SetStartingWorldOrCell(receiver, pworld);

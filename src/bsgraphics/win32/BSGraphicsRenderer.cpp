@@ -17947,6 +17947,15 @@ void BSGraphics_VSSetBufferSR(unsigned int aSlot, Buffer* apBuffer)
 
 // @f4 0x141d18e40  bsgraphics/win32/BSGraphicsRenderer.cpp:4551
 namespace ns_BSGraphics_ClearBufferUAVSRV {
+namespace BSGraphics
+{
+struct RendererData
+{
+    char pad0[0x8];
+    void* D3DResourceCreator; // +0x8
+};
+}
+
 extern "C" void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* self, void* obj);
 extern "C" void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* self, void* obj);
 namespace BSGraphics { class RendererData; }
@@ -17962,11 +17971,11 @@ extern "C" void BSGraphics_ClearBufferUAVSRV(Buffer* apBuffer)
 {
     if (apBuffer->SRAcquire > 0) {
         void* mgr = BSGraphics_pData;
-        BSD3DResourceCreator_AddSRVToRelease_Buffer(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 8), apBuffer);
+        BSD3DResourceCreator_AddSRVToRelease_Buffer(reinterpret_cast<BSGraphics::RendererData*>(mgr)->D3DResourceCreator, apBuffer);
     }
     if (apBuffer->UAVAcquire > 0) {
         void* mgr = BSGraphics_pData;
-        BSD3DResourceCreator_AddUAVToRelease_Buffer(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 8), apBuffer);
+        BSD3DResourceCreator_AddUAVToRelease_Buffer(reinterpret_cast<BSGraphics::RendererData*>(mgr)->D3DResourceCreator, apBuffer);
     }
 }
 }   // namespace ns_BSGraphics_ClearBufferUAVSRV

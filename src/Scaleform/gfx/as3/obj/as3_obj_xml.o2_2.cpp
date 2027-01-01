@@ -10306,7 +10306,7 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
         v1007_in1 = a0_in1;
     }
     v1008 = self + (__int64)16;
-    *(int*)((char*)(v1006) + 24) += 1;
+    reinterpret_cast<Scaleform::GFx::ASStringNode*>(v1006)->RefCount += 1;
     v1009 = *(__int64*)((char*)(v1008));
     v1010 = (unsigned int)(*(int*)((char*)(v1006) + 24));
     v1011 = (unsigned int)0;
@@ -10331,7 +10331,7 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
     }
 
     v1035 = v1010 + (unsigned int)(-1);
-    *(int*)((char*)(v1006) + 24) = (int)(v1035);
+    reinterpret_cast<Scaleform::GFx::ASStringNode*>(v1006)->RefCount = (int)(v1035);
     if (v1035 == (unsigned int)0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(v1006, (int)(v1035));
     }

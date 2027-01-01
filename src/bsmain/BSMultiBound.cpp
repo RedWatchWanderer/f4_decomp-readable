@@ -128,6 +128,12 @@ void BSMultiBound::LinkObject(NiStream& stream)
 
 // @f4 0x141caa700  bsmain/BSMultiBound.cpp:111
 namespace ns_BSMultiBound_RegisterStreamables {
+struct BSMultiBound
+{
+    char pad0[0x18];
+    void* spShape; // +0x18
+};
+
 class BSMultiBound;
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
@@ -136,7 +142,7 @@ extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arStr
     if (!NiObject_RegisterStreamables(self, arStream)) {
         return false;
     }
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
+    void* obj = self->spShape;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*VFunc)(void*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtable[0xE8 / 8]);

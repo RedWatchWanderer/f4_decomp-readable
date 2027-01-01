@@ -4222,6 +4222,16 @@ char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
 
 // @f4 0x1421b6820  Scaleform/kernel/SF_MsgFormat.cpp:1380
 namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft {
+namespace Scaleform
+{
+struct Locale
+{
+    char pad0[0x20];
+    unsigned long PositiveSign; // +0x20
+    unsigned long NegativeSign; // +0x24
+};
+}
+
 struct DoubleFormatter;
 
 struct MsgFormat {
@@ -4264,12 +4274,12 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
             uint8_t* info = (uint8_t*)inner->GetLocale();
             if (negative)
             {
-                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, *(uint32_t*)(info + 0x24));
+                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, reinterpret_cast<Scaleform::Locale*>(info)->NegativeSign);
                 return;
             }
             if (show_sign)
             {
-                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, *(uint32_t*)(info + 0x20));
+                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, reinterpret_cast<Scaleform::Locale*>(info)->PositiveSign);
                 return;
             }
             return;

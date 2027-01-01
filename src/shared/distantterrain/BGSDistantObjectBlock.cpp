@@ -968,6 +968,12 @@ void BGSDistantObjectBlock::UpdateInstanceVisibility(bool abShowAll)
 
 // @f4 0x1407a7f20  shared/distantterrain/BGSDistantObjectBlock.cpp:503
 namespace ns_BGSDistantObjectBlock_UpdateLODFade {
+struct NiNode
+{
+    char pad0[0x128];
+    void* m_kChildren_m_pBase; // +0x128
+};
+
 extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, bool value);
 
 class NiNode;
@@ -998,7 +1004,7 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self,
             if (i < count) {
                 void* obj = sub->m_kChildren_m_pBase[i];
                 void* r = reinterpret_cast<NiObject*>(obj)->IsNode();
-                void* r2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x128);
+                void* r2 = reinterpret_cast<NiNode*>(r)->m_kChildren_m_pBase;
                 void* r3 = *reinterpret_cast<void**>(r2);
                 BSSubIndexTriShape* pmesh = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
                 if (pmesh != nullptr) {

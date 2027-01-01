@@ -4204,6 +4204,21 @@ template void ArrayData<RangeT, AllocatorLH<RangeT, 2>, ArrayDefaultPolicy>::App
 namespace ns_Scaleform_Render_Text_StyledText_AppendNewParagraph {
 // src: PC_PDB_2019 0x142278400
 // Scaleform::Render::Text::StyledText::AppendNewParagraph(ParagraphFormat const*)
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Allocator
+{
+    char pad0[0x28];
+    unsigned long NewParagraphId; // +0x28
+};
+}
+}
+}
+
 
 namespace Scaleform {
 namespace Render {
@@ -4330,8 +4345,8 @@ Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
         *(uint64_t*)((uint8_t*)newParagraph + 0x30) = 0;
         *(uint64_t*)((uint8_t*)newParagraph + 0x38) = 0;
         *(uint16_t*)((uint8_t*)newParagraph + 0x44) = 0;
-        uint32_t id = *(uint32_t*)((uint8_t*)allocator + 0x28);
-        *(uint32_t*)((uint8_t*)allocator + 0x28) = id + 1;
+        uint32_t id = reinterpret_cast<Scaleform::Render::Text::Allocator*>(allocator)->NewParagraphId;
+        reinterpret_cast<Scaleform::Render::Text::Allocator*>(allocator)->NewParagraphId = id + 1;
         *(uint32_t*)((uint8_t*)newParagraph + 0x40) = id;
     }
     else
@@ -6278,6 +6293,22 @@ void Scaleform_Render_Text_Paragraph_Clear(layout::Text_Paragraph* self)
 
 // @f4 0x1422790a0  Scaleform/render/text/Text_StyledText.cpp:2364
 namespace ns_Scaleform_Render_Text_StyledText_Clear {
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Paragraph
+{
+    char pad0[0x8];
+    unsigned __int64 Text_Size; // +0x8
+    unsigned __int64 Text_Allocated; // +0x10
+};
+}
+}
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -6388,8 +6419,8 @@ void Scaleform_Render_Text_StyledText_Clear(layout::Text_StyledText* self)
             ((vc1*)(v1079))->Free(v1082);
             v1012 = v1012 + (__int64)1;
             *(__int64*)((char*)(v1080)) = v1010;
-            *(__int64*)((char*)(v1080) + 16) = v1010;
-            *(__int64*)((char*)(v1080) + 8) = v1010;
+            reinterpret_cast<Scaleform::Render::Text::Paragraph*>(v1080)->Text_Allocated = v1010;
+            reinterpret_cast<Scaleform::Render::Text::Paragraph*>(v1080)->Text_Size = v1010;
         } while ((unsigned __int64)(v1012) < (unsigned __int64)(size));
     }
     v1099 = reinterpret_cast<__int64>(self) + (__int64)24;

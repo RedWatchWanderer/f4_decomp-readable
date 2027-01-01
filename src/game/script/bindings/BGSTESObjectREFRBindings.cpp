@@ -767,7 +767,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
     uint64_t t15;
     apForm = (uint64_t)a1_in;
     if ((uint64_t)a1_in != (uint64_t)0) {
-        t0 = *(a1_in + 0x1a);
+        t0 = reinterpret_cast<TESForm*>(a1_in)->cFormType;
         if (t0 == (uint8_t)0x4) {
             t1 = reinterpret_cast<uint64_t>(self->apContainer);
             t2 = *(uint64_t*)((uint8_t*)t1);
@@ -19161,6 +19161,14 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_d2c58d7f(BGSInventoryItem* contain
 
 // @f4 0x14141ea10  game/script/bindings/BGSTESObjectREFRBindings.cpp:322
 namespace ns_GameScript_ModifyExtraData_lambda_2836ae45 {
+namespace GameScript
+{
+struct RefrOrInventoryObj
+{
+    char* pRef; // +0x0
+};
+}
+
 void GameScript_WriteInventoryObj_lambda_ad0c2d3e(char*, uint16_t, char*);
 void ExtraDataList_RemoveKeywordOverride(char*, char*);
 void TESObjectREFR_PostKeywordsModified(char*);
@@ -19168,7 +19176,7 @@ void TESObjectREFR_PostKeywordsModified(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_ModifyExtraData_lambda_2836ae45(char* aObj, char* aFunctor)
 {
-    char* value1 = *reinterpret_cast<char**>(aObj);
+    char* value1 = reinterpret_cast<GameScript::RefrOrInventoryObj*>(aObj)->pRef;
     if (value1 != 0) {
         ExtraDataList_RemoveKeywordOverride(*reinterpret_cast<char**>((value1 + 0x100)), *reinterpret_cast<char**>(aFunctor));
         char* value8 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
@@ -19229,13 +19237,21 @@ void GameScript_RefrOrInventoryObj::GameScript_ModifyExtraData_lambda_ad0c2d3e(A
 
 // @f4 0x14141eb30  game/script/bindings/BGSTESObjectREFRBindings.cpp:322
 namespace ns_GameScript_ModifyExtraData_lambda_c385c76f {
+namespace GameScript
+{
+struct RefrOrInventoryObj
+{
+    char* pRef; // +0x0
+};
+}
+
 void GameScript_WriteInventoryObj_lambda_08aeb2b6(char*, uint16_t, char*);
 void ExtraDataList_SetExtraFlag(char*, uint32_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
 {
-    char* value1 = *reinterpret_cast<char**>(aObj);
+    char* value1 = reinterpret_cast<GameScript::RefrOrInventoryObj*>(aObj)->pRef;
     if (value1 != 0) {
         uint8_t value4 = *aFunctor;
         ExtraDataList_SetExtraFlag(*reinterpret_cast<char**>((value1 + 0x100)), EXTRA_FLAG_PLAYER_HAS_TAKEN, value4);
@@ -19252,6 +19268,14 @@ void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
 
 // @f4 0x14141eb90  game/script/bindings/BGSTESObjectREFRBindings.cpp:322
 namespace ns_GameScript_ModifyExtraData_lambda_cb557151 {
+namespace GameScript
+{
+struct RefrOrInventoryObj
+{
+    char* pRef; // +0x0
+};
+}
+
 void GameScript_WriteInventoryObj_lambda_c385c76f(char*, uint16_t, char*);
 void ExtraDataList_AddKeywordOverride(char*, char*, uint32_t);
 void TESObjectREFR_PostKeywordsModified(char*);
@@ -19259,7 +19283,7 @@ void TESObjectREFR_PostKeywordsModified(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_ModifyExtraData_lambda_cb557151(char* aObj, char* aFunctor)
 {
-    char* value1 = *reinterpret_cast<char**>(aObj);
+    char* value1 = reinterpret_cast<GameScript::RefrOrInventoryObj*>(aObj)->pRef;
     if (value1 != 0) {
         ExtraDataList_AddKeywordOverride(*reinterpret_cast<char**>((value1 + 0x100)), *reinterpret_cast<char**>(aFunctor), 0);
         char* value8 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));

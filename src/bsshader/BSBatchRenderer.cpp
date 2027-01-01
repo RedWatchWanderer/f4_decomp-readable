@@ -1319,6 +1319,12 @@ void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPas
 
 // @f4 0x14287fdc0  bsshader/BSBatchRenderer.cpp:884
 namespace ns_BSBatchRenderer_RenderPassImmediately_Custom {
+struct BSRenderPass
+{
+    char pad0[0x8];
+    uint64_t pShader; // +0x8
+};
+
 class BSShader {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1348,7 +1354,7 @@ public:
 
 void BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
-    const uint64_t pshader = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
+    const uint64_t pshader = reinterpret_cast<BSRenderPass*>(apRenderPass)->pShader;
     reinterpret_cast<BSShader*>(pshader)->SetupGeometry(apRenderPass);
     const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
     BSShader_SetupGeometryAlphaBlending(pshader, callResult2, *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10));

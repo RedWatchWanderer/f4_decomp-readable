@@ -3321,10 +3321,21 @@ uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
 }
 
 // @f4 0x142316530  Scaleform/gfx/GFx_SpriteDef.cpp:747
+namespace Scaleform
+{
+namespace GFx
+{
+struct CharPosInfoFlags
+{
+    unsigned short Flags; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg2) = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
+    reinterpret_cast<Scaleform::GFx::CharPosInfoFlags*>(arg2)->Flags = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
     return arg2;
 }
 

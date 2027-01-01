@@ -681,6 +681,12 @@ bool TESEffectShader::Load(TESFile* apFile)
 
 // @f4 0x140311510  shared/tesforms/objects/TESEffectShader.cpp:148
 namespace ns_TESEffectShader_InitItemImpl {
+struct TESEffectShader
+{
+    char pad0[0xC0];
+    uint64_t Data_pAmbientSound; // +0xC0
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -698,7 +704,7 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
             const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
             const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(outputValue1);
-            *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
+            reinterpret_cast<TESEffectShader*>(self)->Data_pAmbientSound = callResult621;
         }
         TESForm_SetInitialized(self, 1);
     }

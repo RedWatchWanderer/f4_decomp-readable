@@ -956,6 +956,12 @@ void CombatCoveredPath_SaveGame(CombatCoveredPath* apThis, unsigned __int64 apSa
 
 // @f4 0x1408abd00  game/ai/combat/CombatCoveredPath.cpp:711
 namespace ns_CombatCoveredPath_LoadGame {
+struct Actor
+{
+    char pad0[0x328];
+    __int64 pCombatController; // +0x328
+};
+
 struct CombatCoveredPath
 {
     char pad0[0x48];
@@ -1160,7 +1166,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     v1204 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(v1199, v1198);
     v1213 = *(__int64*)((char*)((__int64)&spactor));
     if (v1213 != (__int64)0) {
-        if (*(__int64*)((char*)(v1213) + 808) != (__int64)0) {
+        if (reinterpret_cast<Actor*>(v1213)->pCombatController != (__int64)0) {
             if (((CombatCoveredPath*)self)->spCoverLocation != (__int64)0) {
                 flags = *(unsigned int*)((char*)(self) + 56);
                 unsigned int v1214b = flags >> 13;
@@ -2145,6 +2151,12 @@ void CombatPathRequestCovered::SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) co
 
 // @f4 0x1408ad870  game/ai/combat/CombatCoveredPath.cpp:833
 namespace ns_CombatPathRequestCovered_LoadGame {
+struct CombatPathRequestCovered
+{
+    char pad0[0x8];
+    uint64_t spCoverSearch; // +0x8
+};
+
 uint64_t CombatPathRequest_CombatPathingRequestCovered_LoadGame(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint64_t);
 uint64_t CombatCoveredPathParameters_LoadGame(uint64_t, uint64_t);
@@ -2171,7 +2183,7 @@ void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer,
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult241;
+        reinterpret_cast<CombatPathRequestCovered*>(self)->spCoverSearch = callResult241;
         if (oldCoverSearch != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCoverSearch)->value));
             if (atomicValue561 == 0) {
@@ -7446,6 +7458,12 @@ void CombatPathingRequestCovered::CombatPathingRequestCovered_dtor()
 
 // @f4 0x1408b3ba0
 namespace ns_CombatSuppressiveFireRequest_dtor {
+struct CombatSuppressiveFireRequest
+{
+    char pad0[0x10];
+    unsigned int SuppressorArray_iSize; // +0x10
+};
+
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -7467,7 +7485,7 @@ uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
     const uint64_t suppressorArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
     if (suppressorArrayBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        reinterpret_cast<CombatSuppressiveFireRequest*>(self)->SuppressorArray_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x10);
     return BSTArrayHeapAllocator_dtor(self);

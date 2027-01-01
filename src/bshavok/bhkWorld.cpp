@@ -3852,13 +3852,19 @@ const hknpBody* bhkPickData::GetBody() const
 
 // @f4 0x141d72d10  bshavok/bhkWorld.cpp:2215
 namespace ns_bhkPickData_GetNiAVObject_bhkWorld {
+struct bhkPickData
+{
+    char pad0[0xC0];
+    uint64_t spCastWorld; // +0xC0
+};
+
 uint64_t bhkUtilFunctions_GetAVObjectFromBodyID(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xbc);
     if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+        const uint64_t value2 = reinterpret_cast<bhkPickData*>(self)->spCastWorld;
         if (value2 != 0) {
             return bhkUtilFunctions_GetAVObjectFromBodyID(value2, *reinterpret_cast<const uint32_t*>(self + 0xa0), arg3, arg4);
         }

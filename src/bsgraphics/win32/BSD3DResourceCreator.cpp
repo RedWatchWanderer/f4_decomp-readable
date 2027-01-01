@@ -1082,6 +1082,15 @@ void BSD3DResourceCreator::AddUAVToCreate(Texture* apTexture)
 
 // @f4 0x141d499a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1056
 namespace ns_BSD3DResourceCreator_AddBufferToRelease {
+struct BSD3DResourceCreator
+{
+    char pad0[0x40];
+    unsigned int m_ThreadID; // +0x40
+    char pad44[0x99104];
+    void* RequestAvailable; // +0x99148
+    void* RequestAdded; // +0x99150
+};
+
 struct Request { unsigned int RequestId; char pad04[0x4]; BSEventFlag* pEventToSignal; };   // the members used here
 
 class BSD3DResourceCreator;
@@ -1095,14 +1104,15 @@ extern "C" void BSD3DResourceCreator_ReleaseBufferRequested(void* self, void* pa
 extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* self, void* apBuffer)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    if (GetCurrentThreadId() != *reinterpret_cast<uint32_t*>(base + 0x40)) {
-        WaitForSingleObject(*reinterpret_cast<void**>(base + 0x99148), 0xFFFFFFFF);
+    BSD3DResourceCreator* pBSD3DResourceCreator = reinterpret_cast<BSD3DResourceCreator*>(base);
+    if (GetCurrentThreadId() != pBSD3DResourceCreator->m_ThreadID) {
+        WaitForSingleObject(pBSD3DResourceCreator->RequestAvailable, 0xFFFFFFFF);
         Request* event = BSTLocklessQueue_PtrMultiProdCons_Next_Request(base + 0x48300);
         event->RequestId = 9;
         event->pEventToSignal = nullptr;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(event) + 0x18) = apBuffer;
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(base + 0x38100, event);
-        SetEvent(*reinterpret_cast<void**>(base + 0x99150));
+        SetEvent(pBSD3DResourceCreator->RequestAdded);
         return;
     }
     BSD3DResourceCreator_ReleaseBufferRequested(self, apBuffer);

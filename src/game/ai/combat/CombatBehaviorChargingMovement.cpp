@@ -359,6 +359,12 @@ extern "C" void CombatProblematicTargets_Target_LoadGame(void* self, BGSLoadForm
 
 // @f4 0x140846750  game/ai/combat/CombatBehaviorChargingMovement.cpp:407
 namespace ns_CombatBehaviorContextChargingMovement_Enter {
+struct CombatBehaviorContextChargingMovement
+{
+    char pad0[0x30];
+    float AllowFlipDynamicObject; // +0x30
+};
+
 class CombatBehaviorContextChargingMovement;
 extern "C" void CombatBehaviorContextCloseMovement_Enter(void* self);
 extern "C" float BSRandom_Float(float a, float b);
@@ -371,7 +377,7 @@ extern "C" void CombatBehaviorContextChargingMovement_Enter(CombatBehaviorContex
     CombatBehaviorContextCloseMovement_Enter(self);
     float t = BSRandom_Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
     float r = BSRandom_Float(0.0f, t);
-    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x30) = AITimer_fTimer + r;
+    self->AllowFlipDynamicObject = AITimer_fTimer + r;
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_Enter
 
@@ -4833,7 +4839,7 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
     sub[0x83] &= 0xF3;
     uint8_t* target = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(self) + 0x170);
     float result = CombatPath_GetNormalizedSpeed(CombatPath::SPEED_RUN);
-    *reinterpret_cast<float*>(target + 0x90) = result;
+    reinterpret_cast<CombatPathingRequest*>(target)->Goal.fNormalizedSpeedAtGoal = result;
 }
 
 // @f4 0x140851d70  game/ai/combat/CombatBehaviorChargingMovement.cpp:1202
@@ -5417,18 +5423,28 @@ void CombatPathingSearchPolicyCharge::LoadGame(BGSLoadGameBuffer* apLoadGameBuff
 // @f4 0x140853410  game/ai/combat/CombatBehaviorChargingMovement.cpp:1600
 namespace ns_CombatPathingSearchPolicyCharge_operator_assign {
 // src: PC_PDB_2019 0x140853410 (declaration types; members are read and written at byte offsets)
+struct CombatPathingSearchPolicyCharge
+{
+    uint64_t pSearch; // +0x0
+    char pad8[0x10];
+    uint64_t spTargetLocationSearch; // +0x18
+    uint64_t spSearchData; // +0x20
+};
+
 
 void BSTHashMapBase_CopyTo_BSTTuple(uint8_t*, uint8_t*);
 
 void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arPolicy)
 {
+    CombatPathingSearchPolicyCharge* pCombatPathingSearchPolicyCharge = reinterpret_cast<CombatPathingSearchPolicyCharge*>(self);
+    CombatPathingSearchPolicyCharge* pCombatPathingSearchPolicyCharge2 = reinterpret_cast<CombatPathingSearchPolicyCharge*>(arPolicy);
     uint64_t v0;
     uint64_t v1;
-    *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
+    pCombatPathingSearchPolicyCharge->pSearch = pCombatPathingSearchPolicyCharge2->pSearch;
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
-    uint64_t t0 = *(uint64_t*)(self + 0x18);
-    uint64_t t1 = *(uint64_t*)(arPolicy + 0x18);
+    uint64_t t0 = pCombatPathingSearchPolicyCharge->spTargetLocationSearch;
+    uint64_t t1 = pCombatPathingSearchPolicyCharge2->spTargetLocationSearch;
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -5436,13 +5452,13 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         } else {
             v0 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x18) = v0;
+        pCombatPathingSearchPolicyCharge->spTargetLocationSearch = v0;
         if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    uint64_t t3 = *(uint64_t*)(self + 0x20);
-    uint64_t t4 = *(uint64_t*)(arPolicy + 0x20);
+    uint64_t t3 = pCombatPathingSearchPolicyCharge->spSearchData;
+    uint64_t t4 = pCombatPathingSearchPolicyCharge2->spSearchData;
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
@@ -5450,7 +5466,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x20) = v1;
+        pCombatPathingSearchPolicyCharge->spSearchData = v1;
         if (t3 != (uint64_t)0) {
             ((NiRefObject *)t3)->DecRefCount();
         }

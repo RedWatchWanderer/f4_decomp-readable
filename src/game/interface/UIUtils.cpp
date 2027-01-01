@@ -60,6 +60,7 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "types/MenuCursor.h"
 
 class UpdateHPGainFunctor;
 
@@ -1392,7 +1393,7 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)a = UIUtils_fMouseScreenX;
         *(float*)b = UIUtils_fMouseScreenY;
         return UIUtils_bMouseOverScreen;
@@ -1416,7 +1417,7 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* aX, uint32_t* aY) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)aX = UIUtils_fRefractionOffsetX;
         *(float*)aY = UIUtils_fRefractionOffsetY;
         return UIUtils_bMouseOverScreen;

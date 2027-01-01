@@ -2338,6 +2338,12 @@ int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, BGSDec
 
 // @f4 0x140183950  shared/misc/BGSDecalManager.cpp:625
 namespace ns_BGSDecalManager_lambda_71b4343a_helper_func_cdecl {
+struct BSTempEffectParticle
+{
+    char pad0[0xE8];
+    uint64_t pDecalEmitter; // +0xE8
+};
+
 extern "C" void BGSDecalEmitter_Update(void* self);
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 
@@ -2353,7 +2359,7 @@ extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* pemitter, 
         void* q = pemitter->ptr;
         if (*(reinterpret_cast<uint8_t*>(q) + 4) != 0) {
             void* r = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x10);
-            *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(r) + 0xe8) = 0;
+            reinterpret_cast<BSTempEffectParticle*>(r)->pDecalEmitter = 0;
             void* s = pemitter->ptr;
             if (s != nullptr) {
                 BGSDecalEmitter_scalar_deleting_dtor(s, 1);
@@ -2593,6 +2599,12 @@ extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager
 
 // @f4 0x140183e80  shared/misc/BGSDecalManager.cpp:1664
 namespace ns_BGSDecalManager_lambda_5b5d2d1a_operator_call {
+struct BSTempEffectParticle
+{
+    char pad0[0x18];
+    void* pCell; // +0x18
+};
+
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 
 struct Cls {
@@ -2611,7 +2623,7 @@ extern "C" int BGSDecalManager_lambda_5b5d2d1a_operator_call(void** self, Cls* p
         if (r9 != nullptr) {
             void* v = *self;
             void* v2 = *static_cast<void**>(v);
-            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r9) + 0x18) == v2) {
+            if (reinterpret_cast<BSTempEffectParticle*>(r9)->pCell == v2) {
                 *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(r9) + 0xe8) = 0;
                 BGSDecalEmitter_scalar_deleting_dtor(r10, 1);
                 *abRemove = 1;

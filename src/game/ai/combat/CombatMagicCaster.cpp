@@ -1163,6 +1163,12 @@ void CombatMagicCaster_SaveGame(const CombatMagicCaster* apThis, unsigned __int6
 
 // @f4 0x141054670  game/ai/combat/CombatMagicCaster.cpp:778
 namespace ns_CombatMagicCaster_LoadGame {
+struct CombatMagicCaster
+{
+    char pad0[0x10];
+    uint64_t spMagicItem; // +0x10
+};
+
 uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(uint64_t);
 class CombatInventoryItemMagic {
@@ -1210,7 +1216,7 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x10) = callResult241;
+        reinterpret_cast<CombatMagicCaster*>(self)->spMagicItem = callResult241;
         if (oldMagicItem != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMagicItem)->value));
             if (atomicValue561 == 0) {

@@ -100,6 +100,15 @@ uint32_t Callback::BGSMessage_lambda_8070c6ed_operator_call(void* a_key, Item* a
 // @f4 0x1404b4df0  shared/tesforms/gameplay/BGSMessage.cpp:55
 namespace ns_BGSMessage_ctor {
 // src: PC_PDB_2019 0x1404b4df0
+struct BGSMessage
+{
+    char pad0[0x48];
+    uint64_t pIcon; // +0x48
+    uint64_t pOwnerQuest; // +0x50
+    char pad58[0x20];
+    unsigned int Flags; // +0x78
+};
+
 extern "C" void TESForm_ctor(void* self);
 extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESDescription_ctor(void* self);
@@ -125,15 +134,16 @@ Msg::Msg() {
     BGSLocalizedString_ctor((char*)this + 0x28);
     TESDescription_ctor((char*)this + 0x30);
     *(void**)this = BGSMessage_vftable_TESForm;
+    BGSMessage* pBGSMessage = reinterpret_cast<BGSMessage*>(this);
     *(void**)((char*)this + 0x20) = BGSMessage_vftable_TESFullName;
     *(void**)((char*)this + 0x30) = BGSMessage_vftable_TESDescription;
     *tail58 = 0;
     *(uint64_t*)((char*)this + 0x60) = 0;
     BSFixedStringCS_ctor((char*)this + 0x68);
     BGSLocalizedString_ctor((char*)this + 0x70);
-    *(uint64_t*)((char*)this + 0x48) = 0;
-    *(unsigned int*)((char*)this + 0x78) = 0;
-    *(uint64_t*)((char*)this + 0x50) = 0;
+    pBGSMessage->pIcon = 0;
+    pBGSMessage->Flags = 0;
+    pBGSMessage->pOwnerQuest = 0;
     *(unsigned char*)((char*)this + 0x1a) = 0x6c;
     *(unsigned int*)((char*)this + 0x7c) = 2;
 }

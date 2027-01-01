@@ -3704,6 +3704,21 @@ void Tracer::Scaleform_GFx_AS3_Tracer_PopNewOpCode()
 
 // @f4 0x1420beb20  Scaleform/gfx/as3/as3_tracer.h:361
 namespace ns_Scaleform_GFx_AS3_TR_State_PopOp {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x8];
+    unsigned __int64 Bonus; // +0x8
+};
+}
+}
+}
+
 struct Scaleform__GFx__AS3__Value
 {
     uint8_t pad0[0x20];
@@ -3758,7 +3773,7 @@ void Scaleform::GFx::AS3::TR::State::PopOp(unsigned __int64 count)
             if (value != 0)
             {
                 *(int*)value = 0;
-                *(unsigned __int64*)((uint8_t*)value + 8) = 0;
+                reinterpret_cast<Scaleform::GFx::AS3::Value*>(value)->Bonus = 0;
             }
             value = (Scaleform__GFx__AS3__Value*)((uint8_t*)value + 0x20);
         }
@@ -13802,14 +13817,31 @@ void MovieRoot::RemoveActionQueueEntriesFor(int lvl, void* dobj)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_RemoveActionQueueEntriesFor
 
 // @f4 0x1420c6cc0  Scaleform/gfx/as3/as3_vm.cpp:2048
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0xA];
+    char LoadingAbcFile; // +0xA
+    char padB[0x18D];
+    uint64_t SystemDomain; // +0x198
+};
+}
+}
+}
+
 extern uint64_t Scaleform_GFx_AS3_VMAppDomain_RemoveChild(uint64_t);
 
 uint8_t Scaleform_GFx_AS3_VM_RemoveAppDomain(int64_t self)
 {
   uint8_t removeChild;
 
-  if (*(char *)(self + 10) == '\0') {
-    removeChild = (uint8_t)Scaleform_GFx_AS3_VMAppDomain_RemoveChild(*(uint64_t *)(self + 0x198));
+  if (reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->LoadingAbcFile == '\0') {
+    removeChild = (uint8_t)Scaleform_GFx_AS3_VMAppDomain_RemoveChild(reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->SystemDomain);
     return removeChild;
   }
   return 0;
@@ -14090,6 +14122,21 @@ void Scaleform_ArrayBase_RemoveAt_InteractiveObject_323(ArrayBase* self, uint64_
 
 // @f4 0x1420c6fd0  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_VMAppDomain {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAppDomain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+
 struct ArrayBase { layout::ArrayData_VMAppDomain Data; };   // the members used here
 
 // src: PC_PDB_2019 0x1420c6fd0 (declaration types; members are read and written at byte offsets)
@@ -14108,12 +14155,13 @@ void Scaleform_ArrayBase_RemoveAt_VMAppDomain(ArrayBase* self, uint64_t index)
     } else {
         t0 = self->Data.Data;
         t1 = *(uint64_t*)(((uint8_t*)t0 + index * 8));
+        Scaleform::GFx::AS3::VMAppDomain* pVMAppDomain = reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(t1);
         if (t1 != (uint64_t)0) {
             if ((uint8_t)((uint8_t)t1 & (uint8_t)0x1) != (uint8_t)0x0) {
                 *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (index * (uint64_t)8))) = (t1 + 0xffffffffffffffffull);
             } else {
-                if ((*(uint32_t*)((uint8_t*)t1 + 0x20) & 0x3fffff) != 0) {
-                    *(uint32_t*)((uint8_t*)t1 + 0x20) = (*(uint32_t*)((uint8_t*)t1 + 0x20) - 1);
+                if ((pVMAppDomain->RefCount & 0x3fffff) != 0) {
+                    pVMAppDomain->RefCount = (pVMAppDomain->RefCount - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t1);
                 }
             }

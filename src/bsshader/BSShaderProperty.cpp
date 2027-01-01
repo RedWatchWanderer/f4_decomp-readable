@@ -42,6 +42,12 @@ int BSShaderProperty_CreateClone(const BSShaderProperty*)
 
 // @f4 0x1427bb730  bsshader/BSShaderProperty.cpp:472
 namespace ns_BSShaderProperty_CopyMembers {
+struct BSShaderMaterial
+{
+    char pad0[0x30];
+    unsigned int uiUniqueCode; // +0x30
+};
+
 extern "C" void NiShadeProperty_CopyMembers(void* self, void* other);
 extern "C" void BSShaderProperty_SetMaterial(void* self, void* src, bool flag);
 
@@ -72,7 +78,7 @@ extern "C" void BSShaderProperty_CopyMembers(BSShaderProperty* self, Cls_dst* pD
     pDest->ulFlags = self->ulFlags;
     void* rdx = self->pMaterial;
     if (rdx != nullptr) {
-        if (self->m_spControllers == 0 && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdx) + 0x30) == 0) {
+        if (self->m_spControllers == 0 && reinterpret_cast<BSShaderMaterial*>(rdx)->uiUniqueCode == 0) {
             BSShaderProperty_SetMaterial(pDest, rdx, false);
         } else {
             BSShaderProperty_SetMaterial(pDest, rdx, true);

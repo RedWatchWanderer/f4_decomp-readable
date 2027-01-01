@@ -595,6 +595,12 @@ int hkbLuaBase::hklua_hkbSetWorldFromModel(hkbInternal::lua_State* L)
 
 // @f4 0x1419f8b00  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:1561
 namespace ns_hkbLuaBase_hklua_hkbGetOldWorldFromModel {
+struct hkbCharacter
+{
+    char pad0[0x30];
+    int64_t * m_generatorOutput; // +0x30
+};
+
 extern void hkbLuaBase_checkNumArgs(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbLuaBase_getOptions(uint64_t);
 extern uint64_t hkbLuaBase_accessCharacter_LuaOptions(uint64_t, uint64_t);
@@ -606,7 +612,7 @@ uint64_t hkbLuaBase_hklua_hkbGetOldWorldFromModel(uint64_t L)
   uint64_t options = hkbLuaBase_getOptions(L);
   int64_t luaOptions = hkbLuaBase_accessCharacter_LuaOptions(L, options);
   hkbLuaBase_hkQsTransform_push(L, (uint64_t)((int64_t)*(short *)(**(int64_t **)(luaOptions + 0x30) + 0x14) +
-                        **(int64_t **)(luaOptions + 0x30)));
+                        *reinterpret_cast<hkbCharacter*>(luaOptions)->m_generatorOutput));
   return 1;
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbGetOldWorldFromModel

@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "fields/ProcessLists.h"
 
 // @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -274,7 +275,7 @@ void MovementAvoidanceManager_Update(__int64 self)
             v_lh0 = (int)(v1049);
             v1045 = CollectHighActorsAvoidanceData_operator_call((__int64)&collectAvoidanceData, v1048);
             v1044 = v1044 + (unsigned int)1;
-            if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
+            if (v1044 < (unsigned int)reinterpret_cast<fields::ProcessLists*>(v1042)->HighActorHandleArray_iSize) goto LocalL;
         }
     }
     v1063 = (unsigned int)(*(int*)hPlayer);

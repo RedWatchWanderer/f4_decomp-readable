@@ -3458,6 +3458,15 @@ int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 }   // namespace ns_CombatAimController_lambda_c801f881_operator_call
 
 // @f4 0x140ff5f50  game/ai/combat/CombatAimController.cpp:388
+struct BGSWorldLocation
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+    uint32_t Point_z; // +0x8
+    char padC[0x4];
+    uint64_t pSpace; // +0x10
+};
+
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
 
 struct Out {
@@ -3473,10 +3482,11 @@ extern "C" bool GetWorldLocation(void* apRef, Out* arWorldLoc)
     uint8_t buf[0x20];
     void* result = TESObjectREFR_GetWorldLocation(apRef, buf);
     uint8_t* src = reinterpret_cast<uint8_t*>(result);
-    arWorldLoc->Point_x = *reinterpret_cast<uint32_t*>(src);
-    arWorldLoc->Point_y = *reinterpret_cast<uint32_t*>(src + 4);
-    uint32_t v = *reinterpret_cast<uint32_t*>(src + 8);
-    uint64_t q = *reinterpret_cast<uint64_t*>(src + 0x10);
+    BGSWorldLocation* pBGSWorldLocation = reinterpret_cast<BGSWorldLocation*>(src);
+    arWorldLoc->Point_x = pBGSWorldLocation->Point_x;
+    arWorldLoc->Point_y = pBGSWorldLocation->Point_y;
+    uint32_t v = pBGSWorldLocation->Point_z;
+    uint64_t q = pBGSWorldLocation->pSpace;
     arWorldLoc->pSpace = q;
     arWorldLoc->Point_z = v;
     return true;
@@ -4974,6 +4984,18 @@ template BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::BSTArray(
 
 // @f4 0x140ff7510
 namespace ns_CombatProjectileAimController_ctor_CombatAimController {
+struct CombatProjectileAimController
+{
+    char pad0[0x24];
+    uint32_t hTarget; // +0x24
+    char pad28[0xC];
+    uint32_t Flags; // +0x34
+    uint64_t UpdateTimer; // +0x38
+    char pad40[0x78];
+    uint64_t spFireNode; // +0xB8
+    uint32_t fBlockedTimeStamp; // +0xC0
+};
+
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatAimController_vftable[];
 extern uint8_t CombatProjectileAimController_vftable[];
@@ -4983,6 +5005,7 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
+  CombatProjectileAimController* pCombatProjectileAimController = reinterpret_cast<CombatProjectileAimController*>(argument2);
   fields::CombatProjectileAimController* pThis = reinterpret_cast<fields::CombatProjectileAimController*>(self);
   fields::CombatProjectileAimController* pOther = reinterpret_cast<fields::CombatProjectileAimController*>(argument2);
   pThis->m_uiRefCount = 0;
@@ -4993,12 +5016,12 @@ uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self
   reinterpret_cast<uint32_t&>(pThis->AimLocation_x) = reinterpret_cast<uint32_t&>(pOther->AimLocation_x);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimLocation_y = reinterpret_cast<uint32_t&>(pOther->AimLocation_y);
   reinterpret_cast<uint32_t&>(pThis->AimLocation_z) = reinterpret_cast<uint32_t&>(pOther->AimLocation_z);
-  ((fields::CombatProjectileAimController *)self)->hTarget_iBits = *(uint32_t *)(argument2 + 0x24);
+  ((fields::CombatProjectileAimController *)self)->hTarget_iBits = pCombatProjectileAimController->hTarget;
   *(uint32_t *)(self + 5) = *(uint32_t *)(argument2 + 0x28);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->eCurrentPriority = *(uint32_t *)(argument2 + 0x2c);
   pThis->uiOwnerID = pOther->uiOwnerID;
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->Flags_Flags = *(uint32_t *)(argument2 + 0x34);
-  self[7] = *(uint64_t *)(argument2 + 0x38);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->Flags_Flags = pCombatProjectileAimController->Flags;
+  self[7] = pCombatProjectileAimController->UpdateTimer;
   *self = (uint64_t)CombatProjectileAimController_vftable;
   reinterpret_cast<uint64_t&>(pThis->pProjectile) = reinterpret_cast<uint64_t&>(pOther->pProjectile);
   reinterpret_cast<uint32_t&>(pThis->fProjectileSpeed) = reinterpret_cast<uint32_t&>(pOther->fProjectileSpeed);
@@ -5027,13 +5050,13 @@ uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self
   reinterpret_cast<uint32_t&>(pThis->fFireTime) = reinterpret_cast<uint32_t&>(pOther->fFireTime);
   *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = reinterpret_cast<uint32_t&>(pOther->fAimVariance);
-  self[0x17] = *(uint64_t *)(argument2 + 0xb8);
+  self[0x17] = pCombatProjectileAimController->spFireNode;
   int64_t fireNode = *(int64_t *)(argument2 + 0xb8);
   if (fireNode != 0) {
         _InterlockedIncrement((long *)((int *)(fireNode + 8)));
   }
   self[0x17] = fireNode;
-  *(uint32_t *)(self + 0x18) = *(uint32_t *)(argument2 + 0xc0);
+  *(uint32_t *)(self + 0x18) = pCombatProjectileAimController->fBlockedTimeStamp;
   BSFixedString_ctor_2((uint64_t)(self + 0x19),(uint64_t)(argument2 + 200));
   return self;
 }

@@ -823,6 +823,12 @@ void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
 // @f4 0x1405a3050  shared/tesforms/character/TESActorBase.cpp:231
 namespace ns_Reset3DMobIterator_Operate {
+struct Actor
+{
+    char pad0[0x300];
+    uint64_t pCurrentProcess; // +0x300
+};
+
 uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t, uint64_t, uint64_t);
 
 void Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, uint64_t arg4)
@@ -832,7 +838,7 @@ void Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, ui
     if (value2 != actorBase) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apMob + 0x300);
+    const uint64_t value3 = reinterpret_cast<Actor*>(apMob)->pCurrentProcess;
     if (value3 == 0) {
         return;
     }

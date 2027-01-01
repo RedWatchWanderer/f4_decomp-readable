@@ -500,6 +500,12 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
 
 // @f4 0x14030cfc0  shared/tesforms/objects/TESAmmo.cpp:96
 namespace ns_TESAmmo_InitItemImpl {
+struct TESAmmo
+{
+    char pad0[0x160];
+    uint64_t data_pProjectile; // +0x160
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -521,7 +527,7 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint64_t callResult581 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSProjectile_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x160) = callResult901;
+            reinterpret_cast<TESAmmo*>(self)->data_pProjectile = callResult901;
         }
         TESForm_SetInitialized(self, 1);
     }

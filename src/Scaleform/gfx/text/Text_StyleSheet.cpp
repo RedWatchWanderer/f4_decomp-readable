@@ -646,6 +646,21 @@ extern "C" Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_GFx_Text_
 
 // @f4 0x1424540c0  Scaleform/kernel/sf_hash.h:1201
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace Text
+{
+struct StyleKey
+{
+    char pad0[0x10];
+    void* HashValue; // +0x10
+};
+}
+}
+}
+
 extern "C" void Scaleform_StringLH_CopyConstructHelper(void* self, void* src);
 
 struct Scaleform_HashsetNodeEntry {
@@ -664,7 +679,7 @@ extern "C" Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_GFx_Text_
     uint32_t eax = *reinterpret_cast<uint32_t*>(rbx);
     self->Value_First_Type = eax;
     Scaleform_StringLH_CopyConstructHelper(&self->unk10[0], reinterpret_cast<uint8_t*>(rbx) + 8);
-    self->Value_First_HashValue = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+    self->Value_First_HashValue = reinterpret_cast<Scaleform::GFx::Text::StyleKey*>(rbx)->HashValue;
     void* rax = keyRef[1];
     self->Value_Second = *reinterpret_cast<void**>(rax);
     return self;

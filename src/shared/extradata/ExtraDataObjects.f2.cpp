@@ -19,6 +19,7 @@
 #include "layout/ExtraAttachedArrows3D_DataItem.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
@@ -421,7 +422,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
                 v1018 = (__int64)((unsigned __int64)(v1017) >> (unsigned char)38);
                 t6 = (unsigned char)((unsigned char)(v1018) & (unsigned char)1);
                 if (t6 == (unsigned char)0) {
-                    v1019 = *(float*)((char*)(v1001) + 416);
+                    v1019 = reinterpret_cast<BSFadeNode*>(v1001)->fCurrentFade;
                     if (v1019 <= (float)0) goto LocalL;
                     if (v1019 >= *(float*)real_3f800000) goto LocalL;
                 }

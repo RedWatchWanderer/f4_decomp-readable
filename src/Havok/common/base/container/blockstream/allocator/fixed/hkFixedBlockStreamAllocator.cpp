@@ -478,6 +478,12 @@ void hkFixedBlockStreamAllocator::rebuildFreelist()
 
 // @f4 0x1419bf590  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMemoryRouter_alignedAlloc(void* base, uint32_t offset, uint32_t value);
 
@@ -485,7 +491,7 @@ void hkAlignedAllocate_hkBlockStreamBase_Block(uint32_t alignment, uint32_t numb
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     uint32_t offset = numberOfObjects << 12;
-    hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), offset, alignment);
+    hkMemoryRouter_alignedAlloc(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, offset, alignment);
 }
 }   // namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block
 

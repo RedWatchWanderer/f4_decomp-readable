@@ -15673,6 +15673,18 @@ extern "C" void Scaleform_GFx_CharacterHandle_Release(CharacterHandle* self)
 
 // @f4 0x142107210  Scaleform/gfx/GFx_PlayerImpl.cpp:310
 namespace ns_Scaleform_GFx_Movie_Release {
+namespace Scaleform
+{
+namespace GFx
+{
+struct Movie
+{
+    char pad0[0x18];
+    __int64 pASMovieRoot; // +0x18
+};
+}
+}
+
 struct ASMovieRootBase {
     virtual void s0();
     virtual void s1();
@@ -15749,7 +15761,7 @@ void Scaleform_GFx_Movie_Release(__int64 self, __int64 a1)
     t1 = (__int64)&*(int*)((char*)(self) + 8);
     t3 = (__int64)_InterlockedDecrement((long*)(t1));
     if (t3 == (__int64)0) {
-        v1004 = *(__int64*)((char*)(self) + 24);
+        v1004 = reinterpret_cast<Scaleform::GFx::Movie*>(self)->pASMovieRoot;
         memoryContext = ((ASMovieRootBase*)(v1004))->GetMemoryContext();
         if (memoryContext != (__int64)0) {
             Scaleform_RefCountImpl_AddRef(memoryContext);
@@ -17020,6 +17032,24 @@ void FocusGroupDescr::ResetFocus()
 
 // @f4 0x142107eb0  Scaleform/gfx/GFx_PlayerImpl.cpp:4698
 namespace ns_Scaleform_GFx_MovieImpl_ResetFocusForChar {
+namespace Scaleform
+{
+struct RefCountWeakSupportImpl
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+};
+}
+
+namespace Scaleform
+{
+struct WeakPtrProxy
+{
+    char pad0[0x8];
+    __int64 pObject; // +0x8
+};
+}
+
 namespace Scaleform { struct AtomicInt { volatile int Value; void operator++(int) { Value++; } }; struct RefCountImplCore { void* vtbl; AtomicInt RefCount; }; }
 struct MemoryHeap {
     virtual void s0();
@@ -17160,10 +17190,10 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
             v1017 = (self + (__int64)10616) + (v1013 << (unsigned char)5);
             v1018 = *(__int64*)((char*)(v1017));
             if (v1018 != (__int64)0) {
-                v1019 = *(__int64*)((char*)(v1018) + 8);
+                v1019 = reinterpret_cast<Scaleform::WeakPtrProxy*>(v1018)->pObject;
                 if (v1019 != (__int64)0) {
                     v1015 = (*(__int64*)((char*)(v1018) + 8));
-                    v1020 = (unsigned int)(*(int*)((char*)(v1019) + 8));
+                    v1020 = (unsigned int)(reinterpret_cast<Scaleform::RefCountWeakSupportImpl*>(v1019)->RefCount);
                     if (v1020 == (unsigned int)0) {
                         v1015 = (unsigned int)0;
                     } else {
@@ -17187,10 +17217,10 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                 v1065 = *(__int64*)((char*)(v1017));
                 v1066 = (unsigned int)0;
                 if (v1065 != (__int64)0) {
-                    v1067 = *(__int64*)((char*)(v1065) + 8);
+                    v1067 = reinterpret_cast<Scaleform::WeakPtrProxy*>(v1065)->pObject;
                     if (v1067 != (__int64)0) {
                         v1066 = (*(__int64*)((char*)(v1065) + 8));
-                        v1068 = (unsigned int)(*(int*)((char*)(v1067) + 8));
+                        v1068 = (unsigned int)(reinterpret_cast<Scaleform::RefCountWeakSupportImpl*>(v1067)->RefCount);
                         if (v1068 == (unsigned int)0) {
                             v1066 = (unsigned int)0;
                             goto LCopy;

@@ -66,6 +66,7 @@
 #include "layout/ButtonEvent.h"
 #include "layout/Interface3D_Renderer.h"
 #include "layout/PipboyManager.h"
+#include "types/OldScreenEffectControl.h"
 
 // @f4 0x140c1ecc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -2035,8 +2036,8 @@ extern "C" void PipboyManager_TriggerLargeBurst()
         float one = fPipboyLargeBurstIntensity_uValue_str;
         float four = fPipboyLargeBurstFadeRate_uValue_str;
         void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstState = one;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstFadeRate = four;
     }
 }
 }   // namespace ns_PipboyManager_TriggerLargeBurst
@@ -2057,8 +2058,8 @@ extern "C" void PipboyManager_TriggerSmallBurst()
         float one = fPipboySmallBurstIntensity_uValue_str;
         float four = fPipboySmallBurstFadeRate_uValue_str;
         void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstState = one;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstFadeRate = four;
     }
 }
 }   // namespace ns_PipboyManager_TriggerSmallBurst
@@ -2110,8 +2111,8 @@ extern "C" void PipboyManager_TriggerVHold()
         float f6 = fPipboyVerticalHoldCount_uValue_str;
         float f7 = fPipboyVerticalHoldRate_uValue_str;
         void* c = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x58) = f6;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x64) = f7;
+        reinterpret_cast<OldScreenEffectControl*>(c)->fVHoldState = f6;
+        reinterpret_cast<OldScreenEffectControl*>(c)->fVHoldRate = f7;
     }
 }
 }   // namespace ns_PipboyManager_TriggerVHold

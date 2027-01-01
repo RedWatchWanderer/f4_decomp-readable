@@ -1021,6 +1021,21 @@ Scaleform_Render_PrimitiveFill* Scaleform_Render_PrimitiveFill_ctor(Scaleform_Re
 
 // @f4 0x142330e00  Scaleform/render/Render_Primitive.h:525
 namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL {
+namespace Scaleform
+{
+namespace Render
+{
+struct PrimitiveFillData
+{
+    char pad0[0x8];
+    uint16_t FillModes; // +0x8
+    char padA[0x6];
+    uint64_t Textures_0; // +0x10
+    uint64_t Textures_1; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
@@ -1037,18 +1052,19 @@ struct PrimitiveFillData {
 
 uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* src)
 {
+    Scaleform::Render::PrimitiveFillData* pPrimitiveFillData = reinterpret_cast<Scaleform::Render::PrimitiveFillData*>(self);
     *reinterpret_cast<uint32_t*>(self) = src->Type;
     *reinterpret_cast<uint32_t*>(self + 0x4) = src->SolidColor;
-    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    pPrimitiveFillData->FillModes = static_cast<uint16_t>(0);
+    pPrimitiveFillData->Textures_0 = static_cast<uint64_t>(0);
+    pPrimitiveFillData->Textures_1 = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = src->pFormat;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(src->field8));
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(src->field9));
     if (src->field10 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field10);
     }
-    const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value761 = pPrimitiveFillData->Textures_0;
     if (value761 != 0) {
         Scaleform_RefCountImpl_Release(value761);
     }
@@ -1056,7 +1072,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (src->field18 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field18);
     }
-    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value1121 = pPrimitiveFillData->Textures_1;
     if (value1121 != 0) {
         Scaleform_RefCountImpl_Release(value1121);
     }

@@ -2523,6 +2523,15 @@ ClipGeneratorSaveData* BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(ClipG
 
 // @f4 0x141731a30
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils {
+namespace BShkbUtils
+{
+struct SavedActiveTransitionInfo
+{
+    char pad0[0x44];
+    short sFromStateIndex; // +0x44
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
@@ -2540,8 +2549,8 @@ uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
     *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(stateMachineTransitionHeldID));
     const uint16_t transitionIndex = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
     *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(transitionIndex));
-    const uint16_t value19 = *reinterpret_cast<const uint16_t*>(arg2 + 0x44);
-    *reinterpret_cast<uint16_t*>(self + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
+    const uint16_t value19 = reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(arg2)->sFromStateIndex;
+    reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(self)->sFromStateIndex = static_cast<uint16_t>(static_cast<uint32_t>(value19));
     const uint8_t globalTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
     *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(globalTransition));
     const uint8_t applySelfTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);

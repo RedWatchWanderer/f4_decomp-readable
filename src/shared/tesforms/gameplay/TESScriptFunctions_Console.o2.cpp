@@ -11717,6 +11717,12 @@ uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_4015a807(Visit
 
 // @f4 0x14053f6a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56 {
+struct ContainerObject
+{
+    char pad0[0x8];
+    __int64 pObj; // +0x8
+};
+
 struct lambda_bef55f28   // the members used here
 {
     layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* spplacedref;   // 0x00
@@ -11756,7 +11762,7 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(*(int*)((char*)(v1014)));
                 v1016 = arFunc->ritem;
-                v1017 = *(__int64*)((char*)(v1014) + 8);
+                v1017 = reinterpret_cast<ContainerObject*>(v1014)->pObj;
                 v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
                 if (v1016->spStackData.pPtr != (__int64)0) {
                     v1019 = (v1015 < v1011) ? v1011 : v1015;

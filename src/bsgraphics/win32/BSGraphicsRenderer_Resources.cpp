@@ -2497,9 +2497,18 @@ bool DirectX_IsSRGB(int32_t fmt)
 // @f4 0x141d37f60  bsgraphics/BSGraphicsState.h:152
 // movzx eax, byte ptr [rcx + 0x3b1]. // src: reasoned name
 
+namespace BSGraphics
+{
+struct State
+{
+    char pad0[0x3B1];
+    unsigned char ImmediateTextureLoads; // +0x3B1
+};
+}
+
 unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x3b1);
+    return reinterpret_cast<BSGraphics::State*>(self)->ImmediateTextureLoads;
 }
 
 // @f4 0x141d37f70  bsgraphics/win32/BSD3DResourceCreator.h:177

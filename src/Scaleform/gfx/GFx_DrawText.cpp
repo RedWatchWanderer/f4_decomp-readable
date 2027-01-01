@@ -379,6 +379,17 @@ Scaleform::GFx::DrawTextManager::TextParams::TextParams()
 
 // @f4 0x1422ea930  Scaleform/gfx/GFx_DrawText.cpp:368
 namespace ns_Scaleform_GFx_DrawTextImpl_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct DrawTextManagerImpl
+{
+    void* pRootNode; // +0x0
+};
+}
+}
+
 extern uint8_t Scaleform_GFx_DrawTextImpl_vftable[];
 extern uint8_t Scaleform_GFx_DrawText_vftable[];
 
@@ -410,7 +421,7 @@ DrawTextImpl::~DrawTextImpl()
     if (depth != 0xFFFFFFFFu) {
         void* context = pDrawTextCtxt;
         void* container = *reinterpret_cast<void**>(static_cast<uint8_t*>(context) + 0x18);
-        Scaleform_Render_TreeContainer_Remove(*reinterpret_cast<void**>(container), depth, 1u);
+        Scaleform_Render_TreeContainer_Remove(reinterpret_cast<Scaleform::GFx::DrawTextManagerImpl*>(container)->pRootNode, depth, 1u);
     }
     void* node = pTextNode;
     if (node) {

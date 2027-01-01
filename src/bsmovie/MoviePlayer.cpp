@@ -180,6 +180,12 @@ void Movie_dtor(Movie* apThis)
 
 // @f4 0x1424837d0  bsmovie/MoviePlayer.cpp:100
 namespace ns_Movie_Play {
+struct Movie
+{
+    char pad0[0x18];
+    unsigned int uiFrameCount; // +0x18
+};
+
 struct PlaybackSettings { char pad00[0x18]; unsigned char Options; };   // the members used here
 
 struct MoviePlayer
@@ -223,7 +229,7 @@ bool SessionProcessor::RunWithSessions(PlaybackSettings* arSettings)
     void* input = *reinterpret_cast<void**>(state + 8);
     unsigned int size = *reinterpret_cast<unsigned int*>(
         static_cast<char*>(input) + 8);
-    bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
+    bool complete = reinterpret_cast<Movie*>(state)->uiFrameCount >= size;
     Movie_Stop(processor);
     if (static_cast<char>(arSettings->Options) & 0x10)
         pMoviePlayer->UnmuteAudio();

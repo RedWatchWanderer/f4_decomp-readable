@@ -459,6 +459,15 @@ int debug_traceback(lua_State* s)
 
 // @f4 0x141a39f90  Havok/script/vm/virtualmachine/lib/lib-debug.cpp:642
 namespace ns_hkbInternal_hks_inspectPrintConstant {
+namespace hkbInternal
+{
+struct HksObject
+{
+    char pad0[0x8];
+    void* v; // +0x8
+};
+}
+
 struct Object;
 struct Object2;
 struct lua_State;
@@ -557,7 +566,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* s, Object* k, unsigned __in
     }
     if (type == 2)
     {
-        hkbInternal_hksi_lua_pushfstring(s, "LightUserData: %x", *(void**)((uint8_t*)k + 8));
+        hkbInternal_hksi_lua_pushfstring(s, "LightUserData: %x", reinterpret_cast<hkbInternal::HksObject*>(k)->v);
     }
 }
 }   // namespace ns_hkbInternal_hks_inspectPrintConstant
@@ -25614,11 +25623,24 @@ void hkbInternal_hks_HksDynamicVector_destructDecrement(hkbInternal_hks_HksDynam
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_destructDecrement
 
 // @f4 0x141a4e840  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:49
+namespace hkbInternal
+{
+namespace hks
+{
+struct FrequencyProfiler
+{
+    char pad0[0x8];
+    uint64_t m_opcodeName; // +0x8
+    unsigned __int64 m_freq; // +0x10
+};
+}
+}
+
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V UNRECOVERED_JUMPTABLE)
 {
-                     (*UNRECOVERED_JUMPTABLE)(s, (uint64_t)("[%10llu] %s\n"), *(uint64_t *)(self + 0x10), *(uint64_t *)(self + 8));
+                     (*UNRECOVERED_JUMPTABLE)(s, (uint64_t)("[%10llu] %s\n"), reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_freq, reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_opcodeName);
 }
 
 // @f4 0x141a4e860  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:179

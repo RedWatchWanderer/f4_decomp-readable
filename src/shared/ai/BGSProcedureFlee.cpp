@@ -1290,6 +1290,12 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState_ctor(BGSProcedureFleeExecSt
 
 // @f4 0x1406d4660  shared/ai/BGSProcedureFlee.cpp:536
 namespace ns_BGSProcedureFleeExecState_dtor {
+struct BGSProcedureFleeExecState
+{
+    char pad0[0x50];
+    unsigned int AvoidRefsA_iSize; // +0x50
+};
+
 uint64_t BGSProcedureFleeExecState_RecycleChildren();
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -1310,7 +1316,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     const uint64_t avoidRefsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (avoidRefsBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x40);
-        *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+        reinterpret_cast<BGSProcedureFleeExecState*>(self)->AvoidRefsA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x50);
     BSTArrayHeapAllocator_dtor(self + 0x40);

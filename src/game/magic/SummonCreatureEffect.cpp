@@ -1024,6 +1024,18 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
 
 // @f4 0x140c86ad0  game/magic/SummonCreatureEffect.cpp:214
 namespace ns_SummonPlacementEffect_Init {
+struct SummonPlacementEffect
+{
+    char pad0[0x20];
+    float fAge; // +0x20
+    char pad24[0xC];
+    uint64_t pController; // +0x30
+    char pad38[0x8];
+    uint8_t bFinished; // +0x40
+    char pad41[0x27];
+    uint64_t pArtObject; // +0x68
+};
+
 uint64_t BGSArtObjectCloneTask_Create(uint64_t, uint64_t);
 uint64_t SummonPlacementEffect_CheckArtReady(uint64_t);
 class ReferenceEffectController {
@@ -1047,13 +1059,14 @@ public:
 
 uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    SummonPlacementEffect* pSummonPlacementEffect = reinterpret_cast<SummonPlacementEffect*>(self);
+    const uint64_t value1 = pSummonPlacementEffect->pController;
     if (value1 != 0) {
         const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<float*>(self + 0x20) = callResult1;
+        const uint64_t value4 = pSummonPlacementEffect->pController;
+        pSummonPlacementEffect->fAge = callResult1;
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
-        *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
+        pSummonPlacementEffect->bFinished = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (value9 != 0) {
             BGSArtObjectCloneTask_Create(self + 0x90, value9);
@@ -1062,7 +1075,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         }
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t value2 = pSummonPlacementEffect->pArtObject;
     if (value2 != 0) {
         const uint64_t callResult1 = BGSArtObjectCloneTask_Create(self + 0x90, value2);
         const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(self);

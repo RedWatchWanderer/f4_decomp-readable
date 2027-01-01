@@ -514,11 +514,16 @@ extern "C" void* BSFixedString_operator_assign_2(layout::BSFixedString* dest, vo
 
 // @f4 0x141b41fe0  bssystem/BSFixedString.cpp:1068
 namespace ns_BSFixedString_QString {
+struct BSFixedString
+{
+    uint64_t pData; // +0x0
+};
+
 uint64_t BSStringPool_Entry_GetStringC(uint64_t);
 
 uint64_t BSFixedString_QString(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<BSFixedString*>(self)->pData;
     if (value1 != 0) {
         const uint32_t flags = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
         if ((static_cast<uint8_t>((flags >> 14)) & 1) != 0) {

@@ -282,7 +282,7 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
                 void** vtbl = self->vtbl;
                 --uirem;
                 uint64_t n = reinterpret_cast<uint64_t(*)(Cls*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-                *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += n;
+                reinterpret_cast<BSResourceNiBinaryStream*>(self)->m_uiAbsoluteCurrentPos += n;
                 if (n == 0) {
                     break;
                 }

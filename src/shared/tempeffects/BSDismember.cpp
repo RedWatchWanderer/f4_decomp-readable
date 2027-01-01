@@ -4144,6 +4144,12 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
 
 // @f4 0x1402b3870  shared/tempeffects/BSDismember.cpp:1552
 namespace ns_BSDismember_lambda_1047db3c_operator_call {
+struct DISMEMBERMENT_CREATION_DATA
+{
+    char pad0[0x50];
+    __int64 spDismemberBone; // +0x50
+};
+
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 void BSVisit_TraverseScenegraphGeometries_lambda_e74b430e(__int64, __int64);
 unsigned char Actor_IsSkinnedToLimb(__int64, __int64, int);
@@ -4172,7 +4178,7 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
     __int64 vtable = *(__int64*)arg1;
     __int64 target = pobj;
     __int64 self = arg1;
-    if (pobj != *(__int64*)(vtable + 80)) {
+    if (pobj != reinterpret_cast<DISMEMBERMENT_CREATION_DATA*>(vtable)->spDismemberBone) {
         if (pobj != 0) {
             obj = pobj;
             virtualResult = (__int64)((NiAVObject *)obj)->GetRTTI();
@@ -10995,11 +11001,16 @@ void BSTAlignedHeapArrayAllocator_16_AllocatorFunctor::BSTAlignedHeapArrayAlloca
 
 // @f4 0x1402beab0  game/ai/combat/VATS.h:59
 namespace ns_VATSCommand_DecRef {
+struct VATSCommand
+{
+    unsigned int uiRefCount; // +0x0
+};
+
 extern void HitData_ClearVATSCommand(void *state);
 // src: reasoned release of a self-owned reference and its atomic count.
 long ReleaseSelfOwnedReference(void *state) {
   uint8_t *data = static_cast<uint8_t *>(state);
-  if (*reinterpret_cast<const uint32_t *>(data) == 2 &&
+  if (reinterpret_cast<VATSCommand*>(data)->uiRefCount == 2 &&
       *reinterpret_cast<void *const *>(data + 0x98) == state)
     HitData_ClearVATSCommand(data + 0x20);
   return _InterlockedDecrement(reinterpret_cast<long *>(data));

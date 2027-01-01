@@ -323,6 +323,12 @@ void ExtraAnimGraphManager::SetAnimationGraphManager(BSAnimationGraphManager** a
 
 // @f4 0x1400b76a0  shared/extradata/ExtraDataObjects.cpp:271
 namespace ns_ExtraDismemberedLimbs_RemoveLimb {
+struct ExtraDismemberedLimbs
+{
+    char pad0[0x20];
+    uint8_t** DismemberedLimbs_pBuffer; // +0x20
+};
+
 extern "C" {
 
 }
@@ -332,7 +338,7 @@ void SetEntryFlagByType(void* owner, uint32_t aeLimb, uint8_t abRemoved)
 {
     uint8_t* object = static_cast<uint8_t*>(owner);
     for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(object + 0x30); ++i) {
-        uint8_t* entry = (*reinterpret_cast<uint8_t***>(object + 0x20))[i];
+        uint8_t* entry = (reinterpret_cast<ExtraDismemberedLimbs*>(object)->DismemberedLimbs_pBuffer)[i];
         if (entry && entry[0x24] == aeLimb) {
             entry[0x27] = abRemoved;
         }
@@ -783,6 +789,13 @@ void ExtraCulledBone_LoadGame(void* owner, void* reader)
 }
 
 // @f4 0x1400b7b10  shared/extradata/ExtraDataObjects.cpp:408
+struct ExtraBiped
+{
+    char pad0[0x8];
+    uint64_t pNext; // +0x8
+    unsigned short usFlags; // +0x10
+};
+
 struct InterlockedWord4At0 {
     volatile long value;
 };
@@ -792,8 +805,8 @@ extern unsigned char ExtraBiped_vftable[];
 uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
 {
     *reinterpret_cast<uint8_t*>(self + 0x12) = 0x11;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(0);
+    reinterpret_cast<ExtraBiped*>(self)->pNext = static_cast<uint64_t>(0);
+    reinterpret_cast<ExtraBiped*>(self)->usFlags = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraBiped_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(aspBiped);
     const uint64_t biped = *reinterpret_cast<const uint64_t*>(aspBiped);
@@ -1632,6 +1645,13 @@ bool ExtraOriginalReference_CompareImpl(ExtraOriginalReference* apA, char* arCom
 
 // @f4 0x1400b84d0  shared/extradata/ExtraDataObjects.cpp:1042
 // src: PDB 1.10.155 name ExtraOwnership::Load.
+struct ExtraOwnership
+{
+    char pad0[0x18];
+    uint64_t Data_pOwner; // +0x18
+    unsigned int Data_uiRefOwnerID; // +0x20
+};
+
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 void ExtraOwnership_Load(void* record, void* apFile)
@@ -1644,8 +1664,8 @@ void ExtraOwnership_Load(void* record, void* apFile)
     TESFile_GetChunkData_uint(apFile, loadData, sizeof(loadData));
 
     uint8_t* destination = static_cast<uint8_t*>(record);
-    *reinterpret_cast<uint64_t*>(destination + 0x18) = loadData[0];
-    *reinterpret_cast<uint32_t*>(destination + 0x20) = loadData[1];
+    reinterpret_cast<ExtraOwnership*>(destination)->Data_pOwner = loadData[0];
+    reinterpret_cast<ExtraOwnership*>(destination)->Data_uiRefOwnerID = loadData[1];
     destination[0x24] = reinterpret_cast<const uint8_t*>(loadData)[8];
 }
 
@@ -6538,6 +6558,13 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
 }   // namespace ns_ExtraEditorRef3DData_dtor
 
 // @f4 0x1400bd080  shared/extradata/ExtraDataObjects.cpp:3030
+struct ExtraEditorRefMoveData
+{
+    char pad0[0x8];
+    uint64_t pNext; // +0x8
+    unsigned short usFlags; // +0x10
+};
+
 extern "C" const uint8_t ExtraEditorRefMoveData_vftable;
 
 // src: vtable identifies ExtraEditorRefMoveData.
@@ -6545,8 +6572,8 @@ void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
 {
     uint8_t* data = static_cast<uint8_t*>(storage);
     data[0x12] = 0x4B;
-    *reinterpret_cast<uint64_t*>(data + 0x08) = 0;
-    *reinterpret_cast<uint16_t*>(data + 0x10) = 0;
+    reinterpret_cast<ExtraEditorRefMoveData*>(data)->pNext = 0;
+    reinterpret_cast<ExtraEditorRefMoveData*>(data)->usFlags = 0;
     *reinterpret_cast<const void**>(data) = &ExtraEditorRefMoveData_vftable;
 
     if (reference) {

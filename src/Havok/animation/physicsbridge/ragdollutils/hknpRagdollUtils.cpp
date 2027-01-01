@@ -117,6 +117,13 @@ namespace hknpRagdollUtils {
 }   // namespace ns_hknpRagdollUtils_matchBoneToBody
 
 // @f4 0x1419c3570  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:256
+struct hknpPhysicsSystemData
+{
+    char pad0[0x40];
+    __int64 m_bodyCinfos_m_data; // +0x40
+    int m_bodyCinfos_m_size; // +0x48
+};
+
 int hkString_strCmp(__int64, __int64);
 void hkError_messageWarning(int, __int64, __int64, int);
 void hkErrStream_ctor(__int64, __int64, int);
@@ -152,7 +159,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
         do {
             index2 = 0;
             flag = 0;
-            if (*(int*)(ptr + 0x48) > (int)index2) {
+            if (reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_size > (int)index2) {
                 index3 = 0;
                 do {
                     value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
@@ -170,7 +177,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                         if (flag != 0) {
                             hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
                             value8 = (int)index2;
-                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_data + 32);
                             hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)"RagdollUtils\\hknpRagdollUtils.cpp", 269);
                             hkErrStream_dtor((__int64)&locals);
                             goto done;
@@ -181,7 +188,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                     done:
                     ++index2;
                     index3 += 96;
-                } while ((int)index2 < *(int*)(ptr + 0x48));
+                } while ((int)index2 < reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_size);
                 result = value;
             }
             ++result;

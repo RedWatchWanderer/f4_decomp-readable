@@ -4790,6 +4790,15 @@ void RadiationDamageRegistrationList::HandleEvent(BSScriptObject* aVM,
 
 // @f4 0x1412efef0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1399
 namespace ns_GameScript_Internal_RadiationDamageRegistrationList_Save {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    void* pHead; // +0x10
+};
+}
+
 extern "C" int BSStorage_PrepareStreamBuffer(void* self, int a);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(void* self, void** a);
 
@@ -4824,8 +4833,8 @@ extern "C" bool GameScript_Internal_RadiationDamageRegistrationList_Save(Radiati
         if (result == 0) {
             void* p = arStorage.upStreamBuffer;
             *reinterpret_cast<uint32_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10)) = diff;
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10) =
-                reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10)) + 4;
+            reinterpret_cast<BSStorageDefs::StreamBuffer*>(p)->pHead =
+                reinterpret_cast<uint8_t*>(reinterpret_cast<BSStorageDefs::StreamBuffer*>(p)->pHead) + 4;
         }
     } else {
         void** vtbl = *reinterpret_cast<void***>(&arStorage);

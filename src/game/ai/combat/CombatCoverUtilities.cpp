@@ -2590,6 +2590,12 @@ bool CombatCoverLocation::CombatCoverLocation_ReserveCoverLocation()
 
 // @f4 0x14100be50  game/ai/combat/CombatCoverUtilities.cpp:1240
 namespace ns_CombatCoverLocation_UnreserveCoverLocation {
+struct CombatCoverLocation
+{
+    char pad0[0xAC];
+    uint32_t Flags; // +0xAC
+};
+
 class CombatCoverLocation;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 extern "C" void CombatCoverMap_UnreserveCover(void* self, void* obj);
@@ -2600,7 +2606,7 @@ extern "C" void CombatCoverLocation_UnreserveCoverLocation(CombatCoverLocation* 
     uint32_t bit = (flags >> 0xC) & 1;
     if (static_cast<uint8_t>(bit) != 0) {
         CombatCoverMap_UnreserveCover(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, self);
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xAC) &= 0xFFFFEFFF;
+        self->Flags &= 0xFFFFEFFF;
     }
 }
 }   // namespace ns_CombatCoverLocation_UnreserveCoverLocation

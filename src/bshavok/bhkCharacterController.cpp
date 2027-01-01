@@ -505,6 +505,12 @@ DamageImpactData::DamageImpactData(const DamageImpactData& arSource)
 
 // @f4 0x141d95ff0  bshavok/bhkCharacterController.cpp:497
 namespace ns_DamageImpactData_operator_assign {
+struct DamageImpactData
+{
+    char pad0[0x30];
+    uint64_t spColObj; // +0x30
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -518,13 +524,13 @@ public:
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
 {
     if (arg1 != arSource) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arSource + 0x30);
+        const uint64_t value211 = reinterpret_cast<DamageImpactData*>(arg1)->spColObj;
+        const uint64_t value251 = reinterpret_cast<DamageImpactData*>(arSource)->spColObj;
         if (value211 != value251) {
             if (value251 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value251;
+            reinterpret_cast<DamageImpactData*>(arg1)->spColObj = value251;
             if (value211 != 0) {
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
                 if (atomicValue521 == 0) {
@@ -2722,6 +2728,16 @@ void bhkCharacterController::EnableStepHeightMod()
 
 // @f4 0x141d9a610  bshavok/bhkCharacterController.cpp:3079
 namespace ns_bhkCharacterController_Reset {
+struct bhkCharacterController
+{
+    char pad0[0x1E0];
+    __m128 hkSupportNorm; // +0x1E0
+    char pad1F0[0x78];
+    bhkICharOrientationController* pOrientationCtrl; // +0x268
+    char pad270[0x90];
+    unsigned int iFlags; // +0x300
+};
+
 struct bhkICharOrientationController {
     virtual void Unused0();
     virtual void Unused1();
@@ -2738,9 +2754,10 @@ struct bhkICharOrientationController {
 // Clears bit 2 of the flags at +0x300 and the vector at +0x1E0, then resets the listener at +0x268.
 void bhkCharacterController_Reset(char* object)
 {
-    *reinterpret_cast<uint32_t*>(object + 0x300) &= ~4u;
-    *reinterpret_cast<__m128*>(object + 0x1E0) = _mm_setzero_ps();
-    (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->ResetSupportImpl();
+    bhkCharacterController* pBhkCharacterController = reinterpret_cast<bhkCharacterController*>(object);
+    pBhkCharacterController->iFlags &= ~4u;
+    pBhkCharacterController->hkSupportNorm = _mm_setzero_ps();
+    (pBhkCharacterController->pOrientationCtrl)->ResetSupportImpl();
 }
 }   // namespace ns_bhkCharacterController_Reset
 

@@ -103,6 +103,7 @@
 #include "layout/ImageSpaceManager.h"
 #include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
 #include "layout/TESObjectREFR.h"
+#include "types/UI.h"
 
 // @f4 0x1405179d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -585,7 +586,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
 {
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value111 = *reinterpret_cast<const uint8_t*>(value41 + 0x248);
-    *reinterpret_cast<uint8_t*>(value41 + 0x248) = static_cast<uint8_t>(value111 == 0);
+    reinterpret_cast<UI*>(value41)->bMenuSystemVisible = static_cast<uint8_t>(value111 == 0);
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
@@ -8315,6 +8316,12 @@ bool Script_TestAllCellsFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x1405247f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9832
 namespace ns_Script_RenderTestCellFunction {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -8323,7 +8330,7 @@ extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
 
 extern "C" bool Script_RenderTestCellFunction()
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xb8);
+    void* p = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
     if (p != nullptr) {
         TESObjectCELL_RenderTestCell(p, 0, 0);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "RenderTestCell complete. Check warnings file for more info.");

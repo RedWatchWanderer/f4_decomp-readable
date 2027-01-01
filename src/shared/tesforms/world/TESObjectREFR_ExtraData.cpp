@@ -3112,6 +3112,12 @@ extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(layout::TESObjectRE
 
 // @f4 0x14047fc80  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1785
 namespace ns_TESObjectREFR_GetLinkedDoorTeleportRotation {
+struct TESObjectREFR
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 class TESObjectREFR;
 extern "C" void* ExtraDataList_GetTeleport(void* self);
 extern "C" void* GetLinkedTeleportData(void* self);
@@ -3120,7 +3126,7 @@ extern "C" void* NiPoint3_ZERO;
 
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* self)
 {
-    void* p = ExtraDataList_GetTeleport(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x100));
+    void* p = ExtraDataList_GetTeleport(self->spExtraList);
     void* ptel = GetLinkedTeleportData(p);
     if (ptel != nullptr) {
         return DoorTeleportData_GetTeleportRotation(ptel);

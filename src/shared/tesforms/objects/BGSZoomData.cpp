@@ -117,6 +117,12 @@ void BGSZoomData_InitializeData(__int64 self)
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
 namespace ns_BGSZoomData_InitItemImpl {
+struct BGSZoomData
+{
+    char pad0[0x38];
+    uint64_t pISMod; // +0x38
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -140,7 +146,7 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
     const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
+    reinterpret_cast<BGSZoomData*>(self)->pISMod = callResult4;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 

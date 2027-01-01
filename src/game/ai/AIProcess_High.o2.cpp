@@ -7730,6 +7730,12 @@ extern "C" BSFixedString* AnimationSpeedInformationTypes_AnimationStateAdjustmen
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_AIProcess_High
 
 // @f4 0x140e69030  game/ai/AIProcess_High.cpp:6856
+struct Crime
+{
+    char pad0[0xC];
+    uint32_t hCriminal; // +0xC
+};
+
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
 struct FindActorsToRespondCrimeAlarmVisitor {
@@ -7745,7 +7751,7 @@ extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVi
     self->rActor = a;
     self->rCrime = b;
     self->rDoorsA = c;
-    uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(b) + 0xC);
+    uint32_t v = reinterpret_cast<Crime*>(b)->hCriminal;
     self->spCriminal = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->spCriminal);
     self->bReported = 0;

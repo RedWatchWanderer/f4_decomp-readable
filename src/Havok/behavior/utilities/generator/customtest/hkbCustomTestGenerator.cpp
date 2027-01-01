@@ -2138,6 +2138,47 @@ hkbBindable& hkbBindable::operator=(const hkbBindable& other)
 
 // @f4 0x141f4db10
 namespace ns_hkbCustomTestGeneratorComplexTypes_operator_assign {
+struct hkbCustomTestGeneratorComplexTypes
+{
+    char pad0[0x100];
+    int64_t m_complexTypeHkObjectPtr; // +0x100
+    uint8_t m_complexHiddenTypeCopyStart; // +0x108
+    char pad109[0x27];
+    uint8_t m_complexTypeEnumHkInt8; // +0x130
+    char pad131[0x1];
+    uint16_t m_complexTypeEnumHkInt16; // +0x132
+    uint32_t m_complexTypeEnumHkInt32; // +0x134
+    uint8_t m_complexTypeEnumHkUint8; // +0x138
+    char pad139[0x1];
+    uint16_t m_complexTypeEnumHkUint16; // +0x13A
+    uint32_t m_complexTypeEnumHkUint32; // +0x13C
+    uint8_t m_complexTypeEnumHkInt8InvalidCheck; // +0x140
+    char pad141[0x1];
+    uint16_t m_complexTypeEnumHkInt16InvalidCheck; // +0x142
+    uint32_t m_complexTypeEnumHkInt32InvalidCheck; // +0x144
+    uint8_t m_complexTypeEnumHkUint8InvalidCheck; // +0x148
+    char pad149[0x1];
+    uint16_t m_complexTypeEnumHkUint16InvalidCheck; // +0x14A
+    uint32_t m_complexTypeEnumHkUint32InvalidCheck; // +0x14C
+    uint8_t m_complexTypeFlagsHkInt8; // +0x150
+    char pad151[0x1];
+    uint16_t m_complexTypeFlagsHkInt16; // +0x152
+    uint32_t m_complexTypeFlagsHkInt32; // +0x154
+    uint8_t m_complexTypeFlagsHkUint8; // +0x158
+    char pad159[0x1];
+    uint16_t m_complexTypeFlagsHkUint16; // +0x15A
+    uint32_t m_complexTypeFlagsHkUint32; // +0x15C
+    uint8_t m_complexTypeFlagsHkInt8InvalidCheck; // +0x160
+    char pad161[0x1];
+    uint16_t m_complexTypeFlagsHkInt16InvalidCheck; // +0x162
+    uint32_t m_complexTypeFlagsHkInt32InvalidCheck; // +0x164
+    uint8_t m_complexTypeFlagsHkUint8InvalidCheck; // +0x168
+    char pad169[0x1];
+    uint16_t m_complexTypeFlagsHkUint16InvalidCheck; // +0x16A
+    uint32_t m_complexTypeFlagsHkUint32InvalidCheck; // +0x16C
+    uint8_t m_complexHiddenTypeCopyEnd; // +0x170
+};
+
 typedef void (*Callback1V)(void *);
 extern void hkbCustomTestGeneratorSimpleTypes_operator_assign(void);
 struct __declspec(align(16)) Pair32 { uint64_t first; uint64_t second; uint64_t third; uint64_t fourth; };
@@ -2151,17 +2192,19 @@ struct hkReferencedObject {
 
 int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int64_t argument2)
 {
+  hkbCustomTestGeneratorComplexTypes* pHkbCustomTestGeneratorComplexTypes = reinterpret_cast<hkbCustomTestGeneratorComplexTypes*>(argument2);
+  hkbCustomTestGeneratorComplexTypes* pHkbCustomTestGeneratorComplexTypes2 = reinterpret_cast<hkbCustomTestGeneratorComplexTypes*>(argument1);
   uint32_t value1;
   uint32_t value5;
 
   hkbCustomTestGeneratorSimpleTypes_operator_assign();
-  int64_t value2 = *(int64_t *)(argument2 + 0x100);
+  int64_t value2 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
   if ((value2 != 0) && (*(short *)(value2 + 10) != 0)) {
     do {
       value1 = *(uint32_t *)(value2 + 8);
     } while (_InterlockedCompareExchange((long *)((uint32_t *)(value2 + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
   }
-  int64_t *value3 = *(int64_t **)(argument1 + 0x100);
+  int64_t *value3 = reinterpret_cast<int64_t *&>(pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr);
   if ((value3 != nullptr) && (*(short *)((int64_t)value3 + 10) != 0)) {
     do {
       value1 = *(uint32_t *)(value3 + 1);
@@ -2171,34 +2214,34 @@ int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int
       reinterpret_cast<hkReferencedObject*>(value3)->deleteThisReferencedObject();
     }
   }
-  *(uint64_t *)(argument1 + 0x100) = *(uint64_t *)(argument2 + 0x100);
-  *(uint8_t *)(argument1 + 0x108) = *(uint8_t *)(argument2 + 0x108);
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexHiddenTypeCopyStart = pHkbCustomTestGeneratorComplexTypes->m_complexHiddenTypeCopyStart;
   *(Pair32 *)(argument1 + 0x110) = *(Pair32 *)(argument2 + 0x110);
-  *(uint8_t *)(argument1 + 0x130) = *(uint8_t *)(argument2 + 0x130);
-  *(uint16_t *)(argument1 + 0x132) = *(uint16_t *)(argument2 + 0x132);
-  *(uint32_t *)(argument1 + 0x134) = *(uint32_t *)(argument2 + 0x134);
-  *(uint8_t *)(argument1 + 0x138) = *(uint8_t *)(argument2 + 0x138);
-  *(uint16_t *)(argument1 + 0x13a) = *(uint16_t *)(argument2 + 0x13a);
-  *(uint32_t *)(argument1 + 0x13c) = *(uint32_t *)(argument2 + 0x13c);
-  *(uint8_t *)(argument1 + 0x140) = *(uint8_t *)(argument2 + 0x140);
-  *(uint16_t *)(argument1 + 0x142) = *(uint16_t *)(argument2 + 0x142);
-  *(uint32_t *)(argument1 + 0x144) = *(uint32_t *)(argument2 + 0x144);
-  *(uint8_t *)(argument1 + 0x148) = *(uint8_t *)(argument2 + 0x148);
-  *(uint16_t *)(argument1 + 0x14a) = *(uint16_t *)(argument2 + 0x14a);
-  *(uint32_t *)(argument1 + 0x14c) = *(uint32_t *)(argument2 + 0x14c);
-  *(uint8_t *)(argument1 + 0x150) = *(uint8_t *)(argument2 + 0x150);
-  *(uint16_t *)(argument1 + 0x152) = *(uint16_t *)(argument2 + 0x152);
-  *(uint32_t *)(argument1 + 0x154) = *(uint32_t *)(argument2 + 0x154);
-  *(uint8_t *)(argument1 + 0x158) = *(uint8_t *)(argument2 + 0x158);
-  *(uint16_t *)(argument1 + 0x15a) = *(uint16_t *)(argument2 + 0x15a);
-  *(uint32_t *)(argument1 + 0x15c) = *(uint32_t *)(argument2 + 0x15c);
-  *(uint8_t *)(argument1 + 0x160) = *(uint8_t *)(argument2 + 0x160);
-  *(uint16_t *)(argument1 + 0x162) = *(uint16_t *)(argument2 + 0x162);
-  *(uint32_t *)(argument1 + 0x164) = *(uint32_t *)(argument2 + 0x164);
-  *(uint8_t *)(argument1 + 0x168) = *(uint8_t *)(argument2 + 0x168);
-  *(uint16_t *)(argument1 + 0x16a) = *(uint16_t *)(argument2 + 0x16a);
-  *(uint32_t *)(argument1 + 0x16c) = *(uint32_t *)(argument2 + 0x16c);
-  *(uint8_t *)(argument1 + 0x170) = *(uint8_t *)(argument2 + 0x170);
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexHiddenTypeCopyEnd = pHkbCustomTestGeneratorComplexTypes->m_complexHiddenTypeCopyEnd;
   return argument1;
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_operator_assign

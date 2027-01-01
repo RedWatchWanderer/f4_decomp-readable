@@ -180,14 +180,32 @@ TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(
 
 // @f4 0x140724140  shared/ai/PackageDataUseWeapon.cpp:96
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2 {
+struct PACK_USE_WEAPON_DATA_PKW2
+{
+    char pad0[0x6];
+    unsigned short sBurstCount; // +0x6
+};
+
+struct TESUseWeaponPackageData
+{
+    char pad0[0x8];
+    uint64_t pAttackTarget; // +0x8
+    uint64_t pTargetLocation; // +0x10
+    char pad18[0x6];
+    unsigned short sBurstCount; // +0x1E
+    char pad20[0x10];
+    uint64_t pWeapon; // +0x30
+};
+
 extern unsigned char TESUseWeaponPackageData_vftable[];
 
 uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, uint64_t eDialData)
 {
+    TESUseWeaponPackageData* pTESUseWeaponPackageData = reinterpret_cast<TESUseWeaponPackageData*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESUseWeaponPackageData_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    pTESUseWeaponPackageData->pAttackTarget = static_cast<uint64_t>(0);
+    pTESUseWeaponPackageData->pTargetLocation = static_cast<uint64_t>(0);
+    pTESUseWeaponPackageData->pWeapon = static_cast<uint64_t>(0);
     const uint8_t alwaysHit = *reinterpret_cast<const uint8_t*>(eDialData);
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(alwaysHit));
     const uint8_t doNoDamage = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
@@ -200,8 +218,8 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
     *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(volleyFire));
     const uint16_t value581 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
     *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(volleyFire)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
-    const uint16_t value691 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
-    *reinterpret_cast<uint16_t*>(self + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
+    const uint16_t value691 = reinterpret_cast<PACK_USE_WEAPON_DATA_PKW2*>(eDialData)->sBurstCount;
+    pTESUseWeaponPackageData->sBurstCount = static_cast<uint16_t>(static_cast<uint32_t>(value691));
     const uint16_t volleyShotsMin = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
     *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(volleyShotsMin));
     const uint16_t volleyShotsMax = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
@@ -219,6 +237,12 @@ struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Al
 
 // @f4 0x140724570  shared/ai/PackageDataUseWeapon.cpp:233
 namespace ns_TESUseWeaponPackageData_InitItem {
+struct TESUseWeaponPackageData
+{
+    char pad0[0x30];
+    uint64_t pWeapon; // +0x30
+};
+
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t PackageTarget_InitItem(uint64_t);
@@ -238,7 +262,7 @@ void TESUseWeaponPackageData_InitItem(uint64_t self)
     const uint64_t callResult1 = PackageTarget_InitItem(attackTarget);
     const uint64_t callResult2 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;
+    reinterpret_cast<TESUseWeaponPackageData*>(self)->pWeapon = callResult3;
 }
 }   // namespace ns_TESUseWeaponPackageData_InitItem
 

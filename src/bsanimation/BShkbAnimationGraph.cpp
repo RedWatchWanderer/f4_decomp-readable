@@ -1151,6 +1151,12 @@ void BShkbAnimationGraph::SyncNonTransControllers(hkbGeneratorOutput& arOutput)
 
 // @f4 0x14161d430  bsanimation/BShkbAnimationGraph.cpp:3435
 namespace ns_BShkbAnimationGraph_RescanNonTransTargets {
+struct hkbCharacterSetup
+{
+    char pad0[0x20];
+    int64_t m_animationSkeleton; // +0x20
+};
+
 uint64_t BSTArray_ForEach_BShkNonTransformController(int64_t *a1, int64_t *a2);
 int64_t * NonTransControllerTargetFinder_ctor(int64_t *a1, int64_t *a2, int64_t a3);
 
@@ -1191,11 +1197,11 @@ static inline void HkRemoveReference(void* p)
 void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
 {
     int64_t characterInstance_m_setup_m_pntr = *(int64_t *)&((fields::BShkbAnimationGraph *)self)->CharacterInstance_m_setup_m_pntr;
-    int64_t l3 = *(int64_t *)(characterInstance_m_setup_m_pntr + 0x20);
+    int64_t l3 = reinterpret_cast<hkbCharacterSetup*>(characterInstance_m_setup_m_pntr)->m_animationSkeleton;
     if (l3 != 0) {
         HkAddReference((void *)l3);
     }
-    int64_t *pskel = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
+    int64_t *pskel = reinterpret_cast<int64_t *&>(reinterpret_cast<hkbCharacterSetup*>(characterInstance_m_setup_m_pntr)->m_animationSkeleton);
     if (pskel != nullptr) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
         HkAddReference(pskel);

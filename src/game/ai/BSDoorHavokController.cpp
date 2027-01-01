@@ -113,6 +113,12 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 
 // @f4 0x140e90bf0  game/ai/BSDoorHavokController.cpp:83
 namespace ns_BSDoorHavokController_Update {
+struct BSDoorHavokController
+{
+    char pad0[0x48];
+    unsigned char bFirst; // +0x48
+};
+
 struct NiObject {
     virtual void s0();
     virtual void s1();
@@ -169,8 +175,8 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     v1006 = (unsigned char)((unsigned char)(v1004) >> (unsigned char)3);
     t1 = (v1006 & (unsigned char)1);
     if ((v1006 & t1) != (unsigned char)0) {
-        if (*(unsigned char*)((char*)(self) + 72) != (unsigned char)0) {
-            *(unsigned char*)((char*)(self) + 72) = (unsigned char)0;
+        if (reinterpret_cast<BSDoorHavokController*>(self)->bFirst != (unsigned char)0) {
+            reinterpret_cast<BSDoorHavokController*>(self)->bFirst = (unsigned char)0;
             return;
         }
         target = (*(__int64*)((char*)(self) + 56));

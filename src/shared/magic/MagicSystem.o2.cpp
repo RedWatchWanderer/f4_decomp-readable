@@ -627,6 +627,12 @@ void Char_VoidArray::BSTArray()
 // @f4 0x14007c480  shared/magic/MagicSystem.cpp:467
 namespace ns_GetMagicItemDescriptionFunctor_operator_call {
 // src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
+struct GetMagicItemDescriptionFunctor
+{
+    char pad0[0x28];
+    uint8_t bHitDescription; // +0x28
+};
+
 
 extern uint8_t str_empty_11[];
 uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t*, uint8_t*);
@@ -661,7 +667,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
         v1 = (uint64_t)(uint32_t)*(uint16_t*)((uint8_t*)cbuf + 0x8);
     }
     if ((uint32_t)v1 != 0) {
-        if (*(self + 0x28) != (uint8_t)0x0) {
+        if (reinterpret_cast<GetMagicItemDescriptionFunctor*>(self)->bHitDescription != (uint8_t)0x0) {
             t3 = *(uint64_t*)(self + 0x10);
             assign = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t3, str_empty_11);
             v2 = assign;

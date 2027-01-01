@@ -1165,6 +1165,20 @@ void PipboyInventoryData::PipboyInventoryData_RepopulateItemCards(bool aForceUpd
 
 // @f4 0x140c0ce10  game/interface/PipboyInventoryData.cpp:1528
 namespace ns_PipboyInventoryData_GetAbbrev {
+struct ActorValue
+{
+    char pad0[0x8];
+    void* pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    void* pHEALTH; // +0xD8
+};
+
+struct EffectSetting
+{
+    char pad0[0xD8];
+    void* data_pPrimaryAV; // +0xD8
+};
+
 struct ActorValueInfo;
 
 
@@ -1197,7 +1211,7 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, "", 0);
     void* effectData = *(void* *)&(apEffect)->pEffectSetting;
-    void* pinfo = *(void**)((uint8_t*)effectData + 0xd8);
+    void* pinfo = reinterpret_cast<EffectSetting*>(effectData)->data_pPrimaryAV;
     if (pinfo == 0)
         return;
     if (ActorValueInfo_QAbbreviation(pinfo) != 0)
@@ -1205,9 +1219,9 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
         void* effect = *(void* *)&(apEffect)->pEffectSetting;
         if (*(uint32_t*)((uint8_t*)effect + 0xd0) == 0x22)
         {
-            void* value = *(void**)((uint8_t*)effect + 0xd8);
+            void* value = reinterpret_cast<EffectSetting*>(effect)->data_pPrimaryAV;
             void* instance = BSTSingletonImplicit_ActorValue_QInstance();
-            if (*(void**)((uint8_t*)instance + 0xd8) == value)
+            if (reinterpret_cast<ActorValue*>(instance)->pHEALTH == value)
             {
                 const char* format = sItemCardMax_uValue_str;
                 const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
@@ -1215,9 +1229,9 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
                 return;
             }
             effect = *(void* *)&(apEffect)->pEffectSetting;
-            value = *(void**)((uint8_t*)effect + 0xd8);
+            value = reinterpret_cast<EffectSetting*>(effect)->data_pPrimaryAV;
             instance = BSTSingletonImplicit_ActorValue_QInstance();
-            if (*(void**)((uint8_t*)instance + 8) == value)
+            if (reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS == value)
             {
                 const char* format = sItemCardMax_uValue_str;
                 const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
@@ -2730,6 +2744,12 @@ PipboyInventoryData::StackEntry *PipboyInventoryData::GetMergeableStackEntry(
 
 // @f4 0x140c10500  game/interface/PipboyInventoryData.cpp:2379
 namespace ns_PipboyInventoryData_IsUIMergeableStack {
+struct ExtraDataList
+{
+    char pad0[0x8];
+    void* ExtraData_pHead; // +0x8
+};
+
 extern "C" int ExtraDataList_ItemsInList(void* self);
 extern "C" bool ExtraDataList_CompareListForUI(void* a, void* b);
 
@@ -2745,14 +2765,14 @@ extern "C" bool PipboyInventoryData_IsUIMergeableStack(Cls* self, Cls* apStack1,
     }
     void* pa = apStack1->spExtra;
     int ebp;
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pa) + 8) == nullptr) {
+    if (reinterpret_cast<ExtraDataList*>(pa)->ExtraData_pHead == nullptr) {
         ebp = 0;
     } else {
         ebp = ExtraDataList_ItemsInList(pa);
     }
     void* pb = apStack2->spExtra;
     int ebx;
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pb) + 8) == nullptr) {
+    if (reinterpret_cast<ExtraDataList*>(pb)->ExtraData_pHead == nullptr) {
         ebx = 0;
     } else {
         ebx = ExtraDataList_ItemsInList(pb);

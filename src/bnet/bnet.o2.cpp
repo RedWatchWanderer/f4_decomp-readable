@@ -2671,24 +2671,39 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_MediaImageFile_
 
 // @f4 0x142622f40
 namespace ns_bnet_MediaLink_scalar_deleting_dtor {
+namespace bnet
+{
+struct MediaLink
+{
+    uint64_t m_name_m_dynamicBuffer__Myfirst; // +0x0
+    uint64_t m_name_m_dynamicBuffer__Mylast; // +0x8
+    uint64_t m_name_m_dynamicBuffer__Myend; // +0x10
+    char pad18[0x58];
+    uint64_t m_url_m_dynamicBuffer__Myfirst; // +0x70
+    uint64_t m_url_m_dynamicBuffer__Mylast; // +0x78
+    uint64_t m_url_m_dynamicBuffer__Myend; // +0x80
+};
+}
+
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+    bnet::MediaLink* pMediaLink = reinterpret_cast<bnet::MediaLink*>(arg1);
+    const uint64_t value181 = pMediaLink->m_url_m_dynamicBuffer__Myfirst;
     if (value181 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value181);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
+        pMediaLink->m_url_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pMediaLink->m_url_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pMediaLink->m_url_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value521 = pMediaLink->m_name_m_dynamicBuffer__Myfirst;
     if (value521 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value521);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+        pMediaLink->m_name_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pMediaLink->m_name_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pMediaLink->m_name_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);

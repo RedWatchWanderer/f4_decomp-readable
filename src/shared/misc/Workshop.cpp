@@ -6563,6 +6563,12 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* 
 
 // @f4 0x140223f10  shared/tesforms/objects/TESObjectMISC.h:118
 namespace ns_TESObjectMISC_ForEachComponentAndCount_lambda_df16a1f2 {
+struct TESForm
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 class TESForm;
 
 // The value half of a component pair.  src: reasoned
@@ -6642,7 +6648,7 @@ void TESObjectMISC::ForEachComponentAndCount(const F& aFunctor) const
     {
         TESForm* pForm = pCur->First;
         uint32_t uiCount = pCur->m_kValue.m_uCount;
-        if (*(const uint8_t*)((const char*)pForm + 0x1a) != 8)
+        if (pForm->cFormType != 8)
             continue;
 
         uint32_t uiMax = *aFunctor.m_puiCount;

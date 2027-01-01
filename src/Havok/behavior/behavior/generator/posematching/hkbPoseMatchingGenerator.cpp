@@ -222,6 +222,12 @@ void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
 // @f4 0x1419bcb30  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:391
 namespace ns_hkbPoseMatchingGenerator_deactivate {
 // rewrite: shlmul (insights R1800)
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    uint64_t m_heap; // +0x58
+};
+
 struct hkaPoseMatchingUtility
 {
     char pad0[0x8];
@@ -255,7 +261,7 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
         ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags = 0x80000000u;
         t2 = hkMemoryRouter_s_memoryRouter;
         r3 = TlsGetValue(t2);
-        ((hkMemoryAllocator *)(*(uint64_t*)((uint8_t*)r3 + 0x58)))->blockFree((void *)t0, 0x30);
+        ((hkMemoryAllocator *)(reinterpret_cast<hkMemoryRouter*>(r3)->m_heap))->blockFree((void *)t0, 0x30);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;

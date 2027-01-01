@@ -1993,6 +1993,12 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406deb00  shared/ai/BGSProcedureFollow.cpp:1786
 namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath {
+struct BGSProcedureFollowExecState
+{
+    char pad0[0x64];
+    uint32_t fDelayUntilMove; // +0x64
+};
+
 class BGSProcedureFollowExecState;
 extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
 
@@ -2002,7 +2008,7 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
     uint8_t old = p[0x6D];
     if (old != aTargetNotFollowingPath && old != 0) {
         BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(self);
-        *reinterpret_cast<uint32_t*>(p + 0x64) = 0x7F7FFFFF;
+        reinterpret_cast<BGSProcedureFollowExecState*>(p)->fDelayUntilMove = 0x7F7FFFFF;
         p[0x6D] = aTargetNotFollowingPath;
         return;
     }
@@ -2012,6 +2018,12 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
 
 // @f4 0x1406deb50  shared/ai/BGSProcedureFollow.cpp:1799
 namespace ns_BGSProcedureFollowExecState_ClearTargetNotFollowingPathData {
+struct PathingRequest
+{
+    char pad0[0x90];
+    uint32_t Goal_fNormalizedSpeedAtGoal; // +0x90
+};
+
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, uint32_t flag);
 extern "C" void BSPathingSolution_dtor(void* self);
 
@@ -2069,7 +2081,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
     uint8_t* p28 = self->spRequest;
     self->SpliceParameter = 0xff7fffffU;
     if (p28 != nullptr) {
-        *reinterpret_cast<uint32_t*>(p28 + 0x90) = 0;
+        reinterpret_cast<PathingRequest*>(p28)->Goal_fNormalizedSpeedAtGoal = 0;
         uint8_t* p28b = self->spRequest;
         *(p28b + 0x13a) = 0;
     }

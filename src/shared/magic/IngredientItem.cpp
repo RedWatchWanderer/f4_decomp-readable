@@ -198,6 +198,12 @@ void IngredientItem_InitItemImpl(void* self) {
 
 // @f4 0x1400753a0  shared/magic/IngredientItem.cpp:174
 namespace ns_IngredientItem_GetDefaultKeyword {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x768];
+    void* pObjectArray_233; // +0x768
+};
+
 struct GlobalData;
 
 GlobalData* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -212,7 +218,7 @@ public:
 void* IngredientItem::GetDefaultKeyword()
 {
     GlobalData* data = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + 0x768);
+    return reinterpret_cast<BGSDefaultObjectManager*>(data)->pObjectArray_233;
 }
 }   // namespace ns_IngredientItem_GetDefaultKeyword
 

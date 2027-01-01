@@ -53,6 +53,12 @@ void TES_PurgeBufferedCells(TES* apThis)
 
 // @f4 0x1400f7180  shared/fileio/TES.cpp:3565
 // src: PDB 1.10.155 name TES::ClearCellsForWorld.
+struct TESObjectCELL
+{
+    char pad0[0xC8];
+    void* const pWorldSpace; // +0xC8
+};
+
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
@@ -67,7 +73,7 @@ void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
         if (entry) {
             const void* entrySource = (entry[0x40] & 1)
                 ? 0
-                : *reinterpret_cast<void* const*>(entry + 0xc8);
+                : reinterpret_cast<TESObjectCELL*>(entry)->pWorldSpace;
             if (entrySource == source) {
                 TES_RemoveCellFromExteriorBuffer(owner, entry, true);
                 count = iExteriorBufferSize_uValue_str;

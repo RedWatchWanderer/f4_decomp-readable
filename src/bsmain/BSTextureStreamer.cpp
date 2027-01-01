@@ -570,6 +570,15 @@ void BSTextureStreamer_TryAddToBatch(void* arBatch, NiTexture* apTexture, void* 
 
 // @f4 0x141caefe0  bsmain/BSTextureStreamer.cpp:2623
 namespace ns_BSTextureStreamer_SubmitBatch {
+namespace BSTextureStreamer
+{
+struct Manager
+{
+    char pad0[0x98DA0];
+    void* HasWork; // +0x98DA0
+};
+}
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* self, void* ptr);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -589,7 +598,7 @@ extern "C" bool BSTextureStreamer_SubmitBatch(TextureModifyBatch* arBatch)
         BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(base + 0x88080, ptr);
         arBatch->ppTail = slot;
         *slot = nullptr;
-        SetEvent(*reinterpret_cast<void**>(base + 0x98da0));
+        SetEvent(reinterpret_cast<BSTextureStreamer::Manager*>(base)->HasWork);
     }
     return true;
 }
@@ -12122,9 +12131,20 @@ void Stream::BSTextureStreamer_Stream_SetInputBuffer()
 // @f4 0x141cba140  bsmain/BSTextureStreamer.cpp:295
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
+namespace BSTextureStreamer
+{
+struct zlibStreamDetail
+{
+    char pad0[0x10];
+    void* zlibStream_next_in; // +0x10
+    char pad18[0x8];
+    void* zlibStream_next_out; // +0x20
+};
+}
+
 void BSTextureStreamer_zlibStreamDetail_SetInputBuffer(void* self, void* apBuffer, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x10) = apBuffer;
+    reinterpret_cast<BSTextureStreamer::zlibStreamDetail*>(self)->zlibStream_next_in = apBuffer;
 }
 
 // @f4 0x141cba150  bsmain/BSTextureStreamer.cpp:738
@@ -12218,7 +12238,7 @@ void Stream::BSTextureStreamer_Stream_SetOutputBuffer()
 
 void BSTextureStreamer_zlibStreamDetail_SetOutputBuffer(void* self, void* apBuffer, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x20) = apBuffer;
+    reinterpret_cast<BSTextureStreamer::zlibStreamDetail*>(self)->zlibStream_next_out = apBuffer;
 }
 
 // @f4 0x141cba1d0  bsmain/BSTextureStreamer.cpp:728

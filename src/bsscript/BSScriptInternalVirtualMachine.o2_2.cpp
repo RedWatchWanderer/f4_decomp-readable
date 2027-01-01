@@ -510,6 +510,28 @@ bool VirtualMachine::Initialize()
 
 // @f4 0x142731680  bsscript/BSScriptInternalVirtualMachine.cpp:1583
 namespace ns_BSScript_Internal_VirtualMachine_Release {
+namespace BSScript
+{
+namespace Internal
+{
+struct VirtualMachine
+{
+    char pad0[0xD0];
+    uint64_t kLinker_pVM; // +0xD0
+};
+}
+}
+
+namespace BSScript
+{
+struct ObjectBindPolicy
+{
+    char pad0[0x8];
+    uint64_t pVM; // +0x8
+    uint64_t pBindInterface; // +0x10
+};
+}
+
 extern "C" void BSScript_Internal_VirtualMachine_Release(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -519,10 +541,10 @@ extern "C" void BSScript_Internal_VirtualMachine_Release(void* self)
         Fn fn = reinterpret_cast<Fn>(vtbl[7]);
         fn(p + 0x18);
         uint8_t* a = *reinterpret_cast<uint8_t**>(p + 0x98);
-        *reinterpret_cast<uint64_t*>(a + 8) = 0;
+        reinterpret_cast<BSScript::ObjectBindPolicy*>(a)->pVM = 0;
         uint8_t* b = *reinterpret_cast<uint8_t**>(p + 0x98);
-        *reinterpret_cast<uint64_t*>(b + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(p + 0xD0) = 0;
+        reinterpret_cast<BSScript::ObjectBindPolicy*>(b)->pBindInterface = 0;
+        reinterpret_cast<BSScript::Internal::VirtualMachine*>(p)->kLinker_pVM = 0;
         p[0x82BD] = 0;
     }
 }

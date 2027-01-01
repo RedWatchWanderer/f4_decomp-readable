@@ -1047,6 +1047,12 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld(const hkQsTransformf
 
 // @f4 0x141700da0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1933
 namespace ns_hkbRagdollDriver_discardRagdollPoseWS {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void hkMemoryRouter_easyFree(void* self, void* ptr);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1062,7 +1068,7 @@ extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver* self)
     void* ptr = self->m_ragdollPoseWS;
     if (ptr != nullptr) {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58), ptr);
+        hkMemoryRouter_easyFree(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, ptr);
         self->m_ragdollPoseWS = nullptr;
     }
 }

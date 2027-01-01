@@ -5061,11 +5061,23 @@ void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t
 
 // @f4 0x14239a9a0  Scaleform/render/Render_CacheEffect.h:188
 namespace ns_Scaleform_Render_BlendModeEffect_GetBoundsMatrix {
+namespace Scaleform
+{
+namespace Render
+{
+struct BlendModeEffect
+{
+    char pad0[0x98];
+    uint64_t BoundsMatrix; // +0x98
+};
+}
+}
+
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 uint64_t Scaleform_Render_BlendModeEffect_GetBoundsMatrix(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value1 = reinterpret_cast<Scaleform::Render::BlendModeEffect*>(arg1)->BoundsMatrix;
     *reinterpret_cast<uint64_t*>(arg2) = value1;
     if (value1 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return arg2;
@@ -5078,11 +5090,23 @@ uint64_t Scaleform_Render_BlendModeEffect_GetBoundsMatrix(uint64_t arg1, uint64_
 
 // @f4 0x14239a9c0  Scaleform/render/Render_CacheEffect.h:210
 namespace ns_Scaleform_Render_FilterEffect_GetBoundsMatrix {
+namespace Scaleform
+{
+namespace Render
+{
+struct FilterEffect
+{
+    char pad0[0xA0];
+    uint64_t BoundsMatrix; // +0xA0
+};
+}
+}
+
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 uint64_t Scaleform_Render_FilterEffect_GetBoundsMatrix(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
+    const uint64_t value1 = reinterpret_cast<Scaleform::Render::FilterEffect*>(arg1)->BoundsMatrix;
     *reinterpret_cast<uint64_t*>(arg2) = value1;
     if (value1 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return arg2;
@@ -5433,6 +5457,21 @@ void* Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle(UnkObject* self) {
 
 // @f4 0x14239abd0  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle {
+namespace Scaleform
+{
+namespace Render
+{
+namespace MatrixPoolImpl
+{
+struct DataHeader
+{
+    char pad0[0x8];
+    unsigned long RefCount; // +0x8
+};
+}
+}
+}
+
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(void* self, void* a, uint64_t count);
 extern "C" void memmove_2(void* dst, const void* src, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
@@ -5483,7 +5522,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(Scaleform_Ar
         slot->M = p;
         if (p != &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) {
             void* v = *reinterpret_cast<void**>(p);
-            ++*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 8);
+            ++reinterpret_cast<Scaleform::Render::MatrixPoolImpl::DataHeader*>(v)->RefCount;
         }
         void* r = val->pMesh;
         if (r != nullptr) {

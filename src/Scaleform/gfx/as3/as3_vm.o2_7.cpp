@@ -6379,11 +6379,26 @@ void MovieRoot::Shutdown()
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_Shutdown
 
 // @f4 0x1420d5ee0  Scaleform/gfx/as3/as3_tracer.cpp:5191
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Tracer
+{
+    char pad0[0x50];
+    unsigned __int64 CodeEnd; // +0x50
+};
+}
+}
+}
+
 extern void Scaleform_ArrayBase_PushBack_uint64(uint64_t);
 
 void Scaleform_GFx_AS3_Tracer_SkipOrigOpCode(int64_t self,uint64_t *opcode_cp,uint64_t new_cp)
 {
-  if (*opcode_cp < *(uint64_t *)(self + 0x50)) {
+  if (*opcode_cp < reinterpret_cast<Scaleform::GFx::AS3::Tracer*>(self)->CodeEnd) {
     Scaleform_ArrayBase_PushBack_uint64((uint64_t)(self + 0x68));
     *(uint64_t *)(*(int64_t *)(self + 200) + *opcode_cp * 8) =
          *(uint64_t *)(*(int64_t *)(self + 0x28) + 0x10);

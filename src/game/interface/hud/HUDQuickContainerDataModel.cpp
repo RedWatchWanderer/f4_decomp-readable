@@ -1864,6 +1864,12 @@ CopiedValue* HUDQuickContainerDataModel_lambda_b5a70c2f_operator_call(const Valu
 
 // @f4 0x140a93aa0  game/interface/hud/HUDQuickContainerDataModel.cpp:480
 namespace ns_HUDQuickContainerDataModel_lambda_d5b6c110_operator_call {
+struct QuickContainerStateData
+{
+    char pad0[0x88];
+    uint32_t hContainerRef; // +0x88
+};
+
 extern "C" void* BSTCachedCalculation_lambda_b5a70c2f_operator_call(void* self);
 
 struct Cls {
@@ -1878,7 +1884,7 @@ extern "C" BSPointerHandle_TESObjectREFR* HUDQuickContainerDataModel_lambda_d5b6
 {
     void* p = BSTCachedCalculation_lambda_b5a70c2f_operator_call(self->currentState);
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x88);
+    uint32_t v = reinterpret_cast<QuickContainerStateData*>(p)->hContainerRef;
     out->iBits = v;
     return out;
 }

@@ -208,6 +208,12 @@ void MessageMenuManager::MessageMenuManager_DisableCurrentWarningContext() {
 
 // @f4 0x1412adbd0  game/interface/menus/MessageBoxMenu.cpp:230
 namespace ns_MessageMenuManager_ShowMessages {
+struct MessageMenuManager
+{
+    char pad0[0x20];
+    unsigned int MessagesA_iSize; // +0x20
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QLoadingMenu();
@@ -217,7 +223,7 @@ extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
 
 extern "C" void MessageMenuManager_ShowMessages(MessageMenuManager* self)
 {
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) == 0) {
+    if (self->MessagesA_iSize == 0) {
         return;
     }
     void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

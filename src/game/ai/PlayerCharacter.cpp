@@ -7378,6 +7378,12 @@ void PlayerCharacter::BeginLevelUp()
 
 // @f4 0x140ea1b30  game/ai/PlayerCharacter.cpp:6484
 namespace ns_PlayerCharacter_SetLevel {
+struct ActorValue
+{
+    char pad0[0xD8];
+    void* pHEALTH; // +0xD8
+};
+
 class PlayerCharacter;
 extern "C" void* Actor_GetActorBase(void* self);
 extern "C" void TESActorBaseData_SetLevel(void* self, uint16_t value);
@@ -7389,7 +7395,7 @@ extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t ausLeve
     void* obj = Actor_GetActorBase(self);
     TESActorBaseData_SetLevel(reinterpret_cast<uint8_t*>(obj) + 0x68, ausLevel);
     void* global = BSTSingletonImplicit_ActorValue_QInstance();
-    ActorValueStorage_RemoveBaseActorValue(reinterpret_cast<uint8_t*>(self) + 0x338, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xD8));
+    ActorValueStorage_RemoveBaseActorValue(reinterpret_cast<uint8_t*>(self) + 0x338, reinterpret_cast<ActorValue*>(global)->pHEALTH);
 }
 }   // namespace ns_PlayerCharacter_SetLevel
 

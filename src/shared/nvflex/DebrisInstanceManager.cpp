@@ -43,6 +43,19 @@
 
 // @f4 0x140263af0  shared/nvflex/DebrisInstanceManager.cpp:35
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
+namespace NVFlex
+{
+struct DebrisInstanceManager
+{
+    char pad0[0x18];
+    __int64 m_debrisNode; // +0x18
+    char pad20[0x14];
+    unsigned int m_instanceGroups_uiLastFree; // +0x34
+    char pad38[0x10];
+    __int64 m_instanceGroups_pTable; // +0x48
+};
+}
+
 struct NiNode {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -126,6 +139,7 @@ __int64 NiNode_ctor(__int64, int);
 
 __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 unused2, unsigned char unused3)
 {
+    NVFlex::DebrisInstanceManager* pDebrisInstanceManager = reinterpret_cast<NVFlex::DebrisInstanceManager*>(obj);
     __int64 ptr;
     __int64 value = obj + 16;
     if (value != 0) {
@@ -146,18 +160,18 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     } else {
         ptr = 0;
     }
-    *(__int64*)(obj + 0x18) = ptr;
+    pDebrisInstanceManager->m_debrisNode = ptr;
     if (ptr != 0) {
         _InterlockedIncrement((long*)(ptr + 8));
     }
     *(__int64*)(obj + 0x2c) = 0;
-    *(int*)(obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
-    *(__int64*)(obj + 0x48) = 0;
+    pDebrisInstanceManager->m_instanceGroups_uiLastFree = (unsigned int)(__int64)(unsigned int)0;
+    pDebrisInstanceManager->m_instanceGroups_pTable = 0;
     *(__int64*)(obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
     __int64 debrisNode = *(__int64*)(obj + 0x18);
     *(__int64*)(debrisNode + 0x108) |= (__int64)2048;
     *(int*)(debrisNode + 0xbc) = 1065353216;
-    ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
+    ((NiNode*)BSShaderManager_St)->SetAt(10, pDebrisInstanceManager->m_debrisNode);
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor

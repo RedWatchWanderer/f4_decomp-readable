@@ -1069,6 +1069,20 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
 
 // @f4 0x14146ef50  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:171
 namespace ns_GameScript_ScriptTimerRelayFunctor_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x4];
+    unsigned int uiTargetTime; // +0x4
+    char pad8[0x8];
+    int64_t pObject; // +0x10
+};
+}
+}
+
 class GameVM;
 uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2);
 class GameVM {
@@ -1087,15 +1101,16 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
     uint32_t home_18;
 
     int64_t v1 = *a2;
+    GameScript::Internal::ScriptTimer* pScriptTimer = reinterpret_cast<GameScript::Internal::ScriptTimer*>(v1);
     uint32_t retVal = 1;
-    if ((v1 != 0) && (*(int64_t *)(v1 + 0x10) == *a1)) {
+    if ((v1 != 0) && (pScriptTimer->pObject == *a1)) {
         if ((char)a1[2] != '\0') {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMGameTime();
-            home_10 = (float)(*(int *)(v1 + 4) - v3) * 0.001f * 24.0f;
+            home_10 = (float)(pScriptTimer->uiTargetTime - v3) * 0.001f * 24.0f;
         }
         else {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMTime();
-            home_10 = (float)(*(int *)(v1 + 4) - v3) * 0.001f;
+            home_10 = (float)(pScriptTimer->uiTargetTime - v3) * 0.001f;
         }
         home_18 = *(uint32_t *)(*a2 + 8);
         v2 = *(int64_t **)(a1[1] + 0x18);
@@ -2209,6 +2224,18 @@ void BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call(const lambda_b
 
 // @f4 0x14146fe40  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:788
 namespace ns_BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x10];
+    __int64 pObject; // +0x10
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -2256,7 +2283,7 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
                 if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
+                    if (BSScript_IsTypeOrParentType(value5, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }
@@ -2287,6 +2314,18 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
 
 // @f4 0x14146ffb0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:803
 namespace ns_BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x10];
+    __int64 pObject; // +0x10
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_5ae28fa0_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -2334,7 +2373,7 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
                 if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
+                    if (BSScript_IsTypeOrParentType(value5, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }

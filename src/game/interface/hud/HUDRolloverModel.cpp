@@ -756,6 +756,12 @@ LookupGetterValue LookupGetter::HUDRolloverModel_lambda_cd9435bf_operator_call()
 
 // @f4 0x140ab8a40  game/interface/hud/HUDRolloverModel.cpp:210
 namespace ns_HUDRolloverModel_lambda_f242fd34_operator_call {
+struct ViewCasterData
+{
+    char pad0[0x8];
+    uint32_t hTelekinesisPickRef; // +0x8
+};
+
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
 struct Cls {
@@ -766,7 +772,7 @@ extern "C" uint32_t* HUDRolloverModel_lambda_f242fd34_operator_call(Cls* self, u
 {
     void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->currentVCData);
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 8);
+    uint32_t value = reinterpret_cast<ViewCasterData*>(result)->hTelekinesisPickRef;
     *out = value;
     return out;
 }
@@ -774,6 +780,12 @@ extern "C" uint32_t* HUDRolloverModel_lambda_f242fd34_operator_call(Cls* self, u
 
 // @f4 0x140ab8a80  game/interface/hud/HUDRolloverModel.cpp:211
 namespace ns_HUDRolloverModel_lambda_bcc29f0d_operator_call {
+struct ViewCasterData
+{
+    char pad0[0xC];
+    uint32_t hDialoguePickRef; // +0xC
+};
+
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
 struct Cls {
@@ -784,7 +796,7 @@ extern "C" uint32_t* HUDRolloverModel_lambda_bcc29f0d_operator_call(Cls* self, u
 {
     void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->currentVCData);
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0xc);
+    uint32_t value = reinterpret_cast<ViewCasterData*>(result)->hDialoguePickRef;
     *out = value;
     return out;
 }

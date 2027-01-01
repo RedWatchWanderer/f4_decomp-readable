@@ -16386,7 +16386,7 @@ bool Cmd_DoTrap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &ptrap,
                           &value1, &fleveledDamage, &fpushback, &fdeathPushback, &fminVelocity, &icontinuous, &fstagger)) {
             uint32_t handle;
-            if (ptrap && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(ptrap) + 0x28) & 0x3FF) == 0) {
+            if (ptrap && (reinterpret_cast<TESObjectREFR*>(ptrap)->m_uiRefCount & 0x3FF) == 0) {
                 handle = BSUntypedPointerHandle_21_5_hNull;
             } else {
                 uint32_t made;

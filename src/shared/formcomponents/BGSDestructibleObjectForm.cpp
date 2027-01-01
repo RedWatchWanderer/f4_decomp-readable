@@ -1141,6 +1141,14 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindBlastNodes(Object*
 
 // @f4 0x14013bc50  shared/formcomponents/BGSDestructibleObjectForm.cpp:927
 namespace ns_BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes {
+struct NiNode
+{
+    char pad0[0x10];
+    __int64 m_kName; // +0x10
+    char pad18[0x11A];
+    unsigned short m_kChildren_m_usSize; // +0x132
+};
+
 typedef __int64 (*Callback)(__int64);
 extern unsigned char FixedStrings_strRefAttachNode[];
 extern unsigned char BSDebrisNode_ms_RTTI[];
@@ -1174,12 +1182,13 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
         }
     }
     __int64 ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
-    if (ptr3 != 0 && *(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
-        if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
+    NiNode* pNiNode = reinterpret_cast<NiNode*>(ptr3);
+    if (ptr3 != 0 && pNiNode->m_kName != *(__int64*)FixedStrings_strRefAttachNode) {
+        if ((unsigned short)value5 < pNiNode->m_kChildren_m_usSize) {
             do {
                 value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
                 spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
-                value9 = *(unsigned short*)(ptr3 + 0x132);
+                value9 = pNiNode->m_kChildren_m_usSize;
                 value5 = (unsigned int)value5 + 1;
                 uinumDebris += spawnDebrisAtDebrisNodes;
             } while ((unsigned int)value5 < value9);

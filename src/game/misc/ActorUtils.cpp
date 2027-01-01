@@ -1915,6 +1915,12 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
 
 // @f4 0x140ca7600  game/misc/ActorUtils.cpp:662
 namespace ns_ActorUtils_lambda_f91bca49_operator_call {
+struct EquippedItem
+{
+    char pad0[0x10];
+    void* pEquipSlot; // +0x10
+};
+
 extern "C" bool BGSEquipSlot_ConditionRequired(void* self, void* arg);
 extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d, bool e);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -1926,7 +1932,7 @@ struct Cls {
 
 extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* arEquippedItem)
 {
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arEquippedItem) + 0x10);
+    void* rdi = reinterpret_cast<EquippedItem*>(arEquippedItem)->pEquipSlot;
     void* rdx = self->arCondition;
     if (BGSEquipSlot_ConditionRequired(rdi, rdx)) {
         ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->arActor, rdi, true, false);

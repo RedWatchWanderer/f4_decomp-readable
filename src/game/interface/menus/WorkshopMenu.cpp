@@ -6900,6 +6900,15 @@ FXWorkshopMenu::~FXWorkshopMenu()
 
 // @f4 0x140bff060
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor {
+namespace nsInventory3DManager
+{
+struct NewInventoryMenuItemLoadTask
+{
+    char pad0[0xC8];
+    __int64 spMaterialSwapTextureTask; // +0xC8
+};
+}
+
 struct IOTask {
     virtual ~IOTask();
 };
@@ -6915,7 +6924,7 @@ __int64 QueuedFile_dtor(__int64);
 __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsigned char unused)
 {
     int value;
-    __int64 ptr = *(__int64*)(obj + 0xc8);
+    __int64 ptr = reinterpret_cast<nsInventory3DManager::NewInventoryMenuItemLoadTask*>(obj)->spMaterialSwapTextureTask;
     if (ptr != 0) {
         value = _InterlockedDecrement((long*)(ptr + 0x30));
         if (value == 0) {
