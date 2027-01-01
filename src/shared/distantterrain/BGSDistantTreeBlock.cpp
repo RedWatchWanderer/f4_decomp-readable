@@ -2077,7 +2077,7 @@ void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* binstream, void* va
 
 // @f4 0x1407b22f0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

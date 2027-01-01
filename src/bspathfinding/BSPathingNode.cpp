@@ -212,7 +212,7 @@ BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathing
 
 // @f4 0x1424cae30  bspathfinding/BSPathingNode.cpp:87
 namespace ns_BSPathingNode_dtor {
-// An object holding a counted pointer at +0x30.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSPathingNode {
     char unknown000[0x30];
     RefObject* spActionAtNode;

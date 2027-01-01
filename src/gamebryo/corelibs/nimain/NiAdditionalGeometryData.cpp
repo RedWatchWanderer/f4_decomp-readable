@@ -851,7 +851,7 @@ void NiStream::NiStreamLoadBinary(void* value)
 
 // @f4 0x141bda1b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

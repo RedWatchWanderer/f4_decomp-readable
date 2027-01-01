@@ -1721,7 +1721,7 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
 
 // @f4 0x141ba82c0  gamebryo/corelibs/nimain/NiSwitchNode.inl:63
 namespace ns_NiSwitchNode_GetUpdateControllers {
-// An object with packed flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1811,7 +1811,7 @@ void NiSwitchNode_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
 
 // @f4 0x141ba8380  gamebryo/corelibs/nimain/NiSwitchNode.inl:58
 namespace ns_NiSwitchNode_SetUpdateControllers {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1831,7 +1831,7 @@ void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 
 // @f4 0x141ba83a0  gamebryo/corelibs/nimain/NiSwitchNode.inl:47
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;

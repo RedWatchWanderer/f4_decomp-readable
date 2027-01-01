@@ -127,7 +127,7 @@ namespace ns_NiBSPNode_LoadBinary {
 struct Arg;
 
 
-// An object with a member at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSPNode {
     char unknown000[0x140];
     NiPlane m_kModelPlane;
@@ -169,7 +169,7 @@ namespace ns_NiBSPNode_SaveBinary {
 struct Arg;
 
 
-// An object with a member at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSPNode {
     char unknown000[0x140];
     NiPlane m_kModelPlane;

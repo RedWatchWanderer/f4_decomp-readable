@@ -690,7 +690,7 @@ struct NiCamera {
     NiPoint3 m_kWorld_m_Translate;
 };
 
-// An object with an optional part at +0x34a8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSFaceGenManager {
     char unknown000[0x34a8];
     NiCamera* pWorldCamera;

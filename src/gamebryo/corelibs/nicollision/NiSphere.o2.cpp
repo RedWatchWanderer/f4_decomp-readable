@@ -11,7 +11,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;
@@ -38,7 +38,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;

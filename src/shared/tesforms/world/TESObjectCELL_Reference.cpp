@@ -1574,7 +1574,7 @@ struct LOADED_CELL_DATA {
     Member member;
 };
 
-// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -5509,7 +5509,7 @@ extern "C" void* NiObjectNET_GetExtraData(void* a2, void* p);
 // The reference lock init.  src: traced callee
 extern "C" void BSSpinLock_Lock(void* p, uint32_t v);
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiNode {
     uint8_t m_pad000[0x108];
     uint64_t m_uFlags;   // +0x108
@@ -8936,7 +8936,7 @@ struct BSPortalSharedNode {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSPortal {
     char unknown000[0x140];
     BSPortalSharedNode* spSharedGeometry;

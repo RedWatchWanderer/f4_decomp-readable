@@ -890,7 +890,7 @@ struct IProcedure {
     virtual bool GetCanSucceed() = 0;  // vtable +0xa8
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
     IProcedure* pProcedure;
@@ -939,7 +939,7 @@ struct IProcedure {
     virtual bool GetAllowPreferredSpeed() = 0;  // vtable +0xd8
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
     IProcedure* pProcedure;
@@ -1110,7 +1110,7 @@ struct IProcedure {
     virtual bool GetSuccessCompletesPackage() = 0;  // vtable +0xb0
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
     IProcedure* pProcedure;
@@ -1157,7 +1157,7 @@ struct IProcedure {
     virtual bool GetCombatProcedure() = 0;  // vtable +0xc8
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
     IProcedure* pProcedure;
@@ -1867,7 +1867,7 @@ struct IProcedureTreeExecState {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0x40
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
     IProcedureTreeExecState* pChildState;

@@ -124,7 +124,7 @@ struct BSPathingDoor {
     virtual void FixupNumericID(Arg* arg) = 0;  // vtable +0x28
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MovementMessageDoor {
     char unknown000[0x10];
     BSPathingDoor* spDoor;

@@ -4386,7 +4386,7 @@ struct Context;
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -4406,7 +4406,7 @@ namespace ns_BSDismember_lambda_e74b430e_helper_func_cdecl {
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;

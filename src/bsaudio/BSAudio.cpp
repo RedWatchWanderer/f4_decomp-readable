@@ -73,13 +73,13 @@ void BSAudio_Shutdown(UnkObject* self) {
 namespace ns_BSAudio_GetListenerPosition {
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
-// The part's member at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudioListener {
     char unknown000[0x8];
     NiPoint3 ListenerPosition;
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudio {
     char unknown000[0x8];
     BSAudioListener* pListener;
@@ -99,7 +99,7 @@ namespace ns_BSAudio_GetListenerFront {
 extern NiPoint3 NiPoint3_UNIT_X;
 
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudio {
     char unknown000[0x8];
     BSAudioListener* pListener;

@@ -1636,7 +1636,7 @@ struct SubObject {
     SubVTable* m_pVTable;   // +0x00
 };
 
-// The holder.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     uint8_t m_pad000[0x138];
     SubObject* pCurrentNode;   // +0x138

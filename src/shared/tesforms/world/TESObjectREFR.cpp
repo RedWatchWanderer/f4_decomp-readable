@@ -12834,7 +12834,7 @@ namespace ns_TESObjectREFR_UnregisterInventoryEventSink {
 struct Part;
 void BSTEventSource_BGSInventoryListEvent_Event_UnregisterSink(Part* part);
 
-// An object with an optional part at +0xf8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf8];
     Part* pInventoryList;
@@ -18314,7 +18314,7 @@ struct LOADED_REF_DATA {
     NiAVObject* m_spData3D;
 };
 
-// An object with an optional part at +0xf0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf0];
     LOADED_REF_DATA* pLoadedData;

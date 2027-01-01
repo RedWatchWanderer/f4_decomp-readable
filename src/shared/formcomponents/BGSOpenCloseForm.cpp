@@ -2640,7 +2640,7 @@ void* FixedStrings_QOpenString()
 }   // namespace ns_FixedStrings_QOpenString
 
 // @f4 0x140145300  shared/tesforms/objects/TESObjectDOOR.h:108
-// An object with packed flags at +0x130.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESObjectDOOR {
     char unknown000[0x130];
     uint8_t cFlags;

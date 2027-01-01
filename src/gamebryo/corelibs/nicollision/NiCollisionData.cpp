@@ -1147,7 +1147,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 
 // @f4 0x141be1030  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1177,7 +1177,7 @@ void NiStream::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1060  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

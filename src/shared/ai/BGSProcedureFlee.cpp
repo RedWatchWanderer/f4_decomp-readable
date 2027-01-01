@@ -2125,7 +2125,7 @@ struct IAIWorldLocation {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureFleeExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
@@ -2436,7 +2436,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0x5c.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureFleeExecState {
     char unknown000[0x5c];
     Handle hRefFleeTo;

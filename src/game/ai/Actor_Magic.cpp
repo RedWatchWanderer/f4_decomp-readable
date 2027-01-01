@@ -738,7 +738,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
 namespace ns_Actor_SetAlphaMult {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4534,7 +4534,7 @@ namespace ns_Actor_GetWardState {
 struct Part;
 int AIProcess_GetWardState(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4555,7 +4555,7 @@ int Actor::Actor_GetWardState()
 namespace ns_Actor_SetWardState {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4689,7 +4689,7 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
 namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7880,7 +7880,7 @@ struct BGSInventoryItem_Stack {
     void* spExtra;   // +0x18
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;    // +0x00
     BGSInventoryItem_Stack* spStackData;    // +0x08

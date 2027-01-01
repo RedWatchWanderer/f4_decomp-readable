@@ -855,13 +855,13 @@ void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 
 // @f4 0x140f43bf0  game/ai/movement/PlayerControls.cpp:2820
 namespace ns_PlayerControls_ResetRightAttackHeldSeconds {
-// The part's setting at +0x60.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     uint32_t fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -884,13 +884,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x60.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     float fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -912,13 +912,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x64.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x64];
     float fRightAttackLastHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;

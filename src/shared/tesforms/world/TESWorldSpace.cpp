@@ -1379,7 +1379,7 @@ void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404932f0  shared/tesforms/world/TESWorldSpace.cpp:2512
 namespace ns_TESWorldSpace_GetNoLand {
-// An object with packed flags at +0x88.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1406,7 +1406,7 @@ void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
 
 // @f4 0x140493330  shared/tesforms/world/TESWorldSpace.cpp:2529
 namespace ns_TESWorldSpace_GetNoSky {
-// An object with packed flags at +0x88.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -9376,7 +9376,7 @@ struct Part {
     Member member;
 };
 
-// An object with an optional part at +0x2c8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x2c8];
     Part* pMaxHeightData;

@@ -107,7 +107,7 @@ void* TESWorldSpace_GetSkyCell(Part* part)
 int TESWorldSpace_GetSkyCell(Part* part);
 #endif
 
-// An object with an optional part at +0xd8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TES {
     char unknown000[0xd8];
     Part* pWorldSpace;

@@ -271,7 +271,7 @@ struct InitActionI {
     VTable* m_pVTable;   // +0x00
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ExtraInitActions {
     uint8_t m_pad000[0x18];
     InitActionI* upHead;   // +0x18

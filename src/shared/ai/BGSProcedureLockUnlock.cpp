@@ -1114,7 +1114,7 @@ struct IAIWorldLocation {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureLockUnlockExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;

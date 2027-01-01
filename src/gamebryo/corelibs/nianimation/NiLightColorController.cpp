@@ -48,7 +48,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
@@ -93,7 +93,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;

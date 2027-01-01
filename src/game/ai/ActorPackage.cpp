@@ -286,7 +286,7 @@ struct ActorPackageData {
     virtual void* GetProcedureExecState() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;
@@ -312,7 +312,7 @@ struct ActorPackageData {
     virtual void SetProcedureExecState(Arg* arg) = 0;  // vtable +0x18
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;

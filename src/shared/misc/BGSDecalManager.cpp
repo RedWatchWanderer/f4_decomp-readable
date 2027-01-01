@@ -5540,7 +5540,7 @@ bool DecalData::GetAlphaTesting() const
 
 // @f4 0x1401874b0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:72
 namespace ns_NiAlphaProperty_GetAlphaTesting {
-// An object with packed flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAlphaProperty {
     char unknown000[0x28];
     uint16_t m_uFlags;

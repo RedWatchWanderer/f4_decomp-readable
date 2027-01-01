@@ -236,7 +236,7 @@ struct BGSAttackDataMap {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char unknown000[0x8];
     BGSAttackDataMap* spAttackDataMap;

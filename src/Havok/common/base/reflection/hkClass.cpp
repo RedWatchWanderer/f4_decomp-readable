@@ -992,7 +992,7 @@ const void* hkCustomAttributes_getAttribute(Part*, const char*)
 int hkCustomAttributes_getAttribute(Part* part);
 #endif
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct hkClass {
     char unknown000[0x40];
     Part* m_attributes;

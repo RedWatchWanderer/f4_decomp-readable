@@ -1091,7 +1091,7 @@ namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1112,7 +1112,7 @@ namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1374,7 +1374,7 @@ struct CombatTargetSelector {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x118.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
     CombatTargetSelector* spDefaultTargetSelector;

@@ -433,7 +433,7 @@ namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
-// An object with an optional part at +0x430.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MemoryManager {
     char unknown000[0x430];
     Part* pSmallBlockAllocator;

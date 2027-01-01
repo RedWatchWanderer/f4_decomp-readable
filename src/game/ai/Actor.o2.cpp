@@ -1378,7 +1378,7 @@ void* AIProcess_GetPackageThatIsRunning_2(Part* part)
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2251,7 +2251,7 @@ void* AIProcess_GetActorKnowledge(Part* part, void* target)
 int AIProcess_GetActorKnowledge(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11337,7 +11337,7 @@ bool Actor_GetFreezeGraphLocomotionChannel(Actor* self)
 namespace ns_Actor_FreezeGraphLocomotionChannel {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12219,7 +12219,7 @@ namespace ns_Actor_GetLookAt {
 struct Part;
 bool AIProcess_GetLookAt(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12500,7 +12500,7 @@ namespace ns_Actor_GetPlayerActivated {
 struct Part;
 bool AIProcess_GetPlayerActivated(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;

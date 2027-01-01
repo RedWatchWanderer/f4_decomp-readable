@@ -3311,7 +3311,7 @@ void TESFile::TESFile_SetSmallFile(bool master)
 
 // @f4 0x140131f80  shared/fileio/TESFile.cpp:1711
 namespace ns_TESFile_GetSmallFile {
-// An object with packed flags at +0x334.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESFile {
     char unknown000[0x334];
     uint32_t m_Flags;

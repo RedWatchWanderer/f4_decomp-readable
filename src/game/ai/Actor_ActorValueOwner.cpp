@@ -4852,7 +4852,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;

@@ -3272,7 +3272,7 @@ struct hknpThreadSafetyCheck
     uint8_t m_pad000[0x30];
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct hknpWorld
 {
     uint8_t m_pad000[0x5d0];

@@ -486,7 +486,7 @@ namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct Arg;
 
 
-// An object with a member at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatTargetSelectorStandard {
     char unknown000[0x28];
     AITimer UpdateTimer;

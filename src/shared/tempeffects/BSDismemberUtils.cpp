@@ -6028,7 +6028,7 @@ void* TESModel::QModelAsFixedString() {
 
 // @f4 0x1402a1980  gamebryo/corelibs/nimain/NiAVObject.h:257
 namespace ns_NiAVObject_QNoDismemberValidity {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;

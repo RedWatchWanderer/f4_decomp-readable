@@ -1016,13 +1016,13 @@ void BSAudioManager::ResumeAudioThread() const
 
 // @f4 0x141aca390  bsaudio/BSAudioManager.cpp:1378
 namespace ns_BSAudioManager_SetAudioThreadSleepTime {
-// The part's setting at +0x64.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudioManagerThread {
     char unknown000[0x64];
     uint32_t iSleepTime;
 };
 
-// An object with an optional part at +0x1a0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudioManager {
     char unknown000[0x1a0];
     BSAudioManagerThread* pUpdateThread;
@@ -3061,7 +3061,7 @@ void BSAudioManager::SetCacheEnabled(bool abEnableCache)
 
 // @f4 0x141acd0f0  bsaudio/BSAudioManager.cpp:3811
 namespace ns_BSAudioManager_GetCacheEnabled {
-// An object with packed flags at +0x20c.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudioManager {
     char unknown000[0x20c];
     uint32_t uiStateFlags;
@@ -5468,7 +5468,7 @@ struct BSISoundCategory {
     virtual bool GetSkipOPMOverrides() = 0;  // vtable +0x70
 };
 
-// An object with an optional part at +0x70.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x70];
     BSISoundCategory* pCategory;

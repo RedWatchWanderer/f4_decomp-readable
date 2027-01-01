@@ -7674,7 +7674,7 @@ int CreateStateArrayFunctor::QMaxID() const
 
 // @f4 0x14170e470  gamebryo/corelibs/nimain/NiAVObject.h:248
 namespace ns_NiAVObject_QNoAnimSyncS {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -7691,7 +7691,7 @@ uint32_t NiAVObject::NiAVObject_QNoAnimSyncS() const
 
 // @f4 0x14170e480  gamebryo/corelibs/nimain/NiAVObject.h:245
 namespace ns_NiAVObject_QNoAnimSyncX {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -7708,7 +7708,7 @@ uint32_t NiAVObject::NiAVObject_QNoAnimSyncX() const
 
 // @f4 0x14170e490  gamebryo/corelibs/nimain/NiAVObject.h:246
 namespace ns_NiAVObject_QNoAnimSyncY {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -7725,7 +7725,7 @@ uint32_t NiAVObject::NiAVObject_QNoAnimSyncY() const
 
 // @f4 0x14170e4a0  gamebryo/corelibs/nimain/NiAVObject.h:247
 namespace ns_NiAVObject_QNoAnimSyncZ {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;

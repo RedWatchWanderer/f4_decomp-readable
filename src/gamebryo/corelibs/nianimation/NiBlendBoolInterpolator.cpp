@@ -43,7 +43,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 1-byte field at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;
@@ -88,7 +88,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 1-byte field at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;

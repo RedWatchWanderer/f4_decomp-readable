@@ -2928,7 +2928,7 @@ const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
 
 // @f4 0x141b9a210  gamebryo/corelibs/nimain/NiAVObject.inl:74
 namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;

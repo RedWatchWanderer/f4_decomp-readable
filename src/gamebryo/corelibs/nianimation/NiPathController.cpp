@@ -1366,7 +1366,7 @@ namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
-// The object.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiPathController
 {
     char pad000[0x48];

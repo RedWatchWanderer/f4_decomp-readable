@@ -675,7 +675,7 @@ struct NiObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x148.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
     NiObject* spReservedObject;
@@ -970,7 +970,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value
 
 // @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

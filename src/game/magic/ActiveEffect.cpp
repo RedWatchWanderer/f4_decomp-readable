@@ -534,7 +534,7 @@ struct MagicTarget {
     virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActiveEffect {
     char unknown000[0x58];
     MagicTarget* pTarget;

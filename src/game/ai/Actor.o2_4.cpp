@@ -399,7 +399,7 @@ extern "C" bool Actor_IsOnMount(void* self);
 // Computes the fallback value.  src: reasoned name
 extern "C" float Actor_CalcEquippedWeight(void* self);
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x3ac];
@@ -7235,7 +7235,7 @@ void Actor_SetExclusiveBranch(Actor* self, BGSDialogueBranch* apExclusiveBranch)
 
 // @f4 0x140df3370  game/ai/ActorPackage.h:152
 namespace ns_ActorPackage_SetFOEnableAggroRadiusBehavior {
-// An object with 16-bit flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x28];
     uint16_t iModifiedInterruptFlag;
@@ -7280,7 +7280,7 @@ void ActorPackage::ActorPackage_SetFOEnableAvoidRadiationBehavior(bool abVal)
 
 // @f4 0x140df33b0  game/ai/ActorPackage.h:151
 namespace ns_ActorPackage_SetFOEnableFriendlyFireComments {
-// An object with 16-bit flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x28];
     uint16_t iModifiedInterruptFlag;
@@ -7300,7 +7300,7 @@ void ActorPackage::ActorPackage_SetFOEnableFriendlyFireComments(bool abVal)
 
 // @f4 0x140df33d0  game/ai/ActorPackage.h:149
 namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior {
-// An object with 16-bit flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x28];
     uint16_t iModifiedInterruptFlag;
@@ -7331,7 +7331,7 @@ void ActorPackage_SetFOEnableHellosToPlayer(ActorPackage* alphaProperty, bool ab
 
 // @f4 0x140df3410  game/ai/ActorPackage.h:148
 namespace ns_ActorPackage_SetFOEnableObserveCombatBehavior {
-// An object with 16-bit flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x28];
     uint16_t iModifiedInterruptFlag;
@@ -7351,7 +7351,7 @@ void ActorPackage::ActorPackage_SetFOEnableObserveCombatBehavior(bool abVal)
 
 // @f4 0x140df3430  game/ai/ActorPackage.h:150
 namespace ns_ActorPackage_SetFOEnableReactionToPlayerActions {
-// An object with 16-bit flags at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x28];
     uint16_t iModifiedInterruptFlag;
@@ -7417,7 +7417,7 @@ void EquippedWeaponData::SetFireNode(NiAVObject* apFireNode) {
 }   // namespace ns_EquippedWeaponData_SetFireNode
 
 // @f4 0x140df34a0  game/ai/detection/ActorKnowledge.h:83
-// An object with 32-bit flags at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorKnowledge {
     char unknown000[0x48];
     uint32_t iFlags;
@@ -7456,7 +7456,7 @@ void CachedValues::CachedValues_SetFlag(uint32_t aiFlag, bool abSet)
 
 // @f4 0x140df34c0  bshavok/bhkCharacterController.h:314
 namespace ns_bhkCharacterControllerCinfo_SetFlag {
-// An object with 32-bit flags at +0x64.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterControllerCinfo {
     char unknown000[0x64];
     uint32_t uiFlags;

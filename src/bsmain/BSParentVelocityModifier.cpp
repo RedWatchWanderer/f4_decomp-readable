@@ -103,7 +103,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
@@ -148,7 +148,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;

@@ -555,7 +555,7 @@ struct BGSSoundDescriptor {
     virtual bool DoGetIsLoop() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSSoundDescriptorForm {
     char unknown000[0x28];
     BGSSoundDescriptor* pImpl;

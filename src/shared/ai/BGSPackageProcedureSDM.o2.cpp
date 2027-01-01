@@ -438,7 +438,7 @@ struct IProcedureTreeExecState {
     virtual void* GetDialogueTopicSelection() = 0;  // vtable +0x18
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
     IProcedureTreeExecState* pChildState;
@@ -594,7 +594,7 @@ struct IProcedureTreeExecState {
     virtual void* GetHoldPositionLocation() = 0;  // vtable +0x20
 };
 
-// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
     IProcedureTreeExecState* pChildState;

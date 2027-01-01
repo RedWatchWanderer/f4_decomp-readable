@@ -1460,7 +1460,7 @@ void NiStreamLoadBinary_char_uint(NiBinaryStream* binstream, void* value, unsign
 
 // @f4 0x1416ed000  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1508,7 +1508,7 @@ void NiStreamSaveBinary_char(NiBinaryStream* binstream, const void* value, unsig
 
 // @f4 0x1416ed040  gamebryo/corelibs/nisystem/NiBinaryStream.h:164
 namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

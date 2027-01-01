@@ -48,7 +48,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 8-byte field at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;
@@ -93,7 +93,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 8-byte field at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;

@@ -2123,7 +2123,7 @@ struct NiTexture {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
     NiTexture* spPaletteTexture;
