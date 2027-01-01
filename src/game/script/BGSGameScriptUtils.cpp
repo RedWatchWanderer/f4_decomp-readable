@@ -1488,26 +1488,26 @@ public:
     virtual void GetObjectForHandle();
     virtual void PersistHandle();
     virtual void ReleaseHandle();
-    virtual void ConvertHandleToString(void* event, void* argument);   // 0x78
+    virtual void ConvertHandleToString(void* handle, void* arName);   // 0x78
 };
 
 struct Manager
 {
     char pad000[0x1e0];
-    HandlePolicy sink;        // 0x1E0
+    HandlePolicy kHandlePolicy;   // 0x1E0
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t type, uint32_t formID);
 
-// Builds the event for the key's type and form ID and sends it to the manager's sink with the argument.
+// Builds the handle for the key's type and form ID and has the handle policy write it as a string into arName.
 void BGSGameScriptUtils_lambda_c5ed8583_operator_call(EventKey* key, void* arName)
 {
-    HandlePolicy* sink = &BSTSingletonSDMBase_pinstanceS_GameVM->sink;
+    HandlePolicy* handlePolicy = &BSTSingletonSDMBase_pinstanceS_GameVM->kHandlePolicy;
     uint32_t formID = key->apFormOrContainer ? key->apFormOrContainer->iFormID : 0;
-    void* event = GameScript_HandlePolicy_GetHandleForInventoryID(key->aUniqueID, formID);
-    sink->ConvertHandleToString(event, arName);
+    void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(key->aUniqueID, formID);
+    handlePolicy->ConvertHandleToString(handle, arName);
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_c5ed8583_operator_call
 
@@ -2360,19 +2360,19 @@ struct Holder {
 
 struct IVirtualMachine {
     virtual void p00(), p01(), p02(), p03(), p04(), p05(), p06(), p07(), p08(), p09();
-    virtual void SetLoader(), p11(), p12(), p13(), p14(), p15(), p16(), p17(), p18(), p19();
-    virtual void SetLinkedCallback(), p21(), p22(), p23(), p24(), p25(), p26(), p27(), p28(), p29();
-    virtual void Update(), p31(), p32(), p33(), p34(), p35(), p36(), p37(), p38(), p39();
-    virtual void UpdateTasklets(), p41(), p42(), p43(), p44(), p45(), p46(), p47(), p48(), p49();
-    virtual void SetOverstressed();
-    virtual IObjectHandlePolicy* IsCompletelyFrozen();
+    virtual void p10(), p11(), p12(), p13(), p14(), p15(), p16(), p17(), p18(), p19();
+    virtual void p20(), p21(), p22(), p23(), p24(), p25(), p26(), p27(), p28(), p29();
+    virtual void p30(), p31(), p32(), p33(), p34(), p35(), p36(), p37(), p38(), p39();
+    virtual void p40(), p41(), p42(), p43(), p44(), p45(), p46(), p47(), p48(), p49();
+    virtual void p50();
+    virtual IObjectHandlePolicy* getMessage();
     const char* name;
 };
 
 struct IObjectHandlePolicy {
     virtual void q00(), q01(), q02(), q03(), q04(), q05(), q06(), q07(), q08(), q09();
-    virtual void HandleIsType(), q11(), q12(), q13(), q14();
-    virtual void GetHandleType(const char*, BSFixedString&);
+    virtual void q10(), q11(), q12(), q13(), q14();
+    virtual void format(const char*, BSFixedString&);
 };
 
 struct Captures {
@@ -2389,8 +2389,8 @@ void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedStr
     const uint32_t previousContext = etMemContextS;
     etMemContextS = 18;
 
-    IObjectHandlePolicy* messageObject = holder->apVM->IsCompletelyFrozen();
-    messageObject->GetHandleType(holder->aObjHandle, messageBuffer);
+    IObjectHandlePolicy* messageObject = holder->apVM->getMessage();
+    messageObject->format(holder->aObjHandle, messageBuffer);
 
     etMemContextS = previousContext;
 

@@ -2136,7 +2136,7 @@ public:
     virtual void Unused540(), Unused548(), Unused550(), Unused558(), Unused560(), Unused568();
     virtual void Unused570(), Unused578(), Unused580(), Unused588(), Unused590(), Unused598();
     virtual void Unused5A0(), Unused5A8();
-    virtual void* GetDangerous() const;   // meaning unknown (non-null for a threat that counts as incoming)
+    virtual void* Unknown5B0() const;   // meaning unknown (non-null for a threat that counts as incoming)
 
     TESFileContainer SourceFiles;     // +08
     unsigned int iFormFlags;          // +10
@@ -2225,7 +2225,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(const CombatController* a
             NiPointer<TESObjectREFR> spthreat;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                 BSPointerHandle<TESObjectREFR>((*pThreats)[i]->hReference), spthreat);
-            if (spthreat && spthreat->GetDangerous())
+            if (spthreat && spthreat->Unknown5B0())
                 bFound = true;
         }
     }
