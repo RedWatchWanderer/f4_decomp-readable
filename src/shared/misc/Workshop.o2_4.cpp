@@ -9355,6 +9355,7 @@ struct TESForm
 
 struct TESObjectREFR
 {
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
     REFRVTable* vtbl;
     char pad0[0x12];
     unsigned char cFormType;
@@ -9371,7 +9372,7 @@ float Workshop_GetRestrictedBuildRadius(TESObjectREFR* arItem)
     Actor* pActor;
     if (arItem == nullptr)
         goto clearActor;
-    pActor = arItem->cFormType == 0x41 ? reinterpret_cast<Actor*>(arItem) : nullptr;
+    pActor = arItem->IsActor();
     if (pActor == nullptr)
         goto clearActor;
     if (!pActor->IsImmobile() || Workshop_IsMannequin(arItem))
@@ -14567,6 +14568,7 @@ struct NiAVObject {
 // src: modding community (form layout and actor reference type)
 class TESFileArray;
 struct TESForm {
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
     const void* vtable;
     const TESFileArray* SourceFiles;
     uint32_t iFormFlags;
@@ -14605,7 +14607,7 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
     if (!form || !Workshop_IsReferenceWithinBuildableArea(*totals->spworkshop, form)) {
         return BSVisit::Continue;
     }
-    TESForm* actor = form->cFormType == kActorReference ? form : nullptr;
+    Actor* actor = form->IsActor();
     if (actor) {
         return BSVisit::Continue;
     }

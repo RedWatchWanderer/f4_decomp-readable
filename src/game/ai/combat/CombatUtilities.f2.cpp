@@ -1051,6 +1051,7 @@ bool CombatUtilities::IsTargetWithinFiringArc(Actor* apAttacker, const NiPoint3&
 
 // @f4 0x1410b2450  game/ai/combat/CombatUtilities.cpp:1660
 namespace ns_CombatUtilities_CalculateAnticipatedLocationSimple {
+struct Actor;
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMOne;
@@ -1130,6 +1131,7 @@ struct ReferenceMethods {
   void (*GetLinearVelocity)(const TESObjectREFR *, NiPoint3 &);
 };
 struct TESObjectREFR {
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
   const ReferenceMethods *methods;
   char formData[0x1a - 8];
   unsigned char cFormType;
@@ -1149,7 +1151,7 @@ void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, fl
     NiPoint3A velocity;
     apRef->methods->GetLinearVelocity(apRef, velocity);
     const Actor *pactor =
-        apRef->cFormType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
+        apRef->IsActor();
     float frotationSpeed =
         pactor && pactor->process ? -pactor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
     float speedSquared = velocity.squaredLength();

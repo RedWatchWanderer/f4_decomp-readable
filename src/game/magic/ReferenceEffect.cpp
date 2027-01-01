@@ -761,6 +761,7 @@ bool ReferenceEffect::GetAttached() const
 
 // @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
+class Actor;
 
 
 class NiAVObject
@@ -772,6 +773,8 @@ public:
 
 class TESObjectREFR
 {
+public:
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
 public:
     virtual void V0();
     virtual void GetFormComponentType();
@@ -989,7 +992,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
     if (apReference)
     {
         arEndPointOut = apReference->kPosition;
-        Actor* pactor = apReference->cFormType == ACHR_ID ? (Actor*)apReference : 0;
+        Actor* pactor = apReference->IsActor();
         if (!pactor)
         {
             NiAVObject* pref3D = apReference->Get3D();

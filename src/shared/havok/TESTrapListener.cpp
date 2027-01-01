@@ -384,6 +384,7 @@ void TESTrapListener::Revert()
 
 // @f4 0x1406412a0  shared/havok/TESTrapListener.cpp:682
 namespace ns_TESTrapListener_contactPointAddedCallback {
+class Actor;
 class TESObjectREFR;
 class hknpBSWorld;
 class ZoneEntry;
@@ -423,6 +424,8 @@ struct hknpCollisionResult
 
 class TESForm
 {
+public:
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
 public:
     char pad00[0x1a];
     uint8_t cFormType;                   // 0x1a
@@ -490,7 +493,7 @@ bool TESTrapListener::contactPointAddedCallback(const hknpCollisionResult& arCol
     TESObjectREFR* pTargetRef = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_queryBodyInfo.m_bodyId);
     bool bres = false;
     if (ptrapRef && pTargetRef) {
-        TESObjectREFR* pActor = pTargetRef->cFormType == 0x41 ? pTargetRef : 0;
+        Actor* pActor = pTargetRef->IsActor();
         if (pActor && (ptrapRef->pObjectReference->cFormType != 0x1b || TESObjectACTI::GetCanInteract(*pTargetRef, *ptrapRef)))
             bres = AddZoneTargetPair(pphysicsWorldNP, arCollision, ptrapRef->GetHandle(), pTargetRef->GetHandle(), 0, true) != 0;
     }

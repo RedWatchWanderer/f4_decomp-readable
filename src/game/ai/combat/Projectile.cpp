@@ -4274,6 +4274,7 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_hknpCollisionResult(
 // @f4 0x140fd1da0  game/ai/combat/Projectile.cpp:2416
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Projectile_GetMaterialAtImpact_CFilter {
+class Actor;
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class BGSMaterialType;
@@ -4366,6 +4367,8 @@ const unsigned char kFormTypeActor = 0x41;
 class TESObjectREFR
 {
 public:
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+public:
     char cData00[0x1a];
     unsigned char cFormType;        // 0x1a
     char cData1B[0xb8 - 0x1b];
@@ -4400,7 +4403,7 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
     bhkWorld* pphysicsWorld = 0;
     if (apTargetRef)
     {
-        Actor* ptargetActor = apTargetRef->cFormType == kFormTypeActor ? static_cast<Actor*>(apTargetRef) : 0;
+        Actor* ptargetActor = apTargetRef->IsActor();
         if (ptargetActor)
         {
             if (aeDamagedLimb == BGSBodyPartDefs::LIMB_NONE)

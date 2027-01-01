@@ -24,6 +24,8 @@ public:
 class TESObjectREFR  // src: RTTI
 {
 public:
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+public:
 	virtual void Unk000();
 
 	uint64_t SourceFiles_pArray;     // 08
@@ -454,7 +456,7 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	TESObjectREFR* ref = *aspRef;
 	if (!ref)
 		return BSContainer::Continue;
-	Actor* actor = ref->cFormType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
+	Actor* actor = ref->IsActor();
 	if (actor && actor != pPlayer_2 && actor->pCurrentProcess && !actor->IsDeleted() &&
 	    !actor->IsDisabled() && !actor->IsInCombat() && !actor->IsDead(true)) {
 		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {

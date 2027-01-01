@@ -13997,6 +13997,8 @@ enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_NONE = -1 };
 class TESFileArray;
 class TESForm {
 public:
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+public:
     virtual void FormMethod0();
     virtual void FormMethod1();
     virtual void FormMethod2();
@@ -14289,7 +14291,7 @@ void Actor::SayCrimeDialogue(PackageNS::CRIME_TYPE aeType, Actor* apCriminal, TE
         return;
     if (apTarget) {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcriminal = ActorManager::GetHandle(apCriminal);
-        Actor* pactor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
+        Actor* pactor = apTarget->IsActor();
         if (pactor)
             Script_pCrimeVictim = pactor->pObjectReference;
         else
