@@ -1,4 +1,7 @@
 // Functions of shared/misc/LocalMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1432,28 +1435,7 @@ void QuickSort_TESObjectCELL(CountedList* arArray, void* arFunctor) {
 }   // namespace ns_QuickSort_TESObjectCELL
 
 // @f4 0x1401df380  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1401df3e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {

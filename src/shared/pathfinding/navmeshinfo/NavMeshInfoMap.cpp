@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/navmeshinfo/NavMeshInfoMap in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -1750,171 +1754,19 @@ void* BSScrapArray_unsigned_int64_ctor(void* apThis)
 }   // namespace ns_BSScrapArray_unsigned_int64_ctor
 
 // @f4 0x140752210  bscore/BSTArray.inl:72
-namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator {
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pScrapHeap(NULL), pBuffer(NULL), uiAllocSize(0) {}
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// BSTArrayBase constructor (not declared in BSTArray.h yet).
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-class ScrapPointerArray {
-public:
-    ScrapPointerArray(uint32_t capacity, uint32_t count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-// Reserve room for at least `capacity` pointers and start with `count` of them.
-ScrapPointerArray::ScrapPointerArray(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, sizeof(void*)) && aiInitialSize != 0)
-    {
-        base.size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator
+template BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1407522a0  bscore/BSTArray.inl:72
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap {
-class ScrapHeap;
-struct BSScrapArrayAllocator
-{
-    ScrapHeap* heap;
-    void* entries;
-    uint32_t capacity;
-
-    BSScrapArrayAllocator() : heap(0), entries(0), capacity(0) {}
-};
-
-struct ArrayAllocatorFunctor
-{
-    const void* dispatch;
-    BSScrapArrayAllocator* allocator;
-};
-
-void BSTArrayBase_ctor(ArrayCount* count);
-bool BSTArrayBase_InitialReserve(ArrayCount* count, ArrayAllocatorFunctor* allocator, uint32_t capacity, uint32_t elementSize);
-
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    ArrayCount count;
-
-    ScrapPointerArray* BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(uint32_t capacity, uint32_t size);
-};
-
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-ScrapPointerArray* ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    this->BSScrapArrayAllocator::BSScrapArrayAllocator();
-    BSTArrayBase_ctor(&count);
-    ArrayAllocatorFunctor allocator;
-    allocator.dispatch = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    count.size = 0;
-    allocator.allocator = this;
-    if (BSTArrayBase_InitialReserve(&count, &allocator, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, sizeof(void*)) && aiInitialSize)
-    {
-        count.size = aiInitialSize;
-    }
-    return this;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap
+template BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x140752330  bscore/BSTArray.inl:72
-namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTArray of 8-byte items on the scrap heap.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    ScrapPointerArray* Construct(uint32_t capacity, uint32_t count);
-};
-
-ScrapPointerArray* ScrapPointerArray::Construct(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize != 0) {
-        base.size = aiInitialSize;
-    }
-    return this;
-}
-}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint
+template BSTArray<NavMeshInfo*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1407523c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_NavMeshInfo_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_NavMeshInfo_ptr_BSScrapArrayAllocator* BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_NavMeshInfo_ptr_BSScrapArrayAllocator* BSTArray_NavMeshInfo_ptr_BSScrapArrayAllocator::BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap
+template BSTArray<NavMeshInfo*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1407523f0  bscore/BSTArray.inl:72
-namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTArray of 8-byte items on the scrap heap.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    ScrapPointerArray* BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(uint32_t capacity, uint32_t count);
-};
-
-ScrapPointerArray* ScrapPointerArray::BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize != 0) {
-        base.size = aiInitialSize;
-    }
-    return this;
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor
+template BSTArray<unsigned __int64, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x140752750
 namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor {
@@ -2013,98 +1865,16 @@ void UInt64ArrayScrap::BSScrapArray_unsigned_int64_dtor()
 }   // namespace ns_BSScrapArray_unsigned_int64_dtor
 
 // @f4 0x140752810  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator
+template BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140752840  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_NavMeshInfoMap {
-struct BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_NavMeshInfoMap();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_NavMeshInfoMap()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_NavMeshInfoMap
+template BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140752870  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_NavMeshInfo_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_dtor
+template BSTArray<NavMeshInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1407528a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor {
-struct BSTArray_unsigned___int64_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned___int64_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_unsigned___int64_BSScrapArrayAllocator::BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor
+template BSTArray<unsigned __int64, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140752970  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NavMeshInfo {

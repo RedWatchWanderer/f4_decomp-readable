@@ -1,4 +1,6 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -858,26 +860,13 @@ InitializedOwner* BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor(InitializedOwner* se
 
 // @f4 0x141af24c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor {
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
+};
+}   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
-
-struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141af24f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor {
@@ -1164,29 +1153,11 @@ void BSScrapArray_XAUDIO2_SEND_DESCRIPTOR::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_
 
 // @f4 0x141af2900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor {
-struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor();
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141af2930  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor {

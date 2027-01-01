@@ -1,4 +1,7 @@
 // Functions of bsscript/BSScriptArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -833,21 +836,11 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 
 // @f4 0x142719290  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x10);
-    return fields;
-}
+struct Variable {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint::Variable, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x142719320  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor {

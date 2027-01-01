@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/builders/PathBuilderLOS in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -52,81 +55,19 @@ template AutoRegisterPathBuilderFactory<PathingRequestLOS, PathBuilderLOS::PathB
 
 // @f4 0x1407a5710  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS {
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct BSTArray_BSFastNavmeshEdgeHandle {
-    uint8_t unk00[0x10];
-    uint32_t iSize;
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-extern "C" BSTArray_BSFastNavmeshEdgeHandle* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(BSTArray_BSFastNavmeshEdgeHandle* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->iSize);
-    self->iSize = 0;
-    void* functor[2];
-    functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor[1] = self;
-    uint32_t required = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&self->iSize, functor, required, 0x18);
-    if (ok && aiInitialSize != 0) {
-        self->iSize = aiInitialSize;
-    }
-    return self;
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS
+template BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1407a57a0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint {
-// The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
-// the allocator whose heap block gets reserved.  // src: PDB 1.10.155
-struct AllocatorFunctor {
-    const void* vftable;               // 0x00
-    BSTArrayHeapAllocator* allocator;  // 0x08
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-// BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>: the allocator's block first, the
-// element count at 0x10.  // src: PDB 1.10.155
-struct BSTArrayTriLocation {
-    BSTArrayHeapAllocator allocator;  // 0x00
-    BSTArrayBase base;                // 0x10
-};
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   unsigned int aiReserveSize, unsigned int aiItemSize);
-
-// BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize,
-// unsigned int aiInitialSize)  // src: PDB 1.10.155
-BSTArrayTriLocation* BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint(BSTArrayTriLocation* array, unsigned int aiReserveSize,
-                                   unsigned int aiInitialSize)
-{
-    AllocatorFunctor functor;
-
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->base);
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    array->base.size = 0;
-    functor.allocator = &array->allocator;
-
-    unsigned int reserveSize = aiInitialSize;
-    if (aiReserveSize > aiInitialSize)
-        reserveSize = aiReserveSize;
-
-    if (BSTArrayBase_InitialReserve(&array->base, (BSTArrayBase::IAllocatorFunctor*)&functor, reserveSize, 0x20) &&
-        aiInitialSize != 0)
-    {
-        array->base.size = aiInitialSize;
-    }
-    return array;
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint::BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1407a58b0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS {

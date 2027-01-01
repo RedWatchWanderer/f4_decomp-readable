@@ -12096,73 +12096,19 @@ void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep&
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiTexture
 
 // @f4 0x140cb8010  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2 {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSCharacterTint_Template_Entry_ChargenUtils_2
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Add(BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140cb8070  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterMorph::Group* const&);
 
 // @f4 0x140cb80d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterTint::Template::Group* const&);
 
 // @f4 0x140cb8130  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_NiTexture {
@@ -12179,82 +12125,23 @@ uint32_t BSTObjectArena_Add_NiTexture(PointerBlockPool* pool, void* const* arEle
 }   // namespace ns_BSTObjectArena_Add_NiTexture
 
 // @f4 0x140cb81a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils {
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocator;  // BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*
-
-// BSTArray<BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb81e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_ChargenUtils {
 // Element type of the array; only its pointer is ever stored.
-struct BGSCharacterMorph_Group;
-
-// A BSTArray of BGSCharacterMorph::Group pointers: the heap block followed by the element count.
-struct BGSCharacterMorphGroupArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized(BGSCharacterMorphGroupArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterMorph_Group*));
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8220  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils_2 {
 // Element type of the array; only its pointer is ever stored.
-struct BGSCharacterTint_Template_Entry;
-
-// A BSTArray of BGSCharacterTint::Template::Entry pointers: the heap block followed by the element count.
-struct BGSCharacterTintEntryArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Entry(BGSCharacterTintEntryArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Entry*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_ChargenUtils_2
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8260  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_ChargenUtils {
 // Element type of the array; only its pointer is ever stored.
-struct BGSCharacterTint_Template_Group;
-
-// A BSTArray of BGSCharacterTint::Template::Group pointers: the heap block followed by the element count.
-struct BGSCharacterTintGroupArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Group(BGSCharacterTintGroupArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterTint_Template_Group*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb82a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_float {
@@ -12431,85 +12318,23 @@ Cursor* BSTObjectArena_Begin_NiTexture(Container* container, Cursor* result)
 }
 
 // @f4 0x140cb8580  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSCharacterTint_Template {
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocator;  // BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*
-
-// BSTArray<BSTArray<BGSCharacterTint::Template::Entry*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSCharacterTint_Template
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template void BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb85b0  bscore/BSTArray.inl:1188
 template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb85e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterMorph { struct Group; }
+template void BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb8610  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfIdPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear(BSTArrayOfIdPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Entry; } }
+template void BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb8640  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear_ChargenUtils {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfFormPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear(BSTArrayOfFormPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear_ChargenUtils
+namespace BGSCharacterTint { namespace Template { class Group; } }
+template void BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb86b0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_NiTexture {

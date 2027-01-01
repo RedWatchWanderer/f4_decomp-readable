@@ -1,4 +1,8 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -10173,20 +10177,7 @@ BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ptr::BSScrapArray_BGSEq
 }   // namespace ns_BSScrapArray_BGSEquipSlot_ctor
 
 // @f4 0x1413951a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor {
-struct BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator* apThis)
-{
-	apThis->pScrapHeap = nullptr;
-	apThis->pBuffer = nullptr;
-	apThis->uiAllocSize = 0;
-	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
-	return reinterpret_cast<void**>(apThis);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1413951f0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor {
@@ -11313,20 +11304,7 @@ void BGSEquipSlotPtrArrayScrap::BSScrapArray_BGSEquipSlot_dtor()
 }   // namespace ns_BSScrapArray_BGSEquipSlot_dtor
 
 // @f4 0x141399360  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1413993b0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor {

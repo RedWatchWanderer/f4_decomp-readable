@@ -1,4 +1,7 @@
 // Functions of bsmain/BSMasterParticleSystem in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -1311,43 +1314,10 @@ int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* ap
 }
 
 // @f4 0x141cfaf80  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiParticles_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiParticles_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiParticles*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cfb010  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_dtor {
-struct NiParticles;  // NiParticles
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiParticles*, BSTArrayHeapAllocator>
-struct NiParticlesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiParticles_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiParticlesPtrArray::BSTArray_NiParticles_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_dtor
+template BSTArray<NiParticles*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cfb0a0  bsmain/BSMasterParticleSystem.cpp:108
 namespace ns_FindNiParticlesFunctor_operator_call {

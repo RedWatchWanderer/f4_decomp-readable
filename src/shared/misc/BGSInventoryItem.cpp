@@ -1,4 +1,8 @@
 // Functions of shared/misc/BGSInventoryItem in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -36,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x1401a5530  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -5451,18 +5456,8 @@ bool BGSLoadGameBuffer_LoadFormID_TESBoundObject(Reader* reader, TESBoundObject*
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESBoundObject
 
 // @f4 0x1401a9a90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BGSInventoryItemEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSInventoryItemEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BGSInventoryItemEvent
+namespace BGSInventoryItemEvent { struct Event; }
+template BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1401a9ad0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -5525,29 +5520,8 @@ BSTEventSource_BGSInventoryItemEvent_Event* BSTEventSource_BGSInventoryItemEvent
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
 // @f4 0x1401a9da0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BGSInventoryItemEvent {
-struct BSTEventSinkBGSInventoryItemEvent_Event;  // BSTEventSink<BGSInventoryItemEvent::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSInventoryItemEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSInventoryItemEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSInventoryItemEvent_EventPtrArray::BSTArray_dtor_BGSInventoryItemEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BGSInventoryItemEvent
+namespace BGSInventoryItemEvent { struct Event; }
+template BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401a9e00
 namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_dtor {
@@ -5957,335 +5931,20 @@ namespace BGSInventoryItemEvent { struct Event; }
 template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401aa620  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown1401aa620Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown1401aa620Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent1401aa620;
-class BSTEventSource_BGSInventoryItemEvent_Event;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink1401aa620 {
-public:
-    virtual ~UnknownSink1401aa620();
-    virtual int ProcessEvent(const UnknownEvent1401aa620* event, BSTEventSource_BGSInventoryItemEvent_Event* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BGSInventoryItemEvent_Event {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink1401aa620*> pSinksA;
-    BSTArray<UnknownSink1401aa620*> pPendingRegistersA;
-    BSTArray<UnknownSink1401aa620*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BGSInventoryItemEvent_Event_Notify(const UnknownEvent1401aa620* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSInventoryItemEvent_Event::BSTEventSource_BGSInventoryItemEvent_Event_Notify(const UnknownEvent1401aa620* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_Notify
+namespace BGSInventoryItemEvent { struct Event; }
+template void BSTEventSource<BGSInventoryItemEvent::Event>::Notify(const BGSInventoryItemEvent::Event&);
 
 // @f4 0x1401aaa20  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BGSInventoryItemEvent_Event
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSInventoryItemEvent_Event_RegisterSink(BSTEventSource_BGSInventoryItemEvent_Event* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_RegisterSink
+namespace BGSInventoryItemEvent { struct Event; }
+template void BSTEventSource<BGSInventoryItemEvent::Event>::RegisterSink(BSTEventSink<BGSInventoryItemEvent::Event>*);
 
 // @f4 0x1401aabf0  bscore/BSTArray.inl:1146
 namespace BGSInventoryItemEvent { struct Event; }
 template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1401aacc0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink {
-extern "C" {
-// src: reasoned
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-// src: reasoned
-void BSTArray_RemoveFast_BGSInventoryItemEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-// src: modding community
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-// src: modding community
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink; exact owner unverified  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BGSInventoryItemEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink
+namespace BGSInventoryItemEvent { struct Event; }
+template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Event>*);
 
 // @f4 0x1401aae60  shared/misc/BGSInventoryItem.cpp:592
 namespace ns_MatchEquippedAndFavoriteDataFunctor_WriteDataImpl {

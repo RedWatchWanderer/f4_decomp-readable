@@ -1,4 +1,7 @@
 // Functions of shared/animation/BGSFootIkRaycastInterfaceDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1361,18 +1364,7 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hk
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x140808fe0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor
+template BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140809020  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter {

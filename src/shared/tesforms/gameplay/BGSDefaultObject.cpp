@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSDefaultObject in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
@@ -185,16 +188,7 @@ bool RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject(Po
 }   // namespace ns_RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject
 
 // @f4 0x1402d21f0  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+template BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402d2210  shared/tesforms/gameplay/BGSDefaultObject.cpp:31
 namespace ns_DefaultObjectFormFactory_ctor {

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/character/BGSRefAlias in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -3906,121 +3909,24 @@ void BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESLevItem_BSTScatterTableKernel(
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESLevItem_BSTScatterTableKernel
 
 // @f4 0x140581730  bscore/BSTArray.inl:43
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_SpellItem_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_ctor
+class SpellItem;
+template BSTArray<SpellItem*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140581750  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESFaction_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_ctor
+template BSTArray<TESFaction*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140581770  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESPackage_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_ctor
+template BSTArray<TESPackage*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140582410  bscore/BSTArray.inl:155
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_dtor {
-struct SpellItem;  // SpellItem
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<SpellItem*, BSTArrayHeapAllocator>
-struct SpellItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_SpellItem_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void SpellItemPtrArray::BSTArray_SpellItem_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_dtor
+class SpellItem;
+template BSTArray<SpellItem*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140582450  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_dtor {
-struct TESFaction;  // TESFaction
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESFaction*, BSTArrayHeapAllocator>
-struct TESFactionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESFaction_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESFactionPtrArray::BSTArray_TESFaction_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_dtor
+template BSTArray<TESFaction*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140582490  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_dtor {
-struct TESPackage;  // TESPackage
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESPackage*, BSTArrayHeapAllocator>
-struct TESPackagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESPackage_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESPackagePtrArray::BSTArray_TESPackage_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_dtor
+template BSTArray<TESPackage*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1405827d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSBaseAlias_uint {

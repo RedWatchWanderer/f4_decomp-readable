@@ -1,4 +1,8 @@
 // Functions of bsshader/ShadowSceneNode in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -3730,86 +3734,15 @@ BSScrapArray_BSPortal_ptr* BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_ctor
 }   // namespace ns_BSScrapArray_BSPortal_ctor
 
 // @f4 0x142816890  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor
+template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSTArray_BSPortal_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSTArray_BSPortal_ptr_BSScrapArrayAllocator* BSTArray_BSPortal_BSScrapArrayAllocator_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSTArray_BSPortal_ptr_BSScrapArrayAllocator* BSTArray_BSPortal_ptr_BSScrapArrayAllocator::BSTArray_BSPortal_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor
+template BSTArray<BSPortal*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor
+template BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142816910  bscore/BSTArray.inl:43
 extern "C" {
@@ -3826,42 +3759,10 @@ void* BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor(vo
 }
 
 // @f4 0x142816930  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x142816990  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode: construct the array allocator and base, then return it.
-void* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142816a30
 namespace ns_BSScrapArray_BSMultiBoundRoom_dtor {
@@ -3916,81 +3817,13 @@ void BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_dtor()
 }   // namespace ns_BSScrapArray_BSPortal_dtor
 
 // @f4 0x142816a90  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor
+template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142816ac0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSPortal_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSPortal_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSPortal_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSPortal_ptr_BSScrapArrayAllocator::BSTArray_BSPortal_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor
+template BSTArray<BSPortal*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142816af0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor {
-struct BSShadowLight;  // BSShadowLight
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSShadowLight*, BSTArrayHeapAllocator>
-struct BSShadowLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSShadowLightPtrArray::BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor
+template BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142816b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_dtor {

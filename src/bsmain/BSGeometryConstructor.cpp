@@ -1,4 +1,8 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -923,27 +927,9 @@ InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
 }   // namespace ns_BSScrapArray_NiColorA_ctor
 
 // @f4 0x141ce4630  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
-
-struct BSTArray_NiColorA_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_NiColorA_BSScrapArrayAllocator* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(BSTArray_NiColorA_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor
+template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141ce4850
 namespace ns_BSScrapArray_NiColorA_dtor {
@@ -972,30 +958,7 @@ void BSScrapArray_NiColorA::BSScrapArray_NiColorA_dtor()
 }   // namespace ns_BSScrapArray_NiColorA_dtor
 
 // @f4 0x141ce4890  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor {
-struct BSTArray_NiColorA_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_NiColorA_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiColorA_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_NiColorA_BSScrapArrayAllocator::BSTArray_NiColorA_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor
+template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141ce4970
 namespace ns_BSSupportedShapeConstructor_scalar_deleting_dtor {

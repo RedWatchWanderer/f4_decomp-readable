@@ -1,4 +1,9 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -62,6 +67,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTTuple_BGSLocationRefType.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PlayerUpdateEvent;
@@ -4831,61 +4837,11 @@ Item* std_Allocate_lambda_ed11d247(size_t _Count)
 }   // namespace ns_std_Allocate_lambda_ed11d247
 
 // @f4 0x140c2ba70  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c2bb60  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerUpdateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerUpdateEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerUpdateEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_ctor
+template BSTEventSource<PlayerUpdateEvent>::BSTEventSource();
 
 // @f4 0x140c2c2a0  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_unsigned_char_ctor {
@@ -5030,80 +4986,10 @@ extern "C" void BSScrapList_NiPointer_TESObjectREFR_dtor(BSScrapList* self)
 }   // namespace ns_BSScrapList_NiPointer_TESObjectREFR_dtor
 
 // @f4 0x140c2c870  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerUpdateEventPtrArray::BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c2c8b0
-namespace ns_BSTEventSource_PlayerUpdateEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerUpdateEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerUpdateEvent_dtor(BSTEventSource_PlayerUpdateEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_dtor
+template BSTEventSource<PlayerUpdateEvent>::~BSTEventSource();
 
 // @f4 0x140c2c950  bscore/bstlist.inl:138
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_dtor {
@@ -7222,179 +7108,11 @@ bool BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject(HashTable
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject
 
 // @f4 0x140c2ed60  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BGSActorCellEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BGSActorCellEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BGSActorCellEvent_RegisterSink(BSTEventSource_BGSActorCellEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BGSActorCellEvent_RegisterSink
+template void BSTEventSource<BGSActorCellEvent>::RegisterSink(BSTEventSink<BGSActorCellEvent>*);
 
 // @f4 0x140c2ef10  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PlayerUpdateEvent_RegisterSink {
 // BSTEventSource<PlayerUpdateEvent>::RegisterSink  // src: PDB 1.10.155
-
-void BSSpinLock_Lock(void* lock, void* param);  // BSSpinLock::Lock  // src: PDB 1.10.155
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent> *,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct PlayerUpdateSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// BSSpinLock  // src: PDB 1.10.155
-struct BSSpinLock {
-    unsigned int OwningThread;
-    volatile long uiLockCount;
-};
-
-// BSTEventSource<PlayerUpdateEvent>  // src: PDB 1.10.155
-struct BSTEventSource_PlayerUpdateEvent {
-    BSSpinLock mLock;                  // +0x00
-    PlayerUpdateSinkArray pSinksA;               // +0x08
-    PlayerUpdateSinkArray pPendingRegistersA;    // +0x20
-    PlayerUpdateSinkArray pPendingUnregistersA;  // +0x38
-    unsigned char cNotifying;                    // +0x50
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct PlayerUpdateAllocatorFunctor {
-    const void* vftable;
-    BSTArrayHeapAllocator* pAllocator;
-};
-
-// `vftable' of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTEventSource_PlayerUpdateEvent_RegisterSink(BSTEventSource_PlayerUpdateEvent* pThis, void* pSink)
-{
-    if (pSink == nullptr)
-        return;
-
-    BSSpinLock_Lock(&pThis->mLock, nullptr);
-
-    PlayerUpdateSinkArray* pArray;
-    if (pThis->cNotifying > 0) {
-        pArray = &pThis->pPendingRegistersA;
-        uint32_t index = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < pArray->size && index == 0xFFFFFFFFu; ++i) {
-            if (((void**)pArray->data)[i] == pSink)
-                index = i;
-        }
-        if (index == 0xFFFFFFFFu) {
-            PlayerUpdateAllocatorFunctor functor;
-            functor.pAllocator = pArray;
-            functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            uint32_t newIndex = pArray->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), pArray->capacity, 8u);
-            if (newIndex != 0xFFFFFFFFu) {
-                void** pSlot = &((void**)pArray->data)[newIndex];
-                if (pSlot != nullptr)
-                    *pSlot = pSink;
-            }
-        }
-    } else {
-        pArray = &pThis->pSinksA;
-        uint32_t index = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < pArray->size && index == 0xFFFFFFFFu; ++i) {
-            if (((void**)pArray->data)[i] == pSink)
-                index = i;
-        }
-        if (index == 0xFFFFFFFFu) {
-            PlayerUpdateAllocatorFunctor functor;
-            functor.pAllocator = pArray;
-            functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            uint32_t newIndex = pArray->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), pArray->capacity, 8u);
-            if (newIndex != 0xFFFFFFFFu) {
-                void** pSlot = &((void**)pArray->data)[newIndex];
-                if (pSlot != nullptr)
-                    *pSlot = pSink;
-            }
-        }
-    }
-
-    uint32_t unregisterCount = pThis->pPendingUnregistersA.size;
-    uint32_t unregisterIndex = 0xFFFFFFFFu;
-    for (uint32_t i = 0; i < unregisterCount && unregisterIndex == 0xFFFFFFFFu; ++i) {
-        if (((void**)pThis->pPendingUnregistersA.data)[i] == pSink)
-            unregisterIndex = i;
-    }
-    if (unregisterIndex != 0xFFFFFFFFu) {
-        uint32_t moveCount = unregisterCount - unregisterIndex - 1;
-        moveCount = moveCount < 1 ? moveCount : 1;
-        pThis->pPendingUnregistersA.MoveItems(pThis->pPendingUnregistersA.data, unregisterIndex,
-            unregisterCount - moveCount, moveCount, 8u);
-        --pThis->pPendingUnregistersA.size;
-    }
-
-    long lockCount = pThis->mLock.uiLockCount;
-    if (lockCount - 1 == 0) {
-        pThis->mLock.OwningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange(&pThis->mLock.uiLockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement(&pThis->mLock.uiLockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_RegisterSink
+template void BSTEventSource<PlayerUpdateEvent>::RegisterSink(BSTEventSink<PlayerUpdateEvent>*);
 
 // @f4 0x140c2f0c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_MapMarkerData {
@@ -8360,106 +8078,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_BGSActorCellEvent_UnregisterSink
 
 // @f4 0x140c301a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PlayerUpdateEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_PlayerUpdateEvent_UnregisterSink
+template void BSTEventSource<PlayerUpdateEvent>::UnregisterSink(BSTEventSink<PlayerUpdateEvent>*);
 
 // @f4 0x140c30590  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_203712f3 {

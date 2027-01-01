@@ -1,4 +1,7 @@
 // Functions of shared/events/BGSCombatEvents in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -391,17 +394,11 @@ void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, 
 
 // @f4 0x1407e69f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct BGSStoryEventMember {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor::BGSStoryEventMember, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407e6a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_dtor {

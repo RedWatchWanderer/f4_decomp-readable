@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialSwap in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -1446,30 +1450,7 @@ BSScrapArray_char_ptr* BSScrapArray_char_ptr::BSScrapArray_char_ctor_BGSMaterial
 }   // namespace ns_BSScrapArray_char_ctor_BGSMaterialSwap
 
 // @f4 0x1402d7b90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_char_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_char_ptr_BSScrapArrayAllocator* BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_char_ptr_BSScrapArrayAllocator* BSTArray_char_ptr_BSScrapArrayAllocator::BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap
+template BSTArray<char const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1402d7cc0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMaterialSwap {
@@ -1583,30 +1564,7 @@ void CharPtrArrayScrap::BSScrapArray_char_dtor_BGSMaterialSwap()
 }   // namespace ns_BSScrapArray_char_dtor_BGSMaterialSwap
 
 // @f4 0x1402d7e50  bscore/BSTArray.inl:155
-namespace ns_BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap {
-struct BSTArray_char_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_char_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_char_ptr_BSScrapArrayAllocator::BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap
+template BSTArray<char const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1402d7ef0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_dtor {

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/character/BGSSceneActionStartScene in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -664,16 +667,7 @@ bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormRefe
 #pragma pop_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
 
 // @f4 0x1402c9420  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+template BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402c9460  shared/tesforms/character/BGSSceneActionStartScene.h:33
 namespace ns_STARTSCENEACTIONDATA_ctor {
@@ -701,29 +695,7 @@ STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, un
 }   // namespace ns_STARTSCENEACTIONDATA_ctor
 
 // @f4 0x1402c94a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor
+template BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1402c9560  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call {

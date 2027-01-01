@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleCoverManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -506,18 +509,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x1402876e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140287700  bsmain/bstarrayptr.h:48
 namespace ns_BSTArrayRefCounted_ctor {

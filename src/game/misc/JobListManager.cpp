@@ -1,4 +1,7 @@
 // Functions of game/misc/JobListManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -1814,18 +1817,8 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(BSResource_EntryBucketQ
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b
 
 // @f4 0x140cbf4a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor { class ManagerJL; }   // JobListManager::ManagerJL
+template BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor::ManagerJL*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140cbf580  game/misc/JobListManager.cpp:478
 namespace ns_JobListManager_ManagerJL_ctor {
@@ -1883,29 +1876,8 @@ namespace JobListManager
 }   // namespace ns_JobListManager_ManagerJL_ctor
 
 // @f4 0x140cbf6c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor {
-struct JobListManager_ManagerJL;  // JobListManager::ManagerJL
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<JobListManager::ManagerJL*, BSTArrayHeapAllocator>
-struct JobListManager_ManagerJLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void JobListManager_ManagerJLPtrArray::BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor { class ManagerJL; }   // JobListManager::ManagerJL
+template BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor::ManagerJL*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140cbf760  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_JobListManager {

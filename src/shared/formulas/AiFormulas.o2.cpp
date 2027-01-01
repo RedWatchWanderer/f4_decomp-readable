@@ -1,4 +1,8 @@
 // Functions of shared/formulas/AiFormulas in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
@@ -1398,37 +1402,11 @@ void* BSScrapArray_FollowerDist_ctor(void* apThis)
 
 // @f4 0x14065e920  bscore/BSTArray.inl:72
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor {
-class BSScrapArrayAllocator {
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t);
-
-class BSTArray_FollowerDist_BSScrapArrayAllocator : public BSScrapArrayAllocator {
-public:
-    uint64_t pScrapHeap;
-    uint64_t pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unk14;
-    BSTArrayBase base;
-
-    BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
-};
-
-BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&base);
-    uint32_t cap = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, cap, 0x18);
-    if (ok && aiInitialSize != 0) { base.size = aiInitialSize; }
-    return this;
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor::FollowerDist, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x14065e9d0
 namespace ns_BSScrapArray_FollowerDist_dtor {
@@ -1456,29 +1434,11 @@ void FollowerDistArrayScrap::BSScrapArray_FollowerDist_dtor()
 
 // @f4 0x14065ea00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor {
-struct BSTArray_FollowerDist_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_FollowerDist_BSScrapArrayAllocator_dtor();
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_FollowerDist_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor::FollowerDist, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14065ead0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear {

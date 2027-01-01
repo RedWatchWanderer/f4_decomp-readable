@@ -1,4 +1,6 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2726,56 +2728,22 @@ void BSTScatterTableBase_SetAtImpl_MagicItem_BSTSetKeyValuePolicy_BSTScatterTabl
 
 // @f4 0x140d170b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSCreatedObjectManager {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSCreatedObjectManager(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_ctor_BGSCreatedObjectManager
+template BSTArray<ns_BSTArray_ctor_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140d170d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_BGSCreatedObjectManager
+template BSTArray<EffectItem, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140d173a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSCreatedObjectManager {
-struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
-struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSCreatedObjectManager();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSCreatedObjectManager_CreatedMagicItemDataArray::BSTArray_dtor_BGSCreatedObjectManager()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BGSCreatedObjectManager
+template BSTArray<ns_BSTArray_dtor_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140d173e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_BGSCreatedObjectManager {

@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -1463,30 +1467,8 @@ BSScrapArray_TESNPC_ptr* BSScrapArray_TESNPC_ptr::BSScrapArray_TESNPC_ctor()
 }   // namespace ns_BSScrapArray_TESNPC_ctor
 
 // @f4 0x1405152d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_TESScriptFunctions {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator::BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_TESScriptFunctions
+class BGSHeadPart;
+template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515300  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions {
@@ -1501,60 +1483,10 @@ void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunction
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions
 
 // @f4 0x140515330  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint {
-
-struct BSTArrayCount
-{
-    uint32_t iSize;
-};
-
-
-struct PointerArray : BSTArrayHeapAllocator
-{
-    BSTArrayCount count;
-    PointerArray* BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t capacity);
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayCount* count);
-bool BSTArrayBase_InitialReserve(BSTArrayCount* count, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-PointerArray* PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(&count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(this);
-    BSTArrayBase_InitialReserve(&count, &reserve, aiReserveSize, sizeof(void*));
-    return this;
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<TESForm*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140515390  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_TESNPC_ptr_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_TESNPC_ptr_BSScrapArrayAllocator* BSTArray_TESNPC_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_TESNPC_ptr_BSScrapArrayAllocator* BSTArray_TESNPC_ptr_BSScrapArrayAllocator::BSTArray_TESNPC_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_ctor
+template BSTArray<TESNPC*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515420  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_TESFaction_128_ctor_TESScriptFunctions {
@@ -1696,30 +1628,8 @@ void TESNPCPtrArrayScrap::BSScrapArray_TESNPC_dtor()
 }   // namespace ns_BSScrapArray_TESNPC_dtor
 
 // @f4 0x140515700  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSHeadPart_ptr_BSScrapArrayAllocator::BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor
+class BGSHeadPart;
+template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140515730  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor {
@@ -1748,56 +1658,11 @@ void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor(BSTArray_TESFactio
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor
 
 // @f4 0x140515770  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESNPC_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESNPC_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESNPC_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESNPC_ptr_BSScrapArrayAllocator::BSTArray_TESNPC_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_dtor
+template BSTArray<TESNPC*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1405157a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions {
-struct BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSNavmeshInfo_ptr_BSScrapArrayAllocator::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions
+class BSNavmeshInfo;
+template BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1405157d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTSmartPointer_BSPathingDoor {

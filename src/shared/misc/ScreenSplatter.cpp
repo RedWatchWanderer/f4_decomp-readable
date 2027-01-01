@@ -1,4 +1,7 @@
 // Functions of shared/misc/ScreenSplatter in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -120,30 +123,7 @@ void ScreenSplatter::Shutdown()
 }   // namespace ns_ScreenSplatter_Shutdown
 
 // @f4 0x1401e6170  bscore/BSTArray.inl:72
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);  // BSTArrayBase constructor
-bool BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_capacity, uint32_t a_itemSize);  // initial reserve
-
-struct ShortArray
-{
-	ShortArray* BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t a_capacity, uint32_t a_size);
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase          base;       // 10
-};
-
-ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-	BSTArrayHeapAllocator_ctor(&allocator);
-	BSTArrayBase_ctor(&base);
-	base.size = 0;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, sizeof(uint16_t)) && aiInitialSize)
-		base.size = aiInitialSize;
-	return this;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<unsigned short, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1401e6250  shared/misc/ScreenSplatter.h:56
 namespace ns_BSSplatterExtraData_ctor {
@@ -270,29 +250,7 @@ ScreenSplatterTextureManager::ScreenSplatterTextureManager()
 }   // namespace ns_ScreenSplatterTextureManager_ctor
 
 // @f4 0x1401e6360  bscore/BSTArray.inl:155
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor {
-struct Ushort;  // ushort
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ushort, BSTArrayHeapAllocator>
-struct UshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void UshortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor
+template BSTArray<unsigned short, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401e6490  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiCamera_operator_arrow {

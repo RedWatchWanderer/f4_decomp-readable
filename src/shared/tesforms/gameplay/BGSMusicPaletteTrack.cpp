@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicPaletteTrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
@@ -892,43 +895,10 @@ MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteF
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack
 
 // @f4 0x1404b7720  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor
+template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404b7920  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor {
-struct BSIMusicTrack;  // BSIMusicTrack
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor
+template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404b79d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIMusicTrack {

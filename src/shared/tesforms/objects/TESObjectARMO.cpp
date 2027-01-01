@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/objects/TESObjectARMO in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -4510,46 +4513,18 @@ bool TESForm_InitItemTT_TESObjectARMO(FormReference<TESObjectARMO>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectARMO_DEFINED")
 
 // @f4 0x140334a00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140334a20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ctor
+template BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140334a40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_ctor::ArmorAddon, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140334a90  shared/tesforms/objects/TESObject.h:147
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_ctor {
@@ -4613,79 +4588,18 @@ ConcreteFormFactory<TESObjectARMO, 29>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_TESObjectARMO_29_ctor
 
 // @f4 0x140334bd0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_dtor {
-struct BGSMaterialSwap;  // BGSMaterialSwap
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
-struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140334c10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_dtor {
-struct EnchantmentItem;  // EnchantmentItem
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>
-struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_dtor
+template BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140334c50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_dtor {
-struct TESObjectARMO_ArmorAddon;  // TESObjectARMO::ArmorAddon
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESObjectARMO_ArmorAddonArray::BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_dtor::ArmorAddon, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140334cc0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_dtor {

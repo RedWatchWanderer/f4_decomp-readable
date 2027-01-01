@@ -1,4 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectWaterDisplacement in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
@@ -232,43 +235,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_Setup
 
 // @f4 0x14288ff60  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint {
-
-// The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
-// the allocator whose heap block gets reserved.  src: PDB 1.10.155
-struct AllocatorFunctor {
-    const void* vftable;               // 0x00
-    BSTArrayHeapAllocator* allocator;  // 0x08
-};
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>: the allocator's block first, the element count at 0x10.
-// src: PDB 1.10.155
-struct BSTArrayNiPoint2 {
-    BSTArrayHeapAllocator allocator;  // 0x00
-    BSTArrayBase base;                // 0x10
-};
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   unsigned int aiReserveSize, unsigned int aiItemSize);
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize)
-// src: PDB 1.10.155
-BSTArrayNiPoint2* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint(BSTArrayNiPoint2* array, unsigned int aiReserveSize)
-{
-    AllocatorFunctor functor;
-
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->base);
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = &array->allocator;
-    BSTArrayBase_InitialReserve(&array->base, (BSTArrayBase::IAllocatorFunctor*)&functor, aiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14288ffc0
 extern int MemoryManager_Instance_uiinitFence;

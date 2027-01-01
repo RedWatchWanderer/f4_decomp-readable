@@ -1,4 +1,6 @@
 // Functions of shared/radiant story/BGSStoryManagerQuestNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2086,16 +2088,8 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_float_BSTScatterTableKernel(BSTScatt
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_float_BSTScatterTableKernel
 
 // @f4 0x1407f6e10  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESQuest_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+class TESQuest;
+template BSTArray<TESQuest*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407f7030  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_ctor {
@@ -2123,29 +2117,8 @@ ConcreteFormFactory<BGSStoryManagerQuestNode, 117>::ConcreteFormFactory(const ch
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_ctor
 
 // @f4 0x1407f7150  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_dtor {
-struct TESQuest;  // TESQuest
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESQuest*, BSTArrayHeapAllocator>
-struct TESQuestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESQuest_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESQuestPtrArray::BSTArray_TESQuest_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_dtor
+class TESQuest;
+template BSTArray<TESQuest*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1407f7210  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESQuest_uint {

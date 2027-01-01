@@ -1,4 +1,7 @@
 // Functions of shared/misc/GridCell in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -1438,81 +1441,35 @@ bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach(void* const& arValue
 
 // @f4 0x1401d4550  bscore/BSTArray.inl:43
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor::QueuedAttach, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1401d4570  bscore/BSTArray.inl:43
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor::QueuedDetach, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1401d45f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor {
-struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void GridCellArray_QueuedAttachArray::BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor::QueuedAttach, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401d4630  bscore/BSTArray.inl:155
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor {
-struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void GridCellArray_QueuedDetachArray::BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor::QueuedDetach, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401d47a0
 // Engine globals for the heap hooks and the shared heap state.

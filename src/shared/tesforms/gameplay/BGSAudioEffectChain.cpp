@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSAudioEffectChain in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -577,18 +580,7 @@ uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor
 
 // @f4 0x1402ca510  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor
+template BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402ca640  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_ctor {
@@ -675,21 +667,7 @@ template class BSMemStorageAllocated<BSMemStorageScrapAllocator>;
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_dtor
 
 // @f4 0x1402ca740  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor
+template BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1402ca7e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIAudioEffectParameters {

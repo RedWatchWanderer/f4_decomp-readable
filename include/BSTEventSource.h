@@ -24,9 +24,10 @@ public:
     unsigned char cNotifying;   // 0x50
 
     // the original's member functions (1 Jan 2027, from the type records); their bodies are in BSTEventSource.inl.
-    // The constructor is opt-in: write #define BSTEVENTSOURCE_SPECIAL_MEMBERS before the first #include.
+    // The constructor and the destructor are opt-in: write #define BSTEVENTSOURCE_SPECIAL_MEMBERS before the first #include.
 #if defined(BSTEVENTSOURCE_SPECIAL_MEMBERS)
     BSTEventSource();
+    ~BSTEventSource();
 #endif
     void RegisterSink(BSTEventSink<T0>* apSink);
     void UnregisterSink(BSTEventSink<T0>* apSink);

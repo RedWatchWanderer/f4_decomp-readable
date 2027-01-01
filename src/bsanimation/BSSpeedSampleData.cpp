@@ -1,4 +1,7 @@
 // Functions of bsanimation/BSSpeedSampleData in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
@@ -108,46 +111,14 @@ void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {
 
 // @f4 0x141897d10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSSpeedSampleStateData {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct DirectionSampleData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSSpeedSampleStateData(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BSSpeedSampleStateData
+template BSTArray<ns_BSTArray_ctor_BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141897d30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData(Object* apArg1)
-{
-    BSTArrayHeapAllocator_ctor(apArg1);
-    BSTArrayBase_ctor(&apArg1->m10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData
+template BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141897d50
 namespace ns_BSSpeedSampleStateData_DirectionSampleData_ctor {

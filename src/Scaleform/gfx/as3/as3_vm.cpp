@@ -57,23 +57,10 @@
 #include "layout/Slots_Pair.h"
 #include "layout/String.h"
 #include "layout/WeakPtr_DisplayObject.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358(Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Class, 1358, Value>; }}}
 
 // @f4 0x142050390  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Func {

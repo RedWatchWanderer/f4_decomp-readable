@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "NiTransform.h"
@@ -98,6 +99,8 @@
 #include "layout/EquippedItem.h"
 #include "layout/EquippedWeapon.h"
 #include "layout/NiPointer_EquippedItemData.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Bleedout { struct Event; }
@@ -11673,46 +11676,12 @@ template uint32_t BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeap
 
 // @f4 0x140e0d550  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Bleedout(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+namespace Bleedout { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e0d590  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ContractedDisease {
 namespace ContractedDisease { struct Event; }
-
-
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    uint32_t AddUninitialized();
-
-    Allocator allocator;        // 0x00
-    BSTArrayBase base;          // 0x10
-};
-
-// src: PC_PDB_2019 0x140e0d590
-template <>
-uint32_t BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::AddUninitialized()
-{
-    uint32_t capacity = allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    return base.AddUninitialized(functor, capacity, sizeof(BSTEventSink<ContractedDisease::Event>*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ContractedDisease
+template unsigned int BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e0d5d0  game/ai/combat/CombatUtilities.h:217
 namespace ns_CombatUtilities_CheckMeleeRange {
@@ -11754,61 +11723,16 @@ CombatUtilities::CheckDistanceProxy CombatUtilities::CheckMeleeRange(const Actor
 }   // namespace ns_CombatUtilities_CheckMeleeRange
 
 // @f4 0x140e0d630  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_Clear {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_Clear
+namespace Bleedout { struct Event; }
+template void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e0d660  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ContractedDisease {
-struct BSTArray_BSTEventSink_ContractedDisease_Event__ptr;
-
-struct BSTArray_BSTEventSink_ContractedDisease_Event__ptr
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-void BSTArrayHeapAllocator_Deallocate(BSTArray_BSTEventSink_ContractedDisease_Event__ptr*, unsigned char);
-
-void BSTArray_Clear_ContractedDisease(BSTArray_BSTEventSink_ContractedDisease_Event__ptr* apArg1, unsigned char abFreeMemory)
-{
-    if (apArg1->pBuffer != 0)
-    {
-        if (abFreeMemory != 0)
-        {
-            BSTArrayHeapAllocator_Deallocate(apArg1, abFreeMemory);
-        }
-        apArg1->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ContractedDisease
+namespace ContractedDisease { struct Event; }
+template void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e0d6a0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_DestructItems {
-struct EventSinkArray
-{
-    void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-void EventSinkArray::BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_DestructItems(unsigned int, unsigned int)
-{
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_DestructItems
+namespace Bleedout { struct Event; }
+template void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140e0d6b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ContractedDisease {
@@ -12041,33 +11965,13 @@ const NiPoint3& BSFlattenedBoneRef::GetWorldTranslate() const {
 }   // namespace ns_BSFlattenedBoneRef_GetWorldTranslate
 
 // @f4 0x140e0d7e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_MoveItems
+namespace Bleedout { struct Event; }
+template void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e0d810  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ContractedDisease {
 // src: PC_PDB_2019 0x140e0d810
-
-struct BSTArray_BSTEventSink_ContractedDisease_Event__ptr {
-    void* pBuffer;
-    uint32_t iAllocSize;
-    uint32_t unk0C;
-    BSTArrayBase base;
-};
-
-void __fastcall BSTArray_MoveItems_ContractedDisease(BSTArray_BSTEventSink_ContractedDisease_Event__ptr* arr, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    arr->base.MoveItems(arr->pBuffer, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_ContractedDisease
+namespace ContractedDisease { struct Event; }
+template void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e0d840  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Bleedout_Event_Notify {
@@ -12354,416 +12258,28 @@ void BSTEventSource_ContractedDisease_Event::BSTEventSource_ContractedDisease_Ev
 }   // namespace ns_BSTEventSource_ContractedDisease_Event_Notify
 
 // @f4 0x140e0e060  bscore/bstevent.h:131
-namespace ns_BSTEventSource_Bleedout_Event_RegisterSink {
-template <typename T>
-class BSTEventSink;
-
-template <typename T, typename Alloc>
-class BSTArray {
-public:
-    Alloc alloc;
-    BSTArrayBase base;
-
-    uint32_t Find(const T& item) const {
-        uint32_t count = base.size;
-        uint32_t found = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < count; ++i) {
-            if (found != 0xFFFFFFFFu) {
-                break;
-            }
-            if (((const T*)alloc.data)[i] == item) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    uint32_t Add(const T& item) {
-        BSTArrayAllocatorFunctor<Alloc> functor(&alloc);
-        uint32_t idx = base.AddUninitialized(functor, alloc.capacity, sizeof(T));
-        if (idx != 0xFFFFFFFFu) {
-            T* slot = (T*)alloc.data + idx;
-            if (slot) {
-                *slot = item;
-            }
-        }
-        return idx;
-    }
-
-    void Remove(uint32_t idx, uint32_t count) {
-        uint32_t avail = base.size - idx - 1;
-        uint32_t moveCount = (avail < count) ? avail : count;
-        base.MoveItems(alloc.data, idx, base.size - moveCount, moveCount, sizeof(T));
-        base.size -= 1;
-    }
-};
-
-namespace Bleedout {
-struct Event;
-}
-
-template <typename T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void RegisterSink(BSTEventSink<T>* sink);
-};
-
-template <>
-void BSTEventSource<Bleedout::Event>::RegisterSink(BSTEventSink<Bleedout::Event>* pSink) {
-    if (!pSink) {
-        return;
-    }
-    mLock.Lock();
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == 0xFFFFFFFFu) {
-            pPendingRegistersA.Add(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == 0xFFFFFFFFu) {
-            pSinksA.Add(pSink);
-        }
-    }
-    uint32_t remIdx = pPendingUnregistersA.Find(pSink);
-    if (remIdx != 0xFFFFFFFFu) {
-        pPendingUnregistersA.Remove(remIdx, 1);
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_Bleedout_Event_RegisterSink
+namespace Bleedout { struct Event; }
+template void BSTEventSource<Bleedout::Event>::RegisterSink(BSTEventSink<Bleedout::Event>*);
 
 // @f4 0x140e0e210  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ContractedDisease_Event_RegisterSink {
-template <typename T>
-class BSTEventSink;
-
-template <typename T, typename Alloc>
-class BSTArray {
-public:
-    Alloc alloc;
-    BSTArrayBase base;
-
-    uint32_t Find(const T& item) const {
-        uint32_t count = base.size;
-        uint32_t found = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < count; ++i) {
-            if (found != 0xFFFFFFFFu) {
-                break;
-            }
-            if (((const T*)alloc.data)[i] == item) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    uint32_t Add(const T& item) {
-        BSTArrayAllocatorFunctor<Alloc> functor(&alloc);
-        uint32_t idx = base.AddUninitialized(functor, alloc.capacity, sizeof(T));
-        if (idx != 0xFFFFFFFFu) {
-            T* slot = (T*)alloc.data + idx;
-            if (slot) {
-                *slot = item;
-            }
-        }
-        return idx;
-    }
-
-    void Remove(uint32_t idx, uint32_t count) {
-        uint32_t avail = base.size - idx - 1;
-        uint32_t moveCount = (avail < count) ? avail : count;
-        base.MoveItems(alloc.data, idx, base.size - moveCount, moveCount, sizeof(T));
-        base.size -= 1;
-    }
-};
-
-namespace ContractedDisease {
-struct Event;
-}
-
-template <typename T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void RegisterSink(BSTEventSink<T>* sink);
-};
-
-template <>
-void BSTEventSource<ContractedDisease::Event>::RegisterSink(BSTEventSink<ContractedDisease::Event>* pSink) {
-    if (!pSink) {
-        return;
-    }
-    mLock.Lock();
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == 0xFFFFFFFFu) {
-            pPendingRegistersA.Add(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == 0xFFFFFFFFu) {
-            pSinksA.Add(pSink);
-        }
-    }
-    uint32_t remIdx = pPendingUnregistersA.Find(pSink);
-    if (remIdx != 0xFFFFFFFFu) {
-        pPendingUnregistersA.Remove(remIdx, 1);
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ContractedDisease_Event_RegisterSink
+namespace ContractedDisease { struct Event; }
+template void BSTEventSource<ContractedDisease::Event>::RegisterSink(BSTEventSink<ContractedDisease::Event>*);
 
 // @f4 0x140e0e3c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_RemoveFast {
-namespace Bleedout
-{
-    struct Event;
-}
-
-template <class T>
-class BSTEventSink;
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x140e0e3c0
-template <>
-void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    unsigned int tailCount = size - aiIndex - aiHowMany;
-    unsigned int moveCount = tailCount < aiHowMany ? tailCount : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<Bleedout::Event>*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_RemoveFast
+namespace Bleedout { struct Event; }
+template void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e0e420  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ContractedDisease {
-namespace ContractedDisease
-{
-    struct Event;
-}
-
-template <class T>
-class BSTEventSink;
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x140e0e420
-template <>
-void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    unsigned int tailCount = size - aiIndex - aiHowMany;
-    unsigned int moveCount = tailCount < aiHowMany ? tailCount : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<ContractedDisease::Event>*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ContractedDisease
+namespace ContractedDisease { struct Event; }
+template void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e0e4a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_Bleedout_Event_UnregisterSink {
-struct Functor {
-    void* vt;
-    void* arr;
-};
-
-struct BSTArray_BSTEventSink_Bleedout_Event__ptr {
-    void** pBuffer;
-    uint32_t iAllocSize;
-    uint32_t m0C;
-    uint32_t iSize;
-};
-
-struct BSTEventSource_Bleedout_Event {
-    BSSpinLock mLock;
-    BSTArray_BSTEventSink_Bleedout_Event__ptr arr08;
-    BSTArray_BSTEventSink_Bleedout_Event__ptr pPendingRegistersA;
-    BSTArray_BSTEventSink_Bleedout_Event__ptr arr38;
-    uint8_t cNotifying;
-};
-
-extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-extern "C" uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, Functor* f, uint32_t cap, uint32_t elemSize);
-extern "C" void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_RemoveFast(BSTArray_BSTEventSink_Bleedout_Event__ptr* arr, uint32_t idx, uint32_t n);
-extern "C" void BSTArrayBase_MoveItems(uint32_t* count, void** items, uint32_t idx, uint32_t newCount, uint32_t cnt, uint32_t elemSize);
-
-void BSTEventSource_Bleedout_Event_UnregisterSink(BSTEventSource_Bleedout_Event* self, void* pSink) {
-    if (!pSink) {
-        return;
-    }
-    self->mLock.Lock();
-    if (self->cNotifying > 0) {
-        BSTArray_BSTEventSink_Bleedout_Event__ptr* a = &self->arr38;
-        uint32_t n = a->iSize;
-        uint32_t idx = (uint32_t)-1;
-        for (uint32_t i = 0; i < n; ++i) {
-            if (idx != (uint32_t)-1) {
-                goto found_or_remove;
-            }
-            if (a->pBuffer[i] == pSink) {
-                idx = i;
-            }
-        }
-        if (idx != (uint32_t)-1) {
-            goto found_or_remove;
-        }
-        Functor f;
-        f.vt = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.arr = a;
-        uint32_t pos = BSTArrayBase_AddUninitialized(&a->iSize, &f, a->iAllocSize, 8);
-        if (pos != (uint32_t)-1) {
-            void** slot = &a->pBuffer[pos];
-            if (slot) {
-                *slot = pSink;
-            }
-        }
-    } else {
-        BSTArray_BSTEventSink_Bleedout_Event__ptr* a = &self->arr08;
-        uint32_t n = a->iSize;
-        uint32_t idx = (uint32_t)-1;
-        for (uint32_t i = 0; i < n; ++i) {
-            if (idx != (uint32_t)-1) {
-                break;
-            }
-            if (a->pBuffer[i] == pSink) {
-                idx = i;
-            }
-        }
-        if (idx != (uint32_t)-1) {
-            BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_RemoveFast(a, idx, 1);
-        }
-    }
-found_or_remove:
-    uint32_t n2 = self->pPendingRegistersA.iSize;
-    uint32_t idx2 = (uint32_t)-1;
-    for (uint32_t i = 0; i < n2; ++i) {
-        if (idx2 != (uint32_t)-1) {
-            break;
-        }
-        if (self->pPendingRegistersA.pBuffer[i] == pSink) {
-            idx2 = i;
-        }
-    }
-    if (idx2 != (uint32_t)-1) {
-        uint32_t rem = n2 - idx2 - 1;
-        uint32_t cnt = rem < 1 ? rem : 1;
-        BSTArrayBase_MoveItems(&self->pPendingRegistersA.iSize, self->pPendingRegistersA.pBuffer, idx2, n2 - cnt, cnt, 8);
-        --self->pPendingRegistersA.iSize;
-    }
-    self->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_Bleedout_Event_UnregisterSink
+namespace Bleedout { struct Event; }
+template void BSTEventSource<Bleedout::Event>::UnregisterSink(BSTEventSink<Bleedout::Event>*);
 
 // @f4 0x140e0e640  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ContractedDisease_Event_UnregisterSink {
-struct Functor {
-    void* vt;
-    void* arr;
-};
-
-struct BSTArray_BSTEventSink_ContractedDisease_Event__ptr {
-    void** pBuffer;
-    uint32_t iAllocSize;
-    uint32_t m0C;
-    uint32_t iSize;
-};
-
-struct BSTEventSource_ContractedDisease_Event {
-    BSSpinLock mLock;
-    BSTArray_BSTEventSink_ContractedDisease_Event__ptr arr08;
-    BSTArray_BSTEventSink_ContractedDisease_Event__ptr pPendingRegistersA;
-    BSTArray_BSTEventSink_ContractedDisease_Event__ptr arr38;
-    uint8_t cNotifying;
-};
-
-extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-extern "C" uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, Functor* f, uint32_t cap, uint32_t elemSize);
-extern "C" void BSTArray_RemoveFast_ContractedDisease(BSTArray_BSTEventSink_ContractedDisease_Event__ptr* arr, uint32_t idx, uint32_t n);
-extern "C" void BSTArrayBase_MoveItems(uint32_t* count, void** items, uint32_t idx, uint32_t newCount, uint32_t cnt, uint32_t elemSize);
-
-void BSTEventSource_ContractedDisease_Event_UnregisterSink(BSTEventSource_ContractedDisease_Event* self, void* pSink) {
-    if (!pSink) {
-        return;
-    }
-    self->mLock.Lock();
-    if (self->cNotifying > 0) {
-        BSTArray_BSTEventSink_ContractedDisease_Event__ptr* a = &self->arr38;
-        uint32_t n = a->iSize;
-        uint32_t idx = (uint32_t)-1;
-        for (uint32_t i = 0; i < n; ++i) {
-            if (idx != (uint32_t)-1) {
-                goto found_or_remove;
-            }
-            if (a->pBuffer[i] == pSink) {
-                idx = i;
-            }
-        }
-        if (idx != (uint32_t)-1) {
-            goto found_or_remove;
-        }
-        Functor f;
-        f.vt = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.arr = a;
-        uint32_t pos = BSTArrayBase_AddUninitialized(&a->iSize, &f, a->iAllocSize, 8);
-        if (pos != (uint32_t)-1) {
-            void** slot = &a->pBuffer[pos];
-            if (slot) {
-                *slot = pSink;
-            }
-        }
-    } else {
-        BSTArray_BSTEventSink_ContractedDisease_Event__ptr* a = &self->arr08;
-        uint32_t n = a->iSize;
-        uint32_t idx = (uint32_t)-1;
-        for (uint32_t i = 0; i < n; ++i) {
-            if (idx != (uint32_t)-1) {
-                break;
-            }
-            if (a->pBuffer[i] == pSink) {
-                idx = i;
-            }
-        }
-        if (idx != (uint32_t)-1) {
-            BSTArray_RemoveFast_ContractedDisease(a, idx, 1);
-        }
-    }
-found_or_remove:
-    uint32_t n2 = self->pPendingRegistersA.iSize;
-    uint32_t idx2 = (uint32_t)-1;
-    for (uint32_t i = 0; i < n2; ++i) {
-        if (idx2 != (uint32_t)-1) {
-            break;
-        }
-        if (self->pPendingRegistersA.pBuffer[i] == pSink) {
-            idx2 = i;
-        }
-    }
-    if (idx2 != (uint32_t)-1) {
-        uint32_t rem = n2 - idx2 - 1;
-        uint32_t cnt = rem < 1 ? rem : 1;
-        BSTArrayBase_MoveItems(&self->pPendingRegistersA.iSize, self->pPendingRegistersA.pBuffer, idx2, n2 - cnt, cnt, 8);
-        --self->pPendingRegistersA.iSize;
-    }
-    self->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ContractedDisease_Event_UnregisterSink
+namespace ContractedDisease { struct Event; }
+template void BSTEventSource<ContractedDisease::Event>::UnregisterSink(BSTEventSink<ContractedDisease::Event>*);
 
 // @f4 0x140e0e7e0  game/ai/Actor_Combat.cpp:3363
 namespace ns_hknpBSIgnorePoseBoundForActorsInFurnitureCollector_addHit {

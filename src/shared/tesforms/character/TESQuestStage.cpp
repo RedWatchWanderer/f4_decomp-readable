@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/character/TESQuestStage in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -1434,18 +1437,7 @@ int BSStorage_Write_unsigned_char(BSStorage* self, unsigned char akValue)
 }   // namespace ns_BSStorage_Write_unsigned_char
 
 // @f4 0x1405fa310  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor
+template BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1405fa340  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback {
@@ -1467,29 +1459,7 @@ uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedC
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback
 
 // @f4 0x1405fa400  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor {
-struct TESQuestStageItem;  // TESQuestStageItem
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>
-struct TESQuestStageItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESQuestStageItemPtrArray::BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor
+template BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1405fa450  shared/tesforms/world/TESObjectREFR_Events.h:96
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_StageItemFinishedCallback {

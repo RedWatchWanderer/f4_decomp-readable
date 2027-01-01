@@ -1,4 +1,7 @@
 // Functions of shared/formcomponents/BGSAttachParentArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -1154,15 +1157,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAttachParentArray(HashTable* table, const 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray
 
 // @f4 0x140048360  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(Task* task);
-void BSTArrayBase_ctor(uint64_t* state);
-
-Task* BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor(Task* task)
-{
-    BSTArrayHeapAllocator_ctor(task);
-    BSTArrayBase_ctor(&task->state);
-    return task;
-}
+template BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1400484f0  shared/tesforms/character/BGSKeyword.h:377
 namespace ns_BGSTypedKeywordValueArray_2_dtor {
@@ -1190,29 +1185,7 @@ void BGSTypedKeywordValueArray_2_dtor(BGSTypedKeywordValueArray_2* object)
 }   // namespace ns_BGSTypedKeywordValueArray_2_dtor
 
 // @f4 0x140048550  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor {
-struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleBGSKeywordUintArray::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1400485f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword {

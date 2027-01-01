@@ -1,4 +1,7 @@
 // Functions of game/interface/hud/HUDModes in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -1440,42 +1443,10 @@ void* HUDMode_QInvalid()
 }   // namespace ns_HUDMode_QInvalid
 
 // @f4 0x140a509f0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140a50a50  bscore/BSTArray.inl:43
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a50a80  game/interface/hud/HUDModes.h:33
 namespace ns_HUDModeType_ctor_HUDModes {

@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -73,6 +74,7 @@
 #include "BSFixedString.h"
 #include "layout/BSTList_BSGameSound.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
@@ -17158,46 +17160,12 @@ void* VolumeFadeDesc_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 }   // namespace ns_VolumeFadeDesc_scalar_deleting_dtor
 
 // @f4 0x141ae1230  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSAudioUtil {
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::Add(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent**>(data)[iindex]) BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>* const&);
 
 // @f4 0x141ae1290  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_Add {
-struct BSTSmallArrayUint2;  // BSTSmallArray<uint,2>
-
-// BSTArray<BSTSmallArray<uint,2>*, BSTArrayHeapAllocator>
-struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTSmallArrayUint2* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTSmallArrayUint2PtrArray::Add(BSTSmallArrayUint2* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTSmallArrayUint2*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTSmallArrayUint2**>(data)[iindex]) BSTSmallArrayUint2*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_Add
+template<class T0, int T1> class BSTSmallArray;
+template unsigned int BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::Add(BSTSmallArray<unsigned int,2>* const&);
 
 // @f4 0x141ae12f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add {
@@ -17242,36 +17210,7 @@ uint32_t BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArra
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x141ae1370  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSGameSound_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSGameSound*, BSScrapArrayAllocator>::Add(BSGameSound* const&);
 
 // @f4 0x141ae13d0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_Add {
@@ -17444,40 +17383,12 @@ bool BSTList<BSGameSound*, BSTListHeapAllocator>::AddFront(BSGameSound* const& a
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_AddFront
 
 // @f4 0x141ae15c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSAudioUtil {
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ae1600  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTSmallArray_2 {
-struct BSTSmallArrayUint2;  // BSTSmallArray<uint,2>
-
-// BSTArray<BSTSmallArray<uint,2>*, BSTArrayHeapAllocator>
-struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTSmallArrayUint2PtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTSmallArrayUint2*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTSmallArray_2
+template<class T0, int T1> class BSTSmallArray;
+template unsigned int BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ae1640  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized {
@@ -17507,23 +17418,7 @@ uint32_t Array::BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitiali
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x141ae1680  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_AddUninitialized {
-struct BSGameSound;  // BSGameSound
-class ScrapHeap;
-
-// BSTArray<BSGameSound*, BSScrapArrayAllocator>
-struct BSGameSoundPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSGameSoundPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSGameSound*));
-}
-}   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSGameSound*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141ae16c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_AddUninitialized {
@@ -17933,46 +17828,12 @@ void SndCallbackEntry::Call() const
 }   // namespace ns_SndCallbackEntry_Call
 
 // @f4 0x141ae1fb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSAudioUtil {
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141ae1fe0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_Clear {
-struct BSTSmallArrayUint2;  // BSTSmallArray<uint,2>
-
-// BSTArray<BSTSmallArray<uint,2>*, BSTArrayHeapAllocator>
-struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTSmallArrayUint2PtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_Clear
+template<class T0, int T1> class BSTSmallArray;
+template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141ae2010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear {
@@ -18014,30 +17875,7 @@ void BSTArray_BSGameSound_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_BSGameSoun
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x141ae2050  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSGameSound_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSGameSound_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Clear
+template void BSTArray<BSGameSound*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141ae2080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_Clear {

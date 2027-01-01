@@ -1,4 +1,9 @@
 // Functions of game/interface/UIBlurManager in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -12,6 +17,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BlurEvent_BlurEventType.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BlurEvent;
@@ -295,128 +301,19 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& a
 }   // namespace ns_IsInArray_BSTEventSink_BlurEvent
 
 // @f4 0x1412b8700  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412b8740  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BlurEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BlurEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BlurEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BlurEvent::BSTEventSource_BlurEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BlurEvent_ctor
+template BSTEventSource<BlurEvent>::BSTEventSource();
 
 // @f4 0x1412b8940  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBlurEventPtrArray::BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1412b89a0
-namespace ns_BSTEventSource_BlurEvent_dtor {
 // BSTEventSource_BlurEvent_dtor: destructor body of a record holding three simple arrays; destroys them from
 // last to first.
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* a_allocator);
-
-struct SimpleArray
-{
-    ~SimpleArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BlurEvent
-{
-    void BSTEventSource_BlurEvent_dtor();
-
-    void* unk00;
-    SimpleArray pSinksA;
-    SimpleArray pPendingRegistersA;
-    SimpleArray pPendingUnregistersA;
-};
-
-void BSTEventSource_BlurEvent::BSTEventSource_BlurEvent_dtor()
-{
-    pPendingUnregistersA.~SimpleArray();
-    pPendingRegistersA.~SimpleArray();
-    pSinksA.~SimpleArray();
-}
-}   // namespace ns_BSTEventSource_BlurEvent_dtor
+template BSTEventSource<BlurEvent>::~BSTEventSource();
 
 // @f4 0x1412b8aa0
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_dtor {
@@ -694,148 +591,10 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillS
 }   // namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent
 
 // @f4 0x1412b8e80  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BlurEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BlurEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BlurEvent_RegisterSink(BSTEventSource_BlurEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BlurEvent_RegisterSink
+template void BSTEventSource<BlurEvent>::RegisterSink(BSTEventSink<BlurEvent>*);
 
 // @f4 0x1412b9030  bscore/BSTArray.inl:1146
 template void BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1412b9090  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BlurEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BlurEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BlurEvent_UnregisterSink(BSTEventSource_BlurEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BlurEvent_UnregisterSink
+template void BSTEventSource<BlurEvent>::UnregisterSink(BSTEventSink<BlurEvent>*);

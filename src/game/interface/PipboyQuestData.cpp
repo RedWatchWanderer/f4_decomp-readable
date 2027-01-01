@@ -1,4 +1,8 @@
 // Functions of game/interface/PipboyQuestData in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -1788,41 +1792,10 @@ BSScrapArray_BSTTuple_TESQuest_unsigned_int* BSScrapArray_BSTTuple_TESQuest_unsi
 }   // namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_ctor
 
 // @f4 0x140c394c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_ctor {
-extern void BSTArrayBase_ctor(void*);
-
-// Record whose tail storage is handed to the allocator.
-struct BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator {
-    void* pScrapHeap;        // +0x00
-    void* pBuffer;        // +0x08
-    uint32_t uiAllocSize;     // +0x10
-    uint32_t unk14;     // +0x14
-    char slot18[1];     // +0x18, storage handed to the allocator
-};
-
-BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator* BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_ctor(BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator* rec)
-{
-    rec->pScrapHeap = 0;
-    rec->pBuffer = 0;
-    rec->uiAllocSize = 0;
-    BSTArrayBase_ctor(rec->slot18);
-    return rec;
-}
-}   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_ctor
+template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140c394f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c39580  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor {
@@ -1900,55 +1873,10 @@ void BSScrapArray_BSTTuple_TESQuest_unsigned_int::BSScrapArray_BSTTuple_TESQuest
 }   // namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_dtor
 
 // @f4 0x140c397e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_dtor
+template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140c39810  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_dtor {
-struct BGSInstancedQuestObjective;  // BGSInstancedQuestObjective
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>
-struct BGSInstancedQuestObjectiveArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSInstancedQuestObjectiveArray::BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c39850  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor {

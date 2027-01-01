@@ -1,4 +1,8 @@
 // Functions of game/misc/BGSImpactManager in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1469,44 +1473,16 @@ BSScrapArray_BGSFootstepSet_ptr* BSScrapArray_BGSFootstepSet_ctor(BSScrapArray_B
 }   // namespace ns_BSScrapArray_BGSFootstepSet_ctor
 
 // @f4 0x140d1c5a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor {
 // Object whose fields are anonymous in the game's type information.
-struct BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;      // +0x00
-    void* pBuffer;      // +0x08
-    uint32_t uiAllocSize;   // +0x10
-    void* unk18;      // +0x18
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor(BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* obj)
-{
-    obj->pScrapHeap = 0;
-    obj->pBuffer = 0;
-    obj->uiAllocSize = 0;
-    BSTArrayBase_ctor(&obj->unk18);
-    return obj;
-}
-}   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor
+template BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140d1c5d0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BGSImpactManager {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x18);
-    return fields;
-}
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_ctor_BGSImpactManager
+template BSTArray<ns_BSTArray_ctor_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140d1c6e0  game/misc/BGSImpactManager.cpp:689
 namespace ns_FindImpactEffectFunctor_ctor {
@@ -1547,55 +1523,15 @@ void BSScrapArray_BGSFootstepSet_ptr::BSScrapArray_BGSFootstepSet_dtor()
 }   // namespace ns_BSScrapArray_BGSFootstepSet_dtor
 
 // @f4 0x140d1c750  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor
+template BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140d1c780  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSImpactManager {
-struct BGSImpactManager_SoundHandlePool_HandleEntry;  // BGSImpactManager::SoundHandlePool::HandleEntry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>
-struct BGSImpactManager_SoundHandlePool_HandleEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSImpactManager();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSImpactManager_SoundHandlePool_HandleEntryArray::BSTArray_dtor_BGSImpactManager()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BGSImpactManager
+template BSTArray<ns_BSTArray_dtor_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140d1c830
 namespace ns_BGSImpactManager_SoundHandlePool_dtor {

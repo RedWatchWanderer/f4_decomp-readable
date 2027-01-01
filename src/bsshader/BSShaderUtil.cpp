@@ -1,4 +1,8 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -4644,32 +4648,8 @@ void* BSScrapArray_BSGraphics_TriShape_ctor(void* apThis)
 }   // namespace ns_BSScrapArray_BSGraphics_TriShape_ctor
 
 // @f4 0x142823e90  bscore/BSTArray.inl:72
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTArray of 8-byte items on the scrap heap.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    ScrapPointerArray* BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(uint32_t capacity, uint32_t count);
-};
-
-ScrapPointerArray* ScrapPointerArray::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize != 0) {
-        base.size = aiInitialSize;
-    }
-    return this;
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor
+namespace BSGraphics { class TriShape; }
+template BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x142823f20  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSShaderUtil {
@@ -4749,20 +4729,8 @@ void BSStaticArray_unsigned_int_dtor(layout::BSStaticArray_unsigned_int* apArg1)
 }   // namespace ns_BSStaticArray_unsigned_int_dtor
 
 // @f4 0x142824120  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor
+namespace BSGraphics { class TriShape; }
+template BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142824150  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSShaderUtil {

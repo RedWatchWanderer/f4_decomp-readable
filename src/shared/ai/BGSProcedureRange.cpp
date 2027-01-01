@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -4436,54 +4438,22 @@ BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedure
 
 // @f4 0x14001eac0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint {
-
-
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-struct OuterEac0 {
-    char pad[0x10];
-    char array[0x30];
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-OuterEac0* BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint(OuterEac0* self, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(self->array);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self->array, &functor, aiReserveSize, 0x1c);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint
+template BSTArray<ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint::WaypointRecord, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14001eb20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSProcedureRangeExecState(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
+};
 }   // namespace ns_BSTArray_ctor_BGSProcedureRangeExecState
+template BSTArray<ns_BSTArray_ctor_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14001eb40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BGSProcedureRange {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSProcedureRange(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BGSProcedureRange
+template BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14001ec00  bscore/bstbtree.h:1214
 namespace ns_BSTBTree_ctor_Setting {
@@ -5651,53 +5621,14 @@ void BSSimpleList_Setting_dtor(ListNode* list)
 
 // @f4 0x14001fc70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSProcedureRangeExecState {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSProcedureRangeExecState();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureRangeExecState_WaypointRecordArray::BSTArray_dtor_BGSProcedureRangeExecState()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BGSProcedureRangeExecState
+template BSTArray<ns_BSTArray_dtor_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14001fcb0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BGSProcedureRange {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSProcedureRange();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_BGSProcedureRange()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BGSProcedureRange
+template BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14001fcf0  bscore/BSTArray.h:835
 namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_dtor {
@@ -9595,26 +9526,7 @@ uint32_t BSPathingSolution_InsertPathingNode(void* self)
 }   // namespace ns_BSPathingSolution_InsertPathingNode
 
 // @f4 0x1400242e0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_InsertUninitialized {
-extern "C" uint32_t BSTArrayBase_InsertUninitialized(
-    BSTArrayBase* array,
-    BSTArrayBase::IAllocatorFunctor& allocator,
-    void* items,
-    uint32_t capacity,
-    uint32_t index,
-    uint32_t itemSize);
-
-// src: BSTArrayHeapAllocator insertion wrapper
-uint32_t InsertUninitialized72(BSTArrayHeapAllocator* allocator, uint32_t aiIndex)
-{
-    const uint32_t capacity = allocator->capacity;
-    void* const items = allocator->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
-    return BSTArrayBase_InsertUninitialized(
-        reinterpret_cast<BSTArrayBase*>(allocator + 1),
-        functor, items, capacity, aiIndex, 0x48);
-}
-}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140024370  game/ai/Actor.h:2411
 namespace ns_Actor_IsOnMount {

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicSingleTrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -915,32 +918,7 @@ const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const
 }
 
 // @f4 0x1404b9c40  bscore/BSTArray.inl:72
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack {
-struct UInt32HeapArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* elements);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* elements, BSTArrayBase::IAllocatorFunctor& allocator,
-                   uint32_t capacity, uint32_t elementSize);
-
-// src: reasoned name from initializing, reserving, and setting the size of a four-byte array.
-UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->elements);
-
-    array->elements.size = 0;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    const uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    if (BSTArrayBase_InitialReserve(&array->elements, allocator, capacity, sizeof(uint32_t)) && aiInitialSize) {
-        array->elements.size = aiInitialSize;
-    }
-    return array;
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack
+template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1404b9cf0  shared/audio/BGSAudio.h:90
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);

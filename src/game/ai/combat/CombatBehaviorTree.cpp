@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorTree in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -390,20 +393,7 @@ bool CombatBehaviorTree_lambda_765e1562_helper_func_cdecl(ManagedObject* const& 
 }   // namespace ns_CombatBehaviorTree_lambda_765e1562_helper_func_cdecl
 
 // @f4 0x1410c9b90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor
+template BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1410c9bb0  game/ai/combat/CombatBehaviorTreeNode.h:308
 namespace ns_CombatBehaviorTreeLinkNode_ctor {

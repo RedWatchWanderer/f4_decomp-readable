@@ -1,4 +1,8 @@
 // Functions of shared/nvflex/DebrisInstanceManager in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdio>
@@ -1071,30 +1075,7 @@ BSScrapArray_NiPointer_BSGeometry* BSScrapArray_NiPointer_BSGeometry::BSScrapArr
 }   // namespace ns_BSScrapArray_NiPointer_BSGeometry_ctor
 
 // @f4 0x1402649d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator* BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator* BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator::BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor
+template BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140264c60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_dtor {

@@ -12,38 +12,12 @@
 #include "shared/NativeBaseB.h"
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1424184f0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0 {
-struct Accelerometer : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (Accelerometer::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(bool& result);
-
-struct Value
-{
-    uint64_t unknown00;
-    uint64_t Bonus;
-    Accelerometer* value_VNumber;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0_bool(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext args = { vm, out, false };
-    (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(args.result);
-    if (!args.state->failed)
-    {
-        ResultSlot* slot = args.out;
-        bool flag = args.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_sensors::Accelerometer, 0, bool>; }}}
 
 // @f4 0x142418560  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:183
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits {
@@ -120,75 +94,10 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTra
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits
 
 // @f4 0x142418650  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t value_VNumber;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->value_VNumber;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_sensors::Accelerometer, 1, const Value, double>; }}}
 
 // @f4 0x1424186e0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer {
-struct Accelerometer : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (Accelerometer::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(bool& result);
-
-struct Value
-{
-    uint64_t unknown00;
-    uint64_t Bonus;
-    Accelerometer* value_VNumber;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext args = { vm, out, false };
-    (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(args.result);
-    if (!args.state->failed)
-    {
-        ResultSlot* slot = args.out;
-        bool flag = args.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_sensors::Accelerometer, 0, bool>; }}}
 
 // @f4 0x142418750  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);

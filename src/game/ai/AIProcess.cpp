@@ -1,4 +1,8 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -6965,26 +6969,13 @@ InitializedOwner* BSScrapArray_ObjectstoAcquire_ctor(InitializedOwner* self)
 
 // @f4 0x140e334b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor {
+struct ObjectstoAcquire {
+    uint64_t f[5];   // size 0x28
+};
+}   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
-
-struct BSTArray_ObjectstoAcquire_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_ObjectstoAcquire_BSScrapArrayAllocator* BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor(BSTArray_ObjectstoAcquire_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor::ObjectstoAcquire, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140e335a0  game/ai/AIProcess.h:289
 namespace ns_EquippedItem_ctor_BGSObjectInstance {

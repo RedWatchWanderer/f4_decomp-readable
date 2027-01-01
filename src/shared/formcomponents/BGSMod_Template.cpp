@@ -1,4 +1,7 @@
 // Functions of shared/formcomponents/BGSMod_Template in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -1844,29 +1847,8 @@ TESFullName::TESFullName()
 }
 
 // @f4 0x1400524d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor {
-struct BGSMod_Template_Item;  // BGSMod::Template::Item
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>
-struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor
+namespace BGSMod { namespace Template { class Item; } }
+template BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140052570  shared/formcomponents/BGSMod_Template.h:151
 namespace ns_BGSMod_Template_Item_dtor {

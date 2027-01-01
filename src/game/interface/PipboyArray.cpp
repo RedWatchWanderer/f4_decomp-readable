@@ -1,4 +1,7 @@
 // Functions of game/interface/PipboyArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
@@ -933,33 +936,10 @@ uint32_t BSBinarySerializer_Serialize_unsigned_int(layout::BSBinarySerializer* h
 }
 
 // @f4 0x140c04cf0  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+template BSTArray<PipboyValue*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c04d10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor
+template BSTArray<PipboyValue*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c04d50
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

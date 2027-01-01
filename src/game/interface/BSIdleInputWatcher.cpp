@@ -1,4 +1,10 @@
 // Functions of game/interface/BSIdleInputWatcher in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
@@ -17,6 +23,7 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct IdleInputEvent;
@@ -340,113 +347,16 @@ bool IsInArray_BSTEventSink_IdleInputEvent(const PointerArray* arArray, void* co
 }   // namespace ns_IsInArray_BSTEventSink_IdleInputEvent
 
 // @f4 0x1409e6420  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1409e6460  bscore/bstevent.h:126
-namespace ns_BSTEventSource_IdleInputEvent_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
-struct EventSinkArray {
-    EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_IdleInputEvent {
-public:
-    BSTEventSource_IdleInputEvent();
-    EventSourceSpinLock mLock;
-    EventSinkArray pSinksA;
-    EventSinkArray pPendingRegistersA;
-    EventSinkArray pPendingUnregistersA;
-    bool cNotifying;
-};
-
-// src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_IdleInputEvent_ctor
+template BSTEventSource<IdleInputEvent>::BSTEventSource();
 
 // @f4 0x1409e6570  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkIdleInputEvent;  // BSTEventSink<IdleInputEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkIdleInputEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkIdleInputEventPtrArray::BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1409e65d0
-namespace ns_BSTEventSource_IdleInputEvent_dtor {
-extern "C" void BSTArrayBase_dtor(void *base);
-extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
-
-struct ArrayStub
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_IdleInputEvent
-{
-    void *unk00;
-    ArrayStub first;
-    ArrayStub second;
-    ArrayStub third;
-
-    // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_IdleInputEvent_dtor();
-};
-
-static void DestroyOne(ArrayStub *array)
-{
-    if (array->allocator.data != 0) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-void BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent_dtor()
-{
-    DestroyOne(&this->third);
-    DestroyOne(&this->second);
-    DestroyOne(&this->first);
-}
-}   // namespace ns_BSTEventSource_IdleInputEvent_dtor
+template BSTEventSource<IdleInputEvent>::~BSTEventSource();
 
 // @f4 0x1409e66a0  game/interface/BSIdleInputWatcher.h:42
 namespace ns_BSIdleInputWatcher_dtor {
@@ -533,146 +443,7 @@ template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::Cl
 template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409e6910  bscore/bstevent.h:207
-namespace ns_BSTEventSource_IdleInputEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_IdleInputEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_IdleInputEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_IdleInputEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_IdleInputEvent_Notify
+template void BSTEventSource<IdleInputEvent>::Notify(const IdleInputEvent&);
 
 // @f4 0x1409e6c50  bscore/BSTArray.inl:1146
 template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorResource in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
@@ -1975,65 +1978,13 @@ int32_t SortedInsert_CombatBehaviorThread(SortedPointerArray* arArray, ArrayEntr
 }   // namespace ns_SortedInsert_CombatBehaviorThread
 
 // @f4 0x1410c71b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_CombatBehaviorResource {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_CombatBehaviorResource(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_CombatBehaviorResource
+template BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1410c71d0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_CombatBehaviorThread: construct the array allocator and base, then return it.
-void* BSTArray_ctor_CombatBehaviorThread(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1410c7240  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_CombatBehaviorThread {
-struct BSTTupleUintCombatBehaviorThread;  // BSTTuple<uint,CombatBehaviorThread*>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<uint,CombatBehaviorThread*>, BSTArrayHeapAllocator>
-struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_CombatBehaviorThread();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleUintCombatBehaviorThreadArray::BSTArray_dtor_CombatBehaviorThread()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_CombatBehaviorThread
+template BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1410c72d0
 namespace ns_CombatBehaviorResource_scalar_deleting_dtor {

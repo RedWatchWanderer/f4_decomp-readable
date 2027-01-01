@@ -1,4 +1,8 @@
 // Functions of shared/formcomponents/TESModel in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
@@ -1066,29 +1070,11 @@ BSScrapArray_BSResource_ID* BSScrapArray_BSResource_ID::BSScrapArray_BSResource_
 
 // @f4 0x140161860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BSResource_ID_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_BSResource_ID_BSScrapArrayAllocator* BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor();
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BSResource_ID_BSScrapArrayAllocator* BSTArray_BSResource_ID_BSScrapArrayAllocator::BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor::ID, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1401618c0
 namespace ns_BSScrapArray_BSResource_ID_dtor {
@@ -1116,29 +1102,11 @@ void BSResource_IDArrayScrap::BSScrapArray_BSResource_ID_dtor()
 
 // @f4 0x1401618f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSResource_ID_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor();
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSResource_ID_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSResource_ID_BSScrapArrayAllocator::BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor::ID, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140161960
 extern "C" {

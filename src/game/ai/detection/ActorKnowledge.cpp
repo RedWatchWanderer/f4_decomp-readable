@@ -1,4 +1,7 @@
 // Functions of game/ai/detection/ActorKnowledge in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -917,32 +920,10 @@ bool IsInArray_NiPointer_DetectionListener(BSTEventSinkMovementMessageUpdateRequ
 }   // namespace ns_IsInArray_NiPointer_DetectionListener
 
 // @f4 0x140f5ea20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140f5ea40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140f5ead0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor {

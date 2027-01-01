@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/objects/TESObjectTREE in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -19,6 +22,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESObjectTREE.h"
 #include "BSTArray.inl"
+#include "NiMatrix3.h"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -808,53 +812,14 @@ ConcreteFormFactory<TESObjectTREE, 40>::ConcreteFormFactory(const char* name)
 
 // @f4 0x140347b10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_dtor {
-struct BoneData;  // BoneData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BoneData, BSTArrayHeapAllocator>
-struct BoneDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BoneData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct BoneData {
+    uint64_t f[8];   // size 0x40
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BoneDataArray::BSTArray_BoneData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BoneData_BSTArrayHeapAllocator_dtor::BoneData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140347b50  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor {
-struct NiMatrix3;  // NiMatrix3
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiMatrix3, BSTArrayHeapAllocator>
-struct NiMatrix3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiMatrix3Array::BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor
+template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140347b90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_dtor {

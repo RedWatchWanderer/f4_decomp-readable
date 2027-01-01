@@ -8,6 +8,34 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTArrayConstIterator.h"
 
+#if defined(BSTARRAYCTORS_SPECIAL_MEMBERS)
+template<class T0, class T1> BSTArray<T0, T1>::BSTArray()
+{
+}
+
+template<class T0, class T1> BSTArray<T0, T1>::BSTArray(unsigned int auiReserveSize)
+{
+    InitialReserve(auiReserveSize);
+}
+
+template<class T0, class T1> BSTArray<T0, T1>::BSTArray(unsigned int auiReserveSize, unsigned int auiInitialSize)
+{
+    InitialSetup(auiReserveSize, auiInitialSize);
+}
+
+template<class T0, class T1> BSTArray<T0, T1>::BSTArray(const BSTArray& arCopy)
+{
+    InitialReserve(arCopy.size);
+    for (unsigned int i = 0; i < arCopy.size; ++i)
+        Add(arCopy[i]);
+}
+
+template<class T0, class T1> BSTArray<T0, T1>::~BSTArray()
+{
+    Clear(true);
+}
+#endif
+
 #if defined(BSTARRAYITERATORS_SPECIAL_MEMBERS)
 template<class T0, class T1> BSTArrayIterator<T0> BSTArray<T0, T1>::begin() { return BSTArrayIterator<T0>(size == 0 ? 0 : static_cast<T0*>(this->QBuffer())); }
 template<class T0, class T1> BSTArrayConstIterator<T0> BSTArray<T0, T1>::begin() const { return BSTArrayConstIterator<T0>(size == 0 ? 0 : static_cast<const T0*>(this->QBuffer())); }
@@ -23,6 +51,13 @@ template<class T0, class T1> void BSTArray<T0, T1>::ConstructDefaultItems(unsign
         new (pItem) T0;
         ++pItem;
     }
+}
+
+template<class T0, class T1> void BSTArray<T0, T1>::ConstructItems(unsigned int auiStartIndex, unsigned int auiCount, const T0& arItem)
+{
+    T0* pItem = static_cast<T0*>(this->QBuffer()) + auiStartIndex;
+    for (unsigned int i = 0; i < auiCount; ++i, ++pItem)
+        new (pItem) T0(arItem);
 }
 
 template<class T0, class T1> void BSTArray<T0, T1>::DestructItems(unsigned int auiStartIndex, unsigned int auiCount)

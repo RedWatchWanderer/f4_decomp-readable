@@ -30,6 +30,14 @@ public:
     using BSTArrayBase::InsertUninitialized;
     using BSTArrayBase::SetAllocSize;
 
+#if defined(BSTARRAYCTORS_SPECIAL_MEMBERS)
+    // opt-in, together with BSTARRAY_SPECIAL_MEMBERS (and BSSCRAPARRAY_SPECIAL_MEMBERS for scrap arrays), which give the bases their own
+    BSTArray();
+    explicit BSTArray(unsigned int auiReserveSize);
+    BSTArray(unsigned int auiReserveSize, unsigned int auiInitialSize);
+    BSTArray(const BSTArray& arCopy);
+    ~BSTArray();
+#endif
 #if defined(BSTARRAYITERATORS_SPECIAL_MEMBERS)
     // opt-in: many files loop over an array with begin and end functions of their own, which these members would hide
     BSTArrayIterator<T0> begin();
@@ -62,6 +70,7 @@ private:
     unsigned int AddUninitialized();
     bool InsertUninitialized(unsigned int auiIndex);
     void ConstructDefaultItems(unsigned int auiStartIndex, unsigned int auiCount);
+    void ConstructItems(unsigned int auiStartIndex, unsigned int auiCount, const T0& arItem);
     void DestructItems(unsigned int auiStartIndex, unsigned int auiCount);
     void MoveItems(unsigned int auiDestIndex, unsigned int auiSrcIndex, unsigned int auiCount);
     bool InitialReserve(unsigned int auiCount);

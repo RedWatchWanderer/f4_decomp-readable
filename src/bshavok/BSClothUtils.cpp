@@ -1,4 +1,7 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -3146,36 +3149,10 @@ BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ptr::BSScrapA
 }   // namespace ns_BSScrapArray_BSDynamicTriShape_ctor
 
 // @f4 0x141db13b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor {
-struct BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator* apThis)
-{
-	apThis->pScrapHeap = nullptr;
-	apThis->pBuffer = nullptr;
-	apThis->uiAllocSize = 0;
-	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
-	return reinterpret_cast<void**>(apThis);
-}
-}   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor
+template BSTArray<BSDynamicTriShape*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141db1440  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141db1490  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSClothUtils {
@@ -3507,53 +3484,14 @@ hkBitField::hkBitField(const hkBitField& other)
 
 // @f4 0x141db1e80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSClothUtils {
-struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>
-struct BSClothUtils_BSTransformSet_DeformationBoneArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSClothUtils();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct DeformationBone {
+    uint64_t f[8];   // size 0x40
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSClothUtils_BSTransformSet_DeformationBoneArray::BSTArray_dtor_BSClothUtils()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BSClothUtils
+template BSTArray<ns_BSTArray_dtor_BSClothUtils::DeformationBone, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db1ec0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor {
-struct NiPoint3A;  // NiPoint3A
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiPoint3A, BSTArrayHeapAllocator>
-struct NiPoint3AArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiPoint3AArray::BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor
+template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db1f30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor {

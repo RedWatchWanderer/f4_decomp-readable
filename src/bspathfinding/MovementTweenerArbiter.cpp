@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementTweenerArbiter in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -1591,51 +1594,10 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor(Cr
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor
 
 // @f4 0x1424f75c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor
+template BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1424f7760  bscore/BSTArray.inl:155
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void IMovementTweenerAgentPtrArray::BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor
+template BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1424f7860
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerArbiter {

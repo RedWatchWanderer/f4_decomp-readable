@@ -1,4 +1,9 @@
 // Functions of bsscript/BSScriptUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -59,6 +64,7 @@
 #include "layout/BSScript_StructTypeInfo.h"
 #include "layout/BSTSmartPointer_ObjectTypeInfo.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
+#include "BSTArray.inl"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -6362,26 +6368,13 @@ InitializedOwner* BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry
 
 // @f4 0x1427144f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ReadableStringTable {
+struct StringEntry {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_BSTArray_ctor_ReadableStringTable
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
-
-struct BSTArray {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray* BSTArray_ctor_ReadableStringTable(BSTArray* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_ReadableStringTable
+template BSTArray<ns_BSTArray_ctor_ReadableStringTable::StringEntry, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x142714520  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_ctor_ObjectTypeInfo {

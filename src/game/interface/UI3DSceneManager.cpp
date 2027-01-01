@@ -1,4 +1,6 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1332,71 +1334,16 @@ int32_t Find_NiPointer_ImageSpaceModifierInstance_BSTArray(BSTArray_NiPointer_Im
 }   // namespace ns_Find_NiPointer_ImageSpaceModifierInstance_BSTArray
 
 // @f4 0x1412b7870  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_MenuLight_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_MenuLight_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<MenuLight*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412b7890  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412b78b0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412b7940  bscore/BSTArray.inl:155
-namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_dtor {
-struct MenuLight;  // MenuLight
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<MenuLight*, BSTArrayHeapAllocator>
-struct MenuLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_MenuLight_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void MenuLightPtrArray::BSTArray_MenuLight_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_dtor
+template BSTArray<MenuLight*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1412b7980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor {
@@ -1437,29 +1384,7 @@ void BSTArray_NiPointer_ImageSpaceModifierInstance::BSTArray_NiPointer_ImageSpac
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1412b79f0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_dtor {
-struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>
-struct INTERFACE_LIGHT_SCHEMEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void INTERFACE_LIGHT_SCHEMEArray::BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_dtor
+template BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1412b7b10
 namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {

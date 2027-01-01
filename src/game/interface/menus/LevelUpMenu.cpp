@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/LevelUpMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
@@ -2052,18 +2055,7 @@ void BSGFxObject_make_unique_ptr_Movie_14(std_unique_ptr_BSGFxShaderFXTarget* ar
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
 // @f4 0x140b3b3c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu
+template BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140b3b3f0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor {
@@ -2144,21 +2136,7 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_ctor(LevelUpPromptReque
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor
 
 // @f4 0x140b3b510  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu
+template BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140b3b560
 namespace ns_nsLevelUpMenu_LevelUpPromptRequest_dtor {

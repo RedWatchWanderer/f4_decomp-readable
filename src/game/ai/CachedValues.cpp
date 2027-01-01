@@ -1,4 +1,7 @@
 // Functions of game/ai/CachedValues in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -785,43 +788,10 @@ void SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(BGSSaveFormBuffer* 
 }   // namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int
 
 // @f4 0x140e92830  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140e92860  bscore/BSTArray.inl:155
-namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor {
-struct CachedValueData;  // CachedValueData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<CachedValueData, BSTArrayHeapAllocator>
-struct CachedValueDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CachedValueDataArray::BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140e928c0  bscore/BSTArray.inl:1188
 template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::Clear(bool);

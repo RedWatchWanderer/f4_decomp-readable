@@ -5445,28 +5445,11 @@ template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocat
 
 // @f4 0x140caab70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end {
-struct BSTArray_EquippedItem_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    uint64_t pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unk14;
-    uint32_t iSize;
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_end(BSTArray_EquippedItem_BSScrapArrayAllocator* self, uint64_t* dest) {
-    uint32_t count = self->iSize;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t base = self->pBuffer;
-        uint64_t multiplier = static_cast<uint64_t>(count) * 5;
-        *dest = base + (multiplier << 3);
-    }
-
-    return dest;
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end::EquippedItem> BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end::EquippedItem, BSScrapArrayAllocator>::end();
 
 // @f4 0x142a9ad90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {

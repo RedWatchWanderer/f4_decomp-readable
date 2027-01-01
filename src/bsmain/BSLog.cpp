@@ -1,4 +1,7 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -796,43 +799,10 @@ uint32_t Find(BSLogPtrArray& arArray, BSLog*& arValue)
 }   // namespace ns_Find_BSLog_BSTArrayHeapAllocator_BSLog
 
 // @f4 0x141cf4dd0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSLog_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSLog_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<BSLog*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cf4e00  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_dtor {
-struct BSLog;  // BSLog
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSLog*, BSTArrayHeapAllocator>
-struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSLog_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSLogPtrArray::BSTArray_BSLog_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_dtor
+template BSTArray<BSLog*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cf4e80
 namespace ns_LogWriteThread_scalar_deleting_dtor {

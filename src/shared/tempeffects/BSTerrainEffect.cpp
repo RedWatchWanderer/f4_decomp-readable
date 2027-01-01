@@ -1,4 +1,7 @@
 // Functions of shared/tempeffects/BSTerrainEffect in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -33,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PositionPlayerEvent;
@@ -1221,28 +1225,11 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* a
 
 // @f4 0x14073cb50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor {
-struct ArrayStorage
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
+struct BoneAdjustment {
+    uint64_t f[8];   // size 0x40
 };
-
-struct BSTArray_BSTerrainEffect_BoneAdjustment
-{
-    ArrayStorage storage;
-    uint32_t count;
-};
-
-ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
-uint32_t* BSTArrayBase_ctor(uint32_t* count);
-
-BSTArray_BSTerrainEffect_BoneAdjustment* BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor(BSTArray_BSTerrainEffect_BoneAdjustment* array)
-{
-    BSTArrayHeapAllocator_ctor(&array->storage);
-    BSTArrayBase_ctor(&array->count);
-    return array;
-}
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor::BoneAdjustment, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14073cb90  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_ctor {
@@ -1267,28 +1254,11 @@ BSTerrainEffectFactory* BSTerrainEffectFactory_Construct(BSTerrainEffectFactory*
 
 // @f4 0x14073cc60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor {
-struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>
-struct BSTerrainEffect_BoneAdjustmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct BoneAdjustment {
+    uint64_t f[8];   // size 0x40
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTerrainEffect_BoneAdjustmentArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor::BoneAdjustment, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14073ccc0  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_dtor {
@@ -1829,74 +1799,7 @@ struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(flo
 template void BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14073d4e0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PositionPlayerEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PositionPlayerEvent_RegisterSink(BSTEventSource_PositionPlayerEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink
+template void BSTEventSource<PositionPlayerEvent>::RegisterSink(BSTEventSink<PositionPlayerEvent>*);
 
 // @f4 0x14073d690  bscore/BSTArray.inl:1146
 template void BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
@@ -1928,91 +1831,7 @@ struct BoneAdjustment {
 template bool BSTArray<ns_BSTArray_SetAllocSize_BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14073d750  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_PositionPlayerEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PositionPlayerEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_PositionPlayerEvent_UnregisterSink(BSTEventSource_PositionPlayerEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_PositionPlayerEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink
+template void BSTEventSource<PositionPlayerEvent>::UnregisterSink(BSTEventSink<PositionPlayerEvent>*);
 
 // @f4 0x142a64520  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSTerrainEffect {

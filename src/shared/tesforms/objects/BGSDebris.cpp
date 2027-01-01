@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/objects/BGSDebris in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
@@ -1064,17 +1067,11 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* apAVObject, Cont
 
 // @f4 0x1402ebe10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct ID {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor::ID, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402ebe30  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSDebris_91_ctor {
@@ -1167,28 +1164,11 @@ void BSSimpleList_BGSDebrisData_dtor(ListNode* list)
 
 // @f4 0x1402ebfb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor {
-struct BSResource_ID;  // BSResource::ID
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSResource::ID, BSTArrayHeapAllocator>
-struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSResource_IDArray::BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor::ID, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1402ebff0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSDebris_91_dtor {

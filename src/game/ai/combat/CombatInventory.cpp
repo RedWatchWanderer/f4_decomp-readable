@@ -8879,74 +8879,18 @@ void* CombatEquippedItem_scalar_deleting_dtor(layout::CombatEquippedItem* self, 
 }   // namespace ns_CombatEquippedItem_scalar_deleting_dtor
 
 // @f4 0x14104adb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::Add(CombatInventoryItem* const&);
 
 // @f4 0x14104ae20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_AddUninitialized {
-struct CombatInventoryItem;  // CombatInventoryItem
-class ScrapHeap;
-
-// BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>
-struct CombatInventoryItemPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatInventoryItemPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatInventoryItem*));
-}
-}   // namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14104ae60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatInventoryResourceManager {
-struct CombatInventoryResourceManager_ActorValueEntry;  // CombatInventoryResourceManager::ActorValueEntry
-class ScrapHeap;
-
-// BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>
-struct CombatInventoryResourceManager_ActorValueEntryArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ActorValueEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatInventoryResourceManager_ActorValueEntryArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatInventoryResourceManager::ActorValueEntry) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CombatInventoryResourceManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14104aea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatInventoryItem {
@@ -9056,30 +9000,7 @@ uint8_t CombatInventoryItemSlot::CombatInventoryItemSlot_CheckRequiredSlots(uint
 }   // namespace ns_CombatInventoryItemSlot_CheckRequiredSlots
 
 // @f4 0x14104b0f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Clear
+template void BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14104b120  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CombatInventoryItem {
@@ -9138,29 +9059,11 @@ void NiCamera::BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator
 
 // @f4 0x14104b190  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CombatInventoryResourceManager {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct ActorValueEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_CombatInventoryResourceManager(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_CombatInventoryResourceManager(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_CombatInventoryResourceManager
+template void BSTArray<ns_BSTArray_Clear_CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14104b1c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Clear {
@@ -9941,25 +9844,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash(void* self, voi
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash
 
 // @f4 0x14104bdc0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_CombatInventoryItem_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_CombatInventoryItem_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14104be00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatInventoryItem {

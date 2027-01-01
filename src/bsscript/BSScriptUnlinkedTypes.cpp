@@ -1,4 +1,7 @@
 // Functions of bsscript/BSScriptUnlinkedTypes in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -4035,25 +4038,11 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableScrapAllocator_BSTScatter
 
 // @f4 0x142791140  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct Argument {
+    uint32_t f[3];   // size 0xc
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_ctor::Argument, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427911c0  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_unsigned_int_ctor {
@@ -4606,82 +4595,16 @@ void ScrapArray::BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor()
 }   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor
 
 // @f4 0x1427918f0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_FunctionDebugInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_FunctionDebugInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_FunctionDebugInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_FunctionDebugInfo
+namespace BSScript { namespace UnlinkedTypes { struct FunctionDebugInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::FunctionDebugInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791920  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo
+namespace BSScript { namespace UnlinkedTypes { struct PropertyGroupInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::PropertyGroupInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791950  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_StructOrderInfo {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_StructOrderInfo();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_StructOrderInfo()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_StructOrderInfo
+namespace BSScript { namespace UnlinkedTypes { struct StructOrderInfo; } }
+template BSTArray<BSScript::UnlinkedTypes::StructOrderInfo*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142791980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor {

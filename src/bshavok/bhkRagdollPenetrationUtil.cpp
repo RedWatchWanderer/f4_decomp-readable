@@ -1,4 +1,7 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1391,29 +1394,8 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor(void* apA
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x141db7900  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil {
-struct BhkRagdollPenetrationUtil_ConstrainedSystem;  // bhkRagdollPenetrationUtil::ConstrainedSystem
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>
-struct BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_bhkRagdollPenetrationUtil();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray::BSTArray_dtor_bhkRagdollPenetrationUtil()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil
+namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil { struct ConstrainedSystem; }   // bhkRagdollPenetrationUtil::ConstrainedSystem
+template BSTArray<ns_BSTArray_dtor_bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db7940  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil {

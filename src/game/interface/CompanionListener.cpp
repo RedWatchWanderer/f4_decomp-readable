@@ -1,4 +1,10 @@
 // Functions of game/interface/CompanionListener in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -25,6 +31,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -714,142 +721,17 @@ void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* arEvent) {
 }   // namespace ns_BSTGlobalEvent_Notify_CompanionMenuEnabled
 
 // @f4 0x140a006f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor {
-// BSTArrayHeapAllocator and BSTArrayBase constructors (not declared in BSTArray.h yet).  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// An array: the heap block first, then the element count.  src: modding community (BSTArray layout)
-struct ArrayHolder {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    ArrayHolder* BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor();
-};
-
-// Constructs an empty array.
-ArrayHolder* ArrayHolder::BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor()
-{
-    BSTArrayHeapAllocator_ctor(&heap);
-    BSTArrayBase_ctor(&base);
-    return this;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a00730  bscore/bstevent.h:126
-namespace ns_BSTEventSource_CompanionMenuEnabled_ctor {
 // The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_CompanionMenuEnabled {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_CompanionMenuEnabled();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_CompanionMenuEnabled::BSTEventSource_CompanionMenuEnabled() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_CompanionMenuEnabled_ctor
+template BSTEventSource<CompanionMenuEnabled>::BSTEventSource();
 
 // @f4 0x140a00940  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkCompanionMenuEnabled;  // BSTEventSink<CompanionMenuEnabled>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCompanionMenuEnabledPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkCompanionMenuEnabledPtrArray::BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140a009a0
-namespace ns_BSTEventSource_CompanionMenuEnabled_dtor {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-};
-
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage) throw();
-void BSTArrayBase_dtor(uint32_t* count) throw();
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage) throw();
-
-struct ManagedArray
-{
-    ArrayStorage storage;
-    uint32_t count;
-
-    __forceinline ~ManagedArray() throw()
-    {
-        if (storage.entries)
-        {
-            BSTArrayHeapAllocator_Deallocate(&storage);
-            count = 0;
-        }
-        BSTArrayBase_dtor(&count);
-        BSTArrayHeapAllocator_dtor(&storage);
-    }
-};
-
-struct ArrayBundle
-{
-    void* owner;
-    ManagedArray pSinksA;
-    ManagedArray pPendingRegistersA;
-    ManagedArray pPendingUnregistersA;
-
-    __forceinline ~ArrayBundle() throw() {}
-    void BSTEventSource_CompanionMenuEnabled_dtor();
-};
-
-void ArrayBundle::BSTEventSource_CompanionMenuEnabled_dtor()
-{
-    this->ArrayBundle::~ArrayBundle();
-}
-}   // namespace ns_BSTEventSource_CompanionMenuEnabled_dtor
+template BSTEventSource<CompanionMenuEnabled>::~BSTEventSource();
 
 // @f4 0x140a00a70
 namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_dtor {
@@ -1096,146 +978,7 @@ void BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase::KillSDM()
 template void BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a00df0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_CompanionMenuEnabled_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_CompanionMenuEnabled;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CompanionMenuEnabled* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_CompanionMenuEnabled {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CompanionMenuEnabled::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_CompanionMenuEnabled_Notify
+template void BSTEventSource<CompanionMenuEnabled>::Notify(const CompanionMenuEnabled&);
 
 // @f4 0x140a010f0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent {

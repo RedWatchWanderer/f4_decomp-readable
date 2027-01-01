@@ -10050,66 +10050,27 @@ void NiCamera::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear(bool
 
 // @f4 0x1408b6ee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdge;  // CombatCoverEdge
-
-// BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>
-struct CombatCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdge {
+    uint64_t f[11];   // size 0x58
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear::CombatCoverEdge, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdgeLocation;  // CombatCoverEdgeLocation
-
-// BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>
-struct CombatCoverEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeLocation {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_Clear::CombatCoverEdgeLocation, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear {
-struct CombatCoverEdgeSegment;  // CombatCoverEdgeSegment
-
-// BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
-struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeSegment {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverEdgeSegmentArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Clear::CombatCoverEdgeSegment, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6f70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear {

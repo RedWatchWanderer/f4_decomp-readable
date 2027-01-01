@@ -1,4 +1,7 @@
 // Functions of bsshader/BSShaderManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
@@ -2015,36 +2018,11 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject*
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor
 
 // @f4 0x1427d7f10  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor
+template BSTArray<BSGeometry*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427d7f30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor
+class BSShaderTextureSet;
+template BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427d7f50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_ctor {
@@ -2098,54 +2076,11 @@ Setting::Setting(void* apID, void* apString)
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_BSShaderManager
 
 // @f4 0x1427d8260  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor {
-struct BSGeometry;  // BSGeometry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSGeometry*, BSTArrayHeapAllocator>
-struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSGeometryPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor
+template BSTArray<BSGeometry*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427d82a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSShaderTextureSetPtrArray::BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor
+class BSShaderTextureSet;
+template BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427d82e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor {

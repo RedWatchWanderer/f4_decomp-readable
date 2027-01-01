@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/character/BGSScene in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -7878,32 +7881,10 @@ void BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel
 
 // @f4 0x140593d00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140593d20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1405940b0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_SceneResultsCallBack {
@@ -7956,54 +7937,10 @@ ConcreteFormFactory<BGSScene, 126>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSScene_126_ctor
 
 // @f4 0x1405943e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor {
-struct BGSSceneAction;  // BGSSceneAction
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>
-struct BGSSceneActionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSSceneActionPtrArray::BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140594420  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor {
-struct BGSScenePhase;  // BGSScenePhase
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>
-struct BGSScenePhasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSScenePhasePtrArray::BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSScenePhase_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140594560  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator {

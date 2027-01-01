@@ -1,4 +1,8 @@
 // Functions of shared/misc/BGSConstructFormsInAllFilesMap in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -3957,18 +3961,7 @@ BSScrapArray_OffsetData* BSScrapArray_OffsetData_ctor(BSScrapArray_OffsetData* o
 }   // namespace ns_BSScrapArray_OffsetData_ctor
 
 // @f4 0x14017bdf0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor
+template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14017be10  bscore/BSTArray.inl:72
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_ctor {
@@ -4100,55 +4093,10 @@ void OffsetDataArrayScrap::BSScrapArray_OffsetData_dtor()
 }   // namespace ns_BSScrapArray_OffsetData_dtor
 
 // @f4 0x14017c640  bscore/BSTArray.inl:155
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor {
-struct ConstructFormData;  // ConstructFormData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ConstructFormData, BSTArrayHeapAllocator>
-struct ConstructFormDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void ConstructFormDataArray::BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor
+template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14017c680  bscore/BSTArray.inl:155
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_dtor {
-struct BSTArray_OffsetData_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_OffsetData_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_OffsetData_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_OffsetData_BSScrapArrayAllocator::BSTArray_OffsetData_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_dtor
+template BSTArray<OffsetData, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14017c840  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSConstructCellBlocksMap {

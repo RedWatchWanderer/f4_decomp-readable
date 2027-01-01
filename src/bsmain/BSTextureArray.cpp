@@ -1,4 +1,7 @@
 // Functions of bsmain/BSTextureArray in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1642,18 +1645,8 @@ BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
 }   // namespace ns_BSBTreeFile_BPTree_ctor_MasterTexture
 
 // @f4 0x141ce79e0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+namespace BSTextureArray { class MasterTexture; }
+template BSTArray<BSTextureArray::MasterTexture*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141ce7a60  bscore/BSTArray.inl:43
 extern "C" {
@@ -1857,80 +1850,20 @@ void BSScrapArray_BSTextureArray_MasterTexture_ptr::BSScrapArray_BSTextureArray_
 }   // namespace ns_BSScrapArray_BSTextureArray_MasterTexture_dtor
 
 // @f4 0x141ce8470  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSTextureArray_MasterTexture_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSTextureArray_MasterTexture_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSTextureArray_MasterTexture_ptr_BSScrapArrayAllocator::BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_dtor
+namespace BSTextureArray { class MasterTexture; }
+template BSTArray<BSTextureArray::MasterTexture*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141ce84a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_dtor {
-struct BSTextureArray_MasterTexture;  // BSTextureArray::MasterTexture
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTextureArray::MasterTexture*, BSTArrayHeapAllocator>
-struct BSTextureArray_MasterTexturePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTextureArray_MasterTexturePtrArray::BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_dtor
+namespace BSTextureArray { class MasterTexture; }
+template BSTArray<BSTextureArray::MasterTexture*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141ce84e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_VirtualToPhysicalEntry {
-struct BSTextureArray_MasterTexture_VirtualToPhysicalEntry;  // BSTextureArray::MasterTexture::VirtualToPhysicalEntry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>
-struct BSTextureArray_MasterTexture_VirtualToPhysicalEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_VirtualToPhysicalEntry();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct VirtualToPhysicalEntry {
+    uint64_t f[4];   // size 0x20
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTextureArray_MasterTexture_VirtualToPhysicalEntryArray::BSTArray_dtor_VirtualToPhysicalEntry()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_VirtualToPhysicalEntry
+template BSTArray<ns_BSTArray_dtor_VirtualToPhysicalEntry::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141ce8520  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTextureArray_MasterTexture {

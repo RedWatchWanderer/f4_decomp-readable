@@ -1,4 +1,7 @@
 // Functions of bsshader/shaders/BSLightingShaderProperty in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -1698,43 +1701,10 @@ uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* aData, uint32_t aIniti
 }
 
 // @f4 0x1427cfed0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiColor_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiColor_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427cff10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_dtor {
-struct NiColor;  // NiColor
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiColor_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiColorArray::BSTArray_NiColor_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_dtor
+template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427cffa0
 extern int MemoryManager_Instance_uiinitFence;

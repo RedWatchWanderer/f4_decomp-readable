@@ -1,4 +1,7 @@
 // Functions of bsshader/BSMeshCombiner in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -1210,35 +1213,19 @@ int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject,
 
 // @f4 0x14283fa90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ShapeData {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_ShapeData: construct the array allocator and base, then return it.
-void* BSTArray_ctor_ShapeData(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
+};
 }   // namespace ns_BSTArray_ctor_ShapeData
+template BSTArray<ns_BSTArray_ctor_ShapeData::ShapeData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14283fab0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct ShapeEntry {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor::ShapeEntry, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14283fb10  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BSTriShape {
@@ -1585,30 +1572,11 @@ DescEntry::DescEntry()
 
 // @f4 0x142840110  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ShapeData {
-// The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
-
-struct BGSProcedureBase_ParameterArray_Parameter;  // BGSProcedureBase::ParameterArray::Parameter
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_ShapeData();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_dtor_ShapeData()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_ShapeData
+template BSTArray<ns_BSTArray_dtor_ShapeData::ShapeData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1428401b0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_BSTriShape {

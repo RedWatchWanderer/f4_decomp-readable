@@ -1,4 +1,8 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1790,32 +1794,10 @@ InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
 }   // namespace ns_BSScrapArray_TESLoadScreen_ctor
 
 // @f4 0x14129b610  bscore/BSTArray.inl:43
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
+template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14129b640  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor
+template BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14129b660  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor {
@@ -1868,55 +1850,10 @@ void BSScrapArray_TESLoadScreen_ptr::BSScrapArray_TESLoadScreen_dtor()
 }   // namespace ns_BSScrapArray_TESLoadScreen_dtor
 
 // @f4 0x14129b710  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator::BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor
+template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14129b740  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor {
-struct TESLoadScreen;  // TESLoadScreen
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESLoadScreenPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor
+template BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14129b7c0  game/interface/menus/LoadingMenu.cpp:600
 namespace ns_CollectGoodLoadingScreensFunctor_operator_call {

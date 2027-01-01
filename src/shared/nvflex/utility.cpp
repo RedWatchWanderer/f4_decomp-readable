@@ -1,4 +1,7 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -831,62 +834,14 @@ void rotateDirection(const hkMxVectorf4& mat, const hkMxVectorf4& vIn, hkMxVecto
 
 // @f4 0x14027dd80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct Triangle {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor::Triangle, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14027dda0  bscore/BSTArray.inl:72
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint {
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-
-struct BSTArrayAllocatorFunctorVtbl {
-    void* entry0;
-};
-
-extern "C" BSTArrayAllocatorFunctorVtbl BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-struct BSTArray_NiPoint3 {
-    uint64_t pBuffer;
-    uint32_t iAllocSize;
-    uint32_t unk0c;
-    uint32_t iSize;
-};
-
-extern "C" BSTArray_NiPoint3* BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint(BSTArray_NiPoint3* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->iSize);
-
-    void* vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-    uint32_t count = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
-    self->iSize = 0;
-
-    struct {
-        void* vtable;
-        BSTArray_NiPoint3* allocator;
-    } functor;
-    functor.vtable = vtable;
-    functor.allocator = self;
-
-    bool ok = BSTArrayBase_InitialReserve(&self->iSize, &functor, count, 0xc);
-
-    if (ok && aiInitialSize != 0) {
-        self->iSize = aiInitialSize;
-    }
-    return self;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPoint3, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x14027e230  Havok/common/base/math/quaternion/hkQuaternionf.inl:44
 void hkQuaternionf_set(void* apThis);
@@ -955,28 +910,11 @@ hknpShapeCollectorWithInplaceTriangle::hknpShapeCollectorWithInplaceTriangle()
 
 // @f4 0x14027e2d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NVFlex_TriangleArray::BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor::Triangle, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14027e350  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint {
