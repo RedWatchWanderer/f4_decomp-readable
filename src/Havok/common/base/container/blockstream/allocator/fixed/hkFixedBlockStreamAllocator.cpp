@@ -240,7 +240,6 @@ void hkFixedBlockStreamAllocator_clear(int64_t self)
   *(uint32_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_freeList_m_size = 0;
   *(uint32_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_capacity = 0;
   *(uint64_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_blocks = 0;
-  return;
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_clear
 
@@ -498,11 +497,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hkBlockStreamBase_Block(uint64_t ptr)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
-  return;
 }
 }   // namespace ns_hkAlignedDeallocate_hkBlockStreamBase_Block
 

@@ -28,7 +28,6 @@ void hkThread_joinThread();
 void hkThread_dtor(void)
 {
     hkThread_joinThread();
-    return;
 }
 }   // namespace ns_hkThread_dtor
 
@@ -72,7 +71,6 @@ void hkThread_joinThread(hkThread* self)
     CloseHandle((void *)(self->m_thread));
     self->m_thread = 0;
   }
-  return;
 }
 }   // namespace ns_hkThread_joinThread
 

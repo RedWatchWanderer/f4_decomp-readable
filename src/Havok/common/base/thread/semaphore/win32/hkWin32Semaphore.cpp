@@ -76,7 +76,6 @@ void hkSemaphore_acquire_hkWin32Semaphore();
 void hkSemaphore_acquire_hkWin32Semaphore_2(void)
 {
     hkSemaphore_acquire_hkWin32Semaphore();
-    return;
 }
 
 // @f4 0x1418e7320  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:134
@@ -85,5 +84,4 @@ void hkSemaphore_release_hkWin32Semaphore();
 void hkSemaphore_release_hkWin32Semaphore_2(void)
 {
     hkSemaphore_release_hkWin32Semaphore();
-    return;
 }

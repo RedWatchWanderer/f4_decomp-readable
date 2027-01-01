@@ -1183,11 +1183,10 @@ void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t t,u
       if (t != 0) {
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor((uint64_t)(t + 8), hkStringMapOperations());
       }
-      t = t + 0x20;
-      value1 = value1 - 1;
+      t += 0x20;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x1418b5930  Havok/common/base/container/array/hkArrayUtil.inl:66

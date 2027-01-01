@@ -75,7 +75,6 @@ extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, u
 void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseLocal,uint64_t poseModelOut)
 {
   hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
-  return;
 }
 
 // @f4 0x1418853d0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:33
@@ -115,7 +114,6 @@ extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, u
 void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseModel,uint64_t poseLocalOut)
 {
   hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
-  return;
 }
 
 // @f4 0x141885580  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:72
@@ -916,7 +914,7 @@ static __forceinline void bf_andWith(BF& ret, const BF& a)
     int len = a.m_words.getSize();
     while ( len-- )
     {
-        wThis[len] = wThis[len] & wOther[len];
+        wThis[len] &= wOther[len];
     }
 }
 
@@ -927,7 +925,7 @@ static __forceinline void bf_orWith(BF& ret, const BF& a)
     int len = a.m_words.getSize();
     while ( len-- )
     {
-        wThis[len] = wThis[len] | wOther[len];
+        wThis[len] |= wOther[len];
     }
 }
 

@@ -109,7 +109,7 @@ void StringPinner::pin(InternString* str) {
             m_currentNode = n;
             m_nextStringsPlace = n->m_strings;
         } else {
-            m_nextStringsPlace = m_nextStringsPlace + 1;
+            ++m_nextStringsPlace;
         }
     }
 }
@@ -162,9 +162,7 @@ extern void hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(void);
 
 uint64_t hkbInternal_hks_HksDynamicVector_pop_ExpDescription(int64_t self)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(self + 0x3b0);
+  uint64_t value1 = *(uint64_t *)(self + 0x3b0);
   hkbInternal_hks_HksDynamicVector_decrement_ExpDescription();
   return value1;
 }
@@ -2196,7 +2194,6 @@ void hkbInternal_hks_ChunkVisitor_pre_InternString(int64_t *self,layout::hks_Int
     return;
   }
                      ((Callback0V)(*(uint64_t *)(*self + 0x4f0)))();
-  return;
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_InternString
 
@@ -2734,25 +2731,21 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(layout::hks_MemoryAll
   if (obj->m_records != 0) {
     value1 = ((reinterpret_cast<int64_t>(obj->m_lastrecord) - reinterpret_cast<int64_t>(obj->m_records)) / 0x18) * 0x18;
     if (value1 != 0) {
-      self->m_bytes[1] = self->m_bytes[1] + value1;
-      self->m_count[1] = self->m_count[1] + 1;
+      self->m_bytes[1] += value1;
+      ++self->m_count[1];
     }
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_CallStack
 
 // @f4 0x141a5bb50  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:109
 void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(layout::hks_MemoryAllocationsByType* self,int64_t obj)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(obj + 0x98) * 8;
+  int64_t value1 = *(int64_t *)(obj + 0x98) * 8;
   if (value1 != 0) {
-    self->m_bytes[5] = self->m_bytes[5] + value1;
-    self->m_count[5] = self->m_count[5] + 1;
+    self->m_bytes[5] += value1;
+    ++self->m_count[5];
   }
-  return;
 }
 
 // @f4 0x141a5bb70  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:121
@@ -2849,10 +2842,9 @@ struct HksClosure { unsigned __int64 m_flags; };   // the members used here
 void hkbInternal_hks_MemoryAllocationsByType_pre_HksClosure(layout::hks_MemoryAllocationsByType* self,HksClosure* obj)
 {
   if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
-    self->m_bytes[14] = self->m_bytes[14] + (obj->m_flags >> 10);
-    self->m_count[14] = self->m_count[14] + 1;
+    self->m_bytes[14] += (obj->m_flags >> 10);
+    ++self->m_count[14];
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_HksClosure
 
@@ -2873,10 +2865,9 @@ namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_Method {
 void hkbInternal_hks_MemoryAllocationsByType_pre_Method(layout::hks_MemoryAllocationsByType* self,layout::hks_Method* obj)
 {
   if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
-    self->m_bytes[16] = self->m_bytes[16] + (obj->m_flags >> 10);
-    self->m_count[16] = self->m_count[16] + 1;
+    self->m_bytes[16] += (obj->m_flags >> 10);
+    ++self->m_count[16];
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_Method
 
@@ -2901,10 +2892,9 @@ struct cclosure { unsigned __int64 m_flags; };   // the members used here
 void hkbInternal_hks_MemoryAllocationsByType_pre_cclosure(layout::hks_MemoryAllocationsByType* self,cclosure* obj)
 {
   if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
-    self->m_bytes[13] = self->m_bytes[13] + (obj->m_flags >> 10);
-    self->m_count[13] = self->m_count[13] + 1;
+    self->m_bytes[13] += (obj->m_flags >> 10);
+    ++self->m_count[13];
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_cclosure
 
@@ -2913,10 +2903,9 @@ namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_lua_State {
 void hkbInternal_hks_MemoryAllocationsByType_pre_lua_State(layout::hks_MemoryAllocationsByType* self,layout::hkbInternal_lua_State* obj)
 {
   if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
-    self->m_bytes[0] = self->m_bytes[0] + (obj->m_flags >> 10);
-    self->m_count[0] = self->m_count[0] + 1;
+    self->m_bytes[0] += (obj->m_flags >> 10);
+    ++self->m_count[0];
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_lua_State
 
@@ -2968,19 +2957,16 @@ void MemoryAllocationsByType::hkbInternal_hks_MemoryAllocationsByType_pre_LuaPlu
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_StructInst {
 void hkbInternal_hks_MemoryAllocationsByType_pre_StructInst(int64_t self,uint64_t *obj)
 {
-  int64_t value1;
-
-  if ((obj != (uint64_t *)0x0) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + (*obj >> 10);
-    *(int64_t *)(self + 0x130) = *(int64_t *)(self + 0x130) + 1;
+  if ((obj != nullptr) && ((*obj >> 10) != 0)){
+    *(int64_t *)(self + 0x78) += (*obj >> 10);
+    ++*(int64_t *)(self + 0x130);
   }
-  value1 = (uint64_t)*(uint8_t *)((int64_t)obj[3] + *(int64_t *)obj[3] * 0x18 + 0x19) * 8 +
+  int64_t value1 = (uint64_t)*(uint8_t *)((int64_t)obj[3] + *(int64_t *)obj[3] * 0x18 + 0x19) * 8 +
           0x18;
   if (value1 != 0) {
-    *(int64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + value1;
-    *(int64_t *)(self + 0x130) = *(int64_t *)(self + 0x130) + 1;
+    *(int64_t *)(self + 0x78) += value1;
+    ++*(int64_t *)(self + 0x130);
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_StructInst
 
@@ -2991,10 +2977,9 @@ struct UpValue { unsigned __int64 m_flags; };   // the members used here
 void hkbInternal_hks_MemoryAllocationsByType_pre_UpValue(layout::hks_MemoryAllocationsByType* self,UpValue* obj)
 {
   if ((obj != 0) && ((obj->m_flags >> 10) != 0)){
-    self->m_bytes[15] = self->m_bytes[15] + (obj->m_flags >> 10);
-    self->m_count[15] = self->m_count[15] + 1;
+    self->m_bytes[15] += (obj->m_flags >> 10);
+    ++self->m_count[15];
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_UpValue
 
@@ -4335,7 +4320,7 @@ int hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_push(int64_t self,uint32
 {
   **(uint32_t **)(self + 0x438) = *obj;
   hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_increment();
-  return *(int *)(self + 0x440) + -1;
+  return *(int *)(self + 0x440) - 1;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_push
 
@@ -4346,7 +4331,7 @@ int hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_push(int64_t sel
 {
   **(uint64_t **)(self + 0x78) = *obj;
   hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_increment();
-  return *(int *)(self + 0x80) + -1;
+  return *(int *)(self + 0x80) - 1;
 }
 
 // @f4 0x141a5c2e0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:353
@@ -4354,9 +4339,7 @@ extern void hkbInternal_hks_HksDynamicVector_increment_Action(void);
 
 int hkbInternal_hks_HksDynamicVector_push_Preprocessor(int64_t self,uint64_t *obj)
 {
-  uint64_t *value1;
-
-  value1 = *(uint64_t **)(self + 0x638);
+  uint64_t *value1 = *(uint64_t **)(self + 0x638);
   *value1 = *obj;
   value1[1] = obj[1];
   value1[2] = obj[2];
@@ -4364,7 +4347,7 @@ int hkbInternal_hks_HksDynamicVector_push_Preprocessor(int64_t self,uint64_t *ob
   value1[4] = obj[4];
   value1[5] = obj[5];
   hkbInternal_hks_HksDynamicVector_increment_Action();
-  return *(int *)(self + 0x640) + -1;
+  return *(int *)(self + 0x640) - 1;
 }
 
 // @f4 0x141a5c340  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:353
@@ -4401,7 +4384,7 @@ int hkbInternal_hks_HksDynamicVector_push_ExpDescription(int64_t self)
 {
   hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((uint64_t)(*(uint64_t *)(self + 0x1f8)));
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4((uint64_t)(self));
-  return *(int *)(self + 0x200) + -1;
+  return *(int *)(self + 0x200) - 1;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_push_ExpDescription
 
@@ -4411,14 +4394,12 @@ extern void hkbInternal_hks_HksDynamicVector_increment_TypeInfo(void);
 
 int hkbInternal_hks_HksDynamicVector_push_FunctionGenerationState(int64_t self,uint64_t *obj)
 {
-  uint64_t *value1;
-
-  value1 = *(uint64_t **)(self + 0x98);
+  uint64_t *value1 = *(uint64_t **)(self + 0x98);
   *value1 = *obj;
   value1[1] = obj[1];
   value1[2] = obj[2];
   hkbInternal_hks_HksDynamicVector_increment_TypeInfo();
-  return *(int *)(self + 0xa0) + -1;
+  return *(int *)(self + 0xa0) - 1;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_push_FunctionGenerationState
 
@@ -5849,11 +5830,8 @@ extern void hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken(uint64
 
 void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal(int64_t *self,uint64_t message)
 {
-  uint64_t value1;
-
-  value1 = (uint64_t)(&((hkbInternal::hks::SimpleCompilerState *)self)->getCurrentToken());
+  uint64_t value1 = (uint64_t)(&((hkbInternal::hks::SimpleCompilerState *)self)->getCurrentToken());
   hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken((uint64_t)(self), (uint64_t)(message), (uint64_t)(value1));
-  return;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_hkbScriptInternal
 
@@ -5864,7 +5842,6 @@ void hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken();
 void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_CompilerToken(void)
 {
     hkbInternal_hks_SimpleCompilerState_signalError_CompilerToken();
-    return;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_signalError_CompilerToken
 
@@ -5875,7 +5852,6 @@ void sinhf_2();
 void sinh(void)
 {
     sinhf_2();
-    return;
 }
 }   // namespace ns_sinh
 
@@ -6081,7 +6057,6 @@ void hkbInternal_hks_statePushCallsite(lua_State* s,CallSite* callsite)
 {
   callsite->m_prev = s->m_callsites;
   s->m_callsites = callsite;
-  return;
 }
 }   // namespace ns_hkbInternal_hks_statePushCallsite
 

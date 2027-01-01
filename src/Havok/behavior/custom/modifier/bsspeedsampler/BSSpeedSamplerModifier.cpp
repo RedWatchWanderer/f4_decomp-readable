@@ -242,7 +242,7 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apTh
 	apThis->m_direction = mod->m_direction;
 	apThis->m_goalSpeed = mod->m_goalSpeed;
 	unsigned int u642 = mod->m_speedOut;
-	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_userData |= 2;
 	apThis->m_speedOut = u642;
 	return apThis;
 }

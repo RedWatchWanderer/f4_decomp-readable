@@ -379,7 +379,7 @@ BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator
 	apThis->m_pDefaultGenerator = arToCopy->m_pDefaultGenerator;
 	apThis->m_iStateToSetAs = arToCopy->m_iStateToSetAs;
 	unsigned int u9c2 = arToCopy->m_iPriority;
-	apThis->m_userData = apThis->m_userData | 1;
+	apThis->m_userData |= 1;
 	apThis->m_iPriority = u9c2;
 	return apThis;
 }
@@ -466,7 +466,6 @@ void BSiStateTaggingStateListener_staticClass();
 void BSiStateTaggingStateListener_getClassType(void)
 {
     BSiStateTaggingStateListener_staticClass();
-    return;
 }
 
 // @f4 0x14171c9c0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:174
@@ -496,7 +495,6 @@ void BSiStateTaggingStateListener_onEnterImplementation(BSiStateTaggingStateList
     const uint32_t value2 = self->m_iPriority;
     const uint32_t value4 = self->m_iStateToSetAs;
     reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerEnterImpl(arContext, arStateMachine, value4, value2);
-    return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onEnterImplementation
 
@@ -520,7 +518,6 @@ void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListe
     const uint32_t value2 = self->m_iPriority;
     const uint32_t value4 = self->m_iStateToSetAs;
     reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerExitImpl(arContext, arStateMachine, value4, value2);
-    return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
 

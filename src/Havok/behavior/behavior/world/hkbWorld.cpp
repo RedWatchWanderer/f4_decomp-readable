@@ -528,14 +528,12 @@ void hkJobQueue_processAllJobs(void*, unsigned char);
 
 void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& threadPool)
 {
-    Object2* tls;
     Object3* entry;
     uint64_t stamp;
-    unsigned char more;
 
     m_previousTimestep = deltaTime;
 
-    tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
+    Object2* tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
@@ -559,7 +557,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     }
 
     int count = 0;
-    more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
+    unsigned char more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
     if (more != 0)
     {
         void* stage2 = "Ststage2";
@@ -569,7 +567,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
             threadPool.processJobQueue(jobQueue, 15);
             hkJobQueue_processAllJobs(jobQueue, 1);
             threadPool.waitForCompletion();
-            count = count + 1;
+            ++count;
             if (count == 1)
             {
                 tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
@@ -2563,11 +2561,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_hkbAttachmentManager_operator_new
 
@@ -2788,11 +2783,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
-  return;
 }
 }   // namespace ns_hkbSharedEventQueue_operator_new
 
@@ -2839,7 +2831,6 @@ void hkbAttachmentManager_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbAttachmentManager_operator_delete
 
@@ -2856,7 +2847,6 @@ void hkbContext_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
   }
-  return;
 }
 }   // namespace ns_hkbContext_operator_delete
 
@@ -2952,7 +2942,6 @@ void hkbSharedEventQueue_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
   }
-  return;
 }
 }   // namespace ns_hkbSharedEventQueue_operator_delete
 

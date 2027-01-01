@@ -16,7 +16,7 @@ extern unsigned char hkStringObject_vftable[];
 
 void finishLoadedObjecthkStringObject(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkStringObject_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }

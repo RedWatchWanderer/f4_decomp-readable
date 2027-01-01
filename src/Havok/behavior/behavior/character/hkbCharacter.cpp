@@ -451,20 +451,20 @@ void hkbCharacter::deactivate(bool cleanupOutput)
         hkbContext_ctor_hkbCharacter(context,self,GetF8_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)),GetF0_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)));
         ((hkbCharacter *)(self))->deactivateInternal((hkbContext const *)(context));
         reinterpret_cast<hkbBehaviorGraph*>(*(int64_t **)(self + 0x80))->deactivate(context);
-        if (*(uint8_t **)(self + 0x58) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(self + 0x58) != nullptr) {
             ((hkbFootIkDriver *)(*(uint8_t **)(self + 0x58)))->reset();
         }
-        if (*(uint8_t **)(self + 0x60) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(self + 0x60) != nullptr) {
             ((hkbHandIkDriver *)(*(uint8_t **)(self + 0x60)))->reset();
         }
-        if (*(uint8_t **)(self + 0x50) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(self + 0x50) != nullptr) {
             ((hkbCharacterControllerDriver *)(*(uint8_t **)(self + 0x50)))->reset();
         }
-        if (*(uint8_t **)(self + 0x40) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(self + 0x40) != nullptr) {
             ((hkbRagdollDriver *)(*(uint8_t **)(self + 0x40)))->reset();
         }
         this_00 = *(uint8_t **)(self + 0xa0);
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             index = 0;
             listeners = hkbWorld_getListeners(this_00);
             if (0 < *(int *)(listeners + 8)) {
@@ -472,8 +472,8 @@ void hkbCharacter::deactivate(bool cleanupOutput)
                 do {
                     listeners = hkbWorld_getListeners(this_00);
                     (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(v6 + *(int64_t *)listeners) + 0x30))(*(int64_t **)(v6 + *(int64_t *)listeners),self);
-                    index = index + 1;
-                    v6 = v6 + 8;
+                    ++index;
+                    v6 += 8;
                     listeners = hkbWorld_getListeners(this_00);
                 } while (index < *(int *)(listeners + 8));
             }
@@ -482,7 +482,7 @@ void hkbCharacter::deactivate(bool cleanupOutput)
     }
     hkReferencedObject_removeReferences(*(uint8_t ***)(self + 0xa8),*(int *)(self + 0xb0),8);
     *(uint32_t *)(self + 0xb0) = 0;
-    if ((cleanupOutput) && (v1 = *(uint64_t **)(self + 0x30), v1 != (uint64_t *)0x0)) {
+    if ((cleanupOutput) && (v1 = *(uint64_t **)(self + 0x30), v1 != nullptr)) {
         if (*(char *)(v1 + 1) != '\0') {
             v2 = (uint8_t *)*v1;
             v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -492,7 +492,6 @@ void hkbCharacter::deactivate(bool cleanupOutput)
         (*(hkMemoryAllocator **)((int64_t)v4 + 0x58))->blockFree(v1, 0x10);
         *(uint64_t *)(self + 0x30) = 0;
     }
-    return;
 }
 }   // namespace ns_hkbCharacter_deactivate
 
@@ -509,7 +508,6 @@ void hkbCharacter_allocateOutputInternal(uint8_t*, uint8_t*);
 void hkbCharacter_allocateOutput(uint8_t* self)
 {
     uint64_t setup[6];
-    uint32_t t0;
     *(uint64_t*)(setup) = (uint64_t)1;
     *(uint32_t*)((uint8_t*)setup + 0x14) = 0x15;
     *(uint32_t*)((uint8_t*)setup + 0x24) = 0x80000000u;
@@ -520,9 +518,9 @@ void hkbCharacter_allocateOutput(uint8_t* self)
     *(uint32_t*)((uint8_t*)setup + 0x28) = 0;
     hkbCharacter_getOutputSetupInternal(self, ((uint8_t*)setup));
     hkbCharacter_allocateOutputInternal(self, ((uint8_t*)setup));
-    t0 = *(uint32_t*)((uint8_t*)setup + 0x24);
+    uint32_t t0 = *(uint32_t*)((uint8_t*)setup + 0x24);
     *(uint32_t*)((uint8_t*)setup + 0x20) = 0;
-    if (((int32_t)t0 >= 0)) {
+    if ((int32_t)t0 >= 0) {
         ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)setup + 0x18)), ((t0 & 0x3fffffff) * 4));
     }
 }
@@ -563,15 +561,12 @@ extern void hkbCharacter_refreshOutput(uint64_t);
 
 void hkbCharacter_optimizeCapabilities(int64_t self)
 {
-  int effectiveCapabilities;
-
-  effectiveCapabilities = ((fields::hkbCharacter *)self)->m_effectiveCapabilities;
+  int effectiveCapabilities = ((fields::hkbCharacter *)self)->m_effectiveCapabilities;
   *(uint32_t *)&((fields::hkbCharacter *)self)->m_effectiveCapabilities = *(uint32_t *)&((fields::hkbCharacter *)self)->m_capabilities;
   hkbCharacter_clearUnsupportedBits((uint64_t)(self), (uint64_t)(self + 0xd4), (uint8_t)(1));
   if (effectiveCapabilities != ((fields::hkbCharacter *)self)->m_effectiveCapabilities) {
     hkbCharacter_refreshOutput((uint64_t)(self));
   }
-  return;
 }
 }   // namespace ns_hkbCharacter_optimizeCapabilities
 
@@ -787,8 +782,7 @@ static inline void HkAddReference(void* p)
     hkReferencedObject* o = (hkReferencedObject*)p;
     if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word;
-        word = (long*)&o->m_memSizeAndRefCount;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -863,24 +857,24 @@ void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool 
   int64_t value1;
 
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_ragdollInterface_m_pntr == 0) {
-    *capabilities = *capabilities & 0xffffffdf;
+    *capabilities &= 0xffffffdf;
   }
   if ((*(int64_t *)&((fields::hkbCharacter *)self)->m_setup_m_pntr == 0) ||
      (value1 = *(int64_t *)(*(int64_t *)&((fields::hkbCharacter *)self)->m_setup_m_pntr + 0x40), value1 == 0)) {
-    *capabilities = *capabilities & 0xffffffa5;
+    *capabilities &= 0xffffffa5;
   }
   else {
     if (*(int64_t *)(value1 + 0x30) == 0) {
-      *capabilities = *capabilities & 0xffffffef;
+      *capabilities &= 0xffffffef;
     }
     if (*(int64_t *)(value1 + 0x98) == 0) {
-      *capabilities = *capabilities & 0xffffffbf;
+      *capabilities &= 0xffffffbf;
     }
     if (*(int64_t *)(value1 + 0xa0) == 0) {
-      *capabilities = *capabilities & 0xfffffff7;
+      *capabilities &= 0xfffffff7;
     }
     if (*(int64_t *)(value1 + 0xb8) == 0) {
-      *capabilities = *capabilities & 0xfffffffd;
+      *capabilities &= 0xfffffffd;
     }
   }
   if (ensureDriverSupport != '\0') {
@@ -888,24 +882,23 @@ void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool 
     return;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_ragdollDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xffffffdf;
+    *capabilities &= 0xffffffdf;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_characterControllerDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xffffffef;
+    *capabilities &= 0xffffffef;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_footIkDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xffffffbf;
+    *capabilities &= 0xffffffbf;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_handIkDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xfffffff7;
+    *capabilities &= 0xfffffff7;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_dockingDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xfffffffb;
+    *capabilities &= 0xfffffffb;
   }
   if (*(int64_t *)&((fields::hkbCharacter *)self)->m_aiControlDriver_m_pntr == 0) {
-    *capabilities = *capabilities & 0xffffff7f;
+    *capabilities &= 0xffffff7f;
   }
-  return;
 }
 }   // namespace ns_hkbCharacter_clearUnsupportedBits
 
@@ -2082,11 +2075,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbEventQueue_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
-  return;
 }
 }   // namespace ns_hkbEventQueue_operator_new
 

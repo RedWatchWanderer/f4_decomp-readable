@@ -17,7 +17,7 @@ extern unsigned char hclSimClothPose_vftable[];
 
 void finishLoadedObjecthclSimClothPose(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclSimClothPose_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }

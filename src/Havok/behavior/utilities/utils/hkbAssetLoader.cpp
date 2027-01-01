@@ -19,7 +19,6 @@ void hkbAssetLoader_loadUniqueAsset(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((hkbAssetLoader*)((__int64)(self)))->loadAsset();
-    return;
 }
 }   // namespace ns_hkbAssetLoader_loadUniqueAsset
 
@@ -39,6 +38,5 @@ void hkbAssetLoader_unloadUniqueAsset(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((hkbAssetLoader*)((__int64)(self)))->unloadAsset();
-    return;
 }
 }   // namespace ns_hkbAssetLoader_unloadUniqueAsset

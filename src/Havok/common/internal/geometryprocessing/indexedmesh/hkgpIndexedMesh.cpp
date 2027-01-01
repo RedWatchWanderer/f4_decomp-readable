@@ -181,16 +181,13 @@ void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, hkgpIndexedMesh* __r
 {
     uint8_t marker;
     Triangle* __restrict node = (&source->m_triangles_m_used)[0];
-    void* active;
-    active = node ? &marker : 0;
+    void* active = node ? &marker : 0;
     while (active)
     {
-        uint32_t arg4;
-        arg4 = node->m_material;
-        void* arg3;
-        arg3 = (&node->m_index)[0];
+        uint32_t arg4 = node->m_material;
+        void* arg3 = (&node->m_index)[0];
         Info indices;
-        indices.first = (((node->first)))->m_index;
+        indices.first = (node->first)->m_index;
         (&indices.second)[0] = node->second->m_index;
         indices.third = node->third->m_index;
         hkgpIndexedMesh_appendTriangle_int(owner, &indices, arg3, arg4, 0);
@@ -1663,12 +1660,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {
@@ -1895,7 +1890,6 @@ void hkgpIndexedMesh_IEdgeCollapse_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkgpIndexedMesh_IEdgeCollapse_operator_delete
 
@@ -1912,7 +1906,6 @@ void hkgpIndexedMesh_ITriangleRemoval_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkgpIndexedMesh_ITriangleRemoval_operator_delete
 
@@ -1929,7 +1922,6 @@ void hkgpIndexedMesh_IVertexRemoval_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkgpIndexedMesh_IVertexRemoval_operator_delete
 
@@ -2495,14 +2487,13 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
     Pool* v0;
     Pool* v1;
     Triangle* v2;
-    Pool* t0;
     Pool* triangle;
     Pool* triangle2;
     Item* t3;
     Triangle* t4;
-    t0 = self->m_allocator.m_firstPool;
-    if ((t0 != (uint64_t)0)) {
-        if ((t0->m_free == (uint64_t)0)) {
+    Pool* t0 = self->m_allocator.m_firstPool;
+    if (t0 != (uint64_t)0) {
+        if (t0->m_free == (uint64_t)0) {
             triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(reinterpret_cast<uint8_t*>(self));
             v0 = triangle;
         } else {
@@ -2513,7 +2504,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
         triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(reinterpret_cast<uint8_t*>(self));
         v1 = triangle2;
     }
-    if (((uint64_t)v1 != (uint64_t)0)) {
+    if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
         v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
@@ -2528,7 +2519,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
         t3->m_data[15] = 0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
-        if ((t4 != (uint64_t)0)) {
+        if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Triangle*>(t3);
             v2 = t4;
         } else {
@@ -2560,14 +2551,13 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(hk
     Pool* v0;
     Pool* v1;
     Vertex* v2;
-    Pool* t0;
     Pool* vertex;
     Pool* vertex2;
     Item* t3;
     Vertex* t4;
-    t0 = self->m_allocator.m_firstPool;
-    if ((t0 != (uint64_t)0)) {
-        if ((t0->m_free == (uint64_t)0)) {
+    Pool* t0 = self->m_allocator.m_firstPool;
+    if (t0 != (uint64_t)0) {
+        if (t0->m_free == (uint64_t)0) {
             vertex = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(reinterpret_cast<uint8_t*>(self));
             v0 = vertex;
         } else {
@@ -2578,7 +2568,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(hk
         vertex2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(reinterpret_cast<uint8_t*>(self));
         v1 = vertex2;
     }
-    if (((uint64_t)v1 != (uint64_t)0)) {
+    if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
         v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
@@ -2593,7 +2583,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(hk
         t3->m_data[15] = 0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
-        if ((t4 != (uint64_t)0)) {
+        if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Vertex*>(t3);
             v2 = t4;
         } else {
@@ -3340,7 +3330,7 @@ struct hkArray
 			hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, (int)sizeof(T));
 		}
 		T* element = m_data + m_size;
-		m_size = m_size + 1;
+		++m_size;
 		*element = t;
 	}
 };

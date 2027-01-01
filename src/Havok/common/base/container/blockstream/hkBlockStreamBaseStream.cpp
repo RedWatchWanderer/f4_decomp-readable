@@ -63,7 +63,6 @@ void hkBlockStreamBase_Stream_reset(layout::hkBlockStreamBase_Stream* self,uint6
     hkBlockStreamBase_Stream_clear();
   }
   hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), (uint64_t)(tlAllocator));
-  return;
 }
 
 // @f4 0x14175db30  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:54
@@ -359,15 +358,13 @@ extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
 int64_t hkBlockStreamBase_Stream_popBack(layout::hkBlockStreamBase_Stream* self,uint64_t tlAllocator)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)
-           (reinterpret_cast<int64_t>(self->m_blocks.m_data) + -0x10 + (int64_t)self->m_blocks.m_size * 8);
+  int64_t value1 = *(int64_t *)
+           (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 0x10 + (int64_t)self->m_blocks.m_size * 8);
   hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(*(uint64_t *)
-                         (reinterpret_cast<int64_t>(self->m_blocks.m_data) + -8 +
+                         (reinterpret_cast<int64_t>(self->m_blocks.m_data) - 8 +
                          (int64_t)self->m_blocks.m_size * 8)));
   *(uint64_t *)(value1 + 8) = 0;
-  self->m_blocks.m_size = self->m_blocks.m_size + -1;
+  --self->m_blocks.m_size;
   return value1;
 }
 
@@ -379,7 +376,6 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(layout::hkBlockStreamBase_Strea
   *(uint64_t *)(reinterpret_cast<int64_t>(self->m_blocks.m_data) + (int64_t)index * 8) = 0;
   self->m_partiallyFreed.m_bool = 1;
   hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
-  return;
 }
 
 // @f4 0x14175e0c0  Havok/common/base/container/array/hkArrayUtil.inl:10
@@ -412,18 +408,16 @@ template void hkArrayUtil::construct<hkBlockStreamBase::Block*>(hkBlockStreamBas
 void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,int64_t tcopy)
 {
   uint64_t *value1;
-  int64_t value2;
 
-  value2 = (int64_t)n;
+  int64_t value2 = (int64_t)n;
   if (0 < n) {
     value1 = t;
     do {
       *value1 = *(uint64_t *)((tcopy - (int64_t)t) + (int64_t)value1);
-      value2 = value2 + -1;
-      value1 = value1 + 1;
+      --value2;
+      ++value1;
     } while (value2 != 0);
   }
-  return;
 }
 
 // @f4 0x14175e100  Havok/common/base/container/array/hkArrayUtil.inl:24

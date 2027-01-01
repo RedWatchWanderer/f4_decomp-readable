@@ -15,7 +15,6 @@ void hkaNURBS_ApproximateCurve();
 void hkaCompression_approximateNURBSCurve(void)
 {
     hkaNURBS_ApproximateCurve();
-    return;
 }
 
 // @f4 0x141fc0830  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1776
@@ -438,7 +437,7 @@ float hkaNURBS_Point_Dot(const float* P, const float* Q)
     float sum = hkaNURBS_Point_operator_index(P, 1) * hkaNURBS_Point_operator_index(Q, 1);
     sum += hkaNURBS_Point_operator_index(P, 0) * hkaNURBS_Point_operator_index(Q, 0);
     sum += hkaNURBS_Point_operator_index(P, 2) * hkaNURBS_Point_operator_index(Q, 2);
-    sum = sum + hkaNURBS_Point_operator_index(P, 3) * hkaNURBS_Point_operator_index(Q, 3);
+    sum += hkaNURBS_Point_operator_index(P, 3) * hkaNURBS_Point_operator_index(Q, 3);
     return (&sum)[0];
 }
 
@@ -1644,20 +1643,18 @@ int hkaMatrix_float_Size(void*);  // hkaMatrix_float_Size (src: f4decomp symbol 
 
 void hkaCGSolver_float_CopyNegative(void* object, void* entry)
 {
-    int value;
     float* node;
-    int count;
     float amount;
 
-    value = hkaMatrix_float_Size(object);
-    count = 0;
+    int value = hkaMatrix_float_Size(object);
+    int count = 0;
     if (0 < value)
     {
         do
         {
             node = hkaMatrix_float_operator_call_hkaNURBS(object, count);
             amount = hkaMatrix_float_operator_call_hkaNURBS_3(entry, count);
-            count = count + 1;
+            ++count;
             *node = -amount;
         } while (count < value);
     }

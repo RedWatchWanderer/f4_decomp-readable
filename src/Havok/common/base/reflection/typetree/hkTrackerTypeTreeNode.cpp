@@ -161,7 +161,6 @@ void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
     return;
   }
   hkTrackerTypeTreeNode_dumpType();
-  return;
 }
 
 // @f4 0x141aba010  Havok/common/base/container/substring/hkSubString.h:50

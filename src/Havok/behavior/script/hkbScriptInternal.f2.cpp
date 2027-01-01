@@ -2415,7 +2415,7 @@ namespace hkbInternal { namespace hks {
         callBinaryHandler(s, &left, &right, (Metamethod)::hkbInternal::hks::M_MOD, hkbInternal_hks_OpcodeMod_name, PC);
         {
             HksObject r = s->m_apistack.top[-1];
-            s->m_apistack.top = s->m_apistack.top - 1;
+            --s->m_apistack.top;
             return r;
         }
     }

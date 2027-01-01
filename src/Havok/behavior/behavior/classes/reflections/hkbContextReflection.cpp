@@ -16,7 +16,6 @@ void hkbContext_dtor();
 void cleanupLoadedObjecthkbContext(void)
 {
     hkbContext_dtor();
-    return;
 }
 
 // @f4 0x142b00a30  Havok/behavior/behavior/classes/reflections/hkbContextReflection.cpp:79

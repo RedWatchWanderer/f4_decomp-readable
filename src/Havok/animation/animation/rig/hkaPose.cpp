@@ -1306,13 +1306,11 @@ extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
 
 void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
 {
-  int value1;
   int64_t value2;
-  int value3;
 
-  value3 = boneIdx + 1;
-  value1 = *(int *)(*self + 0x30);
-  for (value2 = (int64_t)value3; value2 < value1; value2 = value2 + 1) {
+  int value3 = boneIdx + 1;
+  int value1 = *(int *)(*self + 0x30);
+  for (value2 = (int64_t)value3; value2 < value1; ++value2) {
     if (*(short *)(*(int64_t *)(*self + 0x18) + value2 * 2) == boneIdx) {
       if ((*(uint8_t *)(self[5] + value2 * 4) & 2) != 0) {
         hkaPose_calculateBoneModelSpace((uint64_t)(self), (uint32_t)(value3));
@@ -1320,9 +1318,8 @@ void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
       *(uint32_t *)(self[5] + value2 * 4) = 1;
       *(uint8_t *)&((fields::hkaPose *)self)->m_localInSync_m_bool = 0;
     }
-    value3 = value3 + 1;
+    ++value3;
   }
-  return;
 }
 
 // @f4 0x1418be260  Havok/common/base/container/array/hkarray.h:347

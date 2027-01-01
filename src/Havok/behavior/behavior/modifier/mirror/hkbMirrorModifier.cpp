@@ -84,15 +84,12 @@ extern void hkbMirrorModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbMirrorModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
   if (value1 == 0) {
     return;
   }
   hkbMirrorModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbMirrorModifier_cloneNode
 
@@ -110,13 +107,10 @@ void hkbMirrorModifierUtils_modifyInternal(uint8_t*, uint8_t*, uint8_t*, uint8_t
 
 void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
 {
-    uint64_t t0;
-    uint64_t t1;
-    uint8_t* mirroredSkeleton;
-    t0 = *(uint64_t*)(context);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x78);
-    mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
-    if (((uint64_t)mirroredSkeleton != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(context);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x78);
+    uint8_t* mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
+    if ((uint64_t)mirroredSkeleton != (uint64_t)0) {
         hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)((hkbCharacterSetup*)t1)->m_animationSkeleton, mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)((hkbCharacterSetup*)t1)->m_animationSkeleton + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), inOut);
     }
 }
@@ -174,13 +168,9 @@ extern uint64_t hkbCharacterSetup_getMirroredSkeleton(void);
 
 void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,hkbContext* context,uint64_t partitionInfo)
 {
-  uint64_t value1;
-  uint64_t mirroredSkeleton;
-
-  value1 = *(uint64_t *)(reinterpret_cast<int64_t>((reinterpret_cast<layout::hkbCharacter*>(context->m_character))->m_setup.m_pntr) + 0x20);
-  mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton();
+  uint64_t value1 = *(uint64_t *)(reinterpret_cast<int64_t>(reinterpret_cast<layout::hkbCharacter*>(context->m_character)->m_setup.m_pntr) + 0x20);
+  uint64_t mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton();
   hkbGeneratorPartitionInfo_mirror((uint64_t)(partitionInfo), (uint64_t)(value1), (uint64_t)(mirroredSkeleton));
-  return;
 }
 
 // @f4 0x141eef540  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:30

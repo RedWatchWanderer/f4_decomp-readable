@@ -14,15 +14,12 @@ extern void hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t);
 
 void hkbExtrapolatingTransitionEffect_createInternalState(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x180);
   if (value1 == 0) {
     return;
   }
   hkbExtrapolatingTransitionEffectInternalState_ctor((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_createInternalState
 

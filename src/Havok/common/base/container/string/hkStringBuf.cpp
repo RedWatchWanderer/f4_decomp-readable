@@ -993,11 +993,10 @@ void hkStringBuf_append(int64_t *self,int64_t s,int len)
     if (len < 0) {
       len = hkString_strLen((uint64_t)(s));
     }
-    value1 = (int)self[1] + -1;
+    value1 = (int)self[1] - 1;
     hkStringBuf_setLength((uint64_t)(self), (uint32_t)(value1 + len));
     hkMemUtil_memCpy((uint64_t)((int64_t)value1 + *self), (uint64_t)(s), (uint32_t)(len));
   }
-  return;
 }
 
 // @f4 0x14175c8e0  Havok/common/base/container/string/hkStringBuf.cpp:444
@@ -1200,18 +1199,16 @@ int hkMath_max2_int_int_hkStringBuf(int apArg1, int apArg2)
 void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
-  int64_t value2;
 
-  value2 = (int64_t)n;
+  int64_t value2 = (int64_t)n;
   if (0 < n) {
     value1 = t;
     do {
       *value1 = value1[tcopy - (int64_t)t];
-      value2 = value2 + -1;
-      value1 = value1 + 1;
+      --value2;
+      ++value1;
     } while (value2 != 0);
   }
-  return;
 }
 
 // @f4 0x14175d2c0  Havok/common/base/container/array/hkArrayUtil.inl:24

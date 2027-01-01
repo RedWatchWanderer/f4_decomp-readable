@@ -439,15 +439,12 @@ extern void hkbManualSelectorTransitionEffect_ctor(uint64_t, uint64_t);
 
 void hkbManualSelectorTransitionEffect_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xe8);
   if (value1 == 0) {
     return;
   }
   hkbManualSelectorTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_cloneNode
 

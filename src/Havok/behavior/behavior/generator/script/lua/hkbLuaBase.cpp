@@ -58,12 +58,9 @@ extern void hkbInternal_lua_close(uint64_t);
 
 void hkbLuaBase_closeLua(void)
 {
-  uint64_t convertToLuaState;
-
-  convertToLuaState = hkbLuaBase_convertToLuaState();
+  uint64_t convertToLuaState = hkbLuaBase_convertToLuaState();
   hkbLuaBase_closeLuaDebugger((uint64_t)(convertToLuaState));
   hkbInternal_lua_close((uint64_t)(convertToLuaState));
-  return;
 }
 }   // namespace ns_hkbLuaBase_closeLua
 
@@ -74,7 +71,6 @@ void hkbInternal_luaL_openlibs();
 void hkbLuaBase_openLuaStdLibs(void)
 {
     hkbInternal_luaL_openlibs();
-    return;
 }
 }   // namespace ns_hkbLuaBase_openLuaStdLibs
 
@@ -107,7 +103,6 @@ void hkbLuaBase_openLuaBehaviorBase(uint64_t L)
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbGetVariable"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbGetVariable)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbSetVariable"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbSetVariable)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbGetTimestep"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbGetTimestep)));
-  return;
 }
 }   // namespace ns_hkbLuaBase_openLuaBehaviorBase
 
@@ -149,7 +144,6 @@ void hkbLuaBase_openLuaCharacterBase(uint64_t L)
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbLoadAnimationAssets"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbLoadAnimationAssets)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbUnloadAnimationAssets"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbUnloadAnimationAssets)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbGetUpAxis"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbGetUpAxis)));
-  return;
 }
 }   // namespace ns_hkbLuaBase_openLuaCharacterBase
 
@@ -179,7 +173,6 @@ void hkbLuaBase_openLuaModifierBase(uint64_t L)
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbSetBoneLocalSpace"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbSetBoneLocalSpace)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbGetBoneModelSpace"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbGetBoneModelSpace)));
   hkbLuaBase_registerFunction((uint64_t)(L), (uint64_t)("hkbSetBoneModelSpace"), (uint64_t)(reinterpret_cast<uint64_t>(hkbLuaBase_hklua_hkbSetBoneModelSpace)));
-  return;
 }
 }   // namespace ns_hkbLuaBase_openLuaModifierBase
 
@@ -303,8 +296,6 @@ extern uint64_t hkbCharacter_getSpatialQueryInterface(uint64_t);
 
 int64_t hkbLuaBase_LuaOptions_ctor(int64_t self,int64_t *context)
 {
-  uint64_t spatialQueryInterface;
-
   *(uint64_t *)(self + 0x30) = 0xffffffffbf800000;
   *(uint64_t *)(self + 0x18) = 0;
   *(uint64_t *)(self + 0x20) = 0;
@@ -312,7 +303,7 @@ int64_t hkbLuaBase_LuaOptions_ctor(int64_t self,int64_t *context)
   *(uint64_t *)(self + 8) =
        *(uint64_t *)(*(int64_t *)(*(int64_t *)(*context + 0x88) + 0x20) + 0x68) &
        0xfffffffffffffffe;
-  spatialQueryInterface = hkbCharacter_getSpatialQueryInterface((uint64_t)(*context));
+  uint64_t spatialQueryInterface = hkbCharacter_getSpatialQueryInterface((uint64_t)(*context));
   *(int64_t **)(self + 0x10) = context;
   *(uint64_t *)(self + 0x28) = spatialQueryInterface;
   return self;
@@ -517,12 +508,9 @@ extern void hkbLuaBase_hkQsTransform_push(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetWorldFromModel(uint64_t L)
 {
-  uint64_t options;
-  int64_t *accessGeneratorOutput;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getWorldFromModel"));
-  options = hkbLuaBase_getOptions((uint64_t)(L));
-  accessGeneratorOutput = (int64_t *)hkbLuaBase_accessGeneratorOutput((uint64_t)(L), (uint64_t)(options));
+  uint64_t options = hkbLuaBase_getOptions((uint64_t)(L));
+  int64_t *accessGeneratorOutput = (int64_t *)hkbLuaBase_accessGeneratorOutput((uint64_t)(L), (uint64_t)(options));
   hkbLuaBase_hkQsTransform_push((uint64_t)(L), (uint64_t)((int64_t)*(short *)(*accessGeneratorOutput + 0x14) + *accessGeneratorOutput));
   return 1;
 }
@@ -614,12 +602,9 @@ extern void hkbLuaBase_hkQsTransform_push(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetOldWorldFromModel(uint64_t L)
 {
-  uint64_t options;
-  int64_t luaOptions;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getOldWorldFromModel"));
-  options = hkbLuaBase_getOptions((uint64_t)(L));
-  luaOptions = hkbLuaBase_accessCharacter_LuaOptions((uint64_t)(L), (uint64_t)(options));
+  uint64_t options = hkbLuaBase_getOptions((uint64_t)(L));
+  int64_t luaOptions = hkbLuaBase_accessCharacter_LuaOptions((uint64_t)(L), (uint64_t)(options));
   hkbLuaBase_hkQsTransform_push((uint64_t)(L), (uint64_t)((int64_t)*(short *)(**(int64_t **)(luaOptions + 0x30) + 0x14) +
                         **(int64_t **)(luaOptions + 0x30)));
   return 1;
@@ -792,12 +777,9 @@ extern void hkbInternal_lua_pushinteger(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetNumBones(uint64_t L)
 {
-  uint64_t options;
-  layout::hkaSkeleton* luaOptions;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getNumBones"));
-  options = hkbLuaBase_getOptions((uint64_t)(L));
-  luaOptions = hkbLuaBase_accessSkeleton_LuaOptions((uint64_t)(L), (uint64_t)(options));
+  uint64_t options = hkbLuaBase_getOptions((uint64_t)(L));
+  layout::hkaSkeleton* luaOptions = hkbLuaBase_accessSkeleton_LuaOptions((uint64_t)(L), (uint64_t)(options));
   hkbInternal_lua_pushinteger((uint64_t)(L), (uint64_t)static_cast<uint32_t>(static_cast<uint32_t>(luaOptions->m_bones.m_size)));
   return 1;
 }
@@ -1563,15 +1545,11 @@ extern void hkbInternal_lua_pushboolean(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbIsBoneValid(uint64_t L)
 {
-  int checkBoneIndexInternal;
-  uint64_t value2;
-  uint64_t accessGeneratorOutput;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(1), (uint64_t)("isBoneValid"));
-  value2 = hkbLuaBase_getOptions((uint64_t)(L));
-  accessGeneratorOutput = hkbLuaBase_accessGeneratorOutput((uint64_t)(L), (uint64_t)(value2));
+  uint64_t value2 = hkbLuaBase_getOptions((uint64_t)(L));
+  uint64_t accessGeneratorOutput = hkbLuaBase_accessGeneratorOutput((uint64_t)(L), (uint64_t)(value2));
   value2 = hkbLuaBase_accessSkeleton_LuaOptions((uint64_t)(L), (uint64_t)(value2));
-  checkBoneIndexInternal = (int)hkbLuaBase_checkBoneIndexInternal((uint64_t)(L), (uint64_t)(1), (uint64_t)(value2), (uint64_t)(0), (uint64_t)(accessGeneratorOutput));
+  int checkBoneIndexInternal = (int)hkbLuaBase_checkBoneIndexInternal((uint64_t)(L), (uint64_t)(1), (uint64_t)(value2), (uint64_t)(0), (uint64_t)(accessGeneratorOutput));
   hkbInternal_lua_pushboolean((uint64_t)(L), (uint64_t)(checkBoneIndexInternal != -1));
   return 1;
 }
@@ -1853,8 +1831,7 @@ int hkbLuaBase::hklua_hkbCastRay(hkbInternal::lua_State* L)
     hkbSpatialQueryInterface* interface = hkbLuaBase_accessQueryInterface(L, options);
     hkVector4f normalWSOut;
     hkBool hit;
-    float hitFraction;
-    hitFraction = 0.0f;
+    float hitFraction = 0.0f;
     normalWSOut.m_quad = *reinterpret_cast<const __m128*>(&g_vectorfConstants_2_m128_f32_0);
     interface->vftable->lock(interface);
     bool didHit = static_cast<bool>(*interface->vftable->castRay(interface, &hit, from, to,
@@ -2140,12 +2117,9 @@ extern void hkbLuaBase_hkVector4_push(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hklua_hkbGetUpAxis(uint64_t L)
 {
-  uint64_t value1;
-  layout::hkbCharacter* luaOptions;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(0), (uint64_t)("getUpAxis"));
-  value1 = hkbLuaBase_getOptions((uint64_t)(L));
-  luaOptions = hkbLuaBase_accessCharacter_LuaOptions((uint64_t)(L), (uint64_t)(value1));
+  uint64_t value1 = hkbLuaBase_getOptions((uint64_t)(L));
+  layout::hkbCharacter* luaOptions = hkbLuaBase_accessCharacter_LuaOptions((uint64_t)(L), (uint64_t)(value1));
   value1 = hkbWorld_getUp((uint64_t)(luaOptions->m_world));
   hkbLuaBase_hkVector4_push((uint64_t)(L), (uint64_t)(value1));
   return 1;
@@ -2488,11 +2462,8 @@ extern void hkbLuaBase_accessCharacter_hkbContext(uint64_t, uint64_t);
 
 void hkbLuaBase_accessCharacter_LuaOptions(uint64_t L)
 {
-  uint64_t accessContext;
-
-  accessContext = hkbLuaBase_accessContext();
+  uint64_t accessContext = hkbLuaBase_accessContext();
   hkbLuaBase_accessCharacter_hkbContext((uint64_t)(L), (uint64_t)(accessContext));
-  return;
 }
 }   // namespace ns_hkbLuaBase_accessCharacter_LuaOptions
 
@@ -2532,12 +2503,9 @@ extern void hkbLuaBase_accessSkeleton_hkbCharacter(uint64_t, uint64_t);
 
 void hkbLuaBase_accessSkeleton_LuaOptions(uint64_t L)
 {
-  uint64_t value1;
-
-  value1 = hkbLuaBase_accessContext();
+  uint64_t value1 = hkbLuaBase_accessContext();
   value1 = hkbLuaBase_accessCharacter_hkbContext((uint64_t)(L), (uint64_t)(value1));
   hkbLuaBase_accessSkeleton_hkbCharacter((uint64_t)(L), (uint64_t)(value1));
-  return;
 }
 }   // namespace ns_hkbLuaBase_accessSkeleton_LuaOptions
 
@@ -3290,9 +3258,7 @@ extern uint64_t hkbInternal_lua_toboolean(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkBool_check(uint64_t argument1,uint64_t L,uint32_t i)
 {
-  int toboolean;
-
-  toboolean = (int)hkbInternal_lua_toboolean((uint64_t)(L), (uint64_t)(i));
+  int toboolean = (int)hkbInternal_lua_toboolean((uint64_t)(L), (uint64_t)(i));
   *(bool *)argument1 = toboolean != 0;
   return argument1;
 }
@@ -3365,7 +3331,6 @@ void hkbInternal_luaL_checknumber();
 void hkbLuaBase_hkReal_check(void)
 {
     hkbInternal_luaL_checknumber();
-    return;
 }
 }   // namespace ns_hkbLuaBase_hkReal_check
 
@@ -3376,7 +3341,6 @@ void hkbInternal_lua_pushnumber();
 void hkbLuaBase_hkReal_push(void)
 {
     hkbInternal_lua_pushnumber();
-    return;
 }
 }   // namespace ns_hkbLuaBase_hkReal_push
 
@@ -3396,7 +3360,6 @@ void hkbInternal_lua_pushinteger();
 void hkbLuaBase_int_push(void)
 {
     hkbInternal_lua_pushinteger();
-    return;
 }
 
 // @f4 0x1419fbf00  Havok/behavior/behavior/generator/script/lua/hkbluaint.cxx:38
@@ -3803,9 +3766,8 @@ int hkbLuaBase_hkVector4_setCross(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setCross");
 
-    Vector4* operandB;
     Vector4* operandA = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 3));
-    operandB = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    Vector4* operandB = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
     Vector4* result = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128 b = _mm_load_ps(&operandB->x);
@@ -4887,14 +4849,12 @@ uint8_t * hkbLuaBase_hkVector4_check(uint8_t *, int);
 int hkbLuaBase::hkVector4_setReciprocal4(hkbInternal::lua_State * L)
 {
     uint8_t * a1 = (uint8_t *)L;
-    uint8_t *check;
-    uint8_t *v2;
     __m128 v3;
     __m128 v4;
 
     hkbLuaBase::checkNumArgs((hkbInternal::lua_State *)(a1), 2, (char const *)("hkVector4:setReciprocal4"));
-    check = hkbLuaBase_hkVector4_check(a1,2);
-    v2 = hkbLuaBase_hkVector4_check(a1,1);
+    uint8_t *check = hkbLuaBase_hkVector4_check(a1,2);
+    uint8_t *v2 = hkbLuaBase_hkVector4_check(a1,1);
     v4 = _mm_rcp_ps(*(__m128 *)check);
     v3 = _mm_mul_ps(*(__m128 *)check, v4);
     v3 = _mm_sub_ps(hkMath_hkSse_floatTwo, v3);
@@ -5287,10 +5247,9 @@ extern uint64_t hkbLuaBase_hkVector4_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkVector4_gc(uint64_t L)
 {
-  int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkVector4_check((uint64_t)(L), (uint64_t)(1));
+  int64_t check = hkbLuaBase_hkVector4_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
@@ -6443,10 +6402,9 @@ extern uint64_t hkbLuaBase_hkQuaternion_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkQuaternion_gc(uint64_t L)
 {
-  int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkQuaternion_check((uint64_t)(L), (uint64_t)(1));
+  int64_t check = hkbLuaBase_hkQuaternion_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
@@ -6797,10 +6755,8 @@ extern uint64_t hkbLuaBase_hkQsTransform_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkQsTransform_getTranslation(uint64_t L)
 {
-  uint64_t check;
-
   hkbLuaBase_checkNumArgs((uint64_t)(L), (uint64_t)(1), (uint64_t)("hkQsTransform:getTranslation"));
-  check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
+  uint64_t check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
   hkbLuaBase_hkVector4_push((uint64_t)(L), (uint64_t)(check));
   return 1;
 }
@@ -7564,10 +7520,9 @@ extern uint64_t hkbLuaBase_hkQsTransform_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkQsTransform_gc(uint64_t L)
 {
-  int64_t check;
   int64_t value2;
 
-  check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
+  int64_t check = hkbLuaBase_hkQsTransform_check((uint64_t)(L), (uint64_t)(1));
   if (check != 0) {
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x30);
@@ -8231,11 +8186,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkQsTransformf_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
-  return;
 }
 }   // namespace ns_hkQsTransformf_operator_new
 

@@ -148,7 +148,6 @@ void hclTaperedCapsuleShape_createTransformedShape();
 void hclTaperedCapsuleShape_createTransformedShapeVirtual(void)
 {
     hclTaperedCapsuleShape_createTransformedShape();
-    return;
 }
 
 // @f4 0x141e039b0  Havok/cloth/cloth/collide/shape/taperedcapsule/hclTaperedCapsuleShape.h:57
@@ -157,7 +156,6 @@ void hclTaperedCapsuleShape_getClosestPoint4();
 void hclTaperedCapsuleShape_getClosestPoint4Virtual(void)
 {
     hclTaperedCapsuleShape_getClosestPoint4();
-    return;
 }
 
 // @f4 0x141e039c0  Havok/cloth/cloth/collide/shape/taperedcapsule/hclTaperedCapsuleShape.h:57
@@ -166,7 +164,6 @@ void hclTaperedCapsuleShape_getClosestPoint();
 void hclTaperedCapsuleShape_getClosestPointVirtual(void)
 {
     hclTaperedCapsuleShape_getClosestPoint();
-    return;
 }
 
 // @f4 0x142b0f690  Havok/cloth/cloth/classes/reflections/hclTaperedCapsuleShapeReflection.cpp:74

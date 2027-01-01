@@ -55,7 +55,6 @@ void hkbMessageLog_dtor(int64_t *self)
     return;
   }
   hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor((uint64_t)(*self), (uint64_t)(1));
-  return;
 }
 
 // @f4 0x141f2b0c0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:26

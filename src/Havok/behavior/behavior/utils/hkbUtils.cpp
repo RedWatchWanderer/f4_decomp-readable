@@ -429,8 +429,8 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
 
             clones = nodeClones;
             activeContext = context;
-            offset = offset + (__int64)24;
-            remaining = remaining - (__int64)1;
+            offset += (__int64)24;
+            remaining -= (__int64)1;
         } while (remaining != (__int64)0);
 
         node = nodeClone;
@@ -462,8 +462,8 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
                     *(__int64*)(childInfo + 32) = node;
                 }
 
-                offset = offset + (__int64)24;
-                count = count - (__int64)1;
+                offset += (__int64)24;
+                count -= (__int64)1;
             } while (count != (__int64)0);
         }
 
@@ -532,7 +532,6 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             hkStringPtr_dtor(errorString);
         }
     }
-    return;
 }
 }   // namespace ns_hkbUtils_collectActiveNodesInternal
 

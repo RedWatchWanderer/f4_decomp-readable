@@ -691,10 +691,8 @@ extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTimeInternal(hkbBehavior
 // src: PC_PDB_2019 0x14173d450
 void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hkbGenerator* generatorTemplate, float localTime)
 {
-    hkArray_hkbNodeInfo_ptr* activeNodes;
-    activeNodes = m_activeNodes;
-    int index;
-    index = 0;
+    hkArray_hkbNodeInfo_ptr* activeNodes = m_activeNodes;
+    int index = 0;
     while (index < (&activeNodes->m_size)[0])
     {
         *(uint8_t*)((uint8_t*)(*(index + (&activeNodes->m_data)[0])) + 0x3c) &= 0xdf;

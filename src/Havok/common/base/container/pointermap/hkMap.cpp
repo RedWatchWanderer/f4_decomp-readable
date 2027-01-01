@@ -155,22 +155,19 @@ struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the memb
 
 void hkMapBase_clear_uint64(hkMapBase* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x10;
+      --value3;
+      index += 0x10;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_uint64
 
@@ -232,11 +229,10 @@ struct hkMapBase { Pair* m_elem; char pad08[0x4]; int m_hashMod; };   // the mem
 
 uint64_t hkMapBase_findKey_uint64(hkMapBase* self,uint64_t key)
 {
-  uint32_t value1;
   uint64_t value2;
   uint32_t value3;
 
-  value1 = self->m_hashMod;
+  uint32_t value1 = self->m_hashMod;
   if (0 < (int)value1) {
     value3 = (int)(key >> 4) * -0x61c8864f & value1;
     value2 = *(uint64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
@@ -874,7 +870,6 @@ extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, u
 void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res)
 {
   hkMapBase_tryInsert_uint64((uint64_t)(self), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(key), (uint64_t)(val), (uint64_t)(res));
-  return;
 }
 }   // namespace ns_hkMap_tryInsert_uint64
 

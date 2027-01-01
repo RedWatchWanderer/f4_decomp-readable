@@ -43,8 +43,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedRefere
     void* vft = hkaParameterizedReferenceFrame_vftable;
     hkaAngularReferenceFrame* self = apArg1;
     (&self->m0)[0] = vft;
-    void* base;
-    base = baseReferenceFrame;
+    void* base = baseReferenceFrame;
     hkaDefaultAnimatedReferenceFrame_operator_assign(self, base);
     self->m0 = hkaAngularReferenceFrame_vftable;
     self->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC;

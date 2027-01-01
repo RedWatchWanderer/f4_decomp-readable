@@ -42,7 +42,7 @@ public:
 	static __forceinline void unpackUid(Uid uid, T*& t, hkUint32& i)
 	{
 		i = static_cast<hkUint32>(uid & 3);
-		uid = uid & ~hkUlong(3);
+		uid &= ~hkUlong(3);
 		t = reinterpret_cast<T*>(uid);
 	}
 

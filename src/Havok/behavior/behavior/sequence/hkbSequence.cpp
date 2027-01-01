@@ -308,8 +308,8 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
       do {
         value1 = *(int64_t **)(index3 + *(int64_t *)&((fields::hkbSequence *)self)->m_eventSequencedData_m_data);
         ((SequenceEvent *)value1)->update((int64_t *)self, context, ((fields::hkbSequence *)self)->m_time, value3, *(uint64_t *)&((fields::hkbSequence *)self)->m_variableIdMap_m_pntr, *(uint64_t *)&((fields::hkbSequence *)self)->m_eventIdMap_m_pntr, (uint64_t)(*(int64_t *)&((fields::hkbSequence *)self)->m_nextSampleEvents_m_data + (int64_t)index2 * 4));
-        index2 = index2 + 1;
-        index3 = index3 + 8;
+        ++index2;
+        index3 += 8;
       } while (index2 < ((fields::hkbSequence *)self)->m_eventSequencedData_m_size);
     }
     index2 = 0;
@@ -318,8 +318,8 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
       do {
         value1 = *(int64_t **)(index3 + *(int64_t *)&((fields::hkbSequence *)self)->m_realVariableSequencedData_m_data);
         ((SequenceEvent *)value1)->update((int64_t *)self, context, ((fields::hkbSequence *)self)->m_time, value3, *(uint64_t *)&((fields::hkbSequence *)self)->m_variableIdMap_m_pntr, *(uint64_t *)&((fields::hkbSequence *)self)->m_eventIdMap_m_pntr, (uint64_t)(*(int64_t *)&((fields::hkbSequence *)self)->m_nextSampleReals_m_data + (int64_t)index2 * 4));
-        index2 = index2 + 1;
-        index3 = index3 + 8;
+        ++index2;
+        index3 += 8;
       } while (index2 < ((fields::hkbSequence *)self)->m_realVariableSequencedData_m_size);
     }
     index2 = 0;
@@ -328,8 +328,8 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
       do {
         value1 = *(int64_t **)(index3 + *(int64_t *)&((fields::hkbSequence *)self)->m_boolVariableSequencedData_m_data);
         ((SequenceEvent *)value1)->update((int64_t *)self, context, ((fields::hkbSequence *)self)->m_time, value3, *(uint64_t *)&((fields::hkbSequence *)self)->m_variableIdMap_m_pntr, *(uint64_t *)&((fields::hkbSequence *)self)->m_eventIdMap_m_pntr, (uint64_t)(*(int64_t *)&((fields::hkbSequence *)self)->m_nextSampleBools_m_data + (int64_t)index2 * 4));
-        index2 = index2 + 1;
-        index3 = index3 + 8;
+        ++index2;
+        index3 += 8;
       } while (index2 < ((fields::hkbSequence *)self)->m_boolVariableSequencedData_m_size);
     }
     if (0 < ((fields::hkbSequence *)self)->m_intVariableSequencedData_m_size) {
@@ -337,12 +337,11 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
       do {
         value1 = *(int64_t **)(index3 + *(int64_t *)&((fields::hkbSequence *)self)->m_intVariableSequencedData_m_data);
         ((SequenceEvent *)value1)->update((int64_t *)self, context, ((fields::hkbSequence *)self)->m_time, value3, *(uint64_t *)&((fields::hkbSequence *)self)->m_variableIdMap_m_pntr, *(uint64_t *)&((fields::hkbSequence *)self)->m_eventIdMap_m_pntr, (uint64_t)(*(int64_t *)&((fields::hkbSequence *)self)->m_nextSampleInts_m_data + (int64_t)index * 4));
-        index = index + 1;
-        index3 = index3 + 8;
+        ++index;
+        index3 += 8;
       } while (index < ((fields::hkbSequence *)self)->m_intVariableSequencedData_m_size);
     }
   }
-  return;
 }
 
 // @f4 0x1419cdf70  Havok/behavior/behavior/sequence/hkbSequence.cpp:195
@@ -353,15 +352,12 @@ extern void hkbSequence_ctor(uint64_t, uint64_t);
 
 void hkbSequence_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
   if (value1 == 0) {
     return;
   }
   hkbSequence_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbSequence_cloneNode
 

@@ -356,15 +356,12 @@ extern void hkbCustomTestGenerator_ctor(uint64_t, uint64_t);
 
 void hkbCustomTestGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x690);
   if (value1 == 0) {
     return;
   }
   hkbCustomTestGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbCustomTestGenerator_cloneNode
 
@@ -439,8 +436,8 @@ void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsign
             {
                 hkbCustomTestGeneratorNestedTypesBase_ctor(cur, (apArg3 - apArg1) + cur);
             }
-            cur = cur + 0x2c0;
-            cur2 = cur2 - 1;
+            cur += 0x2c0;
+            --cur2;
         } while ((cur2) != 0);
     }
 }
@@ -2170,19 +2167,17 @@ struct hkReferencedObject {
 int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int64_t argument2)
 {
   uint32_t value1;
-  int64_t value2;
-  int64_t *value3;
   uint32_t value5;
 
   hkbCustomTestGeneratorSimpleTypes_operator_assign();
-  value2 = *(int64_t *)(argument2 + 0x100);
+  int64_t value2 = *(int64_t *)(argument2 + 0x100);
   if ((value2 != 0) && (*(short *)(value2 + 10) != 0)) {
     do {
       value1 = *(uint32_t *)(value2 + 8);
     } while (_InterlockedCompareExchange((long *)((uint32_t *)(value2 + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
   }
-  value3 = *(int64_t **)(argument1 + 0x100);
-  if ((value3 != (int64_t *)0x0) && (*(short *)((int64_t)value3 + 10) != 0)) {
+  int64_t *value3 = *(int64_t **)(argument1 + 0x100);
+  if ((value3 != nullptr) && (*(short *)((int64_t)value3 + 10) != 0)) {
     do {
       value1 = *(uint32_t *)(value3 + 1);
       value5 = (value1 - 1 ^ value1) & 0xffff ^ value1;
@@ -3370,8 +3365,8 @@ void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apA
         do
         {
             hkbCustomTestGeneratorNestedTypesBase_operator_assign(cur, (apArg2 - apArg1) + cur);
-            cur = cur + 0x2c0;
-            cur2 = cur2 - 1;
+            cur += 0x2c0;
+            --cur2;
         } while ((cur2) != 0);
     }
 }

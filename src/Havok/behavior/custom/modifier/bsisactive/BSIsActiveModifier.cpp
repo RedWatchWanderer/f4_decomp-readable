@@ -238,7 +238,7 @@ BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* ar
 	apThis->m_bInvertActive3 = (unsigned char)arToCopy->m_bInvertActive3;
 	apThis->m_bIsActive4 = (unsigned char)arToCopy->m_bIsActive4;
 	unsigned char u612 = arToCopy->m_bInvertActive4;
-	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_userData |= 2;
 	apThis->m_bInvertActive4 = (unsigned char)u612;
 	return apThis;
 }

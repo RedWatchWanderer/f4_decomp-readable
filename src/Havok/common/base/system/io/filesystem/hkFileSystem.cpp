@@ -137,7 +137,7 @@ bool hkFileSystem::Iterator::advance()
             if (m_impl->getNext(m_entry))
                 return true;
 
-            m_impl = (Impl*)0;
+            m_impl = nullptr;
         }
 
         if (m_todo.getSize() == 0)

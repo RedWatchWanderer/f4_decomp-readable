@@ -14,11 +14,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->getAllocatedSize((const void *)obj, nbytes);
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize
 
@@ -29,11 +26,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(numBytes);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockAlloc
 
@@ -44,11 +38,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_blockFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->blockFree((void *)p, numBytes);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockFree
 
@@ -59,11 +50,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t self,uint64_t reqNumBytesInOut)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->bufAlloc(*(int *)reqNumBytesInOut);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc
 
@@ -74,11 +62,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->bufFree((void *)p, numBytes);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufFree
 
@@ -119,11 +104,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64_t u)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getMemoryStatistics
 
@@ -134,11 +116,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->getAllocatedSize((const void *)obj, nbytes);
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize
 
@@ -155,7 +134,6 @@ void hkContainerDebugAllocator_Allocator_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_operator_delete
 
@@ -172,7 +150,6 @@ void hkContainerHeapAllocator_Allocator_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_operator_delete
 
@@ -189,7 +166,6 @@ void hkContainerTempAllocator_Allocator_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_operator_delete
 
@@ -384,11 +360,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerTempAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x50))->blockAlloc(numBytes);
-  return;
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_blockAlloc
 
@@ -504,11 +477,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerTempAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64_t u)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x50))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
-  return;
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_getMemoryStatistics
 
@@ -540,11 +510,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerHeapAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numBytes);
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_blockAlloc
 
@@ -555,11 +522,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerHeapAllocator_Allocator_blockFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, numBytes);
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_blockFree
 
@@ -603,11 +567,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerHeapAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->bufFree((void *)p, numBytes);
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_bufFree
 
@@ -647,10 +608,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerHeapAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64_t u)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->getMemoryStatistics(*(hkMemoryAllocator::MemoryStatistics *)u);
-  return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getMemoryStatistics

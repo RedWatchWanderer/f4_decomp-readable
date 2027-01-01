@@ -779,19 +779,15 @@ struct hkArray { hkHandle_unsigned_short* m_data; int m_size; int m_capacityAndF
 
 void hkArray_swap_ushort(hkArray* self,hkArray* a)
 {
-  uint32_t value1;
-  hkHandle_unsigned_short* value2;
-
-  value2 = self->m_data;
+  hkHandle_unsigned_short* value2 = self->m_data;
   self->m_data = a->m_data;
   a->m_data = value2;
-  value1 = self->m_size;
+  uint32_t value1 = self->m_size;
   self->m_size = a->m_size;
   a->m_size = value1;
   value1 = self->m_capacityAndFlags;
   self->m_capacityAndFlags = a->m_capacityAndFlags;
   a->m_capacityAndFlags = value1;
-  return;
 }
 }   // namespace ns_hkArray_swap_ushort
 

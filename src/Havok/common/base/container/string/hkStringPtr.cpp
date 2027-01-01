@@ -134,7 +134,6 @@ void assign_hkStringPtr();
 void hkStringPtr_set(void)
 {
     assign_hkStringPtr();
-    return;
 }
 
 // @f4 0x1414b03c0  Havok/common/base/container/string/hkStringPtr.cpp:152
@@ -175,11 +174,8 @@ struct StrDupTlsData
 // src: PC_PDB_2019 0x1414b0400
 char* strDup(const char* src)
 {
-    char* dst;
-    int length;
-
-    length = hkString_strLen(src);
-    dst = (char*)hkMemoryRouter_easyAlloc(((StrDupTlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->allocator, length + 1);
+    int length = hkString_strLen(src);
+    char* dst = (char*)hkMemoryRouter_easyAlloc(((StrDupTlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->allocator, length + 1);
     hkString_strCpy(dst, src);
     return dst;
 }

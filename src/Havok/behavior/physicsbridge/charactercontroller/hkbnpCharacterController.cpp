@@ -44,9 +44,8 @@ __m128 hkMath_quadFabs_hkbnpCharacterController(const __m128& v)
 // @f4 0x141a6b7b0  Havok/common/base/math/functions/hkmathfuncs.h:871
 bool hkMath_isFinite(float value)
 {
-    unsigned int bits;
     unsigned int* p = (unsigned int*)&value;
-    bits = *p;
+    unsigned int bits = *p;
     return (bits & 0x7f800000) != 0x7f800000;
 }
 
@@ -145,13 +144,11 @@ struct hkbnpCharacterController {
 
 void hkbnpCharacterController_setCollisionFilterInfo(int64_t *self,uint32_t filterInfo)
 {
-  uint64_t value1;
   uint32_t buffer8 [2];
 
   ((Callback2V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(buffer8));
-  value1 = reinterpret_cast<hkbnpCharacterController*>(self)->getWorld();
+  uint64_t value1 = reinterpret_cast<hkbnpCharacterController*>(self)->getWorld();
   hknpWorld_setBodyCollisionFilterInfo((uint64_t)(value1), (uint32_t)(buffer8[0]), (uint32_t)(filterInfo), (uint64_t)(0));
-  return;
 }
 }   // namespace ns_hkbnpCharacterController_setCollisionFilterInfo
 

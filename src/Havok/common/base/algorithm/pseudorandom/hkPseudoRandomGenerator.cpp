@@ -15,9 +15,7 @@
 
 float hkPseudoRandomGenerator_getRandReal01(int64_t self)
 {
-  uint32_t value1;
-
-  value1 = *(int *)&((fields::hkPseudoRandomGenerator *)self)->m_current * 0x19660d + 0x3c6ef35f;
+  uint32_t value1 = *(int *)&((fields::hkPseudoRandomGenerator *)self)->m_current * 0x19660d + 0x3c6ef35f;
   ((fields::hkPseudoRandomGenerator *)self)->m_current = value1;
   return (float)value1 * 2.3283064e-10f;
 }
@@ -151,9 +149,7 @@ public:
 // src: PDB 1.10.155 (parameter names)
 void hkPseudoRandomGenerator::getRandomVector11(hkVector4f& vecOut)
 {
-    float amount;
-
-    amount = getRandReal01();
+    float amount = getRandReal01();
     vecOut.unknown000 = amount * 2.0f - 1.0f;
     amount = getRandReal01();
     vecOut.unknown004 = amount * 2.0f - 1.0f;
@@ -192,9 +188,7 @@ public:
 // src: PDB 1.10.155 (parameter names)
 void hkPseudoRandomGenerator::getRandomVectorRange(float maxValue, hkVector4f& vecOut)
 {
-    float scale;
-
-    scale = getRandReal01();
+    float scale = getRandReal01();
     vecOut.unknown000 = (scale * 2.0f - 1.0f) * maxValue;
     scale = getRandReal01();
     vecOut.unknown004 = (scale * 2.0f - 1.0f) * maxValue;

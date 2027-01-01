@@ -7927,9 +7927,8 @@ void hkSortedTree_removeNode_hkGeometryProcessingInternals(void*, int);
 void hkSortedTree::hkSortedTree_remove_hkGeometryProcessingInternals(int nodeIndex)
 {
     hkSortedTree_removeNode_hkGeometryProcessingInternals(this, nodeIndex);
-    int value2;
     (((int*)this->m_nodes_m_data))[(__int64)nodeIndex * 5 + 4] = this->m_free;
-    value2 = this->m_free;
+    int value2 = this->m_free;
     this->m_free = nodeIndex;
     --this->m_size;
 }

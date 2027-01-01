@@ -155,8 +155,8 @@ hkMemorySnapshot::Allocation const* hkTrackerSnapshot::findAllocationForClassAll
         if (we < as) {
             num = half;
         } else if (ws >= as + a->m_size) {
-            num = num + (-1 - half);
-            base = base + (half + 1);
+            num += (-1 - half);
+            base += (half + 1);
         } else {
             if (ws < as || we > as + a->m_size) return 0;
             return a;

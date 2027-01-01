@@ -199,7 +199,6 @@ struct Result2
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -215,11 +214,10 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 {
 	hkStringPtr_dtor(&apThis->m_targetName);
 	hkbNode_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0xe0;
+	unsigned int v1 = 0xe0;
 	if ((unsigned short)v0 != 0xffff)
 	{
 	v1 = (unsigned short)v0;

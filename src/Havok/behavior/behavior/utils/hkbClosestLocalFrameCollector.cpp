@@ -226,8 +226,7 @@ struct hkbClosestLocalFrameCollector
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o;
-    o = (HkReferencedObject*)p;
+    HkReferencedObject* o = (HkReferencedObject*)p;
     if (((o->m8 >> 16u) & 0xffff) != 0)
     {
         long* word = (long*)&o->m8;
@@ -301,12 +300,10 @@ struct hkbClosestLocalFrameCollector
 
 static inline void HkRemoveReference(void* __restrict p)
 {
-    HkReferencedObject* o;
-    o = (HkReferencedObject*)p;
+    HkReferencedObject* o = (HkReferencedObject*)p;
     if ((((&o->m8)[0] >> 16) & 0xffff) != 0)
     {
-        long* word;
-        word = (long*)&o->m8;
+        long* word = (long*)&o->m8;
         unsigned long oldVal, newVal;
         do
         {
@@ -325,7 +322,7 @@ void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* character,
     m_defaultHandle_m_frame = 0;
     if ((&m_defaultHandle_m_rigidBody)[0] != 0)
     {
-        HkRemoveReference((((&m_defaultHandle_m_rigidBody)[0])));
+        HkRemoveReference(((&m_defaultHandle_m_rigidBody)[0]));
     }
     (&m_defaultHandle_m_rigidBody)[0] = 0;
     (&m_defaultHandle_m_character)[0] = 0;

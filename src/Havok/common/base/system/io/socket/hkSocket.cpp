@@ -18,7 +18,6 @@ void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
 {
   ((Callback1V)(hkSocket_s_platformGetAddressString))((uint64_t)(hostOut));
   *portOut = 0xffffffff;
-  return;
 }
 
 // @f4 0x141997780  Havok/common/base/system/io/socket/hkSocket.cpp:172
@@ -152,15 +151,12 @@ extern void hkBsdSocket_ctor(uint64_t, uint64_t);
 
 void hkSocketCreate(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
   if (value1 == 0) {
     return;
   }
   hkBsdSocket_ctor((uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
-  return;
 }
 }   // namespace ns_hkSocketCreate
 

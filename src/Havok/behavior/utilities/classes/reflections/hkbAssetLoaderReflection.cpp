@@ -94,7 +94,6 @@ void hkbAssetBundleStringData_dtor();
 void cleanupLoadedObjecthkbAssetBundleStringData(void)
 {
     hkbAssetBundleStringData_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundleStringData
 

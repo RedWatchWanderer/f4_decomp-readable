@@ -383,13 +383,12 @@ extern uint64_t hkbVariableBindingSet_findBindingByMemberPath(uint64_t, uint64_t
 
 uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  int64_t value1;
   int64_t findBindingByMemberPath;
   bool value3;
   bool value4;
   uint8_t value5;
 
-  value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
+  int64_t value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
   if (((fields::hkbGetHandleOnBoneModifier *)self)->m_ragdollBoneIndex < 0) {
     if (value1 != 0) {
       findBindingByMemberPath = hkbVariableBindingSet_findBindingByMemberPath((uint64_t)(value1), (uint64_t)("ragdollBoneIndex"));
@@ -430,15 +429,12 @@ extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
   hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_cloneNode
 

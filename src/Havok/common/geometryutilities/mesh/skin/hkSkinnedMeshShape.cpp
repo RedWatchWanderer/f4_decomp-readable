@@ -170,7 +170,6 @@ extern void hkSkinnedMeshShape_BoneSection_operator_assign(uint64_t, uint64_t);
 void hkStorageSkinnedMeshShape_getBoneSection(int64_t self,int boneSectionIndex,uint64_t boneSectionOut)
 {
   hkSkinnedMeshShape_BoneSection_operator_assign((uint64_t)(boneSectionOut), (uint64_t)((int64_t)boneSectionIndex * 0x10 + *(int64_t *)&((fields::hkStorageSkinnedMeshShape *)self)->m_boneSections_m_data));
-  return;
 }
 
 // @f4 0x141f57eb0  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:323
@@ -374,8 +373,6 @@ void hkStorageSkinnedMeshShape_sortParts(hkStorageSkinnedMeshShape* container)
 
 // @f4 0x141f57ff0  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:374
 namespace ns_hkStorageSkinnedMeshShape_addBoneSection {
-
-
 extern char hkContainerHeapAllocator_s_alloc;
 
 class hkContainerHeapAllocator
@@ -495,7 +492,7 @@ void hkStorageSkinnedMeshShape::addBoneSection(hkMeshShape* meshShape, hkHandle 
     if (sections.data() + sections.m_size)
         hkSkinnedMeshShape_BoneSection_ctor(sections.data() + sections.m_size);
     BoneSection* section = sections.data() + sections.m_size;
-    sections.m_size = sections.m_size + 1;
+    ++sections.m_size;
 
     if (meshShape)
         meshShape->addReference();

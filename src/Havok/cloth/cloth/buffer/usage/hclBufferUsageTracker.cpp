@@ -335,7 +335,7 @@ struct hclBufferUsageTracker
 void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, hclBufferUsage::Component component)
 {
     __int64 index = (__int64)component + 8;
-    index = index * 3;
+    index *= 3;
     __int64 offset = (__int64)buffer * 0x128 + index * 8;
     uint8_t* usage = (uint8_t*)m_bufferUsage + offset;
     __int64 wordIndex = (__int64)(int)vertex >> 5;
@@ -668,9 +668,8 @@ struct Group
 Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
 {
     int count = 3;
-    int index1;
     Range* range = groups[0].ranges;
-    index1 = count;
+    int index1 = count;
     do
     {
         --index1;

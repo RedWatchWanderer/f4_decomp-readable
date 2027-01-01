@@ -34,7 +34,6 @@ void hclTransformSetUsage_TransformTracker_dtor();
 void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
 {
     hclTransformSetUsage_TransformTracker_dtor();
-    return;
 }
 
 // @f4 0x141e0a3a0  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:151
@@ -48,7 +47,6 @@ void hclTransformSetUsage_dtor();
 void cleanupLoadedObjecthclTransformSetUsage(void)
 {
     hclTransformSetUsage_dtor();
-    return;
 }
 
 // @f4 0x141e0a3c0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:84

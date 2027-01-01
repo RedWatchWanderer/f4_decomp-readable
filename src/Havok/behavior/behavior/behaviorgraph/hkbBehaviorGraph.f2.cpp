@@ -206,8 +206,7 @@ void hkbBehaviorGraph::computeTimestepForActiveNodes(float rootTimestep, float* 
     {
         int32_t i = i32;
         hkbNodeInfo* info = nodeData[i];
-        float ts;
-        ts = 0.0f;
+        float ts = 0.0f;
         if (hkBool(info->m_flags.get() & 8))
         {
             ts = 0.0f;

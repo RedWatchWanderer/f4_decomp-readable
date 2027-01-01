@@ -134,7 +134,7 @@ static __forceinline void timerBegin(TimerBuffer* tls, const char* name)
         current->m_name = name;
         unsigned long long stamp = __rdtsc();
         current->m_time = (unsigned int)stamp;
-        current = current + 1;
+        ++current;
     }
 }
 

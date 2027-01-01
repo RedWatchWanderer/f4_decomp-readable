@@ -697,8 +697,8 @@ int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
       if (strCmp == 0) {
         return value2;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x10;
+      ++value2;
+      value3 += 0x10;
     } while (value2 < (int)self[1]);
   }
   return -1;
@@ -721,8 +721,8 @@ int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
       if (strCmp == 0) {
         return value2;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x10;
+      ++value2;
+      value3 += 0x10;
     } while (value2 < ((fields::hkVariableTweakingHelper *)self)->m_intVariableInfo_m_size);
   }
   return -1;
@@ -745,8 +745,8 @@ int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
       if (strCmp == 0) {
         return value2;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x10;
+      ++value2;
+      value3 += 0x10;
     } while (value2 < ((fields::hkVariableTweakingHelper *)self)->m_realVariableInfo_m_size);
   }
   return -1;
@@ -769,8 +769,8 @@ int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
       if (strCmp == 0) {
         return value2;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x20;
+      ++value2;
+      value3 += 0x20;
     } while (value2 < ((fields::hkVariableTweakingHelper *)self)->m_vector4VariableInfo_m_size);
   }
   return -1;
@@ -784,9 +784,7 @@ extern uint64_t hkVariableTweakingHelper_getVector4VariableIndex(uint64_t, uint6
 
 void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uint8_t tweakOn)
 {
-  int value1;
-
-  value1 = (int)hkVariableTweakingHelper_getBoolVariableIndex();
+  int value1 = (int)hkVariableTweakingHelper_getBoolVariableIndex();
   if (value1 != -1) {
     *(uint8_t *)(*self + 9 + (int64_t)value1 * 0x10) = tweakOn;
     return;
@@ -803,7 +801,6 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   if (value1 != -1) {
     *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + self[6]) = tweakOn;
   }
-  return;
 }
 
 // @f4 0x141f55d80  Havok/common/base/container/array/hkArrayUtil.inl:66

@@ -7,10 +7,9 @@ extern uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbAttachmentModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  int64_t attachmentSetup_m_pntr;
   uint64_t value2;
 
-  attachmentSetup_m_pntr = *(int64_t *)&((fields::hkbAttachmentModifier *)self)->m_attachmentSetup_m_pntr;
+  int64_t attachmentSetup_m_pntr = *(int64_t *)&((fields::hkbAttachmentModifier *)self)->m_attachmentSetup_m_pntr;
   if (attachmentSetup_m_pntr == 0) {
     value2 = hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must provide an Attachment Setup"));
     return (uint8_t)(value2 & 0xffffffffffffff00);

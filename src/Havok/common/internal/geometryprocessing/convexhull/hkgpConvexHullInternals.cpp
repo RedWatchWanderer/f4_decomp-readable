@@ -169,14 +169,13 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
     Pool* v0;
     Pool* v1;
     Triangle* v2;
-    Pool* t0;
     Pool* triangle;
     Pool* triangle2;
     Item* t3;
     Triangle* t4;
-    t0 = self->m_allocator.m_firstPool;
-    if ((t0 != (uint64_t)0)) {
-        if ((t0->m_free == (uint64_t)0)) {
+    Pool* t0 = self->m_allocator.m_firstPool;
+    if (t0 != (uint64_t)0) {
+        if (t0->m_free == (uint64_t)0) {
             triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(reinterpret_cast<uint8_t*>(self));
             v0 = triangle;
         } else {
@@ -187,7 +186,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
         triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(reinterpret_cast<uint8_t*>(self));
         v1 = triangle2;
     }
-    if (((uint64_t)v1 != (uint64_t)0)) {
+    if ((uint64_t)v1 != (uint64_t)0) {
         t3 = v1->m_free;
         v1->m_free = reinterpret_cast<Item*>(*(uint64_t*)((uint8_t*)(uint8_t*)t3));
         t3->m_pool = reinterpret_cast<void*>((uint64_t)v1);
@@ -197,7 +196,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
         *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (uint64_t)0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t3) = reinterpret_cast<uint64_t>(self->m_used);
         t4 = self->m_used;
-        if ((t4 != (uint64_t)0)) {
+        if (t4 != (uint64_t)0) {
             t4->m_prev = reinterpret_cast<Triangle*>(t3);
             v2 = t4;
         } else {
@@ -227,7 +226,7 @@ void Help_1(int64_t * pl1, int64_t * a1)
     if (a1[1]) {
         *(int64_t **)(a1[1] + 8) = pl1;
     }
-    ++*(uint32_t *)((((uint8_t *)a1)) + 0x10);
+    ++*(uint32_t *)(((uint8_t *)a1) + 0x10);
     *(a1 + 1) = (int64_t)pl1;
 }
 
@@ -236,15 +235,12 @@ int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConve
     Item* ret_p2;
 
     {
-      Pool* l2;
-
-      l2 = self->m_allocator.m_firstPool;
+      Pool* l2 = self->m_allocator.m_firstPool;
       if ((l2 == 0) || (l2->m_free == 0)) {
           l2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex();
       }
       if (l2 != 0) {
-          Item* pl1;
-          pl1 = l2->m_free;
+          Item* pl1 = l2->m_free;
           l2->m_free = reinterpret_cast<Item*>(*reinterpret_cast<int64_t*>(pl1));
           pl1->m_pool = l2;
           ++l2->m_used;
@@ -1159,7 +1155,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     for (v6 = 3; v6 != 0; --v6) {
         v2 = *(int64_t *)w_v5.v;
         v1 = (int *)(v2 + 0x30);
-        *v1 = *v1 + -1;
+        --*v1;
         if (*(int *)(v2 + 0x30) == 0) {
             v3 = *(int64_t **)w_v5.v;
             v2 = *v3;
@@ -1167,16 +1163,16 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
             if (v2 != 0) {
                 *(int64_t **)(v2 + 8) = v4;
             }
-            if (v4 != (int64_t *)0x0) {
+            if (v4 != nullptr) {
                 *v4 = v2;
             }
             else {
                 *(int64_t *)(self + 0x30) = v2;
             }
-            *(int *)(self + 0x38) = *(int *)(self + 0x38) + -1;
+            --*(int *)(self + 0x38);
             v2 = v3[8];
             v1 = (int *)(v2 + 0xa18);
-            *v1 = *v1 + -1;
+            --*v1;
             if (*v1 == 0) {
                 if (*(int64_t *)(v2 + 0xa08) != 0) {
                     *(uint64_t *)(*(int64_t *)(v2 + 0xa08) + 0xa10) = *(uint64_t *)(v2 + 0xa10);
@@ -1190,23 +1186,23 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
                 reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(v2), 0xa20);
             }
         }
-        w_v5.v = w_v5.v + 8;
+        w_v5.v += 8;
     }
     v6 = *(int64_t *)a1;
     v3 = *(int64_t **)(a1 + 8);
     if (v6 != 0) {
         *(int64_t **)(v6 + 8) = v3;
     }
-    if (v3 != (int64_t *)0x0) {
+    if (v3 != nullptr) {
         *v3 = v6;
     }
     else {
         *(int64_t *)(self + 0x48) = v6;
     }
-    *(int *)(self + 0x50) = *(int *)(self + 0x50) + -1;
+    --*(int *)(self + 0x50);
     v6 = *(int64_t *)(a1 + 0x70);
     v1 = (int *)(v6 + 0x1018);
-    *v1 = *v1 + -1;
+    --*v1;
     if (*v1 == 0) {
         if (*(int64_t *)(v6 + 0x1008) != 0) {
             *(uint64_t *)(*(int64_t *)(v6 + 0x1008) + 0x1010) = *(uint64_t *)(v6 + 0x1010);
@@ -1219,7 +1215,6 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
         }
         reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(v6), 0x1020);
     }
-    return;
 }
 
 // @f4 0x141984230  Havok/common/base/container/array/hkarray.inl:590

@@ -227,20 +227,17 @@ void* hkBsdSocket_connect(hkBsdSocket* self, hkResult* ret, Object* servername, 
     sockaddr_in server;
     char scratch;
     Object7* cr;
-    hkBool* rr;
     Object4* host;
     Object5* hp;
-    unsigned short port;
-    signed char first;
     int cres;
     int cerr;
 
     hkString_memSet(&server, 0, 0 + 0x10);
     server.sin_family = 2;
-    port = htons((unsigned short)portNumber);
-    first = servername->m0;
+    unsigned short port = htons((unsigned short)portNumber);
+    signed char first = servername->m0;
     (&server.sin_port)[0] = port;
-    rr = hkIsDigit(&scratch, first);
+    hkBool* rr = hkIsDigit(&scratch, first);
     if (rr->m_bool != 0)
     {
         server.sin_addr = inet_addr((const char*)servername);

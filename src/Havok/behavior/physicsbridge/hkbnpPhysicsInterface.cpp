@@ -1800,19 +1800,17 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)__formal;
     uint8_t * a2 = (uint8_t *)&rootContainer;
-    char *v1;
-    uint8_t *v2;
     uint8_t * v3;
     uint8_t *this_00;
     uint8_t *hkbnpPhysicsInterface2;
 
-    v1 = ((char *)(((hkClass *)((uint8_t *)&hknpRagdollDataClass))->getName()));
-    v2 = ((uint8_t *)(((hkRootLevelContainer *)(a2))->findObjectByType((char const *)(v1), (void const *)((uint8_t *)0x0))));
-    if (v2 != (uint8_t *)0x0) {
+    char *v1 = ((char *)(((hkClass *)((uint8_t *)&hknpRagdollDataClass))->getName()));
+    uint8_t *v2 = ((uint8_t *)(((hkRootLevelContainer *)(a2))->findObjectByType((char const *)(v1), (void const *)((uint8_t *)0x0))));
+    if (v2 != nullptr) {
         hknpRagdollUtils::optimizeInertias((hknpPhysicsSystemData *)(v2), 1.5f);
         v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)((int64_t)v3 + 0x58) + 8)))(*(int64_t **)((int64_t)v3 + 0x58),0x60);
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             hkbnpPhysicsInterface2 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,v2);
             return (hkbRagdollInterface *)(hkbnpPhysicsInterface2);
         }
@@ -3908,7 +3906,6 @@ void hkbnpPhysicsInterface_unlock(int64_t self)
     return;
   }
                      LeaveCriticalSection((void *)(*(uint64_t *)(self + 0x38)));
-  return;
 }
 }   // namespace ns_hkbnpPhysicsInterface_unlock
 
@@ -5265,16 +5262,15 @@ extern uint8_t hknpGroupCollisionFilterBase_vftable;
 uint8_t * hknpGroupCollisionFilterBase_ctor_hkbnpPhysicsInterface(uint8_t *self)
 {
     int64_t v1;
-    uint8_t *v2;
 
     *(uint32_t *)(self + 8) = 0xffff0001;
     self[0x10] = (uint8_t)0x0;
     *(uint32_t *)(self + 0x20) = 0;
     *(uint8_t ***)self = (uint8_t **)(&hknpGroupCollisionFilterBase_vftable);
-    v2 = self + 0x24;
-    for (v1 = 0x20; v1 != 0; v1 = v1 + -1) {
+    uint8_t *v2 = self + 0x24;
+    for (v1 = 0x20; v1 != 0; v1 = v1 - 1) {
         *(uint32_t *)v2 = 0xffffffff;
-        v2 = v2 + 4;
+        v2 += 4;
     }
     return self;
 }
@@ -5593,11 +5589,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface
 
@@ -5608,11 +5601,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface
 
@@ -6619,7 +6609,7 @@ public:
 
 void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
 {
-    if (!(threadPool == 0)) {
+    if (threadPool != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
         self->m_numSpuThreads = 0;
@@ -6628,7 +6618,6 @@ void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
     }
     self->m_numCpuThreads = 1;
     self->m_numSpuThreads = 0;
-    return;
 }
 
 // @f4 0x1418da770  Havok/common/base/types/hkSignalSlots.hxx:58

@@ -321,9 +321,8 @@ static inline void HkRemoveReference(void* p)
     o = (HkReferencedObject*)p;
     if ((0xffff & (o->m8 >> 16)) != 0)
     {
-        long* word;
         long oldVal, newVal;
-        word = (long*)&o->m8;
+        long* word = (long*)&o->m8;
         do
         {
             oldVal = *word;

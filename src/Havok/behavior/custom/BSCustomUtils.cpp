@@ -30,7 +30,6 @@ void atan2f_2();
 void hkMath_atan2(void)
 {
     atan2f_2();
-    return;
 }
 
 // @f4 0x142008bc0  Havok/behavior/custom/BSCustomUtils.cpp:52

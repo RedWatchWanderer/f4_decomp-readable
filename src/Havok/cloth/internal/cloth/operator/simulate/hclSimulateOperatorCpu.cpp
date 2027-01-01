@@ -469,7 +469,7 @@ uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator
         uint32_t a = (count * 3) << 4;
         uint32_t b = (count + 0xf) & 0xfffffff0;
         a = (a + 0x7f) & 0xffffff80;
-        b = b * 3;
+        b *= 3;
         return a + b;
     }
     return 0;

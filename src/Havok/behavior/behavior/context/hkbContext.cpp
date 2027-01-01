@@ -255,10 +255,10 @@ extern "C" void hkbContext_dtor(hkbContext* self)
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
             return value4;
         }
@@ -305,10 +305,10 @@ void* hkbContext::getWorldUpWS() const
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
             return value4;
         }

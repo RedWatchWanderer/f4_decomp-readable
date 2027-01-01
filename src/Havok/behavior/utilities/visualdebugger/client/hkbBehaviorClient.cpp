@@ -969,7 +969,6 @@ void hkbBehaviorClient_rebuildScriptsAll(int64_t self)
     characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
     hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
   }
-  return;
 }
 
 // @f4 0x141f44e70  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:338
@@ -1265,63 +1264,60 @@ extern void hkbBehaviorClient_handleCharacterSelectedInfo(uint64_t, uint64_t);
 
 void hkbBehaviorClient_receiveObjectCallback(int64_t self,uint64_t object,uint64_t klass)
 {
-  char equals;
-
-  equals = (char)hkClass_equals((uint64_t)(hkbCharacterAddedInfoClass), (uint64_t)(klass));
+  char equals = (char)hkClass_equals((uint64_t)(hkbCharacterAddedInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleCharacterAddedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleCharacterAddedInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbCharacterInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleCharacterInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleCharacterInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbCharacterSteppedInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleCharacterSteppedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleCharacterSteppedInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbBehaviorInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleBehaviorInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleBehaviorInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbCharacterSkinInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleCharacterSkinInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleCharacterSkinInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbEventRaisedInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleEventRaisedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleEventRaisedInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbSimulationStateInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleSimulationStateInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleSimulationStateInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbLinkedSymbolInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleLinkedSymbolInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleLinkedSymbolInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbBehaviorGraphInternalStateInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleBehaviorGraphInternalStateInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleBehaviorGraphInternalStateInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbBehaviorEventsInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleBehaviorEventsInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleBehaviorEventsInfo((uint64_t)(self - 0x10), (uint64_t)(object));
     return;
   }
   equals = (char)hkClass_equals((uint64_t)(hkbCharacterSelectedInfoClass), (uint64_t)(klass));
   if (equals != '\0') {
-    hkbBehaviorClient_handleCharacterSelectedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
+    hkbBehaviorClient_handleCharacterSelectedInfo((uint64_t)(self - 0x10), (uint64_t)(object));
   }
-  return;
 }
 
 // @f4 0x141f45c10  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:697
@@ -1388,7 +1384,6 @@ void hkbBehaviorClient::handleCharacterSteppedInfo(const hkbCharacterSteppedInfo
 
 // @f4 0x141f46090  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:763
 namespace ns_hkbBehaviorClient_handleCharacterSkinInfo {
-
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1403,7 +1398,6 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   int value2;
   uint64_t *value3;
   int64_t *listeners_m_data;
-  int64_t value5;
   uint64_t value6;
   int64_t value7;
   int64_t value8;
@@ -1413,7 +1407,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   uint8_t ostr [32];
   uint8_t assertBuf [512];
 
-  value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)));
+  int64_t value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)));
   if (value5 != 0) {
     index = 0;
     *(uint32_t *)(value5 + 0x18) = 0;
@@ -1437,8 +1431,8 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value8 - (int64_t)value3) + (int64_t)value9);
-        value7 = value7 + -1;
-        value9 = value9 + 1;
+        --value7;
+        ++value9;
       } while (value7 != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
@@ -1460,8 +1454,8 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value5 - (int64_t)value3) + (int64_t)value9);
-        value8 = value8 + -1;
-        value9 = value9 + 1;
+        --value8;
+        ++value9;
       } while (value8 != 0);
     }
     if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
@@ -1469,8 +1463,8 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       do {
         listeners_m_data = *(int64_t **)(value5 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
         ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)));
-        index = index + 1;
-        value5 = value5 + 8;
+        ++index;
+        value5 += 8;
       } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
     }
   }
@@ -1480,7 +1474,6 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
     hkError_messageWarning((uint64_t)(0x4fda0119), (uint64_t)(assertBuf), (uint64_t)("VisualDebugger\\Client\\hkbBehaviorClient.cpp"), (uint64_t)(0x30d));
     hkErrStream_dtor((uint64_t)(ostr));
   }
-  return;
 }
 }   // namespace ns_hkbBehaviorClient_handleCharacterSkinInfo
 
@@ -1497,20 +1490,18 @@ void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
 {
   int64_t *listeners_m_data;
   int64_t index2;
-  int index;
 
-  index = 0;
+  int index = 0;
   ((fields::hkbBehaviorClient *)self)->m_simulationState_m_storage = ((hkbSimulationStateInfo*)info)->m_simulationState;
   if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
       ((hkbBehaviorClientListener *)listeners_m_data)->onSimulationStateChanged((hkbBehaviorClient *)self, ((hkbSimulationStateInfo*)info)->m_simulationState);
-      index = index + 1;
-      index2 = index2 + 8;
+      ++index;
+      index2 += 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
   }
-  return;
 }
 }   // namespace ns_hkbBehaviorClient_handleSimulationStateInfo
 
@@ -1571,20 +1562,18 @@ void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 {
   int64_t *listeners_m_data;
   int64_t index2;
-  int index;
 
-  index = 0;
+  int index = 0;
   *(uint64_t *)&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = *(uint64_t *)(info + 0x10);
   if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
       ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)), (uint64_t)(*(uint32_t *)(info + 0x18)));
-      index = index + 1;
-      index2 = index2 + 8;
+      ++index;
+      index2 += 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
   }
-  return;
 }
 }   // namespace ns_hkbBehaviorClient_handleCharacterSelectedInfo
 

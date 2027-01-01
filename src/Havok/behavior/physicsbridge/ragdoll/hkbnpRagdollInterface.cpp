@@ -1711,7 +1711,7 @@ hkRefPtr_hkReferencedObject* AddElement(hkArray_hkRefPtr_hkReferencedObject* sel
     if (element != NULL)
         element->m_pntr = 0;
     hkRefPtr_hkReferencedObject* result = &self->m_data[self->m_size];
-    self->m_size = self->m_size + 1;
+    ++self->m_size;
     return result;
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_expandOne

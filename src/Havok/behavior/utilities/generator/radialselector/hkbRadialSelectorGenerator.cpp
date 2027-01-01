@@ -83,26 +83,24 @@ void hkbRadialSelectorGenerator_activate(hkbRadialSelectorGenerator* apArg1)
 // @f4 0x141f53500  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:78
 int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
 {
-  int index;
   int64_t *value2;
-  int64_t value3;
 
-  index = 0;
+  int index = 0;
   if ((flags & 1) != 0) {
     return (((fields::hkbRadialSelectorGenerator *)self)->m_currentEndpointIndex == -1) + 1;
   }
-  value3 = (int64_t)((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_size;
+  int64_t value3 = (int64_t)((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_size;
   if (0 < value3) {
     value2 = *(int64_t * *)&((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_data;
     do {
       if (*value2 != 0) {
-        index = index + 1;
+        ++index;
       }
       if (value2[2] != 0) {
-        index = index + 1;
+        ++index;
       }
-      value2 = value2 + 5;
-      value3 = value3 + -1;
+      value2 += 5;
+      --value3;
     } while (value3 != 0);
   }
   return index;
@@ -248,15 +246,12 @@ extern void hkbRadialSelectorGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbRadialSelectorGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xb8);
   if (value1 == 0) {
     return;
   }
   hkbRadialSelectorGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbRadialSelectorGenerator_cloneNode
 

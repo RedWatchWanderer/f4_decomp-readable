@@ -95,13 +95,12 @@ extern "C" __declspec(dllimport) uint8_t * __stdcall TlsGetValue(uint32_t);
 void hkbScriptAssetLoader::clearEntries()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *this_00;
     uint8_t *v1;
     uint64_t _Var2;
     uint8_t * v3;
     char *key;
 
-    this_00 = (uint8_t *)(self + 0x18);
+    uint8_t *this_00 = (uint8_t *)(self + 0x18);
     {
     uint8_t home_8;
     v1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator(this_00);
@@ -139,7 +138,6 @@ void hkbScriptAssetLoader::clearEntries()
     }
     }
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(this_00);
-    return;
 }
 }   // namespace ns_hkbScriptAssetLoader_clearEntries
 
@@ -278,11 +276,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbScriptAssetLoader_ScriptEntry_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new
 
@@ -299,7 +294,6 @@ void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete
 

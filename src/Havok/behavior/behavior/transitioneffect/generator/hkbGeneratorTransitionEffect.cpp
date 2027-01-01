@@ -471,15 +471,12 @@ extern void hkbGeneratorTransitionEffect_ctor(uint64_t, uint64_t);
 
 void hkbGeneratorTransitionEffect_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd8);
   if (value1 == 0) {
     return;
   }
   hkbGeneratorTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_cloneNode
 
@@ -559,9 +556,8 @@ void hkbGeneratorTransitionEffect_updateInternal(uint8_t* self, uint8_t* context
 {
     float h8;
     uint64_t h18[1];
-    uint8_t t0;
-    t0 = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage;
-    if (((uint8_t)t0 == (uint8_t)0x0)) {
+    uint8_t t0 = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage;
+    if ((uint8_t)t0 == (uint8_t)0x0) {
         hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(self, ((uint8_t*)h18), (uint8_t*)&h8);
         if (!((((fields::hkbGeneratorTransitionEffect *)self)->m_duration - ((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition) >= h8)) {
             *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage = (uint8_t)0x1;
@@ -571,8 +567,8 @@ void hkbGeneratorTransitionEffect_updateInternal(uint8_t* self, uint8_t* context
             return;
         }
     } else {
-        if (((uint8_t)t0 == (uint8_t)0x2)) {
-            if ((*(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_selfTransitionMode_m_storage != (uint8_t)t0)) {
+        if ((uint8_t)t0 == (uint8_t)0x2) {
+            if (*(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_selfTransitionMode_m_storage != (uint8_t)t0) {
                 hkbTransitionEffect_applySelfTransitionMode(self, context, (uint8_t*)*(uint64_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGenerator, (int32_t)*(int8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorSelfTransitionMode_m_storage);
                 *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage = (uint8_t)0x3;
                 *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_updateActiveNodes_m_bool = (uint8_t)0x1;

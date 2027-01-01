@@ -95,9 +95,9 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            (*(int*)((uint8_t*)cur + 4 + base - 0x4)) = (*(int*)&cur->m_sizePaddedTo16);
             cur = (hkCommand*)((uint8_t*)cur + 4);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
     }
     sub->m10 += value6;
@@ -159,9 +159,9 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            (*(int*)((uint8_t*)cur + 4 + base - 0x4)) = (*(int*)&cur->m_sizePaddedTo16);
             cur = (hkCommand*)((uint8_t*)cur + 4);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
     }
     sub->m10 += value6;

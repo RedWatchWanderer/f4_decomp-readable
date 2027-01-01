@@ -66,11 +66,10 @@ void* hkImageDecoderUtil_loadFromFile(void* fileName)
 {
     Context is;
     Output output;
-    void* result;
 
     hkIstream_ctor_char(&is, fileName);
     Token* token = hkIstream_isOk(&is, &output);
-    result = 0;
+    void* result = 0;
     if (token->m_bool != 0) {
         hkStringBuf_ctor_char(&is.inner, fileName);
         hkStringBuf_lowerCase(&is.inner);

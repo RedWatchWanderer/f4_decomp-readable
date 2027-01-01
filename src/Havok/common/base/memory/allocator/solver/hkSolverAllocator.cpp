@@ -321,7 +321,6 @@ void hkSolverAllocator_getMemoryStatistics(hkSolverAllocator* self,MemoryStatist
   u->m_available = reinterpret_cast<int64_t>(self->m_bufferEnd) - reinterpret_cast<int64_t>(self->m_currentEnd);
   u->m_inUse = reinterpret_cast<int64_t>(self->m_currentEnd) - reinterpret_cast<int64_t>(self->m_bufferStart);
   u->m_peakInUse = self->m_peakUse;
-  return;
 }
 }   // namespace ns_hkSolverAllocator_getMemoryStatistics
 

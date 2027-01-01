@@ -34,7 +34,6 @@ void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   *(uint32_t *)(internalStateOut + 0x14) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_previousLocalTime;
   *(uint32_t *)(internalStateOut + 0x18) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime;
   *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime;
-  return;
 }
 
 // @f4 0x141fcb4b0  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.cpp:31
@@ -44,7 +43,6 @@ void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_previousLocalTime = *(uint32_t *)(internalStateIn + 0x14);
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime = *(uint32_t *)(internalStateIn + 0x18);
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime = *(uint32_t *)(internalStateIn + 0x1c);
-  return;
 }
 
 // @f4 0x141fcb4e0  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:26

@@ -152,10 +152,9 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sou
 {
   int64_t retargetingSkeletonMappers_m_data;
   int strCmp;
-  int index;
   int64_t index2;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkbCharacterSetup *)self)->m_retargetingSkeletonMappers_m_size) {
     index2 = 0;
     do {
@@ -164,8 +163,8 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sou
       if (strCmp == 0) {
         return retargetingSkeletonMappers_m_data;
       }
-      index = index + 1;
-      index2 = index2 + 8;
+      ++index;
+      index2 += 8;
     } while (index < ((fields::hkbCharacterSetup *)self)->m_retargetingSkeletonMappers_m_size);
   }
   return 0;

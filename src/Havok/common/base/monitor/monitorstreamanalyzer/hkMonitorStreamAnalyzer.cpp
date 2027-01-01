@@ -118,10 +118,9 @@ extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 uint32_t hkMonitorStreamColorTable_findColor(int64_t self,uint64_t color)
 {
   int strCasecmp;
-  int index;
   int64_t index2;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkMonitorStreamColorTable *)self)->m_colorPairs_m_size) {
     index2 = 0;
     do {
@@ -130,8 +129,8 @@ uint32_t hkMonitorStreamColorTable_findColor(int64_t self,uint64_t color)
       if (strCasecmp == 0) {
         return *(uint32_t *)(*(int64_t *)&((fields::hkMonitorStreamColorTable *)self)->m_colorPairs_m_data + 8 + (int64_t)index * 0x10);
       }
-      index = index + 1;
-      index2 = index2 + 0x10;
+      ++index;
+      index2 += 0x10;
     } while (index < ((fields::hkMonitorStreamColorTable *)self)->m_colorPairs_m_size);
   }
   return ((fields::hkMonitorStreamColorTable *)self)->m_defaultColor;
@@ -2218,11 +2217,10 @@ void hkArrayUtil_construct_hkMonitorStreamFrameInfo(int64_t t,uint32_t n)
       if (t != 0) {
         hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer((uint64_t)(t));
       }
-      t = t + 0x28;
-      value1 = value1 - 1;
+      t += 0x28;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 }   // namespace ns_hkArrayUtil_construct_hkMonitorStreamFrameInfo
 
@@ -2474,11 +2472,8 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_int(uint64_t ptr)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
-  return;
 }
 }   // namespace ns_hkDeallocate_int
 
@@ -3235,11 +3230,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzer_Node_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
-  return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_operator_new
 
@@ -3250,11 +3242,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(0xb8);
-  return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new
 
@@ -5196,18 +5185,15 @@ extern void hkMonitorStreamAnalyzer_Node_operator_assign(uint64_t, uint64_t);
 
 void hkMonitorStreamAnalyzer_TimerCollector_init(int64_t self,uint64_t timerName)
 {
-  int strLen;
-  uint64_t value2;
   uint8_t buffera8 [160];
 
-  value2 = hkMonitorStreamAnalyzer_Node_ctor((uint64_t)(buffera8), (uint64_t)(0), (uint64_t)(timerName), (uint64_t)(0));
+  uint64_t value2 = hkMonitorStreamAnalyzer_Node_ctor((uint64_t)(buffera8), (uint64_t)(0), (uint64_t)(timerName), (uint64_t)(0));
   hkMonitorStreamAnalyzer_Node_operator_assign((uint64_t)(self), (uint64_t)(value2));
   hkMonitorStreamAnalyzer_Node_dtor((uint64_t)(buffera8));
-  strLen = (int)hkString_strLen((uint64_t)(timerName));
+  int strLen = (int)hkString_strLen((uint64_t)(timerName));
   *(int *)(self + 0x98) = strLen + 1;
   *(uint64_t *)(self + 0xa0) = 0;
   *(uint32_t *)(self + 0xa8) = 0;
-  return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_TimerCollector_init
 

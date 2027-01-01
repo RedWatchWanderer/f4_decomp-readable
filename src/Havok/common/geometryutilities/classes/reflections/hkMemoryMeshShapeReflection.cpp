@@ -15,7 +15,6 @@ void hkMemoryMeshShape_Section_dtor();
 void cleanupLoadedObjecthkMemoryMeshShapeSection(void)
 {
     hkMemoryMeshShape_Section_dtor();
-    return;
 }
 
 // @f4 0x141df0340  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:137
@@ -241,7 +240,6 @@ void hkMemoryMeshShape_Section_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
   }
-  return;
 }
 }   // namespace ns_hkMemoryMeshShape_Section_operator_delete
 

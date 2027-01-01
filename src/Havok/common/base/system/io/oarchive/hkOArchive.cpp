@@ -125,9 +125,7 @@ void hkOArchive::write8u(signed char c) {
 
 void hkOArchive_write8u(int64_t self,uint8_t u)
 {
-
   ((hkStreamWriter *)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr))->write(&u, 1);
-  return;
 }
 
 // @f4 0x1417c5980  Havok/common/base/system/io/oarchive/hkOArchive.cpp:58

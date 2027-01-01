@@ -18,7 +18,6 @@ void hkbMessageLog_dtor();
 void cleanupLoadedObjecthkbMessageLog(void)
 {
     hkbMessageLog_dtor();
-    return;
 }
 
 // @f4 0x141de98a0  Havok/behavior/behavior/utils/hkbMessageLog.h:48

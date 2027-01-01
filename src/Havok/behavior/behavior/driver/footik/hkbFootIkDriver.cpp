@@ -538,7 +538,6 @@ void hkbFootIkDriver_reset();
 void hkbFootIkDriver_disableFootIk(void)
 {
     hkbFootIkDriver_reset();
-    return;
 }
 
 // @f4 0x141728c20  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:1320

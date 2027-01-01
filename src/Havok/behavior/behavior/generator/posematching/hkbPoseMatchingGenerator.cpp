@@ -194,7 +194,6 @@ void hkbPoseMatchingGenerator_staticClass();
 void hkbPoseMatchingGenerator_getClassType(void)
 {
     hkbPoseMatchingGenerator_staticClass();
-    return;
 }
 
 // @f4 0x1419bcab0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:369
@@ -218,7 +217,6 @@ void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
     *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = 1;
     *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_mode_m_storage = 0;
   }
-  return;
 }
 
 // @f4 0x1419bcb30  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:391
@@ -242,16 +240,15 @@ void hkbBlenderGenerator_deactivate(uint8_t*, uint8_t*);
 void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
 {
     uint64_t v0;
-    uint64_t t0;
     uint32_t t1;
     uint32_t t2;
     uint64_t r3;
     hkbBlenderGenerator_deactivate(self, context);
-    t0 = *(uint64_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_poseMatchingUtility;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_poseMatchingUtility;
+    if (t0 != (uint64_t)0) {
         t1 = ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags;
         ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_size = 0;
-        if (((int32_t)t1 >= 0)) {
+        if ((int32_t)t1 >= 0) {
             ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)(uint8_t*)t0)), ((t1 & 0x3fffffff) * 32));
         }
         *(uint64_t*)((uint8_t*)(uint8_t*)t0) = (uint64_t)0;
@@ -353,15 +350,12 @@ extern void hkbPoseMatchingGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPoseMatchingGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x130);
   if (value1 == 0) {
     return;
   }
   hkbPoseMatchingGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_cloneNode
 
@@ -510,11 +504,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkaPoseMatchingUtility_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
-  return;
 }
 }   // namespace ns_hkaPoseMatchingUtility_operator_new
 
@@ -561,7 +552,6 @@ void hkaPoseMatchingUtility_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
-  return;
 }
 }   // namespace ns_hkaPoseMatchingUtility_operator_delete
 

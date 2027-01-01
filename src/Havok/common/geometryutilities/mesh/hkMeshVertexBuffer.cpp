@@ -120,7 +120,6 @@ void hkVertexFormat_set();
 void hkVertexFormat_operator_assign(void)
 {
     hkVertexFormat_set();
-    return;
 }
 
 // @f4 0x141ac7af0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:190

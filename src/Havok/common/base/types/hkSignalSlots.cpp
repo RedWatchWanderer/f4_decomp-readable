@@ -163,12 +163,11 @@ void hkSignal_printReport(uint64_t *self)
 
 {
   uint64_t value1;
-  uint64_t value2;
   uint8_t value3 [32];
   uint8_t value4 [512];
 
   hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("<"));
+  uint64_t value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("<"));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)("Unnamed"));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(">("));
   value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(self));
@@ -188,7 +187,6 @@ void hkSignal_printReport(uint64_t *self)
       hkErrStream_dtor((uint64_t)(value3));
     }
   }
-  return;
 }
 
 // @f4 0x1416a5580  Havok/common/base/types/hkSignalSlots.cpp:149

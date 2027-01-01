@@ -328,11 +328,10 @@ extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t memberPath)
 {
   int strCmp;
-  int index;
   int64_t index2;
   uint64_t *value4;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size) {
     index2 = 0;
     do {
@@ -341,8 +340,8 @@ uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t m
       if (strCmp == 0) {
         return value4;
       }
-      index = index + 1;
-      index2 = index2 + 0x28;
+      ++index;
+      index2 += 0x28;
     } while (index < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size);
   }
   return (uint64_t *)0x0;

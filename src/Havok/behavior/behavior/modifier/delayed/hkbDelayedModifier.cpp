@@ -243,15 +243,12 @@ extern void hkbDelayedModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbDelayedModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
   hkbDelayedModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbDelayedModifier_cloneNode
 
@@ -296,7 +293,6 @@ void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
     return;
   }
   hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbDelayedModifier *)self)->m_modifier_m_pntr));
-  return;
 }
 
 // @f4 0x141ecef90  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:97

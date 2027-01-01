@@ -16,11 +16,10 @@ extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
 
 void finishLoadedObjecthkbHoldFromBlendingTransitionEffect(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag();
     *p = reinterpret_cast<uint64_t>(hkbHoldFromBlendingTransitionEffect_vftable);
   }
-  return;
 }
 
 // @f4 0x141dee630  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:98

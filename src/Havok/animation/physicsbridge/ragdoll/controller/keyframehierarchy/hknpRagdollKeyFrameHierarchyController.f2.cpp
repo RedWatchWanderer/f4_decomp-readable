@@ -15,5 +15,4 @@ void hknpRagdollKeyFrameHierarchyController_driveToPose(int64_t self)
     hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame((uint64_t)(self + 0x80), (uint64_t)(self + 0x50), (uint64_t)(*(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_controlDatas_m_data), (uint64_t)(*(uint64_t *)&((fields::hknpRagdollKeyFrameHierarchyController *)self)->m_latestOutput_m_data));
     return;
   }
-  return;
 }

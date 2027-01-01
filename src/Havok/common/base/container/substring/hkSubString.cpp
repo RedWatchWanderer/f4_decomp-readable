@@ -12,12 +12,9 @@ extern uint64_t hkString_strLen(uint64_t);
 
 void hkSubString_operator_assign(hkSubString* argument1,int64_t rhs)
 {
-  int strLen;
-
   argument1->m_start = reinterpret_cast<const char*>(rhs);
-  strLen = (int)hkString_strLen((uint64_t)(rhs));
+  int strLen = (int)hkString_strLen((uint64_t)(rhs));
   argument1->m_end = reinterpret_cast<const char*>((int64_t)strLen + reinterpret_cast<int64_t>(argument1->m_start));
-  return;
 }
 }   // namespace ns_hkSubString_operator_assign
 

@@ -693,24 +693,20 @@ void invalidBoneMapWarning(int argument1,UserMapping* argument2)
   }
   hkError_messageWarning((uint64_t)(0xabba1c64), (uint64_t)(buffer208), (uint64_t)("Mapper\\hkaSkeletonMapperUtils.cpp"), (uint64_t)(value1));
   hkErrStream_dtor((uint64_t)(buffer228));
-  return;
 }
 }   // namespace ns_invalidBoneMapWarning
 
 // @f4 0x1419a9ae0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:156
 void getBoneRange(int argument1,layout::hkaSkeleton* argument2,int argument3,int *argument4,int *argument5)
 {
-  int value1;
-
   if ((argument3 == 0) || (argument2->m_partitions.m_size == 0)) {
     *argument4 = 0;
     *argument5 = argument2->m_bones.m_size;
     return;
   }
-  value1 = (int)*(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 8 + (int64_t)argument1 * 0x10);
+  int value1 = (int)*(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 8 + (int64_t)argument1 * 0x10);
   *argument4 = value1;
   *argument5 = *(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 10 + (int64_t)argument1 * 0x10) + value1;
-  return;
 }
 
 // @f4 0x1419a9b30  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:171

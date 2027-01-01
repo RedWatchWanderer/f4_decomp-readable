@@ -44,13 +44,12 @@ extern uint64_t hkClassMember_getClass(uint64_t);
 
 void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFlag,Callback1V memberCallback)
 {
-  uint32_t uint;
   int numDeclaredMembers;
   uint64_t declaredMember;
   int64_t value4;
   int index;
 
-  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
+  uint32_t uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
   if ((walkingFlag & uint) == 0) {
     do {
       hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(klass), (uint64_t)((int64_t)(int)(uint | walkingFlag)));
@@ -64,7 +63,7 @@ void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFla
             walkMembers(value4,updateFlagFromClass,walkingFlag,memberCallback);
           }
           (*memberCallback)((uint64_t)(declaredMember));
-          index = index + 1;
+          ++index;
           numDeclaredMembers = (int)hkClass_getNumDeclaredMembers((uint64_t)(klass));
         } while (index < numDeclaredMembers);
       }
@@ -76,7 +75,6 @@ void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFla
       uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
     } while ((walkingFlag & uint) == 0);
   }
-  return;
 }
 }   // namespace ns_walkMembers
 
@@ -170,10 +168,9 @@ void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClas
   uint64_t name;
   int64_t declaredMember;
   int64_t member;
-  uint32_t uint;
   int strCmp;
 
-  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(classInOut), (uint64_t)(0));
+  uint32_t uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(classInOut), (uint64_t)(0));
   if ((uint & 4) == 0) {
     hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(classInOut), (uint64_t)((int64_t)(int)uint | 4));
     name = hkClass_getName((uint64_t)(classInOut));
@@ -184,7 +181,6 @@ void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClas
       *(uint8_t *)((uint64_t)*(uint16_t *)(member + 0x1e) + declaredMember) = 0x19;
     }
   }
-  return;
 }
 
 // @f4 0x141943bc0  Havok/common/base/reflection/hkClassUpdate.cpp:122

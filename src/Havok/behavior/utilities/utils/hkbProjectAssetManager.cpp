@@ -94,17 +94,12 @@ extern void hkbBehaviorLinkingUtils_linkCharacterProperties(uint64_t, uint64_t);
 
 void hkbProjectAssetManager_linkCharacter(int64_t self,uint64_t characterName,int64_t world)
 {
-  uint64_t value1;
-  uint64_t *hkContainerHeapAllocator;
-  int64_t characterPropertyIdMap;
-
-  hkContainerHeapAllocator = (uint64_t *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint64_t)(self + 0x40), (uint64_t)(characterName), (uint64_t)(0));
-  value1 = *hkContainerHeapAllocator;
-  characterPropertyIdMap = hkbCharacterSetup_getCharacterPropertyIdMap((uint64_t)(value1));
+  uint64_t *hkContainerHeapAllocator = (uint64_t *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint64_t)(self + 0x40), (uint64_t)(characterName), (uint64_t)(0));
+  uint64_t value1 = *hkContainerHeapAllocator;
+  int64_t characterPropertyIdMap = hkbCharacterSetup_getCharacterPropertyIdMap((uint64_t)(value1));
   if (characterPropertyIdMap == 0) {
     hkbBehaviorLinkingUtils_linkCharacterProperties((uint64_t)(value1), (uint64_t)(world + 0xb8));
   }
-  return;
 }
 }   // namespace ns_hkbProjectAssetManager_linkCharacter
 
@@ -232,7 +227,6 @@ extern void hkbProjectAssetManager_linkAll_hkbSymbolLinker(uint64_t, uint64_t, u
 void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
 {
   hkbProjectAssetManager_linkAll_hkbSymbolLinker((uint64_t)(self), (uint64_t)(world + 0x40), (uint64_t)(world + 0x68), (uint64_t)(world + 0x90), (uint64_t)(world + 0xb8));
-  return;
 }
 
 // @f4 0x141991c20  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:675
@@ -808,15 +802,10 @@ extern void hkbProjectAssetManager_loadOrUnloadAnimationsInternal(uint64_t, uint
 
 void hkbProjectAssetManager_unloadAnimations(uint64_t self,layout::hkbCharacter* character,uint64_t animationAssetsToUnload,uint64_t charactersToReactivate)
 {
-  hkbCharacterSetup* value1;
-  hkbProjectData* value2;
-  uint64_t accessAnimationBindingSet;
-
-  value1 = character->m_setup.m_pntr;
-  value2 = character->m_projectData.m_pntr;
-  accessAnimationBindingSet = hkbCharacter_accessAnimationBindingSet((uint64_t)(character));
+  hkbCharacterSetup* value1 = character->m_setup.m_pntr;
+  hkbProjectData* value2 = character->m_projectData.m_pntr;
+  uint64_t accessAnimationBindingSet = hkbCharacter_accessAnimationBindingSet((uint64_t)(character));
   hkbProjectAssetManager_loadOrUnloadAnimationsInternal((uint64_t)(self), (uint64_t)(0), (uint64_t)(value2), (uint64_t)(value1), (uint64_t)(accessAnimationBindingSet), (uint64_t)(animationAssetsToUnload), (uint64_t)(0), (uint64_t)(charactersToReactivate));
-  return;
 }
 }   // namespace ns_hkbProjectAssetManager_unloadAnimations_2
 
@@ -1254,7 +1243,6 @@ void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTem
     return;
   }
   hkbBehaviorLinkingUtils_unlinkBehavior((uint64_t)(rootBehaviorTemplate));
-  return;
 }
 
 // @f4 0x141993230  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
@@ -1803,11 +1791,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_AnimationBindingSetInfo_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
-  return;
 }
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_new
 
@@ -1818,11 +1803,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_CharacterInfo_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
-  return;
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_operator_new
 

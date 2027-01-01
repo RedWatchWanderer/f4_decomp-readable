@@ -288,7 +288,6 @@ void BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
 void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
 {
     BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
-    return;
 }
 
 // @f4 0x141f64410  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:256

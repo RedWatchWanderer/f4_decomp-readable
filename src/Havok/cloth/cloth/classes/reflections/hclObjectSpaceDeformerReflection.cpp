@@ -75,7 +75,6 @@ void hclObjectSpaceDeformer_dtor();
 void cleanupLoadedObjecthclObjectSpaceDeformer(void)
 {
     hclObjectSpaceDeformer_dtor();
-    return;
 }
 
 // @f4 0x141e08d30  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.h:27

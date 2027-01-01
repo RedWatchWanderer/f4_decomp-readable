@@ -9,7 +9,6 @@ void hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
 void hkaPredictiveBlockCompression_encodeBlock(void)
 {
     hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
-    return;
 }
 
 // @f4 0x1420141d0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:121
@@ -18,7 +17,6 @@ void hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
 void hkaPredictiveBlockCompression_decodeWholeBlock(void)
 {
     hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
-    return;
 }
 
 // @f4 0x1420141e0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:113
@@ -27,7 +25,6 @@ void hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
 void hkaPredictiveBlockCompression_decodeSingleFrame(void)
 {
     hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
-    return;
 }
 
 // @f4 0x1420141f0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:117
@@ -36,7 +33,6 @@ void hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
 void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
 {
     hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
-    return;
 }
 
 // @f4 0x142014200  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:879
@@ -582,7 +578,6 @@ extern void hkaProcessFlyingColors_2(unsigned char* flyingColors);
 
 namespace hkaPredictiveBlockCompression
 {
-
 inline short signExtend(unsigned short value, int nbits)
 {
     int shift = 16 - nbits;
@@ -591,7 +586,6 @@ inline short signExtend(unsigned short value, int nbits)
 
 namespace ScalarDecoder
 {
-
 // src: PC_PDB_2019 0x142015e20
 void decodeSegment(const unsigned char* coded, short* decoded)
 {
@@ -620,15 +614,11 @@ void decodeSegment(const unsigned char* coded, short* decoded)
     if (HK_flyingcolors_animation_hkaPredictiveBlockCompression != 0
         || (hkaCheckKeycode_hkaProcessFlyingColors(), hkaProcessFlyingColors_2(&HK_flyingcolors_animation_hkaPredictiveBlockCompression), HK_flyingcolors_animation_hkaPredictiveBlockCompression != 0))
     {
-        int n;
-        int nbits;
-        int used;
-
-        n = (int)low & 0xF;
-        nbits = n + 2;
+        int n = (int)low & 0xF;
+        int nbits = n + 2;
         *decoded++ = signExtend((unsigned short)(((int)low >> 2) & 0xFFFC), nbits);
         *decoded++ = signExtend((unsigned short)(4 * (unsigned short)((int)low >> (n + 4))), nbits);
-        used = nbits + nbits;
+        int used = nbits + nbits;
         low = (low >> (unsigned long long)used)
             | ((high & (unsigned long long)(unsigned int)((1 << (used & 0x1F)) - ((used >> 5) & 1) - 1)) << (64 - used));
         high >>= used;
@@ -657,7 +647,6 @@ void decodeSegment(const unsigned char* coded, short* decoded)
         *decoded++ = signExtend((unsigned short)(4 * (unsigned short)((int)low >> (n + 4))), nbits);
     }
 }
-
 }
 }
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSegment

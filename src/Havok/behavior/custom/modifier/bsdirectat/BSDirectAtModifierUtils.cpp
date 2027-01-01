@@ -228,7 +228,6 @@ void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
   *(float *)(arMod + 200) =
        (aPitchTargetOffset - *(float *)(arMod + 200)) * *(float *)(arMod + 0xbc) +
        *(float *)(arMod + 200);
-  return;
 }
 
 // @f4 0x142008190  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:255
@@ -236,8 +235,6 @@ extern unsigned char real_3c23d70a[];
 
 void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
 {
-    float t1004;
-    unsigned int t1006;
     float t1001;
     float v_lh1;
     __m128 t5001;
@@ -253,13 +250,11 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
     __m128i t1010;
     __m128 t5005;
     float t5006;
-    float t1011;
     __m128 t5007;
     __m128i t1012;
     __m128i t1013;
     __m128i t1014;
     __m128 t5008;
-    float t5009;
     float t1015;
     __m128 t5010;
     __m128i t1016;
@@ -267,8 +262,8 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
     __m128i t1018;
     __m128 t5011;
     float t5012;
-    t1004 = (float)((float)(*(float*)real_3c23d70a));
-    t1006 = (unsigned int)((unsigned int)0);
+    float t1004 = (float)((float)(*(float*)real_3c23d70a));
+    unsigned int t1006 = (unsigned int)((unsigned int)0);
     if ((unsigned char)(aDirectAt) == (unsigned char)0) {
         t1001 = (float)(*(float*)((char*)((__int64)(arMod)) + 196));
         v_lh1 = (float)(t1001);
@@ -293,14 +288,14 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
             *(int*)((char*)((__int64)(arMod)) + 200) = (int)(t1006);
         }
     }
-    t1011 = (float)((float)(aYawTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 196));
+    float t1011 = (float)((float)(aYawTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 196));
     v_lh1 = (float)(t1011);
     t5007 = _mm_load_ss((float*)((__int64)&v_lh1));
     t1012 = _mm_castps_si128(t5007);
     t1013 = _mm_slli_epi32(t1012, (int)1);
     t1014 = _mm_srli_epi32(t1013, (int)1);
     t5008 = _mm_castsi128_ps(t1014);
-    t5009 = _mm_cvtss_f32(t5008);
+    float t5009 = _mm_cvtss_f32(t5008);
     if (!(t5009 >= t1004)) {
         t1015 = (float)((float)(aPitchTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 200));
         v_lh1 = (float)(t1015);
@@ -318,7 +313,6 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
 
 // @f4 0x1420089a0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:367
 namespace ns_SetOutputVariables {
-
 float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* a, void* b);
 float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* a, void* b);
 
@@ -344,8 +338,8 @@ void SetOutputVariables(void* arCharacterDir, void* arSourceDir, BSDirectAtModif
         float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(arSourceDir, arCharacterDir);
         dx = -dx;
         float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(arSourceDir, arCharacterDir);
-        arMod->m_currentHeadingOffset = arMod->m_currentHeadingOffset - dx;
-        arMod->m_currentPitchOffset = arMod->m_currentPitchOffset - dy;
+        arMod->m_currentHeadingOffset -= dx;
+        arMod->m_currentPitchOffset -= dy;
     }
 }
 }   // namespace ns_SetOutputVariables

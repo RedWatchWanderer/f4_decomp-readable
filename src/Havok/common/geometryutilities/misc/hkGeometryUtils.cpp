@@ -1040,11 +1040,10 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
 {
   uint32_t *value1;
   uint64_t value2;
-  uint32_t *value3;
   uint8_t buffer228 [32];
   uint8_t buffer208 [512];
 
-  value3 = (uint32_t *)((int64_t)e * 0x38 + *(int64_t *)(self + 2));
+  uint32_t *value3 = (uint32_t *)((int64_t)e * 0x38 + *(int64_t *)(self + 2));
   if ((*(char *)((int64_t)value3 + 0x31) != '\0') && (1 < (int)value3[4])) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = *(uint32_t **)(value3 + 6);
@@ -1060,7 +1059,6 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
     hkError_messageWarning((uint64_t)(0xabba1daf), (uint64_t)(buffer208), (uint64_t)("Misc\\hkGeometryUtils.cpp"), (uint64_t)(0xfe));
     hkErrStream_dtor((uint64_t)(buffer228));
   }
-  return;
 }
 
 // @f4 0x1418352c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:346
@@ -1381,11 +1379,10 @@ void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node(int64_t t,uint32_t n,uin
       if (t != 0) {
         hkGeometryUtils_Node_ctor((uint64_t)(t), (uint64_t)(tcopy));
       }
-      t = t + 0x18;
-      value1 = value1 - 1;
+      t += 0x18;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node
 
@@ -2326,7 +2323,6 @@ void hkGeometryUtils_Node_Edge_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
   }
-  return;
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_operator_delete
 
@@ -2892,17 +2888,13 @@ template void hkArray<ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_sw
 // @f4 0x141837e00  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkVector4f_hkContainerHeapAllocator_swap(layout::hkArray_hkVector4f* self,layout::hkArray_hkVector4f* a)
 {
-  uint32_t value1;
-  uint64_t d;
-
-  d = reinterpret_cast<uint64_t>(self->m_data);
+  uint64_t d = reinterpret_cast<uint64_t>(self->m_data);
   self->m_data = a->m_data;
   a->m_data = reinterpret_cast<layout::hkVector4f*>(d);
-  value1 = self->m_size;
+  uint32_t value1 = self->m_size;
   self->m_size = a->m_size;
   a->m_size = value1;
   value1 = self->m_capacityAndFlags;
   self->m_capacityAndFlags = a->m_capacityAndFlags;
   a->m_capacityAndFlags = value1;
-  return;
 }

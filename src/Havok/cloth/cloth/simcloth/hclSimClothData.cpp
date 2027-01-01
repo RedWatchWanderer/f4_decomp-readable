@@ -96,7 +96,7 @@ uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x1e0);
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         return hclSimClothInstance_ctor(callResult2, self, initTransform);
     }
     return callResult2;
@@ -306,33 +306,19 @@ void hclSimClothData::hclSimClothData_disableTransferMotion()
 void hclSimClothData_ParticleData_ctor(uint64_t);
 
 void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
-
 {
-
   uint64_t value1;
 
   if (0 < (int)n) {
-
     value1 = (uint64_t)n;
-
     do {
-
       if (t != 0) {
-
         hclSimClothData_ParticleData_ctor((uint64_t)(t));
-
       }
-
-      t = t + 0x10;
-
-      value1 = value1 - 1;
-
+      t += 0x10;
+      --value1;
     } while (value1 != 0);
-
   }
-
-  return;
-
 }
 
 // @f4 0x141ec2e20  Havok/cloth/cloth/simcloth/hclSimClothInstance.h:34

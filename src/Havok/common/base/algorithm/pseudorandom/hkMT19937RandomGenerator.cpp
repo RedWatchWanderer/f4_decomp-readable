@@ -38,7 +38,6 @@ void hkMT19937RandomGenerator_dtor(hkMT19937RandomGenerator* self)
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)(self->m_state), 0x9c0);
     self->m_state = 0;
   }
-  return;
 }
 }   // namespace ns_hkMT19937RandomGenerator_dtor
 

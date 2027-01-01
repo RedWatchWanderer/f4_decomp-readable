@@ -239,7 +239,6 @@ void hkaSkeletonMapper_combineSparsePoseWithFullPose();
 void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
 {
     hkaSkeletonMapper_combineSparsePoseWithFullPose();
-    return;
 }
 
 // @f4 0x1418747d0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1336

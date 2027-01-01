@@ -38,7 +38,6 @@ void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->OnRuntimeProfileStatsCallBack();
-    return;
 }
 
 // @f4 0x141a130b0  Havok/script/vm/debugger/Debugger.cpp:229
@@ -1183,7 +1182,6 @@ void hkbInternal_hks_netTransport_testBufferOverFlow(netTransport* self,uint64_t
     self->m_recvBuffer = reinterpret_cast<char*>(allocate);
     self->m_recvBufferSize = reqSize;
   }
-  return;
 }
 }   // namespace ns_hkbInternal_hks_netTransport_testBufferOverFlow
 
@@ -1621,7 +1619,6 @@ extern void (*imp_WSAGetLastError)(void);
 void hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(void)
 {
     imp_WSAGetLastError();
-    return;
 }
 
 // @f4 0x141a14990  Havok/script/vm/debugger/netTransportTCPIP.cpp:181
@@ -1870,10 +1867,9 @@ extern void hkbInternal_LuaPlus_ReportStackTrace(uint64_t, uint64_t);
 void hkbInternal_LuaPlus_ReportBadArgument(layout::hkbInternal_lua_State* L,uint32_t narg)
 {
   uint64_t tolstring;
-  uint64_t value2;
 
   hkbInternal_lua_pushfstring((uint64_t)(L), (uint64_t)("bad argument #%d"), (uint64_t)(narg));
-  value2 = reinterpret_cast<int64_t>(L->m_apistack.top) - 0x10;
+  uint64_t value2 = reinterpret_cast<int64_t>(L->m_apistack.top) - 0x10;
   if (value2 < reinterpret_cast<uint64_t>(L->m_apistack.base)) {
     tolstring = 0;
   }
@@ -1881,8 +1877,7 @@ void hkbInternal_LuaPlus_ReportBadArgument(layout::hkbInternal_lua_State* L,uint
     tolstring = hkbInternal_hks_obj_tolstring((uint64_t)(L), (uint64_t)(value2), (uint64_t)(0));
   }
   hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(L), (uint64_t)(tolstring));
-  L->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(L->m_apistack.top) + -0x10);
-  return;
+  L->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<int64_t>(L->m_apistack.top) - 0x10);
 }
 
 // @f4 0x141a14c10  Havok/script/vm/luaplus/luaplus.cpp:50
@@ -3065,7 +3060,7 @@ void LuaObject::AssignThread(void* state)
 
     LuaThreadEntry* entry = lua->m48;
     LuaThreadEntry prev = entry[-1];
-    lua->m48 = lua->m48 - 1;
+    --lua->m48;
     pFirst = prev.m00;
     m_object_v = prev.m08;
 }
@@ -3386,10 +3381,8 @@ void LuaObject::RegisterHelper(void* funcName, void* function, int nupvalues,
 namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList {
 void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(layout::LuaPlus_LuaObject* self,int64_t state)
 {
-  int64_t value1;
-
   self->m_state = reinterpret_cast<layout::LuaPlus_LuaState*>(state);
-  value1 = *(int64_t *)(*(int64_t *)(state + 0x10) + 0x588);
+  int64_t value1 = *(int64_t *)(*(int64_t *)(state + 0x10) + 0x588);
   if (value1 == 0) {
     *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = reinterpret_cast<int64_t*>(self);
     self->m_next = nullptr;
@@ -3400,7 +3393,6 @@ void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(layout::LuaPlus_LuaObject* se
   *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = reinterpret_cast<int64_t*>(self);
   self->m_next->m_prev = self;
   self->m_prev = nullptr;
-  return;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList
 
@@ -3419,7 +3411,6 @@ void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(layout::LuaPlus_LuaObjec
     }
     self->m_state = nullptr;
   }
-  return;
 }
 
 // @f4 0x141a16ba0  Havok/script/vm/luaplus/LuaObject.cpp:72
@@ -3603,11 +3594,8 @@ extern uint64_t hkbInternal_allocateFile(uint64_t, uint64_t);
 
 void hkbInternal_hksf_wrapFileHandle(uint64_t file,uint64_t allocator,uint64_t allocatorUD)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)hkbInternal_allocateFile((uint64_t)(allocator), (uint64_t)(allocatorUD));
+  uint64_t *value1 = (uint64_t *)hkbInternal_allocateFile((uint64_t)(allocator), (uint64_t)(allocatorUD));
   *value1 = file;
-  return;
 }
 
 // @f4 0x141a16d80  Havok/script/vm/platform/file/filewindows.cpp:229
@@ -3842,7 +3830,6 @@ extern void (*imp_remove)(void);
 void hkbInternal_hksf_remove(void)
 {
     imp_remove();
-    return;
 }
 
 // @f4 0x141a16ef0  Havok/script/vm/platform/file/filewindows.cpp:129
@@ -3851,7 +3838,6 @@ extern void (*imp_rename)(void);
 void hkbInternal_hksf_rename(void)
 {
     imp_rename();
-    return;
 }
 
 // @f4 0x141a16f00  Havok/script/vm/platform/file/filewindows.cpp:169
@@ -3919,17 +3905,14 @@ int hksf_patchFilename(char* outbuffer, const char* filename)
 // @f4 0x141a16f90  Havok/script/vm/platform/file/filewindows.cpp:138
 void hkbInternal_replace_with_slash(char *pname,char oldchar,char newchar)
 {
-  char value1;
-
-  value1 = *pname;
+  char value1 = *pname;
   while (value1 != '\0') {
     if (*pname == oldchar) {
       *pname = newchar;
     }
-    pname = pname + 1;
+    ++pname;
     value1 = *pname;
   }
-  return;
 }
 
 // @f4 0x141a16fb0  Havok/script/vm/platform/file/filewindows.cpp:151
@@ -3938,7 +3921,6 @@ extern void (*imp_mkdir)(void);
 void hkbInternal_hksf_mkdir(void)
 {
     imp_mkdir();
-    return;
 }
 
 // @f4 0x141a16fc0  Havok/script/vm/platform/file/filewindows.cpp:160
@@ -3947,7 +3929,6 @@ extern void (*imp_rmdir)(void);
 void hkbInternal_hksf_rmdir(void)
 {
     imp_rmdir();
-    return;
 }
 
 // @f4 0x141a16fd0  Havok/script/vm/platform/file/filecommon.cpp:12
@@ -4679,7 +4660,6 @@ namespace ns_hkbInternal_hks_dlmalloc_hks_mspace_free {
 // Havok Script's embedded copy of Doug Lea's dlmalloc (public domain), built
 // INSECURE, without FOOTERS and without locks.
 namespace hkbInternal { namespace hks { namespace dlmalloc {
-
 typedef unsigned int bindex_t;
 typedef unsigned int binmap_t;
 
@@ -4829,9 +4809,8 @@ static __forceinline void unlink_small_chunk(mstate M, mchunkptr P, size_t S)
 
 static __forceinline void insert_large_chunk(mstate M, tchunkptr X, size_t S)
 {
-    tbinptr* H;
     bindex_t I = compute_tree_index(S);
-    H = treebin_at(M, I);
+    tbinptr* H = treebin_at(M, I);
     X->index = I;
     X->child[0] = X->child[1] = 0;
     if (!treemap_is_marked(M, I)) {
@@ -4959,11 +4938,9 @@ static __forceinline void unlink_chunk(mstate M, mchunkptr P, size_t S)
         unlink_large_chunk(M, TP);
     }
 }
-
 }}}
 
 namespace hkbInternal { namespace hks { namespace dlmalloc {
-
 // src: PC_PDB_2019 0x141a17a30
 void hks_mspace_free(void* msp, void* mem)
 {
@@ -5058,7 +5035,6 @@ void hks_mspace_free(void* msp, void* mem)
         }
     }
 }
-
 }}}
 }   // namespace ns_hkbInternal_hks_dlmalloc_hks_mspace_free
 #pragma pop_macro("CINUSE_BIT")

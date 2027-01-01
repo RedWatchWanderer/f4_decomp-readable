@@ -466,15 +466,12 @@ extern void hkbBlenderGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbBlenderGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xe0);
   if (value1 == 0) {
     return;
   }
   hkbBlenderGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbBlenderGenerator_cloneNode
 

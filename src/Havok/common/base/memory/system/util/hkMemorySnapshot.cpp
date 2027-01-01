@@ -396,15 +396,12 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
-  int64_t value1;
-
-  value1 = (int64_t)provider * 0x30 + self[3];
+  int64_t value1 = (int64_t)provider * 0x30 + self[3];
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(*self), (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }
   *(uint32_t *)(*(int64_t *)(value1 + 0x20) + (int64_t)*(int *)(value1 + 0x28) * 4) = parent;
-  *(int *)(value1 + 0x28) = *(int *)(value1 + 0x28) + 1;
-  return;
+  ++*(int *)(value1 + 0x28);
 }
 }   // namespace ns_hkMemorySnapshot_addParentProvider
 

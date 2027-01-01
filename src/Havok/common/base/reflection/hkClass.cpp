@@ -338,7 +338,6 @@ void hkClass_getMember();
 void hkClass_getMember_2(void)
 {
     hkClass_getMember();
-    return;
 }
 
 // @f4 0x1414ff7a0  Havok/common/base/reflection/hkClass.cpp:264

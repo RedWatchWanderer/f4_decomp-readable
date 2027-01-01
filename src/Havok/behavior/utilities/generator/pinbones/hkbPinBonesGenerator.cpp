@@ -227,15 +227,12 @@ extern void hkbPinBonesGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPinBonesGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa8);
   if (value1 == 0) {
     return;
   }
   hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
 }
 }   // namespace ns_hkbPinBonesGenerator_cloneNode
 
@@ -334,9 +331,7 @@ void hkbPinBonesGenerator::updateSync(const hkbContext& context)
 // @f4 0x141f52a30  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:192
 void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChildren)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(*activeChildren + 8);
+  int64_t value1 = *(int64_t *)(*activeChildren + 8);
   *(uint32_t *)(self + 0x50) = *(uint32_t *)(value1 + 0x50);
   *(uint32_t *)(self + 0x54) = *(uint32_t *)(value1 + 0x54);
   *(uint32_t *)(self + 0x58) = *(uint32_t *)(value1 + 0x58);
@@ -347,7 +342,6 @@ void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChild
   *(uint32_t *)(self + 0x6c) = *(uint32_t *)(value1 + 0x6c);
   *(uint32_t *)(self + 0x70) = *(uint32_t *)(value1 + 0x70);
   *(uint32_t *)(self + 0x74) = *(uint32_t *)(value1 + 0x74);
-  return;
 }
 
 // @f4 0x141f52a80  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:48
