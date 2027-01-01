@@ -66,6 +66,9 @@
 #include "types/Hazard.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TaskQueueInterface.h"
+#include "SCRIPT_PARAMETER.h"
+#include "TESObjectREFR.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -388,23 +391,6 @@ struct SafeSleep {
   }
 };
 
-struct SCRIPT_PARAMETER {
-  const char *paramName;
-  unsigned int paramType;
-  bool optional;
-};
-
-struct SCRIPT_FUNCTION {
-  const char *functionName;
-  const char *shortName;
-  unsigned int output;
-  const char *helpString;
-  bool referenceFunction;
-  unsigned short paramCount;
-  SCRIPT_PARAMETER *parameters;
-  char rest[0x50 - 0x30];
-};
-
 extern SCRIPT_FUNCTION scriptFunctions[];
 extern bool TaskQueueInterface_bActive;
 extern unsigned int TaskQueueInterface_ThreadID;
@@ -449,10 +435,10 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
   va_list argList;
   va_start(argList, apRefObject);
   int iSlot = 3;
-  int iCount = scriptFunctions[aeFunc - 0x1000].paramCount;
+  int iCount = scriptFunctions[aeFunc - 0x1000].sParamCount;
   for (int i = 0; i < iCount; ++i) {
     if (iSlot < 16) {
-      switch (scriptFunctions[aeFunc - 0x1000].parameters[i].paramType) {
+      switch (scriptFunctions[aeFunc - 0x1000].pParameters[i].eParamType) {
       case 1:
       case 8:
         task.pTaskDataA[iSlot++].iValue = va_arg(argList, int);
@@ -5463,12 +5449,6 @@ namespace ns_TaskQueueInterface_QueueAlertActorsToDoorOpen {
 struct MessageTarget {
     uint8_t pad00[0x10];
     void* receiver; // +0x10
-};
-
-// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
-struct TESObjectREFR {
-    uint8_t pad00[0x28];
-    volatile long m_uiRefCount; // +0x28
 };
 
 // A message handed to the engine's dispatcher: a type word, then the payload.
