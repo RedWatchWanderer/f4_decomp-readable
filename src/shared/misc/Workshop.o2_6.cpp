@@ -31,17 +31,16 @@ extern uint16_t Workshop_uiCurrentRow;
 
 bool Workshop_GetSelectedItemHasVariants()
 {
-    uint32_t uicolumn;
     bool bretVal;
     const uint16_t value41 = Workshop_uiCurrentRow;
-    uicolumn = 0;
+    uint32_t uicolumn = 0;
     layout::Workshop_WorkshopMenuNode* callResult241 = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(value41), reinterpret_cast<uintptr_t>(&uicolumn));
-    if (!(callResult241 == 0)) {
+    if (callResult241 != 0) {
         BGSConstructibleObject* value341 = callResult241->pRecipe;
-        if (!(value341 == 0)) {
+        if (value341 != 0) {
             TESForm* value431 = value341->pCreatedItem;
             const uint8_t value471 = value431->cFormType;
-            if (!(value471 != 0x5e)) {
+            if (value471 == 0x5e) {
                 const uint64_t callResult531 = BGSListForm_QSizeOfArray(reinterpret_cast<uint64_t>(value431));
                 bretVal = static_cast<uint32_t>(callResult531) != 0;
             } else {

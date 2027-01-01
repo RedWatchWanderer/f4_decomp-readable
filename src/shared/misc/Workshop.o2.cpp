@@ -6302,41 +6302,23 @@ struct GroundInfo   // the members used here
 void BSTArray_CopyTo_TESObjectREFR(uint64_t, uint64_t);
 
 GroundInfo* Workshop_GroundInfo_operator_assign(GroundInfo* argument1,GroundInfo* arSource)
-
 {
-
   *reinterpret_cast<uint32_t*>(&argument1->GroundHeight) = *reinterpret_cast<uint32_t*>(&arSource->GroundHeight);
-
   *reinterpret_cast<uint32_t*>(&argument1->GroundHeightAtCenter) = *reinterpret_cast<uint32_t*>(&arSource->GroundHeightAtCenter);
-
   *reinterpret_cast<uint32_t*>(&argument1->DepthSunk) = *reinterpret_cast<uint32_t*>(&arSource->DepthSunk);
-
   argument1->SinkValid = arSource->SinkValid;
-
   argument1->IsGround = arSource->IsGround;
-
   *reinterpret_cast<uint32_t*>(&argument1->BoundHeight) = *reinterpret_cast<uint32_t*>(&arSource->BoundHeight);
-
   *reinterpret_cast<uint32_t*>(&argument1->BoundMaxZ) = *reinterpret_cast<uint32_t*>(&arSource->BoundMaxZ);
-
   argument1->SettledBody.m_value = arSource->SettledBody.m_value;
-
   argument1->pSettledRef = arSource->pSettledRef;
-
   argument1->Unsupported = arSource->Unsupported;
-
   argument1->Intersects = arSource->Intersects;
-
   *reinterpret_cast<uint32_t*>(&argument1->CeilingHeight) = *reinterpret_cast<uint32_t*>(&arSource->CeilingHeight);
-
   argument1->pCeilingRef = arSource->pCeilingRef;
-
   argument1->CeilingBody.m_value = arSource->CeilingBody.m_value;
-
   BSTArray_CopyTo_TESObjectREFR((uint64_t)(arSource),(uint64_t)(argument1));
-
   return argument1;
-
 }
 }   // namespace ns_Workshop_GroundInfo_operator_assign
 
@@ -6541,7 +6523,7 @@ uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uin
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
-    if (!(value3 != 0)) {
+    if (value3 == 0) {
         std::_Xbad_function_call();
     }
     return reinterpret_cast<DispatchInterface_21*>(value3)->_Do_call();
@@ -6707,8 +6689,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_a291ff69_operator_call
 	Type1_0* v0 = apThis->p0;
 	unsigned __int64 r0 = TESForm_GetFormByNumericID(akKey->uiConnection);
 	unsigned __int64 v1 = v0->p8->u0;
-	unsigned __int64 v2;
-	v2 = r0;
+	unsigned __int64 v2 = r0;
 	if (v0->p0->u0 != v1 || r0 != v0->p10->u0)
 	{
 	unsigned char r1 = PowerUtils_PowerGrid_CollectNodesExcludingEdge(v0->u20, r0, v0->u28, v1, v0->p10->u0, (unsigned char)v0->p30->u0);
@@ -6872,17 +6853,13 @@ void* BSTEventSource_PickRefUpdateEvent_Notify(void*, void*);
 
 void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_TESObjectREFR* ahRef, void* arContactPoint)
 {
-    int tmp;
-    void* spref;
-    bool hasLinks;
-    unsigned int linkType;
     PickRefUpdateEvent tmp5;
-    tmp = ahRef->iBits;
+    int tmp = ahRef->iBits;
     Workshop_SetSelectedEditItem(&tmp, ahRef, arContactPoint);
-    spref = 0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    linkType = 0;
-    hasLinks = false;
+    unsigned int linkType = 0;
+    bool hasLinks = false;
     Object2* value3 = (Object2*)spref;
     unsigned char result3 = SplineUtils_GetClosestConnectionType(spref, arContactPoint, 0, &linkType, &hasLinks);
     if (result3 != 0)
@@ -9291,7 +9268,7 @@ uint64_t BSTObjectArena_Reserve_PowerUtils();
 uint32_t BSTObjectArena_Add_PowerUtils(BSTObjectArena* self, GridSaveLoadData* arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_PowerUtils();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint32_t value2 = arElem->uiNode;
         *reinterpret_cast<uint32_t*>(callResult1) = value2;
         const uint32_t value4 = arElem->kConnection.uiConnection;
@@ -10916,11 +10893,10 @@ void* BSTScatterTableBase_ForEachImpl_BSTSet(void*, void*);
 void PowerGrid::CollectGridSaveArray(void* arOutArray)
 {
     StackObj20 tmp;
-    void* tmp2;
     tmp.m8 = arOutArray;
     tmp.m0 = std_Func_impl_vftable_lambda_a3113fde;
     tmp.m18 = (Object2*)&tmp;
-    tmp2 = &tmp;
+    void* tmp2 = &tmp;
     BSTScatterTableBase_ForEachImpl_BSTSet(&m8, &tmp2);
     if (tmp.m18 != 0)
     {
@@ -11437,16 +11413,13 @@ uint64_t BSTScatterTableBase_ForEachImpl_lambda_0befc65d(uint64_t, uint64_t);
 
 void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(layout::PowerUtils_GridAdjacencyMapNode* self, uint64_t arVisitor)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
     layout::BSTSet_GridConnection* value1 = self->pConnectionSet;
     if (value1 == 0) {
         return;
     }
-    outputValue1 = arVisitor;
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue1 = arVisitor;
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(value1) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
-    return;
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection
 
@@ -13230,26 +13203,22 @@ void* BSTScatterTableKernel_NoOpFunctor_BSTSet(void*, void*);
 void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
 {
     StackObj20 tmp;
-    void* tmp2;
-    void* result;
     void* result2;
-    Object3* sub;
-    Object4* cur;
     int count;
 
     tmp.m8 = apArg1;
     tmp.m0 = std_Func_impl_vftable_lambda_f84b8c60;
     tmp.m18 = (Object2*)&tmp;
-    tmp2 = &tmp;
-    result = BSTScatterTableBase_ForEachImpl_BSTSet(&arGrid->m8, &tmp2);
+    void* tmp2 = &tmp;
+    void* result = BSTScatterTableBase_ForEachImpl_BSTSet(&arGrid->m8, &tmp2);
 
     if (tmp.m18 != 0)
     {
         result2 = tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
     }
 
-    sub = (Object3*)&arGrid->m8;
-    cur = (Object4*)sub->pTable;
+    Object3* sub = (Object3*)&arGrid->m8;
+    Object4* cur = (Object4*)sub->pTable;
 
     if (cur != 0)
     {

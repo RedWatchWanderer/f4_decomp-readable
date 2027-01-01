@@ -121,7 +121,6 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
-    return;
 }
 
 // @f4 0x140138a90  shared/formcomponents/BGSBipedObjectForm.cpp:123

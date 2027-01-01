@@ -3120,7 +3120,6 @@ void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t a
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
-  return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
@@ -3136,14 +3135,13 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_CachedRaycastData* self,uint64_t aiStartIndex,uint32_t aiCount)
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x28);
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x28);
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
-      if (value1 != (uint64_t *)0x0) {
+      if (value1 != nullptr) {
         *value1 = reinterpret_cast<uint64_t>(CachedRaycastData_vftable);
         *(uint32_t *)(value1 + 1) = BSUntypedPointerHandle_21_5_hNull;
         value1[2] = 0;
@@ -3151,24 +3149,22 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTA
         *(uint32_t *)((int64_t)value1 + 0x1c) = 0x101;
         *(uint8_t *)(value1 + 4) = 0;
       }
-      value1 = value1 + 5;
-      value2 = value2 - 1;
+      value1 += 5;
+      --value2;
     } while (value2 != 0);
   }
-  return;
 }
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14080a340  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_hkbCharacter(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 {
-  if (apEntry != (uint64_t *)0x0) {
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
     *(uint32_t *)(apEntry + 1) = *aValue;
     *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
     apEntry[2] = apNext;
   }
-  return;
 }
 
 // @f4 0x14080a360  bscore/bstsingleton.h:217
@@ -3280,7 +3276,6 @@ void BSTScatterTableBase_GetAtImpl_hkbCharacter(int64_t self,uint64_t *aKey,uint
 
   BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
   BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
-  return;
 }
 
 // @f4 0x14080a540  bscore/BSTScatterTable.h:236
@@ -3816,12 +3811,10 @@ extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 void BSTScatterTableBase_RemoveAtImpl_hkbCharacter(int64_t self,uint64_t *aKey,uint64_t aValue)
 {
   uint32_t buffer8 [2];
-  uint64_t home18;
 
   BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
-  home18 = aValue;
+  uint64_t home18 = aValue;
   BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(&home18));
-  return;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_hkbCharacter
 

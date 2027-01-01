@@ -328,13 +328,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
-    uint32_t outputValue1;
     if (arg2 == 0) {
         return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     if (value1 == 0) {
         return BSContainer::Continue;
     }

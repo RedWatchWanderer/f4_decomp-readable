@@ -140,7 +140,6 @@ void BSPathingRequest_Read();
 void QuestPathingRequest_Read(void)
 {
     BSPathingRequest_Read();
-    return;
 }
 
 // @f4 0x140288ae0  shared/pathfinding/pathing/QuestPathingRequest.cpp:109
@@ -775,9 +774,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest(Factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_QuestPathingRequest;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -1274,16 +1272,14 @@ void BSPathingSolution_dtor(uint8_t *);
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
     int *v1;
-    int64_t *v2;
     uint64_t *v3;
-    uint8_t *this_00;
     int v4;
     bool bret;
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = (int64_t *)*aspRequest;
+    if (v2 != nullptr) {
         if (crc == 0) {
             BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&crc), (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
         }
@@ -1292,11 +1288,11 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;
-            if (v3 != (uint64_t *)0x0) {
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
             bret = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
-            if (v3 != (uint64_t *)0x0) {
+            if (v3 != nullptr) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
                     (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
@@ -1307,8 +1303,8 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     }
     bret = false;
 LAB:
-    this_00 = *(uint8_t **)aspRetSolution;
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = *(uint8_t **)aspRetSolution;
+    if (this_00 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {

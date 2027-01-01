@@ -963,11 +963,11 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* ap
     uint64_t UpdateData[4];
     uint64_t v0;
     uint64_t t0;
-    if (((uint64_t)apTreeNode != (uint64_t)0)) {
+    if ((uint64_t)apTreeNode != (uint64_t)0) {
             v0 = (*(uint64_t*)(apTreeNode + 0x110) != (uint64_t)0) ? ((const Acce0_uint64_t*)(*(uint64_t*)(apTreeNode + 0x110)))->Get() : (uint64_t)0;
-        if ((v0 != (uint64_t)0)) {
+        if (v0 != (uint64_t)0) {
             t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x108);
-            if ((t0 != (uint64_t)0)) {
+            if (t0 != (uint64_t)0) {
                 *(float*)(apTreeNode + 0x1cc) = (*(float*)(apTreeNode + 0x1cc) + *(float*)(self));
                 UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
                 *(uint64_t*)(apTreeNode + 0x108) = (*(uint64_t*)(apTreeNode + 0x108) | (uint64_t)0x10);
@@ -1097,7 +1097,6 @@ extern void (*imp_DebugBreak)(void);
 void NiCullingProcess_AppendVirtual(void)
 {
     imp_DebugBreak();
-    return;
 }
 
 // @f4 0x140698430  bscore/BSTArray.inl:1188

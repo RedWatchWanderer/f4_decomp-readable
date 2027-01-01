@@ -389,9 +389,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory*
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestHide;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

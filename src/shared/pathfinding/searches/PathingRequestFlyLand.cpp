@@ -492,9 +492,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand(Facto
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyLand;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -723,7 +722,6 @@ void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
     ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
 
@@ -744,7 +742,6 @@ void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
     ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
-    return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write
 

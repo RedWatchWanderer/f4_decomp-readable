@@ -4014,11 +4014,9 @@ struct IdxBits {
 // src: reasoned update of the previous occupied slot in a pointer ring.
 void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *apEntry) {
   if (!apEntry) return;
-  uint8_t *data;
-  data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+  uint8_t *data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
   if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) return;
-  unsigned int cur;
-  cur = *(const uint32_t*)(0x243700 + data);
+  unsigned int cur = *(const uint32_t*)(0x243700 + data);
   uint64_t t = cur + 0x1ff;
   uint64_t idx;
   IdxBits *b = (IdxBits*)&t;

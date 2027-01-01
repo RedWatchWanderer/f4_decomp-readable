@@ -6193,7 +6193,7 @@ void StyledStreamWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4616);
+      if (childValues_.size() != size) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4616);
       *document_ << "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)
@@ -6293,7 +6293,7 @@ void StyledWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4403);
+      if (childValues_.size() != size) imp_wassert(L"childValues_.size() == size", L"src\\lib_json\\jsoncpp.cpp", 4403);
       document_ += "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)

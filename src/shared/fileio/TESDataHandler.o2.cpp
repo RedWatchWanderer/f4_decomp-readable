@@ -1077,10 +1077,9 @@ uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_
 {
     int v1;
     uint8_t *originalReference;
-    layout::BGSInventoryItem_Stack* v3;
     uint64_t home_8;
 
-    v3 = a2->spStackData.pPtr;
+    layout::BGSInventoryItem_Stack* v3 = a2->spStackData.pPtr;
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));

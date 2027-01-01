@@ -142,7 +142,6 @@ namespace ns_BGSCharacterMorph_TransformMinMax_CalcWeightedTransform {
 
 namespace BGSCharacterMorph
 {
-
 struct Transform
 {
     NiPoint3 kPosition;
@@ -157,20 +156,18 @@ struct TransformMinMax
 
     void CalcWeightedTransform(Transform& arResult, Transform const& arWeights, float aIntensity) const;
 };
-
 }
 
 extern "C"
 {
-
     extern const float DEG_TO_RAD_BGSCharacterMorph;  // DEG_TO_RAD
 }
 
 static inline void ScaleRad(NiPoint3& p, float f) throw()
 {
-    p.x = p.x * f;
-    p.y = p.y * f;
-    p.z = p.z * f;
+    p.x *= f;
+    p.y *= f;
+    p.z *= f;
 }
 
 // A positive weight selects the maximum, otherwise the minimum is used with
@@ -878,7 +875,6 @@ void BSFixedString_dtor();
 void BSTScatterTableDefaultKVStorage_dtor_BGSCharacterMorph(void)
 {
     BSFixedString_dtor();
-    return;
 }
 
 // @f4 0x1402a3da0  bscore/BSTScatterTable.h:807

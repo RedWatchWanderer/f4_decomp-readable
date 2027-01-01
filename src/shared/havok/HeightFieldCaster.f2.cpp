@@ -6,11 +6,9 @@ extern float real_3f800000;
 
 int WorldToCellCoord(float afVal)
 {
-  float value1;
-
-  value1 = (float)(int)afVal;
+  float value1 = (float)(int)afVal;
   if (afVal - value1 < 0.0) {
-    value1 = value1 - real_3f800000;
+    value1 -= real_3f800000;
   }
   return (int)value1 >> 0xc;
 }

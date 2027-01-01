@@ -233,7 +233,6 @@ void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoReadNumericID();
-    return;
 }
 
 // @f4 0x14077c310  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:152

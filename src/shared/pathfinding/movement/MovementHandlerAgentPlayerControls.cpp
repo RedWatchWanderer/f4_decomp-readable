@@ -403,7 +403,7 @@ void* MovementHandlerAgentPlayerControls_GetAgentType()
 {
     if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
     {
-        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        S5_MovementHandlerAgentPlayerControls |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
         atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
     }
@@ -423,7 +423,7 @@ void* MovementHandlerAgentPlayerControls_QClassAgentType()
 {
     if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
     {
-        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        S5_MovementHandlerAgentPlayerControls |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
         atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
     }
@@ -591,7 +591,6 @@ public:
 
 uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
-    bool bunused;
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
@@ -601,7 +600,7 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
         *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
-    bunused = false;
+    bool bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
         const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
@@ -1359,7 +1358,6 @@ void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IMovementState*)((__int64)(self)))->DoGetCurrentMaxSpeeds();
-    return;
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
@@ -1378,7 +1376,6 @@ void IMovementState_GetEulerAngles(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IMovementState*)((__int64)(self)))->DoGetEulerAngles();
-    return;
 }
 }   // namespace ns_IMovementState_GetEulerAngles
 
@@ -1563,7 +1560,6 @@ void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
     ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 

@@ -66,9 +66,9 @@ void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t auiDimension)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiDimension);
-    if (!(value1 == 4)) {
-        if (!(value1 == 8)) {
-            if (!(value1 == 16)) {
+    if (value1 != 4) {
+        if (value1 != 8) {
+            if (value1 != 16) {
                 return (value1 != 0x20) ? 0 : 3;
             }
             return 2;

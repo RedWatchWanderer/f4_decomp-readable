@@ -368,20 +368,20 @@ public:
 uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value151 == 0)) {
+        if (value151 != 0) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value501 == 0)) {
+        if (value501 != 0) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
-            if (!(value621 == value61)) {
+            if (value621 != value61) {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
@@ -446,20 +446,20 @@ public:
 uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value151 == 0)) {
+        if (value151 != 0) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value501 == 0)) {
+        if (value501 != 0) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
-            if (!(value621 == value61)) {
+            if (value621 != value61) {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
@@ -1378,7 +1378,6 @@ void hkObjectResource_stealContents_hknpShape(uint64_t self)
     const uint64_t callResult3 = hkClass_getName(callResult2);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
     reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
-    return;
 }
 }   // namespace ns_hkObjectResource_stealContents_hknpShape
 
@@ -3471,7 +3470,7 @@ hknpMaterial* hkArrayBase_hknpMaterial_expandOne(hkArrayBase_hknpMaterial* array
         hknpMaterial_ctor(slot);
 
     hknpMaterial* result = array->m_data + array->m_size;
-    array->m_size = array->m_size + 1;
+    ++array->m_size;
     return result;
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_expandOne

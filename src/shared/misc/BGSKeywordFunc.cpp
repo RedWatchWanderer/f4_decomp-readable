@@ -1783,17 +1783,17 @@ public:
 
 void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint8_t aWeak)
 {
-    if (!(aWeak != 0)) {
-        if (!(apOrigin == 0)) {
+    if (aWeak == 0) {
+        if (apOrigin != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apOrigin)->value);
         }
     }
     const uint8_t value391 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value391 != 0)) {
-        if (!(value431 == 0)) {
+    if (value391 == 0) {
+        if (value431 != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value));
-            if (!(atomicValue541 != 0)) {
+            if (atomicValue541 == 0) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value431);
                 reinterpret_cast<DispatchInterface_3f*>(value431)->DeleteThis();
             }

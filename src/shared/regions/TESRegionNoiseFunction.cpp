@@ -61,7 +61,7 @@ float IntegerNoise1(int aiX, int aiY)
 {
     int itemp = aiX + aiY * 41;
     itemp = (itemp << 13) ^ itemp;
-    return static_cast<float>((itemp * (itemp * itemp * 15731 + 789221) + -771171059) & 0x7fffffff) * 9.313225746154785e-10f;
+    return static_cast<float>((itemp * (itemp * itemp * 15731 + 789221) - 771171059) & 0x7fffffff) * 9.313225746154785e-10f;
 }
 
 // @f4 0x1402936e0  shared/regions/TESRegionNoiseFunction.cpp:178
@@ -71,7 +71,7 @@ float IntegerNoise2(int aiX, int aiY)
 {
     int itemp = aiX + aiY * 43;
     itemp = (itemp << 13) ^ itemp;
-    return static_cast<float>((itemp * (itemp * itemp * 16931 + 787547) + -777451125) & 0x7fffffff) * 9.313281257306016e-10f;
+    return static_cast<float>((itemp * (itemp * itemp * 16931 + 787547) - 777451125) & 0x7fffffff) * 9.313281257306016e-10f;
 }
 
 // @f4 0x140293720  shared/regions/TESRegionNoiseFunction.cpp:192
@@ -81,7 +81,7 @@ float IntegerNoise3(int aiX, int aiY)
 {
     int itemp = aiX + aiY * 61;
     itemp = (itemp << 13) ^ itemp;
-    return static_cast<float>((itemp * (itemp * itemp * 15217 + 786553) + -777471469) & 0x7fffffff) * 9.313393389831504e-10f;
+    return static_cast<float>((itemp * (itemp * itemp * 15217 + 786553) - 777471469) & 0x7fffffff) * 9.313393389831504e-10f;
 }
 
 // @f4 0x140293760  shared/regions/TESRegionNoiseFunction.cpp:206

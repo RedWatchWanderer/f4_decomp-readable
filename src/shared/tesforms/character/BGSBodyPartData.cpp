@@ -105,7 +105,6 @@ void BGSBodyPartData_ClearParts();
 void BGSBodyPartData_ClearData(void)
 {
     BGSBodyPartData_ClearParts();
-    return;
 }
 }   // namespace ns_BGSBodyPartData_ClearData
 
@@ -467,7 +466,7 @@ void BGSBodyPartData_InitItemImpl(uint64_t self)
         uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
         for (;;) {
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1);
-            if (!(value381 == 0)) {
+            if (value381 != 0) {
                 BGSBodyPart_InitItem(value381, self);
             }
             loopValue1 = (loopValue1 + 8);
@@ -689,12 +688,12 @@ void BGSBodyPartData_TestHavokLayer(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             BGSBodyPart_TestHavokLayer(value191);
         }
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }

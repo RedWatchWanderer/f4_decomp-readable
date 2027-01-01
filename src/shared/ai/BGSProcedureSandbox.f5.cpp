@@ -1079,7 +1079,7 @@ namespace
                             const BSPathingNode& rSecondNode = aspSolution->CurrentPathingNodes[1];
                             kSpline.SetKeys(rFirstNode.Location.Location, rFirstNode.Tangent, rSecondNode.Location.Location, rSecondNode.Tangent, false);
                             kSpline.Interpolate(0.1f, kDirection);
-                            kDirection = kDirection - aspSolution->GetFirstNode()->Location.Location;
+                            kDirection -= aspSolution->GetFirstNode()->Location.Location;
                             if ((kDirection.x != 0.0f || kDirection.y != 0.0f) && fabsf(GetAngleDelta(fHeading, kDirection.GetZAngleFromVector())) >= 0.7f)
                                 bSmooth = false;
                         }

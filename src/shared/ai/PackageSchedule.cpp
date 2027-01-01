@@ -90,7 +90,7 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
 // @f4 0x140728f30  shared/ai/PackageSchedule.cpp:126
 void PackageSchedule_Copy(PackageSchedule* self, PackageSchedule* apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint8_t value1 = apCopy->PSData.eDayOfWeek;
         self->PSData.eDayOfWeek = static_cast<uint8_t>(static_cast<uint32_t>(value1));
         const uint8_t value3 = apCopy->PSData.eMonth;

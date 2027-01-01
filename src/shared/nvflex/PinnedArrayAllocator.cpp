@@ -132,7 +132,7 @@ uint64_t flexFree_2(uint64_t);
 uint32_t NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pBuffer);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         flexFree_2(value1);
         self->pBuffer = 0;
         self->uiAllocSize = 0;

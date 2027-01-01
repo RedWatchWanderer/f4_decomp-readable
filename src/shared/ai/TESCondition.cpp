@@ -476,7 +476,6 @@ void TESCondition_ClearAllConditionItems();
 void TESCondition_dtor(void)
 {
     TESCondition_ClearAllConditionItems();
-    return;
 }
 }   // namespace ns_TESCondition_dtor
 

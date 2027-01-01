@@ -1289,11 +1289,10 @@ int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
   uint32_t value2;
   uint32_t index2;
   uint64_t value4;
-  int index;
   int64_t *value6;
   int64_t index3;
 
-  index = 0;
+  int index = 0;
   if (((fields::BGSStoryManagerQuestNode *)self)->Children_iSize != 0) {
     value6 = *(int64_t * *)&((fields::BGSStoryManagerQuestNode *)self)->Children_pBuffer;
     value4 = (uint64_t)((fields::BGSStoryManagerQuestNode *)self)->Children_iSize;
@@ -1312,8 +1311,8 @@ finish:
             if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x40)) == value1) {
               value2 = index2;
             }
-            index2 = index2 + 1;
-            index3 = index3 + 8;
+            ++index2;
+            index3 += 8;
           } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50));
           if (value2 != 0xffffffff) goto done;
         }
@@ -1326,8 +1325,8 @@ finish:
             if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x70)) == value1) {
               value2 = index2;
             }
-            index2 = index2 + 1;
-            index3 = index3 + 8;
+            ++index2;
+            index3 += 8;
           } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80));
           if (value2 != 0xffffffff) goto done;
         }
@@ -1339,15 +1338,15 @@ finish:
           if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x58)) == value1) {
             value2 = index2;
           }
-          index2 = index2 + 1;
-          index3 = index3 + 8;
+          ++index2;
+          index3 += 8;
         } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x68));
         if (value2 == 0xffffffff) goto finish;
 done:
-        index = index + 1;
+        ++index;
       }
-      value6 = value6 + 1;
-      value4 = value4 - 1;
+      ++value6;
+      --value4;
     } while (value4 != 0);
   }
   return index;

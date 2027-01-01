@@ -1008,7 +1008,6 @@ void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IAnimationGraphManagerHolder*)((__int64)(self)))->GetAnimationGraphManagerImpl();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
 

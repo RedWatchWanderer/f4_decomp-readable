@@ -56,7 +56,6 @@ void png_free();
 void png_zfree(void)
 {
     png_free();
-    return;
 }
 
 // @f4 0x142458b70
@@ -85,11 +84,10 @@ void memset_2(uint64_t, uint32_t, uint32_t);
 void png_info_init_3(uint8_t* a0, uint64_t a1, Tag)
 {
     uint64_t v0;
-    uint64_t t0;
     uint64_t r1;
-    t0 = *(uint64_t*)(a0);
-    if ((t0 != (uint64_t)0)) {
-        if ((a1 < (uint64_t)0x138)) {
+    uint64_t t0 = *(uint64_t*)(a0);
+    if (t0 != (uint64_t)0) {
+        if (a1 < (uint64_t)0x138) {
             png_destroy_struct(t0);
             r1 = png_create_struct(2);
             *(uint64_t*)(a0) = r1;
@@ -486,10 +484,10 @@ uint64_t png_destroy_struct_2(uint64_t, uint64_t, uint64_t);
 
 void png_destroy_info_struct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg2);
-            if (!(value311 == 0)) {
+            if (value311 != 0) {
                 png_info_destroy(arg1, value311, arg3, arg4);
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x430);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x440);

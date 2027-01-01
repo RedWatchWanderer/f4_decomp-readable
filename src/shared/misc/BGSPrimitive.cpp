@@ -105,8 +105,8 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
         initial.x = aRadii.x;
         initial.y = aRadii.z;
         NiPoint2 extents = initial;
-        extents.x = extents.x * 2.0f;
-        extents.y = extents.y * 2.0f;
+        extents.x *= 2.0f;
+        extents.y *= 2.0f;
         pret = BGSPrimitive_CreatePlane(extents, aColor); break;
     }
     case BGSPrimitive::PRIMITIVE_LINE:
@@ -487,8 +487,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result;
-    result = (Object2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Object2* result = (Object2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (result != nullptr)
     {
         float radius = apThis->Radii_x;

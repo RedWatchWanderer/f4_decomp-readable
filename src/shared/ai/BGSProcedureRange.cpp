@@ -2423,8 +2423,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v;
-    v = a->iBits;
+    int v = a->iBits;
     RangeFollowerInfo* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = ahActorRight->iBits;
     RangeFollowerInfo* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
@@ -5732,7 +5731,7 @@ void BSTBTreePolicy_dtor_Setting(BSTBTreePolicy* owner)  // src: reasoned name (
             do {
                 BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
                 BSFixedString_dtor(value);
-                value = value + 1;
+                ++value;
                 ++child;
             } while (--count);
             BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
@@ -8950,7 +8949,6 @@ void IMovementState_GetPathingLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
-    return;
 }
 }   // namespace ns_IMovementState_GetPathingLocation
 
@@ -9625,9 +9623,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // BSSpinLock::Lock
 void BSSpinLock::Lock(const char* formal)
 {
-    unsigned long currentThread;
-
-    currentThread = GetCurrentThreadId();
+    unsigned long currentThread = GetCurrentThreadId();
     if (owningThread == currentThread) {
         _InterlockedIncrement((long*)&lockCount);
     } else {
@@ -10222,7 +10218,6 @@ void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
     ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
 
@@ -10250,7 +10245,6 @@ void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
     ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
-    return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
 

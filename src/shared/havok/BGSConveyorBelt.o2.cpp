@@ -109,7 +109,6 @@ struct ConveyorVisitor {
 unsigned BGSConveyorBelt_lambda_fc2cdbda_operator_call(const ConveyorVisitor *self, bhkNPCollisionObject *apColObj) throw() {
   hknpBSWorld *world = bhkNPCollisionObject_AccessWorld(apColObj);
   if (world) {
-    bool same;
     if (!self->__this->spSurfVel) {
       self->__this->spSurfVel.setAndDontIncrementRefCount(
           new hknpLinearSurfaceVelocity(hkVector4f::getConstant<HK_QUADREAL_0>(),
@@ -123,7 +122,7 @@ unsigned BGSConveyorBelt_lambda_fc2cdbda_operator_call(const ConveyorVisitor *se
     }
     hknpMaterialLibrary *materials = world->getMaterialLibrary();
     const hknpMaterial &material = materials->m_entries[apColObj->GetBody()->m_materialId.m_value];
-    same = material.m_surfaceVelocity == self->__this->spSurfVel.val();
+    bool same = material.m_surfaceVelocity == self->__this->spSurfVel.val();
     if (!same) {
       hknpMaterial newMat(material);
       newMat.m_surfaceVelocity = self->__this->spSurfVel.val();

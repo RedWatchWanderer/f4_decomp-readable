@@ -1703,7 +1703,7 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation()
 {
     if ((IAIWorldLocationHandle_QTypeS_local_static_guard & 1) == 0)
     {
-        IAIWorldLocationHandle_QTypeS_local_static_guard = IAIWorldLocationHandle_QTypeS_local_static_guard | 1;
+        IAIWorldLocationHandle_QTypeS_local_static_guard |= 1;
         BSFixedString_ctor_char(IAIWorldLocationHandle_QTypeS_str, "Location");
         atexit_atonexit(atexit_IAIWorldLocationHandle_QTypeS_str);
     }
@@ -1870,7 +1870,7 @@ void* IAIWorldLocationHandle_QTypeS()
 {
     if ((IAIWorldLocationHandle_QTypeS_local_static_guard & 1) == 0)
     {
-        IAIWorldLocationHandle_QTypeS_local_static_guard = IAIWorldLocationHandle_QTypeS_local_static_guard | 1;
+        IAIWorldLocationHandle_QTypeS_local_static_guard |= 1;
         BSFixedString_ctor_char(IAIWorldLocationHandle_QTypeS_str, "Location");
         atexit_atonexit(atexit_IAIWorldLocationHandle_QTypeS_str);
     }

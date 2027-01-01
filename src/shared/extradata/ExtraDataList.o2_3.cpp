@@ -273,7 +273,6 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
   ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
     ? (((fields::BSExtraData *)self)->usFlags | ausFlags)
     : (((fields::BSExtraData *)self)->usFlags & ~ausFlags);
-  return;
 }
 
 // @f4 0x1400b5e60  shared/extradata/MapMarkerData.h:172

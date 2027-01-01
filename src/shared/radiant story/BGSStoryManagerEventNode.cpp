@@ -45,7 +45,6 @@ void BGSStoryManagerNodeBase_ClearData();
 void BGSStoryManagerEventNode_ClearData(void)
 {
     BGSStoryManagerNodeBase_ClearData();
-    return;
 }
 }   // namespace ns_BGSStoryManagerEventNode_ClearData
 

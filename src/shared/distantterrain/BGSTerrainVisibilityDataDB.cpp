@@ -1778,13 +1778,12 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x80;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_6c1d3102(&sub2->m2600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB = (void*)cur;
@@ -1794,7 +1793,7 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
     {
         --cur2;
         BSFixedString_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_BGSTerrainVisibilityData(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);

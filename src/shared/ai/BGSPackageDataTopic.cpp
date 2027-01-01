@@ -204,7 +204,7 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
     uint32_t outputValue1;
     BGSNamedPackageData_IPackageData_Load();
     const uint64_t callResult2 = TESFile_GetTESChunk(apFile);
-    if (!(static_cast<uint32_t>(callResult2) != 0x43495054)) {
+    if (static_cast<uint32_t>(callResult2) == 0x43495054) {
         outputValue1 = 0;
         const uint64_t callResult3 = TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
         const uint64_t callResult4 = TESFile_NextChunk(apFile);
@@ -212,7 +212,7 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
         const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(self + 0x10, value6);
         return callResult5;
     }
-    if (!(static_cast<uint32_t>(callResult2) != 0x4f544450)) {
+    if (static_cast<uint32_t>(callResult2) == 0x4f544450) {
         const uint64_t callResult3 = BGSTopicSubtypeUnion_Load(self + 0x10, apFile);
         const uint64_t callResult4 = TESFile_NextChunk(apFile);
         return callResult4;

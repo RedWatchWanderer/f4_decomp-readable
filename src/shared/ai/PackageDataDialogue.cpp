@@ -228,9 +228,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t itempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    itempint = value61;
+    uint32_t itempint = value61;
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
     const uint32_t value431 = itempint;

@@ -873,7 +873,6 @@ void IMovementState_GetMovementRotation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IMovementState*)((__int64)(self)))->DoGetMovementRotation();
-    return;
 }
 }   // namespace ns_IMovementState_GetMovementRotation
 
@@ -896,7 +895,6 @@ void IMovementState_GetRotationSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((IMovementState*)((__int64)(self)))->DoGetRotationSpeed();
-    return;
 }
 }   // namespace ns_IMovementState_GetRotationSpeed
 

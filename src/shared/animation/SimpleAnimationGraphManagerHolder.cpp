@@ -148,7 +148,6 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask();
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void)
 {
     SimpleAnimationGraphManagerHolder_ClearLoadingTask();
-    return;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask
 

@@ -94,11 +94,9 @@ void TransitionState::Begin()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
-    bool cameraRoot;
-    int64_t *spcameraRoot;
 
-    spcameraRoot = (int64_t *)0x0;
-    cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&spcameraRoot);
+    int64_t *spcameraRoot = nullptr;
+    bool cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&spcameraRoot);
     if (cameraRoot) {
         ((NiQuaternion *)((uint8_t *)(self + 0x28)))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(spcameraRoot + 6)));
         TransitionState::CorrectQuaternion(*(NiQuaternion *)((uint8_t *)(self + 0x28)), *(NiQuaternion const *)((uint8_t *)(self + 0x38)));
@@ -107,11 +105,10 @@ void TransitionState::Begin()
         *(int *)(self + 0x50) = (int)spcameraRoot[0x15];
         *(uint64_t *)(self + 0x60) = appTimer_uiLastTime;
     }
-    if (spcameraRoot != (int64_t *)0x0) {
+    if (spcameraRoot != nullptr) {
         v1 = spcameraRoot + 1;
         decref_16(v1, spcameraRoot);
     }
-    return;
 }
 
 // @f4 0x14082eff0  bssystem/BSTSmartPointer.h:194

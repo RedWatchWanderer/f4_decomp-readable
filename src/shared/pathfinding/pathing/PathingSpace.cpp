@@ -116,8 +116,7 @@ uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, ui
 
 uint32_t PathingSpace_GetClassType()
 {
-    uint32_t icrc;
-    icrc = 0;
+    uint32_t icrc = 0;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingSpace"), BSCRC32::FORCE_CASE_NONE, 0);
     const uint32_t value3 = icrc;
     return value3;

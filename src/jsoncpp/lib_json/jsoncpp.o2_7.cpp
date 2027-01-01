@@ -86,8 +86,8 @@ void Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine(BuiltStyledSt
 
 unsigned int Json_BuiltStyledStreamWriter_write(BuiltStyledStreamWriter* apThis, unsigned __int64 root, unsigned __int64 sout)
 {
-	apThis->ud8 = apThis->ud8 & 0xfe;
-	apThis->ud8 = apThis->ud8 | 2;
+	apThis->ud8 &= 0xfe;
+	apThis->ud8 |= 2;
 	apThis->sout_ = sout;
 	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->indentString_, "", 0);
 	Json_BuiltStyledStreamWriter_writeCommentBeforeValue(apThis, root);
@@ -99,7 +99,7 @@ unsigned int Json_BuiltStyledStreamWriter_write(BuiltStyledStreamWriter* apThis,
 	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &apThis->indentString_);
 	}
 	}
-	apThis->ud8 = apThis->ud8 | 2;
+	apThis->ud8 |= 2;
 	Json_BuiltStyledStreamWriter_writeValue(apThis, root);
 	Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine(apThis, root);
 	std_operator_cast_char_std_char_traits_char_std_allocator_char(apThis->sout_, &apThis->endingLineFeedSymbol_);
@@ -177,17 +177,17 @@ unsigned __int64 std_operator_cast_std_char_traits_char_Debris(unsigned __int64,
 
 void StyledStreamWriter::write(unsigned __int64 out, unsigned __int64 root)
 {
-	u68 = u68 & 0xfe;
+	u68 &= 0xfe;
 	document_ = out;
 	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&indentString_, "", 0);
-	u68 = u68 | 2;
+	u68 |= 2;
 	Json_StyledStreamWriter_writeCommentBeforeValue(this, root);
 	if (!(u68 & 2))
 	{
 	unsigned __int64 jsoncpp = std_operator_cast_std_char_traits_char_jsoncpp(document_, 0xa);
 	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &indentString_);
 	}
-	u68 = u68 | 2;
+	u68 |= 2;
 	Json_StyledStreamWriter_writeValue(this, root);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(this, root);
 	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(document_, "\n");

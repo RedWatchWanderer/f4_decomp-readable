@@ -525,7 +525,6 @@ void BGSDistantTreeBlock_ClearTrees();
 void BGSDistantTreeBlock_Detach(void)
 {
     BGSDistantTreeBlock_ClearTrees();
-    return;
 }
 
 // @f4 0x1407b03b0  shared/distantterrain/BGSDistantTreeBlock.cpp:643
@@ -1113,16 +1112,13 @@ struct TreeType {
 };
 
 void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *aType) {
-  NiPoint3 *pvertices;
-  NiPoint2 *ptexcoords;
-  unsigned short *pindices;
   MemoryContext context(83);
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
   ScrapHeap *heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-  pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
-  ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
-  pindices = static_cast<unsigned short *>(
+  NiPoint3 *pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
+  NiPoint2 *ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
+  unsigned short *pindices = static_cast<unsigned short *>(
       heap->Allocate(12 * sizeof(unsigned short), 8));
   float fhalfBaseWidth = aType->fWidth * .5f, fbaseHeight = aType->fHeight;
   float u0 = aType->left, v0 = aType->top, u1 = aType->right,
@@ -7762,7 +7758,7 @@ void atexit_BGSDistantTreeBlock_TreeTypes()
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value5 = cur;
         }

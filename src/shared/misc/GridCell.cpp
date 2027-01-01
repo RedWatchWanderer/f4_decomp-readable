@@ -145,7 +145,7 @@ void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint6
     const uint32_t idim = self->iDimension;
     if (!(static_cast<uint32_t>(aiX) >= idim)) {
         if (!(static_cast<uint32_t>(aiY) >= idim)) {
-            if (!(apGridCell == 0)) {
+            if (apGridCell != 0) {
                 const uint64_t value2 = reinterpret_cast<uint64_t>(self->pGridCellA);
                 TESObjectCELL* value3 = apGridCell->pCell;
                 *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = reinterpret_cast<uint64_t>(value3);
@@ -157,7 +157,6 @@ void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint6
         }
         return;
     }
-    return;
 }
 
 // @f4 0x1401d2d70  shared/misc/GridCell.cpp:124

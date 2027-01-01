@@ -2148,7 +2148,6 @@ extern void (*imp_memcpy_s)(void);
 void BSmemcpy(void)
 {
     imp_memcpy_s();
-    return;
 }
 }   // namespace ns_BSmemcpy
 
@@ -2999,7 +2998,6 @@ void BGSProcedureBase_InitActorLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BGSProcedureBase*)((__int64)(self)))->InitExecState();
-    return;
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation
 
@@ -3505,7 +3503,7 @@ void* IAITarget_QTypeS()
 {
     if ((IAITarget_QTypeS_local_static_guard & 1) == 0)
     {
-        IAITarget_QTypeS_local_static_guard = IAITarget_QTypeS_local_static_guard | 1;
+        IAITarget_QTypeS_local_static_guard |= 1;
         BSFixedString_ctor_char(IAITarget_QTypeS_str, "Target");
         atexit_atonexit(atexit_IAITarget_QTypeS_str);
     }
@@ -4318,7 +4316,7 @@ void init_kProcedureHeadtrackParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef = BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef | 1;
+        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
@@ -4328,7 +4326,7 @@ void init_kProcedureHeadtrackParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureHeadtrackParamTypes_1_bRequired = 0;
@@ -4337,7 +4335,7 @@ void init_kProcedureHeadtrackParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
     kProcedureHeadtrackParamTypes_2_bRequired = 0;
@@ -4346,7 +4344,7 @@ void init_kProcedureHeadtrackParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
     kProcedureHeadtrackParamTypes_3_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
@@ -4355,7 +4353,7 @@ void init_kProcedureHeadtrackParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureHeadtrackParamTypes_4_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;

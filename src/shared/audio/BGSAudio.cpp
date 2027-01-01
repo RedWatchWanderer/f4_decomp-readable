@@ -2701,25 +2701,24 @@ uint64_t TESForm_InitItem();
 
 bool FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* apForm, uint64_t arpDescriptor)
 {
-    bool result;
     *reinterpret_cast<uint64_t*>(arpDescriptor) = static_cast<uint64_t>(0);
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint8_t value311 = apForm->cFormType;
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value311)) != 0x12)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(value311)) == 0x12) {
             const uint32_t value391 = apForm->iFormFlags;
-            if (!((static_cast<uint8_t>((value391 >> 3)) & 1) != 0)) {
+            if ((static_cast<uint8_t>((value391 >> 3)) & 1) == 0) {
                 TESForm_InitItem();
             }
             const uint64_t value541 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apForm) + 0x68);
             *reinterpret_cast<uint64_t*>(arpDescriptor) = value541;
         } else {
-            if (!(static_cast<uint8_t>(static_cast<uint32_t>(value311)) != 0x84)) {
+            if (static_cast<uint8_t>(static_cast<uint32_t>(value311)) == 0x84) {
                 *reinterpret_cast<uint64_t*>(arpDescriptor) = reinterpret_cast<uint64_t>(apForm);
             }
         }
     }
     const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arpDescriptor);
-    result = value701 != static_cast<uint64_t>(0);
+    bool result = value701 != static_cast<uint64_t>(0);
     return result;
 }
 

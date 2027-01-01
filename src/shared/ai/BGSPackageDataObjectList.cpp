@@ -2159,17 +2159,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
-        value1 = value1 + 6;
-        value2 = value2 - 1;
+        value1 += 6;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2177,7 +2176,6 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem*
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor
 

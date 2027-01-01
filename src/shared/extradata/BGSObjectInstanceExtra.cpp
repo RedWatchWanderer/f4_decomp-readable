@@ -931,9 +931,9 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
     if (!pactor) return;
     if (!testFlag(pactor->holder418->Data_uiFlags2, 12)) return;
     Thing* ppreventSubsegmentDamage = ActorPreventSubsegmentDamage_DO_pForm;
-    if (!ppreventSubsegmentDamage || ppreventSubsegmentDamage->type != 4) ppreventSubsegmentDamage = (Thing*)0;
+    if (!ppreventSubsegmentDamage || ppreventSubsegmentDamage->type != 4) ppreventSubsegmentDamage = nullptr;
     Thing* pallowSubsegmentDamage = ActorAllowSubsegmentDamage_DO_pForm;
-    if (!pallowSubsegmentDamage || pallowSubsegmentDamage->type != 4) pallowSubsegmentDamage = (Thing*)0;
+    if (!pallowSubsegmentDamage || pallowSubsegmentDamage->type != 4) pallowSubsegmentDamage = nullptr;
     bool early = pactor->sub.HasKeyword(pallowSubsegmentDamage, nullptr);
     if (!early) {
         if (testFlag(pactor->flags2d0, 26)) return;
@@ -2171,14 +2171,14 @@ uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(lambda_400aa30d* s
 {
     const uint32_t value1 = arData->uiObjectID;
     TESForm* callResult1 = TESForm_GetFormByNumericID(value1);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint8_t value3 = callResult1->cFormType;
-        if (!(value3 != 0x90)) {
+        if (value3 == 0x90) {
             const uint64_t value4 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
-            if (!(value5 == 0)) {
+            if (value5 != 0) {
                 const uint32_t value6 = callResult1->iFormFlags;
-                if (!((static_cast<uint8_t>((value6 >> 7)) & 1) != 0)) {
+                if ((static_cast<uint8_t>((value6 >> 7)) & 1) == 0) {
                     const uint64_t value7 = reinterpret_cast<uint64_t>(self->uiresult);
                     *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
                     return 1;

@@ -788,7 +788,7 @@ void Sky::ResetWeather()
 	}
 	}
 	unsigned __int64 u882 = pClouds;
-	uiFlags = uiFlags & 0xfffffff7;
+	uiFlags &= 0xfffffff7;
 	pOverrideWeather = 0;
 	pDefaultWeather = 0;
 	pLastWeather = 0;
@@ -813,7 +813,7 @@ void Sky::ResetWeather()
 	Sky_UpdateHDRValues(this);
 	Sky_ClearReferenceEffects(this);
 	Sky_ClearSounds(this, 0);
-	uiFlags = uiFlags & 0xffbfffff;
+	uiFlags &= 0xffbfffff;
 }
 }   // namespace ns_Sky_ResetWeather
 
@@ -1165,25 +1165,20 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t * a1 = (uint8_t *)&aColorBlend;
     uint32_t * a2 = (uint32_t *)&aeTime1;
     uint32_t * a3 = (uint32_t *)&aeTime2;
-    uint8_t *v1;
-    float v2;
-    float v3;
-    float v4;
-    float v5;
 
     if (((*(uint32_t *)(self + 0x394) & 0x800) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunsetBegin_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x82) * 0.16666667f;
-        *(uint32_t *)(self + 0x394) = *(uint32_t *)(self + 0x394) & 0xfffff7ff;
+        *(uint32_t *)(self + 0x394) &= 0xfffff7ff;
     }
-    v2 = Sky_GetSunsetBegin_fcache;
+    float v2 = Sky_GetSunsetBegin_fcache;
     if (((*(uint32_t *)(self + 0x394) & 0x400) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunriseEnd_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x81) * 0.16666667f;
-        *(uint32_t *)(self + 0x394) = *(uint32_t *)(self + 0x394) & 0xfffffbff;
+        *(uint32_t *)(self + 0x394) &= 0xfffffbff;
     }
-    v3 = Sky_GetSunriseEnd_fcache;
-    v1 = a1 + 0x14;
-    v4 = ((Sky *)(self))->GetEndSunsetColors();
-    v5 = ((Sky *)(self))->GetBeginSunriseColors();
+    float v3 = Sky_GetSunriseEnd_fcache;
+    uint8_t *v1 = a1 + 0x14;
+    float v4 = ((Sky *)(self))->GetEndSunsetColors();
+    float v5 = ((Sky *)(self))->GetBeginSunriseColors();
     GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
@@ -1193,7 +1188,6 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     *(float *)v1 = v3 * *(float *)(self + 0x360);
     *(float *)(a1 + 0x18) = (1.0f - *(float *)(self + 0x360)) * v2;
     *(float *)(a1 + 0x1c) = (1.0f - *(float *)(self + 0x360)) * v3;
-    return;
 }
 }   // namespace ns_Sky_FillColorBlend
 
@@ -1223,25 +1217,20 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t * a1 = (uint8_t *)&aColorBlend;
     uint32_t * a2 = (uint32_t *)&aeTime1;
     uint32_t * a3 = (uint32_t *)&aeTime2;
-    uint8_t *v1;
-    float v2;
-    float v3;
-    float v4;
-    float v5;
 
     if (((*(uint32_t *)(self + 0x394) & 0x800) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunsetBegin_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x82) * 0.16666667f;
-        *(uint32_t *)(self + 0x394) = *(uint32_t *)(self + 0x394) & 0xfffff7ff;
+        *(uint32_t *)(self + 0x394) &= 0xfffff7ff;
     }
-    v2 = Sky_GetSunsetBegin_fcache;
+    float v2 = Sky_GetSunsetBegin_fcache;
     if (((*(uint32_t *)(self + 0x394) & 0x400) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunriseEnd_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x81) * 0.16666667f;
-        *(uint32_t *)(self + 0x394) = *(uint32_t *)(self + 0x394) & 0xfffffbff;
+        *(uint32_t *)(self + 0x394) &= 0xfffffbff;
     }
-    v3 = Sky_GetSunriseEnd_fcache;
-    v1 = a1 + 0x14;
-    v4 = ((Sky *)(self))->GetEndSunsetColors();
-    v5 = ((Sky *)(self))->GetBeginSunriseColors();
+    float v3 = Sky_GetSunriseEnd_fcache;
+    uint8_t *v1 = a1 + 0x14;
+    float v4 = ((Sky *)(self))->GetEndSunsetColors();
+    float v5 = ((Sky *)(self))->GetBeginSunriseColors();
     GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
@@ -1249,7 +1238,6 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     *(float *)v1 = v3 * aWeatherPct;
     *(float *)(a1 + 0x18) = (1.0f - aWeatherPct) * v2;
     *(float *)(a1 + 0x1c) = (1.0f - aWeatherPct) * v3;
-    return;
 }
 }   // namespace ns_Sky_FillColorBlend_float
 
@@ -1306,7 +1294,7 @@ void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float 
     uint32_t v1;
     float v2;
 
-    if (apCurrentWeather != (uint8_t *)0x0) {
+    if (apCurrentWeather != nullptr) {
         v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
         aColorBlend->uiRGBVal[0] = v1;
         v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
@@ -1315,7 +1303,7 @@ void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float 
         *afAlpha = v2 * aColorBlend->fBlend[0];
         v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
         *afAlpha = v2 * aColorBlend->fBlend[1] + *afAlpha;
-        if (apLastWeather != (uint8_t *)0x0) {
+        if (apLastWeather != nullptr) {
             v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
             aColorBlend->uiRGBVal[2] = v1;
             v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
@@ -1342,7 +1330,6 @@ void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float 
             aColorBlend->uiRGBVal[3] = 0;
         }
     }
-    return;
 }
 }   // namespace ns_Sky_FillCloudColorBlendColors
 
@@ -2620,20 +2607,19 @@ struct Vol_428_uint64_t
 
 void Sky_RemoveReferenceEffect(uint8_t* apEffect)
 {
-    uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
     int32_t interlockedDecrement2;
-    t0 = Sky_pInstance;
-    if ((t0 != (uint64_t)0)) {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect)) {
+    uint64_t t0 = Sky_pInstance;
+    if (t0 != (uint64_t)0) {
+        if (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect) {
             t1 = ((Vol_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-            if ((t1 != (uint64_t)0)) {
+            if (t1 != (uint64_t)0) {
                 ((Sky*)t0)->spCurrentReferenceEffect = (uint64_t)0;
                 interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                if ((interlockedDecrement == 0)) {
+                if (interlockedDecrement == 0) {
                     ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
                     return;
                 } else {
@@ -2644,12 +2630,12 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
             }
         } else {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428);
-            if ((t3 == (uint64_t)apEffect)) {
+            if (t3 == (uint64_t)apEffect) {
                 t4 = ((Vol_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-                if ((t4 != (uint64_t)0)) {
+                if (t4 != (uint64_t)0) {
                     ((Sky*)t0)->spLastReferenceEffect = (uint64_t)0;
                     interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-                    if ((interlockedDecrement2 == 0)) {
+                    if (interlockedDecrement2 == 0) {
                         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);
                         return;
                     } else {
@@ -2745,7 +2731,7 @@ unsigned char Sky_ReferenceEffectRotatesWithCamera()
 	if (pfc02)
 	{
 	unsigned int v3 = pfc02->u30 >> 2;
-	if (((unsigned char)(v3) & 1))
+	if ((unsigned char)(v3) & 1)
 	{
 	return 1;
 	}
@@ -3781,10 +3767,9 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
   int64_t value1;
   uint64_t *destination2;
   int64_t value3;
-  int64_t *destination4;
 
-  destination4 = *(int64_t * *)&((fields::Sky *)self)->pSkySoundList;
-  if (destination4 != (int64_t *)0x0) {
+  int64_t *destination4 = *(int64_t * *)&((fields::Sky *)self)->pSkySoundList;
+  if (destination4 != nullptr) {
     do {
       if (*destination4 == 0) break;
       BSSoundHandle_Release((uint64_t)(*destination4),(uint8_t)(1));
@@ -3794,7 +3779,7 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       }
       MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
       destination4 = (int64_t *)destination4[1];
-    } while (destination4 != (int64_t *)0x0);
+    } while (destination4 != nullptr);
     destination2 = *(uint64_t * *)&((fields::Sky *)self)->pSkySoundList;
     value1 = destination2[1];
     while (value1 != 0) {
@@ -3824,7 +3809,6 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       *(uint64_t *)&((fields::Sky *)self)->pSkySoundList = 0;
     }
   }
-  return;
 }
 }   // namespace ns_Sky_ClearSounds
 
@@ -4644,11 +4628,11 @@ struct TESObjectSTAT { char pad00[0x14]; unsigned int iFormID; };   // the membe
 
 uint32_t SkyStaticFindFunctor_operator_call(SkyStaticFindFunctor* arg1, TESObjectSTAT* apSkyStaticBase)
 {
-    if (!(apSkyStaticBase == 0)) {
+    if (apSkyStaticBase != 0) {
         const TESBoundObject* value1 = arg1->rTargetObj;
         const uint32_t value2 = value1->iFormID;
         const uint32_t value3 = apSkyStaticBase->iFormID;
-        if (!(value3 != value2)) {
+        if (value3 == value2) {
             arg1->bFound = true;
             return BSContainer::Stop;
         }
@@ -4965,13 +4949,11 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void Sky_ClearSavedWeatherState(uint64_t self)
 {
-  uint64_t value1;
-
   if ((S26_Sky & 1) == 0) {
-    S26_Sky = S26_Sky | 1;
+    S26_Sky |= 1;
     holdBuffer = 0;
   }
-  value1 = holdBuffer;
+  uint64_t value1 = holdBuffer;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
@@ -4979,7 +4961,6 @@ void Sky_ClearSavedWeatherState(uint64_t self)
   holdBuffer = 0;
   uibufferSize = 0;
   Sky_ClearStoredCloudTextures((uint64_t)(self));
-  return;
 }
 }   // namespace ns_Sky_ClearSavedWeatherState
 

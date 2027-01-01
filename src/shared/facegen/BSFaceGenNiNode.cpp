@@ -295,166 +295,95 @@ BSFaceGenNiNode::BSFaceGenNiNode()
 
 // @f4 0x1406854b0  shared/facegen/BSFaceGenNiNode.cpp:99
 namespace ns_BSFaceGenNiNode_dtor {
-
 class NiMatrix3 { public: float m[9]; };
-
-
-
 class BSFaceGenAnimationData : public NiRefObject {
-
 public:
-
     ~BSFaceGenAnimationData();
-
 };
 
-
 class DoClearMorphingData {
-
 public:
-
     uint8_t unk0;
-
 };
 
 namespace BSVisit {
-
     enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
-
     template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, F& arFunctor);
-
 }
 
 namespace BSModelDB { struct DBTraits {}; }
-
 namespace BSResource {
-
     struct EntryBase;
-
     template <class D> class EntryDB;
-
     template <class D, class DB> struct EntryDBTraits { struct CArgs {}; };
-
     template <class T, class A> class Entry {};
-
     struct EntryDBBaseUtil {
-
         static bool ReleaseEntryAction(EntryBase* apEntry);
-
     };
 
     template <class T> class EntryQueue {
-
     public:
-
         void* pHead;
-
         void* pTail;
-
         uint32_t uiCount;
-
         void Push(T* apEntry);
-
     };
-
 }
 
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
-
 namespace BSResource {
-
     template <class T, uint32_t N> class EntryBucketQueue {
-
     public:
-
         EntryQueue<T> Buckets[N];
-
         volatile uint32_t uiStep;
 
         // Puts the entry in the bucket before the current step.
-
         void Push(T* apEntry) {
-
             const size_t ruiPrev = uiStep + (N - 1);
-
             Buckets[ruiPrev & (N - 1)].Push(apEntry);
-
         }
-
     };
 
     template <> class EntryDB<BSModelDB::DBTraits> {
-
     public:
-
         uint8_t unk000[0x88700];
-
         EntryBucketQueue<ModelEntry, 512> ReleaseQueue;
-
     };
-
 }
 
 extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-
 namespace BSResource {
-
     template <class T, class DB> class RHandleType {
-
     public:
-
         T* pEntry;
-
         ~RHandleType() {
-
             T* p = this->pEntry;
-
             if (p) {
-
                 DB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-
                 if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)p)) {
-
                     pDB->ReleaseQueue.Push(p);
-
                 }
-
             }
-
         }
-
     };
-
 }
 
 class BSFaceGenNiNode : public NiNode {
-
 public:
-
     __declspec(nothrow) virtual ~BSFaceGenNiNode();
-
     NiMatrix3 BaseRotation;
-
     uint8_t unk164[0xc];
-
     NiPointer<BSFaceGenAnimationData> spAnimationData;
-
     float fLastTime;
-
     uint16_t usFlags;
-
     BSResource::RHandleType<ModelEntry, BSResource::EntryDB<BSModelDB::DBTraits> > SourceModel;
-
 };
 
 // src: PC_PDB_2019 0x1406854b0
-
 BSFaceGenNiNode::~BSFaceGenNiNode() {
-
     DoClearMorphingData kClear;
 
     BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>(this, kClear);
-
 }
 }   // namespace ns_BSFaceGenNiNode_dtor
 

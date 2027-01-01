@@ -159,9 +159,9 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** arspTriData)
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x8);
             return value3 == 1;
         }
@@ -4943,9 +4943,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value3 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -4958,9 +4957,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -4968,7 +4967,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
 
@@ -5370,13 +5368,12 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_TRI(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x20;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_f09b7d07(&sub2->m11600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_TRI = (void*)cur;
@@ -5388,7 +5385,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
         Object4* sub3 = (Object4*)cur2;
         BSFixedString_dtor(&sub3->m10);
         BSFixedString_dtor(sub3);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_TRI(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -5767,7 +5764,6 @@ void BSFixedString_dtor();
 void FffTriMorphS_dtor(void)
 {
     BSFixedString_dtor();
-    return;
 }
 }   // namespace ns_FffTriMorphS_dtor
 
@@ -6596,11 +6592,8 @@ void BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t self,int64_t apReq,uint8_t *arArgs)
 
 {
-  uint64_t value1;
-  int64_t value2;
-
-  value1 = *(uint64_t *)(apReq + 0x38);
-  value2 = (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
+  uint64_t value1 = *(uint64_t *)(apReq + 0x38);
+  int64_t value2 = (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
   *arArgs = *(uint8_t *)(value2 + self);
   BSFixedString_operator_assign((uint64_t)(arArgs + 8),(uint64_t)(value2 + self + 8));
   *(uint64_t *)(apReq + 0x38) = 0;
@@ -7644,9 +7637,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
   if (value3 != 0) {
     if (argument1->iSize != 0) {
       value2 = (uint64_t)argument1->iSize;
@@ -7659,9 +7651,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7669,7 +7661,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
     }
     argument1->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear
 

@@ -863,79 +863,41 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *value1;
-
   uint64_t value2;
-
   uint64_t value3;
-
   int64_t *value4;
+  int64_t *value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pLocation;
 
-  value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pTargetLocation;
-
   *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pTravelExecState;
-
   *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pTargetLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pTravelExecState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureUseMagicExecState_RecycleChildren
 
@@ -2718,7 +2680,6 @@ void Actor_GetMagicCaster(uint64_t self)
     const uint64_t callResult1 = Actor_GetMagicCastingSource_BGSEquipSlot();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x3e0);
     reinterpret_cast<HelperCallback_2b>(value3)(self, static_cast<uint32_t>(callResult1));
-    return;
 }
 }   // namespace ns_Actor_GetMagicCaster_BGSEquipSlot
 

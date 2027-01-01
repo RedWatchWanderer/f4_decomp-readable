@@ -268,7 +268,6 @@ void SpellItem::InitItemImpl()
         }
         *(uint64_t *)(self + 0x128) = v4;
     }
-    return;
 }
 }   // namespace ns_SpellItem_InitItemImpl
 

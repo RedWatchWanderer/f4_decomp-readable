@@ -176,15 +176,15 @@ uint64_t NavMesh_GetParentSpace(uint64_t self)
 {
     const uint64_t value131 = BSTSingletonSDMBase_pinstanceS_Pathing;
     const uint64_t callResult231 = Pathing_GetCell(value131, self + 0x208);
-    if (!(callResult231 == 0)) {
+    if (callResult231 != 0) {
         const uint64_t value331 = BSTSingletonSDMBase_pinstanceS_Pathing;
         const uint64_t callResult431 = Pathing_GetCell(value331, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
-        if ((!((value481 & 1) != 0)) && (!((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) == 0))) {
+        if (((value481 & 1) == 0) && ((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) != 0)) {
             const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_Pathing;
             const uint64_t callResult741 = Pathing_GetCell(value641, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
-            if (!((value791 & 1) != 0)) {
+            if ((value791 & 1) == 0) {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
                 return value851;
             } else {
@@ -5842,49 +5842,26 @@ void BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(BSTArray_BSNavmeshCl
 // @f4 0x140746eb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo {
 void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(layout::BSTArray_BSNavmeshEdgeExtraInfo* self,uint64_t aiStartIndex,uint32_t aiCount)
-
 {
-
   uint8_t *destination1;
-
-  uint32_t *destination2;
-
   uint64_t value3;
-
-  destination2 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0xc);
+  uint32_t *destination2 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0xc);
 
   if (aiCount != 0) {
-
     value3 = (uint64_t)aiCount;
-
     destination1 = (uint8_t *)((int64_t)destination2 + 10);
-
     do {
-
-      if (destination2 != (uint32_t *)0x0) {
-
-        *(uint32_t *)(destination1 + -6) = 0;
-
-        *(uint16_t *)(destination1 + -2) = 0xffff;
-
+      if (destination2 != nullptr) {
+        *(uint32_t *)(destination1 - 6) = 0;
+        *(uint16_t *)(destination1 - 2) = 0xffff;
         *destination1 = 3;
-
         *destination2 = 0xffffffff;
-
       }
-
-      destination2 = destination2 + 3;
-
-      destination1 = destination1 + 0xc;
-
-      value3 = value3 - 1;
-
+      destination2 += 3;
+      destination1 += 0xc;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo
 
@@ -6062,13 +6039,11 @@ void BSNavmesh_ctor(uint64_t);
 uint64_t * ConcreteFormFactory_NavMesh_76_Create(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x230),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x230),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     TESForm_ctor((uint64_t)(destination1));
     destination1[4] = (uint64_t)TESChildCell_vftable;
     BSNavmesh_ctor((uint64_t)(destination1 + 5));
@@ -7154,11 +7129,10 @@ extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtr
 extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, uint16_t* key, void* aValue)
 {
     uint32_t local40;
-    void* local48;
     BSCRC32_GenerateCRC_2(&local40, *key, 0);
     uint32_t r8d = local40;
     void* rdx = self->pTable;
-    local48 = aValue;
+    void* local48 = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(self, rdx, r8d, key, &local48);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ushort

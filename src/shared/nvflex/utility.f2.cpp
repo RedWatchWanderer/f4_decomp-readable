@@ -302,10 +302,10 @@ void NiQuaternion_Normalize(Quat* q)
 {
     float len = sqrtf(q->m_fW * q->m_fW + q->m_fX * q->m_fX + q->m_fY * q->m_fY + q->m_fZ * q->m_fZ);
     float inv = 1.0f / len;
-    q->m_fW = q->m_fW * inv;
-    q->m_fX = q->m_fX * inv;
-    q->m_fY = q->m_fY * inv;
-    q->m_fZ = q->m_fZ * inv;
+    q->m_fW *= inv;
+    q->m_fX *= inv;
+    q->m_fY *= inv;
+    q->m_fZ *= inv;
 }
 
 // @f4 0x14027f540  bscore/BSTScatterTable.h:1138

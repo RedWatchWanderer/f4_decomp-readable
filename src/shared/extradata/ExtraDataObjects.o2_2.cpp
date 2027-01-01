@@ -475,7 +475,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
                 BSTArrayBase_ctor((uint8_t*)cur + 0x18);
             }
             cur = (Object4*)((uint8_t*)cur + 0x20);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         sub2->iSize = 7;
     }
@@ -878,8 +878,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreload* apThis, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m148, &tmp);
     if (tmp != 0)
     {
@@ -894,8 +893,7 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         Object3* value8 = 0;
         if (result3 != 0)
         {
-            unsigned char result4;
-            result4 = Actor_DoesFly(value4);
+            unsigned char result4 = Actor_DoesFly(value4);
             Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
             value8 = result5;
         }
@@ -1149,8 +1147,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
@@ -2318,7 +2315,7 @@ uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *
 {
   char value1;
 
-  if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
+  if ((apRace != nullptr) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
     InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
     value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
     if (value1 != '\0') {
@@ -8611,15 +8608,14 @@ void BSScrapArray_BSStaticStringT_260_dtor(BSScrapArray* self)
         if (*value1 != 0) {
           *value1 = 0;
         }
-        value1 = value1 + 0x23;
-        value2 = value2 - 1;
+        value1 += 0x23;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSScrapArray_BSStaticStringT_260_dtor
 

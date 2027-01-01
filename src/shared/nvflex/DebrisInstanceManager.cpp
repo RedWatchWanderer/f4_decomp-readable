@@ -129,7 +129,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr;
     __int64 value = obj + 16;
     if (value != 0) {
-        BSTSingletonSDMBase_pinstanceS_NVFlex = value + -16;
+        BSTSingletonSDMBase_pinstanceS_NVFlex = value - 16;
     } else {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
@@ -270,8 +270,7 @@ void DebrisInstanceManager::Reset()
                     cur->pNext = 0;
                     if (value7)
                     {
-                        long count0;
-                        count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                         if (0 == count0)
                         {
                             value7->DeleteThis();

@@ -367,10 +367,8 @@ struct BGSDualCastData
 
 void BGSDualCastData_InitItemImpl(BGSDualCastData* apThis)
 {
-    unsigned int uiID;
-    uint8_t bFlag;
-    uiID = apThis->flags;
-    bFlag = (uint8_t)(uiID >> 3);
+    unsigned int uiID = apThis->flags;
+    uint8_t bFlag = (uint8_t)(uiID >> 3);
     if ((bFlag & 1) == 0)
     {
         uiID = apThis->m68;

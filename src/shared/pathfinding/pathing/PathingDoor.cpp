@@ -814,22 +814,16 @@ __int64 Pathing_GetFormByNumericID(__int64, int);
 
 float PathingDoor_GetAdditionalPathingCost(__int64 obj)
 {
-    unsigned int value;
-    float result;
     __int64 ptr;
     __int64 ptr2;
     unsigned int value2;
     int value3;
-    unsigned int value4;
-    __int64 value5;
-    __int64 value6;
     int value7;
     __int64 spdoor;
-    __int64 ptr4;
     __int64 ptr5;
     __int64 ptr6;
-    value = BSUntypedPointerHandle_21_5_hNull;
-    result = (float)0;
+    unsigned int value = BSUntypedPointerHandle_21_5_hNull;
+    float result = (float)0;
     if (*(int *)&((fields::PathingDoor *)obj)->hDoor_iBits == (int)value) {
         ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int *)&((fields::PathingDoor *)obj)->DoorID);
         ptr2 = 0;
@@ -846,13 +840,13 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         done:
         *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits = value2;
     }
-    value4 = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
-    value5 = (__int64)&spdoor;
-    value6 = (__int64)&value7;
+    unsigned int value4 = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
+    __int64 value5 = (__int64)&spdoor;
+    __int64 value6 = (__int64)&value7;
     value7 = value4;
     spdoor = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value6, value5);
-    ptr4 = spdoor;
+    __int64 ptr4 = spdoor;
     if (ptr4 != 0) {
         ptr5 = ExpensivePathingDoorDO_SC_pForm;
         if (ptr5 == 0 || ((TESForm*)ptr5)->cFormType != 4) {
@@ -1963,20 +1957,16 @@ void init_registerPathingDoor()
 {
     {
         int tmp;
-        int tmp2;
-        void* tmp3;
         int tmp4;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
-        tmp2 = tmp;
+        int tmp2 = tmp;
         registerPathingDoor = AutoRegisterFactory_vftable_PathingDoor;
-        tmp3 = &registerPathingDoor;
+        void* tmp3 = &registerPathingDoor;
         Object* __restrict result2 = BSTSingletonImplicit_QInstance_BSPathingDoor();
         BSTScatterTableBase* sub = (BSTScatterTableBase*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
-        int value5;
-        value5 = tmp4;
-        unsigned char result4;
-        result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, tmp4, &tmp2, &tmp3, &tmp);
+        int value5 = tmp4;
+        unsigned char result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, tmp4, &tmp2, &tmp3, &tmp);
         if (0 == result4)
         {
             uint8_t result6;

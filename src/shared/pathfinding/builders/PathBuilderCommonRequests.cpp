@@ -546,8 +546,7 @@ unsigned char BuildZeroLengthPath(void*, void*, void*);
 
 int PathBuilderRotatePath_BuildPath(void* apArg1, BSTSmartPointer_PathingRequestRotate* apArg2, void* aspRetSolution)
 {
-    BSPathingRequest* tmp;
-    tmp = (BSPathingRequest*)apArg2->pPtr;
+    BSPathingRequest* tmp = (BSPathingRequest*)apArg2->pPtr;
     PathingRequestRotate* value2 = apArg2->pPtr;
     if (apArg2->pPtr != 0)
     {

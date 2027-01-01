@@ -1480,28 +1480,19 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void TESCondition_InitItem(uint64_t);
 
 void BGSProcedureTreeBranch_InitItem(int64_t self,uint64_t apForm)
-
 {
   int64_t *childrenA_pBuffer;
-
   int64_t index;
-
   uint64_t value3;
 
   TESCondition_InitItem((uint64_t)(self + 8));
-
   if (((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize != 0) {
     value3 = (uint64_t)((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize;
-
     index = 0;
-
     do {
       childrenA_pBuffer = *(int64_t **)(index + *(int64_t *)&((fields::BGSProcedureTreeBranch *)self)->ChildrenA_pBuffer);
-
       (*reinterpret_cast<const StoredCallback1*>((*childrenA_pBuffer + 0x10)))((uint64_t)(childrenA_pBuffer), apForm);
-
       index += 8;
-
       --value3;
     } while (value3 != 0);
   }
@@ -1829,7 +1820,7 @@ public:
 void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const uint64_t callResult1 = reinterpret_cast<IProcedureTreeExecState*>(value1)->QType();
         const uint64_t callResult2 = BSFixedString_QString(callResult1);
@@ -3772,8 +3763,8 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
             }
             (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value18;
             apSaveGameBuffer->iBufferPosition = value17;
-            cur = cur - 1;
-            cur2 = cur2 + 4;
+            --cur;
+            cur2 += 4;
         } while ((cur) != 0);
         value19 = cur;
         value20 = value17;

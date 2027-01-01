@@ -94,9 +94,8 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 {
     int ret_p2;
 
-    ExtraInitActions* actions;
     FanMotor* action;
-    actions = ExtraInitActions_GetOrCreate(arReference);
+    ExtraInitActions* actions = ExtraInitActions_GetOrCreate(arReference);
     InitActionI* found = ExtraInitActions_Find(actions, 1);
 
     if (!found)
@@ -1286,12 +1285,11 @@ void hknpBSWorld_unmarkForRead(__int64);
 
 int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
-    bool bres;
     __int64 value2;
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
+    bool bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
         value3 = 1;

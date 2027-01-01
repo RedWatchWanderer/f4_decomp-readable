@@ -179,7 +179,6 @@ void MapMarkerData_GetLocationName(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->GetFullName();
-    return;
 }
 
 // @f4 0x1400dea40  shared/extradata/MapMarkerData.cpp:240

@@ -48,18 +48,18 @@ void SkyObject_dtor(SkyObject* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SkyObject_vftable);
     NiNode* value231 = self->spRoot.m_pObject;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         self->spRoot.m_pObject = 0;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue401 != 0)) {
+        if (atomicValue401 == 0) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     NiNode* value521 = self->spRoot.m_pObject;
-    if (!(value521 == 0)) {
+    if (value521 != 0) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
-        if (!(atomicValue611 != 0)) {
+        if (atomicValue611 == 0) {
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }

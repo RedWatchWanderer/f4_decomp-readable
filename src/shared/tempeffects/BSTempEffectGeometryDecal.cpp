@@ -1159,12 +1159,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 {
-    uint8_t *v1;
-
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v1 = ((uint8_t *)(((ScrapHeap *)((((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap())))))->Allocate((uint64_t)auiCount * 2, 0x10)));
+    uint8_t *v1 = ((uint8_t *)(((ScrapHeap *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap()))))->Allocate((uint64_t)auiCount * 2, 0x10)));
     *(uint8_t **)self = v1;
     return self;
 }

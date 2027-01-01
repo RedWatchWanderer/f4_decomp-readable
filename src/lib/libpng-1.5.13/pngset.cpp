@@ -125,7 +125,6 @@ void png_set_oFFs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, ui
     *reinterpret_cast<uint32_t*>(arg2 + 0x7c) = static_cast<uint32_t>(arg3);
     *reinterpret_cast<uint8_t*>(arg2 + 0x84) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg5)));
     *reinterpret_cast<uint32_t*>(arg2 + 0x80) = static_cast<uint32_t>(arg4);
-    return;
 }
 
 // @f4 0x142467830
@@ -141,7 +140,6 @@ void png_set_pHYs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, ui
     *reinterpret_cast<uint32_t*>(arg2 + 0x88) = static_cast<uint32_t>(arg3);
     *reinterpret_cast<uint8_t*>(arg2 + 0x90) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg5)));
     *reinterpret_cast<uint32_t*>(arg2 + 0x8c) = static_cast<uint32_t>(arg4);
-    return;
 }
 
 // @f4 0x142467920
@@ -168,7 +166,6 @@ void png_set_sRGB(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x8) | 0x800);
     *reinterpret_cast<uint8_t*>(arg2 + 0x38) = static_cast<uint8_t>(arg3);
-    return;
 }
 
 // @f4 0x142467960
@@ -191,7 +188,7 @@ void png_set_sRGB_gAMA_and_cHRM(unsigned __int64 auiArg0, Arg1* apArg1, unsigned
 	{
 	if (apArg1)
 	{
-	apArg1->u8 = apArg1->u8 | 0x801;
+	apArg1->u8 |= 0x801;
 	apArg1->u38 = (unsigned char)auiArg2;
 	apArg1->u34 = 0xb18f;
 	png_set_cHRM_fixed(auiArg0, apArg1, 0x7a26, 0x8084, 0xfa00, 0x80e8, 0x7530, 0xea60, 0x3a98, 0x1770);
@@ -213,16 +210,16 @@ void png_warning(uint8_t*, uint8_t*);
 void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
 {
     uint64_t t0;
-    if (((uint64_t)a0 != (uint64_t)0)) {
-        if (((uint64_t)a1 != (uint64_t)0)) {
-            if (((*(uint32_t*)(a0 + 0x154) & 0x200) == 0)) {
-                if (((uint8_t)*(uint8_t*)(a2 + 0x2) != (uint8_t)0x0)) {
-                    if (((uint8_t)*(uint8_t*)(a2 + 0x2) <= (uint8_t)0xc)) {
-                        if (((uint8_t)*(uint8_t*)(a2 + 0x3) != (uint8_t)0x0)) {
-                            if (((uint8_t)*(uint8_t*)(a2 + 0x3) <= (uint8_t)0x1f)) {
-                                if ((*(uint8_t*)(a2 + 0x4) <= (uint8_t)0x17)) {
-                                    if ((*(uint8_t*)(a2 + 0x5) <= (uint8_t)0x3b)) {
-                                        if ((*(uint8_t*)(a2 + 0x6) <= (uint8_t)0x3c)) {
+    if ((uint64_t)a0 != (uint64_t)0) {
+        if ((uint64_t)a1 != (uint64_t)0) {
+            if ((*(uint32_t*)(a0 + 0x154) & 0x200) == 0) {
+                if ((uint8_t)*(uint8_t*)(a2 + 0x2) != (uint8_t)0x0) {
+                    if ((uint8_t)*(uint8_t*)(a2 + 0x2) <= (uint8_t)0xc) {
+                        if ((uint8_t)*(uint8_t*)(a2 + 0x3) != (uint8_t)0x0) {
+                            if ((uint8_t)*(uint8_t*)(a2 + 0x3) <= (uint8_t)0x1f) {
+                                if (*(uint8_t*)(a2 + 0x4) <= (uint8_t)0x17) {
+                                    if (*(uint8_t*)(a2 + 0x5) <= (uint8_t)0x3b) {
+                                        if (*(uint8_t*)(a2 + 0x6) <= (uint8_t)0x3c) {
                                             t0 = *(uint64_t*)(a2);
                                             *(uint32_t*)(a1 + 0x8) = (*(uint32_t*)(a1 + 0x8) | 0x200);
                                             *(uint64_t*)(a1 + 0x50) = t0;
@@ -272,16 +269,16 @@ uint64_t png_free_data(uint64_t, uint64_t, uint32_t, uint32_t);
 
 void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x130);
-            if (!(value261 == 0)) {
-                if (!(value261 == arg3)) {
+            if (value261 != 0) {
+                if (value261 != arg3) {
                     png_free_data(arg1, arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
                 }
             }
             *reinterpret_cast<uint64_t*>(arg2 + 0x130) = arg3;
-            if (!(arg3 == 0)) {
+            if (arg3 != 0) {
                 *reinterpret_cast<uint32_t*>(arg2 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x8) | 0x8000);
             }
         }

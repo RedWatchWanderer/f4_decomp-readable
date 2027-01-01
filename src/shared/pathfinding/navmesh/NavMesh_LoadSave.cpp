@@ -294,7 +294,6 @@ void TESForm_FinishLoadGame();
 void NavMesh_FinishLoadGame(void)
 {
     TESForm_FinishLoadGame();
-    return;
 }
 
 // @f4 0x14074a3e0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:1428

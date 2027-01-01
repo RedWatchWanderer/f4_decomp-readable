@@ -393,7 +393,7 @@ Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
         bool ok = sub->vtable->HasKeyword(sub, CanBePowered_pForm, 0);
         if (!ok && CanBePoweredAV_pForm != 0) {
             SubValue* value = &apRef->sub58;
-            ok = !(value->vtable->GetActorValue(value, CanBePoweredAV_pForm) == 0.0f);
+            ok = value->vtable->GetActorValue(value, CanBePoweredAV_pForm) != 0.0f;
         }
         if (ok) {
             if (Workshop_IsPowered(apRef)) {

@@ -24,7 +24,7 @@ float GetAngleDelta(float afStartAngle, float afTargetAngle)
             }
             else
             {
-                diff = diff + TWOPI_BGSProcedureActivate;
+                diff += TWOPI_BGSProcedureActivate;
             }
         }
         else if (diff > 3.1415927f)

@@ -43,7 +43,7 @@ void* BGSLocalizedString_ctor(BGSLocalizedString* apArg1)
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
+        BSFixedStringCS_QEmptyString_local_static_guard |= 1;
         BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }

@@ -1311,7 +1311,6 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
         uint64_t offset = 0;
         do
         {
-            BGSSaveGameBuffer* secondBuffer;
             ItemData* source = itemarray->items;
             uint8_t* values = source->values;
             BGSSaveGameBuffer* buffer = this->apSaveGameBuffer->buffer;
@@ -1321,7 +1320,7 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
                 BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
             *(uint32_t*)(buffer->Buffer + buffer->iBufferPosition) = first;
             buffer->iBufferPosition = newPosition;
-            secondBuffer = this->apSaveGameBuffer->buffer;
+            BGSSaveGameBuffer* secondBuffer = this->apSaveGameBuffer->buffer;
             uint32_t second = *(uint32_t*)(values + offset + 4);
             uint32_t newPosition2 = secondBuffer->iBufferPosition + 4;
             if (newPosition2 > secondBuffer->iBufferSize)

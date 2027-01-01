@@ -257,16 +257,15 @@ uint64_t BSTInterpolatorData_NiPoint3_GetZeroItem(uint8_t *);
 
 bool BGSAttackData_GetAttackClipData_char(const char* apProjectName,uint8_t *arClipName,float *arfHitFrameTime,uint8_t *arHitFrameTranslation, uint8_t *arClipTranslation)
 {
-    bool v1;
     uint32_t *v2;
     float fhitFrameEventTime [2];
     uint8_t identifier[8];
     struct { int64_t f0; uint8_t *f1; } clipData;
 
     clipData.f0 = 0;
-    clipData.f1 = (uint8_t *)0x0;
+    clipData.f1 = nullptr;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(identifier);
-    v1 = BSSubBehaviorUtils::CreateID((char const *)(apProjectName), *(SubgraphIdentifier *)(identifier));
+    bool v1 = BSSubBehaviorUtils::CreateID((char const *)(apProjectName), *(SubgraphIdentifier *)(identifier));
     if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->GetClipInformation(*(SubgraphIdentifier const *)(identifier), *(BSFixedString const *)(arClipName), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&clipData.f0)), v1)) {
         fhitFrameEventTime[0] = 0.0f;
         v1 = ((AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&clipData.f0))->GetEventTime(*(BSFixedString const *)((uint8_t *)&FixedStrings_strHitFrame), *(float *)(fhitFrameEventTime));
@@ -504,8 +503,7 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
                     cur->m10 = 0;
                     if (value6)
                     {
-                        int count0;
-                        count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
+                        int count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
                         if (0 == count0)
                         {
                             value6->DeleteThis();
@@ -1097,8 +1095,8 @@ bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t a
     bool bresult;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
     *reinterpret_cast<uint32_t*>(auiID) = value101;
-    if (!(value101 == 0)) {
-        if (!(apOwner == 0)) {
+    if (value101 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
             TESForm_AddCompileIndex(auiID, callResult351);
             const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);

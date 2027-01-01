@@ -4049,13 +4049,12 @@ void BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_BGSBtoDB(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x80;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_102c47dd(&sub2->m14600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_BGSBtoDB = cur;
@@ -4066,7 +4065,7 @@ void BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(Object* apArg1)
         cur2--;
         BSFixedString_dtor(&cur2->m28);
         BGSBtoDB_DBTraits_ArgsType_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_BGSDistantObjectBlock(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);

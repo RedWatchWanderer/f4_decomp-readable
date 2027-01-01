@@ -530,7 +530,7 @@ void* BSFaceGenAnimationData_Tag()
 {
     if ((S2_BSFaceGenAnimationData & 1) == 0)
     {
-        S2_BSFaceGenAnimationData = S2_BSFaceGenAnimationData | 1;
+        S2_BSFaceGenAnimationData |= 1;
         BSFixedString_ctor_char(tag_BSFaceGenAnimationData, "FAD");
         atexit_atonexit(atexit_BSFaceGenAnimationData_Tag_tag);
     }

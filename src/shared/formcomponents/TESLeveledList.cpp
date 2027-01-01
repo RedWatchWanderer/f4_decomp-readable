@@ -990,8 +990,7 @@ uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
 void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
 {
-    uint64_t outputValue1;
-    outputValue1 = arFilter;
+    uint64_t outputValue1 = arFilter;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
 }

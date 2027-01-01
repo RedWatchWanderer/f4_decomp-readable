@@ -91,7 +91,6 @@ void SkyObject_InitSkyObj();
 void Stars_Init(void)
 {
     SkyObject_InitSkyObj();
-    return;
 }
 
 // @f4 0x1406593e0  shared/sky/Stars.cpp:90

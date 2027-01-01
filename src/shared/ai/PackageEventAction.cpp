@@ -127,19 +127,18 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t tempint;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self);
-    tempint = value101;
+    uint32_t tempint = value101;
     const uint64_t callResult281 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult281);
     const uint32_t value461 = tempint;
     const uint64_t callResult501 = TESForm_GetFormByNumericID(value461);
     const uint64_t callResult821 = RTDynamicCast(callResult501, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESIdleForm_RTTI_Type_Descriptor), 0);
-    if (!(callResult821 == 0)) {
+    if (callResult821 != 0) {
         *reinterpret_cast<uint64_t*>(self) = callResult821;
     } else {
         const uint32_t value971 = tempint;
-        if (!(value971 == 0)) {
+        if (value971 != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
             *reinterpret_cast<uint64_t*>(self) = 0;
         }
@@ -155,7 +154,7 @@ bool PackageEventAction_Compare(PackageEventAction* self, PackageEventAction* ap
 {
     TESIdleForm* value1 = apCompare->pIdle;
     TESIdleForm* value2 = self->pIdle;
-    if (!(value2 == value1)) {
+    if (value2 != value1) {
         return static_cast<bool>(1);
     }
     const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((reinterpret_cast<uint64_t>(&self->TopicSubtypeUnion)), (reinterpret_cast<uint64_t>(&apCompare->TopicSubtypeUnion)));

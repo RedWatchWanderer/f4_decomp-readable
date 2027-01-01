@@ -2293,11 +2293,9 @@ void IOTask_ctor(uint64_t, uint64_t, uint8_t);
 uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *self,uint64_t *arHandle,uint32_t auiFlags)
 
 {
-  uint64_t value1;
-
   IOTask_ctor((uint64_t)(self),(uint64_t)(1),(uint8_t)(1));
   *self = (uint64_t)BGSParticleObjectCloneTask_vftable;
-  value1 = *arHandle;
+  uint64_t value1 = *arHandle;
   *arHandle = 0;
   self[8] = value1;
   *(uint32_t *)(self + 9) = auiFlags;
@@ -2798,7 +2796,6 @@ void BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet();
 void BSTHashMapBase_SetAt_BSTBTreePolicy(void)
 {
     BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_SetAt_BSTBTreePolicy
 

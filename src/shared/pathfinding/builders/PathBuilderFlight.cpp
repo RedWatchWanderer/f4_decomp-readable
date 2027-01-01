@@ -1615,11 +1615,10 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator* self)
 
 {
-  BSTListNode_PathBuilderFlight_ActionPathData* value1;
   uint64_t threadScrapHeap;
   BSTListNode_PathBuilderFlight_ActionPathData* value3;
 
-  value1 = self->pList;
+  BSTListNode_PathBuilderFlight_ActionPathData* value1 = self->pList;
   if (value1 != 0) {
     value3 = value1->pNext;
     if (value3 != value1) {
@@ -1636,7 +1635,6 @@ void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTLis
     self->pList->pPrev = self->pList;
     self->pList->pNext = self->pList;
   }
-  return;
 }
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear
 

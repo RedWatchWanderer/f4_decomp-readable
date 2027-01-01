@@ -130,23 +130,14 @@ extern "C" void BSTBTreePolicy_MoveLeft_TESObjectREFR(void* apNode, uint32_t aui
 
 // @f4 0x140245370  bscore/bstbtree.h:916
 void BSTBTreePolicy_MoveRight_TESObjectREFR(int64_t apNode,uint32_t auiStart,uint32_t auiDest,uint32_t auiCount)
-
 {
-
   int64_t value1;
 
   if ((auiDest != auiStart) && (auiCount != 0)) {
-
     value1 = (uint64_t)auiCount << 3;
-
     memmove_s((void*)(apNode + (uint64_t)auiDest * 8), (size_t)(value1), (const void*)(apNode + (uint64_t)auiStart * 8), (size_t)(value1));
-
     memmove_s((void*)(apNode + ((uint64_t)auiDest + 7) * 8), (size_t)(value1), (const void*)(apNode + ((uint64_t)auiStart + 7) * 8), (size_t)(value1));
-
   }
-
-  return;
-
 }
 
 // @f4 0x140245790  bscore/BSTScatterTable.h:148
@@ -5008,7 +4999,6 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
     unsigned char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
-    int tmp4;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -5031,7 +5021,7 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
     void* value5 = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
     unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
@@ -5335,7 +5325,7 @@ layout::NiNode* TESObjectCELL_Get3D();
 uint64_t TESObjectCELL_StaticNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint16_t value2 = callResult1->m_kChildren.m_usSize;
         if (!(static_cast<uint16_t>(3) >= value2)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;

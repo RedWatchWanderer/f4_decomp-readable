@@ -244,10 +244,10 @@ void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
     uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x4));
     for (;;) {
         const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue2);
-        if (!(value531 == 0)) {
+        if (value531 != 0) {
             *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
             const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
-            if (!(atomicValue641 != 0)) {
+            if (atomicValue641 == 0) {
                 const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value531);
                 loopValue1 = value701;
                 const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
@@ -256,7 +256,7 @@ void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
         }
         loopValue2 = (loopValue2 + 8);
         loopValue3 = (loopValue3 - 1);
-        if (!(loopValue3 != 0)) {
+        if (loopValue3 == 0) {
             break;
         }
     }
@@ -432,8 +432,7 @@ static inline void Help_2(BSFaceGenMorphData*& value4)
 {
     if (value4 != 0)
     {
-        unsigned long count0;
-        count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
+        unsigned long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
         if (count0 == 0)
         {
             ((void (__fastcall *)(BSFaceGenMorphData*))(((void**)((&value4->m0)[0])))[1])(value4);
@@ -453,13 +452,11 @@ static __forceinline void Help_3(BSFaceGenMorphData* value4)
 
 void* BSFaceGenUtils_GetFaceGenMorphData(BSTriShape* apGeom)
 {
-
     Object* pextra;
-    void* spmorph;
 
 
     Help_1(apGeom, pextra);
-    spmorph = 0;
+    void* spmorph = 0;
     if (pextra != 0)
     {
         void* hoist0 = (&pextra->m18)[0];
@@ -1080,10 +1077,8 @@ void BSFaceGenUtils::DuplicateFaceTintData(BSTArray_BGSCharacterTint_Entry_ptr c
 
         if (0xFFFFFFFF != added)
         {
-            uint32_t slotIndex;
-            slotIndex = added;
-            Entry** data;
-            data = arDuplicate.pBuffer;
+            uint32_t slotIndex = added;
+            Entry** data = arDuplicate.pBuffer;
             Entry** slot = slotIndex + data;
             if (slot)
                 *slot = pnewEntry;
@@ -1752,15 +1747,13 @@ struct BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor {
 
 void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *apActor)
 {
-  uint64_t value1;
   BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor processUpdateFaceCustomizationTextures;
 
   processUpdateFaceCustomizationTextures.pNPC = Actor_GetNPC(apActor);
   processUpdateFaceCustomizationTextures.bForceNewTextures = false;
   processUpdateFaceCustomizationTextures.bUpdateTextureFilenamesOnly = false;
-  value1 = (uint64_t)((Actor *)apActor)->Get3D();
+  uint64_t value1 = (uint64_t)((Actor *)apActor)->Get3D();
   BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor((uint64_t)(value1), (uint64_t)(&processUpdateFaceCustomizationTextures));
-  return;
 }
 }   // namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor
 
@@ -2493,9 +2486,9 @@ extern unsigned char bted[];
 
 void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t apHair)
 {
-    if (!(apHair == 0)) {
+    if (apHair != 0) {
         const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apHair + 0x138);
-        if (!(pprop == 0)) {
+        if (pprop != 0) {
             const uint8_t value261 = *reinterpret_cast<const uint8_t*>(pprop + 0x30);
             if (!((value261 & 2) <= 0)) {
                 NiObjectNET_RemoveExtraData(apHair, reinterpret_cast<uintptr_t>(bted));
@@ -6373,7 +6366,7 @@ void TESNPC::ForEachHeadPart(CopyOutHeadParts* t)
                 }
             }
             cur = (Object3*)((uint8_t*)cur + 0x8);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         value17 = cur;
     }
@@ -7721,12 +7714,12 @@ bool FR2MatrixVTC_float_operator_eq(FR2MatrixVTC_float* self, FR2MatrixVTC_float
 {
     const uint32_t value1 = self->nrows;
     const uint32_t value2 = m->nrows;
-    if (!(value2 != value1)) {
+    if (value2 == value1) {
         const uint32_t value3 = self->ncols;
         const uint32_t value4 = m->ncols;
-        if (!(value4 != value3)) {
-            if (!(value1 == 0)) {
-                if (!(value3 == 0)) {
+        if (value4 == value3) {
+            if (value1 != 0) {
+                if (value3 != 0) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(m->data._Myfirst);
                     const uint64_t value6 = reinterpret_cast<uint64_t>(self->data._Myfirst);
                     const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(value3) * static_cast<uint64_t>(value1)) << 2), value1);
@@ -8325,10 +8318,10 @@ uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg
 {
     uint32_t result;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         BSReadWriteLock_LockForRead(value61 + 0x18, arg2, arg3, arg4);
         const uint32_t value321 = *reinterpret_cast<const uint32_t*>(value61 + 0x10);
-        if (!(value61 + 0x18 == 0)) {
+        if (value61 + 0x18 != 0) {
             BSReadWriteLock_UnlockRead(value61 + 0x18);
         }
         result = static_cast<uint32_t>(static_cast<uint16_t>(value321));
@@ -8541,11 +8534,9 @@ namespace DirectX
             for (i = 0; i < HalfCount; i++)
             {
                 unsigned short Value = *reinterpret_cast<unsigned short*>(pHalf);
-                unsigned int Mantissa;
                 unsigned int Exponent;
-                unsigned int Result;
 
-                Mantissa = static_cast<unsigned int>(Value & 0x03FF);
+                unsigned int Mantissa = static_cast<unsigned int>(Value & 0x03FF);
 
                 if ((Value & 0x7C00) != 0)
                 {
@@ -8566,7 +8557,7 @@ namespace DirectX
                     Exponent = static_cast<unsigned int>(-112);
                 }
 
-                Result = ((Value & 0x8000) << 16)
+                unsigned int Result = ((Value & 0x8000) << 16)
                        | ((Exponent + 112) << 23)
                        | (Mantissa << 13);
 

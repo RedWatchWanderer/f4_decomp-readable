@@ -1988,7 +1988,6 @@ void BGSInventoryItem_MergeStacks();
 void BGSInventoryItem_FinishLoadGame(void)
 {
     BGSInventoryItem_MergeStacks();
-    return;
 }
 }   // namespace ns_BGSInventoryItem_FinishLoadGame
 
@@ -2802,10 +2801,10 @@ int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
         int i1 = BGSInventoryItemUtils_GetInventoryValue(p[0], *(uint64_t*)(l2 + 0x18));
         if (scale != 0)
         {
-            i1 = i1 * *(int32_t*)(l2 + 0x20);
+            i1 *= *(int32_t*)(l2 + 0x20);
         }
         l2 = *(uint64_t*)(l2 + 0x10);
-        ivalue = ivalue + i1;
+        ivalue += i1;
     }
     return ivalue;
 }
@@ -3780,7 +3779,7 @@ struct BGSInventoryItem_Stack
 
 void BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl(void*, void*, BGSInventoryItem_Stack* arStack)
 {
-	arStack->usFlags = arStack->usFlags & 0xfff0;
+	arStack->usFlags &= 0xfff0;
 }
 }   // namespace ns_BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl
 
@@ -5715,7 +5714,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
-	apThis->iValue = apThis->iValue + ((unsigned int)formValue * u202);
+	apThis->iValue += ((unsigned int)formValue * u202);
 	return BSContainer::Continue;
 }
 }   // namespace ns_GetValueFunctor_operator_call

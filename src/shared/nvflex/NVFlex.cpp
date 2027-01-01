@@ -1121,7 +1121,7 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(iindex == 0xffffffffu)) {
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }
     return iindex;
@@ -1497,7 +1497,6 @@ void BSTSingletonSDMBase_KillSDM_NVFlex()
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_NVFlex
 
@@ -2158,7 +2157,7 @@ void atexit_NVFlex_debrisEvents()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x40;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value4 = cur;
         }

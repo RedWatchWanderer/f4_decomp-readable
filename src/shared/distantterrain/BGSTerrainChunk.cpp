@@ -2308,12 +2308,12 @@ uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, ui
     CountTerrainChunkFunc* value4 = self->aFunctor;
     BSResource_Entry* value5 = value3->pEntry;
     BGSTerrainChunk* value6 = value5->Data;
-    if (!(value6 == 0)) {
+    if (value6 != 0) {
         BGSTerrainNode* value7 = value6->pNode;
-        if (!(value7 == 0)) {
+        if (value7 != 0) {
             const BGSTerrainManager* value8 = value4->pManager;
             BGSTerrainManager* value9 = value7->pManager;
-            if (!(value9 != value8)) {
+            if (value9 == value8) {
                 value4->uiCount = (value4->uiCount + 1);
                 return BSContainer::Continue;
             }

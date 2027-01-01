@@ -5858,21 +5858,16 @@ void BSFixedString_dtor(__int64);
 
 void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__int64 obj, unsigned char flag, BSTArray* arOUTspObstaclesA)
 {
-    unsigned char flag2;
     __int64 value;
     bool isExternallyControlled;
-    __int64 value2;
     unsigned char flag4;
-    __int64 value3;
-    unsigned int index;
-    __int64 index2;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
     int interlockedDecrement;
-    flag2 = TESObjectREFR_GetWorldSpace() != 0;
+    unsigned char flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
         if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
@@ -5886,7 +5881,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     }
     isExternallyControlled = true;
     done:
-    value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
+    __int64 value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
         if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
@@ -5898,9 +5893,9 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)arOUTspObstaclesA->iSize;
-    index = 0;
-    index2 = index;
+    __int64 value3 = (unsigned int)arOUTspObstaclesA->iSize;
+    unsigned int index = 0;
+    __int64 index2 = index;
     if (value3 > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
@@ -5923,8 +5918,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
                 }
             }
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
-            index2 = index2 + 1;
-            index = index + 1;
+            ++index2;
+            ++index;
         } while (index2 < value3);
     }
     BSFixedString_dtor((__int64)&value);
@@ -5956,21 +5951,16 @@ void BSFixedString_dtor(__int64);
 
 void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__int64 obj, unsigned char flag, BSTArray* arOUTspObstaclesA)
 {
-    unsigned char flag2;
     __int64 value;
     bool isExternallyControlled;
-    __int64 value2;
     unsigned char flag4;
-    __int64 value3;
-    unsigned int index;
-    __int64 index2;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
     int interlockedDecrement;
-    flag2 = TESObjectREFR_GetWorldSpace() != 0;
+    unsigned char flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
         if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
@@ -5984,7 +5974,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     }
     isExternallyControlled = true;
     done:
-    value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
+    __int64 value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
         if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
@@ -5996,9 +5986,9 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)arOUTspObstaclesA->iSize;
-    index = 0;
-    index2 = index;
+    __int64 value3 = (unsigned int)arOUTspObstaclesA->iSize;
+    unsigned int index = 0;
+    __int64 index2 = index;
     if (value3 > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
@@ -6021,8 +6011,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
                 }
             }
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
-            index2 = index2 + 1;
-            index = index + 1;
+            ++index2;
+            ++index;
         } while (index2 < value3);
     }
     BSFixedString_dtor((__int64)&value);
@@ -6704,23 +6694,22 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
     int64_t *v2;
     uint8_t *v3;
     unsigned int uisize;
-    uint32_t *v5;
 
-    v5 = *(uint32_t **)(self + 0x20);
-    if (v5 != (uint32_t *)0x0) {
+    uint32_t *v5 = *(uint32_t **)(self + 0x20);
+    if (v5 != nullptr) {
         uisize = *(int *)(self + 4);
         while (uisize != 0) {
-            uisize = uisize + -1;
+            --uisize;
             if (*(int64_t *)(v5 + 4) != 0) {
                 ClearObstaclesFtor_operator_call(aFunctor,*v5,v5 + 2);
                 v2 = *(int64_t **)(v5 + 2);
                 *(uint64_t *)(v5 + 4) = 0;
-                if (v2 != (int64_t *)0x0) {
+                if (v2 != nullptr) {
                     v1 = v2 + 1;
                     decref_17(v1, v2);
                 }
             }
-            v5 = v5 + 6;
+            v5 += 6;
         }
         if (abFreeMemory != '\0') {
             v3 = *(uint8_t **)(self + 0x20);
@@ -6737,7 +6726,6 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearObstaclesFtor
 

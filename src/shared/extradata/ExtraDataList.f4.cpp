@@ -2714,12 +2714,11 @@ public:
 void ExtraDataList::SetTimeLeft(float afTimeLeft)
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v3;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v3 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
-    if (v3 != (uint8_t *)0x0) {
+    uint8_t *v3 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
+    if (v3 != nullptr) {
         *(float *)(v3 + 0x18) = afTimeLeft;
     }
     else {
@@ -2727,10 +2726,9 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v3 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
+        v3 = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetTimeLeft
 
@@ -2770,12 +2768,11 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
 {
     uint8_t *self = (uint8_t *)this;
     uint32_t a1 = (uint32_t)aeVal;
-    uint8_t *v2;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
-    if (v2 != (uint8_t *)0x0) {
+    uint8_t *v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
+    if (v2 != nullptr) {
         v2[0x18] = ((uint8_t)(a1));
     }
     else {
@@ -2783,10 +2780,9 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v2 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
+        v2 = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetSoul
 
@@ -4131,16 +4127,16 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
     MemoryContextScope ctx0(0x5e);
     if (ahChild->iBits != 0) {
         v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('7')));
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             BSSimpleList_Remove((uint8_t *)(v2 + 0x18),ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
             if ((*(int64_t *)(v2 + 0x20) == 0) && (*(int *)(v2 + 0x18) == 0)) {
                 w_this_00.v = (uint8_t *)(self + 0x20);
                 ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
                 v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
-                if (v2 != (uint8_t *)0x0) {
+                if (v2 != nullptr) {
                     delete (::BSExtraData *)v2;
                 }
-                if (w_this_00.v != (uint8_t *)0x0) {
+                if (w_this_00.v != nullptr) {
                     ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
                 }
             }
@@ -4149,7 +4145,6 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
         }
         return;
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_RemoveEnableStateChild
 
@@ -8261,37 +8256,34 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
     uint8_t *v1;
-    uint8_t *v3;
-    uint8_t *v4;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x20);
-    v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
-    if (v4 == (uint8_t *)0x0) {
+    uint8_t *v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
+    if (v4 == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }
         else {
-            v4 = (uint8_t *)0x0;
+            v4 = nullptr;
         }
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)(v4));
     }
-    v3 = *(uint8_t **)(v4 + 0x30);
+    uint8_t *v3 = *(uint8_t **)(v4 + 0x30);
     if (v3 != apTask) {
-        if (apTask != (uint8_t *)0x0) {
+        if (apTask != nullptr) {
             _InterlockedIncrement((long *)&((fields::AddCellGrassTask *)apTask)->iRefCount);
         }
         *(uint8_t **)(v4 + 0x30) = apTask;
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             v1 = v3 + 0x30;
             decref_28(v1, v3);
         }
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetAddGrassTask
 
@@ -9365,9 +9357,8 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
     struct { int64_t v; } w_v5;
     bool v6;
     uint8_t *this_00;
-    int64_t spref;
 
-    spref = 0;
+    int64_t spref = 0;
     ResolveHandle((unsigned int const *)((uint32_t *)(arLink + 1)), *(SmartPtr *)((uint8_t *)&spref));
     w_v5.v = spref;
     if (spref != 0) {
@@ -9377,7 +9368,7 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
             v4 = (uint8_t *)*arLink;
             MemoryContextScope ctx0(0x5e);
             this_00 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('P')));
-            if (this_00 != (uint8_t *)0x0) {
+            if (this_00 != nullptr) {
                 ((ExtraLinkedRef *)(this_00))->SetLinkedRef((BGSKeyword *)(v4), (TESObjectREFR *)((uint8_t *)0x0), false);
             }
         }

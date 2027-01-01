@@ -2485,14 +2485,13 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     Object3* sub2 = (Object3*)&apArg1->m100;
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 2;
         do
         {
             Object2* sub = (Object2*)sub2;
             BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(&sub->m2600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = cur;
@@ -2502,7 +2501,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     {
         --cur2;
         BSFixedString_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_LipSynchAnim(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);

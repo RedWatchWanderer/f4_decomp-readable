@@ -478,11 +478,11 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
   int64_t *value3;
 
   if (self != 0) {
-    for (value1 = (int64_t *)(self + 8); (value1 != (int64_t *)0x0 && (*value1 != 0));
+    for (value1 = (int64_t *)(self + 8); (value1 != nullptr && (*value1 != 0));
         value1 = (int64_t *)value1[1]) {
       value3 = (int64_t *)TESRegionDataList_Find((uint64_t)(*(uint64_t *)(*value1 + 0x20)), (uint32_t)(aeFind));
-      if ((value3 != (int64_t *)0x0) &&
-         ((abValidate == '\0' || (value2 = (char)((TESRegionData *)value3)->Validate(), value2 != '\0')))) {
+      if ((value3 != nullptr) &&
+         (abValidate == '\0' || (value2 = (char)((TESRegionData *)value3)->Validate(), value2 != '\0'))) {
         return 1;
       }
     }

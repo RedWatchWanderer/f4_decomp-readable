@@ -667,9 +667,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyAction;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

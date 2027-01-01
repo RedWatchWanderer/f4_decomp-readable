@@ -71,17 +71,17 @@ void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
-        if (!(atomicValue321 != 0)) {
+        if (atomicValue321 == 0) {
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<TESCameraState*>(value231);
         }
     }
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value481 == 0)) {
+    if (value481 != 0) {
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
-        if (!(atomicValue571 != 0)) {
+        if (atomicValue571 == 0) {
             const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value481);
             reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
         }

@@ -943,7 +943,7 @@ extern "C" bool Actor_InitiateDismountPackage(void* self);
 
 extern "C" bool BGSProcedureBase_MountOrDismountHorse(layout::BGSProcessContext* arContext, bool abMount)
 {
-    void* ractor = (reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams))->rProcessingActor;
+    void* ractor = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams)->rProcessingActor;
     if (abMount) {
         if (Actor_CanUseMount(ractor)) {
             return Actor_InitiateMountPackage(ractor, false);

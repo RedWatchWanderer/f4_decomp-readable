@@ -950,7 +950,7 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
     float factivityEndHour = fActivityDuration + fActivityStartHour;
     while (factivityEndHour >= 24.0f)
     {
-        factivityEndHour = factivityEndHour + real_c1c00000;
+        factivityEndHour += real_c1c00000;
         ++iactivityEndDay;
     }
 
@@ -1705,7 +1705,7 @@ uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(lambda_b3b0934e* self
 {
     TESObjectREFR* value1 = self->apRef;
     const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->bresult);
         *reinterpret_cast<uint8_t*>(value3) = 1;
         return BSContainer::Stop;
@@ -2582,7 +2582,6 @@ void BGSProcedureBase_dtor();
 void BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_dtor(void)
 {
     BGSProcedureBase_dtor();
-    return;
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_dtor
 
@@ -2763,7 +2762,7 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(BSTArray_SandboxFu
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x50);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

@@ -1343,58 +1343,52 @@ inline uint32_t decref_43(int64_t * v2, int64_t * v3)
 
 void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,uint8_t *apDecalNode, uint8_t *apGeom)
 {
-    uint8_t *v1;
-    int64_t *v2;
-    int64_t *v3;
-    uint8_t *this_00;
     uint8_t *dATA;
     uint8_t *this_01;
-    uint64_t v5;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xd0, 0, false)));
-    v5 = 0;
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xd0, 0, false)));
+    uint64_t v5 = 0;
+    if (this_00 != nullptr) {
         dATA = (uint8_t *)BSTempEffectGeometryDecal_ctor_DECAL_CREATION_DATA(this_00,arDecalData,BGSDecalManager_fDecalLifetime_uValue_str,apGeom);
-        if (dATA != (uint8_t *)0x0) {
+        if (dATA != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(dATA + 8));
         }
     }
     else {
-        dATA = (uint8_t *)0x0;
+        dATA = nullptr;
     }
     if (*(int64_t *)(arDecalData + 0xa8) == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_01 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x140, 0x10, true)));
-        if (this_01 != (uint8_t *)0x0) {
+        if (this_01 != nullptr) {
             v5 = NiNode_ctor(this_01,0);
         }
         *(uint64_t *)(arDecalData + 0xa8) = v5;
         NiObjectNET_SetName(v5,(uint64_t *)(&FixedStrings_strSkinnedDecalNode));
         ((BGSDecalNode *)apDecalNode)->AttachChild((NiAVObject *)(*(uint64_t *)(arDecalData + 0xa8)), true);
     }
-    v2 = *(int64_t **)(arDecalData + 0xa8);
-    v3 = *(int64_t **)(dATA + 0x60);
+    int64_t *v2 = *(int64_t **)(arDecalData + 0xa8);
+    int64_t *v3 = *(int64_t **)(dATA + 0x60);
     if (v3 != v2) {
-        if (v2 != (int64_t *)0x0) {
+        if (v2 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v2 + 1));
         }
         *(int64_t **)(dATA + 0x60) = v2;
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             v2 = v3 + 1;
             decref_43(v2, v3);
         }
     }
     ((BGSDecalManager *)(self))->QueueSkinnedDecal((BSTempEffect *)(dATA), (BSTriShape *)(apGeom));
-    v1 = dATA + 8;
+    uint8_t *v1 = dATA + 8;
     if (_InterlockedDecrement((long *)&*v1) == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)dATA + 8))(dATA);
     }
-    return;
 }
 }   // namespace ns_BGSDecalManager_InitializeSkinnedDecal_BGSDecalNode
 
@@ -2278,18 +2272,18 @@ public:
 void BGSDecalEmitter_dtor(BGSDecalEmitter* self)
 {
     BSTempEffectParticle* value131 = self->spParticleData.m_pObject;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         self->spParticleData.m_pObject = nullptr;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue301 != 0)) {
+        if (atomicValue301 == 0) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     BSTempEffectParticle* value421 = self->spParticleData.m_pObject;
-    if (!(value421 == 0)) {
+    if (value421 != 0) {
         const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
-        if (!(atomicValue511 != 0)) {
+        if (atomicValue511 == 0) {
             const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_3c*>(value421)->DeleteThis();
         }
@@ -5863,9 +5857,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t BSPointerHandleSmartPointer_GetHandle(layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arg1, uint64_t arg2)
 {
     layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(arg1->m_pObject);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value2 = value1->m_uiRefCount;
-        if (!((value2 & 0x3ff) != 0)) {
+        if ((value2 & 0x3ff) == 0) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             *reinterpret_cast<uint32_t*>(arg2) = value3;
             return arg2;
@@ -7328,7 +7322,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }

@@ -367,7 +367,7 @@ void FOCollisionListener::DealObjectDamage() throw()
                 TESObjectREFRPtr refr(found);
                 refr.p->SetActorCause(it->spCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
-                if (((uint8_t)(refr.p->flags >> 23) & 1)) {
+                if ((uint8_t)(refr.p->flags >> 23) & 1) {
                     if (it->spCause && it->spCause->hActor == hPlayer)
                         pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
                 }
@@ -755,7 +755,6 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         return;
     }
     reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
-    return;
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -934,7 +933,7 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -1200,7 +1199,7 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
+    if (value1 == 1) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x10);
@@ -1222,7 +1221,7 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
+    if (value1 == 1) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x14);

@@ -85,7 +85,7 @@ PathingRequestFly* PathingRequestFly_ctor(PathingRequestFly* apThis)
 	apThis->u150 = 0;
 	apThis->fHeightOffsetMax = 0;
 	apThis->bUseHeightOffset = 0;
-	apThis->SearchParameters_uiFlags = apThis->SearchParameters_uiFlags | (BSPathingSearchParameters::MUST_QUEUE | BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY);
+	apThis->SearchParameters_uiFlags |= (BSPathingSearchParameters::MUST_QUEUE | BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY);
 	return apThis;
 }
 }   // namespace ns_PathingRequestFly_ctor
@@ -519,9 +519,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly(Factory* 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFly;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -716,7 +715,7 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 	r1->u150 = 0;
 	r1->u158 = 0;
 	r1->u15c = 0;
-	r1->SearchParameters_uiFlags = r1->SearchParameters_uiFlags | 0x240;
+	r1->SearchParameters_uiFlags |= 0x240;
 	return r1;
 	}
 	return r1;

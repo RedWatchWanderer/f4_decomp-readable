@@ -151,11 +151,11 @@ void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
-        if (!(value7 == 0)) {
+        if (value7 != 0) {
             BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
             return;
         }
@@ -676,7 +676,7 @@ struct Type1_0
 void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
 {
 	Type1_0* v0 = apArg1->rActor;
-	apArg1->rActor->u130 = apArg1->rActor->u130 & 0xbfffffff;
+	apArg1->rActor->u130 &= 0xbfffffff;
 }
 
 // @f4 0x1406c25c0  shared/ai/BGSProcedureAcquire.cpp:645

@@ -170,29 +170,26 @@ void BGSGrassManager_dtor(uint8_t *self)
 {
     int64_t *v1;
     struct { uint32_t v; } w_v2;
-    uint8_t *v3;
-    int64_t *v4;
 
     w_v2.v = etMemContextS;
     etMemContextS = 0x20;
     ((BGSGrassManager *)(self))->Clear();
-    v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
-    if (v3 != (uint8_t *)0x0) {
+    uint8_t *v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
+    if (v3 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
     }
     etMemContextS = w_v2.v;
-    v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
-    if (v4 != (int64_t *)0x0) {
+    int64_t *v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
+    if (v4 != nullptr) {
         v1 = v4 + 1;
         decref_19(v1, v4);
     }
     BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
     BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));
     BSTSingletonSDMBase_pinstanceS_BGSGrassManager = 0;
-    return;
 }
 }   // namespace ns_BGSGrassManager_dtor
 
@@ -688,14 +685,13 @@ unsigned int ReadFromBuffer(unsigned __int64 apInBufferEnd, Arg1* arpInBufferCur
 	unsigned __int64 v0 = arpInBufferCursor->u0;
 	if (v0 < apInBufferEnd)
 	{
-	unsigned int uiread;
-	uiread = (unsigned int)auiToRead;
+	unsigned int uiread = (unsigned int)auiToRead;
 	if (((unsigned __int64)((unsigned int)auiToRead) + v0) > apInBufferEnd)
 	{
 	uiread = (unsigned int)apInBufferEnd - (unsigned int)v0;
 	}
 	memcpy_s((void*)apOutBuffer, (unsigned int)auiToRead, (const void*)v0, uiread);
-	arpInBufferCursor->u0 = arpInBufferCursor->u0 + (unsigned __int64)uiread;
+	arpInBufferCursor->u0 += (unsigned __int64)uiread;
 	return uiread;
 	}
 	return 0;
@@ -4569,7 +4565,6 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)(void);
 void BSResource_IEntryDB_OnRequestQueued(void)
 {
     BSResource_IEntryDB_QRequestQueuedCB_instance();
-    return;
 }
 
 // @f4 0x1401973b0  bsresource/BSResourceEntryDB.h:845
@@ -5757,7 +5752,7 @@ void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t self, uint64_t auiIndex, u
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(abShow) == 0);
     }
 }

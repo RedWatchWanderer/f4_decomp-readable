@@ -645,13 +645,11 @@ uint8_t * BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(uin
 
 void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriority,uint8_t *apParent)
 {
-    int64_t v1;
-    uint32_t v2;
     uint8_t *animationSystemUtils;
     int64_t *v4;
     struct { uint32_t f0; uint32_t f4; uint8_t f1; } m_s18;
 
-    v2 = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
+    uint32_t v2 = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
     if (v2 != 0) {
         m_s18.f0 = 1;
         m_s18.f4 = 0;
@@ -659,7 +657,7 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
         animationSystemUtils = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
         ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)((uint8_t *)(self + 0x50)), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
     }
-    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
+    int64_t v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
     if (v1 != 0) {
         reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
@@ -683,7 +681,6 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     if (v1 != 0) {
         reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
-    return;
 }
 
 // @f4 0x14055d460  shared/tesforms/character/BGSBodyPart.cpp:736
@@ -1586,11 +1583,10 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr* self)
 
 {
-  BSTListNode_ModelReferenceEffect* value1;
   uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  value1 = self->pList;
+  BSTListNode_ModelReferenceEffect* value1 = self->pList;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -1599,7 +1595,6 @@ void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr*
     ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
     self->pList = nullptr;
   }
-  return;
 }
 }   // namespace ns_BSScrapList_ModelReferenceEffect_dtor
 

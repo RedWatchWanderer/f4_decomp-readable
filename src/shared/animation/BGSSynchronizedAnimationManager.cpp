@@ -528,23 +528,21 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
         uint8_t value3;
     };
     LocalHelperState1 moveRegisterFunctor;
-    uint64_t localState2;
-    uint64_t hkbgraphVisitor;
     *reinterpret_cast<uint32_t*>(arActor + 0x43c) = (*reinterpret_cast<const uint32_t*>(arActor + 0x43c) | 0x800000);
     moveRegisterFunctor.value1 = self;
     moveRegisterFunctor.value2 = arActor;
-    hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
+    uint64_t hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
     moveRegisterFunctor.value3 = 1;
-    localState2 = 0;
+    uint64_t localState2 = 0;
     const uint64_t callResult651 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActor + 0x48)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&localState2));
-    if (!(static_cast<uint8_t>(callResult651) == 0)) {
+    if (static_cast<uint8_t>(callResult651) != 0) {
         const uint64_t value721 = localState2;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(value721, reinterpret_cast<uintptr_t>(&hkbgraphVisitor));
     }
     const uint64_t value871 = localState2;
-    if (!(value871 == 0)) {
+    if (value871 != 0) {
         const uint32_t atomicValue971 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue971 != 0)) {
+        if (atomicValue971 == 0) {
             const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
             reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
@@ -9417,7 +9415,6 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(B
     void* result;
     Object5* sub;
     void* value6;
-    Object7* value8;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
         Object4* value3;
@@ -9450,7 +9447,7 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(B
             apArg1->pCurrHeadPos = value3;
         }
     }
-    value8 = apArg1->pCurrAddPos;
+    Object7* value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m150;
     return value8;

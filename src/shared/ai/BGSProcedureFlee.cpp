@@ -1307,16 +1307,16 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFleeExecState_vftable);
     BGSProcedureFleeExecState_RecycleChildren();
     const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x40);
         *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     }
     BSTArrayBase_dtor(self + 0x50);
     BSTArrayHeapAllocator_dtor(self + 0x40);
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (!(value691 == 0)) {
+    if (value691 != 0) {
         const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue781 != 0)) {
+        if (atomicValue781 == 0) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
             delete reinterpret_cast<BSPathingRequest*>(value691);
         }
@@ -3673,7 +3673,6 @@ void IMovementState_GetMovementRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoGetMovementRadius();
-    return;
 }
 
 // @f4 0x1406d85a0  shared/ai/BGSProcedure.h:354

@@ -1171,13 +1171,12 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 layout::EffectSetting* EffectSetting_CreateFilter()
 {
     layout::EffectSetting* v0;
-    uint8_t* allocate;
     layout::EffectSetting* r1;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
+    if ((uint64_t)allocate != (uint64_t)0) {
         r1 = EffectSetting_ctor(allocate);
         v0 = r1;
     } else {
@@ -2190,87 +2189,45 @@ struct EffectSettingDataSaveStruct   // the members used here
 };
 
 void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout::EffectSetting_EffectSettingData* apData)
-
 {
-
   apData->iFlags = self->iFlags;
-
   *reinterpret_cast<uint32_t*>(&apData->fBaseCost) = *reinterpret_cast<uint32_t*>(&self->fBaseCost);
-
   apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)(uint32_t)self->uiAssociatedForm);
-
   apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiAssociatedSkill);
-
   apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiResistVariable);
-
   apData->iNumCounterEffects = self->iNumCounterEffects;
-
   apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)(uint32_t)self->uiLight);
-
   *reinterpret_cast<uint32_t*>(&apData->fTaperWeight) = *reinterpret_cast<uint32_t*>(&self->fTaperWeight);
-
   apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEffectShader);
-
   apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEnchantEffect);
-
   apData->iMinimumSkill = self->iMinimumSkill;
-
   apData->iSpellmakingArea = self->iSpellmakingArea;
-
   *reinterpret_cast<uint32_t*>(&apData->fSpellmakingChargeTime) = *reinterpret_cast<uint32_t*>(&self->fSpellmakingChargeTime);
-
   *reinterpret_cast<uint32_t*>(&apData->fTaperCurve) = *reinterpret_cast<uint32_t*>(&self->fTaperCurve);
-
   *reinterpret_cast<uint32_t*>(&apData->fTaperDuration) = *reinterpret_cast<uint32_t*>(&self->fTaperDuration);
-
   *reinterpret_cast<uint32_t*>(&apData->fSecondaryAVWeight) = *reinterpret_cast<uint32_t*>(&self->fSecondaryAVWeight);
-
   apData->eArchetype = self->eArchetype;
-
   apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiPrimaryAV);
-
   apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)(uint32_t)self->uiProjectileBase);
-
   apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)(uint32_t)self->uiExplosion);
-
   apData->eCastingType = self->eCastingType;
-
   apData->eDelivery = self->eDelivery;
-
   apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiSecondaryAV);
-
   apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiCastingArt);
-
   apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiHitEffectArt);
-
   apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)(uint32_t)self->uiImpactDataSet);
-
   *reinterpret_cast<uint32_t*>(&apData->fSkillUsageMult) = *reinterpret_cast<uint32_t*>(&self->fSkillUsageMult);
-
   apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)(uint32_t)self->uiDualCastData);
-
   *reinterpret_cast<uint32_t*>(&apData->fDualCastScale) = *reinterpret_cast<uint32_t*>(&self->fDualCastScale);
-
   apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiEnchantEffectArt);
-
   apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiHitVisuals);
-
   apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiEnchantVisuals);
-
   apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)(uint32_t)self->uiEquipAbility);
-
   apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)(uint32_t)self->uiImageSpaceMod);
-
   apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)(uint32_t)self->uiPerk);
-
   apData->eCastingSoundLevel = self->eCastingSoundLevel;
-
   *reinterpret_cast<uint32_t*>(&apData->fAIScore) = *reinterpret_cast<uint32_t*>(&self->fAIScore);
-
   *reinterpret_cast<uint32_t*>(&apData->fAIDelayTime) = *reinterpret_cast<uint32_t*>(&self->fAIDelayTime);
-
-  return;
-
 }
 }   // namespace ns_EffectSettingDataSaveStruct_CopyTo
 

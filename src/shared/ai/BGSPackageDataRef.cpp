@@ -887,9 +887,7 @@ void BSFixedString_dtor(uint64_t);
 void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *self)
 
 {
-  int64_t value1;
-
-  value1 = self[3];
+  int64_t value1 = self[3];
   *self = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_kPackageDataRef2TypeName_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_PackageTarget_kPackageDataRef2TypeName;
   if (value1 != 0) {
@@ -899,13 +897,12 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *self)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  self[2] = self[2] & 0xfffffffffffffffc;
+  self[2] &= 0xfffffffffffffffc;
   *self = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;
   BSFixedString_dtor((uint64_t)(self + 2));
   self[1] = (uint64_t)IPackageData_vftable;
   *self = (uint64_t)IAIWorldLocationHandle_vftable;
-  return;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IAITarget
 

@@ -249,10 +249,9 @@ class ExtraObjectBreakable {
 bool ExtraObjectBreakable::AttachBodiesBasedOnHealth(NiAVObject &ar3d) const
     throw() {
   NiAVObject *pdestructionNode = ar3d.GetObjectByName(DestructionNodeNameSC);
-  bool valid;
   CollisionArray colObjA(BodyHealthA.size);
   BSVisit_TraverseScenegraphNPCollision_lambda_c0aa17bd(pdestructionNode, CollectCollision(colObjA));
-  valid = colObjA.size == BodyHealthA.size;
+  bool valid = colObjA.size == BodyHealthA.size;
   CollisionArray rootBodyA(20);
   BSVisit_TraverseScenegraphNPCollision_lambda_164968e4(pdestructionNode, CollectCollision(rootBodyA));
   for (bhkNPCollisionObject *prootBody : rootBodyA) {

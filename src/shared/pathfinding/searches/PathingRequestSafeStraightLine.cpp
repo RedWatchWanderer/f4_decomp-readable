@@ -132,7 +132,6 @@ void PathingRequest_Write();
 void PathingRequestSafeStraightLine_Write(void)
 {
     PathingRequest_Write();
-    return;
 }
 
 // @f4 0x140798780  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:90
@@ -141,7 +140,6 @@ void PathingRequest_Read();
 void PathingRequestSafeStraightLine_Read(void)
 {
     PathingRequest_Read();
-    return;
 }
 
 // @f4 0x140798790  bssystem/bstcreatefactory.h:124
@@ -291,9 +289,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightL
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

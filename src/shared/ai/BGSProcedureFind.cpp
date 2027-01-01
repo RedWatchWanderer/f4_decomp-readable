@@ -1841,7 +1841,7 @@ void* BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataObjectList()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList = BGSPackageDataTypeCheck_vftable_BGSPackageDataObjectList;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList);
     }
@@ -2359,7 +2359,7 @@ void init_kProcedureFindParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2368,7 +2368,7 @@ void init_kProcedureFindParamTypes()
     kProcedureFindParamTypes_1_pParamName = "TargetSelector";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector);
     }
@@ -2377,7 +2377,7 @@ void init_kProcedureFindParamTypes()
     kProcedureFindParamTypes_2_pParamName = "ObjectList";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList = BGSPackageDataTypeCheck_vftable_BGSPackageDataObjectList;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList);
     }
@@ -2387,7 +2387,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_3_bRequired = 0;
@@ -2396,7 +2396,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_4_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
@@ -2405,7 +2405,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_5_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;

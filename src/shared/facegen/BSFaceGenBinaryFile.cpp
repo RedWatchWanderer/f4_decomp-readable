@@ -255,7 +255,7 @@ public:
 uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         reinterpret_cast<DispatchInterface_13*>(value1)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
@@ -279,7 +279,6 @@ void BSResourceFaceGenBinaryFile_close(uint64_t self)
     }
     delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
-    return;
 }
 
 // @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225
@@ -403,7 +402,6 @@ extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_co
 
 bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
 {
-  int uint;
   int64_t value2;
 
   if (*_Right == '\0') {
@@ -412,7 +410,7 @@ bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
   else {
     value2 = strlen(_Right);
   }
-  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
+  int uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char

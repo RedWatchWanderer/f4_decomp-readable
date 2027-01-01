@@ -494,9 +494,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestLOS;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

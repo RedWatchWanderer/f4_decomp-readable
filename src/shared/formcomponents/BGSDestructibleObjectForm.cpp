@@ -788,9 +788,9 @@ BGSDestructibleObjectForm* BGSDestructibleObjectForm_GetDestructionForm();
 uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
     BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!(pdestruct == 0)) {
+    if (pdestruct != 0) {
         DestructibleObjectData* value2 = pdestruct->pData;
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint32_t value3 = value2->iHealth;
             return value3;
         }
@@ -1217,22 +1217,17 @@ unsigned char BSRangeNode_SetCurrent(__int64, int);
 
 int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 apRoot, __int64 apDebris, int aiStageIndex, __int64 apRef, int aiNumParticles)
 {
-    __int64 ptr;
-    __int64 value5;
-    unsigned int uinumDebris;
-    __int64 ptr2;
     __int64 pParentCell2;
-    __int64 ptr3;
     __int64 value7;
     unsigned int spawnDebrisAtDebrisNodes;
     unsigned int value9;
     if (apRoot == 0) {
         return 0;
     }
-    ptr = *(__int64*)apRoot;
-    value5 = 0;
-    uinumDebris = (unsigned int)value5;
-    ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(apRoot);
+    __int64 ptr = *(__int64*)apRoot;
+    __int64 value5 = 0;
+    unsigned int uinumDebris = (unsigned int)value5;
+    __int64 ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(apRoot);
     if (ptr2 != 0) {
         again:
         if (ptr2 != (__int64)BSDebrisNode_ms_RTTI) {
@@ -1244,7 +1239,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
             uinumDebris = 1;
         }
     }
-    ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
+    __int64 ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
     if (ptr3 != 0 && *(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
         if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
             do {
@@ -1252,7 +1247,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
                 spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
                 value9 = *(unsigned short*)(ptr3 + 0x132);
                 value5 = (unsigned int)value5 + 1;
-                uinumDebris = uinumDebris + spawnDebrisAtDebrisNodes;
+                uinumDebris += spawnDebrisAtDebrisNodes;
             } while ((unsigned int)value5 < value9);
         }
     }
@@ -2485,7 +2480,6 @@ extern void (*imp_DeleteCriticalSection)(void);
 void BSCriticalSection_dtor(void)
 {
     imp_DeleteCriticalSection();
-    return;
 }
 }   // namespace ns_BSCriticalSection_dtor
 
@@ -3051,7 +3045,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void BSAutoLockDefaultPolicy_BSCriticalSection_Lock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 }   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock
 
@@ -3062,7 +3055,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void BSCriticalSection_Lock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 }   // namespace ns_BSCriticalSection_Lock
 

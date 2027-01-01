@@ -171,7 +171,6 @@ void BGSStoryManagerNodeBase_ClearData();
 void BGSStoryManagerBranchNode_ClearData(void)
 {
     BGSStoryManagerNodeBase_ClearData();
-    return;
 }
 
 // @f4 0x1407f13b0  shared/radiant story/BGSStoryManagerBranchNode.cpp:144

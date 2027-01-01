@@ -531,11 +531,9 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext,uint64_t aKey,int64_t *aValue)
 
 {
-  int64_t value1;
-
   BSFixedString_ctor_2((uint64_t)(self),(uint64_t)(aKey));
   *(int64_t *)(self + 8) = *aValue;
-  value1 = *aValue;
+  int64_t value1 = *aValue;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }

@@ -240,7 +240,7 @@ void* MovementHandlerAgentAnimationDriven_GetAgentType()
 {
     if ((S2_MovementHandlerAgentAnimationDriven & 1) == 0)
     {
-        S2_MovementHandlerAgentAnimationDriven = S2_MovementHandlerAgentAnimationDriven | 1;
+        S2_MovementHandlerAgentAnimationDriven |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnimationDriven, "Animation Driven Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString);
     }
@@ -260,7 +260,7 @@ void* MovementHandlerAgentAnimationDriven_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentAnimationDriven & 1) == 0)
     {
-        S2_MovementHandlerAgentAnimationDriven = S2_MovementHandlerAgentAnimationDriven | 1;
+        S2_MovementHandlerAgentAnimationDriven |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnimationDriven, "Animation Driven Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString);
     }
@@ -1085,7 +1085,6 @@ void BSTScatterTableBase_dtor_MovementAgent();
 void BSTScatterTable_dtor_MovementAgent(void)
 {
     BSTScatterTableBase_dtor_MovementAgent();
-    return;
 }
 
 // @f4 0x140281de0  bscore/BSTScatterTable.h:1024
@@ -1456,7 +1455,6 @@ void MovementUtils_ComputeDirectionFromEulerAngles();
 void MovementVector_GetDirection(void)
 {
     MovementUtils_ComputeDirectionFromEulerAngles();
-    return;
 }
 }   // namespace ns_MovementVector_GetDirection
 

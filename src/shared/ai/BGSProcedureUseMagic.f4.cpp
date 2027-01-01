@@ -876,7 +876,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             case 3: {
                 int state = pCaster->eState;
                 if (state == 6 || (uint32_t)(state - 1) <= 3) {
-                    pExecState->timer = pExecState->timer - arContext.rParams.delta;
+                    pExecState->timer -= arContext.rParams.delta;
                     pCaster->SetSkipCheckCast();
                     if (pExecState->state == 3 && pExecState->timer <= 0.0f) {
                         if (pExecState->item->GetFireMode() == 2) {
@@ -915,7 +915,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 break;
             }
             case 4:
-                pExecState->timer = pExecState->timer - arContext.rParams.delta;
+                pExecState->timer -= arContext.rParams.delta;
                 if (pExecState->timer > 0.0f)
                     break;
                 if (pCaster->pCurrentSpell)

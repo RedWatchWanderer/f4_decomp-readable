@@ -757,7 +757,7 @@ void NavMeshObstacleManager::Update()
 
     MemoryContextScope ctx0(0x4b);
     ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->LockForWrite();
-    *(float *)(self + 0x2b0) = *(float *)(self + 0x2b0) - appTimer_fDelta;
+    *(float *)(self + 0x2b0) -= appTimer_fDelta;
     switch (*(int *)(self + 0x2a8)) {
     case 3:
         if (self[0x2ac] != 0) {

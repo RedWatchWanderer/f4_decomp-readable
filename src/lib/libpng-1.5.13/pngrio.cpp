@@ -65,11 +65,11 @@ extern unsigned char png_default_read_data_address[];
 
 void png_set_read_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg1 + 0x120);
         *reinterpret_cast<uint64_t*>(arg1 + 0x130) = arg2;
         *reinterpret_cast<uint64_t*>(arg1 + 0x128) = (arg3 != 0) ? arg3 : reinterpret_cast<uintptr_t>(png_default_read_data_address);
-        if (!(value271 == 0)) {
+        if (value271 != 0) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x120) = 0;
             png_warning(arg1, reinterpret_cast<uintptr_t>("Can't set both read_data_fn and write_data_fn in the same structure"));
         }

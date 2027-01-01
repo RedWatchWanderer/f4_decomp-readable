@@ -3789,7 +3789,7 @@ struct Object
 
 Object* BSTArrayIterator_RaceSubGraphData_operator_inc(Object* apThis)
 {
-	apThis->pCurrent = apThis->pCurrent + 0x200;
+	apThis->pCurrent += 0x200;
 	return apThis;
 }
 }   // namespace ns_BSTArrayIterator_RaceSubGraphData_operator_inc
@@ -3853,7 +3853,6 @@ void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
     ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->ForEachOperator();
-    return;
 }
 }   // namespace ns_IRaceSubGraphDataFunctor_operator_call
 

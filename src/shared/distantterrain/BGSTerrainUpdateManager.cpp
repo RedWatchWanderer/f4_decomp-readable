@@ -2422,7 +2422,7 @@ struct BGSQueuedObjectDowngrade
 unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apThis)
 {
 	BGSTerrainNode* v0 = apThis->pNode;
-	if (((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1))
+	if ((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1)
 	{
 	if (!apThis->bCancelled)
 	{
@@ -2593,7 +2593,7 @@ struct BGSQueuedTerrainDowngrade
 unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* apThis)
 {
 	BGSTerrainNode* v0 = apThis->pNode;
-	if (((unsigned char)(apThis->pNode->uiNodeState >> 3) & 1))
+	if ((unsigned char)(apThis->pNode->uiNodeState >> 3) & 1)
 	{
 	if (!apThis->bCancelled)
 	{

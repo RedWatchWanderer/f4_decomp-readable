@@ -125,12 +125,11 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3)
 void BSTempEffectDebris_dtor(uint8_t *self)
 {
     int64_t *v1;
-    int64_t v2;
     int64_t *v3;
 
-    v2 = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
+    int64_t v2 = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     *(uint8_t ***)self = (uint8_t **)(&BSTempEffectDebris_vftable);
-    if ((v2 != 0) && (v3 = *(int64_t **)(v2 + 0x28), v3 != (int64_t *)0x0)) {
+    if ((v2 != 0) && (v3 = *(int64_t **)(v2 + 0x28), v3 != nullptr)) {
         ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
     }
     TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
@@ -139,20 +138,19 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     }
     ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject));
     v3 = *(int64_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
-    if (v3 != (int64_t *)0x0) {
+    if (v3 != nullptr) {
         *(uint64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject = 0;
         v1 = v3 + 1;
         decref_18(v1, v3);
     }
     v3 = *(int64_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
-    if (v3 != (int64_t *)0x0) {
+    if (v3 != nullptr) {
         v1 = v3 + 1;
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             (*(void (**)(int64_t *))(*v3 + 8))(v3);
         }
     }
     BSTempEffect_dtor(self);
-    return;
 }
 
 // @f4 0x14072f6c0  shared/tempeffects/BSTempEffectDebris.cpp:241
@@ -880,7 +878,7 @@ uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEf
     BSListItem_BSTempEffectDebris_ptr* value6 = self->m_pkHead;
     *reinterpret_cast<uint64_t*>(pkNode) = reinterpret_cast<uint64_t>(value6);
     BSListItem_BSTempEffectDebris_ptr* value8 = self->m_pkHead;
-    if (!(value8 == 0)) {
+    if (value8 != 0) {
         value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         self->m_uiCount = (self->m_uiCount + 1);
         self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);

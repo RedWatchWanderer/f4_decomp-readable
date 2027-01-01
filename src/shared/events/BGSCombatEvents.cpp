@@ -513,8 +513,8 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(BSTArray_BGSStoryE
           MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 3;
-        value3 = value3 - 1;
+        destination2 += 3;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -522,7 +522,6 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(BSTArray_BGSStoryE
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear
 

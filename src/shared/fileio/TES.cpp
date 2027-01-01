@@ -650,13 +650,11 @@ void LoadedAreaBound_Clear(void*);  // LoadedAreaBound::Clear (src: PDB 1.10.155
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void TES::UpdateLoadedAreaBound(bool abClearFirst)
 {
-    void* object;
-
     if (abClearFirst)
     {
         LoadedAreaBound_Clear(this->spLoadedAreaBound_m_pObject);
     }
-    object = this->pInteriorCell;
+    void* object = this->pInteriorCell;
     if (object == NULL)
     {
         if (this->iCurrentGridX == 0x7fffffff || this->iCurrentGridY == 0x7fffffff)
@@ -3291,7 +3289,7 @@ void TES::SortExteriorBuffer()
     unsigned int ilastNonQueuedPos = 0;
     unsigned int i = (unsigned int)uGridsToLoad_uValue_str;
     int ihalfgrid = (int)(i >> 1);
-    i = i * i;
+    i *= i;
     if (i >= (unsigned int)(iExteriorBufferSize_uValue_str - 1))
         return;
 
@@ -3981,7 +3979,6 @@ void TES_PreloadInterior(uint64_t self, uint64_t apCell)
     }
     const uint64_t value1 = pExteriorCellLoader;
     ExteriorCellLoader_QueueCellLoad(value1, apCell, 0, 0, static_cast<uint16_t>(0), 1, IO_TASK_PRIORITY_VERY_LOW, static_cast<uint8_t>(0));
-    return;
 }
 }   // namespace ns_TES_PreloadInterior
 
@@ -4409,19 +4406,19 @@ public:
 void TES_UnloadDefaultModels(uint64_t self)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x110);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x110) = 0;
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value131)->value));
-        if (!(atomicValue361 != 0)) {
+        if (atomicValue361 == 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value131);
             delete reinterpret_cast<IOTask*>(value131);
         }
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-    if (!(value521 == 0)) {
+    if (value521 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x100) = 0;
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
-        if (!(atomicValue751 != 0)) {
+        if (atomicValue751 == 0) {
             const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
         }
@@ -4449,7 +4446,6 @@ void TES_UnPreloadForms(uint64_t self)
         return;
     }
     delete reinterpret_cast<IOTask*>(value1);
-    return;
 }
 }   // namespace ns_TES_UnPreloadForms
 
@@ -4570,25 +4566,23 @@ void TES::SetupTemporaryParticleCache()
 namespace ns_TES_GetUnusedCachedParticleObject {
 int TES_GetUnusedCachedParticleObject(int64_t self, int64_t apModel, int64_t* arInstance)
 {
-    int64_t* cursor;
     int64_t step;
     int64_t* elemPtr;
     int i;
-    int result;
 
-    cursor = (int64_t*)*arInstance;
-    if (cursor != (int64_t*)0) {
+    int64_t* cursor = (int64_t*)*arInstance;
+    if (cursor != nullptr) {
         *arInstance = 0;
         ((NiRefObject*)cursor)->DecRefCount();
     }
-    result = 0;
+    int result = 0;
     cursor = *(int64_t* *)&((fields::TES *)self)->pParticleCacheHead;
-    while (cursor != (int64_t*)0) {
+    while (cursor != nullptr) {
         if (*cursor == apModel) {
             result = 1;
             i = 0;
             cursor = (int64_t*)cursor[1];
-            if (cursor != (int64_t*)0) {
+            if (cursor != nullptr) {
                 step = 0;
                 elemPtr = cursor;
                 do {
@@ -4596,20 +4590,20 @@ int TES_GetUnusedCachedParticleObject(int64_t self, int64_t apModel, int64_t* ar
                         elemPtr = (int64_t*)*arInstance;
                         cursor = (int64_t*)cursor[i];
                         if (elemPtr != cursor) {
-                            if (cursor != (int64_t*)0) {
+                            if (cursor != nullptr) {
                                 ((NiRefObject*)cursor)->IncRefCount();
                             }
                             *arInstance = (int64_t)cursor;
-                            if (elemPtr != (int64_t*)0) {
+                            if (elemPtr != nullptr) {
                                 ((NiRefObject*)elemPtr)->DecRefCount();
                             }
                         }
                         result = 2;
                         break;
                     }
-                    step = step + 1;
-                    i = i + 1;
-                    elemPtr = elemPtr + 1;
+                    ++step;
+                    ++i;
+                    ++elemPtr;
                 } while (step < 3);
             }
             break;
@@ -5228,7 +5222,7 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool ab
     ((BSPortalGraphEntry *)(*(uint8_t * *)&((fields::BSCullingProcess *)apCullingProcess)->pPortalGraphEntry))->ResetRoomAccumList();
     if (*(int64_t *)(BSShaderManager_St + 0x238) != 0) {
         v2 = *(uint64_t **)(*(int64_t *)(BSShaderManager_St + 0x238) + 0x10);
-        while (v2 != (uint64_t *)0x0) {
+        while (v2 != nullptr) {
             v4 = (int64_t *)(v2 + 2);
             v2 = (uint64_t *)*v2;
             if (*v4 != 0) {
@@ -5236,16 +5230,16 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool ab
             }
         }
         v3 = *(int64_t *)(BSShaderManager_St + 0x238);
-        for (ui = 0; ui < *(uint32_t *)(v3 + 0x50); ui = ui + 1) {
+        for (ui = 0; ui < *(uint32_t *)(v3 + 0x50); ++ui) {
             if (!abRooms) {
                 return;
             }
             v4 = *(int64_t **)(*(int64_t *)(v3 + 0x40) + (uint64_t)ui * 8);
-            if (v4 != (int64_t *)0x0) {
+            if (v4 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v4 + 1));
                 (*(void (**)(int64_t *))(*v4 + 0x198))(v4);
                 v2 = (uint64_t *)v4[0x2d];
-                while (v2 != (uint64_t *)0x0) {
+                while (v2 != nullptr) {
                     v1 = (int64_t *)(v2 + 2);
                     v2 = (uint64_t *)*v2;
                     if (*v1 != 0) {
@@ -5257,7 +5251,6 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool ab
             }
         }
     }
-    return;
 }
 }   // namespace ns_TES_ResetAllMultiBoundNodes
 
@@ -7873,8 +7866,7 @@ uint64_t BSTEventSource_LoadingStatusChanged_Event_Notify(uint64_t, uint64_t);
 
 void LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
 {
-    uint8_t outputValue1;
-    outputValue1 = static_cast<uint8_t>(abisLoading);
+    uint8_t outputValue1 = static_cast<uint8_t>(abisLoading);
     const uint64_t callResult1 = LoadingStatusChanged_QEventSource();
     BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }

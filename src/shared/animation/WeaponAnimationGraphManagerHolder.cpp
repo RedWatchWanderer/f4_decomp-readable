@@ -116,7 +116,6 @@ void IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateD
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
 {
     IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
-    return;
 }
 
 // @f4 0x140822670  shared/animation/WeaponAnimationGraphManagerHolder.cpp:100

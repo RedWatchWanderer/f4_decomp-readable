@@ -32,7 +32,6 @@ void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->ClearDataComponent();
-    return;
 }
 
 // @f4 0x14004a000  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:42

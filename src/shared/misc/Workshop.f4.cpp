@@ -6146,7 +6146,6 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(PowerUtils_PowerGrid* apGrid)
         SetT poweredBeforeSet;
         FnObj functor;
         void* form;
-        void* func;
         for (uint32_t id : *apGrid)
         {
             form = TESForm_GetFormByNumericID(id);
@@ -6172,7 +6171,7 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(PowerUtils_PowerGrid* apGrid)
         void* node = poweredBeforeSet.m10;
         functor.m0 = &poweredAfterSet;
         functor.m8 = &form;
-        func = &functor;
+        void* func = &functor;
         if (node != 0)
         {
             BSTBTreePolicy_IterateNode_lambda_da5f5823(node, &func);

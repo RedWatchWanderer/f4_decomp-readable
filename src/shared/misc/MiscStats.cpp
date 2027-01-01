@@ -689,18 +689,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -708,7 +707,6 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor
 
@@ -884,18 +882,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(BSTArray* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -903,7 +900,6 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(BSTArray* self,char abFreeMem
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear
 
@@ -1072,7 +1068,7 @@ void atexit_MiscStatsA()
                 BSFixedString_dtor((uint8_t*)cur + 8);
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x20;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value5 = cur;
         }

@@ -4761,7 +4761,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spactorRef(hActorRef);
     if (!spactorRef)
     {
-        arspTorch = (NiAVObject*)0;
+        arspTorch = nullptr;
         return;
     }
 
@@ -4771,7 +4771,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
         eBipObject = spactorRef->TESObjectREFR_GetShieldObject();
         if (eBipObject == BO_NONE)
         {
-            arspTorch = (NiAVObject*)0;
+            arspTorch = nullptr;
             return;
         }
     }

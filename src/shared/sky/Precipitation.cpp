@@ -2068,7 +2068,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (value131 == value231) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2076,7 +2076,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     } else {
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
+    if (static_cast<uint8_t>(abFreeMemory) != 0) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
         self->pHead = pnext;
         result = callResult571;

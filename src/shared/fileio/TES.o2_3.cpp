@@ -35,9 +35,8 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void TES_PurgeBufferedCells(TES* apThis)
 {
     {
-        void* clearAndUnload;
         char tmp2;
-        clearAndUnload = apThis;
+        void* clearAndUnload = apThis;
         void* result = BSTSingletonImplicit_MemoryLevelManager_QInstance(apThis);
         MemoryLevelManager_BeginMemoryFree(result, &tmp2, 0, 1);
         TES_lambda_089a2d41_operator_call(&clearAndUnload);
@@ -179,10 +178,8 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 	int icellx;
 	int icelly;
 	apCell->GetDataXandY(icellx, icelly);
-	int minx;
-	int miny;
-	minx = this->iCurrentGridX - (int)(uGridsToLoad.uValue.u >> 1);
-	miny = this->iCurrentGridY - (int)(uGridsToLoad.uValue.u >> 1);
+	int minx = this->iCurrentGridX - (int)(uGridsToLoad.uValue.u >> 1);
+	int miny = this->iCurrentGridY - (int)(uGridsToLoad.uValue.u >> 1);
 	if (icellx >= minx && icellx < minx + (int)uGridsToLoad.uValue.u && icelly >= miny && icelly < miny + (int)uGridsToLoad.uValue.u)
 		return true;
 	if (abIncludeQueued)
@@ -499,11 +496,11 @@ void TES::SetWorldSpace(TESWorldSpace* apWorldSpace, bool abInitPositionVars)
                                 {
                                     TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, this->pInteriorBuffer[index]);
                                     this->pInteriorBuffer[index] = 0;
-                                    loaded = loaded + 1;
+                                    ++loaded;
                                 }
                             }
                         }
-                        index = index + 1;
+                        ++index;
                     } while (index < iInteriorBufferSize_uValue_str);
                 }
                 freed = loaded + freed;
@@ -542,8 +539,7 @@ void TES::SetWorldSpace(TESWorldSpace* apWorldSpace, bool abInitPositionVars)
         }
         BGSGrassManager_Clear(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
         this->pWorldSpace = apWorldSpace;
-        BGSEncounterZone* zone;
-        zone = (BGSEncounterZone*)TESWorldSpace_GetEncounterZone(apWorldSpace);
+        BGSEncounterZone* zone = (BGSEncounterZone*)TESWorldSpace_GetEncounterZone(apWorldSpace);
         if (0 != zone)
         {
             BGSEncounterZone_DetermineLevel(zone);

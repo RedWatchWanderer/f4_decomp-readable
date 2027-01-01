@@ -34,5 +34,4 @@ void BGSLOSManager_dtor(uint64_t self)
     }
     reinterpret_cast<DispatchInterface_21*>(value2)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
-    return;
 }

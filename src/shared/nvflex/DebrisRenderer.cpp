@@ -632,20 +632,20 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
         if (uisize != 0) {
             v4 = (int64_t *)(*(int64_t *)(self + 0x20) + 8);
             do {
-                uisize = uisize + -1;
+                --uisize;
                 if (v4[1] != 0) {
-                    if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData != (uint8_t *)0x0) {
+                    if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData != nullptr) {
                         ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)((uint8_t *)*v4));
                     }
                     TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance,(uint8_t *)*v4);
                     v2 = (int64_t *)*v4;
                     v4[1] = 0;
-                    if (v2 != (int64_t *)0x0) {
+                    if (v2 != nullptr) {
                         v1 = v2 + 1;
                         decref_21(v1, v2);
                     }
                 }
-                v4 = v4 + 3;
+                v4 += 3;
             } while (uisize != 0);
         }
         if (abFreeMemory != '\0') {
@@ -663,7 +663,6 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308
 
@@ -1097,7 +1096,7 @@ layout::NiNode* TESObjectCELL_Get3D();
 uint64_t TESObjectCELL_DynamicNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint16_t value2 = callResult1->m_kChildren.m_usSize;
         if (!(static_cast<uint16_t>(4) >= value2)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;

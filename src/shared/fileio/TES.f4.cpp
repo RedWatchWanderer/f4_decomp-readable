@@ -253,9 +253,8 @@ public:
 void TES::InitializeWater()
 {
     uint8_t *self = (uint8_t *)this;
-    bool v3;
 
-    v3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem == 0;
+    bool v3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem == 0;
     MemoryContextScope ctx0(0x22);
     if (v3) {
         BSTSingletonSDMBase_pinstanceS_TESWaterSystem = TESWaterSystem_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer);
@@ -263,7 +262,6 @@ void TES::InitializeWater()
     if (BSTSingletonSDMBase_pinstanceS_BGSAutoWater == 0) {
         BSTSingletonSDMBase_pinstanceS_BGSAutoWater = BGSAutoWater_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer);
     }
-    return;
 }
 }   // namespace ns_TES_InitializeWater
 
@@ -3109,11 +3107,9 @@ void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* cell, bool cull);    
 uint32_t SetCullMarkersFunctor_operator_call(SetCullMarkersFunctor* func, NiPointerTESObjectREFR* ref); // SetCullMarkersFunctor::operator()
 
 namespace {
-
 void SetCullCellMarkers(TESObjectCELL* arCell, bool abCull) // src: PC_PDB_2019 0x140101000
 {
     NiNode* node = TESObjectCELL_Get3D(arCell);
-    int index;
     uint32_t status = 1;
     if (node != nullptr && 1 < node->m_usSize)
     {
@@ -3128,7 +3124,7 @@ void SetCullCellMarkers(TESObjectCELL* arCell, bool abCull) // src: PC_PDB_2019 
 
     BSAutoLock<BSSpinLock> lock(arCell->kSpinLock);
 
-    index = static_cast<int>(arCell->ReferencesA.base.size) - 1;
+    int index = static_cast<int>(arCell->ReferencesA.base.size) - 1;
     if (index >= 0)
     {
         do
@@ -3140,7 +3136,6 @@ void SetCullCellMarkers(TESObjectCELL* arCell, bool abCull) // src: PC_PDB_2019 
         } while (--index >= 0);
     }
 }
-
 } // namespace
 }   // namespace ns_SetCullCellMarkers
 

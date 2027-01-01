@@ -467,9 +467,9 @@ void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef
 {
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
-    if (!(reinterpret_cast<uint64_t>(apRef) == 0)) {
+    if (reinterpret_cast<uint64_t>(apRef) != 0) {
         const uint32_t value2 = apRef->m_uiRefCount;
-        if (!((value2 & 0x3ff) != 0)) {
+        if ((value2 & 0x3ff) == 0) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             self->eObjType = value3;
             return;

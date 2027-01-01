@@ -61,7 +61,6 @@ void PathingRequestFly_CopyTo();
 void PathingRequestFlyTakeOff_CopyTo(void)
 {
     PathingRequestFly_CopyTo();
-    return;
 }
 
 // @f4 0x140796140  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:49
@@ -98,7 +97,6 @@ void PathingRequestFly_Write();
 void PathingRequestFlyTakeOff_Write(void)
 {
     PathingRequestFly_Write();
-    return;
 }
 
 // @f4 0x1407961d0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:72
@@ -107,7 +105,6 @@ void PathingRequestFly_Read();
 void PathingRequestFlyTakeOff_Read(void)
 {
     PathingRequestFly_Read();
-    return;
 }
 
 // @f4 0x1407961e0  bssystem/bstcreatefactory.h:124

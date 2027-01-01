@@ -752,7 +752,7 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
         auto t1 = (uint8_t*)cur;
         cur = (char*)cur - 0x8;
         BSFixedString_dtor(t1 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if (0 != (&apArg1->spModel)[0])
     {
@@ -1006,7 +1006,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
         auto t2 = (uint8_t*)cur;
         cur = (t1) - 0x8;
         BSFixedString_dtor(t2 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if ((&apArg1->spModel)[0] != 0)
     {

@@ -1031,79 +1031,41 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *value1;
-
   uint64_t value2;
-
   uint64_t value3;
-
   int64_t *value4;
+  int64_t *value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation;
 
-  value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation;
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState;
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
     value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_RecycleChildren
 
@@ -2890,17 +2852,17 @@ public:
 void EquippedWeapon_dtor(layout::EquippedWeapon* self)
 {
     EquippedItemData* value131 = self->spData.m_pObject;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue221 != 0)) {
+        if (atomicValue221 == 0) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
     TBO_InstanceData* value341 = self->Item.spInstanceData.pPtr;
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-        if (!(atomicValue431 != 0)) {
+        if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<DispatchInterface_39*>(value341);
         }

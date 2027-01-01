@@ -275,10 +275,8 @@ void AlchemyItem::InitItemImpl()
     }
     MagicItem_InitItemImpl(this);
 
-    uint32_t uitempID;
-
     SpellItem* spell = data_pAddictionItem;
-    uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
+    uint32_t uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
     if (uitempID) {
         AddCompileIndex(uitempID, GetFile(-1));
         spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempID));
@@ -1852,10 +1850,8 @@ struct Data
 
 bool MagicItem_IsAutoCalc(uint8_t* self)
 {
-    uint64_t t0;
-    Data* data;
-    t0 = *(uint64_t*)(self);
-    data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    uint64_t t0 = *(uint64_t*)(self);
+    Data* data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
     return !data->IsFlagSet(0);
 }
 }   // namespace ns_MagicItem_IsAutoCalc
@@ -2174,7 +2170,6 @@ void TESForm_LoadEdit(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->Load();
-    return;
 }
 
 // @f4 0x14006b0e0  shared/formcomponents/TESForm.h:290

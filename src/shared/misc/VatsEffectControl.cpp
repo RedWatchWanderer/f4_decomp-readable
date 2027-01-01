@@ -644,8 +644,8 @@ void VatsEffectControl_ClearTargets(void)
                         MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, ptr, 0);
                     }
                 }
-                cursor = cursor + 8;
-                count = count - 1;
+                cursor += 8;
+                --count;
             } while (count != 0);
         }
         BSTArrayHeapAllocator_Deallocate((__int64)VatsEffectControl_Targets);
@@ -663,15 +663,15 @@ void VatsEffectControl_ClearTargets(void)
                         ((NiRefObject*)ptr2)->DeleteThis();
                     }
                 }
-                cursor2 = cursor2 + 8;
-                count2 = count2 - 1;
+                cursor2 += 8;
+                --count2;
             } while (count2 != 0);
         }
         BSTArrayHeapAllocator_Deallocate((__int64)VatsEffectControl_EffectOccluders);
         *(int*)VatsEffectControl_EffectOccluders_iSize = 0;
     }
     unsigned int value3 = *(int*)TargetArrayLock_uiLockCount;
-    if (value3 + -1 == 0) {
+    if (value3 - 1 == 0) {
         *(int*)TargetArrayLock = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)(__int64)TargetArrayLock_uiLockCount, (long)0, (long)(int)value3);
@@ -687,8 +687,7 @@ uint64_t BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(uint64_t, uint64_t
 
 uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
 {
-    uint64_t outputValue1;
-    outputValue1 = auiParts_out;
+    uint64_t outputValue1 = auiParts_out;
     const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -886,7 +885,6 @@ __int64 BSGeometrySegmentFlagData_GetSegmentBoneName(__int64, int);
 
 void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::RenderDebugMask  // src: PDB 1.10.155
 {
-    unsigned int i;
     unsigned int maxSegments;
     BSGraphics_Renderer_SetClearColor((__int64)BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget((__int64)BSGraphics_gRenderTargetManager, 0, 15, BSGraphics::SRTM_CLEAR);
@@ -902,7 +900,7 @@ void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::Re
     BSCullingProcess_SetAccumulator((__int64)&culler, (__int64)spAccumulator);
     spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
     BSShaderManager_SetRenderMode(0x22);
-    i = 0;
+    unsigned int i = 0;
     spAccumulator->eRenderMode = BSShaderManager::BSSM_RENDER_VATS_MASK_DEBUG;
 
     for (i = 0; i < VatsEffectControl_Targets_iSize; ++i)
@@ -2044,20 +2042,19 @@ extern void BSGeometrySegmentFlagData_ApplyTo(uint64_t, uint64_t);
 
 uint64_t VatsEffectControl_lambda_b31e7909_operator_call(lambda_b31e7909* self,GeometrySegmentState* arSegmentState)
 {
-  BSGeometrySegmentData* value1;
   int value2;
 
   if (static_cast<char>(self->arTarget->bPartiallyLit) != '\0') {
     BSGeometrySegmentFlagData_ApplyTo((uint64_t)(&arSegmentState->SavedSegmentState), (uint64_t)(arSegmentState->spGeometrySegment.m_pObject));
   }
-  value1 = arSegmentState->spGeometrySegment.m_pObject;
+  BSGeometrySegmentData* value1 = arSegmentState->spGeometrySegment.m_pObject;
   if ((static_cast<char>(value1->bIgnoreSegments) != '\0') && (value1->uiTotalNumPrimitives > 0)) {
     value2 = 1;
   }
   else {
     value2 = value1->uiNumDraws;
   }
-  *(int *)self->uidrawCount = *(int *)self->uidrawCount + value2;
+  *(int *)self->uidrawCount += value2;
   return BSContainer::Continue;
 }
 }   // namespace ns_VatsEffectControl_lambda_b31e7909_operator_call
@@ -2539,47 +2536,25 @@ int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uin
 
 // @f4 0x1401eb410  bscore/bstarrayalg.h:220
 unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsigned_int* arArray,int *arValue)
-
 {
-
-  uint32_t value1;
-
-  uint32_t index;
-
   int64_t index2;
-
-  value1 = 0xffffffff;
-
-  index = 0;
+  uint32_t value1 = 0xffffffff;
+  uint32_t index = 0;
 
   if (arArray->iSize != 0) {
-
     index2 = 0;
-
     do {
-
       if (value1 != 0xffffffff) {
-
         return value1;
-
       }
-
       if (*(int *)(index2 + reinterpret_cast<int64_t>(arArray->pBuffer)) == *arValue) {
-
         value1 = index;
-
       }
-
-      index = index + 1;
-
-      index2 = index2 + 4;
-
+      ++index;
+      index2 += 4;
     } while (index < arArray->iSize);
-
   }
-
   return value1;
-
 }
 
 // @f4 0x1401eb460  bscore/bstarrayalg.h:197
@@ -3688,15 +3663,13 @@ void BSFixedString_dtor(void*);
 
 void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmentState* apArg1)
 {
-    VatsEffectTarget_GeometrySegmentState* value13;
-    value13 = apArg1->pBuffer;
+    VatsEffectTarget_GeometrySegmentState* value13 = apArg1->pBuffer;
     if (apArg1->pBuffer != 0)
     {
         VatsEffectTarget_GeometrySegmentState* value11 = apArg1->pBuffer;
         if (apArg1->iSize != 0)
         {
-            int value2;
-            value2 = apArg1->iSize;
+            int value2 = apArg1->iSize;
             unsigned __int64 cur = (unsigned int)value2;
             VatsEffectTarget_GeometrySegmentState* cur2 = (VatsEffectTarget_GeometrySegmentState*)(apArg1->pBuffer);
             void* cur3 = (&apArg1->pBuffer->m10);
@@ -3707,8 +3680,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
                 if (cur2->spGeometrySegment != 0)
                 {
                     NiRefObject* __restrict value9 = cur2->spGeometrySegment;
-                    long count0;
-                    count0 = _InterlockedDecrement((long*)&cur2->spGeometrySegment->m_uiRefCount);
+                    long count0 = _InterlockedDecrement((long*)&cur2->spGeometrySegment->m_uiRefCount);
                     if (!count0)
                     {
                         value9->DeleteThis();
@@ -3716,7 +3688,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
                 }
                 cur2 = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur2 + 0x40);
                 cur3 = (uint8_t*)cur3 + 0x40;
-                cur = cur - 1;
+                --cur;
             } while (0 != (cur));
             value11 = cur2;
         }
@@ -4490,7 +4462,7 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
                 }
                 cur = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur + 0x40);
                 cur2 = (uint8_t*)cur2 + 0x40;
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur;
         }
@@ -5614,7 +5586,7 @@ void atexit_VatsEffectControl_EffectOccluders()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -5757,7 +5729,7 @@ void atexit_VatsEffectControl_RenderedOcclusionTargets()
                     value9 = value5;
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value10 = cur;
         }
@@ -5828,7 +5800,7 @@ void atexit_VatsEffectControl_Targets()
                     value9 = value5;
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value10 = cur;
         }

@@ -383,7 +383,6 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESRegionDataList::Copy(void* apCopyIntoList)
 {
-    Object3* value6;
     void* result;
     Object2* result2;
     int value3;
@@ -391,7 +390,7 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
     unsigned char result4;
     unsigned char result5;
     unsigned char result6;
-    value6 = (Object3*)apCopyIntoList;
+    Object3* value6 = (Object3*)apCopyIntoList;
     if (apCopyIntoList == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)

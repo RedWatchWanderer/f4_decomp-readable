@@ -251,7 +251,7 @@ layout::BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem();
 uint64_t BGSInventoryInterface_GetFirstExtra()
 {
     layout::BGSInventoryItem* callResult1 = BGSInventoryInterface_RequestInventoryItem();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         layout::BGSInventoryItem_Stack* value2 = callResult1->spStackData.pPtr;
         ExtraDataList* value3 = value2->spExtra.pPtr;
         return reinterpret_cast<uint64_t>(value3);

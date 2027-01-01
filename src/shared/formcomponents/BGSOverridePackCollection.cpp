@@ -324,22 +324,16 @@ void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void*
 {
     if (!filter)
         return;
-
     if (list->entries[0] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[0], filter))
         list->entries[0] = nullptr;
-
     if (list->entries[1] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[1], filter))
         list->entries[1] = nullptr;
-
     if (list->entries[2] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[2], filter))
         list->entries[2] = nullptr;
-
     if (list->entries[3] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[3], filter))
         list->entries[3] = nullptr;
-
     if (list->entries[4] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[4], filter))
         list->entries[4] = nullptr;
-
     if (list->entries[5] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[5], filter))
         list->entries[5] = nullptr;
 }

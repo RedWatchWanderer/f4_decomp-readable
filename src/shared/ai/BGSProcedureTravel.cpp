@@ -842,8 +842,7 @@ unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, Arg1*
 unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
 {
 	Type2_0* ractor = apArg1->rParams->rProcessingActor;
-	unsigned __int64 v1;
-	v1 = (unsigned __int64)apArg1->rParams;
+	unsigned __int64 v1 = (unsigned __int64)apArg1->rParams;
 	if (apArg1->rParams->rProcessingActor->pCurrentProcess)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel(ractor);
@@ -856,10 +855,8 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, A
 	return (unsigned int)processLevel + 0xfffffffe;
 	}
 	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
-
 	}
 	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
-
 	}
 	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
 	v1 = processHigh;

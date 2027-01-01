@@ -595,7 +595,6 @@ void BGShkPhonemeController_dtor(uint64_t self)
         return;
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
-    return;
 }
 }   // namespace ns_BGShkPhonemeController_dtor
 

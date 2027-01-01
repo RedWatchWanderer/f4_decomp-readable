@@ -3054,9 +3054,9 @@ typedef uint64_t (*MemberCallback_39)(uint64_t, uint32_t);
 uint32_t BSDismember_lambda_96b1420a_operator_call(uint64_t self, uint64_t apObject)
 {
     uint32_t filter;
-    if (!(apObject == 0)) {
+    if (apObject != 0) {
         const uint64_t callResult171 = bhkNPCollisionObject_HasInstance(apObject);
-        if (!(static_cast<uint8_t>(callResult171) == 0)) {
+        if (static_cast<uint8_t>(callResult171) != 0) {
             bhkNPCollisionObject_GetCollisionFilterInfo(apObject, reinterpret_cast<uintptr_t>(&filter));
             const uint32_t value391 = filter;
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apObject);
@@ -3953,8 +3953,7 @@ int Object2::BSDismember_lambda_b5afb8ab_operator_call(Object* apArg2)
             Object6* value6;
             if (value2->pAvailNodes != nullptr)
             {
-                void* value4;
-                value4 = value2->pAvailNodes;
+                void* value4 = value2->pAvailNodes;
                 (&value2->pAvailNodes)[0] = (Object5*)value2->pAvailNodes->m30;
                 value6 = (Object6*)value4;
             }
@@ -3969,8 +3968,7 @@ int Object2::BSDismember_lambda_b5afb8ab_operator_call(Object* apArg2)
             (&value6->m30)[0] = 0;
         }
         BSFixedString_ctor_char(&tmp2, 0);
-        void* value8;
-        value8 = value2->pRoot;
+        void* value8 = value2->pRoot;
         tmp5.rHandler = &tmp3;
         (&tmp2.m8)[0] = 0;
         tmp4.m0 = 0;
@@ -3998,7 +3996,7 @@ int Object2::BSDismember_lambda_b5afb8ab_operator_call(Object* apArg2)
             (&value2->pRoot)[0] = value14;
         }
         auto t1 = tmp5.uiUniqueKey;
-        (&value2->uiActiveEntry)[0] += ((t1));
+        (&value2->uiActiveEntry)[0] += (t1);
         BSFixedString_dtor(&tmp2);
     }
     return BSContainer::Continue;
@@ -4104,8 +4102,7 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
             Object6* value6;
             if (value2->pAvailNodes != nullptr)
             {
-                void* value4;
-                value4 = value2->pAvailNodes;
+                void* value4 = value2->pAvailNodes;
                 (&value2->pAvailNodes)[0] = (Object5*)value2->pAvailNodes->m30;
                 value6 = (Object6*)value4;
             }
@@ -4120,8 +4117,7 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
             (&value6->m30)[0] = 0;
         }
         BSFixedString_ctor_char(&tmp2, 0);
-        void* value8;
-        value8 = value2->pRoot;
+        void* value8 = value2->pRoot;
         tmp5.rHandler = &tmp3;
         (&tmp2.m8)[0] = 0;
         tmp4.m0 = 0;
@@ -4149,7 +4145,7 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
             (&value2->pRoot)[0] = value14;
         }
         auto t1 = tmp5.uiUniqueKey;
-        (&value2->uiActiveEntry)[0] += ((t1));
+        (&value2->uiActiveEntry)[0] += (t1);
         BSFixedString_dtor(&tmp2);
     }
     return BSContainer::Continue;
@@ -4169,9 +4165,6 @@ struct FilterFlag
 
 int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
 {
-    __int64 vtable;
-    __int64 target;
-    __int64 self;
     __int64 obj;
     __int64 virtualResult;
     __int64 tagAddress;
@@ -4185,11 +4178,10 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
     __int64 flagAddress;
     __int64 targetForCall;
     FilterFlag flag;
-    unsigned int result;
 
-    vtable = *(__int64*)arg1;
-    target = pobj;
-    self = arg1;
+    __int64 vtable = *(__int64*)arg1;
+    __int64 target = pobj;
+    __int64 self = arg1;
     if (pobj != *(__int64*)(vtable + 80)) {
         if (pobj != 0) {
             obj = pobj;
@@ -4212,7 +4204,7 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
         }
     }
 done:
-    result = 1;
+    unsigned int result = 1;
     return (int)result;
 }
 }   // namespace ns_BSDismember_lambda_1047db3c_operator_call
@@ -4687,10 +4679,9 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
 {
     StackObj28 tmp;
     void* tmp2;
-    float tmp3;
     unsigned char tmp4;
     tmp.arInput = apArg1->arInput;
-    tmp3 = FLT_MAX;
+    float tmp3 = FLT_MAX;
     tmp.apBone = &tmp2;
     void* value = apArg1->shapeA;
     tmp.aOffset = apArg1->fcurrOffset;
@@ -4750,7 +4741,6 @@ extern "C" void BSGeometrySegmentData_DisableSegment(void* p, uint32_t a, uint32
 int BSDismember_lambda_18a1f8d4_operator_call(lambda_18a1f8d4* self, layout::BSDismember_DismemberCSData* apDismemberComputeData)
 {
     int ret_p2;
-    uint32_t n;
     BSGraphics_Renderer_ReadBackStructuredBuffer(BSGraphics_gRenderer, apDismemberComputeData->pOutputStructuredBuffer, (void*)(0x60 + reinterpret_cast<intptr_t>(apDismemberComputeData)), 0x70, 1u);
     apDismemberComputeData->NewVertexBufferSize = apDismemberComputeData->DismembermentComputeOutput.VertexBufferSize;
     BSDismember_DismemberCSData_ClearBuffers((void*)apDismemberComputeData);
@@ -4758,11 +4748,10 @@ int BSDismember_lambda_18a1f8d4_operator_call(lambda_18a1f8d4* self, layout::BSD
     if (v != 255)
         *(uint32_t*)self->intersectedSubSegment = v;
     void* p = apDismemberComputeData->pOriginalTri.m_pObject;
-    void* geom;
-    geom = ((BSSubIndexTriShape *)p)->GetSegmentData();
+    void* geom = ((BSSubIndexTriShape *)p)->GetSegmentData();
 
     auto t1 = reinterpret_cast<uint64_t>(self->arInput);
-    n = BSGeometrySegmentData_GetSubSegmentCount(geom, *(uint32_t*)(t1 + 0x94));
+    uint32_t n = BSGeometrySegmentData_GetSubSegmentCount(geom, *(uint32_t*)(t1 + 0x94));
     if (n != 0) {
         uint32_t i = 0;
         uint32_t mask = 1;
@@ -5280,11 +5269,11 @@ layout::hknpBody* bhkNPCollisionObject_AccessBody(uint64_t);
 
 uint32_t BSDismember_lambda_39606f33_operator_call(lambda_39606f33* self, uint64_t apColObj)
 {
-    if (!(apColObj == 0)) {
+    if (apColObj != 0) {
         layout::hknpBody* body = bhkNPCollisionObject_AccessBody(apColObj);
-        if (!(body == 0)) {
+        if (body != 0) {
             const uint32_t value2 = body->m_collisionFilterInfo;
-            if (!((value2 & 0x1f00) != 0x100)) {
+            if ((value2 & 0x1f00) == 0x100) {
                 const uint64_t value3 = reinterpret_cast<uint64_t>(self->headGroup);
                 const uint16_t value4 = *reinterpret_cast<const uint16_t*>(reinterpret_cast<uint64_t>(body) + 0x46);
                 *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
@@ -12406,9 +12395,9 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObje
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
-    if (!(value201 == 0)) {
+    if (value201 != 0) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value201)->value));
-        if (!(atomicValue281 != 0)) {
+        if (atomicValue281 == 0) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<NiRefObject*>(value201)->DeleteThis();
         }
@@ -12753,7 +12742,7 @@ uint64_t BSDismember_FindRootFunctor_DoFind();
 
 uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
 {
-    if (!(apNode == 0)) {
+    if (apNode != 0) {
         BSDismember_FindRootFunctor_DoFind();
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;

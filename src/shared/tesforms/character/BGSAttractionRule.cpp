@@ -70,7 +70,6 @@ void TESForm_InitializeData();
 void BGSAttractionRule_InitializeData(void)
 {
     TESForm_InitializeData();
-    return;
 }
 }   // namespace ns_BGSAttractionRule_InitializeData
 
@@ -81,7 +80,6 @@ void TESForm_ClearData();
 void BGSAttractionRule_ClearData(void)
 {
     TESForm_ClearData();
-    return;
 }
 }   // namespace ns_BGSAttractionRule_ClearData
 

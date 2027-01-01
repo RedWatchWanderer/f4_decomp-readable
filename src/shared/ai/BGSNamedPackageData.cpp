@@ -40,7 +40,6 @@ void BGSPackageDataList_DeleteData();
 void BGSPackageDataList_dtor(void)
 {
     BGSPackageDataList_DeleteData();
-    return;
 }
 
 // @f4 0x1406a6f30  shared/ai/BGSNamedPackageData.cpp:171

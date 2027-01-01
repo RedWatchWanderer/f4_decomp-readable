@@ -624,7 +624,6 @@ struct Type6_10;
 
 class BSGeometry
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -742,13 +741,11 @@ Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __
 	processBone.p18 = &apActor;
 	processBone.p20 = &psegdata;
 	processBone.p28 = &processBone;
-	Type3_0* v4;
-	v4 = (Type3_0*)r0;
+	Type3_0* v4 = (Type3_0*)r0;
 	if (r0)
 	{
 	Type5_10* p102 = r0->p10;
-	Type3_0* v3;
-	v3 = (Type3_0*)p102;
+	Type3_0* v3 = (Type3_0*)p102;
 	if (!p102 || !p102->u60)
 	{
 	unsigned __int64 bodyPartData = Actor_GetBodyPartData(apActor);
@@ -1901,14 +1898,14 @@ extern uint64_t FixedStrings_strSkinnedDecalNode;
 uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(psitri == 0)) {
+    if (psitri != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
         const uint64_t value341 = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
-        if (!(value411 == value341)) {
+        if (value411 != value341) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, value341, value301);
-            if (!(callResult501 == 0)) {
+            if (callResult501 != 0) {
                 *reinterpret_cast<uint64_t*>(callResult501) = psitri;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
             }
@@ -1933,23 +1930,23 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, l
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->abRecalculate);
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value101);
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         BSSubIndexTriShape* value241 = arShape->m_pObject;
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
         const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
-        if (!(callResult301 == 0)) {
+        if (callResult301 != 0) {
             BSSubIndexTriShape* value411 = arShape->m_pObject;
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
             const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult471 + 0x10);
-            if (!(value531 == 0)) {
+            if (value531 != 0) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
             BSSubIndexTriShape* value671 = arShape->m_pObject;
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
             const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
             const uint64_t value791 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x10);
-            if (!(value791 == 0)) {
+            if (value791 != 0) {
                 *reinterpret_cast<uint8_t*>(value791 + 0x60) = 0;
             }
         }
@@ -1993,10 +1990,10 @@ struct InterlockedWord4At8 {
 uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
-    if (!(psitri == 0)) {
+    if (psitri != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult331 = BSTObjectArena_Reserve_BSSubIndexTriShape(value301);
-        if (!(callResult331 == 0)) {
+        if (callResult331 != 0) {
             *reinterpret_cast<uint64_t*>(callResult331) = psitri;
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);
         }
@@ -4164,7 +4161,6 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor();
 void BSScrapArray_BSDismember_ConnectedTRI_dtor(void)
 {
     BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor();
-    return;
 }
 }   // namespace ns_BSScrapArray_BSDismember_ConnectedTRI_dtor
 
@@ -4229,20 +4225,19 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_BSDis
       value1 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x20);
       value2 = (uint64_t)self->iSize;
       do {
-        if (*(int64_t *)(value1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
+        if (*(int64_t *)(value1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 - 6));
           *value1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1));
-        value1 = value1 + 0xc;
-        value2 = value2 - 1;
+        value1 += 0xc;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor
 
@@ -5742,7 +5737,7 @@ void* BSFlattenedBoneRef::GetName()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

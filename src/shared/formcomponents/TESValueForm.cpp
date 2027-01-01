@@ -281,7 +281,7 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
-    if (!((static_cast<uint8_t>((value61 >> 1)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value61 >> 1)) & 1) != 0) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
         const uint32_t value311 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
         const uint32_t value371 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
@@ -305,7 +305,6 @@ void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         return;
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
-    return;
 }
 
 // @f4 0x140169d50  shared/formcomponents/TESValueForm.cpp:120

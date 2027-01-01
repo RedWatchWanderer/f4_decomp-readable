@@ -1597,8 +1597,7 @@ __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aCl
     writeControl.bTransferEquippedToSplitStack = false;
     writeControl.__vftable = (void*)ModTimeLeftFunctor_vftable;
 
-    unsigned int hMatchedOwner;
-    hMatchedOwner = BSUntypedPointerHandle_21_5_hNull;
+    unsigned int hMatchedOwner = BSUntypedPointerHandle_21_5_hNull;
     BGSInventoryItem_FindAndWriteStackData(apItem, &comparitor, &writeControl, false, &hMatchedOwner);
 
     *aClosure->fnewTime = writeControl.fTime;
@@ -1840,7 +1839,7 @@ uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t 
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arItem);
-    if (!(value3 != value2)) {
+    if (value3 == value2) {
         const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1859,39 +1858,23 @@ uint64_t ExtraDataList_GetOriginalReference(uint64_t, uint64_t);
 void BGSInventoryItem_StackDataWriteFunctor_WriteData(uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *self,int64_t *arItem)
-
 {
-
   int64_t value1;
-
   int64_t value2;
-
   int *destination3;
 
   uint8_t auStackX_8 [8];
-
   if ((*(int64_t *)*self == 0) || (*arItem == *(int64_t *)*self)) {
-
     value2 = *arItem;
-
     for (value1 = arItem[1]; value1 != 0; value1 = *(int64_t *)(value1 + 0x10)) {
-
       if ((*(char *)self[1] != '\0') ||
-
          (destination3 = (int *)ExtraDataList_GetOriginalReference((uint64_t)(*(uint64_t *)(value1 + 0x18)),(uint64_t)(auStackX_8)),
-
          *destination3 == BSUntypedPointerHandle_21_5_hNull)) {
-
         BGSInventoryItem_StackDataWriteFunctor_WriteData((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(value1));
-
       }
-
     }
-
   }
-
   return BSContainer::Continue;
-
 }
 }   // namespace ns_BGSInventoryList_lambda_e03788c3_operator_call
 
@@ -4962,7 +4945,7 @@ void RemoveQuestAliasFunctor_WriteDataImpl(RemoveQuestAliasFunctor* apThis, unsi
 	BGSRefAlias* p102 = apThis->rRefAlias;
 	ExtraDataList_RemoveAliasFromExtraInstanceArray(arStack->spExtra, p102);
 	BGSRefAlias* p103 = apThis->rRefAlias;
-	if (((unsigned char)(p103->uiFlags >> 0x11) & 1))
+	if ((unsigned char)(p103->uiFlags >> 0x11) & 1)
 	{
 	unsigned int v2 = p103->uiFlags >> 0x11;
 	unsigned __int64 displayName = BGSRefAlias_QDisplayName(p103);

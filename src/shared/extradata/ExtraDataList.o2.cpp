@@ -797,8 +797,7 @@ void ExtraDataList_SetSavedDynamicIdles(unsigned __int64 auiArg0, unsigned __int
 	if (arSavedIdleFilenameAC->Size)
 	{
 	unsigned __int64 extraData = ExtraDataList_GetExtraData(auiArg0, EXTRA_SAVED_DYNAMIC_IDLES);
-	unsigned __int64 v1;
-	v1 = extraData;
+	unsigned __int64 v1 = extraData;
 	if (!extraData)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -6971,8 +6970,7 @@ extern void * TESKey_RTTI_Type_Descriptor; // TESKey RTTI Type Descriptor
 // Load a TESKey form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESKey_RTTI_Type_Descriptor, 0);
@@ -9127,18 +9125,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -9146,7 +9143,6 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BS
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor
 
@@ -9966,9 +9962,8 @@ struct ExtraActorCause {
 
 extern "C" void ExtraActorCause_dtor(ExtraActorCause* self)
 {
-    void* ptr;
     self->vtable = &ExtraActorCause_vftable;
-    ptr = self->spActorCause_m_pObject;
+    void* ptr = self->spActorCause_m_pObject;
     if (ptr != nullptr) {
         self->spActorCause_m_pObject = nullptr;
         ActorCause_DecRefCount(ptr);

@@ -182,33 +182,28 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
     uint32_t v4;
     uint8_t* v5;
     uint8_t* v6;
-    layout::BGSProcessParams* t0;
-    TESQuest* t1;
-    Actor* t2;
-    IProcedureTreeExecState* t3;
     BGSPackageDataList* t4;
     uint8_t* param;
     uint64_t t6;
     uint64_t t7;
     uint64_t r8;
     uint8_t* t9;
-    uint64_t t10;
     uint64_t t11;
     uint64_t r12;
     uint64_t t13;
     layout::BGSProcessParams* t14;
     BGSPackageDataList* t15;
     uint8_t* param2;
-    t0 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
-    t1 = t0->pQuest;
-    t2 = t0->rProcessingActor;
-    t3 = arContext->rExecState;
+    layout::BGSProcessParams* t0 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
+    TESQuest* t1 = t0->pQuest;
+    Actor* t2 = t0->rProcessingActor;
+    IProcedureTreeExecState* t3 = arContext->rExecState;
     *(uint64_t*)(targContext) = reinterpret_cast<uint64_t>(t2);
     *(uint64_t*)((uint8_t*)targContext + 0x8) = reinterpret_cast<uint64_t>(t1);
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0)) {
+    if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0) {
         t4 = t0->PackageData;
         param = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 0, (uint8_t*)t4);
-        if (((uint64_t)param != (uint64_t)0)) {
+        if ((uint64_t)param != (uint64_t)0) {
             v0 = (param - 0x8);
         } else {
             v0 = 0;
@@ -218,9 +213,9 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
     } else {
         v1 = (uint8_t*)t2;
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) == (uint64_t)0)) {
+    if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) == (uint64_t)0) {
         t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
-        if ((t6 != (uint64_t)0)) {
+        if (t6 != (uint64_t)0) {
             t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
             r8 = (uint64_t)((IAITarget *)t6)->GetObjectA(*(AITargetContext *)targContext);
             t9 = *(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28);
@@ -233,26 +228,26 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
     } else {
         v3 = v1;
     }
-    t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40);
-    if ((t10 != (uint64_t)0)) {
+    uint64_t t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40);
+    if (t10 != (uint64_t)0) {
         t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
         r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x98))(t10);
-        if (((uint8_t)r12 == (uint8_t)0x0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
+        if ((uint8_t)r12 == (uint8_t)0x0) {
+            if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0) {
                 BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
             }
         }
     } else {
         t13 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
-        if ((t13 != (uint64_t)0)) {
+        if (t13 != (uint64_t)0) {
             BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
         }
     }
-    if (((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) < 0)) {
+    if ((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) < 0) {
         t14 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
         t15 = t14->PackageData;
         param2 = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 1, (uint8_t*)t15);
-        if (((uint64_t)param2 != (uint64_t)0)) {
+        if ((uint64_t)param2 != (uint64_t)0) {
             v4 = *(uint32_t*)(param2 + 0x10);
             v5 = param2;
         } else {
@@ -3176,7 +3171,6 @@ void ActorState_DoSetMoveMode();
 void ActorState_SetMoveMode(void)
 {
     ActorState_DoSetMoveMode();
-    return;
 }
 
 // @f4 0x1406c81a0  bspathfinding/BSPathingGoal.h:116
@@ -3598,7 +3592,7 @@ void init_kProcedureActivateParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef = BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef | 1;
+        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
@@ -3607,7 +3601,7 @@ void init_kProcedureActivateParamTypes()
     kProcedureActivateParamTypes_1_pParamName = "NumToActivate";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt = BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }

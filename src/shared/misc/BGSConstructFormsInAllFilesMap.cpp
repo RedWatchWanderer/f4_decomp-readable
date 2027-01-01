@@ -4431,7 +4431,7 @@ void BGSConstructedForms_dtor(uint64_t self)
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
+        if (value361 != static_cast<uint64_t>(0)) {
             BSTArrayHeapAllocator_Deallocate(loopValue1);
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }

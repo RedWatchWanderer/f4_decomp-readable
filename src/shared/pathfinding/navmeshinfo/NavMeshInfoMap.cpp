@@ -79,7 +79,6 @@ void NavMeshInfoMap_dtor(uint64_t *self)
   PrecomputedNavmeshInfoPathMap_dtor((uint64_t)(self + 6));
   BSNavmeshInfoMap_dtor((uint64_t)(self + 4));
   TESForm_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_NavMeshInfoMap_dtor
 
@@ -605,8 +604,7 @@ extern unsigned char ClearPrecomputedPathFlag_vftable[];
 
 uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
-    uint64_t outputValue1;
-    outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
     const uint64_t callResult1 = reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }

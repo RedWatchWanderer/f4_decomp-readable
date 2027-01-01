@@ -35,9 +35,7 @@ extern uint8_t ZoneEntry_vftable[];
 uint64_t * ZoneEntry_ctor(uint64_t *self,uint32_t *ahRef,uint32_t aBodyId)
 
 {
-  uint32_t value1;
-
-  value1 = *ahRef;
+  uint32_t value1 = *ahRef;
   *(uint32_t *)(self + 3) = aBodyId;
   *(uint32_t *)(self + 1) = 0;
   self[2] = 0;
@@ -603,20 +601,17 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, layout::
 // @f4 0x14062fff0  shared/havok/BGSZoneTargetListener.cpp:212
 uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
-    uint8_t *v1;
-    uint32_t home_8;
-
-    v1 = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
-    if (v1 != (uint8_t *)0x0) {
+    uint8_t *v1 = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
+    if (v1 != nullptr) {
         do {
             if (*(int *)(v1 + 0x18) == aBodyId) break;
             v1 = *(uint8_t **)(v1 + 0x10);
         } while (v1 > 0);
-        if (v1 != (uint8_t *)0x0) {
+        if (v1 != nullptr) {
             return v1;
         }
     }
-    home_8 = *ahZone;
+    uint32_t home_8 = *ahZone;
     v1 = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint32_t *))(*(int64_t *)self + 8))(self,&home_8);
     *(uint64_t *)(v1 + 0x10) = *(uint64_t *)&((fields::BGSZoneTargetListener *)self)->pZones;
     *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = v1;

@@ -1046,8 +1046,7 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
 {
     hkThreadAllocator* threadAllocator = (hkThreadAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkSignalAllocator* allocator = threadAllocator->allocator;
-    hkSlot* slot;
-    slot = (hkSlot*)allocator->vtable->blockAlloc(allocator, 0x20);
+    hkSlot* slot = (hkSlot*)allocator->vtable->blockAlloc(allocator, 0x20);
     if (0 != slot)
     {
         slot->vtable = &hkSlot_vftable;

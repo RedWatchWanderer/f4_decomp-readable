@@ -901,7 +901,6 @@ void CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8();
 void CollectEqualityCheckFunctor(void)
 {
     CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8();
-    return;
 }
 
 // @f4 0x14019c030  shared/misc/BGSInteractionUtils.cpp:205
@@ -2597,9 +2596,8 @@ void TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor(int64_t self,uin
     if (markerEnabled != '\0') {
       markersArray_pBuffer = CollectMarkerDataFunctor_operator_call((uint64_t)(arFunc), (uint32_t)(i), (uint64_t)((uint64_t)i * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer));
     }
-    i = i + 1;
+    ++i;
   } while (markersArray_pBuffer == 1);
-  return;
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor
 
@@ -3651,15 +3649,14 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(layout
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor
 
@@ -3669,10 +3666,9 @@ extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(layout::BSTArray_CollectQualifyingSubgraphsHelperData* self)
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -3682,15 +3678,14 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(la
           *(uint32_t *)(value1 + 0x18) = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 0x18));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 
 // @f4 0x1401a0720  bscore/BSTArray.inl:155
@@ -3748,20 +3743,19 @@ void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(BSTArray_In
       value1 = (uint32_t *)(reinterpret_cast<int64_t>(self->pBuffer) + 0x20);
       value2 = (uint64_t)self->iSize;
       do {
-        if (*(int64_t *)(value1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
+        if (*(int64_t *)(value1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 - 6));
           *value1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1));
-        value1 = value1 + 10;
-        value2 = value2 - 1;
+        value1 += 10;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor
 
@@ -4726,8 +4720,8 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(layou
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -4735,7 +4729,6 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(layou
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear
 
@@ -4746,10 +4739,9 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(layout::BSTArray_CollectQualifyingSubgraphsHelperData* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -4759,8 +4751,8 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(layout::BSTArray_Collec
           *(uint32_t *)(value1 + 0x18) = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 0x18));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -4768,7 +4760,6 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(layout::BSTArray_Collec
     }
     self->iSize = 0;
   }
-  return;
 }
 
 // @f4 0x1401a1a70  bscore/BSTArray.inl:1188
@@ -4792,9 +4783,8 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
   int64_t value1;
   uint64_t value2;
   uint64_t value3;
-  int64_t value4;
 
-  value4 = *(int64_t *)(self + 8);
+  int64_t value4 = *(int64_t *)(self + 8);
   if (value4 != 0) {
     if (*(uint32_t *)(self + 0x18) != 0) {
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
@@ -4806,16 +4796,16 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
             value3 = (uint64_t)*(uint32_t *)(value4 + 0x18);
             do {
               AnimationSystemUtils_UtilsClipData_dtor((uint64_t)(value1));
-              value1 = value1 + 0x20;
-              value3 = value3 - 1;
+              value1 += 0x20;
+              --value3;
             } while (value3 != 0);
           }
           BSScrapArrayAllocator_Deallocate((uint64_t)(value4));
           *(uint32_t *)(value4 + 0x18) = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value4 + 0x18));
-        value4 = value4 + 0x38;
-        value2 = value2 - 1;
+        value4 += 0x38;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -4823,7 +4813,6 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear
 
