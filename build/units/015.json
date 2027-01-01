@@ -103045,7 +103045,7 @@
 },
 {
 "address":"0x14213b330",
-"symbol":"?Scaleform_Render_SubImage_GetUse@ns_Scaleform_Render_SubImage_GetUse@@YAXPEAUSubImage@1@@Z",
+"symbol":"?Scaleform_Render_SubImage_GetUse@ns_Scaleform_Render_SubImage_GetUse@@YAIPEAUSubImage@1@@Z",
 "size":11
 },
 {
@@ -103370,7 +103370,7 @@
 },
 {
 "address":"0x14213ca20",
-"symbol":"?Scaleform_Render_TextureImage_Unmap@ns_Scaleform_Render_TextureImage_Unmap@@YAXPEAUTextureImage@1@@Z",
+"symbol":"?Scaleform_Render_TextureImage_Unmap@ns_Scaleform_Render_TextureImage_Unmap@@YA_NPEAUTextureImage@1@@Z",
 "size":11
 },
 {

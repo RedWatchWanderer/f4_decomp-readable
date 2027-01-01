@@ -11298,9 +11298,9 @@ struct Image
 };
 
 
-void Scaleform_Render_ImageDelegate_Unmap(ImageDelegate* apArg1)
+bool Scaleform_Render_ImageDelegate_Unmap(ImageDelegate* apArg1)
 {
-    apArg1->pImage->Unmap();
+    return apArg1->pImage->Unmap();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Unmap
 
@@ -11739,7 +11739,7 @@ struct ImageDelegate {
     Image* pImage;
 };
 
-void Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { self->pImage->Update(); }
+bool Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { return self->pImage->Update(); }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Update_AS3_All
 
 // @f4 0x1420daa60  Scaleform/gfx/as3/as3_movieroot.cpp:1523

@@ -117557,7 +117557,7 @@
 },
 {
 "address":"0x141ce1060",
-"symbol":"?BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream@ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream@@YAXPEAUBSTScatterTableBase@1@PEAX11@Z",
+"symbol":"?BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream@ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream@@YA_NPEAUBSTScatterTableBase@1@PEAX11@Z",
 "size":145
 },
 {
@@ -133275,7 +133275,7 @@
 },
 {
 "address":"0x142112f00",
-"symbol":"?BSStreamParser_char_BeginParse@ns_BSStreamParser_char_BeginParse@@YAXPEAUBSStreamParser_char@1@@Z",
+"symbol":"?BSStreamParser_char_BeginParse@ns_BSStreamParser_char_BeginParse@@YA_NPEAUBSStreamParser_char@1@@Z",
 "size":21
 },
 {

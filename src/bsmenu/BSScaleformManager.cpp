@@ -1455,10 +1455,10 @@ struct BSStreamParser_char
 
 
 
-void BSStreamParser_char_BeginParse(BSStreamParser_char* apArg1)
+bool BSStreamParser_char_BeginParse(BSStreamParser_char* apArg1)
 {
     apArg1->pReadPosition = apArg1;
-    apArg1->pData->Begin();
+    return apArg1->pData->Begin();
 }
 }   // namespace ns_BSStreamParser_char_BeginParse
 

@@ -3427,9 +3427,9 @@ struct ImageBase
 };
 
 
-void Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetMipmapCount();
+    return apArg1->pImage->GetMipmapCount();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMipmapCount
 
@@ -10598,9 +10598,9 @@ struct Image
 };
 
 
-void Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUse
 

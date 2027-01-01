@@ -11837,7 +11837,7 @@
 },
 {
 "address":"0x1421a9b40",
-"symbol":"?Scaleform_AllocatorBaseLH_339_Realloc@ns_Scaleform_AllocatorBaseLH_339_Realloc@@YAX_K0PEBDI@Z",
+"symbol":"?Scaleform_AllocatorBaseLH_339_Realloc@ns_Scaleform_AllocatorBaseLH_339_Realloc@@YAPEAX_K0PEBDI@Z",
 "size":23
 },
 {
@@ -28955,7 +28955,7 @@
 },
 {
 "address":"0x1420a8820",
-"symbol":"?Scaleform_Render_ImageDelegate_GetMipmapCount@ns_Scaleform_Render_ImageDelegate_GetMipmapCount@@YAXPEAUImageDelegate@1@@Z",
+"symbol":"?Scaleform_Render_ImageDelegate_GetMipmapCount@ns_Scaleform_Render_ImageDelegate_GetMipmapCount@@YAIPEAUImageDelegate@1@@Z",
 "size":11
 },
 {
@@ -29775,7 +29775,7 @@
 },
 {
 "address":"0x1420ae270",
-"symbol":"?Scaleform_Render_ImageDelegate_GetUse@ns_Scaleform_Render_ImageDelegate_GetUse@@YAXPEAUImageDelegate@1@@Z",
+"symbol":"?Scaleform_Render_ImageDelegate_GetUse@ns_Scaleform_Render_ImageDelegate_GetUse@@YAIPEAUImageDelegate@1@@Z",
 "size":11
 },
 {
@@ -36717,7 +36717,7 @@
 },
 {
 "address":"0x1420da730",
-"symbol":"?Scaleform_Render_ImageDelegate_Unmap@ns_Scaleform_Render_ImageDelegate_Unmap@@YAXPEAUImageDelegate@1@@Z",
+"symbol":"?Scaleform_Render_ImageDelegate_Unmap@ns_Scaleform_Render_ImageDelegate_Unmap@@YA_NPEAUImageDelegate@1@@Z",
 "size":14
 },
 {
@@ -36747,7 +36747,7 @@
 },
 {
 "address":"0x1420daa50",
-"symbol":"?Scaleform_Render_ImageDelegate_Update_AS3_All@ns_Scaleform_Render_ImageDelegate_Update_AS3_All@@YAXPEAUImageDelegate@1@@Z",
+"symbol":"?Scaleform_Render_ImageDelegate_Update_AS3_All@ns_Scaleform_Render_ImageDelegate_Update_AS3_All@@YA_NPEAUImageDelegate@1@@Z",
 "size":14
 },
 {
@@ -55071,7 +55071,7 @@
 },
 {
 "address":"0x142192b50",
-"symbol":"?Scaleform_DelegatedFile_GetLength@ns_Scaleform_DelegatedFile_GetLength@@YAXPEAUDelegatedFile@1@@Z",
+"symbol":"?Scaleform_DelegatedFile_GetLength@ns_Scaleform_DelegatedFile_GetLength@@YAHPEAUDelegatedFile@1@@Z",
 "size":11
 },
 {
@@ -56895,7 +56895,7 @@
 },
 {
 "address":"0x14219aef0",
-"symbol":"?Scaleform_AllocatorBaseLH_328_Realloc@ns_Scaleform_AllocatorBaseLH_328_Realloc@@YAX_K0PEBDI@Z",
+"symbol":"?Scaleform_AllocatorBaseLH_328_Realloc@ns_Scaleform_AllocatorBaseLH_328_Realloc@@YAPEAX_K0PEBDI@Z",
 "size":23
 },
 {

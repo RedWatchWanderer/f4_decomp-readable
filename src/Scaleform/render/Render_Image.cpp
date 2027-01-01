@@ -5126,9 +5126,9 @@ struct Image
 };
 
 
-void Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
+unsigned int Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetUse
 
@@ -7748,9 +7748,9 @@ struct Texture
 };
 
 
-void Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
+bool Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
 {
-    apArg1->pTexture->Unmap();
+    return apArg1->pTexture->Unmap();
 }
 }   // namespace ns_Scaleform_Render_TextureImage_Unmap
 

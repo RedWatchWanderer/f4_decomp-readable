@@ -10879,9 +10879,9 @@ struct File
 };
 
 
-void Scaleform_DelegatedFile_GetLength(DelegatedFile* apArg1)
+int Scaleform_DelegatedFile_GetLength(DelegatedFile* apArg1)
 {
-    apArg1->pFile->GetLength();
+    return apArg1->pFile->GetLength();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetLength
 
