@@ -2062,7 +2062,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             }
             unsigned uisavedID = 0;
             apLoadGameBuffer->LoadFormID(uisavedID);
-            unsigned iactorBaseChangeFlags = 0;
+            int iactorBaseChangeFlags = 0;
             apLoadGameBuffer->LoadData(&iactorBaseChangeFlags);
             const bool btemplatechanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
             if ((pactor && pactor->QProcess() && btemplatechanged) || !pSaveLoadGame->QFlag1())

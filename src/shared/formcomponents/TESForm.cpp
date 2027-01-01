@@ -655,7 +655,7 @@ int TESForm_GetDataSizeAdded(TESForm* form) {
     TESHealthForm* pHealth = dynamic_cast<TESHealthForm*>(form);
     TESWeightForm* pWeight = dynamic_cast<TESWeightForm*>(form);
     TESAttackDamageForm* pAttack = dynamic_cast<TESAttackDamageForm*>(form);
-    int iretsize = 0;
+    unsigned int iretsize = 0;
     if (pValue) iretsize += 4;
     if (pHealth) iretsize += 4;
     if (pWeight) iretsize += 4;
@@ -1935,7 +1935,7 @@ uint32_t TESForm_GetFormTypeFromFormString(uint32_t aiFormString)
     if (aiFormString == ilastformstring)
         return lasttype;
 
-    uint32_t i = 0;
+    int i = 0;
     Entry* entry = formEnumString_0_iFormString;
     int64_t end = (int64_t)ppStaggerMagnitudeNames_2;
     do

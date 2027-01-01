@@ -8606,7 +8606,7 @@ struct OutputInfoStream
 // src: reasoned name
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
-    int64_t ulscratch;
+    unsigned __int64 ulscratch;
     int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, BSSystemFile::SM_CUR, &ulscratch);
     File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }

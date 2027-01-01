@@ -3761,7 +3761,7 @@ unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, uns
 
 void bhkWorld::ResizeClothBuffer()
 {
-	unsigned int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
+	int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
 	unsigned int v0 = (unsigned int)bufferSize;
 	if ((int)((unsigned int)bufferSize) > (int)iClothStepBufferSize)
 	{
@@ -11978,7 +11978,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -11987,7 +11987,7 @@ void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLockle
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -13584,14 +13584,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {

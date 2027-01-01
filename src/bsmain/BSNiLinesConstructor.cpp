@@ -467,24 +467,24 @@ void BSNiLinesConstructor::Flush()
         void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
         void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
         void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
-        int uinumindices = 0;
-        int i = 0;
+        unsigned int uinumindices = 0;
+        unsigned int i = 0;
         if (uiVertexCount > 0)
         {
             do
             {
-                if (((unsigned char*)pBoolArray)[(unsigned int)i] != 0)
+                if (((unsigned char*)pBoolArray)[i] != 0)
                 {
-                    ((unsigned short*)indices)[(unsigned int)uinumindices] = i;
+                    ((unsigned short*)indices)[uinumindices] = i;
                     ((unsigned short*)indices)[(unsigned int)(uinumindices + 1)] = i + 1;
                     uinumindices += 2;
                 }
                 i++;
-            } while (((unsigned int)i) < uiVertexCount);
+            } while ((i) < uiVertexCount);
         }
         memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
         memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
-        Object4* plines = (Object4*)IRendererResourceManager_pInstance->CreateLineShape((unsigned int)uinumindices >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
+        Object4* plines = (Object4*)IRendererResourceManager_pInstance->CreateLineShape(uinumindices >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
         NiShadeProperty* mesh = (NiShadeProperty*)(IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(1, 0));
         if (mesh != 0)
         {

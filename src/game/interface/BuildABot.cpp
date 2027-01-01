@@ -5733,7 +5733,7 @@ struct BSTObjectArena {
 int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<BSConnectPoint::ChildOrigin const*,BSConnectPoint::ChildOrigin const*>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -5846,7 +5846,7 @@ struct BSTObjectArena {
 int SegmentedPairArray_IndexOf(BSTObjectArena* arObjectArena, const TaggedPointer* arValue,
     const ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>,BSTTuple<BGSMod::Attachment::Mod const*,unsigned char> >& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     TaggedPointer* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     TaggedPointer* current = it.current;

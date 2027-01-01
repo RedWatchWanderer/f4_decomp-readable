@@ -2344,7 +2344,7 @@ int __fastcall BGSLightingTemplate_GetDataDirectional(BGSLightingTemplate* thisP
 // Fills the cell's directional colour, each byte channel scaled from 0..255 to 0..1.
 void __fastcall TESObjectCELL::GetDataDirectionalColor(NiColor* acolColor)
 {
-    int iColor;
+    unsigned int iColor;
 
     if ((this->sCellFlags & 1) != 0 && this->___u10.pCellData != nullptr)
     {
@@ -2360,7 +2360,7 @@ void __fastcall TESObjectCELL::GetDataDirectionalColor(NiColor* acolColor)
 
     acolColor->r = (float)(unsigned __int8)iColor * 0.003921569f;
     acolColor->g = (float)(unsigned __int8)((unsigned __int16)iColor >> 8) * 0.003921569f;
-    acolColor->b = (float)(unsigned __int8)((unsigned int)iColor >> 16) * 0.003921569f;
+    acolColor->b = (float)(unsigned __int8)(iColor >> 16) * 0.003921569f;
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalColor
 
@@ -11726,8 +11726,8 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	if (uc82)
 	{
 	EXTERIOR_DATA* p502 = apThis->pCellData;
-	unsigned int icellY;
-	unsigned int icellX;
+	int icellY;
+	int icellX;
 	if (p502)
 	{
 	icellX = p502->iCellX;
@@ -13181,7 +13181,7 @@ static inline int CellCoordinate(float value) {
     return static_cast<int>(whole) >> 12;
 }
 unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
-    unsigned iretval = 0;
+    int iretval = 0;
     Grid* grid = tes->pInteriorCell;
     if (grid) {
         int cellX = (static_cast<int>(aCoord.x) - 2048) >> 12;

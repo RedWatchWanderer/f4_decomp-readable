@@ -1085,7 +1085,7 @@ void BSTScatterTableKernel_InitializeTable_short(BSTScatterTableKernel* apArg1, 
     if (apTable != 0 && apArg1->uiSize != 0)
     {
         int value = apArg1->uiSize;
-        int uisize = value;
+        unsigned int uisize = value;
         Object3* cur2 = (Object3*)&apTable->pNext;
         do
         {

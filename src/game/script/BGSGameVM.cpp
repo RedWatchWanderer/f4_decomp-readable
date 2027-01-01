@@ -16504,7 +16504,7 @@ public:
     {
         long& initBarrier = BSTSingletonImplicit_ScriptFoundCallback_QInstance_initBarrier;
 
-        long witness = initBarrier;
+        unsigned int witness = initBarrier;
         if (witness != 2)
         {
             witness = _InterlockedCompareExchange(&initBarrier, 1, 0);

@@ -142,7 +142,7 @@ void BSReadWriteLock::LockForReadAndWrite()
         _InterlockedIncrement(&uiLock);
     } else {
         unsigned int uiSpins = 0;
-        long uiwitness = _InterlockedCompareExchange(&uiLock, 1, 0);
+        unsigned int uiwitness = _InterlockedCompareExchange(&uiLock, 1, 0);
         while (uiwitness != 0) {
             if (uiSpins < 10000) {
                 ++uiSpins;

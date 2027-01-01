@@ -5845,8 +5845,8 @@ struct TESQuest {
 // Looks the key up and, when it is there, passes copies of the two handles on for the entry at its index.
 void TESQuest::TESQuest_SwapAliasedRefs(void* arAlias, const BSPointerHandle_TESObjectREFR& ahOldRef, const BSPointerHandle_TESObjectREFR& ahNewRef)
 {
-    int32_t uialiasIndex = TESQuest_GetAliasIndex_BGSBaseAlias(arAlias);
-    if (uialiasIndex != -1) {
+    unsigned int uialiasIndex = TESQuest_GetAliasIndex_BGSBaseAlias(arAlias);
+    if (uialiasIndex != 0xFFFFFFFF) {
         TESQuest_SwapAliasedRefsAt(uialiasIndex, ahOldRef, ahNewRef);
     }
 }

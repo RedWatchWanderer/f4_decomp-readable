@@ -2864,7 +2864,7 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTSc
     BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
     if (pentry)
     {
-        int uisize = self->uiSize;
+        unsigned int uisize = self->uiSize;
         while (uisize--)
         {
             if (pentry->pNext)

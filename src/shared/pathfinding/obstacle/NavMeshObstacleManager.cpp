@@ -6785,7 +6785,7 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
     int64_t *v1;
     int64_t *v2;
     uint8_t *v3;
-    int uisize;
+    unsigned int uisize;
     uint32_t *v5;
 
     v5 = *(uint32_t **)(self + 0x20);

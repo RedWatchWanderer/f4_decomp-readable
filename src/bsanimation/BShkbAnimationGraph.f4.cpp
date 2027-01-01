@@ -5104,7 +5104,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                         current->setRigidBodyDisabled(bodyId, (body.m_collisionFilterInfo & 0x4000) != 0);
                     }
                     MarkRagdoll mark = {pragdollSystem};
-                    unsigned i = 0;
+                    int i = 0;
                     int result = 0;
                     NiAVObject *object = &arRoot;
                     if (object) {

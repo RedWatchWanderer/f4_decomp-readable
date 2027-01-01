@@ -6375,7 +6375,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
 
 void BSResource_REntryCache_AcquireReadCtrl_BSStaticTriShapeDB(volatile long* lock, BSSafeSleep* arSleeper)
 {
-    long oldCount = *lock;
+    unsigned int oldCount = *lock;
     oldCount &= 0x7fffffff;
     for (;;)
     {

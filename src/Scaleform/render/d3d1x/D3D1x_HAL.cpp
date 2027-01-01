@@ -13997,7 +13997,7 @@ struct PrimitiveBatch
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
     void* pb;
-    int offset;
+    unsigned int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
     ID3D11DeviceContext* value3 = this->pDeviceContext;

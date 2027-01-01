@@ -2264,7 +2264,7 @@ void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** apTab
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

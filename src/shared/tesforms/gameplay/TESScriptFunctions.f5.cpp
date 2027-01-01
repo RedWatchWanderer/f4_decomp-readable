@@ -2248,7 +2248,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
             pointArray[0] = kCenter;
             float ang = BSRandom::Float0To1() * DEG_45_TESScriptFunctions;
             NiPoint3* p = &pointArray[1];
-            for (int i = 0; i < 8; ++i) {
+            for (unsigned int i = 0; i < 8; ++i) {
                 NiPoint3* cur = p++;
                 NiPoint3 dir;
                 dir.x = cosf(ang);
@@ -2266,7 +2266,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                     BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&calcobjA), 0x10, 0x58);
                 static_cast<TESBoundObject*>(apObject)->leveledList.CalculateCurrentFormList(
                     icalclevel, (unsigned short)aiCount, calcobjA, DEFAULT, true, 0, 0);
-                for (unsigned int index = 0; index < calcobjA.size; ++index) {
+                for (int index = 0; index < calcobjA.size; ++index) {
                     if (calcobjA[index].object && calcobjA[index].count > 0) {
                         do {
                             NEW_REFR_DATA refData(kCenter, kRot, calcobjA[index].object,

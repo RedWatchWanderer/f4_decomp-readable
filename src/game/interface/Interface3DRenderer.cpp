@@ -3027,10 +3027,10 @@ struct Renderer
 
 uint32_t Renderer::Interface3D_Renderer_InitialOffscreenTarget() const
 {
-    uint32_t iresult = iCustomSwapTarget;
+    int iresult = iCustomSwapTarget;
     if (postfx == 0 || (pHighlightedElement && bHighlightOffscreen))
         iresult = SelectID(iCustomRenderTarget, 0x3c);
-    else if (iresult == 0xFFFFFFFF)
+    else if (iresult == -1)
     {
         if (postfx - 2 <= 1)
             iresult = 0x3f;

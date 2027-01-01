@@ -1476,8 +1476,8 @@ int BSTArray_Add_LoadingIdleAnimData(BSTArray_LoadingIdleAnimData* apArg1, void*
     int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x28);
+    if (iindex != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_BSAnimationGraphManager(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }

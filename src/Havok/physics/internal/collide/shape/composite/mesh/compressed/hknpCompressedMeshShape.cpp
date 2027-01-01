@@ -53989,7 +53989,7 @@ void hkArrayBase_clearAndDeallocate_DynamicTree(ValueBuffer* buffer, hkMemoryAll
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -54017,7 +54017,7 @@ void hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals(ValueBuffer
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -54139,7 +54139,7 @@ void hkArrayBase_hkcdStaticTree_Codec3Axis5_clearAndDeallocate(hkArrayBase_hkcdS
     int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         alloc->bufFree(buffer->m_data, numBytes);
     }
     int32_t* countSlot = &buffer->m_capacityAndFlags;
@@ -54196,7 +54196,7 @@ void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffe
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -54255,7 +54255,7 @@ void hkArrayBase_hkcdSimdTree_Node_clearAndDeallocate(hkArrayBase_hkcdSimdTree_N
     buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         alloc->bufFree(buffer->m_data, numBytes);
     }
     buffer->m_data = 0;
@@ -54407,7 +54407,7 @@ void hkArrayBase_clearAndDeallocate_RootToSectionData(hkArrayBase* buffer, hkMem
     buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x830;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x830;
         alloc->bufFree(buffer->m_data, numBytes);
     }
     buffer->m_data = 0;
@@ -54644,7 +54644,7 @@ void hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase(ValueBuffer* buffer, 
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -54728,7 +54728,7 @@ void hkArrayBase_clearAndDeallocate_VertexMap(ValueBuffer* buffer, hkMemoryAlloc
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;

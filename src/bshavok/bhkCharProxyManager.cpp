@@ -885,7 +885,7 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTSc
     BSCRC32_GenerateCRC_uint64(&computedHash, aKey->value, 0);
     const uint32_t hash = computedHash;
 
-    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, table->pTable, hash, aKey, aValue, arPreviousValue);
     while (!iresult)
     {
         BSTScatterTableBase_Rehash_bhkCharProxyController(table);

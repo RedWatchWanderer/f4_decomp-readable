@@ -67,7 +67,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
     pHandle[3].pEntry = 0;
     eContentType = 1;
     pNode = apNode;
-    for (int i = 0; i < 4; i++)
+    for (unsigned int i = 0; i < 4; i++)
     {
         TerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
         BGSBtrDB_Request(&NewChunks[i], pchild, (pchild->uiNodeState >> 21) & 0x3fc, pchild->sBaseCellX, pchild->sBaseCellY);

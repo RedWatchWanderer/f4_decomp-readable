@@ -10374,7 +10374,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixed
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_int(BSScript_NativeFunction1_TESObjectREFR_int_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -10421,7 +10421,7 @@ struct BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int {
 bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR(BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    int p1;
+    unsigned int p1;
     if (arStackFrame->uiSize > 0) {
         ScriptVariable* var = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
         if (BSScript_TypeInfo_GetRawType(&var->VarType) == BSScript::TypeInfo_RawType::INT) {
@@ -10550,7 +10550,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFix
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_float(BSScript_NativeFunction1_TESObjectREFR_float_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -11280,7 +11280,7 @@ struct NativeFunction
 __int64 BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_BGSLocation(NativeFunction *self, __int64 arSelf, __int64 arVM,
                       unsigned int auiStackID, __int64 arRetVal, const StackFrame *arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     __int64 p1;
     if (arStackFrame->uiSize > 0)
     {
@@ -11544,7 +11544,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BSFixedStri
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_bool(BSScript_NativeFunction1_TESObjectREFR_bool_BSFixedString_ptr* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
         p1 = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -13511,7 +13511,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(BSScript
         }
     }
 
-    uint32_t p2;
+    int p2;
     if (arStackFrame->uiSize > 1)
     {
         void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
@@ -14729,7 +14729,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_Nat
                                    ScriptVariable* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    int32_t p1;
+    unsigned int p1;
     if (arStackFrame->uiSize > 0) {
         ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
         if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT) {
@@ -15472,7 +15472,7 @@ void BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float(void* rec
 void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeFunction3* source, void* arSelf, void* arVM,
                    uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame));
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame));
 
     BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {

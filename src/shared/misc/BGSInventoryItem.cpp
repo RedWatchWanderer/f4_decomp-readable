@@ -1181,7 +1181,7 @@ void* ExtraDataList_GetInstanceData(void* a_entry);
 
 int BGSInventoryItem::GetInstanceDataStack(const TBO_InstanceData* apInstanceData)
 {
-    int uistackCounter = 0;
+    unsigned int uistackCounter = 0;
     for (Stack* pstack = spStackData; pstack != 0; pstack = pstack->spNextStack) {
         if (ExtraDataList_GetInstanceData(pstack->spExtra) == apInstanceData) {
             return uistackCounter;

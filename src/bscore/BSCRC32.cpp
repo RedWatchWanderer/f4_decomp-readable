@@ -152,7 +152,7 @@ unsigned int BSCRC32::GenerateCRC(unsigned int& aiCRC,const char* apString,uint6
     unsigned int uiCRC=aInitialValue;
     if(auiNBytes) {
         do {
-            unsigned int c=apRemappingTable[*apString];
+            int c=apRemappingTable[*apString];
             --auiNBytes;
             ++apString;
             if(c==0) break;

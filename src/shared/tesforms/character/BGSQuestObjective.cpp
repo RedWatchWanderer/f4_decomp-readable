@@ -302,7 +302,7 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
         switch (chunkid) {
         case 0x4A424F51u:
             if (reader->m_actualChunkSize == 4) {
-                uint32_t itemp = 0;
+                int itemp = 0;
                 TESFile_GetChunkData_uint(reader, &itemp, 4);
                 target->usIndex = (uint16_t)itemp;
             } else {

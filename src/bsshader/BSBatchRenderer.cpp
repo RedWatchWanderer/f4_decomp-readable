@@ -2888,17 +2888,17 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
             return ((PassesDataEntry*)this->CommandBufferPassesA.data)[passIndex].pData;
     } else {
         const BSTSmallIndexScatterTable& map = this->CommandBufferPasses;
-        int uichain = (int)map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
-        if (((uint32_t)uichain & 0xFFFF0000u) != 0xFFFF0000u) {
+        unsigned int uichain = map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
+        if ((uichain & 0xFFFF0000u) != 0xFFFF0000u) {
             unsigned __int64 uikey = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
             PassesDataEntry* buffer = (PassesDataEntry*)this->CommandBufferPassesA.data;
-            uint32_t bufferIndex = (uint32_t)uichain >> 16;
+            uint32_t bufferIndex = uichain >> 16;
             if (buffer[bufferIndex].uiGroupAndPass != uikey || (found = buffer[bufferIndex].pData) == nullptr) {
                 do {
                     if ((uichain & 0xFFFF) == 0xFFFF)
                         break;
                     uichain = map.pTableA[(uint16_t)uichain];
-                    bufferIndex = (uint32_t)uichain >> 16;
+                    bufferIndex = uichain >> 16;
                     if (buffer[bufferIndex].uiGroupAndPass == uikey)
                         found = buffer[bufferIndex].pData;
                 } while (found == nullptr);

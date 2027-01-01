@@ -484,14 +484,14 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
     if (target != 0)
     {
         uint32_t count = array->lResponses_iSize;
-        int index = -1;
+        unsigned int index = 0xFFFFFFFF;
         uint32_t i = 0;
-        for (; i < count && index == -1; ++i)
+        for (; i < count && index == 0xFFFFFFFF; ++i)
         {
             if (array->lResponses_pBuffer[i] == target)
                 index = i;
         }
-        if (index != -1)
+        if (index != 0xFFFFFFFF)
             array->CurrentResponse = index;
     }
     else

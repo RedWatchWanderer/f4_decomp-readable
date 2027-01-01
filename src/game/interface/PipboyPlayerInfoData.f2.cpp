@@ -280,7 +280,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const HourPassed::Event&
     PipboyDataGroup_LockDataGroup(this);
     float fcurrentTime = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     float fpreviousRecordedTime = rPlayerInfoObject.FindHour(PipboyPlayerInfoData_TimeHourKeySC)->value;
-    int uicurrentMinute = MinuteOfHour(fcurrentTime);
+    unsigned int uicurrentMinute = MinuteOfHour(fcurrentTime);
     int previousMinute = MinuteOfHour(fpreviousRecordedTime);
     if (uicurrentMinute != previousMinute) {
         unsigned month = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth();

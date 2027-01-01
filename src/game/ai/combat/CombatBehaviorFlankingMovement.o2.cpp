@@ -9093,7 +9093,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextFlankin
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextFlankingMovement, 1, 0);
         if (witness == 1) {

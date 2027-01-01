@@ -4465,7 +4465,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantTreeBlock(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
@@ -4474,7 +4474,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
         }
     }
     QueueA[i & 0x7ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -5658,21 +5658,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }

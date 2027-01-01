@@ -196,9 +196,9 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;
@@ -2304,9 +2304,9 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;
@@ -2332,9 +2332,9 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
         __int64 acct = *(__int64*)(self + 8);
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
-            __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
+            unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
                 [&eresult](BSPlatform::BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
-            if (uirequestId != -1)
+            if (uirequestId != 0xFFFFFFFFFFFFFFFF)
             {
                 BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                 return eresult;

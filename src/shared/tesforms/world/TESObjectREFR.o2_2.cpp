@@ -1752,7 +1752,7 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDsVisitor* apThis, void* arExtra)
 {
-    int uiignore;
+    unsigned int uiignore;
     unsigned short usuniqueID;
     int tmp3;
     unsigned char tmp4;

@@ -7470,11 +7470,11 @@ unsigned int FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_b
     {
         if (uiExactIndex != 0xFFFFFFFFu)
             return uiExactIndex;
-        unsigned int imid = ifront + ((aiEnd - ifront) >> 1);
+        int imid = ifront + ((aiEnd - ifront) >> 1);
         int aiCompare = kFunctor(arValue, arArray[imid]);
         if (aiCompare > 0)
         {
-            aiEnd = static_cast<int>(imid) - 1;
+            aiEnd = imid - 1;
         }
         else if (aiCompare == 0)
         {
@@ -7483,7 +7483,7 @@ unsigned int FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_b
         }
         else
         {
-            ifront = static_cast<int>(imid) + 1;
+            ifront = imid + 1;
         }
     }
     if (uiExactIndex == 0xFFFFFFFFu)
@@ -12498,9 +12498,9 @@ extern "C" void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_In
 extern "C" int32_t SortedInsert_NiAVObject(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

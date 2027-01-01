@@ -8778,7 +8778,7 @@ public:
 bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint32_t& aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    uint32_t iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(pTable, hash, aKey, aValue, arPreviousValue);
+    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(pTable, hash, aKey, aValue, arPreviousValue);
     while (iresult == 0)
     {
         BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy();

@@ -2472,7 +2472,7 @@ FixedString* StripFaceBonesName(FixedString* result, const FixedString* aOrigina
     const char* pfaceSuffixPos = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(aOriginalName), "_faceBones");
     if (pfaceSuffixPos)
     {
-        const size_t faceBoneNameOffset = pfaceSuffixPos - BSFixedString_QString(aOriginalName);
+        const __int64 faceBoneNameOffset = pfaceSuffixPos - BSFixedString_QString(aOriginalName);
         const uint32_t bufferSize = BSFixedString_QLength(aOriginalName) + 1;
         AutoScrapBuffer nonFaceBuffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&nonFaceBuffer, bufferSize, 8);
@@ -2825,7 +2825,7 @@ BSVisit::BSVisitControl BipedAnim_lambda_79cae000_operator_call(HideHeadTriLambd
     BSGeometrySegmentData* pseg = apGeom->GetSegmentData();
     if (pseg)
     {
-        int itestUserIndex = *self->aeBipedObject;
+        unsigned int itestUserIndex = *self->aeBipedObject;
         for (unsigned int i = 0; i < BSGeometrySegmentData_GetNumSegments(pseg); ++i)
         {
             unsigned int uisubSegmentIndex = pseg->GetSubSegmentIndex(i, itestUserIndex + 30);

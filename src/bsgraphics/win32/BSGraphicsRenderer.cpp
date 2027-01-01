@@ -15771,13 +15771,13 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void*, void*, int, void*
 
 void Renderer::CopyRenderTargetToClipboard(unsigned int apArg2)
 {
-    int uiread;
+    unsigned long uiread;
     void* value = ((void**)this)[(((unsigned __int64)(unsigned int)apArg2) * 3) + (((unsigned __int64)(unsigned int)apArg2) * 3) + 333];
     EnterCriticalSection(Data_RendererLock);
     BSGraphics_SaveD3D11TextureToFile(value, "clip.bmp", BSGraphics::TEXTURE_FILE_FORMAT_BMP, 1, 0);
     LeaveCriticalSection(Data_RendererLock);
     void* hfile = CreateFileA("clip.bmp", 0x80000000, 0, 0, 3, 0x80, 0);
-    int uisize = GetFileSize(hfile, 0);
+    unsigned int uisize = GetFileSize(hfile, 0);
     void* result6 = GetProcessHeap();
     void* buf = HeapAlloc(result6, 0, uisize);
     int bok = ReadFile(hfile, buf, uisize, &uiread, 0);
@@ -19685,7 +19685,7 @@ void BSGraphics_CreateShaderCache_PixelShader(void* apFilename, unsigned int aui
 {
     unsigned char pcachefilename[272];
     unsigned char uibytesWritten[6];
-    int uisize;
+    unsigned int uisize;
     if (BSGraphics_bShaderCache_uValue_str != 0)
     {
         BSsprintf_char_uint64(pcachefilename, 0x104, "Data/ShaderCache/%s%X.psc", apFilename, auiID);
@@ -22101,7 +22101,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3) == 0) {
             Sleep(0);
@@ -22110,7 +22110,7 @@ void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0::BSTLocklessQueue_PtrMul
         }
     }
     QueueA[i & 0x3] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -22143,7 +22143,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0 {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -22156,7 +22156,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring, voi
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -22232,7 +22232,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1f) == 0) {
             Sleep(0);
@@ -22241,7 +22241,7 @@ void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0::BSTLocklessQueue_PtrMu
         }
     }
     QueueA[i & 0x1f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -22274,7 +22274,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -22287,7 +22287,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -22363,7 +22363,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1ff) == 0) {
             Sleep(0);
@@ -22372,7 +22372,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_BSGrap
         }
     }
     QueueA[i & 0x1ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -24889,7 +24889,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24899,7 +24899,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -24926,7 +24926,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24936,7 +24936,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0* ring)
     }
     void* pelement = ring->QueueA[i & 0x1f];
     ring->QueueA[i & 0x1f] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0x1f]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -24963,7 +24963,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24973,7 +24973,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -25000,7 +25000,7 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -25015,7 +25015,7 @@ void* RingQueuePop(RingQueue* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1ff] != nullptr)
             break;
@@ -25785,7 +25785,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (tries to reserve a slot; when the ring is full returns false, else stores the item and advances the publish cursor over filled slots)
 bool TryPushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0)
             return false;
@@ -25794,7 +25794,7 @@ bool TryPushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, v
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced)
             break;

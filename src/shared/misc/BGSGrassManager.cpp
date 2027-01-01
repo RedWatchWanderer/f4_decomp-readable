@@ -3559,7 +3559,7 @@ struct SpinRWLock {
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
 // src: reasoned name
 void SpinRWLock::LockRead(uint32_t& arSleeper) {
-    int32_t oldCount = lock.v & 0x7FFFFFFF;
+    unsigned int oldCount = lock.v & 0x7FFFFFFF;
     VolInt expected(oldCount);
     VolInt desired(oldCount + 1);
     long prev = _InterlockedCompareExchange(&lock.v, desired.v, expected.v);

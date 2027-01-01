@@ -2116,7 +2116,7 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
     void* penchantment;
     void* ptargetActor;
-    int uiequipMask;
+    unsigned int uiequipMask;
     void* tmp4;
     StackObj20 tmp5;
     void* value5 = 0;
@@ -2146,7 +2146,7 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             tmp5.m10 = &uiequipMask;
             tmp4 = &tmp5;
             AIProcess_ForEachEquippedItem_lambda_46c95da9((&result4->pCurrentProcess)[0], 0x2b, &tmp4);
-            if ((unsigned int)uiequipMask > 1)
+            if (uiequipMask > 1)
             {
                 if ((uiequipMask & 1) == 0)
                 {

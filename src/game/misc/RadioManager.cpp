@@ -13355,7 +13355,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Handles(void*, void* apBlock)
 namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree {
 int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t offset = 0;
     uint32_t bit = 0;
     while (bit < 0x100)
@@ -13380,7 +13380,7 @@ int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
         }
         bit += 8;
         ++offset;
-        if (uipos == -1)
+        if (uipos == 0xFFFFFFFF)
             continue;
         break;
     }
@@ -13401,9 +13401,9 @@ struct SlotBitmap
 // Returns the index of the first clear bit in the 64-bit usage map, or -1 when all are set.
 int SlotBitmap::StaticObjectCache_ReceiverData_64_FindFirstFree() const
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     size_t index = 0;
-    for (uint32_t bit = 0; uipos == -1 && bit < 64; bit += 8, ++index)
+    for (uint32_t bit = 0; uipos == 0xFFFFFFFF && bit < 64; bit += 8, ++index)
     {
         uint8_t c = ObjectStatus[index];
         if (c != 0xFF)
@@ -13437,7 +13437,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13462,7 +13462,7 @@ int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_FindFirstFree
@@ -13476,7 +13476,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13501,7 +13501,7 @@ int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_FindFirstFree
@@ -13515,7 +13515,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13540,7 +13540,7 @@ int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree

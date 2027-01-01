@@ -2935,7 +2935,7 @@ void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, vo
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    unsigned int uisize = obj->count;
     while (uisize--)
     {
         *p = nullptr;

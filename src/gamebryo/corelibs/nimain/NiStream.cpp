@@ -731,7 +731,7 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     __int64 v1046;
     __int64 v1047;
     unsigned int v1048;
-    int uiNum;
+    unsigned int uiNum;
     unsigned int v1049;
     unsigned int ui;
     layout::NiStream* v1051;

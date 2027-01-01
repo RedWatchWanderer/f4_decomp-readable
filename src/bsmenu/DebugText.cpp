@@ -338,7 +338,7 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 {
     char string[256];
     _vsnprintf(string, sizeof(string), apFormatString, aArgs);
-    uint32_t iret = DebugText_Print(text, string, (float)text->iXLocation[aeLocation], (float)text->iHeight[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
+    int iret = DebugText_Print(text, string, (float)text->iXLocation[aeLocation], (float)text->iHeight[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
     text->iHeight[aeLocation] += text->iFontHeight;
     return iret;
 }

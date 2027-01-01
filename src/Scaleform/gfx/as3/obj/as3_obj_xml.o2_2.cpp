@@ -13255,7 +13255,7 @@ Object* Scaleform_GFx_AS3_GetVectorInd_Multiname(void*, void*, void*, void*);
 void* Scaleform_GFx_AS3_Instances_fl_XML_GetProperty_XMLList(void* apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, void* prop_name, void* list)
 {
     unsigned char tmp;
-    int ind;
+    unsigned long ind;
     if ((Scaleform_GFx_AS3_GetVectorInd_Multiname(&tmp, prop_name, &ind, list))->m0 != 0 && ind == 0)
     {
         Scaleform_GFx_AS3_Instances_fl_XMLList_Apppend_XML(list, apArg1);
@@ -15413,7 +15413,7 @@ bool Scaleform_GFx_AS3_Instances_fl_XMLElement_HasProperty(void* apArg1, Multina
 {
     char tmp2;
     {
-      int ind;
+      unsigned long ind;
       {
 
         if ((Scaleform_GFx_AS3_GetVectorInd_Multiname(&tmp2, prop_name, &ind))->Result != 0)

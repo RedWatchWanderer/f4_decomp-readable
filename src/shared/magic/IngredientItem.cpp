@@ -402,7 +402,7 @@ extern int32_t IngredientItem_iIngredientUseEffectThreshold_uValue_str;
 
 int IngredientItem::AddIngredientUse(uint16_t asUses)
 {
-    int uilearnedEffect = -1;
+    unsigned int uilearnedEffect = 0xFFFFFFFF;
     gamedata_usPlayerUses += asUses;
     const int32_t ithresholdExcess = gamedata_usPlayerUses - IngredientItem_iIngredientUseEffectThreshold_uValue_str;
     if (ithresholdExcess >= 0)

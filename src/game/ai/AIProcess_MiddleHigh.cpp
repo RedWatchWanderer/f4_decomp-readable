@@ -13101,7 +13101,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             pController->SetBumperEnabled(btemp);
 
             if (pactor) {
-                int uisitState = pactor->state.DoGetSitSleepState();
+                unsigned int uisitState = pactor->state.DoGetSitSleepState();
                 if (uisitState == 3 || uisitState == 7) {
                     pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
@@ -18927,7 +18927,7 @@ struct SegmentedPointerArray {
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;

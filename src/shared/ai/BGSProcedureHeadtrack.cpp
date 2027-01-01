@@ -710,7 +710,7 @@ void BSTScatterTableBase_KillTable_IProcedure(BSTScatterTableBase* self, void (*
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pentry = self->pTable;
     if (pentry) {
-        int uisize = self->uiSize;
+        unsigned int uisize = self->uiSize;
         while (uisize--) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
@@ -2377,7 +2377,7 @@ struct RefObj {
 
 long NiRefObject_DecRefCount(RefObj* self)
 {
-    long uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
+    unsigned int uiresult = _InterlockedExchangeAdd(&self->m_uiRefCount, -1);
     long r = uiresult - 1;
     if (r == 0) {
         typedef void (*Fn)(RefObj*);
@@ -3066,7 +3066,7 @@ void C::BSTScatterTableKernel_InitializeTable_IProcedure(void* apTable)
 {
     if (!apTable)
         return;
-    int uisize = count;
+    unsigned int uisize = count;
     if (!uisize)
         return;
     Link* p = (Link*)((uint8_t*)apTable + 16);

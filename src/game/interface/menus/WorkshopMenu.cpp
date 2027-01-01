@@ -1275,13 +1275,13 @@ uint32_t WorkshopMenu_lambda_60567912_operator_call(void* apArg1, Form* apForm)
         }
         else
         {
-            int i = 0;
+            unsigned int i = 0;
             uint32_t found = -1;
             do
             {
-                if ((uint32_t)i >= 7)
+                if (i >= 7)
                     break;
-                const char* s = BSGameDataSystemUtility_GetDLCMasterFile((uint32_t)i);
+                const char* s = BSGameDataSystemUtility_GetDLCMasterFile(i);
                 if (_stricmp(name, s) == 0)
                     found = i + 1;
                 i++;

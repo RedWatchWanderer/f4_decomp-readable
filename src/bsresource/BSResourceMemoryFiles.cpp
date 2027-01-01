@@ -1681,7 +1681,7 @@ void BSTScatterTableKernel_InitializeTable_BSResource(char* apThis, Entry20* apT
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

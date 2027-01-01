@@ -446,7 +446,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
     hknpPhysicsSystemData *pdata = new hknpPhysicsSystemData();
     hkArray<hknpBodyCinfo> &bodies = pdata->m_bodyCinfos;
     bodies.setSize(arBodyIdxA.QSize());
-    for (uint32_t i = 0; i < arBodyIdxA.QSize(); ++i)
+    for (int i = 0; i < arBodyIdxA.QSize(); ++i)
       bodies[i] = spSystemData->m_bodyCinfos[arBodyIdxA[i]];
 
     {
@@ -455,7 +455,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (pdata->m_bodyCinfos[i].m_motionId.isValid())
           oldMotionIdA.AddUnique(pdata->m_bodyCinfos[i].m_motionId);
       }
-      for (uint32_t i = 0; i < oldMotionIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMotionIdA.QSize(); ++i) {
         hknpMotionCinfo &motion = pdata->m_motionCinfos.expandOne();
         motion = spSystemData->m_motionCinfos[oldMotionIdA[i].value()];
       }
@@ -474,7 +474,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (motions[i].m_motionPropertiesId.isValid())
           oldMotionPropIdA.AddUnique(motions[i].m_motionPropertiesId);
       }
-      for (uint32_t i = 0; i < oldMotionPropIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMotionPropIdA.QSize(); ++i) {
         hknpMotionProperties &properties = pdata->m_motionProperties.expandOne();
         properties = spSystemData->m_motionProperties[oldMotionPropIdA[i].value()];
       }
@@ -492,7 +492,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
         if (pdata->m_bodyCinfos[i].m_materialId.isValid())
           oldMaterialIdA.AddUnique(pdata->m_bodyCinfos[i].m_materialId);
       }
-      for (uint32_t i = 0; i < oldMaterialIdA.QSize(); ++i) {
+      for (int i = 0; i < oldMaterialIdA.QSize(); ++i) {
         hknpMaterial &material = pdata->m_materials.expandOne();
         material = spSystemData->m_materials[oldMaterialIdA[i].value()];
       }

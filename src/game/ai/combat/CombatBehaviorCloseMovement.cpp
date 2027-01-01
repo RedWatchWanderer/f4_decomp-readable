@@ -7362,8 +7362,8 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 void CombatBehaviorChildSelector_ConditionalChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorAccessors::GetNode();
-    int uichildIndex = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (uichildIndex != -1) {
+    unsigned int uichildIndex = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != 0xFFFFFFFF) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }

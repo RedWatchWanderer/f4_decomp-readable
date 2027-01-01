@@ -1773,7 +1773,7 @@ void PipboyInventoryUtils_FillDamageTypeInfo(void* h, void* y, void* arr);
 int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
 {
     Handle* hb = (Handle*)arItem;
-    int uiStackID = BGSInventoryItem_GetEquippedStackID(arItem);
+    unsigned int uiStackID = BGSInventoryItem_GetEquippedStackID(arItem);
     void* pstack = BGSInventoryItem_GetStackAt(arItem, uiStackID);
     int iconID = PipboyInventoryData_GetItemIconID(hb->entry, pstack);
     __annotation(L"");

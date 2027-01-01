@@ -628,7 +628,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     int64_t *v2;
     uint8_t *v3;
     int64_t *v4;
-    int uisize;
+    unsigned int uisize;
 
     if (*(int64_t *)(self + 0x20) != 0) {
         uisize = *(int *)(self + 4);

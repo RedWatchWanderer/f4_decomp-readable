@@ -1831,7 +1831,7 @@ protected:
 
 void TESFile::TESFile_TESRewindChunk()
 {
-    int32_t currentoffset = m_fileoffset + 0x18;
+    unsigned int currentoffset = m_fileoffset + 0x18;
     chunkHeader.type = 0;
     chunkHeader.size = 0;
     if (m_currentform_form == formEnumString_2_iFormString || !(flags & 0x40000))

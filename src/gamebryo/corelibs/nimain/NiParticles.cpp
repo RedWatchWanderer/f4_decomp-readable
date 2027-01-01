@@ -797,7 +797,7 @@ void NiParticles_RecordParticleUpdate(int32_t auiUpdateCount)
 {
     if (auiUpdateCount)
     {
-        long uiPrevCount;
+        unsigned int uiPrevCount;
         do
         {
             uiPrevCount = NiParticles_uiParticlesUpdatedThisFrameS;

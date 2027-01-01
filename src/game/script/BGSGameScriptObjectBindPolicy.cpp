@@ -3323,7 +3323,7 @@ void BSTScatterTableBase_KillTable_ClearQueuedObjects(BSTScatterTableBase* apArg
 {
     BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject tmp;
     Object2* table;
-    int uisize;
+    unsigned int uisize;
     Object3* cur;
     int value;
     void* obj;

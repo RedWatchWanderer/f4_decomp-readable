@@ -1308,11 +1308,11 @@ void Actor::SetLastSeenTime(unsigned int updateTime)
 
     if (TESObjectREFR_HasLocationRefType(this, 0))
     {
-        int32_t uilastSeenTime = iLastSeenTime;
+        unsigned int uilastSeenTime = iLastSeenTime;
         BGSEncounterZone* pzone = TESObjectREFR_GetEncounterZone(this);
         if ((pzone && (pzone->Data_cFlags & 1)) || !TESObjectREFR_GetRefRespawns(this))
         {
-            uilastSeenTime = -1;
+            uilastSeenTime = 0xFFFFFFFF;
         }
         BGSLocation_SetRefMetaDataSeenTime(iFormID, uilastSeenTime);
     }

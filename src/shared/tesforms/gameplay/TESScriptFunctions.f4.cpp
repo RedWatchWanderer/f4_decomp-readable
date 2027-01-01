@@ -1652,7 +1652,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
                             TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                             ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iFade = 1;
+    int iFade = 1;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                          apScriptLocals, &iFade))
         return false;
@@ -2414,7 +2414,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue,
                    unsigned int& auiOffset)
 {
-    unsigned int iamount = 0;
+    int iamount = 0;
     char pstat[0x200];
 
     if (!Script::ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pstat,
@@ -2425,7 +2425,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
     if (valID == TESTrackedEvents_strGameDifficulty || valID == TESTrackedEvents_strSurvivalDenied)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Nice try.");
     else
-        MiscStatManager::ModVal(valID, (int)iamount, true);
+        MiscStatManager::ModVal(valID, iamount, true);
 
     return true;
 }
@@ -2979,7 +2979,7 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                                    float& afReturnValue, unsigned int& auiOffset)
 {
-    unsigned int iflags = 0;
+    int iflags = 0;
     if (apRefObject && ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflags))
     {
         DisplayInventoryFunctor displayInventory(apRefObject, iflags);

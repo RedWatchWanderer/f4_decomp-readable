@@ -1615,7 +1615,7 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BGSLargeRefData_REF_CELL_DATA(B
 {
     BSTScatterTableEntry* pentry = cont->pTable;
     if (pentry) {
-        int uisize = cont->uiSize;
+        unsigned int uisize = cont->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;

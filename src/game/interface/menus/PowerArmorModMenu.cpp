@@ -4298,7 +4298,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     __int64 v1026;
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
-    int uiindex;
+    unsigned int uiindex;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
@@ -4340,7 +4340,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
     eresult = (int)((int)1);
-    uiindex = (int)((unsigned int)(v1007));
+    uiindex = ((unsigned int)(v1007));
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
@@ -4387,7 +4387,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
     if (eresult == (int)1) {
-        uiindex = (int)(uiindex + (int)1);
+        uiindex = (uiindex + (int)1);
         v1071 = v1010;
         parentItem = BGSMod_Template_Item_GetParentItem((__int64)(v1071));
         v1010 = parentItem;

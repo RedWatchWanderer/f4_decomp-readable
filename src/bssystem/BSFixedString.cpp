@@ -2053,7 +2053,7 @@ int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
     char c;
     int v2;
     uint32_t v3;
-    int uilen;
+    unsigned int uilen;
 
     c = *apString;
     v3 = 0;
@@ -3016,7 +3016,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 void BucketTable_AlignedLock_AcquireRead(AlignedLock* lock, BSSafeSleep* arSleeper) {
     AlignedLock* p = lock;
     long old = p->uiVal;
-    long uioldLockCount = old & 0x7FFFFFFF;
+    unsigned int uioldLockCount = old & 0x7FFFFFFF;
     old = _InterlockedCompareExchange(reinterpret_cast<long*>(p), uioldLockCount + 1, uioldLockCount);
     if (old == uioldLockCount)
         return;

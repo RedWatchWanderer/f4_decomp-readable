@@ -1700,7 +1700,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
         BSCXAPOWrapper* e = &self->ObjectCacheA[ui];
         if (e->m_lReferenceCount == 1)
         {
-            int uinewCount = e->AddRef();
+            unsigned int uinewCount = e->AddRef();
             if (uinewCount == 2)
             {
                 p = e;

@@ -483,7 +483,7 @@ class ShadowSceneNode {public:
 // src: PC_PDB_2019 0x14280fc30
 unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float afDefaultRadius)
 {
-	unsigned int itotal = 0;
+	int itotal = 0;
 	float zero = 0.0f;
 	for (unsigned int i = 0; i < apNode->m_kChildren_m_usSize; i++) {
 		NiAVObject* pobj = apNode->m_kChildren_m_pBase[i];

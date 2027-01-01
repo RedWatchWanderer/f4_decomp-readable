@@ -470,7 +470,7 @@ bool Main_StartUp()
     BSSystemUtility_QInstance();
     BSGameDataSystemUtility_QInstance()->FindAndRegisterDLC(bAutoloadDLC_uValue_str);
     BSResource_SetAllowRuntimeStreamCreation(bInvalidateOlderFiles_uValue_str);
-    int uimaxThreads = iMaxJobThreads_uValue_str;
+    unsigned int uimaxThreads = iMaxJobThreads_uValue_str;
     TESModelDB_InitSDM();
     BSStaticTriShapeDB_InitSDM();
     BSFaceGenDB_InitSDM();

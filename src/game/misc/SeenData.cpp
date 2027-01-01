@@ -124,8 +124,8 @@ struct SeenData
 
 bool SeenData::SeenData_SetSeenBit(uint32_t aiPos, bool abVal)
 {
-    uint32_t iwhichint = aiPos >> 5;
-    uint32_t ibitoffset = aiPos - (iwhichint << 5);
+    int iwhichint = aiPos >> 5;
+    int ibitoffset = aiPos - (iwhichint << 5);
     uint32_t* p = &words[iwhichint];
     bool bret = (*p & (1 << ibitoffset)) != 0;
     if (abVal)
@@ -317,7 +317,7 @@ public:
 void IntSeenData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t icount = 0;
-    int icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    unsigned int icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
     for (IntSeenData* pseenData = this; pseenData; pseenData = pseenData->pNextSection)
     {
         uint8_t value = pseenData->cSectionX;

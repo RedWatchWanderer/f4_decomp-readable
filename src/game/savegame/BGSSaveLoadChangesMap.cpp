@@ -1130,7 +1130,7 @@ void BSTScatterTableKernel_InitializeTable_BGSFormChanges(BSTScatterTableKernel*
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges

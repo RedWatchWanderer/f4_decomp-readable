@@ -175,7 +175,7 @@ bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlane
         return false;
 
     // An active plane rejects the box only if all eight vertices are outside it.
-    unsigned ishift = 1;
+    int ishift = 1;
     for (unsigned i = 0; i < 6 && bvisible; ++i, ishift <<= 1) {
         if (aPlanes.m_uiActivePlanes & ishift) {
             bool ballneg = true;

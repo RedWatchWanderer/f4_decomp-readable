@@ -409,17 +409,17 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
     Segment boxSegments[4];
     Segment orientedBoxSegments[4];
     bool bboxSegmentValid[4];
-    for (int i = 0; i < 4; ++i)
+    for (unsigned int i = 0; i < 4; ++i)
     {
         boxSegments[i].Pos0 = boxVerts[i];
         boxSegments[i].Pos1 = boxVerts[(i + 1) % 4];
     }
-    for (int i = 0; i < 4; ++i)
+    for (unsigned int i = 0; i < 4; ++i)
     {
         orientedBoxSegments[i].Pos0 = orientedBoxVerts[i];
         orientedBoxSegments[i].Pos1 = orientedBoxVerts[(i + 1) % 4];
     }
-    for (int i = 0; i < 4; ++i)
+    for (unsigned int i = 0; i < 4; ++i)
         bboxSegmentValid[i] = GetSegmentLengthSqr(boxSegments[i]) >= fMinSegmentLengthSqr;
 
     float fboxHeight = spObstacle->BoxMax.z - spObstacle->BoxMin.z;

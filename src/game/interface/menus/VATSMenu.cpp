@@ -2044,8 +2044,8 @@ void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& arMessage
                 default:
                     return;
                 }
-                int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
-                if (uinewIndex != -1) {
+                unsigned int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
+                if (uinewIndex != 0xFFFFFFFF) {
                     VATSMenuPrivate_VatsMenuObj_SelectPart(uinewIndex);
                     VATSMenuPrivate_VatsMenuObj_SetMenuState(VATSMenuPrivate::STATE_TARGET_SELECT);
                     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
@@ -2118,8 +2118,8 @@ extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
 extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool aDirection)
 {
-    int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_PREV_ITEM : VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
-    if (uinewIndex == -1) {
+    unsigned int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_PREV_ITEM : VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
+    if (uinewIndex == 0xFFFFFFFF) {
         return;
     }
     VATSMenuPrivate_VatsMenuObj_SelectPart(self, uinewIndex);

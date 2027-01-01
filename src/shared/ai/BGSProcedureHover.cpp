@@ -1040,7 +1040,7 @@ void Actor::UpdateActorSpeed()
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
-        const uint32_t emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
+        const int emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
             ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), pactorPackC->ucPreferredSpeed)
             : 0x41;
         AIProcess_SetActorsAnimation(pproc, this, emoveModeC, true);

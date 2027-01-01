@@ -1310,11 +1310,11 @@ void BGSCameraPath::BGSCameraPath_InsertChildAfterPath(Item* apPrevPath, Entry* 
 {
     if (apNewChild)
     {
-        int iindex = 0;
+        unsigned int iindex = 0;
         if (apPrevPath)
         {
             iindex = IndexOf(apPrevPath);
-            if (iindex != -1)
+            if (iindex != 0xFFFFFFFF)
                 ++iindex;
         }
         BGSCameraPath_InsertChildAtIndex(iindex, apNewChild);

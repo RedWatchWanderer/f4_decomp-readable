@@ -483,7 +483,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridB
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -511,7 +511,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridB
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -623,7 +623,7 @@ void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, 
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;

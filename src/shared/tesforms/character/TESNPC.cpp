@@ -4816,7 +4816,7 @@ bool TESNPC_GetFaceCustomizationTextureFileName(TESNPC* face, char* apFileName, 
     if (pownerFile)
     {
         const char* pmpfileName = pownerFile->Filename();
-        const uint32_t formIDMask = TESFile_GetSmallFile(pownerFile) ? 0xfff : 0xffffff;
+        const int formIDMask = TESFile_GetSmallFile(pownerFile) ? 0xfff : 0xffffff;
         switch (auiTexType)
         {
         case 0:
@@ -9182,10 +9182,10 @@ extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, 
         return;
     }
     uint32_t id = *reinterpret_cast<uint32_t*>(out);
-    int32_t uitempint = static_cast<int32_t>(id);
+    unsigned int uitempint = id;
     void* a = TESForm_GetFile(self, -1);
     TESForm_AddCompileIndex(&uitempint, a);
-    TESForm* pform = TESForm_GetFormByNumericID(static_cast<uint32_t>(uitempint));
+    TESForm* pform = TESForm_GetFormByNumericID(uitempint);
     if (pform != nullptr && pform->cFormType == 0x5E) {
         *out = pform;
         return;
@@ -13704,7 +13704,7 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -13770,7 +13770,7 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;

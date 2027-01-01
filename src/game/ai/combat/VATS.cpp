@@ -5232,7 +5232,7 @@ struct SegmentedDwordArray {
 int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     uint32_t* end = array->Normalize(array->writeCursor);
     uint32_t* current = it.current;

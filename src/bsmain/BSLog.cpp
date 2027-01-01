@@ -715,8 +715,8 @@ int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
     __int64 scurBufferPos;
-    __int64 uiremainingSize;
-    __int64 uibytesWritten;
+    unsigned __int64 uiremainingSize;
+    unsigned __int64 uibytesWritten;
     bool bsuccess;
     unsigned int doWrite;
     scurBufferPos = pBuffer;

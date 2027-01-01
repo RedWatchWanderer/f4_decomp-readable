@@ -5722,7 +5722,7 @@ struct BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr {
 
 int BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -5744,7 +5744,7 @@ struct BSSimpleList_ScriptVariable_ptr {
 
 int BSSimpleList_ScriptVariable_ItemsInList(BSSimpleList_ScriptVariable_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)

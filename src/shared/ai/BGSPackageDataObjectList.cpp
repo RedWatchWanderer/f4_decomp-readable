@@ -2018,9 +2018,9 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self,
 extern "C" int32_t SortedInsert_ObjectListItem(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

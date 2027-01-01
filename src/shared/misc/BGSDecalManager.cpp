@@ -5358,7 +5358,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -5371,7 +5371,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -6881,7 +6881,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -6891,7 +6891,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;

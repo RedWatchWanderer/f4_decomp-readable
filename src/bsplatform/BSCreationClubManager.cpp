@@ -1382,7 +1382,7 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
         const bnet::VCCS::Catalog::Entitlement *begin = item.entitlements.begin();
         for (const bnet::VCCS::Catalog::Entitlement *it = begin; it != begin + count; ++it) {
           if (!it->type) {
-            unsigned entitlementId = atoi(it->identifier.c_str());
+            int entitlementId = atoi(it->identifier.c_str());
             if (entitlementId)
               entitlementIdList.Add(entitlementId);
           }

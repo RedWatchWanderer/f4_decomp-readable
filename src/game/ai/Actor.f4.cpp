@@ -18210,7 +18210,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
     ppack->ePROCEDURE_TYPE = 10;
     PackageTarget_SetTargType(ppack->pPackTarg, PTT_REFERENCE);
     PackageTarget_SetTargReference(ppack->pPackTarg, apTarget);
-    int idistance = iAISocialDistanceToTriggerEvent_uValue_str;
+    unsigned int idistance = iAISocialDistanceToTriggerEvent_uValue_str;
     if (!ActorMover_IsPathing(Actor_GetCurrentActorMover(this))) {
       DetectionState *state = 0;
       if (apTarget && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {

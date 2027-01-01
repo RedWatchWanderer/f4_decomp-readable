@@ -1643,15 +1643,15 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    int uiextraCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    unsigned int uiextraCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     {
         int fstrength;
         int fage;
-        int uiflags;
+        unsigned int uiflags;
         int tmp4;
         if (uiextraCount != 0)
         {
-            unsigned __int64 cur = (unsigned int)uiextraCount;
+            unsigned __int64 cur = uiextraCount;
             do
             {
                 fstrength = 0;

@@ -3064,7 +3064,7 @@ float CombatUtilities_GetProjectileMaximumRange(void*, float);
 void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
 {
     bool bcontinue;
-    int i;
+    unsigned int i;
     Object2* cur3;
     void* value9;
     void* value8;

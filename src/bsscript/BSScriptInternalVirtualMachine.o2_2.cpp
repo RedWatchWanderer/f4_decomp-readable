@@ -8057,7 +8057,7 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32 {
 int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue,
     const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     uint32_t* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     uint32_t* current = it.current;

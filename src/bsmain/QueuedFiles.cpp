@@ -91,7 +91,7 @@ void QueuedFile_CheckFinished(QueuedFile* file);  // src: PC_PDB_2019 QueuedFile
 
 // src: PC_PDB_2019 0x141ca7d50 (QueuedFile::QueueMe)
 void QueuedFile::QueuedFile_QueueMe() {
-    long uistateWitness = uiState;
+    unsigned int uistateWitness = uiState;
     for (;;) {
         long expected;
         switch (uistateWitness) {

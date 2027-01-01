@@ -382,7 +382,7 @@ extern "C" void NiRotData_ReplaceAnim(NiRefObject*, void*, int, int);
 void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRotData* apArg4)
 {
     NiRefObject* spDeepCopy;
-    int uiNewNumKeys;
+    unsigned int uiNewNumKeys;
     void* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);

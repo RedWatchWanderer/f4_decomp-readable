@@ -492,15 +492,15 @@ void HUDRadiationModel::RemoveReference(TESObjectREFR* const& arDamageData)
 {
     BSAutoLock locker(&RadiationDamageArrayLock);
     ReferenceSmallArray& refs = EnvironmentalDamageA;
-    int32_t index = -1;
+    unsigned int index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < refs.iSize; ++i) {
-        if (index != -1)
+        if (index != 0xFFFFFFFF)
             break;
         TESObjectREFR** items = (refs.capacity & 0x80000000) ? refs.localItems : refs.heapItems;
         if (items[i] == arDamageData)
             index = i;
     }
-    if (index != -1)
+    if (index != 0xFFFFFFFF)
         BSTArray_RemoveFast_PlayerRadiationDamageData(&refs, index, 1);
 }
 }   // namespace ns_HUDRadiationModel_RemoveActiveEffect

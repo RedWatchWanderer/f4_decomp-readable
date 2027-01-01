@@ -2122,7 +2122,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 arEquippedIte
     unsigned char ok2;
     __int64 f8;
     __int64 framePtr;
-    int uistackcount;
+    unsigned int uistackcount;
     __int64 f16;
     __int64 armorAddr;
     __int64 countAddr;

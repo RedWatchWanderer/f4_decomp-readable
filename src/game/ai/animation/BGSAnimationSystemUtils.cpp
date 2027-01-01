@@ -2817,7 +2817,7 @@ uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunct
 {
   uint64_t value1;
   uint64_t value2;
-  int uinumObj;
+  unsigned int uinumObj;
   uint64_t value4;
 
   value2 = *(uint64_t *)(self + 8);

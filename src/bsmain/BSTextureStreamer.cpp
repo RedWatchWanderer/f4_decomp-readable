@@ -5376,7 +5376,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(BSTLocklessQue
 
     position &= 0x3f;
     queue->QueueA[position] = apElement;
-    long j = queue->published.index;
+    unsigned int j = queue->published.index;
     uint32_t slot = j & 0x3f;
     while (queue->QueueA[slot] && queue->published.index != queue->reserved.index &&
            _InterlockedCompareExchange(&queue->published.index, j + 1, j) == j)
@@ -5450,7 +5450,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -5459,7 +5459,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Te
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -10691,7 +10691,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -10706,7 +10706,7 @@ void* RingQueuePop(BSTLocklessQueue_PtrMultiProdCons* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x3f] != nullptr)
             break;
@@ -10767,14 +10767,14 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0xfff];
             QueueA[i & 0xfff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0xfff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {
@@ -11141,7 +11141,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
     uint8_t* req = *apReq;
     StatCounter* stat = (StatCounter*)(*(void**)(req + 0xd8));
     if (stat != 0) {
-        int uitag = stat->count;
+        unsigned int uitag = stat->count;
         req = *apReq;
         ((StatCounter*)(*(void**)(req + 0xd8)))->count = *(uint8_t*)(req + 0x10c) + uitag;
     }

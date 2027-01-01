@@ -3266,7 +3266,7 @@ struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -3375,7 +3375,7 @@ struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -3603,7 +3603,7 @@ struct BSTObjectArena {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedEdgeArray_IndexOf(BSTObjectArena* arObjectArena, const IdPair* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     IdPair* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     IdPair* current = it.current;
@@ -3684,7 +3684,7 @@ struct BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedDwordArray_IndexOf(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     uint32_t* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     uint32_t* current = it.current;
@@ -12622,7 +12622,7 @@ struct Functor
 
 uint32_t BSTBTreePolicy_IterateNode_lambda_7d192be0(BSTBTreePolicy_Node* apNode, const Functor& arFunctor) throw()
 {
-    int32_t uientry = apNode->uiUsedEntries;
+    unsigned int uientry = apNode->uiUsedEntries;
     const Functor* pf = &arFunctor;
     BSTBTreePolicy_Node* pNode = apNode;
     char* pDelta = reinterpret_cast<char*>(pNode);

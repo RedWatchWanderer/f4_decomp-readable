@@ -7901,7 +7901,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xf) == 0) {
             Sleep(0);
@@ -7910,7 +7910,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
         }
     }
     QueueA[i & 0xf] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xf]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8716,7 +8716,7 @@ int SavefileMetadata_GetSaveNumber(SaveNameInfo* info)
     if (info->HasSaveNumber)
         return info->SaveGameNumber;
 
-    int uisaveGameNumber = 1;
+    unsigned int uisaveGameNumber = 1;
     if (_strnicmp(info->name, "Autosave", 8) == 0)
         uisaveGameNumber = atoi(info->name + 8);
     else if (_strnicmp(info->name, "Save", 4) == 0)
@@ -8920,7 +8920,7 @@ struct DshRing {
 
 void* RingQueuePop(DshRing* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -8935,7 +8935,7 @@ void* RingQueuePop(DshRing* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0xf] != nullptr)
             break;

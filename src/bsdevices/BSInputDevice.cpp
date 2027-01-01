@@ -285,7 +285,7 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 		buffer[0] = 0;
 		memset_2(&buffer[1], 0, 0x3ff);
 
-		int uiFileLine = 1;
+		unsigned int uiFileLine = 1;
 		BSInputDevice_ClearButtonMap(device);
 
 		if (NiBinaryStream_GetLine(arStream, buffer, 0x400) != nullptr)

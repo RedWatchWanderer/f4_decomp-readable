@@ -12096,7 +12096,7 @@ void ExtraRefrPath::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(fSpeed);
     apSaveGameBuffer->Write(fMaxRotSpeed);
     apSaveGameBuffer->Write(fCurrentParameter);
-    int32_t itype = eType;
+    unsigned int itype = eType;
     apSaveGameBuffer->Write(itype);
 }
 }   // namespace ns_ExtraRefrPath_SaveGame

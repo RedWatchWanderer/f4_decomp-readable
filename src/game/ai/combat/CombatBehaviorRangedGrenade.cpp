@@ -7031,7 +7031,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextGrenade
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextGrenade, 1, 0);
         if (witness == 1) {

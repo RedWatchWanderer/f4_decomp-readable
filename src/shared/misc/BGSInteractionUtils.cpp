@@ -1879,8 +1879,8 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    int32_t uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
-    if (uielementIndex == -1)
+    unsigned int uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    if (uielementIndex == 0xFFFFFFFF)
     {
         uielementIndex = Size;
         void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve();
@@ -2513,7 +2513,7 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
@@ -6368,8 +6368,8 @@ void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t newMe
 {
     newMemSizeAndFlags <<= 16;
     for (;;) {
-        long oldVal = flags->m_memSizeAndRefCount;
-        long newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
+        unsigned int oldVal = flags->m_memSizeAndRefCount;
+        unsigned int newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
         if (_InterlockedCompareExchange(&flags->m_memSizeAndRefCount, newVal, oldVal) == oldVal)
             break;
     }

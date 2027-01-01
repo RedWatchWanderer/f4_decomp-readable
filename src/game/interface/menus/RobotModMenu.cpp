@@ -3554,7 +3554,7 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
@@ -7846,7 +7846,7 @@ void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** ap
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

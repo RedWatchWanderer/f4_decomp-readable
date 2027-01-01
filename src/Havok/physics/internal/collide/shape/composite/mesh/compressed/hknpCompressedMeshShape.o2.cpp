@@ -3400,8 +3400,8 @@ void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(hkcdStaticMeshTree_Decod
     uint32_t sharedBase = (uint32_t)obj->m_mesh->m_sections_m_size << 16;
 
     for (int i = 0; i < 4; ++i) {
-        uint32_t index = primitive->m_indices[i];
-        if ((int32_t)index >= obj->m_firstSharedIndex)
+        int index = primitive->m_indices[i];
+        if (index >= obj->m_firstSharedIndex)
             ids[i] = (uint32_t)obj->m_sharedVerticesIndex[index] + sharedBase;
         else
             ids[i] = index + packedBase;

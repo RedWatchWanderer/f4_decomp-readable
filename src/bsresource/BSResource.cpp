@@ -1677,7 +1677,7 @@ int FindFirstGreaterEqualSorted_BSFixedString_bool(void* a, void* b, void* c, bo
 int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
     bool bfoundExact = false;
-    int iretIndex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
+    unsigned int iretIndex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &bfoundExact);
     return bfoundExact ? iretIndex : -1;
 }
 }   // namespace ns_SortedFind_BSFixedString_ArrayQuickSortFunctor
@@ -1748,9 +1748,9 @@ extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_BSFixedString(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_BSFixedString_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

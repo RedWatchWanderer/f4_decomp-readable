@@ -2826,7 +2826,7 @@ void BSTScatterTableBase_Rehash_HullShader(BSTScatterTableBase* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int uihash = *aKey;
+    unsigned int uihash = *aKey;
     bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_HullShader(table);
@@ -2849,7 +2849,7 @@ void BSTScatterTableBase_Rehash_PixelShader(BSTScatterTableBase* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int uihash = *aKey;
+    unsigned int uihash = *aKey;
     bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_PixelShader(table);
@@ -2872,7 +2872,7 @@ void BSTScatterTableBase_Rehash_VertexShader(BSTScatterTableBase* table);
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
 bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
-    int uihash = *aKey;
+    unsigned int uihash = *aKey;
     bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_VertexShader(table);
@@ -4038,7 +4038,7 @@ void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void**
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

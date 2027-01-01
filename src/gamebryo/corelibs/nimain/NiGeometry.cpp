@@ -464,7 +464,7 @@ void NiGeometry::SaveBinary(NiStream& kStream)
     unsigned int uiNumMaterials = 0;
     NiStreamSaveBinary(kStream, uiNumMaterials);
     NiStreamSaveBinary(kStream, 0u);
-    bool bDefaultMaterialDirtyFlag = false;
+    unsigned char bDefaultMaterialDirtyFlag = 0;
     NiStreamSaveBinary(kStream, bDefaultMaterialDirtyFlag);
     kStream.SaveLinkID(spProperties[1]);
     kStream.SaveLinkID(spProperties[0]);

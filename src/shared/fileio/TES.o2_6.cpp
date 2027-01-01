@@ -336,7 +336,7 @@ void* BGSMaterialType_GetMaterialFromID(int value);
 
 void* TES_GetMaterial(void* a)
 {
-    int ematerial = TES_GetMaterialType(a);
+    unsigned int ematerial = TES_GetMaterialType(a);
     if (ematerial != 0)
     {
         return BGSMaterialType_GetMaterialFromID(ematerial);

@@ -4171,7 +4171,7 @@ static inline int GetOpenEvent()
 int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlankDistant(CombatPathingRequestGeneric* self)
 {
     bool flagged = self->IsFlagged();
-    int uibuilderType = flagged ? GetOpenEvent() : GetOpenEvent();
+    unsigned int uibuilderType = flagged ? GetOpenEvent() : GetOpenEvent();
     return flagged ? uibuilderType : uibuilderType;
 }
 }   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant

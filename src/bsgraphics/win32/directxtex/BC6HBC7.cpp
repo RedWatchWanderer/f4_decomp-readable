@@ -802,8 +802,8 @@ void DirectX::D3DX_BC6H::SwapIndices(EncodeParams const* pEP,
 {
     unsigned char const* imageBase = lambda_1472f570_operator_call_helper;
     size_t uPartitions = reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uPartitions;
-    __int64 uNumIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
-    unsigned __int64 uHighIndexBit = (unsigned __int64)uNumIndices >> 1;
+    unsigned __int64 uNumIndices = (int)(1u << reinterpret_cast<DirectX::ModeInfo const*>(imageBase + 0x3851c90)[pEP->uMode].uIndexPrec);
+    unsigned __int64 uHighIndexBit = uNumIndices >> 1;
 
     for (size_t p = 0; p <= uPartitions; ++p) {
         size_t i = reinterpret_cast<unsigned char const (*)[64][3]>(imageBase + 0x2e3c1a0)[uPartitions][pEP->uShape][p];

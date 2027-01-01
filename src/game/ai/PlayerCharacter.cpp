@@ -19047,11 +19047,11 @@ extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
     uint32_t divisor = iCrimeDaysInPrisonMod_uValue_str;
     uint32_t result = self->vtable->func_6c8(self);
     uint32_t limit = iCrimeMaxNumberofDaysinJail_uValue_str;
-    uint32_t ijailsentence = result / divisor;
-    if ((int32_t)ijailsentence > (int32_t)limit) {
+    int ijailsentence = result / divisor;
+    if (ijailsentence > (int32_t)limit) {
         return limit;
     }
-    if ((int32_t)ijailsentence < 1) {
+    if (ijailsentence < 1) {
         ijailsentence = 1;
     }
     return ijailsentence;

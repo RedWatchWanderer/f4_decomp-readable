@@ -482,9 +482,9 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ar
         tmp.ContactPoint_y = value12;
         tmp.ContactPoint_z = value13;
         BSTEventSource_BeamProjectileImpactEvent_Notify(&apArg1->m278, &tmp);
-        int uiimpactIndex = Projectile_AddImpact(apArg1, arCData);
-        unsigned int result5 = (unsigned int)uiimpactIndex;
-        if (uiimpactIndex != -1 && arCData->bBackface == 0)
+        unsigned int uiimpactIndex = Projectile_AddImpact(apArg1, arCData);
+        unsigned int result5 = uiimpactIndex;
+        if (uiimpactIndex != 0xFFFFFFFF && arCData->bBackface == 0)
         {
             Projectile_CheckExplosion(apArg1, 0.0f);
         }

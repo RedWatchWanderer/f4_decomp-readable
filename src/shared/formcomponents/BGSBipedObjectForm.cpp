@@ -165,7 +165,7 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
     };
 
     TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t imask = 1 << aeBipedSlot;
+    int imask = 1 << aeBipedSlot;
 
     if (abVal != 0)
     {

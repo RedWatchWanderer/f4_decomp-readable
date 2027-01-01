@@ -10160,7 +10160,7 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	void PtrMultiProdCons<T, SIZE, FLAGS>::Add(T* apElement)
 	{
-		long i = uiQueueAlloced;
+		unsigned int i = uiQueueAlloced;
 		for (;;)
 		{
 			if ((((i + 1) ^ uiQueueFetched) & (SIZE - 1)) == 0)
@@ -10179,7 +10179,7 @@ namespace BSTLocklessQueue
 		}
 		QueueA[i & (SIZE - 1)] = apElement;
 
-		for (long j = uiQueueEnd; QueueA[j & (SIZE - 1)] != 0; j = uiQueueEnd)
+		for (unsigned int j = uiQueueEnd; QueueA[j & (SIZE - 1)] != 0; j = uiQueueEnd)
 		{
 			if (uiQueueEnd == uiQueueAlloced)
 				break;
@@ -12401,7 +12401,7 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -12416,7 +12416,7 @@ void* RingQueuePop(RingQueue* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1fff] != nullptr)
             break;
@@ -12453,12 +12453,12 @@ struct BSTLocklessQueue_PtrMultiProdCons
 
 QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
 {
-    long i = read.index;
+    unsigned int i = read.index;
     for (;;)
     {
         if (i == published.index)
             return 0;
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&read.index, next, i) == i)
             break;
         i = read.index;
@@ -12466,10 +12466,10 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons
 
     QueueEntry* pelement = 0;
     std::swap(pelement, QueueA[i & slotMask]);
-    long j = retired.index;
+    unsigned int j = retired.index;
     while (!QueueA[retired.index & slotMask] && retired.index != read.index &&
            _InterlockedCompareExchange(&retired.index,
-               static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
+               static_cast<long>(j + 1), j) == j)
     {
         j = retired.index;
     }
@@ -12494,21 +12494,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }

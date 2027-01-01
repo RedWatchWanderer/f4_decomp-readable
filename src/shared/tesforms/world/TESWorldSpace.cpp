@@ -2320,7 +2320,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
         int x;
         int icelly;
         cell->GetDataXandY(x, icelly);
-        const uint32_t key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
+        const int key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
         CellMapLock.Lock();
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
@@ -4193,7 +4193,7 @@ struct LOADED_CELL_DATA {
 bool TESWorldSpace::GetFlightMaxHeightAtPoint(const NiPoint3& aPoint, float afRadius, float& afOutMaxHeight) const
 {
     bool bResult = true;
-    int uiradius = ((unsigned int)afRadius + 127) & ~127;
+    unsigned int uiradius = ((unsigned int)afRadius + 127) & ~127;
     int iX = (int)aPoint.x;
     int istartX = iX - uiradius;
     int iendX = iX + uiradius;

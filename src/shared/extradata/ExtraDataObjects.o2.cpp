@@ -2439,7 +2439,7 @@ struct BSSimpleList_REF_ACTIVATE_DATA_ptr {
 
 int BSSimpleList_REF_ACTIVATE_DATA_ItemsInList(BSSimpleList_REF_ACTIVATE_DATA_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -2461,7 +2461,7 @@ struct BSSimpleList_TESObjectREFR_ptr {
 
 int BSSimpleList_TESObjectREFR_ItemsInList(BSSimpleList_TESObjectREFR_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)

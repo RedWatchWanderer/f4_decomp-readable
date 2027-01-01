@@ -589,8 +589,8 @@ inline ContactData* FindData(NiAVObject* object, NiAVObject* const& fallback)
 
 uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
 {
-    uint32_t ret0 = 0;
-    uint32_t ret1 = 0;
+    int ret0 = 0;
+    int ret1 = 0;
     if (intr.pkRoot0)
     {
         ContactData* data = FindData(intr.pkRoot0, intr.pkObj0);

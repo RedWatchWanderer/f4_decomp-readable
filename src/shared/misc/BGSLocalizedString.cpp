@@ -2816,7 +2816,7 @@ struct SortedArray {
 
 // Binary search; index of key or -1.
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
-    uint32_t iindex = 0xffffffff;
+    int iindex = -1;
     if (uiNumEntries) {
         uint32_t low = 0;
         uint32_t uihigh = uiNumEntries;
@@ -2830,7 +2830,7 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == 0xffffffff);
+        } while (low < uihigh && iindex == -1);
     }
     return iindex;
 }

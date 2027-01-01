@@ -2565,7 +2565,7 @@ int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* p
     int offset = 0;
     bool blankLine = true;
     for (;;) {
-        char ch = pInput[offset++];
+        unsigned char ch = pInput[offset++];
 
         switch (ch) {
         case '\0':
@@ -2584,7 +2584,7 @@ int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* p
                 pScriptLine->eScriptError = 16;
                 return 0;
             }
-            if (isalnum((unsigned char)ch) || ch == '"')
+            if (isalnum(ch) || ch == '"')
                 blankLine = false;
             else if (blankLine)
                 continue;

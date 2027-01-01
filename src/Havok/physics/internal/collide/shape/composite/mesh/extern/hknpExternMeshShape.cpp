@@ -24398,12 +24398,12 @@ extern "C" void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_sw
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }
@@ -24426,12 +24426,12 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(hkArray_
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }

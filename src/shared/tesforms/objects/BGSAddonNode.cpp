@@ -1395,7 +1395,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     int *v2;
     int64_t *v3;
     uint8_t *v4;
-    int uisize;
+    unsigned int uisize;
     int64_t v6;
 
     v6 = *(int64_t *)(self + 0x20);

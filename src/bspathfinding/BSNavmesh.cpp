@@ -1888,7 +1888,7 @@ struct BSNavmesh
 int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
 {
     int64_t count = DoorPortals_iSize;
-    uint32_t i = 0;
+    int i = 0;
     int64_t position = 0;
     if (count > 0)
     {
@@ -6402,9 +6402,9 @@ struct TypedKeyArray : BSTArrayHeapAllocator, BSTArrayBase
 // Returns the index of the first entry at or after start whose object type and id equal the key's, or -1.
 int TypedKeyArray::Find_BSNavmeshClosedDoorInfo_ArrayEqualFunctor(const BSNavmeshClosedDoorInfo& arValue, uint32_t aiStartIndex)
 {
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t isize = size;
-    for (uint32_t i = aiStartIndex; i < isize && iretIndex == -1; ++i)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i)
     {
         BSNavmeshClosedDoorInfo* entries = static_cast<BSNavmeshClosedDoorInfo*>(data);
         BSPathingDoor* object = entries[i].spDoor;

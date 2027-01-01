@@ -802,7 +802,7 @@ void BSTScatterTableBase_KillTable_BGSCollisionLayer(BSTScatterTableBase* cont, 
 {
     BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pentry = cont->pTable;
     if (pentry) {
-        int uisize = cont->uiSize;
+        unsigned int uisize = cont->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;

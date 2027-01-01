@@ -12001,7 +12001,7 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (apObject == pPlayer->pCommandTarget)
         PlayerCharacter_SetCurrentCommandTarget(pPlayer, false);
 
-    int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
+    unsigned int iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
     if (iammocount)
     {
         ExtraDataList_SetAmmoCount(apObject->spExtraList, 0);

@@ -1537,7 +1537,7 @@ public:
 // src: PC_PDB_2019 0x14000dc20
 void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add(BSResource::StreamRequest* apElement)
 {
-    long i = uiQueueEnd;
+    unsigned int i = uiQueueEnd;
     for (;;) {
         if (((uiQueueStart ^ (i + 1)) & 0x1fff) == 0) {
             Sleep(0);
@@ -1550,7 +1550,7 @@ void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add
         i = uiQueueEnd;
     }
     QueueA[i & 0x1fff] = apElement;
-    long j = uiQueueFetched;
+    unsigned int j = uiQueueFetched;
     while (QueueA[j & 0x1fff]) {
         if (uiQueueFetched == uiQueueEnd) {
             break;
@@ -1785,13 +1785,13 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 
 void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(BSTLocklessQueue_PtrMultiProdCons* self)
 {
-    long i = self->uiQueueStart;
+    unsigned int i = self->uiQueueStart;
     while (i != self->uiQueueEnd) {
         if (_InterlockedCompareExchange(&self->uiQueueStart, i + 1, i) == i) {
-            void* pelement = self->QueueA[(uint32_t)i & 0x1fff];
-            self->QueueA[(uint32_t)i & 0x1fff] = nullptr;
+            void* pelement = self->QueueA[i & 0x1fff];
+            self->QueueA[i & 0x1fff] = nullptr;
 
-            long j = self->uiQueueFetched;
+            unsigned int j = self->uiQueueFetched;
             while (self->QueueA[(uint32_t)self->uiQueueFetched & 0x1fff] == nullptr) {
                 if (self->uiQueueFetched == self->uiQueueStart)
                     break;

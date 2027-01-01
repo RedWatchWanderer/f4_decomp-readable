@@ -1349,7 +1349,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
         }
 
         bool buseDefaultStiffness = false;
-        for (unsigned int i = 0; i < BoneMap.size; ++i)
+        for (int i = 0; i < BoneMap.size; ++i)
         {
             if (TransformsNeededForScaling.get(i))
             {

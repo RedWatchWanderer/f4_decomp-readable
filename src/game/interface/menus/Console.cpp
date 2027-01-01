@@ -1878,18 +1878,18 @@ public:
 unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const BSTArray<ConsoleHotkey>& arArray, const char* const& arValue, uint32_t aiStartIndex)
 {
     uint32_t isize = arArray.size;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
 
     if (i < isize) {
         const ConsoleHotkey* pBuffer;
         do {
-            if (iretIndex != -1)
+            if (iretIndex != 0xFFFFFFFF)
                 break;
             pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
             const char* pValue = arValue;
             if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
-                iretIndex = (int)i;
+                iretIndex = i;
             ++i;
         } while (i < isize);
     }

@@ -8239,7 +8239,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t milliseconds);
 
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(ConcurrentRing* queue, QueueItem* item)
 {
-    long i = queue->reserved.index;
+    unsigned int i = queue->reserved.index;
     for (;;)
     {
         const long next = i + 1;

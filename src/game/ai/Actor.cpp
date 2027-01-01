@@ -7347,7 +7347,7 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool abIntimidate)
     self->uiFlags &= 0xFFFFFBFFU;
     if (abIntimidate != 0) {
         int32_t edx = AIProcess_iCurrentGameYear;
-        int32_t iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayIntimidated_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -7396,7 +7396,7 @@ extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool abBribe)
     if (abBribe) {
         self->uiFlags |= 0x400;
         int edx = AIProcess_iCurrentGameYear;
-        int iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayBribed_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -14350,14 +14350,14 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 	{
 	if (((unsigned char)(pe02->u70 >> 5) & 1))
 	{
-	unsigned int icrimegold;
-	icrimegold = (unsigned int)aiCrimegold;
+	int icrimegold;
+	icrimegold = aiCrimegold;
 	if (apTarget)
 	{
 	float u1002 = ExtraDataList_GetFavorCost(apTarget->spExtraList);
 	icrimegold = (unsigned int)aiCrimegold + (int)(u1002);
 	}
-	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, (int)icrimegold < 1 ? 1 : icrimegold);
+	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, icrimegold < 1 ? 1 : icrimegold);
 	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
 	}
 	}

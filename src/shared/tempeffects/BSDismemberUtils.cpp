@@ -1045,8 +1045,8 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
     Context findboneid;
     findboneid.pbonetree = &pbonetree;
     findboneid.apSkinInstance = &apSkinInstance;
-    int uiret = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
-    if (uiret != -1)
+    unsigned int uiret = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
+    if (uiret != 0xFFFFFFFF)
         return uiret;
 
     BSStaticStringT_4096 strSkinBone;

@@ -2642,7 +2642,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(void* fram
 bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(BSScript_NativeFunction1_BSInputEnableLayer_void_bool* self, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal,
                    StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame, arVM, auiStackID);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame, arVM, auiStackID);
     bool p1;
     if (arStackFrame->uiSize > 0) {
         ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, nullptr, uipageHint);

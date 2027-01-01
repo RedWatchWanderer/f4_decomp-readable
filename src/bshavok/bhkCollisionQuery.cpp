@@ -881,7 +881,7 @@ struct CountedArray
 
 int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
 {
-    int uihitCount = 0;
+    unsigned int uihitCount = 0;
     uint32_t count = array->uiResultSize;
     if (count == 0)
         return uihitCount;
@@ -2902,7 +2902,7 @@ void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
@@ -2933,7 +2933,7 @@ void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(hkArrayBase_hknpClose
     buffer->m_size = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
         alloc->bufFree(buffer->m_data, numBytes);
     }
     buffer->m_data = 0;

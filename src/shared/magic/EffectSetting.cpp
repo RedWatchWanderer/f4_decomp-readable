@@ -3719,7 +3719,7 @@ struct Node { uint64_t m_item; Node* m_pkNext; };
 
 int FUN_140071C40(Node* p)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (p) {
         if (p->m_item) ++uiItems;
         p = p->m_pkNext;

@@ -345,8 +345,8 @@ bool StaticAvoidNodeManager::RemoveAvoidNode(BSPathingLocation& arLocation, floa
             searchNode.fRadius = afRadius;
             searchNode.uiFlags = auiFlags;
             float findPrevNode = fNodeDistanceThresholdSC_uValue_str * fNodeDistanceThresholdSC_uValue_str;
-            int32_t uinodeIndex = Find_StaticAvoidNode(parray, &searchNode, 0, &findPrevNode);
-            if (uinodeIndex != -1) {
+            unsigned int uinodeIndex = Find_StaticAvoidNode(parray, &searchNode, 0, &findPrevNode);
+            if (uinodeIndex != 0xFFFFFFFF) {
                 BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(parray, uinodeIndex, 1);
                 removed = true;
             }

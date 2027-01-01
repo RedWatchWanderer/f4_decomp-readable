@@ -12800,7 +12800,7 @@ struct CastPowerItem_GetCount_Node
 
 int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
 {
-    int32_t icnt = 1;
+    unsigned int icnt = 1;
     for (const CastPowerItem_GetCount_Node* pcurrent = pNext; pcurrent; pcurrent = pcurrent->pNext)
         ++icnt;
     return icnt;

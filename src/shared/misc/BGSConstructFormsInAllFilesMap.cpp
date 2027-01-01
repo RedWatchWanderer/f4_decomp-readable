@@ -1686,15 +1686,15 @@ struct BSTArray_ConstructFormData {
 extern "C" int32_t Find_ConstructFormData(BSTArray_ConstructFormData* arArray, void* arValue, uint32_t aiStartIndex, bool (*arFunctor)(void*, uint32_t))
 {
     uint32_t isize = arArray->iSize;
-    int32_t iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
     if (i < isize) {
         do {
-            if (iretIndex != -1) break;
+            if (iretIndex != 0xFFFFFFFF) break;
             uint32_t value = *reinterpret_cast<uint32_t*>(arValue);
             void* element = reinterpret_cast<uint8_t*>(arArray->pBuffer) + (static_cast<uint64_t>(i) << 4);
             if (arFunctor(element, value)) {
-                iretIndex = static_cast<int32_t>(i);
+                iretIndex = i;
             }
             ++i;
         } while (i < isize);

@@ -5634,7 +5634,7 @@ void BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs(ArrayObject* obj, v
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

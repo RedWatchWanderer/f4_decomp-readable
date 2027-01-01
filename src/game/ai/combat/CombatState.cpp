@@ -2881,15 +2881,15 @@ struct SearchContainer
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t isize = container->count;
-    int iretIndex = -1;
+    unsigned int iretIndex = 0xFFFFFFFF;
     uint32_t i = startIndex;
 
     while (i < isize) {
-        if (iretIndex != -1)
+        if (iretIndex != 0xFFFFFFFF)
             break;
         uint32_t key = target->key;
         if (container->items[i]->unk10() == key)
-            iretIndex = (int)i;
+            iretIndex = i;
         ++i;
     }
     return iretIndex;

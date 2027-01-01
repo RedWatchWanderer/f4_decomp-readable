@@ -303,7 +303,7 @@ extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, 
 void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* apArg4)
 {
     Object* spDeepCopy;
-    int uiNewNumKeys;
+    unsigned int uiNewNumKeys;
     void* pkNewKeys;
     spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);

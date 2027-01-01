@@ -4873,7 +4873,7 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     }
     else
     {
-        const hkUint32 mask = startMask & endMask;
+        const int mask = startMask & endMask;
         if (mask)
             words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }

@@ -580,7 +580,7 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
             m_vertices.expandOne().setTransformedPos(arTransform,
                                                            triangle->m_vertices.begin()[i]);
         }
-        int materialIndex = CombinedData_GetMaterialIndex(this, aMaterial);
+        unsigned int materialIndex = CombinedData_GetMaterialIndex(this, aMaterial);
         CombinedData::Triangle &face = m_triangles.expandOne();
         face.m_a = base;
         face.m_b = base + 1;

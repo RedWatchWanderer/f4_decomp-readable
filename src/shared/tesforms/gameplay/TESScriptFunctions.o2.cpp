@@ -517,7 +517,7 @@ void ExtraDataList_SetNoRumors(ExtraDataList* list, bool noRumors);
 bool Cmd_SetNoRumors_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t ibool = 0;
+    int ibool = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ibool))
         return false;
 
@@ -1255,7 +1255,7 @@ struct SCRIPT_PARAMETER;
 // src: F03 script extraction reference; original diagnostic string SceneComplex count.
 extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;extern long Main_iSceneIsComplex;extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;void ConsoleLog_PrintLine(void*,const char*,...);
-bool Script_SetSceneIsComplex(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iComplex;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iComplex))return false;if(Script_m_bSystemOutput){if(iComplex)_InterlockedIncrement(&Main_iSceneIsComplex);else _InterlockedDecrement(&Main_iSceneIsComplex);ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"SceneComplex count >> %i",Main_iSceneIsComplex);}return true;}
+bool Script_SetSceneIsComplex(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){int iComplex;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iComplex))return false;if(Script_m_bSystemOutput){if(iComplex)_InterlockedIncrement(&Main_iSceneIsComplex);else _InterlockedDecrement(&Main_iSceneIsComplex);ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"SceneComplex count >> %i",Main_iSceneIsComplex);}return true;}
 }   // namespace ns_Script_SetSceneIsComplex
 
 // @f4 0x140504640  shared/tesforms/gameplay/TESScriptFunctions.cpp:13685
@@ -3326,7 +3326,7 @@ bool Cmd_SetObjectiveCompleted_Execute(const SCRIPT_PARAMETER* apParameters, con
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESQuest* pquest;
-    uint32_t iindex;
+    int iindex;
     int32_t ival;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest,
             &iindex, &ival))
@@ -3502,7 +3502,7 @@ bool Script::SetObjectiveFailedFunction(const SCRIPT_PARAMETER* apParameters, co
     float& afReturnValue, unsigned int& auiOffset)
 {
     TESQuest* pquest;
-    unsigned int iindex;
+    int iindex;
     int ival;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest, &iindex, &ival)) {
         return false;
@@ -4046,7 +4046,7 @@ bool Cmd_SetNPCRadio_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESForm* pstation = 0;
-    uint32_t istate = 0;
+    int istate = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &istate, &pstation)) {
         Actor* actor = apRefObject ? apRefObject->AsActor() : 0;
         if (actor && pstation)
@@ -6849,7 +6849,7 @@ struct SCRIPT_PARAMETER;
 struct BaseFormView{void* field0;void* SourceFiles;void* field10;unsigned short sInGameFormFlags;unsigned char cFormType,field1b;unsigned field1c;void* field20;void* field28;void* field30;void* ObjectTemplate_ItemA_pBuffer;void* field40;void* field48;void* field50;void* PreviewTransform_pTransform;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;unsigned char flags;};
 struct TESObjectREFR{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* pSinksA_pBuffer;void* field70;void* field78;void* pPendingRegistersA_pBuffer;void* field88;void* field90;void* pPendingUnregistersA_pBuffer;void* fielda0;void* fielda8;void* fieldb0;void* pParentCell;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;BaseFormView* data_pObjectReference;};
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);extern void* pPlayer;void PlayerCharacter_CheckForQuestTargetUpdate(void*,void*);
-bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iflag=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iflag))return false;if(apRefObject){BaseFormView* form=apRefObject->data_pObjectReference;if(form && form->cFormType==0x20){if(iflag)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer,pPlayer);}}return true;}
+bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){int iflag=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iflag))return false;if(apRefObject){BaseFormView* form=apRefObject->data_pObjectReference;if(form && form->cFormType==0x20){if(iflag)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer,pPlayer);}}return true;}
 }   // namespace ns_Script_SetMinimalUseFunction
 
 // @f4 0x140509d80  shared/tesforms/gameplay/TESScriptFunctions.cpp:17169
@@ -7138,8 +7138,8 @@ bool Cmd_CreateEvent_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     BGSLocation* plocation = 0;
     TESObjectREFR* pref1 = 0;
     TESObjectREFR* pref2 = 0;
-    int32_t uivalue1 = 0;
-    int32_t uivalue2 = 0;
+    unsigned int uivalue1 = 0;
+    unsigned int uivalue2 = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
             &pkeyword, &plocation, &pref1, &pref2, &uivalue1, &uivalue2))
         return false;
@@ -7233,7 +7233,7 @@ bool Script::SetRelationshipRankFunction(const SCRIPT_PARAMETER* apParameters, c
     if (prefactor)
     {
         Actor* pactor = 0;
-        int ilevel = 0;
+        unsigned int ilevel = 0;
         TESNPC* prefnpc = prefactor->GetNPC();
         ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor, &ilevel);
         if (pactor)
@@ -7757,7 +7757,7 @@ extern __declspec(thread) uint64_t Script_pScopeQuest;
 uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
     uint32_t uialiasID;
-    uint32_t iflag;
+    int iflag;
     uialiasID = 0xffffffffu;
     iflag = 0;
     const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&uialiasID), reinterpret_cast<uintptr_t>(&iflag));
@@ -8007,7 +8007,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_EmptyRefAlias_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t uialiasID = -1;
+    unsigned int uialiasID = 0xFFFFFFFF;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID)) {
         TESQuest* pquest = Script_pScopeQuest;
         if (pquest && pquest->IsRunning() && !pquest->IsStopping() && !pquest->spPromoteTask) {
@@ -11310,7 +11310,7 @@ bool Cmd_SetPlayerAIDriven_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t iflag = 0;
+    unsigned int iflag = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflag)) {
         return false;
     }
@@ -13580,8 +13580,8 @@ bool Cmd_AddFormToLeveledList_Execute(const SCRIPT_PARAMETER* apParameters, cons
 {
     TESForm* plevlistform = NULL;
     TESForm* pform = NULL;
-    uint32_t ilevel = 0;
-    uint32_t icount = 0;
+    int ilevel = 0;
+    int icount = 0;
     afReturnValue = 0.0f;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &plevlistform,
                        &pform, &ilevel, &icount)) {

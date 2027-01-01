@@ -3584,7 +3584,7 @@ void BSTScatterTableKernel_InitializeTable_BSTTuple_bool(BSTScatterTableKernel* 
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool
@@ -3605,7 +3605,7 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_bool(BSTScatterTableKernel
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_bool

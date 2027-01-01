@@ -882,7 +882,7 @@ extern "C" void* RelationshipValue;
 
 extern "C" uint32_t BGSRelationship_GetRelationshipLevelValue()
 {
-    uint32_t ivalue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(RelationshipValue_4) + 8);
+    int ivalue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(RelationshipValue_4) + 8);
     void* result = BGSRelationship_GetRelationship();
     if (result != nullptr) {
         uint32_t elevel = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x38);
@@ -1998,7 +1998,7 @@ void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, voi
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

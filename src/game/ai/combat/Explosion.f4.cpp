@@ -1545,7 +1545,7 @@ void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
     self->WeaponSource.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fScale, 4, 4);
 
-    uint32_t iactorCauseID = 0xFFFFFFFF;
+    int iactorCauseID = -1;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iactorCauseID, 4, 4);
     self->spActorCause = ActorCause_GetActorCauseByID(iactorCauseID);
 

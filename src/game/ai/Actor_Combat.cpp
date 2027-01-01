@@ -800,9 +800,9 @@ void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
     if (pArrow) {
       TaskQueueInterface_pInstance->QueueNodeAttach(static_cast<NiAVObject *>(pArrow->Clone()), pweapBone, true, false);
       if (this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
-        unsigned int icount = GetInventoryObjectCount(pammo);
+        int icount = GetInventoryObjectCount(pammo);
         if (icount != 1) {
-          if ((int)icount > iMaxArrowsInQuiver_uValue_str)
+          if (icount > iMaxArrowsInQuiver_uValue_str)
             return;
           BSStringT_char_1 arrowName;
           FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);
@@ -945,9 +945,9 @@ void Actor::DetachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
   if (pquiver && pammo) {
     NiAVObject *pArrow = pquiver->GetObjectByName(FixedStrings_strArrow0);
     if (pArrow && this == TESObjectREFR_pPlayerRefr && !PlayerCharacter::IsGodMode() && (pammo->cFlags & 4)) {
-      unsigned int icount = GetInventoryObjectCount(pammo);
+      int icount = GetInventoryObjectCount(pammo);
       if (icount != 1) {
-        if ((int)icount > iMaxArrowsInQuiver_uValue_str)
+        if (icount > iMaxArrowsInQuiver_uValue_str)
           goto weapon;
         BSStringT_char_1 arrowName;
         FormatBSString(&arrowName, "%s%d", FixedStrings_strArrow.QString(), icount - 1);

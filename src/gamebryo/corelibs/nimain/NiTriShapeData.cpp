@@ -169,7 +169,7 @@ void NiTriShapeData::SaveBinary(NiStream& kStream)
 {
     NiTriBasedGeomData::SaveBinary(kStream);
     kStream.m_pkOstr->Write(&m_uiTriListLength, 4);
-    bool bHasList = m_pusTriList != 0;
+    unsigned char bHasList = m_pusTriList != 0;
     kStream.m_pkOstr->Write(&bHasList, 1);
     if (bHasList)
     {

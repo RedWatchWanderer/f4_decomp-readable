@@ -2479,8 +2479,8 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* apRef, uint32_t aeAct
     if (apRef == 0)
         return;
 
-    int32_t iid = BGSScene_GetReferencesSceneID(self, apRef);
-    if (iid == -1)
+    unsigned int iid = BGSScene_GetReferencesSceneID(self, apRef);
+    if (iid == 0xFFFFFFFF)
         return;
 
     int32_t iSlot = BGSScene_GetSceneProgressionType(self, iid, aeAction);

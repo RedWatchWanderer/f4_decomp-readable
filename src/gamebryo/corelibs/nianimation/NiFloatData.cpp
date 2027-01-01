@@ -359,7 +359,7 @@ void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, voi
 void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* apArg4)
 {
     NiRefObject* spDeepCopy;
-    int uiNewNumKeys;
+    unsigned int uiNewNumKeys;
     void* pkNewKeys;
     spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);

@@ -2146,7 +2146,7 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTab
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

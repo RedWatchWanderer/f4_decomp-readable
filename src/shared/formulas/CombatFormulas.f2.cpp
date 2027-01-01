@@ -389,12 +389,12 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 {
     *second = false;
     *first = false;
-    const uint32_t idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
+    const int idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
     const int32_t iexplodeChance = flat ? skill + firstBase
                                      : static_cast<int32_t>(static_cast<float>(skill + iCombatExplodePartChance_uValue_str) * (static_cast<float>(firstBase) * 0.01f));
-    if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iexplodeChance) * scale) {
+    if (static_cast<float>(idieRoll) < static_cast<float>(iexplodeChance) * scale) {
         *first = true;
-    } else if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
+    } else if (static_cast<float>(idieRoll) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
         *second = true;
     }
     if (context->pObject && (*first || *second)) {

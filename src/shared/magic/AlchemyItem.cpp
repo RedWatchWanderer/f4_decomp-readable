@@ -621,7 +621,7 @@ struct Data {
 };
 
 void Data::LoadFrom(ScrapStreamer* arStreamer) {
-    uint32_t ivalue = 0;
+    int ivalue = 0;
     uint32_t uivalue = 0;
     uint32_t uiaddictionItem = 0;
     uint32_t uiconsumptionSound = 0;
@@ -630,7 +630,7 @@ void Data::LoadFrom(ScrapStreamer* arStreamer) {
     arStreamer->Read(&uiaddictionItem, 4);
     arStreamer->Read(&fAddictionChance, 4);
     arStreamer->Read(&uiconsumptionSound, 4);
-    iCostOverride = (int32_t)ivalue;
+    iCostOverride = ivalue;
     iFlags = uivalue;
     pAddictionItem = uiaddictionItem;
     pConsumptionSound = uiconsumptionSound;
@@ -2442,7 +2442,7 @@ extern "C" BGSDefaultObjectManager BSTSingletonImplicit_BGSDefaultObjectManager_
 // src: PDB 1.10.155 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance
 extern "C" BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier, 1, 0);

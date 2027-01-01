@@ -801,7 +801,7 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const char
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* pMoveToContainer = 0;
-    uint32_t iownership = 0;
+    int iownership = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pMoveToContainer,
             &iownership))
         return false;
@@ -928,7 +928,7 @@ public:
 bool Script::OnDestructionStageChangeFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     afReturnValue = 0.0f;
-    uint32_t istage = 0x80000000;
+    int istage = 0x80000000;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &istage)) {
         return false;
     }
@@ -997,7 +997,7 @@ bool Cmd_Activate_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* pTargRef = 0;
-    uint32_t iNormalActivate = 0;
+    int iNormalActivate = 0;
     if (pPlayer == thisObj)
         return false;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &pTargRef, &iNormalActivate))
@@ -1097,7 +1097,7 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;               
 bool Cmd_ShowDialogSubtitles_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t iFlag = 0;
+    int iFlag = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iFlag))
         return false;
     BSTSingletonSDMBase_pinstanceS_ProcessLists->m_showDialogSubtitles = iFlag != 0;
@@ -4224,8 +4224,8 @@ bool Cmd_LoopGroup_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESIdleForm* eAnimGroup;
-    uint32_t iLoops = 0;
-    uint32_t iFlags = 0;
+    int iLoops = 0;
+    int iFlags = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &eAnimGroup, &iLoops, &iFlags))
         return false;
     return true;
@@ -4523,7 +4523,7 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     Actor* pTarget = 0;
-    int32_t uiflags = 0;
+    unsigned int uiflags = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pTarget, &uiflags))
         return false;
     if (apRefObject && apRefObject != TESObjectREFR_pPlayerRefr) {
@@ -5882,13 +5882,13 @@ bool Script_IsCurrentSpellConditionFunction(ConditionCheckParams& params, void* 
 bool Cmd_IsCurrentSpell_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t uiCastingSource = -1;
+    unsigned int uiCastingSource = 0xFFFFFFFF;
     TESForm* pcheckSpell = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiCastingSource,
             &pcheckSpell)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-        return Script_IsCurrentSpellConditionFunction(kdata, (void*)(uintptr_t)(uint32_t)uiCastingSource, pcheckSpell, afReturnValue);
+        return Script_IsCurrentSpellConditionFunction(kdata, (void*)(uintptr_t)uiCastingSource, pcheckSpell, afReturnValue);
     }
     return false;
 }
@@ -5908,13 +5908,13 @@ bool Script_CurrentSpellHasKeywordConditionFunction(ConditionCheckParams& params
 bool Cmd_SpellHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t uiCastingSource = -1;
+    unsigned int uiCastingSource = 0xFFFFFFFF;
     BGSKeyword* pkeyword = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiCastingSource,
             &pkeyword)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-        return Script_CurrentSpellHasKeywordConditionFunction(kdata, (void*)(uintptr_t)(uint32_t)uiCastingSource, pkeyword, afReturnValue);
+        return Script_CurrentSpellHasKeywordConditionFunction(kdata, (void*)(uintptr_t)uiCastingSource, pkeyword, afReturnValue);
     }
     return false;
 }
@@ -6561,9 +6561,9 @@ bool Script_PlaceAtMeFunction(const ScriptParameters* apParameters, const uint8_
 {
     *result = 0;
     BoundObject* pitem = 0;
-    uint32_t icount = 1;
-    uint32_t idistance = 0;
-    uint32_t idirection = 0;
+    int icount = 1;
+    int idistance = 0;
+    int idirection = 0;
     uint32_t preventActivation = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
         &pitem, &icount, &idistance, &idirection, &preventActivation))
@@ -6913,7 +6913,7 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     int32_t isex = -1;
-    uint32_t iuseDefaultPreset = 0;
+    int iuseDefaultPreset = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &isex, &iuseDefaultPreset))
         return false;
     Actor* pactor = pPlayer;
@@ -9595,7 +9595,7 @@ bool Cmd_AddToMap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 {
     bool changed = false;
     TESObjectREFR* pmarker = 0;
-    uint32_t iEnableFastTravel = 0;
+    int iEnableFastTravel = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmarker, &iEnableFastTravel))
         return false;
     if (pmarker && pmarker->GetMapMarkerData()) {
@@ -11252,7 +11252,7 @@ bool Cmd_Look_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* pTarget = 0;
-    uint32_t iFaceTarget = 0;
+    int iFaceTarget = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pTarget, &iFaceTarget))
         return false;
     if (apRefObject && pTarget) {
@@ -12045,16 +12045,16 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_EnablePlayerControls_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t imovement = 1;
-    uint32_t iactivate = 1;
-    uint32_t ifighting = 1;
-    uint32_t ipov = 1;
-    uint32_t ilooking = 1;
-    uint32_t isneaking = 1;
-    uint32_t imenu = 1;
-    uint32_t ijournal = 1;
-    uint32_t ivats = 1;
-    uint32_t ifavorites = 1;
+    int imovement = 1;
+    int iactivate = 1;
+    int ifighting = 1;
+    int ipov = 1;
+    int ilooking = 1;
+    int isneaking = 1;
+    int imenu = 1;
+    int ijournal = 1;
+    int ivats = 1;
+    int ifavorites = 1;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &imovement,
             &ifighting, &ipov, &ilooking, &isneaking, &imenu, &iactivate, &ijournal, &ivats, &ifavorites))
         return false;
@@ -12183,16 +12183,16 @@ bool Cmd_GetPlayerControlsDisabled_Execute(const SCRIPT_PARAMETER* apParameters,
     uint32_t& auiOffset)
 {
     uint32_t ibit = 0;
-    uint32_t imovement = 1;
-    uint32_t iactivate = 1;
-    uint32_t ifighting = 1;
-    uint32_t ipov = 1;
-    uint32_t ilooking = 1;
-    uint32_t isneaking = 1;
-    uint32_t imenu = 1;
-    uint32_t ijournal = 1;
-    uint32_t ivats = 1;
-    uint32_t ifavorites = 1;
+    int imovement = 1;
+    int iactivate = 1;
+    int ifighting = 1;
+    int ipov = 1;
+    int ilooking = 1;
+    int isneaking = 1;
+    int imenu = 1;
+    int ijournal = 1;
+    int ivats = 1;
+    int ifavorites = 1;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &imovement,
             &ifighting, &ipov, &ilooking, &isneaking, &imenu, &iactivate, &ijournal, &ivats, &ifavorites))
         return false;
@@ -14694,7 +14694,7 @@ bool Cmd_SetForceRun_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
     if (pActor) {
         afReturnValue = 1.0f;
-        uint32_t ivalue = 0;
+        int ivalue = 0;
         if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ivalue))
             return false;
         pActor->SetForceRun(ivalue != 0);
@@ -14779,7 +14779,7 @@ bool Cmd_SetForceSneak_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
     if (pActor) {
         afReturnValue = 1.0f;
-        uint32_t ivalue = 0;
+        int ivalue = 0;
         if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ivalue))
             return false;
         pActor->SetForceSneak(ivalue != 0);
@@ -15179,7 +15179,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_SetOpenState_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t ivalue = 0;
+    int ivalue = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ivalue))
         return false;
     if (apRefObject) {
@@ -15328,8 +15328,8 @@ bool Cmd_ShowGenericMenu_Execute(const SCRIPT_PARAMETER* apParameters, const cha
     char pstring[260];                // the .swf name without ".swf"
     char pstring2[260];
     char pstring3[260];
-    int32_t ui1;
-    int32_t ui2;
+    unsigned int ui1;
+    unsigned int ui2;
     pstring2[0] = 0;
     pstring3[0] = 0;
     ui1 = 0;
@@ -15716,7 +15716,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     TESForm* pItem = NULL;
     int32_t iFlag = 0;
     uint32_t uihand = 4;
-    uint32_t iHideMessageFlag = 0;
+    int iHideMessageFlag = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pItem,
                        &iFlag, &uihand, &iHideMessageFlag)) {
         return false;
@@ -15961,7 +15961,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_SetUnconscious_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t iCount = 0;
+    int iCount = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iCount))
         return false;
     if (apRefObject) {
@@ -17096,7 +17096,7 @@ bool Cmd_EnableFastTravel_Execute(const SCRIPT_PARAMETER* apParameters, const ch
                                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    int32_t ienable = 0;
+    unsigned int ienable = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ienable)) {
         return false;
     }

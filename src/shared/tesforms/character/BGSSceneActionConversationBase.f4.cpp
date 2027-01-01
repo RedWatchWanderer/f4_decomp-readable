@@ -330,7 +330,7 @@ void BGSSceneActionConversationBase::ComputeCurrentHeadtrackTarget(BGSScene* apP
         return;
 
     // Pick another head-tracking target than the current one.
-    int ivalue = BSRandom::Int(0, iHeadTrackTargetA.size);
+    unsigned int ivalue = BSRandom::Int(0, iHeadTrackTargetA.size);
     // Q14: the scene's quest is kept in a local read right after the first draw; read where the alias is looked
     // up, the quest is loaded after the loop and the function comes out 6 bytes shorter.
     TESQuest* pquest = apParentScene->pParentQuest;

@@ -7010,7 +7010,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_CoordData(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -7048,7 +7048,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_TRI(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{
@@ -7247,7 +7247,7 @@ struct ItemRing
 // Adds an item, waiting while the ring is full.
 void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(ItemRing* ring, QueueItem* apElement)
 {
-    long i = ring->reserveIndex;
+    unsigned int i = ring->reserveIndex;
     for (;;)
     {
         long next = i + 1;
@@ -7267,7 +7267,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(ItemRing* ring, QueueItem* 
     }
     ring->slots[i & 0x3ff] = apElement;
 
-    long j = ring->commitIndex;
+    unsigned int j = ring->commitIndex;
     while (ring->slots[j & 0x3ff] && ring->commitIndex != ring->reserveIndex &&
            _InterlockedCompareExchange(&ring->commitIndex, j + 1, j) == j)
         j = ring->commitIndex;
@@ -9396,7 +9396,7 @@ struct Ring
 // Takes the next item out of the ring, then advances the reclaim cursor over emptied slots.
 void* Ring::BSTLocklessQueue_PtrMultiProdCons_Next_CoordData()
 {
-    long i;
+    unsigned int i;
     for (;;)
     {
         i = readIndex;
@@ -9405,10 +9405,10 @@ void* Ring::BSTLocklessQueue_PtrMultiProdCons_Next_CoordData()
         if (_InterlockedCompareExchange(&readIndex, i + 1, i) == i)
             break;
     }
-    void* pelement = slots[(uint32_t)i & 0x3ff];
-    slots[(uint32_t)i & 0x3ff] = 0;
+    void* pelement = slots[i & 0x3ff];
+    slots[i & 0x3ff] = 0;
 
-    long j = reclaimIndex;
+    unsigned int j = reclaimIndex;
     while (slots[(uint32_t)reclaimIndex & 0x3ff] == 0 && reclaimIndex != readIndex)
     {
         if (_InterlockedCompareExchange(&reclaimIndex, j + 1, j) != j)

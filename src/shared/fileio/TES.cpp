@@ -734,7 +734,7 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
 
         GridArray_SetCenter(pnewGrid, tes->pGridCellA->iCenterX, tes->pGridCellA->iCenterY);
 
-        unsigned int inewOffset;
+        int inewOffset;
         unsigned int v10;
         if (ioldGridSize < aiNewGridSize)
         {

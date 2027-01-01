@@ -10785,7 +10785,7 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     }
     apSaveGameBuffer->Write(pMiddleHigh->ucWeaponCullCounter);
     apSaveGameBuffer->Write(pMiddleHigh->bAnimWeaponCull);
-    int8_t archetypeChangeType = pMiddleHigh->eArchetypeChangeType;
+    unsigned char archetypeChangeType = pMiddleHigh->eArchetypeChangeType;
     apSaveGameBuffer->SaveData(archetypeChangeType);
     apSaveGameBuffer->Write(pMiddleHigh->bAvoidPlayer);
     const uint32_t equipped = (&pMiddleHigh->EquippedItems) ? pMiddleHigh->EquippedItems.size : 0;

@@ -315,7 +315,7 @@ int32_t BGSInventoryItem_GetStealValue(InventoryEntry* entry, InventoryItem* ite
 int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const InventoryHandle& arHandleID, uint32_t auiStackID,
                      TESObjectREFR* apContainerRef, int aiAmountToTake, bool abDefaultStolen)
 {
-    int32_t uival = 0;
+    unsigned int uival = 0;
     if (apContainerRef)
     {
         InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);

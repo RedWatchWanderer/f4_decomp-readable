@@ -4756,10 +4756,10 @@ int BSTArray_float_BSTArrayHeapAllocator_AddN(Object* aValue, void* aiHowMany, i
     int value3 = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int ipreviousSize;
+    unsigned int ipreviousSize;
     if ((BSTArrayBase_SetAllocSize(&aValue->iSize, &tmp, value3, value2, 4)) == 0)
     {
-        ipreviousSize = -1;
+        ipreviousSize = 0xFFFFFFFF;
     }
     else
     {

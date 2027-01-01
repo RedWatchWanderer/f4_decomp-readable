@@ -1096,7 +1096,7 @@ void BGSInventoryList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Header.changeFlags = inventoryChangeFlags;
     apSaveGameBuffer->pForm = nullptr;
 
-    int32_t ilistSize = static_cast<int32_t>(DataA.GetSize());
+    unsigned int ilistSize = DataA.GetSize();
     apSaveGameBuffer->SaveData(&ilistSize, sizeof(ilistSize));
 
     {
@@ -1310,7 +1310,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
     unsigned int v1010;
     __int64 formComponent;
     __int64 v1024;
-    unsigned int i;
+    int i;
     unsigned int v1026;
     __int64 v1027;
     __int64 v1028;
@@ -1364,7 +1364,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
         if (formComponent != (__int64)0) {
             if ((int)*(int*)((char*)(formComponent) + 24) != (int)0) {
                 v1024 = (unsigned int)((unsigned int)0);
-                i = (unsigned int)((unsigned int)(v1024));
+                i = ((unsigned int)(v1024));
                 if ((int)*(int*)((char*)(v1007)) <= (int)((unsigned int)(v1024))) goto LCopy;
                 v1026 = (unsigned int)((unsigned int)(v1024) + (unsigned int)1);
                 do {
@@ -1399,7 +1399,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
                     v1109 = (__int64)(v1073);
                     v1110 = (unsigned int)(v1026);
                     BGSInventoryList_AddItem_ExtraDataList((__int64)(v1108), (__int64)(v1107), (int)((int)(v1110)), (__int64)(v1109), (unsigned short)((unsigned short)(v1024)));
-                    i = (unsigned int)(i + (unsigned int)1);
+                    i = (i + (unsigned int)1);
                 } while ((int)(i) < (int)*(int*)((char*)(v1007)));
                 v1125 = (unsigned int)(v1026);
                 LocalL:;

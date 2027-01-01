@@ -426,7 +426,7 @@ bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 // Runs BSPathingLocation_operator_assign, then rebuilds the flags byte at +0x2B: bit 1 always, bit 0 when BSPathingLocation_ResolveNavMeshInfo answers true.
 void BSVirtualPathingNode_SetLocation(char* object)
 {
-    char ucflags = object[0x2B];
+    unsigned char ucflags = object[0x2B];
     BSPathingLocation_operator_assign(object);
     ucflags |= 2;
     if (BSPathingLocation_ResolveNavMeshInfo(object)) {

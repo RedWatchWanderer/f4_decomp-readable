@@ -191,7 +191,7 @@ public:
 // True when the box is entirely on the inner side of every active culling plane.
 bool BSMultiBoundAABB::CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes) const
 {
-    unsigned int ishift = 1;
+    int ishift = 1;
     for (int i = 0; i < NiFrustumPlanes::MAX_PLANES; ++i, ishift <<= 1)
     {
         if (aPlanes.m_uiActivePlanes & ishift)

@@ -1643,7 +1643,7 @@ void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
 void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, unsigned int apArg2, Object3* argv)
 {
-    int v;
+    unsigned long v;
     StackObj48 tmp2;
     Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(apArg1, apArg2, argv);
     if ((unsigned int)apArg2 >= 4)

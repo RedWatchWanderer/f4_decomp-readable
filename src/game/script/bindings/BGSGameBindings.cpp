@@ -10866,7 +10866,7 @@ uint64_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSF
 
 uint64_t BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int(BSScript_NativeFunction1* owner, void* arSelf, void* arVM, int32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     BSFixedString* name;
     if (arStackFrame->uiSize > 0) {
         name = static_cast<BSFixedString*>(BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint)));
@@ -10909,7 +10909,7 @@ extern "C" int BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1
 // the callback helper.  src: reasoned name
 int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindings(BSScript_NativeFunction1* self, void* arSelf, void* arVM, int auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     int value;
     if (arStackFrame->uiSize > 0)
     {

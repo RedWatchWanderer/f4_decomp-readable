@@ -1314,7 +1314,7 @@ void BGSStaticCollection::BuildCreatedNIFName(char* apFilename, unsigned int aiM
 {
     TESFile* pownerFile = GetFile(0);
     const char* pfilename;
-    unsigned int idMask;
+    int idMask;
     if (pownerFile) {
         pfilename = (const char*)pownerFile + 0x70;
         if (TESFile_GetSmallFile(pownerFile)) {

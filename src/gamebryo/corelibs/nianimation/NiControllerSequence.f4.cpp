@@ -868,7 +868,7 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
     if (aiIndex >= m_uiArraySize)
         return;
 
-    int ipri = 0;
+    unsigned long ipri = 0;
     if (!apRoot)
         apRoot = m_pkAccumRoot;
     if (apRoot)

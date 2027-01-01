@@ -11743,7 +11743,7 @@ void ExtraDataList::ToggleAction(int aeType)
     result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
     if (result != 0)
     {
-        int newAction;
+        unsigned int newAction;
         if ((aeType & result->m18) != 0)
         {
             newAction = ~aeType & result->m18;

@@ -305,7 +305,7 @@ public:
 void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
 {
     NiNode_SaveBinary(&arStream);
-    uint32_t ival = iValue;
+    int ival = iValue;
     NiBinaryStream* out = arStream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&ival, 4);
     out = arStream.m_pkOstr;

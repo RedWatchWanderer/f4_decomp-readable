@@ -3842,7 +3842,7 @@ __int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 asParentObjTyp
         __int64 n1 = (__int64)strlen(s1);
         __int64 n2 = (__int64)strlen(s2);
         __int64 sumMinus2 = n1 + n2 - 2;
-        __int64 uistrLen = sumMinus2 + 4;
+        unsigned __int64 uistrLen = sumMinus2 + 4;
         __int64 v_lh0;
         MemoryManager_AutoScrapBuffer_ctor_uint64((__int64)&v_lh0, uistrLen, 8);
         __int64 v1074 = v_lh0;

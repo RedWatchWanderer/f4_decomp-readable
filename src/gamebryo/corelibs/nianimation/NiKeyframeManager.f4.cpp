@@ -197,7 +197,7 @@ void NiKeyframeManager::LoadBinary(NiStream& kStream)
     unsigned int uiNumSequences;
     NiStreamLoadBinary(kStream, uiNumSequences);
     while (uiNumSequences--) {
-        bool bSaveURL;
+        unsigned char bSaveURL;
         NiStreamLoadBinary(kStream, bSaveURL);
         if (bSaveURL) {
             char* pcName = 0;

@@ -4648,7 +4648,7 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	T* PtrMultiProdCons<T, SIZE, FLAGS>::Next()
 	{
-		long i = uiQueueStart;
+		unsigned int i = uiQueueStart;
 		while (i != uiQueueEnd)
 		{
 			if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i)
@@ -4656,7 +4656,7 @@ namespace BSTLocklessQueue
 				T* pelement = Buffer[i & (SIZE - 1)];
 				Buffer[i & (SIZE - 1)] = 0;
 
-				for (long j = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; j = iReleaseIndex)
+				for (unsigned int j = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; j = iReleaseIndex)
 				{
 					if (iReleaseIndex == uiQueueStart)
 						break;

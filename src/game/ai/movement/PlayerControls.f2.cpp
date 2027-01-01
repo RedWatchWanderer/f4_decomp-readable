@@ -254,7 +254,7 @@ protected:
 // src: PC_PDB_2019 0x140f44870
 void PlayerControls::HandleMovementInput()
 {
-    int uiNewMoveMode = 0;
+    unsigned int uiNewMoveMode = 0;
     if (Data.bAutoMove)
         Data.MoveInputVec.y = 1.0f;
 

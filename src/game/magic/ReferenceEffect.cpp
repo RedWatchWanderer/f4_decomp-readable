@@ -528,7 +528,7 @@ void ReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     if (sptarget.m_pointer)
         sptarget.m_pointer->DecRefHandle();
     bool bsaveController;
-    char cownedControllerType;
+    unsigned char cownedControllerType;
     if (bOwnController && pController) {
         bsaveController = true;
         cownedControllerType = pController->EffectAttachesToCamera() ? 2 : 1;

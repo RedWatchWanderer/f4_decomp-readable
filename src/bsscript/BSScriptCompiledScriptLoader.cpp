@@ -9641,7 +9641,7 @@ void BSTScatterTableKernel_InitializeTable_uchar(ArrayObject* obj, void** apTabl
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -9773,7 +9773,7 @@ void BSTScatterTableKernel_InitializeTable_ObjVariable(BSTScatterTableKernel* ap
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ObjVariable
@@ -9794,7 +9794,7 @@ void BSTScatterTableKernel_InitializeTable_ByteCode(BSTScatterTableKernel* apThi
 {
 	if (!apTable)
 		return;
-	for (int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
+	for (unsigned int uisize = apThis->uiSize; uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ByteCode

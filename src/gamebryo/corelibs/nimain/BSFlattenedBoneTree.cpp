@@ -185,7 +185,7 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 	unsigned __int64 pboneTree = BSFlattenedBoneTree_Find_2(apRoot, 1);
 	if (pboneTree)
 	{
-	unsigned int boneIndex = BSFlattenedBoneTree_GetBoneIndex(pboneTree, &apObject->m_kName);
+	int boneIndex = BSFlattenedBoneTree_GetBoneIndex(pboneTree, &apObject->m_kName);
 	if ((int)((unsigned int)boneIndex) < 0)
 	{
 	return 0;

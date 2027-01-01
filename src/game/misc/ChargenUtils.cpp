@@ -1782,7 +1782,7 @@ void BGSChargenUtils::RandomizeHead()
         pTargetNPC->AddChange(0x800);
         bNeedsFaceUpdate = 1;
     }
-    int i = 0;
+    unsigned int i = 0;
     Object4* cur2 = (Object4*)&ma8;
     do
     {
@@ -12078,7 +12078,7 @@ struct BSSafeSleep
 
 void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep& arSleeper)
 {
-	long oldCount = apCtrl->iValue & 0x7fffffff;
+	unsigned int oldCount = apCtrl->iValue & 0x7fffffff;
 	long iOld;
 	while ((iOld = apCtrl->CompareExchange(oldCount, oldCount + 1)) != oldCount)
 	{

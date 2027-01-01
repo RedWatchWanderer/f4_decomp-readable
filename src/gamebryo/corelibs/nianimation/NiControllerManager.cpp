@@ -209,12 +209,12 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
     int value9 = 0;
     if (0 < m_kSequenceArray_m_usSize)
     {
-        int ui = 0;
+        unsigned int ui = 0;
         do
         {
-            if ((((void**)m_kSequenceArray_m_pBase)[(unsigned int)ui]) != 0)
+            if ((((void**)m_kSequenceArray_m_pBase)[ui]) != 0)
             {
-                NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)ui]);
+                NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[ui]);
                 void* result2 = pkSequence->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
@@ -397,7 +397,7 @@ void NiTimeController_SaveBinary(NiControllerManager* manager, NiStream& stream)
 void NiControllerManager::SaveBinary(NiStream& stream)
 {
     NiTimeController_SaveBinary(this, stream);
-    bool bCumulative = m_bCumulative;
+    unsigned char bCumulative = m_bCumulative;
     stream.m_pkOstr->Write(&bCumulative, 1);
     uint32_t uiNumSequences = m_kSequenceArray_m_usSize;
     stream.m_pkOstr->Write(&uiNumSequences, 4);
@@ -5196,7 +5196,7 @@ void BSTScatterTableKernel_InitializeTable_NiControllerSequence(BSTScatterTableK
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

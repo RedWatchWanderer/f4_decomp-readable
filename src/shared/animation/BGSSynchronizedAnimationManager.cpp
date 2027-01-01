@@ -3032,7 +3032,7 @@ struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedRecordArray_IndexOfId(BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32* arObjectArena, const uint32_t* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     Record* end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     Record* current = it.current;

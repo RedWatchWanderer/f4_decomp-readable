@@ -1882,13 +1882,13 @@ int ActorUpdater::TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_c
             }
         } else {
             ActorList* list = TargetArray;
-            int index = -1;
-            for (int i = 0; static_cast<uint32_t>(i) < list->size && index == -1; ++i) {
+            unsigned int index = 0xFFFFFFFF;
+            for (int i = 0; static_cast<uint32_t>(i) < list->size && index == 0xFFFFFFFF; ++i) {
                 if (static_cast<Actor**>(list->data)[i] == subject) {
                     index = i;
                 }
             }
-            if (index != -1) {
+            if (index != 0xFFFFFFFF) {
                 list->BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(index, 1);
             }
         }

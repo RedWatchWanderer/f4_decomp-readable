@@ -313,7 +313,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     m_pusBones = static_cast<unsigned short*>(NiMalloc_uint64(m_usBones * sizeof(unsigned short)));
     kStream.Read(m_pusBones, m_usBones * sizeof(unsigned short));
 
-    bool bHasMap;
+    unsigned char bHasMap;
     kStream.Read(bHasMap);
     if (bHasMap) {
         m_pusVertexMap = static_cast<unsigned short*>(NiMalloc_uint64(m_usVertices * sizeof(unsigned short)));
@@ -321,7 +321,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     }
 
     unsigned uiInteractions = m_usVertices * m_usBonesPerVertex;
-    bool bHasWeights;
+    unsigned char bHasWeights;
     kStream.Read(bHasWeights);
     if (bHasWeights) {
         m_pfWeights = static_cast<float*>(NiMalloc_uint64(uiInteractions * sizeof(float)));
@@ -337,14 +337,14 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
         uiNumIndices = GetStripLengthSum();
     }
 
-    bool bHasList;
+    unsigned char bHasList;
     kStream.Read(bHasList);
     if (bHasList) {
         m_pusTriList = static_cast<unsigned short*>(NiMalloc_uint64(uiNumIndices * sizeof(unsigned short)));
         kStream.Read(m_pusTriList, uiNumIndices * sizeof(unsigned short));
     }
 
-    bool bHasPalette;
+    unsigned char bHasPalette;
     kStream.Read(bHasPalette);
     if (bHasPalette) {
         m_pucBonePalette = static_cast<unsigned char*>(NiMalloc_uint64(uiInteractions));

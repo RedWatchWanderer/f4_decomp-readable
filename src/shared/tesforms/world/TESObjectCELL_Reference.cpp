@@ -4213,7 +4213,7 @@ typedef bool (*QueuePredicate)(const QueueRecord* record, void* context);
 
 int32_t Find_QueuedAttachData(const PagedQueue* arObjectArena, void* arValue, QueuePredicate arFunctor)
 {
-    int32_t iretIndex = 0;
+    unsigned int iretIndex = 0;
     QueueIterator current = arObjectArena->Begin();
     const QueueIterator end = arObjectArena->End();
     for (; current != end; ++iretIndex, current.Advance())

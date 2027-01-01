@@ -1093,7 +1093,7 @@ extern uint8_t InventoryUserUIInterface_INVALID_ENTRY;
 
 void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char aInContainer, int aIndex)
 {
-    int tentativeCount;
+    unsigned int tentativeCount;
     if (aInContainer != 0)
     {
         tentativeCount = apThis->ContainerTentativeInv_StackedEntriesA_iSize;
@@ -1102,7 +1102,7 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
     {
         tentativeCount = apThis->PlayerTentativeInv_StackedEntriesA_iSize;
     }
-    if ((unsigned int)aIndex < (unsigned int)tentativeCount)
+    if ((unsigned int)aIndex < tentativeCount)
     {
         if (aInContainer != 0)
         {

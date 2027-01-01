@@ -94,7 +94,7 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
   int iwindowWidth = (int)(fWidth * afDynamicWidthRatio);
   float fHeight = (float)uiHeight;
   int iwindowHeight = (int)(fHeight * afDynamicHeightRatio);
-  unsigned iwindowBottom = 0;
+  int iwindowBottom = 0;
   if (BSGraphics_gState_bLetterbox) {
     iwindowHeight = (int)((BSShaderManager_kFramebufferViewport.top - BSShaderManager_kFramebufferViewport.bottom) * (float)iwindowHeight);
     iwindowBottom = (uiHeight - iwindowHeight) >> 1;

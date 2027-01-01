@@ -726,12 +726,12 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     int count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(this, count);
     int remaining = count;
-    int iloop = 0;
+    unsigned int iloop = 0;
     if (remaining != 0)
     {
         do
         {
-            NiPointer_CombatInventoryItem* spitem = (NiPointer_CombatInventoryItem*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)(unsigned int)iloop) * 8);
+            NiPointer_CombatInventoryItem* spitem = (NiPointer_CombatInventoryItem*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)iloop) * 8);
             CombatFormObject* loaded = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
             if (spitem->m_pObject != (void*)loaded)
             {
@@ -757,7 +757,7 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 iloop--;
             }
             iloop++;
-        } while ((unsigned int)iloop < (unsigned int)remaining);
+        } while (iloop < (unsigned int)remaining);
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &usUsedSlots, 2, 2);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &m18, 4, 4);
@@ -7281,8 +7281,8 @@ extern void BSTArray_Insert_CombatInventoryItem(SortedArray* entries, uint32_t i
 
 int32_t SortedInsert_CombatInventoryItem_2048(SortedArray* arArray, const ArrayEntry& arValue)
 {
-    const int32_t uiindex = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
-    if (uiindex != -1)
+    const unsigned int uiindex = FindFirstGreaterEqualSorted_CombatInventoryItem_2048(arArray, arValue);
+    if (uiindex != 0xFFFFFFFF)
         BSTArray_Insert_CombatInventoryItem(arArray, uiindex, arValue);
     return uiindex;
 }

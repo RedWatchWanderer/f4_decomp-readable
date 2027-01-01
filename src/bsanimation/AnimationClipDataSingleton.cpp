@@ -2012,8 +2012,8 @@ int BSTArray_Add_AnimBoundDataTemp(Object* apArg1, void* aP0, float aP1, void* a
     int value = apArg1->uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x70);
+    if (iindex != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_AnimBoundDataTemp(apArg1, iindex, 1, aP0, aP1, aP2, aP3, aP4);
     }

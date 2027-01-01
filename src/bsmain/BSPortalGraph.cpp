@@ -2154,7 +2154,7 @@ void MemoryManager_Deallocate(void* manager, BSTScatterTableEntry_void_ptr_BSCom
 void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* self, void*, bool abFreeMemory)
 {
     if (self->pTable != NULL) {
-        int uisize = self->uiSize;
+        unsigned int uisize = self->uiSize;
         if (uisize != 0) {
             BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pentry = self->pTable;
             do {

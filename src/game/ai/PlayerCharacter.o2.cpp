@@ -1982,9 +1982,9 @@ extern "C" void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(void* self, 
 extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

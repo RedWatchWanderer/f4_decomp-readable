@@ -6880,7 +6880,7 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
     int tmp;
     void* spref;
     bool hasLinks;
-    int linkType;
+    unsigned int linkType;
     PickRefUpdateEvent tmp5;
     tmp = ahRef->iBits;
     Workshop_SetSelectedEditItem(&tmp, ahRef, arContactPoint);
