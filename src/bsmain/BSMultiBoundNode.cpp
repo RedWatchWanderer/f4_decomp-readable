@@ -31,7 +31,6 @@
 #include "types/BSMultiBoundNode.h"
 #include "shared/BSStreamHeader.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
 
 // @f4 0x141cd84e0  bsmain/BSMultiBoundNode.cpp:139
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -104,15 +103,6 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
 // @f4 0x141cd8560  bsmain/BSMultiBoundNode.cpp:156
 uint64_t NiNode_LoadBinary();
 uint64_t NiStream_ReadLinkID(NiStream*);
-class DispatchInterface141cd8560_3d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
 {
@@ -122,9 +112,7 @@ uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
     if (value3 < 0x4e) {
         return callResult2;
     }
-    layout::NiBinaryStream* value4 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cd8560_3d*>(value4)->Invoke(self + 0x148, 4);
-    value4->m_uiAbsoluteCurrentPos = (value4->m_uiAbsoluteCurrentPos + callResult3);
+    const uint64_t callResult3 = arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x148), 4);
     return callResult3;
 }
 

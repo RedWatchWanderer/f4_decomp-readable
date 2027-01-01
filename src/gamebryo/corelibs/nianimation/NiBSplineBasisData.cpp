@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
@@ -463,22 +463,10 @@ void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 
 // @f4 0x141c35210  gamebryo/corelibs/nianimation/nibsplinebasis.inl:149
-class DispatchInterface_1c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke(self, 4);
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    const uint64_t callResult1 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self), 4);
     return callResult1;
 }
 

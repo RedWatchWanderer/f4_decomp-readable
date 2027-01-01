@@ -14,7 +14,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSPSysStripUpdateModifier.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfd590  bsmain/BSPSysStripUpdateModifier.cpp:94
 extern "C" {
@@ -62,23 +62,12 @@ void* CreateGuardedProperty(void* self, void* arg) {
 
 // @f4 0x141cfd670  bsmain/BSPSysStripUpdateModifier.cpp:107
 uint64_t NiPSysModifier_LoadBinary();
-class DispatchInterface_33 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t BSPSysStripUpdateModifier_LoadBinary(BSPSysStripUpdateModifier* self, NiStream* kStream)
 {
     NiPSysModifier_LoadBinary();
     self->m_uiOrder = 0x1f40;
-    layout::NiBinaryStream* value3 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_33*>(value3)->Invoke(reinterpret_cast<uint64_t>(self) + 0x30, 4);
-    value3->m_uiAbsoluteCurrentPos = (value3->m_uiAbsoluteCurrentPos + callResult2);
+    const uint64_t callResult2 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x30, 4);
     return callResult2;
 }
 

@@ -29,8 +29,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiPointer_NiFloatData.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c1dbf0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:230
 namespace ns_NiFloatInterpolator_CopyMembers {
@@ -76,15 +76,6 @@ namespace ns_NiFloatInterpolator_LoadBinary {
 struct NiFloatInterpolator { char pad00[0x20]; layout::NiPointer_NiFloatData m_spFloatData; };   // the members used here
 
 uint64_t NiKeyBasedInterpolator_LoadBinary();
-class DispatchInterface141c1dc50_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 uint64_t NiStream_ResolveLinkID(NiStream*);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -99,9 +90,7 @@ public:
 uint64_t NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    layout::NiBinaryStream* value261 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(reinterpret_cast<uint64_t>(self) + 0x18, 4);
-    value261->m_uiAbsoluteCurrentPos = (value261->m_uiAbsoluteCurrentPos + callResult491);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 4);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
     NiFloatData* value641 = self->m_spFloatData.m_pObject;
     if (reinterpret_cast<uint64_t>(value641) == callResult591) {

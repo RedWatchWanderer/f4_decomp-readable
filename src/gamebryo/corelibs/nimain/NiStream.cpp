@@ -779,22 +779,11 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
 }   // namespace ns_NiStream_ReadMultipleLinkIDs
 
 // @f4 0x141bba130  gamebryo/corelibs/nimain/NiStream.cpp:465
-class DispatchInterface_25 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiStream_ResolveLinkID(layout::NiStream* self)
 {
     uint32_t uiLinkID;
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_25*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uiLinkID), 4);
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    self->m_pkIstr->Read(&uiLinkID, 4);
     const uint32_t value5 = uiLinkID;
     if (!(value5 != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
@@ -2252,35 +2241,13 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 }   // namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive
 
 // @f4 0x141bbb960  gamebryo/corelibs/nimain/NiStream.cpp:1517
-class DispatchInterface_2d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_49 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
 {
     uint32_t uiLength;
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&uiLength), 4);
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
-    layout::NiBinaryStream* value5 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
+    self->m_pkIstr->Read(&uiLength, 4);
     const uint32_t value6 = uiLength;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(pcString, value6);
-    value5->m_uiAbsoluteCurrentPos = (value5->m_uiAbsoluteCurrentPos + callResult2);
+    self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), value6);
     const uint32_t value10 = uiLength;
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
     return value10;

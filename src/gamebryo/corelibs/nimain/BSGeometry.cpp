@@ -43,7 +43,6 @@
 #include "types/BSShaderProperty.h"
 #include "layout/BSGeometry.h"
 #include "layout/NiAVObject.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiPointer_Instance.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "layout/NiTFlags_unsigned_int64.h"
@@ -104,15 +103,6 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 uint64_t NiAVObject_LoadBinary();
 uint64_t NiBound_LoadBinary(uint64_t, NiStream*);
 uint64_t NiStream_ReadLinkID(NiStream*);
-class DispatchInterface141bb0980_56 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
 {
@@ -121,9 +111,7 @@ uint64_t BSGeometry_LoadBinary(uint64_t self, NiStream* kStream)
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0980_56*>(value6)->Invoke(self + 0x150, 8);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult6);
+    const uint64_t callResult6 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x150), 8);
     return callResult6;
 }
 
@@ -427,16 +415,6 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void SaveLinkID(uint64_t) = 0;
 };
-class DispatchInterface141bb0b20_6e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
@@ -448,9 +426,7 @@ uint64_t BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value10));
-    layout::NiBinaryStream* value12 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(reinterpret_cast<uint64_t>(self) + 0x150, 8);
-    value12->m_uiAbsoluteCurrentPos = (value12->m_uiAbsoluteCurrentPos + callResult6);
+    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x150, 8);
     return callResult6;
 }
 

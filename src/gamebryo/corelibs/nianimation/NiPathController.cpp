@@ -49,7 +49,6 @@
 #include "types/NiTimeController.h"
 #include "types/NiPathController.h"
 #include "types/NiFloatKey.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiPointer_NiFloatData.h"
 #include "layout/NiPointer_NiPosData.h"
 
@@ -515,56 +514,6 @@ struct NiPathController   // the members used here
 };
 
 uint64_t NiTimeController_SaveBinary();
-class DispatchInterface141c407e0_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c407e0_52 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c407e0_70 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c407e0_8e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c407e0_ac {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 class DispatchInterface141c407e0_bd {
 public:
     virtual void ReservedSlot0() = 0;
@@ -599,21 +548,11 @@ public:
 uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
 {
     NiTimeController_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c407e0_31*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c407e0_52*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x84, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c407e0_70*>(value10)->Invoke(reinterpret_cast<uint64_t>(self) + 0x74, 4);
-    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
-    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c407e0_8e*>(value14)->Invoke(reinterpret_cast<uint64_t>(self) + 0x78, 4);
-    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(reinterpret_cast<uint64_t>(self) + 0x7c, 2);
-    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
+    kStream->m_pkOstr->Write(&self->m_uFlags, 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x84, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x74, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x78, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x7c, 2);
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;

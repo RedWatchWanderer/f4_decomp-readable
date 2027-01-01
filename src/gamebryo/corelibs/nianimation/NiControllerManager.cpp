@@ -257,15 +257,6 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
 
 // @f4 0x141c0c270  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1007
 uint64_t NiTimeController_LoadBinary();
-class DispatchInterface_32 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 uint64_t NiStream_ReadMultipleLinkIDs(uint64_t);
 uint64_t NiStream_ResolveLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -283,8 +274,7 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
     uint8_t bCumulative;
     NiTimeController_LoadBinary();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult501 = reinterpret_cast<DispatchInterface_32*>(value261)->Invoke(reinterpret_cast<uintptr_t>(&bCumulative), 1);
-    *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult501);
+    reinterpret_cast<NiBinaryStream*>(value261)->Read(&bCumulative, 1);
     const uint8_t value601 = bCumulative;
     *reinterpret_cast<uint8_t*>(self + 0xa8) = static_cast<uint8_t>(value601 != 0);
     NiStream_ReadMultipleLinkIDs(kStream);
