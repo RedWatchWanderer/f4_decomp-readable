@@ -7436,7 +7436,7 @@ void ActorKnowledge::ActorKnowledge_SetFlag(uint32_t aeFlag, bool abValue)
 
 // @f4 0x140df34b0  game/ai/CachedValues.h:128
 namespace ns_CachedValues_SetFlag {
-// An object with 32-bit flags at +0x2c.  src: PDB 1.10.155 (name)
+// An object with 32-bit flags at +0x2c.  src: reasoned name
 struct CachedValues {
     char unknown000[0x2c];
     uint32_t iFlags;

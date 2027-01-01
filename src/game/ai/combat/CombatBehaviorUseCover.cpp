@@ -4375,7 +4375,7 @@ struct MeasureSelf {
     MeasureOwner* arFunctor;   // +0x00
 };
 
-// The argument record.  src: PDB 1.10.155 (name)
+// The argument record.  src: reasoned name
 struct EquippedItem {
     uint8_t m_pad00[0x18];
     uint32_t EquipIndex;   // +0x18

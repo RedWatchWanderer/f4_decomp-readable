@@ -696,7 +696,7 @@ struct OwnedRef {
     AimModel* owner;  // 20
 };
 
-// src: PDB 1.10.155 (name). An event with its reference at +0x20.
+// src: reasoned name. An event with its reference at +0x20.
 struct EquippedItem {
     char unk00[0x20];
     OwnedRef* spData;  // 20
