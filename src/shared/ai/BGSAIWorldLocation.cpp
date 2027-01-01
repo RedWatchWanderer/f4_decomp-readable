@@ -217,8 +217,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
 
@@ -249,8 +249,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetHeight(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight
 
@@ -2786,7 +2786,7 @@ uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, Pe
         uint8_t* handleArena = arena + 0x100;
 
         LookupScratch scratch;
-        BSFixedString_ctor((LookupText*)&scratch.text, (const char*)arHandle);
+        BSFixedString_ctor(&scratch.text, (const char*)arHandle);
 
         if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, pentry, &scratch.found) != nullptr)
             BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, pentry, &scratch.found, false);

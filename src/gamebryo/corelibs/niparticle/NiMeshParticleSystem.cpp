@@ -105,7 +105,7 @@ void NiMeshParticleSystem::CopyMembers(Arg1* pkDest)
 	NiParticleSystem_CopyMembers();
 	pkDest->m_fTime = m_fTime;
 	unsigned char u1a42 = m_bUpdateControllers;
-	pkDest->m_bUpdateControllers = (unsigned char)u1a42;
+	pkDest->m_bUpdateControllers = u1a42;
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 

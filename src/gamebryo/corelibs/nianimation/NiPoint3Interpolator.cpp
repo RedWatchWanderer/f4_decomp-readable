@@ -119,7 +119,6 @@ struct NiPoint3Interpolator
 
 class NiPosData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -158,9 +157,9 @@ unsigned char NiKeyBasedInterpolator_RegisterStreamables();
 unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiKeyBasedInterpolator_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiPosData* p282 = apThis->m_spPoint3Data;
 	if (p282)

@@ -141,11 +141,11 @@ void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned i
 Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->m_usGrowGeneration = (unsigned short)((unsigned short)auiArg3);
+	apThis->m_usGrowGeneration = auiArg3;
 	apThis->m_fGrowTime = afArg2;
 	apThis->m_fFadeTime = afArg4;
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
 	apThis->m_fBaseScale = afArg6;
-	apThis->m_usFadeGeneration = (unsigned short)((unsigned short)auiArg5);
+	apThis->m_usFadeGeneration = auiArg5;
 	return apThis;
 }

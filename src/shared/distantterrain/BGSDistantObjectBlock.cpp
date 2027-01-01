@@ -595,7 +595,7 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 
 int BGSBtoDB_Demand(void* arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY)
 {
-    int result = (int)aiLevel;
+    int result = aiLevel;
     if (BSResource_IEntryDB_QCanRequestWait(arResult, apNode, aiLevel, asCellX))
     {
         int status = BGSBtoDB_Request(arResult, apNode, aiLevel, asCellX, asCellY);
@@ -5855,7 +5855,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* apNameT
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
+            current = _InterlockedCompareExchange(&owned->uiFlags, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;

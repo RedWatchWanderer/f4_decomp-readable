@@ -36,7 +36,7 @@ void NiLightColorController::CopyMembers(Arg1* pkDest)
 {
 	NiPoint3InterpController_CopyMembers();
 	unsigned short u502 = m_uFlags;
-	pkDest->m_uFlags = (unsigned short)u502;
+	pkDest->m_uFlags = u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 

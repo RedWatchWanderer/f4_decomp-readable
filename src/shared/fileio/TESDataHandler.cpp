@@ -1233,8 +1233,8 @@ int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,int aiY,int64_
     if (value1 != 0) {
       return value1;
     }
-    if ((TESDataHandler_bSaveLoad == '\0') && (abCreateCell != '\0')) {
-      value1 = TESDataHandler_NewCell((uint64_t)(self),(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
+    if ((TESDataHandler_bSaveLoad == '\0') && abCreateCell) {
+      value1 = TESDataHandler_NewCell(self,(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
       return value1;
     }
   }
@@ -4559,16 +4559,16 @@ unsigned char TESForm_IsUnloadedFormID(unsigned int);
 
 unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int aiFormID)
 {
-	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID((unsigned int)aiFormID);
+	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID(aiFormID);
 	if (!formByNumericID)
 	{
-	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, (unsigned int)aiFormID);
-	if (!(unsigned char)formIDInUse)
+	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, aiFormID);
+	if (!formIDInUse)
 	{
-	unsigned char unloadedFormID = TESForm_IsUnloadedFormID((unsigned int)aiFormID);
-	if (!(unsigned char)unloadedFormID)
+	unsigned char unloadedFormID = TESForm_IsUnloadedFormID(aiFormID);
+	if (!unloadedFormID)
 	{
-	return (unsigned char)unloadedFormID;
+	return unloadedFormID;
 	}
 	}
 	}
@@ -6980,14 +6980,14 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes + 0x20)));
+            TESObjectCELL_AttachToWorld((uint64_t)(value1),*(uint64_t *)(tes + 0x20));
             TESObjectCELL_AttachModels((uint64_t)(value1),(uint8_t)(1));
           }
 finish:
@@ -7024,7 +7024,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
@@ -7070,7 +7070,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
@@ -8372,7 +8372,7 @@ struct DoorLambda
                 rbFound = pTeleport->DoorTeleportData_GetTeleportCell() && pTeleport->DoorTeleportData_GetTeleportCell()->IsAttached();
             }
         }
-        return rbFound == false ? BSContainer::Continue : BSContainer::Stop;
+        return !rbFound ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -10890,7 +10890,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     pShooterCombatController = 0;
     BGSObjectInstance_ctor_TESForm(&FromWeapon, 0, 0);
     pFromAmmo = 0;
-    EquipIndex.unk00 = (uint32_t)0xffffffff;
+    EquipIndex.unk00 = 0xffffffff;
     fZAngle = 0.0f;
     fXAngle = 0.0f;
     fYAngle = 0.0f;
@@ -10903,7 +10903,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     fPower = 1.0f;
     fScale = 1.0f;
     fConeOfFireRadiusMult = 1.0f;
-    eTargetLimb.unk00 = (uint32_t)0xffffffff;
+    eTargetLimb.unk00 = 0xffffffff;
     bAlwaysHit = false;
     bNoDamageOutsideCombat = false;
     bAutoAim = false;

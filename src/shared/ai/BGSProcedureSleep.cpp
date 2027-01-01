@@ -852,7 +852,7 @@ void BGSProcedureSleep_Process(uint8_t* self, layout::BGSProcessContext* arConte
     uint8_t* param;
     uint64_t processLevel;
     IProcedureTreeExecState* t0 = arContext->rExecState;
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) == (uint64_t)0) {
+    if (*(uint64_t*)((uint8_t*)t0 + 0x8) == (uint64_t)0) {
         t1 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
         t2 = t1->PackageData;
         param = BGSProcedureBase_ParameterArray_GetParam_2((uint8_t*)((uint64_t)self + (uint64_t)8), 0, (uint8_t*)t2);
@@ -861,10 +861,10 @@ void BGSProcedureSleep_Process(uint8_t* self, layout::BGSProcessContext* arConte
         } else {
             v0 = 0;
         }
-        *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (uint64_t)v0;
-        *(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0x20) = (uint8_t)0x1;
+        *(uint64_t*)((uint8_t*)t0 + 0x8) = (uint64_t)v0;
+        *((uint8_t*)t0 + 0x20) = (uint8_t)0x1;
     }
-    if ((reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams)->rProcessingActor)->pCurrentProcess != (uint64_t)0) {
+    if (reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams)->rProcessingActor->pCurrentProcess != (uint64_t)0) {
         processLevel = Actor_GetProcessLevel();
         if ((int32_t)processLevel >= 0) {
             if ((int32_t)processLevel > 1) {
@@ -1049,7 +1049,7 @@ void BGSProcedureSitSleepExecState::InitSit(IAITarget* apFurniture)
         void* value = pActivateExecState;
         void* result = pActivateExecState->QType(apFurniture);
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-        Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
+        Object3* result3 = BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result);
         if (result3 != 0)
         {
             result3->Destroy(value);

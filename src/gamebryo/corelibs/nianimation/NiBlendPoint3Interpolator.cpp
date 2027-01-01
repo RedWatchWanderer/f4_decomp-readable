@@ -37,7 +37,7 @@ void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 	pkDest->m_kPoint3Value_y = m_kPoint3Value_y;
 	pkDest->m_kPoint3Value_z = m_kPoint3Value_z;
 	unsigned char u542 = m_bValidValue;
-	pkDest->m_bValidValue = (unsigned char)u542;
+	pkDest->m_bValidValue = u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 

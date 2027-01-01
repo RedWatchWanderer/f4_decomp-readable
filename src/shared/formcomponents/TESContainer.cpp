@@ -250,7 +250,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u102)
 	{
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
-	if (!(unsigned char)r0)
+	if (!r0)
 	{
 	if (!apCompare->pItemExtra)
 	{
@@ -264,7 +264,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u103)
 	{
 	unsigned char r1 = ContainerItemExtra_IsDefault(u103);
-	if (!(unsigned char)r1)
+	if (!r1)
 	{
 	return 1;
 	}
@@ -277,7 +277,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u105)
 	{
 	unsigned char compare = ContainerItemExtra_Compare(u104, u105);
-	if ((unsigned char)compare)
+	if (compare)
 	{
 	return 1;
 	}

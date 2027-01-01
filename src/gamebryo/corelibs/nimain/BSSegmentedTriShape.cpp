@@ -281,7 +281,7 @@ const NiRTTI* BSSegmentedTriShape::GetRTTI() const
 
 // @f4 0x141bc54d0  gamebryo/corelibs/nimain/BSSegmentedTriShape.h:66
 struct Obj { char m_pad[1]; };
-Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return (Obj*)(self + 0x150); }
+Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return self + 0x150; }
 
 // @f4 0x141bc54e0  gamebryo/corelibs/nimain/NiGeometry.h:155
 class BSSegmentedTriShape;

@@ -8807,7 +8807,7 @@ namespace ns_BGSMod_Attachment_Mod_QAttachPoint {
     struct Mod { char m_pad[1];
     Mod* QAttachPoint();
 };
-Mod* Mod::QAttachPoint() { return (Mod*)(this + 0xc0); }
+Mod* Mod::QAttachPoint() { return this + 0xc0; }
 }   // namespace ns_BGSMod_Attachment_Mod_QAttachPoint
 
 // @f4 0x140043b20  shared/formcomponents/BGSMod_Template.h:401
@@ -9226,7 +9226,7 @@ void* ExtraDataList::QReadWriteLock() {
 namespace ns_BSTDataBuffer_Block_QSize_1 {
 unsigned int BSTDataBuffer_Block_QSize_1(const unsigned int* value)
 {
-    return static_cast<unsigned int>(*value) & 0xffffffu;
+    return *value & 0xffffffu;
 }
 }   // namespace ns_BSTDataBuffer_Block_QSize_1
 
@@ -9234,7 +9234,7 @@ unsigned int BSTDataBuffer_Block_QSize_1(const unsigned int* value)
 namespace ns_BSTDataBuffer_Block_QSize_2 {
 unsigned int BSTDataBuffer_Block_QSize_2(const unsigned int* value)
 {
-    return static_cast<unsigned int>(*value) & 0xffffffu;
+    return *value & 0xffffffu;
 }
 }   // namespace ns_BSTDataBuffer_Block_QSize_2
 

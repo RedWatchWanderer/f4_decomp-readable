@@ -272,8 +272,8 @@ BSGrabIKNote* BSGrabIKNote_ctor_GRABIK_ARM(BSGrabIKNote* apThis, float afTime, u
 	apThis->fTime = afTime;
 	apThis->pVtable = BSGrabIKNote_vftable;
 	apThis->fGain = afGain;
-	apThis->eArm = (unsigned int)aeArm;
-	apThis->eState = (unsigned int)aeState;
+	apThis->eArm = aeArm;
+	apThis->eState = aeState;
 	apThis->eType = BSAnimNote::BS_ANT_GRABIK;
 	return apThis;
 }
@@ -580,7 +580,7 @@ BSAnimNote* BSAnimNote_ctor(BSAnimNote* apThis, unsigned int aeType, float afTim
 {
 	NiObject_ctor();
 	apThis->fTime = afTime;
-	apThis->eType = (unsigned int)aeType;
+	apThis->eType = aeType;
 	apThis->pVtable = BSAnimNote_vftable;
 	return apThis;
 }

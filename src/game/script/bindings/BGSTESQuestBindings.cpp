@@ -120,9 +120,9 @@ void GameScript_mem_Quest_CompleteQuest(unsigned __int64 apVM, unsigned int auiS
 	TESQuest_SetCompleted(apSelf, 1);
 	unsigned int u142 = apSelf->iFormID;
 	unsigned int questFormIDToTrack = GameScript_GetQuestFormIDToTrack(apVM);
-	if ((unsigned int)questFormIDToTrack == u142)
+	if (questFormIDToTrack == u142)
 	{
-	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_INFO);
+	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
 	}
 }
 }   // namespace ns_GameScript_mem_Quest_CompleteQuest
@@ -528,9 +528,8 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
             uint8_t state = pobjective->cState;
             if (!((uint8_t)(state - 2) <= 3)) {
             bool one = (1 == state);
-            if (one == false) one = (bool)(0);
+            if (!one) one = (bool)(0);
             BGSQuestObjective_SetState(pobjective, one ? QOS_FAILED_DISPLAYED : QOS_FAILED);
-
             }
         } else {
             BGSQuestObjective_SetState(pobjective, QOS_DORMANT);

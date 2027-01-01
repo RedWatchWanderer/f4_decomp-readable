@@ -180,7 +180,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
     if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -255,7 +255,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
         v1 = *(int64_t **)(self + 8);
         if (v1 != nullptr) {
             p_Var2 = (uint64_t *)(uint64_t)(&((IAIWorldLocation *)v1)->QType());
-            v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)((uint8_t *)(BSTSingletonImplicit_QInstance_IAIWorldLocation())), *(unsigned __int64 const *)(p_Var2)))));
+            v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)(BSTSingletonImplicit_QInstance_IAIWorldLocation()), *(unsigned __int64 const *)(p_Var2)))));
             if (v4 != nullptr) {
                 reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(v4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(v1));
             }

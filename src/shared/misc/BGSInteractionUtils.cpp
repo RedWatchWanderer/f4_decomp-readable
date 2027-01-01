@@ -2592,9 +2592,9 @@ void TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor(int64_t self,uin
     if (i >= ((fields::TESFurniture *)self)->MarkersArray_iSize) {
       return;
     }
-    markerEnabled = TESFurniture_GetMarkerEnabled((uint64_t)(self), (uint32_t)(i));
+    markerEnabled = TESFurniture_GetMarkerEnabled((uint64_t)(self), i);
     if (markerEnabled != '\0') {
-      markersArray_pBuffer = CollectMarkerDataFunctor_operator_call((uint64_t)(arFunc), (uint32_t)(i), (uint64_t)((uint64_t)i * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer));
+      markersArray_pBuffer = CollectMarkerDataFunctor_operator_call(arFunc, i, (uint64_t)i * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer);
     }
     ++i;
   } while (markersArray_pBuffer == 1);
@@ -3364,7 +3364,7 @@ CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_ctor(
 {
 	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, arActorKeywordA);
 	unsigned __int64 v0 = arIdentifier.ulIdentifier;
-	apThis->uiMatchedKeywords = (unsigned int)auiMatchedKeywords;
+	apThis->uiMatchedKeywords = auiMatchedKeywords;
 	apThis->Identifier = v0;
 	return apThis;
 }

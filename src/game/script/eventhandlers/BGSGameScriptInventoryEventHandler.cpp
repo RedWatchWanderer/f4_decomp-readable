@@ -207,7 +207,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
@@ -262,7 +262,6 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
 
 // @f4 0x141327600  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:471
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
-
 extern "C" bool TESContainer_ContainerCanHoldType(uint32_t type);
 
 class GameScript
@@ -282,7 +281,7 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
     if (!bvalid)
     {
         uint32_t etype = apFilter->cFormType;
-        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype) != false);
+        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype));
     }
     return bvalid;
 }
@@ -1394,7 +1393,7 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb
     buffer.f2 = 0;
     if (v1 != 0) {
         v3 = v1->iFormID;
-        v2 = (char *)((TESForm *)v1)->GetFormEditorID();
+        v2 = (char *)(v1)->GetFormEditorID();
     }
     else {
         v2 = "<null form>";

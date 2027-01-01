@@ -410,7 +410,7 @@ bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
   else {
     value2 = strlen(_Right);
   }
-  int uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
+  int uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), _Left->_Mysize, (uint64_t)(_Right), (uint64_t)(value2));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char

@@ -262,7 +262,7 @@ void SpellItem::InitItemImpl()
         uiID = (uint32_t)v4;
         if (uiID != 0) {
             v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
-            TESForm::AddCompileIndex(*(unsigned int *)(&uiID), (TESFile *)(v2));
+            TESForm::AddCompileIndex(*&uiID, (TESFile *)(v2));
             v3 = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
             v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
         }

@@ -146,7 +146,7 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apCopyFC)
 {
-    Object* pCopy = (Object*)(RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
+    Object* pCopy = RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0);
     if (pCopy != 0)
     {
         void* result2 = BSFixedString_QString(&pCopy->m10);

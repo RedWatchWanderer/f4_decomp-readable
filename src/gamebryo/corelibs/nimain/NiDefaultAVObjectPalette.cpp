@@ -1070,7 +1070,7 @@ NiDefaultAVObjectPalette* NiDefaultAVObjectPalette_ctor(NiDefaultAVObjectPalette
 {
 	NiObject_ctor();
 	apThis->pVtable = NiDefaultAVObjectPalette_vftable;
-	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(&apThis->k18, (unsigned int)uiHashSize);
+	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(&apThis->k18, uiHashSize);
 	apThis->m_pkScene = pkScene;
 	NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(apThis);
 	return apThis;

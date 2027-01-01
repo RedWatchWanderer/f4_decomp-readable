@@ -101,7 +101,7 @@ void NiPSysFieldModifier_CopyMembers();
 void NiPSysDragFieldModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysFieldModifier_CopyMembers();
-	pkDest->m_bUseDirection = (unsigned char)u50;
+	pkDest->m_bUseDirection = u50;
 	pkDest->m_kDirection_x = u54;
 	pkDest->m_kDirection_y = u58;
 	unsigned int u5c2 = u5c;

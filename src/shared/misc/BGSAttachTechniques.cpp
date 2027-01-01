@@ -3712,7 +3712,7 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
     if (arData.TechniqueSuffix.QLength() != 0)
     {
         NiAVObject* node = BSUtilities::GetObjectByName((NiAVObject*)arData.pRoot, arData.TechniqueSuffix, true, true);
-        NiNode* target = node ? (NiNode*)node->IsNode() : arData.pRoot;
+        NiNode* target = node ? node->IsNode() : arData.pRoot;
         if (target)
         {
             target->DetachChild(arData.pArg);

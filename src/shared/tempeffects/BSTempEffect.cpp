@@ -46,7 +46,7 @@ extern "C" void ITempEffectFactory_RegisterFactory(uint8_t aucType, ITempEffectF
         bTempEffectFactoriesInitialized = 1;
     }
     if (aucType < 0xC) {
-        reinterpret_cast<void**>(&pTempEffectFactoriesA)[aucType] = apFactory;
+        (&pTempEffectFactoriesA)[aucType] = apFactory;
     }
 }
 }   // namespace ns_ITempEffectFactory_RegisterFactory

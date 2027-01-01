@@ -317,7 +317,7 @@ NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, 
 	NiExtraData_ctor();
 	apThis->m_piValue = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
-	NiIntegersExtraData_SetArray(apThis, (unsigned int)uiSize, piValue);
+	NiIntegersExtraData_SetArray(apThis, uiSize, piValue);
 	return apThis;
 }
 }   // namespace ns_NiIntegersExtraData_ctor_uint

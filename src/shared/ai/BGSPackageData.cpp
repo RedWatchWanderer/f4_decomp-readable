@@ -568,7 +568,7 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
     void* pform = TESForm_GetFormByNumericID(self->field10);
     if (pform != nullptr) {
-        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<TESForm*>(pform)->IsReference());
+        TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (pref != nullptr) {
             if ((pref->m_uiRefCount & 0x3FF) != 0) {
                 uint32_t out;
@@ -1240,7 +1240,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
     if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -2570,7 +2570,7 @@ uint8_t BSFixedString_ctor(uint8_t *);
 uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
 {
     *(uint8_t ***)self = (uint8_t **)(&BGSNamedPackageData_IPackageData_vftable);
-    uint8_t *this_00 = (uint8_t *)(self + 8);
+    uint8_t *this_00 = self + 8;
     *(uint64_t *)this_00 = 1;
     if (this_00 > 0) {
         BSFixedString_ctor(this_00);
@@ -2578,9 +2578,9 @@ uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
     *(uint64_t *)(self + 0x10) = 0;
     *(uint8_t ***)self = (uint8_t **)(&BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName);
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint8_t *v1 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    uint8_t *v1 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
     if (v1 != nullptr) {
         v1 = InitializeFields0And8And10(v1);
         *(uint8_t **)(self + 0x10) = v1;
@@ -3000,9 +3000,9 @@ void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *self)
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   self[1] &= 0xfffffffffffffffc;
   *self = (uint64_t)BGSNamedPackageData_IPackageData_vftable;
@@ -5285,7 +5285,7 @@ BGSPackageDataPointerTemplate* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object2* apArg1, void* apSource)
 {
-    BGSPackageDataPointerTemplate* pvalidSource = (BGSPackageDataPointerTemplate*)(RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0));
+    BGSPackageDataPointerTemplate* pvalidSource = RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0);
     void* value12 = 0;
     if (pvalidSource != 0)
     {

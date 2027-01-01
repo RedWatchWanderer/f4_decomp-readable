@@ -446,7 +446,7 @@ void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(lambda_b986022
 
     serrorBuffer.f1 = nullptr;
     serrorBuffer.f2 = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)self->objectID,*(uint64_t *)self->aEventType);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *self->objectID,*(uint64_t *)self->aEventType);
     char *v1 = "";
     if (serrorBuffer.f1 != nullptr) {
         v1 = serrorBuffer.f1;

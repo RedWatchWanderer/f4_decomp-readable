@@ -248,7 +248,7 @@ NiFloatsExtraData* NiFloatsExtraData_ctor_uint(NiFloatsExtraData* apThis, unsign
 	NiExtraData_ctor();
 	apThis->m_pfValue = 0;
 	apThis->pVtable = NiFloatsExtraData_vftable;
-	NiFloatsExtraData_SetArray(apThis, (unsigned int)uiSize, pfValue);
+	NiFloatsExtraData_SetArray(apThis, uiSize, pfValue);
 	return apThis;
 }
 }   // namespace ns_NiFloatsExtraData_ctor_uint

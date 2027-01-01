@@ -5602,7 +5602,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (u202)
 	{
 	unsigned char created = TESForm_IsCreated(u202);
-	if ((unsigned char)created)
+	if (created)
 	{
 	Type* v1 = pSaveLoadGame;
 	if (!v1 || !((unsigned char)(v1->u360 >> 1) & 1))
@@ -5615,7 +5615,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (apItem)
 	{
 	unsigned char created2 = TESForm_IsCreated(apItem);
-	if ((unsigned char)created2)
+	if (created2)
 	{
 	Type* v2 = pSaveLoadGame;
 	if (!v2 || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
@@ -6957,7 +6957,7 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
 	apThis->pVtable = ExtraFactionChanges_vftable;
-	apThis->bRemoveCrimeFaction = (unsigned char)arOther->bRemoveCrimeFaction;
+	apThis->bRemoveCrimeFaction = arOther->bRemoveCrimeFaction;
 	BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(&apThis->FactionChangesA, &arOther->k20);
 	apThis->pCrimeFaction = arOther->pCrimeFaction;
 	return apThis;
@@ -12166,7 +12166,7 @@ unsigned char ExtraInteraction::ShouldSave(unsigned __int64 apRef)
 	kLocal18.u0 = 1;
 	kLocalm18.breturn = &kLocal18;
 	BSTArray_ForEach_lambda_4842ca24(&k18, &kLocalm18);
-	return (unsigned char)kLocal18.u0;
+	return kLocal18.u0;
 	}
 	return 0;
 }

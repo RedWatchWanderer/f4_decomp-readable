@@ -497,10 +497,10 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int aeTargetD
 {
 	Local8 kLocal8;
 	unsigned int u102 = PackageTarget_GetTargType(apThis->u10);
-	if ((unsigned int)u102 == 5)
+	if (u102 == 5)
 	{
 	unsigned int u103 = PackageTarget_GetTargInterruptData(apThis->u10);
-	if ((unsigned int)u103 == (unsigned int)aeTargetData)
+	if (u103 == aeTargetData)
 	{
 	PackageTarget_SetTargType(apThis->u10, PTT_REFERENCE);
 	unsigned __int64 u104 = apThis->u10;
@@ -893,9 +893,9 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *self)
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   self[2] &= 0xfffffffffffffffc;
   *self = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;

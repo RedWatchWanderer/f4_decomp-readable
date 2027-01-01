@@ -374,7 +374,7 @@ void TESFile_OpenTES_char(TESFile*, void*, void*, unsigned int, unsigned char);
 
 void TESFile::OpenTES(unsigned int accessmode, bool lock)
 {
-	TESFile_OpenTES_char(this, &k174, &m_Filename, (unsigned int)accessmode, (unsigned char)((unsigned char)lock));
+	TESFile_OpenTES_char(this, &k174, &m_Filename, accessmode, (unsigned char)lock);
 }
 }   // namespace ns_TESFile_OpenTES
 
@@ -1034,7 +1034,7 @@ void TESFile_SetCompileIndex(uint64_t self,uint8_t acIndex)
   if (((*(uint64_t *)&((fields::TESFile *)self)->m_pFile == 0) || (BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS == 0)) || (acIndex == 0xfe)) {
     return;
   }
-  BSFile_SetPageCache((uint64_t)(*(uint64_t *)&((fields::TESFile *)self)->m_pFile), (uint64_t)(BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS), (uint64_t)(acIndex));
+  BSFile_SetPageCache(*(uint64_t *)&((fields::TESFile *)self)->m_pFile, BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS, (uint64_t)(acIndex));
 }
 }   // namespace ns_TESFile_SetCompileIndex
 
@@ -3163,7 +3163,7 @@ uint64_t TESFile_CloseForm(layout::TESFile* self)
 namespace ns_TESFile_GetMaster {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt334By1(const layout::TESFile* fields) {
-    return static_cast<uint32_t>(fields->m_Flags) & 0x1;
+    return fields->m_Flags & 0x1;
 }
 }   // namespace ns_TESFile_GetMaster
 
@@ -8193,10 +8193,10 @@ struct NiTArray_unsigned_int_NiTMallocInterface_unsigned_int{void* vtable;unsign
                     m_usESize--;
                 }
             }
-            m_usSize = (unsigned short)uiMaxSize;
+            m_usSize = uiMaxSize;
         }
         unsigned* pSaveBase = m_pBase;
-        m_usMaxSize = (unsigned short)uiMaxSize;
+        m_usMaxSize = uiMaxSize;
         if (uiMaxSize > 0)
         {
             m_pBase = (unsigned*)NiMalloc_uint64(size_t(m_usMaxSize)*sizeof(unsigned));

@@ -513,8 +513,8 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
                         BSTArrayBase_dtor((void*)&object->base);
                         BSTArrayHeapAllocator_dtor((void*)&object->allocator);
                         if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                     }
                     entry->pNext = 0;
                 }

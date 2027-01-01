@@ -381,7 +381,7 @@ void NiBoolInterpolator_SetPoseValue(layout::NiBoolInterpolator* self, uint8_t b
         return;
     }
     self->m_spBoolData.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;

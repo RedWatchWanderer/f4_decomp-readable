@@ -359,8 +359,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 	{
 	return 0;
 	}
-	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
-
+	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -369,8 +368,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
 	if (r4)
 	{
-	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
-
+	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
 	return 0;
 }

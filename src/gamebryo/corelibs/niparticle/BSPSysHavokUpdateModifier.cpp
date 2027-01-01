@@ -370,7 +370,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value4);
             return NiPSysModifier_dtor(self);
         }
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x38);
             *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
@@ -394,7 +394,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(self);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x38);
         *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);

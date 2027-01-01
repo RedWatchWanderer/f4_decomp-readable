@@ -257,10 +257,10 @@ void TES::InitializeWater()
     bool v3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem == 0;
     MemoryContextScope ctx0(0x22);
     if (v3) {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem = TESWaterSystem_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem = TESWaterSystem_ctor(&BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer);
     }
     if (BSTSingletonSDMBase_pinstanceS_BGSAutoWater == 0) {
-        BSTSingletonSDMBase_pinstanceS_BGSAutoWater = BGSAutoWater_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BGSAutoWater = BGSAutoWater_ctor(&BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer);
     }
 }
 }   // namespace ns_TES_InitializeWater

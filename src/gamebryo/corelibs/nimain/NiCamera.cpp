@@ -957,8 +957,8 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&kPt;
-    float * a2 = (float *)&fBx;
-    float * a3 = (float *)&fBy;
+    float * a2 = &fBx;
+    float * a3 = &fBy;
     float v1;
 
     float v2 = *(float *)a1 * *(float *)(self + 0x150) + *(float *)(a1 + 4) * *(float *)(self + 0x154) + *(float *)(a1 + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);

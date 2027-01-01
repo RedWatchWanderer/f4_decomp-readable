@@ -512,20 +512,20 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 void NavMeshArray::RemoveNavMeshByIndexInternal(unsigned int auiIndex)
 {
 	unsigned char tryLockExpiredNavMeshesForWrite = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
-	if ((unsigned char)tryLockExpiredNavMeshesForWrite)
+	if (tryLockExpiredNavMeshesForWrite)
 	{
-	BSTArray_Remove_NavMesh(this, (unsigned int)auiIndex, 1);
+	BSTArray_Remove_NavMesh(this, auiIndex, 1);
 	BSPathing_UnlockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
 	return;
 	}
-	unsigned __int64 v0 = NavMeshes_pBuffer->a0[(unsigned __int64)((unsigned int)auiIndex)];
+	unsigned __int64 v0 = NavMeshes_pBuffer->a0[(unsigned __int64)(auiIndex)];
 	unsigned __int64 v1 = v0;
 	if (v0)
 	{
 	v1 = v0 + 0x28;
 	}
 	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
-	BSTArray_Remove_NavMesh(this, (unsigned int)auiIndex, 1);
+	BSTArray_Remove_NavMesh(this, auiIndex, 1);
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal
 

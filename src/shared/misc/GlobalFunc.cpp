@@ -134,7 +134,7 @@ int GetHighestPriority(NiAVObject* apRoot, NiAVObject* apObj)
 	if (!controller)
 		return 0;
 
-	int count = (uint16_t)controller->count;
+	int count = controller->count;
 	uint16_t index = 0;
 	if (count <= 0)
 		return 0;
@@ -149,7 +149,7 @@ int GetHighestPriority(NiAVObject* apRoot, NiAVObject* apObj)
 			return controller->entries[index].priority;
 		}
 		++index;
-	} while ((uint16_t)index < count);
+	} while (index < count);
 
 	return 0;
 }

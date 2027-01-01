@@ -85,13 +85,13 @@ void NiLinPosKey_Insert();
 
 void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
 }
 
 // @f4 0x141c4f250  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:155

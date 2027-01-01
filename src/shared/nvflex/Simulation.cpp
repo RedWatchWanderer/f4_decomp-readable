@@ -2145,7 +2145,7 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_Simulation(self, iindex, 1, aValue);
     }

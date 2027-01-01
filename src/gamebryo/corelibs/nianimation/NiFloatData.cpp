@@ -214,7 +214,7 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes + (int64_t)*(int *)(self + 0x20) * 8))(*(int64_t *)(self + 0x18));
     }
     if (!(((a1 == nullptr) || (uiNumKeys == 0)) || (a3 == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes + (int)a3);
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes + (int)a3);
         *(uint32_t *)(self + 0x10) = uiNumKeys;
         *(uint8_t **)(self + 0x18) = a1;
         *(uint32_t *)(self + 0x20) = a3;

@@ -250,7 +250,7 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSpl
 	NiBSplineInterpolator_ctor(apThis, pkData, pkBasisData);
 	apThis->m_fFloatValue = 0;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
-	apThis->m_kFloatCPHandle = (unsigned int)kFloatCPHandle;
+	apThis->m_kFloatCPHandle = kFloatCPHandle;
 	return apThis;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData

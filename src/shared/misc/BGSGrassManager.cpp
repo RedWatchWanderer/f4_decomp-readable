@@ -177,9 +177,9 @@ void BGSGrassManager_dtor(uint8_t *self)
     uint8_t *v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
     if (v3 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
     }
     etMemContextS = w_v2.v;
     int64_t *v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
@@ -187,8 +187,8 @@ void BGSGrassManager_dtor(uint8_t *self)
         v1 = v4 + 1;
         decref_19(v1, v4);
     }
-    BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));
+    BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor (self + 0x40);
+    BSTScatterTableBase_dtor_GrassType (self + 0x10);
     BSTSingletonSDMBase_pinstanceS_BGSGrassManager = 0;
 }
 }   // namespace ns_BGSGrassManager_dtor
@@ -607,7 +607,7 @@ extern uint32_t uGridsToLoad_uValue_str;
 // src: PC_PDB_2019 0x140191d60
 void BGSGrassManager::UpdateGrassRadius() {
     fGrassRadius = fGrassStartFadeDistance_uValue_str + fGrassFadeRange_uValue_str;
-    float limit = (float)(int64_t)(uint32_t)(uGridsToLoad_uValue_str << 12);
+    float limit = (float)(int64_t)(uGridsToLoad_uValue_str << 12);
     if (fGrassRadius > limit) fGrassRadius = limit;
     float ffadedist = fGrassStartFadeDistance_uValue_str;
     if (ffadedist > fGrassRadius) ffadedist = fGrassRadius;
@@ -685,12 +685,12 @@ unsigned int ReadFromBuffer(unsigned __int64 apInBufferEnd, Arg1* arpInBufferCur
 	unsigned __int64 v0 = arpInBufferCursor->u0;
 	if (v0 < apInBufferEnd)
 	{
-	unsigned int uiread = (unsigned int)auiToRead;
-	if (((unsigned __int64)((unsigned int)auiToRead) + v0) > apInBufferEnd)
+	unsigned int uiread = auiToRead;
+	if (((unsigned __int64)(auiToRead) + v0) > apInBufferEnd)
 	{
 	uiread = (unsigned int)apInBufferEnd - (unsigned int)v0;
 	}
-	memcpy_s((void*)apOutBuffer, (unsigned int)auiToRead, (const void*)v0, uiread);
+	memcpy_s((void*)apOutBuffer, auiToRead, (const void*)v0, uiread);
 	arpInBufferCursor->u0 += (unsigned __int64)uiread;
 	return uiread;
 	}
@@ -4040,7 +4040,7 @@ void BSResource_EntryDBBase_Demand_BSModelDB_char(unsigned __int64, unsigned int
 
 void BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BSModelDB_char(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_BSModelDB_char(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID
 

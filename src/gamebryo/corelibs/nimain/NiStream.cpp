@@ -675,9 +675,9 @@ void NiStream::ReadLinkID()
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
 	unsigned int r1 = v1->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)r1 != 0xffffffff)
+	if (r1 != 0xffffffff)
 	{
-	Elem4_8* v3 = (Elem4_8*)&((Elem4_8*)v1->k0.data)[(unsigned __int64)((unsigned int)r1)];
+	Elem4_8* v3 = &((Elem4_8*)v1->k0.data)[(unsigned __int64)(r1)];
 	if (v3)
 	{
 	unsigned int v4 = uiLinkID.u0;
@@ -2684,7 +2684,7 @@ Object* BSTSmallArray_NiObjectGroup_4_ctor(Object* apThis, unsigned int auiReser
 	BSTArrayBase_ctor(&apThis->k28);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, (unsigned int)auiReserveSize, 8);
+	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, auiReserveSize, 8);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_NiObjectGroup_4_ctor
@@ -6024,7 +6024,7 @@ struct NiTMapItem_char_ptr_unsigned_short
 void NiTMapBase_SetValue_ushort(void*, NiTMapItem_char_ptr_unsigned_short* pkItem, unsigned __int64 key, unsigned short val)
 {
 	pkItem->m_key = key;
-	pkItem->m_val = (unsigned short)val;
+	pkItem->m_val = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_ushort
 

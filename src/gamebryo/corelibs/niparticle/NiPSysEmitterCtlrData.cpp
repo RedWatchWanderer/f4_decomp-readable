@@ -414,7 +414,7 @@ void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(NiBoolKey * pkKeys, unsigne
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes + (int64_t)*(int *)(self + 0x38) * 8))(*(int64_t *)(self + 0x30));
     }
     if (!((a1 == nullptr) || (uiNumKeys == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes_30 + (int)a3);
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes_30 + (int)a3);
         *(uint32_t *)(self + 0x28) = uiNumKeys;
         *(uint8_t **)(self + 0x30) = a1;
         *(uint32_t *)(self + 0x38) = a3;

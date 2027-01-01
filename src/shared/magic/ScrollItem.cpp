@@ -588,7 +588,7 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 // @f4 0x14007d120  shared/magic/SpellItem.h:169
 namespace ns_SpellItem_GetData_ScrollItem {
 struct SpellItem { char m_pad[1]; };
-SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(self + 0x108); }
+SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return self + 0x108; }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
 // @f4 0x14007d130  shared/magic/SpellItem.h:170

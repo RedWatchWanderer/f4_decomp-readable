@@ -2192,14 +2192,14 @@ void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout
 {
   apData->iFlags = self->iFlags;
   *reinterpret_cast<uint32_t*>(&apData->fBaseCost) = *reinterpret_cast<uint32_t*>(&self->fBaseCost);
-  apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)(uint32_t)self->uiAssociatedForm);
-  apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiAssociatedSkill);
-  apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiResistVariable);
+  apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)self->uiAssociatedForm);
+  apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiAssociatedSkill);
+  apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiResistVariable);
   apData->iNumCounterEffects = self->iNumCounterEffects;
-  apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)(uint32_t)self->uiLight);
+  apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)self->uiLight);
   *reinterpret_cast<uint32_t*>(&apData->fTaperWeight) = *reinterpret_cast<uint32_t*>(&self->fTaperWeight);
-  apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEffectShader);
-  apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEnchantEffect);
+  apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)self->uiEffectShader);
+  apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)self->uiEnchantEffect);
   apData->iMinimumSkill = self->iMinimumSkill;
   apData->iSpellmakingArea = self->iSpellmakingArea;
   *reinterpret_cast<uint32_t*>(&apData->fSpellmakingChargeTime) = *reinterpret_cast<uint32_t*>(&self->fSpellmakingChargeTime);
@@ -2207,24 +2207,24 @@ void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout
   *reinterpret_cast<uint32_t*>(&apData->fTaperDuration) = *reinterpret_cast<uint32_t*>(&self->fTaperDuration);
   *reinterpret_cast<uint32_t*>(&apData->fSecondaryAVWeight) = *reinterpret_cast<uint32_t*>(&self->fSecondaryAVWeight);
   apData->eArchetype = self->eArchetype;
-  apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiPrimaryAV);
-  apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)(uint32_t)self->uiProjectileBase);
-  apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)(uint32_t)self->uiExplosion);
+  apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiPrimaryAV);
+  apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)self->uiProjectileBase);
+  apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)self->uiExplosion);
   apData->eCastingType = self->eCastingType;
   apData->eDelivery = self->eDelivery;
-  apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiSecondaryAV);
-  apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiCastingArt);
-  apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiHitEffectArt);
-  apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)(uint32_t)self->uiImpactDataSet);
+  apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiSecondaryAV);
+  apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiCastingArt);
+  apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiHitEffectArt);
+  apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)self->uiImpactDataSet);
   *reinterpret_cast<uint32_t*>(&apData->fSkillUsageMult) = *reinterpret_cast<uint32_t*>(&self->fSkillUsageMult);
-  apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)(uint32_t)self->uiDualCastData);
+  apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)self->uiDualCastData);
   *reinterpret_cast<uint32_t*>(&apData->fDualCastScale) = *reinterpret_cast<uint32_t*>(&self->fDualCastScale);
-  apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiEnchantEffectArt);
-  apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiHitVisuals);
-  apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiEnchantVisuals);
-  apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)(uint32_t)self->uiEquipAbility);
-  apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)(uint32_t)self->uiImageSpaceMod);
-  apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)(uint32_t)self->uiPerk);
+  apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiEnchantEffectArt);
+  apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)self->uiHitVisuals);
+  apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)self->uiEnchantVisuals);
+  apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)self->uiEquipAbility);
+  apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)self->uiImageSpaceMod);
+  apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)self->uiPerk);
   apData->eCastingSoundLevel = self->eCastingSoundLevel;
   *reinterpret_cast<uint32_t*>(&apData->fAIScore) = *reinterpret_cast<uint32_t*>(&self->fAIScore);
   *reinterpret_cast<uint32_t*>(&apData->fAIDelayTime) = *reinterpret_cast<uint32_t*>(&self->fAIDelayTime);
@@ -2359,12 +2359,12 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsign
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
+	v1->u0 = aP0;
 	v1->u8 = aP1;
 	}
 	}

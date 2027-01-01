@@ -332,7 +332,7 @@ extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, layou
     void* p = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 2, v2);
     uint8_t b;
     if (p != nullptr) {
-        b = static_cast<uint8_t>((static_cast<uint8_t>(reinterpret_cast<Inner*>(p)->unk08) >> 1) & 1);
+        b = static_cast<uint8_t>((reinterpret_cast<Inner*>(p)->unk08 >> 1) & 1);
     } else {
         b = 1;
     }
@@ -846,19 +846,19 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, A
 	if (apArg1->rParams->rProcessingActor->pCurrentProcess)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel(ractor);
-	if ((unsigned int)processLevel)
+	if (processLevel)
 	{
-	if ((unsigned int)processLevel != 1)
+	if (processLevel != 1)
 	{
-	if (((unsigned int)processLevel + 0xfffffffe) > 1)
+	if ((processLevel + 0xfffffffe) > 1)
 	{
-	return (unsigned int)processLevel + 0xfffffffe;
+	return processLevel + 0xfffffffe;
 	}
-	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
+	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, auiArg2);
 	}
-	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
+	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, auiArg2);
 	}
-	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
+	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, auiArg2);
 	v1 = processHigh;
 	}
 	return v1;

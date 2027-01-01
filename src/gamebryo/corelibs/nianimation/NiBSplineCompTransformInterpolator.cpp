@@ -143,7 +143,7 @@ void NiBSplineTransformInterpolator_ctor_NiBSplineData(Object*, unsigned __int64
 
 Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64 pkData, unsigned __int64 kTransCPHandle, unsigned __int64 kRotCPHandle, unsigned int kScaleCPHandle, unsigned __int64 pkBasisData)
 {
-	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, pkData, kTransCPHandle, kRotCPHandle, (unsigned int)kScaleCPHandle, pkBasisData);
+	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, pkData, kTransCPHandle, kRotCPHandle, kScaleCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompTransformInterpolator_vftable;
 	apThis->u60 = 0x7f7fffff7f7fffff;
 	apThis->u68 = 0x7f7fffff7f7fffff;

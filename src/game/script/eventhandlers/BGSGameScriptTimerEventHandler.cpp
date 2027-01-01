@@ -186,7 +186,7 @@ uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
@@ -6380,10 +6380,10 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->uiTargetTime;

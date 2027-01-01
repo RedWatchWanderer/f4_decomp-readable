@@ -67,9 +67,9 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
             *(uint64_t*)(pkDest + 0x128) = (uint64_t)v0;
             if (t2 != (uint64_t)0) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
                 if (interlockedDecrement == 0) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
                 }
             }
         }
@@ -78,7 +78,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
         v1 = (uint8_t*)t5;
     } else {
         v1 = self;

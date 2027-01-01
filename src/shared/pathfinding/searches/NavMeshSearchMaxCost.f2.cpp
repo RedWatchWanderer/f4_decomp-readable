@@ -293,7 +293,7 @@ unsigned char BSNavmeshSearchFilters_CanCrossEdge();
 unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
 	unsigned char canCrossEdge = BSNavmeshSearchFilters_CanCrossEdge();
-	if ((unsigned char)canCrossEdge)
+	if (canCrossEdge)
 	{
 	float v0 = apArg1->fCostUpToFromNode + apArg2->f0;
 	if ((v0) < apThis->MaxCostFilter)

@@ -872,9 +872,9 @@ struct BGSServedTime
 
 BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int aiCrimegold, unsigned __int64 apCrimeGroup, unsigned __int64 apLocation, unsigned int aiDaysinJail)
 {
-	apThis->iCrimeGold = (unsigned int)aiCrimegold;
+	apThis->iCrimeGold = aiCrimegold;
 	apThis->pCrimeGroup = apCrimeGroup;
-	apThis->iDaysInJail = (unsigned int)aiDaysinJail;
+	apThis->iDaysInJail = aiDaysinJail;
 	apThis->pLocation = apLocation;
 	return apThis;
 }

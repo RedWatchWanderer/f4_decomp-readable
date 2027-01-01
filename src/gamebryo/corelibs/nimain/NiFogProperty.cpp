@@ -123,7 +123,7 @@ void NiProperty_CopyMembers();
 void NiFogProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)u28;
+	pkDest->m_uFlags = u28;
 	pkDest->m_fDepth = u2c;
 	pkDest->m_kNearColor_r = u30;
 	pkDest->m_kNearColor_g = u34;

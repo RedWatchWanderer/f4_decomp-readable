@@ -78,7 +78,7 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 {
 	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&pkDest->k150, m_kChildRevID_m_usSize);
 	NiNode_CopyMembers(this, pkDest, kCloning);
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned int u1442 = m_iIndex;
 	pkDest->m_iIndex = u1442;
 }

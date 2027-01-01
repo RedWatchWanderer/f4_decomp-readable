@@ -219,7 +219,7 @@ void LoadedAreaBound_Clear(int64_t self)
 {
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
   for (uint32_t i = 0; i < 6; ++i) {
-    LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
+    LoadedAreaBound_ClearBound((uint64_t)(self),i);
   }
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
@@ -228,7 +228,7 @@ void LoadedAreaBound_Clear(int64_t self)
   LoadedAreaBound_MinExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MinExtent_z = NiPoint3_ZERO_z;
   if (LoadedAreaBound_HitListS != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&LoadedAreaBound_HitListS)));
+    BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uintptr_t>(&LoadedAreaBound_HitListS));
     LoadedAreaBound_HitListS_iSize = 0;
   }
 }

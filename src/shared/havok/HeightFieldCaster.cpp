@@ -4086,7 +4086,7 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer(uint64_t self
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount * 0x18, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer
 
@@ -4101,7 +4101,7 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy(ui
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount << 4, (uint64_t)(0), (uint64_t)(0));
 }
 
 // @f4 0x140066540  bscore/bstbtree.h:401

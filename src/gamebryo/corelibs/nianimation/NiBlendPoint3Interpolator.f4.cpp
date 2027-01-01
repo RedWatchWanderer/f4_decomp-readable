@@ -38,9 +38,9 @@ NiObject * NiBlendPoint3Interpolator::CreateObject()
     bool v3 = MemoryManager_Instance_uiinitFence != 2;
     MemoryContextScope ctx0(0x74);
     if (v3) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint8_t *self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
+    uint8_t *self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     if (self != nullptr) {
         NiBlendInterpolator_ctor(self);
         *(uint8_t ***)self = (uint8_t **)(&NiBlendPoint3Interpolator_vftable);

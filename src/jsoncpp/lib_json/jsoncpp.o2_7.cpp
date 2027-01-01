@@ -8,7 +8,7 @@ void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int
 
 unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	Json_valueToString_int64(auiArg0, (int)((unsigned int)auiArg1), auiArg2, auiArg3, 0);
+	Json_valueToString_int64(auiArg0, (int)(auiArg1), auiArg2, auiArg3, 0);
 	return auiArg0;
 }
 

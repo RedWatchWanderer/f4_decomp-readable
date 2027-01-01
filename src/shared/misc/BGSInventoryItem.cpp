@@ -354,7 +354,7 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object_1401a5760* result2 = (Object_1401a5760*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    Object_1401a5760* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     Object_1401a5760* value5;
     if (result2 != 0)
     {
@@ -401,7 +401,7 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object_1401a5760* result5 = (Object_1401a5760*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+        Object_1401a5760* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         Object_1401a5760* value17;
         if (result5 != 0)
         {
@@ -5714,7 +5714,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
-	apThis->iValue += ((unsigned int)formValue * u202);
+	apThis->iValue += (formValue * u202);
 	return BSContainer::Continue;
 }
 }   // namespace ns_GetValueFunctor_operator_call

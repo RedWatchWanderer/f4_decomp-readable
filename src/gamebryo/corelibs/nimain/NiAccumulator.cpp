@@ -87,7 +87,7 @@ void NiAccumulator_StartAccumulating(UnkObject* self, void* pkCamera) {
 // @f4 0x141bda650  gamebryo/corelibs/nimain/NiAccumulator.cpp:35
 void NiAccumulator_FinishAccumulating(void* rcx)
 {
-    *(void* *)&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
+    *&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
 }
 
 // @f4 0x141bda660  gamebryo/corelibs/nimain/NiAccumulator.cpp:40

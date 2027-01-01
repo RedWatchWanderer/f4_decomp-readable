@@ -117,7 +117,7 @@ struct Cls {
 extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
+    kStream->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
     layout::NiBinaryStream* rbx = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);

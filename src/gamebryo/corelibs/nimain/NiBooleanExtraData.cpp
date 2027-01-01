@@ -34,7 +34,7 @@ void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned char u182 = m_bValue;
-	pDest->m_bValue = (unsigned char)u182;
+	pDest->m_bValue = u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 

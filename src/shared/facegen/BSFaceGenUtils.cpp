@@ -1391,8 +1391,8 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 apSc
 	BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor processUpdateFaceCustomizationTextures;
 	BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
 	processUpdateFaceCustomizationTextures.pNPC = apNPC;
-	processUpdateFaceCustomizationTextures.bForceNewTextures = (unsigned char)((unsigned char)abForceNewTextures);
-	processUpdateFaceCustomizationTextures.bUpdateTextureFilenamesOnly = (unsigned char)((unsigned char)abUpdateTextureFilenamesOnly);
+	processUpdateFaceCustomizationTextures.bForceNewTextures = (unsigned char)abForceNewTextures;
+	processUpdateFaceCustomizationTextures.bUpdateTextureFilenamesOnly = (unsigned char)abUpdateTextureFilenamesOnly;
 	BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(apScene, &processUpdateFaceCustomizationTextures);
 	BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 }
@@ -1753,7 +1753,7 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *apActor)
   processUpdateFaceCustomizationTextures.bForceNewTextures = false;
   processUpdateFaceCustomizationTextures.bUpdateTextureFilenamesOnly = false;
   uint64_t value1 = (uint64_t)((Actor *)apActor)->Get3D();
-  BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor((uint64_t)(value1), (uint64_t)(&processUpdateFaceCustomizationTextures));
+  BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(value1, (uint64_t)(&processUpdateFaceCustomizationTextures));
 }
 }   // namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor
 

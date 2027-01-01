@@ -306,7 +306,7 @@ uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_
   uint8_t auStackX_8 [8];
 
   uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(5000));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(5000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *self = (uint64_t)NiPSysColliderManager_vftable;
   self[6] = pkColliders;

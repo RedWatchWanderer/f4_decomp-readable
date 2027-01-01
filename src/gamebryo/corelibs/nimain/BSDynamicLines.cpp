@@ -126,7 +126,7 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     BSGeometry::LoadBinary(kStream);
 
     NiBinaryStream* stream = kStream.m_pkIstr;
-    uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void *)((void*)&uiDynamicDataSize), 4);
+    uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void*)&uiDynamicDataSize, 4);
     stream->m_uiAbsoluteCurrentPos += read;
 
     uint32_t size = uiDynamicDataSize;

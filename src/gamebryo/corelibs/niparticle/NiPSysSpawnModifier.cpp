@@ -43,10 +43,10 @@ void NiPSysModifier_CopyMembers();
 void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->m_usNumSpawnGenerations = (unsigned short)apThis->u30;
+	pkDest->m_usNumSpawnGenerations = apThis->u30;
 	pkDest->m_fPercentageSpawned = apThis->m_fPercentageSpawned;
-	pkDest->m_usMinNumToSpawn = (unsigned short)apThis->u38;
-	pkDest->m_usMaxNumToSpawn = (unsigned short)apThis->u3a;
+	pkDest->m_usMinNumToSpawn = apThis->u38;
+	pkDest->m_usMaxNumToSpawn = apThis->u3a;
 	pkDest->m_fSpawnSpeedChaos = apThis->m_fSpawnSpeedChaos;
 	pkDest->m_fSpawnDirChaos = apThis->m_fSpawnDirChaos;
 	pkDest->m_fLifeSpan = apThis->m_fLifeSpan;

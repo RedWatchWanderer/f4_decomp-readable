@@ -2218,9 +2218,8 @@ unsigned char BSGeometrySegmentData::IsSubSegmentCuttable(unsigned char auiSegme
 	unsigned __int64 u102 = spSharedData;
 	if (u102)
 	{
-	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, (((unsigned char)auiSegmentIndex << 8) | (unsigned char)auiSubSegmentIndex) << 8);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, ((auiSegmentIndex << 8) | auiSubSegmentIndex) << 8);
 	return operator_ne_char_BSFixedString(segmentBoneName, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-
 	}
 	return 1;
 }

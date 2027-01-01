@@ -1851,7 +1851,7 @@ struct Data
 bool MagicItem_IsAutoCalc(uint8_t* self)
 {
     uint64_t t0 = *(uint64_t*)(self);
-    Data* data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    Data* data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)t0 + 0x400))(self);
     return !data->IsFlagSet(0);
 }
 }   // namespace ns_MagicItem_IsAutoCalc
@@ -2168,8 +2168,8 @@ struct vc0 {
 
 void TESForm_LoadEdit(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Load();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Load();
 }
 
 // @f4 0x14006b0e0  shared/formcomponents/TESForm.h:290

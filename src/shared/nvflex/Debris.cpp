@@ -929,25 +929,25 @@ uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_
 {
     uint64_t v0;
     ((void (*)())imp_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ)();
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x88) = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)std_basic_filebuf_char_std_char_traits_char_vftable;
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x81) = (uint8_t)0x0;
+    *((uint8_t*)self + 0x88) = (uint8_t)0x0;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)std_basic_filebuf_char_std_char_traits_char_vftable;
+    *((uint8_t*)self + 0x81) = (uint8_t)0x0;
     ((void (*)(uint64_t))imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ)(self);
     if (_File != (uint64_t)0) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x38) = _File;
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x40) = _File;
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (_File + (uint64_t)0x10);
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20) = (_File + (uint64_t)0x10);
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x50) = (_File + (uint64_t)8);
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58) = (_File + (uint64_t)8);
+        *(uint64_t*)((uint8_t*)self + 0x38) = _File;
+        *(uint64_t*)((uint8_t*)self + 0x40) = _File;
+        *(uint64_t*)((uint8_t*)self + 0x18) = (_File + (uint64_t)0x10);
+        *(uint64_t*)((uint8_t*)self + 0x20) = (_File + (uint64_t)0x10);
+        *(uint64_t*)((uint8_t*)self + 0x50) = (_File + (uint64_t)8);
+        *(uint64_t*)((uint8_t*)self + 0x58) = (_File + (uint64_t)8);
         v0 = _File;
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x90) = v0;
+    *(uint64_t*)((uint8_t*)self + 0x90) = v0;
     uint32_t t0 = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x78) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x84) = t0;
+    *(uint64_t*)((uint8_t*)self + 0x78) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0x84) = t0;
     return self;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor
@@ -1026,14 +1026,14 @@ uint64_t std_basic_ostream_Sentry_base_ctor(_Sentry_base* self, uint8_t* _Ostr)
     uint64_t r6;
     self->_Myostr = reinterpret_cast<basic_ostream_char*>(_Ostr);
     uint64_t t0 = *(uint64_t*)(_Ostr);
-    int32_t t1 = *(int32_t*)((uint8_t*)(uint8_t*)t0 + 0x4);
+    int32_t t1 = *(int32_t*)((uint8_t*)t0 + 0x4);
     uint64_t r2 = ((uint64_t (*)(uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t1 + (uint64_t)_Ostr));
     if (r2 != (uint64_t)0) {
         t3 = self->_Myostr;
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        t5 = *(int32_t*)((uint8_t*)(uint8_t*)t4 + 0x4);
+        t4 = *(uint64_t*)((uint8_t*)t3);
+        t5 = *(int32_t*)((uint8_t*)t4 + 0x4);
         r6 = ((uint64_t (*)(uint64_t, uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t5 + reinterpret_cast<uint64_t>(t3)), reinterpret_cast<uint64_t>(t3));
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x8))(r6);
+        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)r6) + 0x8))(r6);
     }
     return (uint64_t)self;
 }
@@ -2055,7 +2055,7 @@ void std::basic_string<char, std::char_traits_char, std::allocator<char> >::_Cha
     char* data = reinterpret_cast<char*>(this);
     if (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x18) >= 0x10)
         data = *reinterpret_cast<char**>(this);
-    memset(data + off, static_cast<int>(static_cast<signed char>(_Ch)), static_cast<size_t>(_Count));
+    memset(data + off, static_cast<int>(static_cast<signed char>(_Ch)), _Count);
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign
 
@@ -2115,8 +2115,8 @@ extern uint8_t* imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ;
 void std_basic_filebuf_char_std_char_traits_char_Init(uint8_t* self, uint8_t* _File, int32_t _Which)
 {
     uint8_t* v0;
-    *(uint8_t*)(self + 0x81) = (uint8_t)0x0;
-    *(uint8_t*)(self + 0x88) = (uint8_t)((uint32_t)_Which == 1);
+    *(self + 0x81) = (uint8_t)0x0;
+    *(self + 0x88) = (uint8_t)((uint32_t)_Which == 1);
     ((void (*)())imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ)();
     if ((uint64_t)_File != (uint64_t)0) {
         *(uint64_t*)(self + 0x38) = (uint64_t)_File;

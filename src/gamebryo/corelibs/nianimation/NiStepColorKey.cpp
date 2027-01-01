@@ -72,13 +72,13 @@ void NiStepColorKey_Insert();
 
 void NiStepColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Equal_address;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Insert;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Equal_address;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Insert;
 }
 
 // @f4 0x141c507b0  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:128

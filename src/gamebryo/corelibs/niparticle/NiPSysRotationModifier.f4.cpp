@@ -111,8 +111,8 @@ NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apTh
 	apThis->m_kInitialAxis_x = kInitialAxis->x;
 	apThis->m_kInitialAxis_y = kInitialAxis->y;
 	apThis->m_kInitialAxis_z = kInitialAxis->z;
-	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)bRandomInitialAxis);
-	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)bRandomRotSpeedSign);
+	apThis->m_bRandomInitialAxis = (unsigned char)bRandomInitialAxis;
+	apThis->m_bRandomRotSpeedSign = (unsigned char)bRandomRotSpeedSign;
 	return apThis;
 }
 }   // namespace ns_NiPSysRotationModifier_ctor_char

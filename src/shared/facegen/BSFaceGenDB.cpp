@@ -10759,7 +10759,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10807,7 +10807,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;

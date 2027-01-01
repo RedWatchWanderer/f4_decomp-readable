@@ -98,7 +98,7 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
     }
     if (m_spBasisData != 0)
     {
-        NiObject* result3 = (NiObject*)(NiObject_CreateSharedClone(m_spBasisData, kCloning));
+        NiObject* result3 = NiObject_CreateSharedClone(m_spBasisData, kCloning);
         if (pkDest->m_spBasisData != (void*)result3)
         {
             NiBSplineBasisData* value9 = pkDest->m_spBasisData;
@@ -189,7 +189,6 @@ struct NiBSplineInterpolator
 
 class NiBSplineData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -225,7 +224,6 @@ public:
 
 class NiBSplineBasisData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -264,9 +262,9 @@ unsigned char NiInterpolator_RegisterStreamables();
 unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiInterpolator_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiBSplineData* p202 = apThis->m_spData;
 	if (p202)
@@ -403,7 +401,7 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usCha
   int value2;
   uint32_t *degree3Basis;
 
-  uint16_t value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
+  uint16_t value1 = reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount();
   if ((usChannel < value1) && (self[4] != 0)) {
     value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
     if (value2 != 0xffff) {

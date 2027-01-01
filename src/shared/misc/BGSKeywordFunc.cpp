@@ -1155,7 +1155,7 @@ uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
     if (value3 == 0) {
         return NiExtraData_dtor(self);
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return NiExtraData_dtor(self);
     }

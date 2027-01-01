@@ -1166,21 +1166,21 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
     uint64_t t1;
     uint32_t saveSize;
     uint64_t t0 = *(uint64_t*)(arMod);
-    *(uint64_t*)(l28) = (uint64_t)0;
+    *l28 = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l28 + 0x18) = 0x2b;
-    *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
+    *((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
     if (t0 != (uint64_t)0) {
-        *(uint8_t*)((uint8_t*)l28 + 0x1b) = (uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x18) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
-        *(uint8_t*)((uint8_t*)l28 + 0x19) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
-        *(uint8_t*)((uint8_t*)l28 + 0x1a) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
+        *((uint8_t*)l28 + 0x1b) = (uint8_t)(*((uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)(*((uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x18) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
+        *((uint8_t*)l28 + 0x19) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
+        *((uint8_t*)l28 + 0x1a) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
         BGSMod_Container_GetData((uint8_t*)(t0 + (uint64_t)0x88), ((uint8_t*)l28));
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+        t1 = *(uint64_t*)((uint8_t*)self);
         saveSize = BGSMod_Attachment_Mod_Data_GetSaveSize(((uint8_t*)l28));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t1) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1) + saveSize);
+        *(uint32_t*)((uint8_t*)t1) = (*(uint32_t*)((uint8_t*)t1) + saveSize);
         v0 = t1;
         v1 = saveSize;
     } else {

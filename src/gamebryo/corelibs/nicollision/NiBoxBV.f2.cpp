@@ -101,7 +101,7 @@ namespace ns_NiBoxBV_BoxBoxTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 
@@ -565,7 +565,7 @@ namespace ns_NiBoxBV_BoxTriTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 
@@ -1187,7 +1187,7 @@ namespace ns_NiBoxBV_BoxBoxFindIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // src: PDB 1.10.155 (members, constructors, assignment, operators, Dot, Cross, SqrLength, Unitize, the index operator
@@ -2670,7 +2670,7 @@ namespace ns_NiBoxBV_BoxTriFindIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // Our own helper: the cross product, returned through the three-float constructor.

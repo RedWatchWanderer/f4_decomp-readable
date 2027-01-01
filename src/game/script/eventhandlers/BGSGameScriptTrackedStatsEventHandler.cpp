@@ -984,7 +984,7 @@ void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent
         {
             if ((&cur->object)[0] != 0 && BSScript_Object_GetHandle(cur->object) == aObject)
             {
-                if (BSFixedString_QLength(aScriptName) == 0 || (BSScript_IsTypeOrParentType(aScriptName, cur->object)) != false)
+                if (BSFixedString_QLength(aScriptName) == 0 || (BSScript_IsTypeOrParentType(aScriptName, cur->object)))
                 {
                     int value3 = cur->value;
                     msg.linePrefix = apLinePrefix;

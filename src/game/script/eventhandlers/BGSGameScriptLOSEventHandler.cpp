@@ -510,11 +510,11 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
             goto fail;
         }
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle) == false)
+    if (!((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle))
     {
         goto fail;
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle) == false)
+    if (!((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle))
     {
         goto fail;
     }
@@ -1150,8 +1150,8 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(lambda_4713f507*
 {
   uint8_t sbuffer [1024];
 
-  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*(uint8_t *)self->uctype));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(sbuffer));
+  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*self->uctype));
+  BSFixedString_operator_shl(arsError,(uint64_t)(sbuffer));
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call
 
@@ -3288,8 +3288,8 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, holder, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, false);
     }
 
     return holder;

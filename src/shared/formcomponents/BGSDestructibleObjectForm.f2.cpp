@@ -227,7 +227,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
     {
         if (pData->ppStages[i]->pExplosion)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiExplosionID;
+            unsigned int uitempint = pData->ppStages[i]->uiExplosionID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pExplosion =
                 dynamic_cast<BGSExplosion*>(TESForm::GetFormByNumericID(uitempint));
@@ -238,7 +238,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
         }
         if (pData->ppStages[i]->pDebris)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiDebrisID;
+            unsigned int uitempint = pData->ppStages[i]->uiDebrisID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pDebris =
                 dynamic_cast<BGSDebris*>(TESForm::GetFormByNumericID(uitempint));

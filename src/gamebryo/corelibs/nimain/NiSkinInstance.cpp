@@ -59,7 +59,7 @@ void NiSkinInstance_PostCopy(unsigned __int64, unsigned __int64, unsigned __int6
 unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned __int64 kCloning)
 {
 	unsigned char needClone = NiSkinInstance_NeedClone();
-	if (!(unsigned char)needClone)
+	if (!needClone)
 	{
 	return auiArg0;
 	}
@@ -195,7 +195,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v3 = (uint64_t)uiBoneCount;
         do {
             objectFromLinkID4 = NiStream_GetObjectFromLinkID(kStream);
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
+            *(uint64_t*)(((uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
             v2 = (v2 + (uint64_t)8);
             v3 = (v3 - (uint64_t)1);
         } while (v3 != (uint64_t)0);
@@ -208,19 +208,19 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v6 = uint;
     }
     uint64_t t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
-    uint32_t t11 = *(uint32_t*)((uint8_t*)(uint8_t*)t10 + 0x58);
+    uint32_t t11 = *(uint32_t*)((uint8_t*)t10 + 0x58);
     uint8_t* uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if (t11 != 0) {
         v7 = 0;
         v8 = (uint64_t)t11;
         do {
-            if (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) != (uint64_t)0) {
-                v9 = (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) + (uint64_t)0x70);
+            if (*(uint64_t*)(((uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) != (uint64_t)0) {
+                v9 = (*(uint64_t*)(((uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) + (uint64_t)0x70);
             } else {
                 v9 = (uint64_t)0;
             }
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v7 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms) - 0x8) = v9;
+            *(uint64_t*)(((uint8_t*)(v7 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms) - 0x8) = v9;
             v7 = (v7 + (uint64_t)8);
             v8 = (v8 - (uint64_t)1);
         } while (v8 != (uint64_t)0);

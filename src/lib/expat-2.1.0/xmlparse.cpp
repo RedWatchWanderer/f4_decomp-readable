@@ -642,7 +642,7 @@ struct XML_GetCurrentByteIndex_Reader
 int32_t XML_GetCurrentByteIndex_Reader::XML_GetCurrentByteIndex() const
 {
     if (base)
-        return (int32_t)(uintptr_t)(base + (uint32_t)(end - left));
+        return (int32_t)(uintptr_t)(base + (end - left));
     return -1;
 }
 

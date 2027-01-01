@@ -2686,7 +2686,7 @@ void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t self)
   if (pChildState2 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(pChildState2)->QType());
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value2));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value2);
     if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(pChildState2));
     }

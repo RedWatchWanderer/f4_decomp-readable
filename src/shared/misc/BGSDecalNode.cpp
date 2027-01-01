@@ -377,7 +377,7 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
             v4 = v0;
             v5 = arCuller;
             do {
-                t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
+                t0 = *(uint64_t*)((uint8_t*)v4);
                 r2 = (uint64_t)((BSTempEffect *)t0)->Get3D();
                 if (r2 != (uint64_t)0) {
                     NiAVObject_Cull((uint8_t*)r2, arCuller);

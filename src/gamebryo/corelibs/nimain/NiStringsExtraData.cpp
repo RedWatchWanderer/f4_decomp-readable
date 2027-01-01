@@ -348,7 +348,7 @@ NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, uns
 	apThis->pVtable = NiStringsExtraData_vftable;
 	apThis->m_ppcValue = 0;
 	apThis->m_uiSize = 0;
-	NiStringsExtraData_SetArray(apThis, (unsigned int)uiSize, ppcValue);
+	NiStringsExtraData_SetArray(apThis, uiSize, ppcValue);
 	return apThis;
 }
 }   // namespace ns_NiStringsExtraData_ctor_uint

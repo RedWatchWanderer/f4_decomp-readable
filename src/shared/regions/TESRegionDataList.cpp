@@ -397,7 +397,7 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
         {
             result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+        result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
         Object2* value5;
         if (result2 != 0)
         {

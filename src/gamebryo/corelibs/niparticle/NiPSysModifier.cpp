@@ -49,7 +49,7 @@ void NiPSysModifier::CopyMembers(Arg1* pkDest)
 	BSFixedString_operator_assign(&pkDest->m_kName, &m_kName);
 	pkDest->m_uiOrder = m_uiOrder;
 	unsigned char u282 = m_bActive;
-	pkDest->m_bActive = (unsigned char)u282;
+	pkDest->m_bActive = u282;
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
 

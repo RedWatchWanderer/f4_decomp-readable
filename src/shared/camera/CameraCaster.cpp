@@ -2303,7 +2303,6 @@ struct Arg4
 
 class Type5_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2319,7 +2318,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	Type5_0* v0 = apThis->m_filter;
 	if (v0)
 	{
-	kLocalm78.u38 = (unsigned short)apThis->m_filterData_m_materialId;
+	kLocalm78.u38 = apThis->m_filterData_m_materialId;
 	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
 	kLocalm78.u40 = apThis->m_filterData_m_userData;
 	kLocalm78.u48 = apArg1->m_body;
@@ -2327,7 +2326,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u58 = apArg1->m_parentShape;
 	kLocalm78.u60 = apArg1->m_shapeKeyPath_m_key;
 	kLocalm78.u68 = apThis->m_shape;
-	kLocalm78.u0 = (unsigned short)apArg3->m_materialId;
+	kLocalm78.u0 = apArg3->m_materialId;
 	kLocalm78.u4 = apArg3->m_collisionFilterInfo;
 	kLocalm78.u8 = apArg3->m_userData;
 	kLocalm78.u10 = apArg4->m_body;
@@ -2335,10 +2334,10 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->m_parentShape;
 	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
-	if (!(unsigned char)r0)
+	unsigned char r0 = v0->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
+	if (!r0)
 	{
-	return (unsigned char)r0;
+	return r0;
 	}
 	}
 	return 1;

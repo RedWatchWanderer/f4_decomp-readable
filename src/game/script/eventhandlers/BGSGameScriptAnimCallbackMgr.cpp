@@ -3806,9 +3806,9 @@ void BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, Entry
             BSTScatterTableEntry* released = self->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, released, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, 0);
             self->uiSize = 0;
             self->pTable = nullptr;
         }

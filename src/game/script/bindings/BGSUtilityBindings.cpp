@@ -194,7 +194,7 @@ LAB:
     m_s428.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable_2);
     m_s428.f1 = sbuffer;
     BSFixedString_ctor(s418);
-    (*(vfunc_t *)(*(vfunc_t **)(*apVM + 0x1e0)))(apVM,&m_s428.f0,auiStackID,2);
+    (**(vfunc_t **)(*apVM + 0x1e0))(apVM,&m_s428.f0,auiStackID,2);
     BSFixedString_dtor(s418);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s428.f0);
 }

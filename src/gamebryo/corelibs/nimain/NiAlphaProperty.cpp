@@ -105,9 +105,9 @@ void NiProperty_CopyMembers();
 void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned char u2a2 = m_ucAlphaTestRef;
-	pkDest->m_ucAlphaTestRef = (unsigned char)u2a2;
+	pkDest->m_ucAlphaTestRef = u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
@@ -354,7 +354,7 @@ void NiAlphaProperty_SDMInit()
         NiObjectNET_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)NiAlphaProperty_vftable;
         *(uint16_t*)(allocate + 0x28) = (uint16_t)0xec;
-        ((uint8_t*)(allocate + 0x2a))[0] = (uint8_t)0x0;
+        (allocate + 0x2a)[0] = (uint8_t)0x0;
         v0 = allocate;
         v1 = (uint8_t*)0xec;
     } else {
@@ -373,7 +373,7 @@ void NiAlphaProperty_SDMInit()
         if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement(&((NiAlphaProperty*)t1)->m_uiRefCount);
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                 return;
             } else {
                 return;

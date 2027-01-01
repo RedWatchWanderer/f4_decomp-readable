@@ -1040,7 +1040,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -1050,7 +1050,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -1060,7 +1060,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
     }
@@ -1817,7 +1817,7 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Equippe
     StackObj20 tmp;
     StackObj30 tmp2;
     apArg1->weaponEquipIndex->uiIndex = arEquippedWeapon->EquipIndex;
-    BGSObjectInstance* result = (BGSObjectInstance*)(Actor_GetEquippedItem(apArg1->ractor, &tmp, apArg1->weaponEquipIndex->uiIndex));
+    BGSObjectInstance* result = Actor_GetEquippedItem(apArg1->ractor, &tmp, apArg1->weaponEquipIndex->uiIndex);
     apArg1->pequipppedItem->m0 = result->pObject;
     TBO_InstanceData* value = tmp.spInstanceData;
     if (value != 0)

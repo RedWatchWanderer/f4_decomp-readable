@@ -767,7 +767,7 @@ void NiObjectNET_RemoveAllControllers(NiObjectNET* self)
         return;
     }
     self->m_spControllers.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
     }

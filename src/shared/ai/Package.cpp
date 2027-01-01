@@ -437,7 +437,7 @@ void TESPackage_dtor(TESPackage* apThis)
 	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(v0, apThis->iFormID);
-	if ((unsigned char)u142)
+	if (u142)
 	{
 	apThis->PackData_iPackFlags &= 0xfffff7ff;
 	}
@@ -5911,7 +5911,7 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
-	if (!(unsigned char)u142)
+	if (!u142)
 	{
 	if (apLoadGameBuffer->iOldChangeFlags & 0x80000000)
 	{

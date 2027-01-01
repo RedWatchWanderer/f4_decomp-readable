@@ -2044,11 +2044,11 @@ uint64_t VatsEffectControl_lambda_b31e7909_operator_call(lambda_b31e7909* self,G
 {
   int value2;
 
-  if (static_cast<char>(self->arTarget->bPartiallyLit) != '\0') {
+  if (self->arTarget->bPartiallyLit) {
     BSGeometrySegmentFlagData_ApplyTo((uint64_t)(&arSegmentState->SavedSegmentState), (uint64_t)(arSegmentState->spGeometrySegment.m_pObject));
   }
   BSGeometrySegmentData* value1 = arSegmentState->spGeometrySegment.m_pObject;
-  if ((static_cast<char>(value1->bIgnoreSegments) != '\0') && (value1->uiTotalNumPrimitives > 0)) {
+  if (value1->bIgnoreSegments && (value1->uiTotalNumPrimitives > 0)) {
     value2 = 1;
   }
   else {
@@ -3671,7 +3671,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
         {
             int value2 = apArg1->iSize;
             unsigned __int64 cur = (unsigned int)value2;
-            VatsEffectTarget_GeometrySegmentState* cur2 = (VatsEffectTarget_GeometrySegmentState*)(apArg1->pBuffer);
+            VatsEffectTarget_GeometrySegmentState* cur2 = apArg1->pBuffer;
             void* cur3 = (&apArg1->pBuffer->m10);
             do
             {
@@ -3903,9 +3903,9 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
     VatsEffectTarget_dtor((OwnedObject*)object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -3956,7 +3956,7 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
     if (value3 == 0) {
         return callResult2;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return callResult2;
     }
@@ -4865,7 +4865,7 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 	{
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
-	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)((unsigned int)auiPart) << 8) | (unsigned char)((unsigned int)auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)(auiPart) << 8) | (unsigned char)(auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
 	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
@@ -4918,7 +4918,7 @@ namespace ns_BSShaderAccumulator_QBatchRenderer {
     struct BSShaderAccumulator { char m_pad[1];
     BSShaderAccumulator* QBatchRenderer();
 };
-BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return (BSShaderAccumulator*)(this + 0xc8); }
+BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return this + 0xc8; }
 }   // namespace ns_BSShaderAccumulator_QBatchRenderer
 
 // @f4 0x1401ed420  shared/misc/OldScreenEffectControl.h:27
@@ -5051,7 +5051,7 @@ void operator_ne_BSFixedString_char(void*, unsigned __int64);
 
 void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiPart)
 {
-	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiPart << 0x10) | 0xff00);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, (auiPart << 0x10) | 0xff00);
 	operator_ne_BSFixedString_char(BSGeometrySegmentFlagData_SegmentBoneDisabledC, segmentBoneName);
 }
 }   // namespace ns_VatsEffectTarget_QPartLit

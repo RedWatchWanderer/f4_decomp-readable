@@ -1281,21 +1281,21 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int64_t *v2 = (int64_t *)*aspRequest;
     if (v2 != nullptr) {
         if (crc == 0) {
-            BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&crc), (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&crc, (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = crc;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((**(vfunc_t **)(*v2 + 8))(v2));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;
             if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            bret = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
+            bret = QuestPathingRequestBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
             if (v3 != nullptr) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-                    (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+                    (**(vfunc_t **)*v3)(v3,1);
                 }
             }
             goto LAB;
@@ -1308,9 +1308,9 @@ LAB:
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
     return bret;
@@ -1397,7 +1397,7 @@ namespace ns_BSPathingRequest_GetActorLockData {
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetActorLockData();
 };
-BSPathingRequest* BSPathingRequest::GetActorLockData() { return (BSPathingRequest*)(this + 0xd0); }
+BSPathingRequest* BSPathingRequest::GetActorLockData() { return this + 0xd0; }
 }   // namespace ns_BSPathingRequest_GetActorLockData
 
 // @f4 0x14028a220  bscore/BSTArray.inl:519

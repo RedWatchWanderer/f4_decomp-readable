@@ -1488,7 +1488,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
             Object3* value5 = (Object3*)result3;
             if (result3 != 0)
             {
-                Object3* result4 = (Object3*)(QueuedFile_ctor(result3, 0 + 5, 0, 1));
+                Object3* result4 = QueuedFile_ctor(result3, 0 + 5, 0, 1);
                 value5 = result4;
             }
             if ((void*)pData->spPreloadedReplacementModels != value5)
@@ -1588,7 +1588,6 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(BGSDestructibl
 
 // @f4 0x14013ccc0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1364
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar {
-
 struct BGSExplosion {
     uint8_t pad0[0x120];
     float Data_fDamage;
@@ -1629,7 +1628,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCur
             if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
                 BGSExplosion* item = pstage->pExplosion;
                 if (item && !(afRequiredRadius > item->Data_fOuterRadius) && !(afRequiredDamage > item->Data_fDamage)) {
-                    fdamage = (float)(int)(acCurrentHealthPercentage - pstage->cHealthPercentage) * 0.01f * (float)table->iHealth;
+                    fdamage = (float)(acCurrentHealthPercentage - pstage->cHealthPercentage) * 0.01f * (float)table->iHealth;
                     if (apOutExplosion)
                         *apOutExplosion = pstage->pExplosion;
                     break;

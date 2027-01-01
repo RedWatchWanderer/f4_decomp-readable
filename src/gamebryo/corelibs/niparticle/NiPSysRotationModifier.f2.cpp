@@ -89,7 +89,7 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
         float* pfRotationSpeeds = *(float* *)&((fields::NiPSysData *)pkData)->m_pfRotationSpeeds;
         unsigned int zero = 0;
         unsigned short us = (unsigned short)zero;
-        if (us < *(unsigned short *)&((fields::NiPSysData *)pkData)->m_usActive)
+        if (us < *&((fields::NiPSysData *)pkData)->m_usActive)
         {
             float twoPi = *(float*)NI_TWO_PI_NiPSysRotationModifier;
             float maxSpeedInit = *(float*)real_41fb53d2;
@@ -114,7 +114,7 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
                 unsigned char bit = (unsigned char)((unsigned char)guard & (unsigned char)1);
                 if (bit == 0)
                 {
-                    guard = (unsigned int)(guard | (unsigned int)1);
+                    guard |= (unsigned int)1;
                     maxSpeed = maxSpeedInit;
                 }
                 if (!(newVal <= maxSpeed))
@@ -130,7 +130,7 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
                     *(float*)((uint8_t*)pfRotationAngles + floatOff) = newVal;
                 }
                 us = (unsigned short)(us + 1);
-            } while (us < *(unsigned short *)&((fields::NiPSysData *)pkData)->m_usActive);
+            } while (us < *&((fields::NiPSysData *)pkData)->m_usActive);
             *(float*)fTenPi = maxSpeed;
             *(int*)S2_NiPSysRotationModifier = (int)guard;
         }

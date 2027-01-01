@@ -55,10 +55,10 @@ void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 	NiPSysModifier_CopyMembers();
 	pkDest->m_fInitialRotSpeed = u30;
 	pkDest->m_fInitialRotSpeedVar = u34;
-	pkDest->m_bRandomRotSpeedSign = (unsigned char)u4d;
+	pkDest->m_bRandomRotSpeedSign = u4d;
 	pkDest->m_fInitialRotAngle = u38;
 	pkDest->m_fInitialRotAngleVar = u3c;
-	pkDest->m_bRandomInitialAxis = (unsigned char)u4c;
+	pkDest->m_bRandomInitialAxis = u4c;
 	pkDest->m_kInitialAxis_x = u40;
 	pkDest->m_kInitialAxis_y = u44;
 	unsigned int u482 = m_kInitialAxis_z;

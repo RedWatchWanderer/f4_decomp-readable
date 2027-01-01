@@ -237,7 +237,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -272,7 +272,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocati
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -307,7 +307,7 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -986,8 +986,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
 
@@ -1119,8 +1119,8 @@ struct BSPathingStreamWrite {
 
 void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamWrite*)(arStream))->DoWrite();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write
 

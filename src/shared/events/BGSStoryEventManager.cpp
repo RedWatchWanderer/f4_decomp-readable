@@ -1155,9 +1155,9 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(BSTArray_BGSRe
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
         destination2 += 5;

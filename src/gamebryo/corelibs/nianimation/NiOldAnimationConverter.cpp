@@ -246,7 +246,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (result2 != 0)
             {
@@ -345,7 +345,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (result2 != 0)
             {

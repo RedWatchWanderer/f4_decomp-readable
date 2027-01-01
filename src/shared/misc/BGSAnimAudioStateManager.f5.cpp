@@ -231,7 +231,6 @@ private:
 };
 
 namespace {
-
 class AnimSoundEntry
 {
 public:
@@ -266,7 +265,7 @@ public:
     bool GetAt(const BSFixedString& rKey, BSTSmartPointer<AnimSoundEntry>& rValue)
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, static_cast<unsigned __int64>(reinterpret_cast<size_t>(rKey.pData)), 0);
+        BSCRC32::GenerateCRC(uiHash, reinterpret_cast<size_t>(rKey.pData), 0);
         EntryType* found = 0;
         if (pTable)
         {
@@ -340,13 +339,11 @@ public:
         return result;
     }
 };
-
 } // namespace
 
 extern RefSoundsTable AnimSoundMap_at_8;
 
 namespace {
-
 // src: PC_PDB_2019 0x14016cc90
 void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const BSFixedString& arNodeName, NiAVObject& arToFollow, BGSSoundDescriptorForm& arDescriptor, bool aIsPlayer)
 {
@@ -387,7 +384,7 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
     spentry = new AnimSoundEntry(&arDescriptor, fMaxDistanceSqr, arNodeName, inRange, isLoop);
 
     unsigned int uiHashRaw;
-    BSCRC32::GenerateCRC(uiHashRaw, static_cast<unsigned __int64>(reinterpret_cast<size_t>(arSoundKey.pData)), 0);
+    BSCRC32::GenerateCRC(uiHashRaw, reinterpret_cast<size_t>(arSoundKey.pData), 0);
     const unsigned int uiHash = uiHashRaw;
     AnimSoundsTable::KernelType::NoOpPreviousValueFunctor functor;
     while (!sprefSounds->table.CallSetAt(sprefSounds->table.pTable, uiHash, arSoundKey, spentry, functor))
@@ -402,6 +399,5 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
         spentry->handle.Play();
     }
 }
-
 } // namespace
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

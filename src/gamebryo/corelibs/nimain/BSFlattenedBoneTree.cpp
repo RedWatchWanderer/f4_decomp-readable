@@ -652,8 +652,6 @@ void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* arUpdateData, in
 
 // @f4 0x141ba1d60  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:399
 namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass {
-
-
 void BSFlattenedBoneTree_AttachDeferredNodes();
 void NiNode_UpdateSelectedDownwardPass(unsigned __int64, NiUpdateData*, unsigned int);
 void BSFlattenedBoneTree_UpdateBoneArray(unsigned __int64);
@@ -664,7 +662,7 @@ void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, Ni
 	{
 	BSFlattenedBoneTree_AttachDeferredNodes();
 	}
-	NiNode_UpdateSelectedDownwardPass(auiArg0, &arUpdateData, (unsigned int)auFlags);
+	NiNode_UpdateSelectedDownwardPass(auiArg0, &arUpdateData, auFlags);
 	BSFlattenedBoneTree_UpdateBoneArray(auiArg0);
 }
 }   // namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass
@@ -1236,19 +1234,19 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
             auto t1 = apThis->apTrans;
             uint64_t value = *t1;
 
-            if (value >= ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) &&
-                value < ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)boneCount * 0xa0)
+            if (value >= (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) &&
+                value < (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + (int64_t)boneCount * 0xa0)
             {
-                uint64_t index = (value - ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)))) / 0xa0;
-                if (value == ((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + index * 0xa0 + 0x40)
+                uint64_t index = (value - (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) / 0xa0;
+                if (value == (*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + index * 0xa0 + 0x40)
                 {
                     int32_t iBone = (int32_t)index;
                     if (0 <= iBone)
                     {
-                        if (((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + 0x40 + (int64_t)iBone * 0xa0 == value)
+                        if ((*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + 0x40 + (int64_t)iBone * 0xa0 == value)
                         {
                             NiAVObject* pBoneObject =
-                                *(NiAVObject**)(((uint64_t)(*(uint64_t*)(((uint8_t*)(apObject)) + 0x148))) + (int64_t)iBone * 0xa0 + 0x88);
+                                *(NiAVObject**)((*(uint64_t*)(((uint8_t*)(apObject)) + 0x148)) + (int64_t)iBone * 0xa0 + 0x88);
                             if (0 != pBoneObject)
                             {
                                 BSFlattenedBoneRef* pResult = apThis->arOutRef;

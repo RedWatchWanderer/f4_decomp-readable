@@ -756,7 +756,7 @@ void NavMeshObstacleManager::Update()
     uint32_t iBackgroundTaskCount;
 
     MemoryContextScope ctx0(0x4b);
-    ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->LockForWrite();
+    ((BSReadWriteLock *)(&UpdateLock))->LockForWrite();
     *(float *)(self + 0x2b0) -= appTimer_fDelta;
     switch (*(int *)(self + 0x2a8)) {
     case 3:
@@ -840,7 +840,7 @@ void NavMeshObstacleManager::Update()
         }
         break;
     }
-    ((BSReadWriteLock *)((uint8_t *)&UpdateLock))->UnlockWrite();
+    ((BSReadWriteLock *)(&UpdateLock))->UnlockWrite();
 }
 }   // namespace ns_NavMeshObstacleManager_Update
 

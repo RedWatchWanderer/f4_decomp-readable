@@ -1241,7 +1241,7 @@ static inline void linkSelf(void** slot, void* self)
 Node* std_Tree_alloc_Buyheadnode_long()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, 0));
     if (!node)
@@ -1749,9 +1749,9 @@ void std_list_clear(list* self)
     do {
       destination1 = value2->_Next;
       if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
+      MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value2),(uint64_t)(0));
       value2 = destination1;
     } while (reinterpret_cast<int64_t*>(destination1) != (int64_t *)self->_Myhead);
   }

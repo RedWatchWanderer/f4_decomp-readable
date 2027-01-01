@@ -309,7 +309,7 @@ BSDismembermentLimbExtraData* BSDismembermentLimbExtraData_ctor(BSDismembermentL
 	NiExtraData_ctor();
 	apThis->pVtable = BSDismembermentLimbExtraData_vftable;
 	apThis->iValue = (unsigned int)aiValue;
-	apThis->eGeometryType = (unsigned int)aeGeometryType;
+	apThis->eGeometryType = aeGeometryType;
 	NiExtraData_SetName(apThis, BSDismembermentLimbExtraData_sTag);
 	return apThis;
 }
@@ -4195,7 +4195,7 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
         field8 = *(__int64*)(self + 8);
         limbIndex = *(unsigned char*)(limbNode + 288);
         actor = *(__int64*)field8;
-        skinned = (unsigned char)Actor_IsSkinnedToLimb(actor, targetCopy, (int)limbIndex);
+        skinned = Actor_IsSkinnedToLimb(actor, targetCopy, (int)limbIndex);
         if (skinned != 0) {
             flagAddress = (__int64)&flag;
             targetForCall = target;
@@ -4746,7 +4746,7 @@ int BSDismember_lambda_18a1f8d4_operator_call(lambda_18a1f8d4* self, layout::BSD
     BSDismember_DismemberCSData_ClearBuffers((void*)apDismemberComputeData);
     int32_t v = apDismemberComputeData->DismembermentComputeOutput.IndexBufferSize2[3];
     if (v != 255)
-        *(uint32_t*)self->intersectedSubSegment = v;
+        *self->intersectedSubSegment = v;
     void* p = apDismemberComputeData->pOriginalTri.m_pObject;
     void* geom = ((BSSubIndexTriShape *)p)->GetSegmentData();
 
@@ -5139,7 +5139,7 @@ extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, NiAVObject*
     if (apObject->m_kName.pData == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    BSGeometry* pgeom = reinterpret_cast<NiAVObject*>(apObject)->IsGeometry();
+    BSGeometry* pgeom = apObject->IsGeometry();
     if (pgeom != nullptr) {
         BSGeometrySegmentData* psegdata = pgeom->GetSegmentData();
         if (psegdata != nullptr) {
@@ -13311,25 +13311,25 @@ void* BSTObjectArena_PageEnd_NiAVObject(void* apPage)
 // @f4 0x1402bf750  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x380); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* apPage) { return apPage + 0x380; }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd
 
 // @f4 0x1402bf760  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x700); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) { return apPage + 0x700; }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1402bf770  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd
 
 // @f4 0x1402bf780  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BGSBodyPartDefs {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BGSBodyPartDefs(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_PageEnd_BGSBodyPartDefs(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_PageEnd_BGSBodyPartDefs
 
 // @f4 0x1402bf790  bscore/BSTObjectArena.h:68
@@ -13341,19 +13341,19 @@ void* BSTObjectArena_PageEndT_NiAVObject(void* apPage)
 // @f4 0x1402bf7a0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x380); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* apPage) { return apPage + 0x380; }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT
 
 // @f4 0x1402bf7b0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x700); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return apPage + 0x700; }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x1402bf7c0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT
 
 // @f4 0x1402bf7d0  bscore/bstalignedheaparrayallocator.h:57

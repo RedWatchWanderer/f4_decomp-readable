@@ -523,7 +523,6 @@ struct NVFlex_CollisionGeometryCache {
     int32_t shapePrevRotations_iSize;
     int32_t f1AC;
     int32_t updateCounter;
-
 };
 
 struct Counter {
@@ -544,7 +543,7 @@ struct GenerationManager {
 // src: reasoned name from the flexDestroyTriangleMesh call and the generation-state layout
 int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_CollisionGeometryCache_CachedShape* owner, bool* remove)
 {
-    if ((int32_t)(manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
+    if ((manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
         flexDestroyTriangleMesh(m);
 
         {

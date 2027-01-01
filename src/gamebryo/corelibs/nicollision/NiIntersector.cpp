@@ -67,8 +67,8 @@ struct vc0 {
 
 void NiIntersector_Test(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Find();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Find();
 }
 
 // @f4 0x141bfbf10  gamebryo/corelibs/nicollision/NiIntersector.cpp:160

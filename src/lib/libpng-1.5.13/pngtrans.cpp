@@ -352,7 +352,7 @@ unsigned char png_get_current_pass_number(Object* apThis)
 {
 	if (apThis)
 	{
-	return (unsigned char)apThis->u26d;
+	return apThis->u26d;
 	}
 	return 8;
 }

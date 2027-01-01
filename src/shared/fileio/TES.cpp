@@ -4441,7 +4441,7 @@ void TES_UnPreloadForms(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x108) = 0;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
     }
@@ -11249,7 +11249,7 @@ namespace ns_TESWorldSpace_GetWaterEnvMapName {
     struct TESWorldSpace { char m_pad[1];
     TESWorldSpace* GetWaterEnvMapName();
 };
-TESWorldSpace* TESWorldSpace::GetWaterEnvMapName() { return (TESWorldSpace*)(this + 0x250); }
+TESWorldSpace* TESWorldSpace::GetWaterEnvMapName() { return this + 0x250; }
 }   // namespace ns_TESWorldSpace_GetWaterEnvMapName
 
 // @f4 0x14010a030  shared/sky/Sky.h:492
@@ -11290,7 +11290,7 @@ namespace ns_NiCamera_GetWorldLocation {
     struct NiCamera { char m_pad[1];
     NiCamera* GetWorldLocation();
 };
-NiCamera* NiCamera::GetWorldLocation() { return (NiCamera*)(this + 0xa0); }
+NiCamera* NiCamera::GetWorldLocation() { return this + 0xa0; }
 }   // namespace ns_NiCamera_GetWorldLocation
 
 // @f4 0x14010a080  shared/tesforms/world/TESLand.h:535

@@ -358,7 +358,7 @@ struct BGSMod_Filter_Compiler_2048 {
 
 bool BGSMod_Filter_Compiler_2048_Push_int(BGSMod_Filter_Compiler_2048* self, uint32_t aiValue) {
     bool ok = true;
-    if ((uint32_t)(aiValue + 0xffff) > 0x1fffe)
+    if ((aiValue + 0xffff) > 0x1fffe)
         ok = false;
     if (self->uiLength < 0x800) {
         *(uint16_t*)(self->pBuffer + self->uiLength) = 1;

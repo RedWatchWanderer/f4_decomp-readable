@@ -524,13 +524,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObjectREFR& arSource)
 {
-    Object2* result = (Object2*)(ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS));
+    Object2* result = ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS);
     if (result != 0)
     {
         unsigned char result2 = ExtraBendableSplineParams_IsDefault(result);
         if (result2 == 0)
         {
-            Object2* result3 = (Object2*)(ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS));
+            Object2* result3 = ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS);
             Object3* value10 = (Object3*)result3;
             if (result3 == 0)
             {
@@ -8073,7 +8073,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D_ctor(ExtraAttachedArrows3D* apThis,
 	BSTArrayHeapAllocator_ctor(&apThis->DataArray);
 	BSTArrayBase_ctor(&apThis->k28);
 	apThis->u30 = 0;
-	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, (unsigned int)auiMaxSize);
+	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, auiMaxSize);
 	return apThis;
 }
 }   // namespace ns_ExtraAttachedArrows3D_ctor_uint
@@ -8368,7 +8368,7 @@ ExtraTextDisplayData* ExtraTextDisplayData_ctor_BGSMessage(ExtraTextDisplayData*
 	BSFixedStringCS_ctor(&apThis->DisplayName);
 	apThis->pDisplayNameText = apMessage;
 	apThis->pOwnerQuest = apQuest;
-	apThis->uiOwnerInstance = (unsigned int)auiInstance;
+	apThis->uiOwnerInstance = auiInstance;
 	apThis->pTextPairA = 0;
 	apThis->usCustomNameLength = 0;
 	return apThis;

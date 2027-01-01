@@ -234,9 +234,9 @@ void Item::SetName(Data* arData)
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
 	pNameKeywordA = 0;
 	unsigned char u283 = arData->cKeywords;
-	if ((unsigned char)u283)
+	if (u283)
 	{
-	cKeywords = (unsigned char)u283;
+	cKeywords = u283;
 	unsigned __int64 u182 = arData->pNameKeywordA;
 	pNameKeywordA = u182;
 	arData->pNameKeywordA = 0;

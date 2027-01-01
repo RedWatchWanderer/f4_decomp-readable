@@ -894,7 +894,7 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         if (result3 != 0)
         {
             unsigned char result4 = Actor_DoesFly(value4);
-            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
+            Object3* result5 = BShkbAnimationGraph_ctor(result3, value4, (0 == result4));
             value8 = result5;
         }
         Object5* value15 = (Object5*)value4;
@@ -2316,10 +2316,10 @@ uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *
   char value1;
 
   if ((apRace != nullptr) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
-    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),*self,self[1]);
     value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
     if (value1 != '\0') {
-      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),*self,self[1]);
     }
   }
   return BSContainer::Continue;
@@ -2590,13 +2590,13 @@ unsigned int BSTArray_Add_ExtraPowerLinks_Element_int(Object* apThis, unsigned i
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
-	v1->u4 = (unsigned int)aP1;
+	v1->u0 = aP0;
+	v1->u4 = aP1;
 	}
 	}
 	return iindex;
@@ -2703,13 +2703,13 @@ unsigned int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -9979,7 +9979,7 @@ void ExtraInputEnableLayer_dtor(ExtraInputEnableLayer* apThis)
 	if (u182)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u182);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -11063,7 +11063,7 @@ DismemberedLimb* DismemberedLimb_scalar_deleting_dtor(DismemberedLimb* object, u
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;

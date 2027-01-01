@@ -563,7 +563,7 @@ void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(SimpleAnimationGraphMan
 
 SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_ctor(SimpleAnimationGraphManagerLoadingTask* apThis, unsigned __int64 arSimpleAnimGraphHolder, unsigned __int64 arProjectFilenameA, unsigned int aePriority)
 {
-	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, arProjectFilenameA, (unsigned int)aePriority);
+	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, arProjectFilenameA, aePriority);
 	apThis->rSimpleAnimGraphHolder = arSimpleAnimGraphHolder;
 	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;

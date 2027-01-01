@@ -1020,7 +1020,7 @@ void DoorTeleportData::Copy(Arg1* apCopy)
 	rotation_y = apCopy->rotation_y;
 	rotation_z = apCopy->rotation_z;
 	unsigned char u242 = apCopy->cFlags;
-	cFlags = (unsigned char)u242;
+	cFlags = u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 

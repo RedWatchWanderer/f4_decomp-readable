@@ -812,7 +812,7 @@ struct Arg2
 void TESParameters_SplitParameter(unsigned int apParam, Arg1* arusParam1, Arg2* arusParam2)
 {
 	arusParam1->u0 = (unsigned short)apParam;
-	arusParam2->u0 = (unsigned short)((unsigned int)apParam >> 0x10);
+	arusParam2->u0 = (unsigned short)(apParam >> 0x10);
 }
 
 // @f4 0x14072e060  bsmain/BSQueuedResourceCollection.h:216

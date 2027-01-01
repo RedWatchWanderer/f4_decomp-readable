@@ -5745,7 +5745,7 @@ void* BSFlattenedBoneRef::GetName()
     {
         if (iBone >= 0)
         {
-            return (uint8_t*)&spBaseObj->m148->m90 + ((__int64)iBone * 160);
+            return &spBaseObj->m148->m90 + ((__int64)iBone * 160);
         }
         return &spBaseObj->m10;
     }
@@ -5835,7 +5835,7 @@ __m128 NiMatrix3ApplyToV4(LocalM3* arM, V4a* aV)
 // @f4 0x1402a1850  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1402a1860  bscore/BSTObjectArena.h:66
@@ -5847,13 +5847,13 @@ void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* apPage)
 // @f4 0x1402a1870  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSDismember {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return (Obj*)(apPage + 0x347170); }
+Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return apPage + 0x347170; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSDismember
 
 // @f4 0x1402a1880  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT
 
 // @f4 0x1402a1890  bscore/BSTObjectArena.h:68

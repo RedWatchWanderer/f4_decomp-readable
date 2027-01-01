@@ -1014,7 +1014,7 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 {
 	uiNumKeys->u0 = m_usNumScaleKeys;
 	eType->u0 = m_eScaleType;
-	ucSize->u0 = (unsigned char)m_ucScaleSize;
+	ucSize->u0 = m_ucScaleSize;
 	return m_pkScaleKeys;
 }
 }   // namespace ns_NiTransformData_GetScaleAnim

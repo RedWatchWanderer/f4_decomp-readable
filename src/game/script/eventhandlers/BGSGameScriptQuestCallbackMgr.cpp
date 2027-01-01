@@ -4498,11 +4498,11 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	unsigned int v1 = iindex;
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
-	ploc->bSetStageOnStart = (unsigned char)amValue->bSetStageOnStart;
+	ploc->bSetStageOnStart = amValue->bSetStageOnStart;
 	ploc->uiStageToSet = amValue->uiStageToSet;
 	ploc->uiStackID = amValue->uiStackID;
 	ploc->pVM = amValue->pVM;
@@ -4560,13 +4560,13 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->u0 = (unsigned char)aValue->bSetStageOnStart;
+	v2->u0 = aValue->bSetStageOnStart;
 	v2->u4 = aValue->uiStageToSet;
 	v2->u8 = aValue->uiStackID;
 	v2->p10 = aValue->pVM;
@@ -4619,7 +4619,7 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	GameScript_SuspendedScript* ploc = (GameScript_SuspendedScript*)&((GameScript_SuspendedScript*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	GameScript_SuspendedScript* ploc = &((GameScript_SuspendedScript*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->uiStackID = amValue->uiStackID;

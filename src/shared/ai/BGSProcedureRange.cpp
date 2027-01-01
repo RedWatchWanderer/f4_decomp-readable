@@ -7264,7 +7264,7 @@ uint64_t * hknpClosestHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
@@ -7283,7 +7283,7 @@ uint64_t * hknpCollisionQueryCollector_scalar_deleting_dtor(uint64_t *argument1,
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -8832,8 +8832,8 @@ struct IMovementState {
 
 float IMovementState_GetMovementSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
+    (*(__int64*)((char*)(self)));
+    return ((IMovementState*)(self))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 
@@ -8947,8 +8947,8 @@ struct IMovementState {
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetPathingLocation();
 }
 }   // namespace ns_IMovementState_GetPathingLocation
 
@@ -10216,8 +10216,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
 
@@ -10243,8 +10243,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoReadPathingRequest();
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
 

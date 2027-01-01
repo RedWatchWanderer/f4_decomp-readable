@@ -721,7 +721,7 @@ void BGSProcedureAcquireExecState_RecycleChildren(BGSProcedureAcquireExecState* 
     {
         void* result = value->QType();
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-        Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
+        Object3* result3 = BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result);
         if (result3 != 0)
         {
             result3->Destroy(value);

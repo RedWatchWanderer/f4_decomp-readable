@@ -872,7 +872,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -882,7 +882,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -892,7 +892,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(value3,value2);
     if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
     }

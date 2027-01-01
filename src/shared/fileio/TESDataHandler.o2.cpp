@@ -420,7 +420,7 @@ namespace ns_TESFile_GetFileData {
     struct TESFile { char m_pad[1];
     TESFile* GetFileData();
 };
-TESFile* TESFile::GetFileData() { return (TESFile*)(this + 0x308); }
+TESFile* TESFile::GetFileData() { return this + 0x308; }
 }   // namespace ns_TESFile_GetFileData
 
 // @f4 0x140128bb0  shared/fileio/TESFile.h:802
@@ -455,7 +455,7 @@ namespace ns_TESDataHandler_GetFileList {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* GetFileList();
 };
-TESDataHandler* TESDataHandler::GetFileList() { return (TESDataHandler*)(this + 0xfb0); }
+TESDataHandler* TESDataHandler::GetFileList() { return this + 0xfb0; }
 }   // namespace ns_TESDataHandler_GetFileList
 
 // @f4 0x140128c00  shared/fileio/TESFile.h:216
@@ -696,7 +696,7 @@ namespace ns_TESFile_GetFormData {
     struct TESFile { char m_pad[1];
     TESFile* GetFormData();
 };
-TESFile* TESFile::GetFormData() { return (TESFile*)(this + 0x29c); }
+TESFile* TESFile::GetFormData() { return this + 0x29c; }
 }   // namespace ns_TESFile_GetFormData
 
 // @f4 0x140128c40  gamebryo/corelibs/nimain/nitlistbase.inl:48
@@ -1136,7 +1136,7 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
-	unsigned int v0 = (unsigned int)doGetSize;
+	unsigned int v0 = doGetSize;
 	unsigned int v1 = (File.uiFlags & 0x80000000) | v0;
 	File.uiFlags = v1;
 	v3 = v0;

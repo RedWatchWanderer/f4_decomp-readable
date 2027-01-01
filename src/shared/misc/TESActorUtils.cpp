@@ -71,7 +71,7 @@ unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __i
 	unsigned __int64 bodyPartData = TESRace_GetBodyPartData(u1b82);
 	v1 = bodyPartData;
 	}
-	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3));
+	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, auiArg1, auiArg2, auiArg3);
 	v2 = bGSBodyPartData;
 	}
 	return v2;

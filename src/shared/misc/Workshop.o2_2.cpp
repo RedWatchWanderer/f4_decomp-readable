@@ -509,7 +509,7 @@ BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(Location
         TESObjectREFR* ref = spworkshop;
         if (ref)
         {
-            TaskQueueInterface_QueueRefillSharedWorkshopContainer((TaskQueueInterface*)TaskQueueInterface_pInstance);
+            TaskQueueInterface_QueueRefillSharedWorkshopContainer(TaskQueueInterface_pInstance);
             ref->handleRef.DecRefCount();
         }
     }
@@ -10765,7 +10765,6 @@ template void hkArray<hkAabb, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140252f70  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.inl:23
 namespace ns_hknpCapsuleShape_createInPlace {
-
 class hkReferencedObject
 {
 public:
@@ -10829,7 +10828,7 @@ hknpCapsuleShape* hknpCapsuleShape::createInPlace(const hkVector4f& posA, const 
     do
     {
         expected = capsule->m_refAndSize;
-    } while (_InterlockedCompareExchange((long*)&capsule->m_refAndSize, expected & 0xffff, expected) != expected);
+    } while (_InterlockedCompareExchange(&capsule->m_refAndSize, expected & 0xffff, expected) != expected);
     return capsule;
 }
 }   // namespace ns_hknpCapsuleShape_createInPlace

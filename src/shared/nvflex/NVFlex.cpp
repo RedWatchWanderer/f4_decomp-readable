@@ -1120,7 +1120,7 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }
@@ -1449,7 +1449,7 @@ void BSTSingletonSDM<T, Op>::KillSDM()
     if (!instance)
         return;
 
-    T* object = (T*)NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+    T* object = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
     if ((unsigned __int64)object == instance && object)
     {
         NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = 0;
@@ -1490,7 +1490,7 @@ void BSTSingletonSDMBase_KillSDM_NVFlex()
         return;
     }
     NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         return;

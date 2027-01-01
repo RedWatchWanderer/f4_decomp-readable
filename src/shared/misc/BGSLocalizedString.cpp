@@ -734,7 +734,7 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*
 BGSLocalizedStrings_ScrapStringBuffer* ErrorScrapString(BGSLocalizedStrings_ScrapStringBuffer* apThis)
 {
 	unsigned int length = BSFixedStringCS_QLength(ErrorStringC);
-	unsigned int uierrorSize = (unsigned int)length + 1;
+	unsigned int uierrorSize = length + 1;
 	unsigned __int64 string = BSFixedStringCS_QString(ErrorStringC);
 	MemoryManager_AutoScrapBuffer_ctor_uint64(apThis, uierrorSize, 8);
 	unsigned __int64 v1 = apThis->Buffer;

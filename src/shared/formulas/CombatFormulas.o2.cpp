@@ -3240,13 +3240,13 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
   int64_t value4;
 
   int value5 = 0;
-  int64_t value1 = Actor_GetBodyPartData((uint64_t)(arActor));
+  int64_t value1 = Actor_GetBodyPartData(arActor);
   if (value1 != 0) {
     value4 = 0x1a;
     value3 = (int64_t *)(value1 + 0x58);
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
-          (value1 == *arFunc)) && (value2 = Actor_IsCrippled((uint64_t)(arActor), (uint64_t)(value1)), (char)value2 != 0)) {
+          (value1 == *arFunc)) && (value2 = Actor_IsCrippled(arActor, (uint64_t)(value1)), (char)value2 != 0)) {
         ++value5;
       }
       ++value3;

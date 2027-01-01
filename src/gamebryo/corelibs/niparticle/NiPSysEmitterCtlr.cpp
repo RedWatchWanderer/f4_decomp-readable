@@ -66,7 +66,6 @@ struct NiPSysEmitterCtlr
 
 class NiInterpolator
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -105,9 +104,9 @@ unsigned char NiPSysModifierCtlr_RegisterStreamables();
 unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiPSysModifierCtlr_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
@@ -507,7 +506,7 @@ unsigned int NiBoolInterpolator_ctor_bool(unsigned __int64, unsigned int);
 
 unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiArg1)
 {
-	if (!(unsigned short)auiArg1)
+	if (!auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -519,9 +518,8 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	return 0;
 	}
 	return NiFloatInterpolator_ctor_float(r1, 0.0f);
-
 	}
-	if ((unsigned short)auiArg1 == 1)
+	if (auiArg1 == 1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -531,7 +529,6 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
-
 	}
 	}
 	return 0;
@@ -553,7 +550,7 @@ unsigned int NiBlendBoolInterpolator_ctor_bool(unsigned __int64, unsigned int, f
 
 unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short auiArg1, unsigned char auiArg2, void*, float afArg4, unsigned char auiArg5)
 {
-	if (!(unsigned short)auiArg1)
+	if (!auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -564,10 +561,9 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	{
 	return 0;
 	}
-	return NiBlendFloatInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
-
+	return NiBlendFloatInterpolator_ctor_bool(r1, auiArg2, afArg4, auiArg5);
 	}
-	if ((unsigned short)auiArg1 == 1)
+	if (auiArg1 == 1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -576,8 +572,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r4)
 	{
-	return NiBlendBoolInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
-
+	return NiBlendBoolInterpolator_ctor_bool(r4, auiArg2, afArg4, auiArg5);
 	}
 	}
 	return 0;
@@ -1614,7 +1609,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, eType, uiNumKeys);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (result2 != 0)
             {
@@ -1712,7 +1707,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (result2 != 0)
             {

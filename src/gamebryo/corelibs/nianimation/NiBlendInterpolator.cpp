@@ -136,7 +136,7 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
     value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)(self + 0x40), (uint64_t)(4));
     value1[1] += value2;
     for (uc = 0; uc < ((fields::NiBlendInterpolator *)self)->m_ucArraySize; ++uc) {
-      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)uc * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray), (uint64_t)(kStream));
+      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)uc * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray, (uint64_t)(kStream));
     }
     ((NiStream *)kStream)->SaveLinkID((const NiObject *)(*(uint64_t *)&((fields::NiBlendInterpolator *)self)->m_pkSingleInterpolator));
   }

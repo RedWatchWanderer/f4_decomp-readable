@@ -200,9 +200,9 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
     v1[1] += v2;
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    SphereBV *v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    SphereBV *v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
     if (v3) {
         float r = fRadius;
         v3->vt = &NiSphereBV_vftable;

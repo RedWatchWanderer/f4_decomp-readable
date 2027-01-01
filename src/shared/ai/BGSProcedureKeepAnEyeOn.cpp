@@ -348,7 +348,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 ptr9;
     layout::BGSProcessParams* ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
     Actor* ptr2 = ptr->rProcessingActor;
-    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
+    if (((unsigned char)(ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
         ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
         value2 = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams)->pQuest;
         spref.fourth = reinterpret_cast<__int64>(ptr2);
@@ -725,7 +725,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
     if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
@@ -734,7 +734,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
     if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }

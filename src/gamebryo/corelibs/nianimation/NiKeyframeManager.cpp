@@ -765,8 +765,7 @@ const NiRTTI* NiKeyframeManager::GetRTTI() const
 namespace ns_NiTStringTemplateMap_HashChar {
 unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned int uiCurrentHash)
 {
-
-	return (signed char)((unsigned char)cKey) + ((unsigned int)uiCurrentHash * 0x21);
+	return (signed char)(cKey) + (uiCurrentHash * 0x21);
 }
 }   // namespace ns_NiTStringTemplateMap_HashChar
 

@@ -5145,7 +5145,7 @@ int BGSBtrDB_OutputModelInfoFunctor::BGSBtrDB_OutputModelInfoFunctor_operator_ca
     Node* node = (*aHandle)->Data->spNode;
     if (node)
         _InterlockedIncrement((long*)&node->m_uiRefCount);
-    if ((uint32_t)node->m_uiRefCount > uiMinReferences)
+    if (node->m_uiRefCount > uiMinReferences)
     {
         const char* pnodename = BSFixedString_QString(node->name);
         FormatTextBuffer(cTextLine, 0x184, "\t%4u\t%s\t%.02f\r\n", node->m_uiRefCount, pnodename ? pnodename : "unnamed node", (double)node->m_kLocal_m_fScale);
@@ -6184,7 +6184,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameT
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
+            current = _InterlockedCompareExchange(&owned->uiFlags, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;

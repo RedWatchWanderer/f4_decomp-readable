@@ -157,7 +157,7 @@ Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 	apThis->pFormEntry = apArg1->pFormEntry;
 	apThis->pFormAction = apArg1->pFormAction;
 	apThis->pFormActionFailed = apArg1->pFormActionFailed;
-	apThis->bDisableCollisionChecks = (unsigned char)apArg1->bDisableCollisionChecks;
+	apThis->bDisableCollisionChecks = apArg1->bDisableCollisionChecks;
 	apThis->uiTargetCollisionGroup = apArg1->uiTargetCollisionGroup;
 	return apThis;
 }
@@ -913,7 +913,7 @@ namespace ns_PathingRequestFlyAction_QTarget {
     struct PathingRequestFlyAction { char m_pad[1];
     PathingRequestFlyAction* QTarget();
 };
-PathingRequestFlyAction* PathingRequestFlyAction::QTarget() { return (PathingRequestFlyAction*)(this + 0x164); }
+PathingRequestFlyAction* PathingRequestFlyAction::QTarget() { return this + 0x164; }
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250  bsanimation/BSSubGraphDataTypes.h:71

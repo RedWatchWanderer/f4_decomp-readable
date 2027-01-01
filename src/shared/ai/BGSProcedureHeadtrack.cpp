@@ -2996,8 +2996,8 @@ struct BGSProcedureBase {
 
 void BGSProcedureBase_InitActorLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BGSProcedureBase*)((__int64)(self)))->InitExecState();
+    (*(__int64*)((char*)(self)));
+    ((BGSProcedureBase*)(self))->InitExecState();
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation
 

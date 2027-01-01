@@ -27,7 +27,7 @@ void BGSLOSManager_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;

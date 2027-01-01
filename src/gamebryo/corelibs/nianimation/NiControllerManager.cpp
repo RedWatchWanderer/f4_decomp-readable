@@ -226,7 +226,7 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
                 NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
             }
             ++ui;
-        } while (((unsigned int)(ui)) < (unsigned int)m_kSequenceArray_m_usSize);
+        } while (ui < (unsigned int)m_kSequenceArray_m_usSize);
         value9 = ui;
     }
     if (m_spObjectPalette_m_pObject != 0)
@@ -4217,16 +4217,16 @@ unsigned __int64 NiMalloc_uint64(unsigned __int64);
 
 NiTPrimitiveSet_NiControllerSequence_ptr* NiTPrimitiveSet_NiControllerSequence_ctor(NiTPrimitiveSet_NiControllerSequence_ptr* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)uiInitialSize)
+	if (uiInitialSize)
 	{
-	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)((unsigned int)uiInitialSize) << 3);
+	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)(uiInitialSize) << 3);
 	apThis->m_pBase = uint;
 	}
 	else
 	{
 	apThis->m_pBase = 0;
 	}
-	apThis->m_uiAlloced = (unsigned int)uiInitialSize;
+	apThis->m_uiAlloced = uiInitialSize;
 	apThis->m_uiUsed = 0;
 	return apThis;
 }
@@ -4271,9 +4271,9 @@ unsigned __int64 NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigne
 
 NiTSet* NiTSet_ctor(NiTSet* apThis, unsigned int uiInitialSize)
 {
-	if ((unsigned int)uiInitialSize)
+	if (uiInitialSize)
 	{
-	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)uiInitialSize);
+	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate(uiInitialSize);
 	unsigned __int64 v0 = allocate;
 	apThis->m_pBase = v0;
 	}
@@ -4281,7 +4281,7 @@ NiTSet* NiTSet_ctor(NiTSet* apThis, unsigned int uiInitialSize)
 	{
 	apThis->m_pBase = 0;
 	}
-	apThis->m_uiAlloced = (unsigned int)uiInitialSize;
+	apThis->m_uiAlloced = uiInitialSize;
 	apThis->m_uiUsed = 0;
 	return apThis;
 }

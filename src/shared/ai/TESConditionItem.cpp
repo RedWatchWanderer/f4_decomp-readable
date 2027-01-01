@@ -157,9 +157,9 @@ void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 	hRunOnRef = arCopyFrom->hRunOnRef;
 	uiDataID = arCopyFrom->uiDataID;
 	TESParameters_Copy(&arCopyFrom->FunctionData, &FunctionData);
-	iFlags = (unsigned char)arCopyFrom->iFlags;
+	iFlags = arCopyFrom->iFlags;
 	unsigned char u292 = arCopyFrom->eObject;
-	eObject = (unsigned char)u292;
+	eObject = u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -628,20 +628,20 @@ unsigned char TESConditionItem::Compare(Arg1* apCompare)
 {
 	if (apCompare)
 	{
-	if (Data_iFlags == (unsigned char)apCompare->Data_iFlags)
+	if (Data_iFlags == apCompare->Data_iFlags)
 	{
 	if (u8 == apCompare->Data_pGlobal)
 	{
-	if (Data_eObject == (unsigned char)apCompare->Data_eObject)
+	if (Data_eObject == apCompare->Data_eObject)
 	{
 	if (Data_hRunOnRef == apCompare->Data_hRunOnRef)
 	{
 	if (Data_uiDataID == apCompare->Data_uiDataID)
 	{
 	unsigned char compare = TESParameters_Compare(&apCompare->Data_FunctionData, &Data_FunctionData, apCompare);
-	if (!(unsigned char)compare)
+	if (!compare)
 	{
-	return (unsigned char)compare;
+	return compare;
 	}
 	}
 	}

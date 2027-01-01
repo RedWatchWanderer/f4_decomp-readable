@@ -2721,7 +2721,7 @@ uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uin
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
@@ -3585,7 +3585,7 @@ struct hknpQueryFilterData
 
 void hknpQueryFilterData::setFromBody(const hknpBody& body)
 {
-	m_materialId = (unsigned short)body.m_materialId;
+	m_materialId = body.m_materialId;
 	m_collisionFilterInfo = body.m_collisionFilterInfo;
 	unsigned __int64 u882 = body.m_userData;
 	m_userData = u882;
@@ -3832,7 +3832,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
     int i = 0x1fffff;
-    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

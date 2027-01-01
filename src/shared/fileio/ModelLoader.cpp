@@ -201,7 +201,7 @@ void BSTArrayBase_ctor(uint64_t);
 uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 {
-  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),(uint64_t)(aePriority),(uint64_t)(0),(uint8_t)(1));
+  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),aePriority,(uint64_t)(0),(uint8_t)(1));
   *self = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
   self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
   *(uint32_t *)(self + 0x11) = 0x80000000;
@@ -1030,7 +1030,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -1247,7 +1247,7 @@ void QueuedModel_ctor(QueuedAnimationObject*, unsigned int);
 
 QueuedAnimationObject* QueuedAnimationObject_ctor(QueuedAnimationObject* apThis, unsigned __int64 apModel, unsigned int aePriority)
 {
-	QueuedModel_ctor(apThis, (unsigned int)aePriority);
+	QueuedModel_ctor(apThis, aePriority);
 	apThis->pModel = apModel;
 	apThis->pVtable = QueuedAnimationObject_vftable_QueuedFile;
 	apThis->pVtable60 = QueuedAnimationObject_vftable_BSResource;
@@ -1494,7 +1494,7 @@ void BackgroundProcessThread::Pause()
     if (saved != imp_GetCurrentThreadId())
     {
         BSTaskThread_SignalTask(this);
-        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
+        imp_WaitForSingleObjectEx(*&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
     }
 }
 }   // namespace ns_BackgroundProcessThread_Pause
@@ -1617,9 +1617,9 @@ void ModelLoader_dtor(uint8_t *self)
         (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
     }
     etMemContextS = w_v1.v;
-    IOManager_ProcessQueue_dtor((uint8_t *)(self + 0x80));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x10));
+    IOManager_ProcessQueue_dtor(self + 0x80);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x40);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x10);
     BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
 }
 }   // namespace ns_ModelLoader_dtor
@@ -6759,7 +6759,7 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
     }
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value331 != 0) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
@@ -7497,7 +7497,7 @@ uint64_t QueuedCharacter_dtor(uint64_t self)
     if (value1 == 0) {
         return QueuedReference_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return QueuedReference_dtor(self);
     }
@@ -7946,10 +7946,10 @@ void BSFixedString_operator_assign();
 
 BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, Arg1* aRhs)
 {
-	apThis->bHair = (unsigned char)aRhs->bHair;
+	apThis->bHair = aRhs->bHair;
 	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;
-	apThis->bOverrideBaseVertexCount = (unsigned char)aRhs->bOverrideBaseVertexCount;
-	apThis->bHasWrinkleData = (unsigned char)aRhs->bHasWrinkleData;
+	apThis->bOverrideBaseVertexCount = aRhs->bOverrideBaseVertexCount;
+	apThis->bHasWrinkleData = aRhs->bHasWrinkleData;
 	BSFixedString_operator_assign();
 	return apThis;
 }
@@ -7994,11 +7994,11 @@ void BSFixedString_operator_assign(void*, void*);
 BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
 	apThis->UserArgs_uiLoadLevel = arRhs->UserArgs_uiLoadLevel;
-	apThis->UserArgs_bIsCubeMap = (unsigned char)arRhs->UserArgs_bIsCubeMap;
-	apThis->UserArgs_bReplicateCubeMap = (unsigned char)arRhs->UserArgs_bReplicateCubeMap;
-	apThis->UserArgs_bIsDDX = (unsigned char)arRhs->UserArgs_bIsDDX;
-	apThis->UserArgs_bIsSRGB = (unsigned char)arRhs->UserArgs_bIsSRGB;
-	apThis->UserArgs_AllowDegrade = (unsigned char)arRhs->UserArgs_AllowDegrade;
+	apThis->UserArgs_bIsCubeMap = arRhs->UserArgs_bIsCubeMap;
+	apThis->UserArgs_bReplicateCubeMap = arRhs->UserArgs_bReplicateCubeMap;
+	apThis->UserArgs_bIsDDX = arRhs->UserArgs_bIsDDX;
+	apThis->UserArgs_bIsSRGB = arRhs->UserArgs_bIsSRGB;
+	apThis->UserArgs_AllowDegrade = arRhs->UserArgs_AllowDegrade;
 	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
@@ -8285,7 +8285,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0));
+        Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0);
         Object2* value5;
         if (result2 != 0)
         {
@@ -9272,7 +9272,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_d
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
@@ -9890,7 +9890,7 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t arArgs)
 {
   uint64_t value1 = *(uint64_t *)(apReq + 0x38);
-  self += (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
+  self += (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
   *(uint8_t *)(arArgs + 0xc) = *(uint8_t *)(self + 0xc);
   *(uint32_t *)(arArgs + 8) = *(uint32_t *)(self + 8);
   *(uint8_t *)(arArgs + 0xd) = *(uint8_t *)(self + 0xd);
@@ -11612,7 +11612,7 @@ BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() { return p1stPersonMode
     struct BSFaceGenNiNode { char m_pad[1];
     BSFaceGenNiNode* GetAnimationData();
 };
-BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)(this + 0x170); }
+BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return this + 0x170; }
 
 // @f4 0x1400eeac0  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator {
@@ -12511,7 +12511,7 @@ void BSTScatterTableKernel_NoOpFunctor_QueuedReference()
 // @f4 0x1400eff10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd
 
 // @f4 0x1400eff20  bscore/BSTObjectArena.h:66
@@ -12534,7 +12534,7 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObje
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT
 
 // @f4 0x1400eff40  bscore/BSTObjectArena.h:68
@@ -12975,7 +12975,7 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
         if (value3 != 0) {
             self->spNode.m_pObject = nullptr;
-            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
             if (atomicValue5 == 0) {
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
                 reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
@@ -12988,7 +12988,7 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
     NiNode* value2 = self->spNode.m_pObject;
     if (value2 != 0) {
         self->spNode.m_pObject = nullptr;
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
+        const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
         if (atomicValue4 == 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
@@ -13938,7 +13938,7 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, BSResource
                 uint32_t mask = size - 1;
                 BSResource_Entry** table = apDB->ECache_ppTable;
                 result = 3;
-                int remaining = (int)((uint32_t)(apDB->ECache_TableSize));
+                int remaining = (int)(apDB->ECache_TableSize);
                 do
                 {
                     BSResource_Entry* p = table[idx];

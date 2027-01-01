@@ -966,7 +966,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         Object7* value13;
         if (result8 != 0)
         {
-            result9 = (Object7*)(BSFadeNode_ctor_NiNode(result8, arNode->m_pObject));
+            result9 = BSFadeNode_ctor_NiNode(result8, arNode->m_pObject);
             value13 = result9;
         }
         else

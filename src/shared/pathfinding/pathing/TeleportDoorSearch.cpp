@@ -1204,7 +1204,7 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
 
     while (aThis->pLastSearchedNode != nullptr
         && (aThis->iTargetTime == 0
-            || (__int64)(BSPrecisionTimer_GetTimer() - aThis->iStartTime) <= aThis->iTargetTime))
+            || (BSPrecisionTimer_GetTimer() - aThis->iStartTime) <= aThis->iTargetTime))
     {
         if (!BuildPathStep(aThis))
             continue;

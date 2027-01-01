@@ -386,7 +386,7 @@ extern uint32_t BaseExtraList_iDirty;
 
 void BaseExtraList_CheckDirty(void)
 {
-  int i2 = (uint32_t)(BaseExtraList_iDirty);
+  int i2 = BaseExtraList_iDirty;
   if (BaseExtraList_iThreadDirty != BaseExtraList_iDirty) {
     BaseExtraList_pLastExtraList = 0;
     memset((void *)((int64_t)&BaseExtraList_ppLastExtraData),0,1712);
@@ -452,9 +452,9 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,BSExtraData* apExtra,bo
 
   if (((apExtra != 0) &&
 
-      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(self),(uint64_t)(apExtra->cEtype)),
+      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra(self,(uint64_t)(apExtra->cEtype)),
 
-      value1 != nullptr)) && (abDelete != '\0')) {
+      value1 != nullptr)) && abDelete) {
     delete reinterpret_cast<BSExtraData*>(value1);
   }
 }
@@ -1222,9 +1222,9 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
 
     bool v1 = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
     if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != nullptr)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
-        w_this_00.v = (uint8_t *)(self + 0x20);
+        w_this_00.v = self + 0x20;
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-        v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
+        v2 = ((uint8_t *)(((BaseExtraList *)(self + 8))->UnlinkExtra(v2[0x12])));
         if (v2 != nullptr) {
             delete (BSExtraData *)v2;
         }
@@ -5540,7 +5540,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             value->DeleteThis(arspOutRef);
         }
     }
-    Object4* result3 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xac));
+    Object4* result3 = ExtraDataList_GetExtraData(apThis, 0xac);
     void* value19 = 0;
     if (result3 != 0)
     {
@@ -5554,7 +5554,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             Object7* value16 = (Object7*)&result3->m18;
             if (result5 != 0)
             {
-                Object4* pmissing = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
+                Object4* pmissing = ExtraDataList_GetExtraData(apThis, 0xb3);
                 TESForm* result7 = TESForm_GetFormByNumericID(pmissing->m34);
                 void* value10 = 0;
                 if (result7 != 0)
@@ -5566,7 +5566,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
                 Object7* value14 = (Object7*)&result3->m18;
                 if (arspOutRef->m_pObject != 0)
                 {
-                    BSPointerHandle_TESObjectREFR* result10 = (BSPointerHandle_TESObjectREFR*)(TESObjectREFR_GetHandle(arspOutRef->m_pObject, &tmp));
+                    BSPointerHandle_TESObjectREFR* result10 = TESObjectREFR_GetHandle(arspOutRef->m_pObject, &tmp);
                     Object7* sub = (Object7*)&result3->m18;
                     sub->m0 = result10->iBits;
                     value14 = sub;
@@ -11712,7 +11712,7 @@ void ExtraDataList::ToggleAction(int aeType)
     void* result8;
     void* result9;
     void* result10;
-    Object* result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
+    Object* result = ExtraDataList_GetExtraData(this, 0xd);
     if (result != 0)
     {
         unsigned int newAction;
@@ -11727,7 +11727,7 @@ void ExtraDataList::ToggleAction(int aeType)
         if (newAction == 1 && result->m20 == 0)
         {
             result2 = BSReadWriteLock_LockForWrite(ExtraRWLock);
-            result3 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
+            result3 = BaseExtraList_UnlinkExtra(&m8, result->cEtype);
             if (result3 != 0)
             {
                 result4 = result3->vf0(1);
@@ -12939,7 +12939,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
 {
     int value = etMemContextS;
     etMemContextS = 0x5e;
-    Object* result = (Object*)(ExtraDataList_GetExtraData(this, 0x88));
+    Object* result = ExtraDataList_GetExtraData(this, 0x88);
     void* value10 = apAlias;
     if (result != 0)
     {
@@ -12951,7 +12951,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
             if (((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1) == 0)
             {
                 BSReadWriteLock_LockForWrite(ExtraRWLock);
-                BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
+                BSExtraData* result4 = BaseExtraList_UnlinkExtra(&m8, result->cEtype);
                 if (result4 != 0)
                 {
                     delete result4;

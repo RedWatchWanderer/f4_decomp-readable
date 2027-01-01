@@ -137,8 +137,8 @@ void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u170 = apThis->eLandingType;
 	apArg1->u174 = apThis->SearchRadius;
 	apArg1->u178 = apThis->SphereRadius;
-	apArg1->MaxSearchAttempts = (unsigned short)apThis->MaxSearchAttempts;
-	apArg1->u17e = (unsigned char)apThis->bSearchOverrideGoalAngle;
+	apArg1->MaxSearchAttempts = apThis->MaxSearchAttempts;
+	apArg1->u17e = apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }
 
@@ -720,8 +720,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
 
@@ -740,8 +740,8 @@ struct BSPathingStreamWrite {
 
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamWrite*)(arStream))->DoWrite();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write
 

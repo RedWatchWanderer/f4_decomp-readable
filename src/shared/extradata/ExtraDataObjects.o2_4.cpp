@@ -195,8 +195,7 @@ static inline VisitResult VisitScene(NiAVObject *object,
     if (node) {
       unsigned count = node->childCount;
       for (unsigned i = 0; i < count && result != Stop; ++i)
-        result = static_cast<VisitResult>(
-            BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(node->GetChildAt(i), visitor));
+        result = BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(node->GetChildAt(i), visitor);
     }
   }
   return result;

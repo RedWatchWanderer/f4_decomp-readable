@@ -614,7 +614,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
+        Object4* result10 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
         value15 = result10;
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)

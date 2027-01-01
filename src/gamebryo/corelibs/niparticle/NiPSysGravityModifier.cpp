@@ -146,7 +146,7 @@ void NiPSysGravityModifier::CopyMembers(Arg1* pkDest)
 	pkDest->m_fTurbulence = m_fTurbulence;
 	pkDest->m_fScale = m_fScale;
 	unsigned char u582 = m_bWorldAligned;
-	pkDest->m_bWorldAligned = (unsigned char)u582;
+	pkDest->m_bWorldAligned = u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 

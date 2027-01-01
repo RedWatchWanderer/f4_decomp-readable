@@ -198,9 +198,9 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
     TESQuest* t1 = t0->pQuest;
     Actor* t2 = t0->rProcessingActor;
     IProcedureTreeExecState* t3 = arContext->rExecState;
-    *(uint64_t*)(targContext) = reinterpret_cast<uint64_t>(t2);
+    *targContext = reinterpret_cast<uint64_t>(t2);
     *(uint64_t*)((uint8_t*)targContext + 0x8) = reinterpret_cast<uint64_t>(t1);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0) {
+    if (*(uint64_t*)((uint8_t*)t3 + 0x30) == (uint64_t)0) {
         t4 = t0->PackageData;
         param = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 0, (uint8_t*)t4);
         if ((uint64_t)param != (uint64_t)0) {
@@ -208,18 +208,18 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
         } else {
             v0 = 0;
         }
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = (uint64_t)v0;
+        *(uint64_t*)((uint8_t*)t3 + 0x30) = (uint64_t)v0;
         v1 = v0;
     } else {
         v1 = (uint8_t*)t2;
     }
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) == (uint64_t)0) {
-        t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
+    if (*(uint64_t*)((uint8_t*)t3 + 0x38) == (uint64_t)0) {
+        t6 = *(uint64_t*)((uint8_t*)t3 + 0x30);
         if (t6 != (uint64_t)0) {
-            t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
+            t7 = *(uint64_t*)((uint8_t*)t6);
             r8 = (uint64_t)((IAITarget *)t6)->GetObjectA(*(AITargetContext *)targContext);
-            t9 = *(uint8_t**)((uint8_t*)(uint8_t*)t7 + 0x28);
-            *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = r8;
+            t9 = *(uint8_t**)((uint8_t*)t7 + 0x28);
+            *(uint64_t*)((uint8_t*)t3 + 0x38) = r8;
             v2 = (uint8_t*)r8;
         } else {
             v2 = v1;
@@ -228,22 +228,22 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
     } else {
         v3 = v1;
     }
-    uint64_t t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40);
+    uint64_t t10 = *(uint64_t*)((uint8_t*)t3 + 0x40);
     if (t10 != (uint64_t)0) {
-        t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
-        r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x98))(t10);
+        t11 = *(uint64_t*)((uint8_t*)t10);
+        r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)t11 + 0x98))(t10);
         if ((uint8_t)r12 == (uint8_t)0x0) {
-            if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)t3 + 0x30) != (uint64_t)0) {
                 BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
             }
         }
     } else {
-        t13 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
+        t13 = *(uint64_t*)((uint8_t*)t3 + 0x30);
         if (t13 != (uint64_t)0) {
             BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
         }
     }
-    if ((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) < 0) {
+    if ((int32_t)*(uint32_t*)((uint8_t*)t3 + 0x58) < 0) {
         t14 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
         t15 = t14->PackageData;
         param2 = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 1, (uint8_t*)t15);
@@ -254,7 +254,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, layout::BGSProcessContext
             v4 = 1;
             v5 = 0;
         }
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = v4;
+        *(uint32_t*)((uint8_t*)t3 + 0x58) = v4;
         v6 = (uint8_t*)v4;
     } else {
         v6 = reinterpret_cast<uint8_t*>(arContext);
@@ -523,7 +523,7 @@ void BGSProcedureActivateExecState::Init(unsigned __int64 apActivateItem, int ai
 	iNumToActivate = (unsigned int)aiNumToActivate;
 	fActivateAnimTimer = 0;
 	bActivateAnim = 0;
-	bLocationIsExactForFurniture = (unsigned char)((unsigned char)abLocationIsExactForFurniture);
+	bLocationIsExactForFurniture = (unsigned char)abLocationIsExactForFurniture;
 }
 }   // namespace ns_BGSProcedureActivateExecState_Init_IAIWorldLocation
 

@@ -14,7 +14,7 @@ namespace ns_NiOBBox_TestIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // src: PDB 1.10.155 (members, operators, Dot, Cross)
@@ -400,7 +400,7 @@ namespace ns_NiOBBox_FindIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // src: PDB 1.10.155 (members, constructors, assignment, operators)
@@ -1776,7 +1776,7 @@ namespace ns_NiOBBox_TestIntersection_NiPoint3 {
 // src: PDB 1.10.155 (NiAbs and its parameter): the absolute value through the float overload of fabs
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 

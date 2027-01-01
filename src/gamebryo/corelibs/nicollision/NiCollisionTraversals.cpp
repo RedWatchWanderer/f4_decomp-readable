@@ -2099,12 +2099,11 @@ unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, NiAVObject* pkOb
 {
 	Type5_100* p1002 = pkObj1->m_spCollisionObject;
 	Type4_100* p1003 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
-	if ((unsigned char)k3c2)
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
+	if (k3c2)
 	{
 	bCollision->u0 = 1;
 	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
-
 	}
 	return 0;
 }
@@ -2523,12 +2522,11 @@ unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, NiAVObject* pkObj1, Arg2
 {
 	Type5_100* p1002 = pkObj1->m_spCollisionObject;
 	Type4_100* p1003 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
-	if ((unsigned char)k3c2)
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)bCalcNormals, &kIntr->kNormal0, &kIntr->k3c);
+	if (k3c2)
 	{
 	bCollision->u0 = 1;
 	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
-
 	}
 	return 0;
 }
@@ -2635,19 +2633,19 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
 {
     uint64_t pkCD1 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
     uint64_t pkCD2 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)pkCD1 + 0x60) == (uint64_t)0) {
+    if (*(uint64_t*)((uint8_t*)pkCD1 + 0x60) == (uint64_t)0) {
         NiCollisionData_CreateWorldVertices(pkCD1);
     }
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)pkCD2 + 0x60) == (uint64_t)0) {
+    if (*(uint64_t*)((uint8_t*)pkCD2 + 0x60) == (uint64_t)0) {
         NiCollisionData_CreateWorldVertices(pkCD2);
     }
     NiCollisionData_UpdateWorldVertices(pkCD1);
     NiCollisionData_UpdateWorldVertices(pkCD2);
     NiCollisionData_CreateOBB((uint8_t*)pkCD1, (int32_t)*(uint32_t*)(kRecord0 + 0x1c));
-    NiCollisionData_CreateOBB((uint8_t*)pkCD2, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x1c));
-    uint32_t t2 = *(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x18);
+    NiCollisionData_CreateOBB((uint8_t*)pkCD2, (int32_t)*(uint32_t*)(kRecord1 + 0x1c));
+    uint32_t t2 = *(uint32_t*)(kRecord1 + 0x18);
     uint32_t t3 = *(uint32_t*)(kRecord0 + 0x18);
-    uint64_t t4 = *(uint64_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x10);
+    uint64_t t4 = *(uint64_t*)(kRecord1 + 0x10);
     uint64_t t5 = *(uint64_t*)(kRecord0 + 0x10);
     bool testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)pkCD1, fDeltaTime, (uint8_t*)pkCD2, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
     return testOBBCollisions;
@@ -3603,7 +3601,6 @@ void InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
 
 // @f4 0x141bdf340  gamebryo/corelibs/nicollision/NiPick.inl:376
 namespace ns_NiPick_Results_AddNew {
-
 struct NiRefObject
 {
     virtual void vf0();
@@ -3658,7 +3655,7 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* pObject)
     NiNode* value7;
     if (m_uiValidResults < (unsigned int)m12)
     {
-        sub = m8[(unsigned int)m_uiValidResults];
+        sub = m8[m_uiValidResults];
         if (sub->m_spObject != (void*)pObject)
         {
             value4 = sub->m_spObject;
@@ -3953,10 +3950,10 @@ struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record{virtual vo
                     m_usESize--;
                 }
             }
-            m_usSize = (unsigned short)uiMaxSize;
+            m_usSize = uiMaxSize;
         }
         char** pSaveBase = m_pBase;
-        m_usMaxSize = (unsigned short)uiMaxSize;
+        m_usMaxSize = uiMaxSize;
         if (uiMaxSize > 0)
         {
             m_pBase = Alloc(m_usMaxSize);

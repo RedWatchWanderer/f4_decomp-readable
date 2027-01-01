@@ -592,8 +592,8 @@ struct PackageLocation
 void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned int auiRefCollectionIndex)
 {
 	eLocType = PLT_REF_COLLECTION;
-	eObjType = (unsigned int)auiAliasID;
-	uiRefCollectionIndex = (unsigned int)auiRefCollectionIndex;
+	eObjType = auiAliasID;
+	uiRefCollectionIndex = auiRefCollectionIndex;
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 

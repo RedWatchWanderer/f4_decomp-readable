@@ -1627,12 +1627,12 @@ void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 void Instance::SetNumBones(unsigned int auiBones)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&k10);
-	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiBones);
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, auiBones);
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
 	unsigned __int64 v1 = setSize;
-	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiBones);
+	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
@@ -2688,7 +2688,7 @@ BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiSize)
 	apThis->pVtable = BSSkin_BoneData_vftable;
 	BSTAlignedHeapArrayAllocatorBase_ctor(&apThis->k10);
 	BSTArrayBase_ctor(&apThis->k20);
-	BSTArray_InitialSetup_BSSkin(&apThis->k10, (unsigned int)auiSize, (unsigned int)auiSize);
+	BSTArray_InitialSetup_BSSkin(&apThis->k10, auiSize, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSSkin_BoneData_ctor_uint

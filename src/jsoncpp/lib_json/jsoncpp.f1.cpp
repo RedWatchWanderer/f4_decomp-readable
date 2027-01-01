@@ -3490,7 +3490,6 @@ extern "C" __declspec(dllimport) void __cdecl _wassert(
     const wchar_t* expression, const wchar_t* file, unsigned int line);
 
 namespace Json {
-
 enum ValueType {
     nullValue = 0,
     intValue,
@@ -3547,7 +3546,7 @@ bool Value::isConvertibleTo(ValueType other) const {
     switch (other) {
     case nullValue:
         return (isNumeric() && asDouble() == 0.0) ||
-               (type_ == booleanValue && value_.bool_ == false) ||
+               (type_ == booleanValue && !value_.bool_) ||
                (type_ == stringValue && asString() == "") ||
                (type_ == arrayValue && value_.map_->size() == 0) ||
                (type_ == objectValue && value_.map_->size() == 0) ||
@@ -3575,7 +3574,6 @@ bool Value::isConvertibleTo(ValueType other) const {
     _wassert(L"false", L"src\\lib_json\\jsoncpp.cpp", 0xca3);
     return false;
 }
-
 }
 }   // namespace ns_Json_Value_isConvertibleTo
 

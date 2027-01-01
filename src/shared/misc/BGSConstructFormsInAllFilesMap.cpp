@@ -6286,7 +6286,7 @@ namespace ns_TESDataHandler_QCompiledFiles {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* QCompiledFiles();
 };
-TESDataHandler* TESDataHandler::QCompiledFiles() { return (TESDataHandler*)(this + 0xfc0); }
+TESDataHandler* TESDataHandler::QCompiledFiles() { return this + 0xfc0; }
 }   // namespace ns_TESDataHandler_QCompiledFiles
 
 // @f4 0x14017ee20  shared/tesforms/world/TESObjectREFR.h:2095

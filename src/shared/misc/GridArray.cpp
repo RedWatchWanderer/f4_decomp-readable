@@ -93,8 +93,8 @@ struct vc0 {
 
 void GridArray_KillAll(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DetachAll();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DetachAll();
 }
 
 // @f4 0x1401d27f0  shared/misc/GridArray.cpp:59

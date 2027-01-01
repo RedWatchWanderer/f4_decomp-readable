@@ -91,7 +91,7 @@ void NiPSysAgeDeathModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned char u302 = m_bSpawnOnDeath;
-	pkDest->m_bSpawnOnDeath = (unsigned char)u302;
+	pkDest->m_bSpawnOnDeath = u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
 
@@ -329,7 +329,7 @@ NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOn
   uint8_t auStackX_8 [8];
 
   uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(0));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *(uint8_t *)(self + 6) = bSpawnOnDeath;
   *self = (uint64_t)NiPSysAgeDeathModifier_vftable;

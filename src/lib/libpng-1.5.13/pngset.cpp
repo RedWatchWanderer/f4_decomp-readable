@@ -189,7 +189,7 @@ void png_set_sRGB_gAMA_and_cHRM(unsigned __int64 auiArg0, Arg1* apArg1, unsigned
 	if (apArg1)
 	{
 	apArg1->u8 |= 0x801;
-	apArg1->u38 = (unsigned char)auiArg2;
+	apArg1->u38 = auiArg2;
 	apArg1->u34 = 0xb18f;
 	png_set_cHRM_fixed(auiArg0, apArg1, 0x7a26, 0x8084, 0xfa00, 0x80e8, 0x7530, 0xea60, 0x3a98, 0x1770);
 	}
@@ -213,13 +213,13 @@ void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
     if ((uint64_t)a0 != (uint64_t)0) {
         if ((uint64_t)a1 != (uint64_t)0) {
             if ((*(uint32_t*)(a0 + 0x154) & 0x200) == 0) {
-                if ((uint8_t)*(uint8_t*)(a2 + 0x2) != (uint8_t)0x0) {
-                    if ((uint8_t)*(uint8_t*)(a2 + 0x2) <= (uint8_t)0xc) {
-                        if ((uint8_t)*(uint8_t*)(a2 + 0x3) != (uint8_t)0x0) {
-                            if ((uint8_t)*(uint8_t*)(a2 + 0x3) <= (uint8_t)0x1f) {
-                                if (*(uint8_t*)(a2 + 0x4) <= (uint8_t)0x17) {
-                                    if (*(uint8_t*)(a2 + 0x5) <= (uint8_t)0x3b) {
-                                        if (*(uint8_t*)(a2 + 0x6) <= (uint8_t)0x3c) {
+                if (*(a2 + 0x2) != (uint8_t)0x0) {
+                    if (*(a2 + 0x2) <= (uint8_t)0xc) {
+                        if (*(a2 + 0x3) != (uint8_t)0x0) {
+                            if (*(a2 + 0x3) <= (uint8_t)0x1f) {
+                                if (*(a2 + 0x4) <= (uint8_t)0x17) {
+                                    if (*(a2 + 0x5) <= (uint8_t)0x3b) {
+                                        if (*(a2 + 0x6) <= (uint8_t)0x3c) {
                                             t0 = *(uint64_t*)(a2);
                                             *(uint32_t*)(a1 + 0x8) = (*(uint32_t*)(a1 + 0x8) | 0x200);
                                             *(uint64_t*)(a1 + 0x50) = t0;

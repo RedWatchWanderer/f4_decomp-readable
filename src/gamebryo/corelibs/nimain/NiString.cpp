@@ -394,7 +394,7 @@ uint8_t* NiString_GetSubstring_char(NiString* self, uint8_t* a1, uint32_t a2, ui
     uint8_t* t2;
     uint64_t t0 = reinterpret_cast<uint64_t>(self->m_kHandle);
     if (t0 != (uint64_t)0) {
-        if (a2 < *(uint32_t*)((uint8_t*)(uint8_t*)t0 - 0x8)) {
+        if (a2 < *(uint32_t*)((uint8_t*)t0 - 0x8)) {
             if ((uint64_t)a3 != (uint64_t)0) {
                 r1 = ((uint64_t (*)(uint64_t, uint8_t*))imp_strpbrk)((t0 + (uint64_t)a2), a3);
                 t2 = imp_strpbrk;
@@ -2381,7 +2381,7 @@ int64_t * operator_add_char_NiString_2(int64_t *argument1,NiString* argument2,ui
   if (value1 != 0) {
     _InterlockedIncrement64((__int64 *)(value1 - 0x10));
   }
-  NiString_Concatenate((uint64_t)(argument1),(uint64_t)(argument3));
+  NiString_Concatenate((uint64_t)(argument1),argument3);
   return argument1;
 }
 
@@ -2521,7 +2521,7 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
     *reinterpret_cast<uint64_t*>(pcBuffer) = stBufferSize;
     *reinterpret_cast<uint64_t*>(pcBuffer + 0x8) = 1;
     *reinterpret_cast<uint64_t*>(pcBuffer + 0x10) = stLength;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(pcBuffer + 0x18), static_cast<size_t>(stLength + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(stLength + 0x1)));
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(pcBuffer + 0x18), stLength + 0x1, reinterpret_cast<const void*>(kHandle), stLength + 0x1));
     return pcBuffer + 0x18;
 }
 
@@ -2680,7 +2680,7 @@ void NiString_SetBuffer(NiString* ppDst, void** kHandle)
         {
             if (ppDst->m_kHandle != 0)
             {
-                NiFree_NiMemoryDefines((char*)ppDst->m_kHandle - 0x18);
+                NiFree_NiMemoryDefines(ppDst->m_kHandle - 0x18);
                 ppDst->m_kHandle = nullptr;
             }
         }

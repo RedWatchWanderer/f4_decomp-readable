@@ -698,7 +698,7 @@ void BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy(void*, BSPath
 
 // @f4 0x140796c50  shared/pathfinding/searches/PathingRequestHide.h:42
 struct Obj { char m_pad[1]; };
-Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return (Obj*)(self + 0x140); }
+Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return self + 0x140; }
 
 // @f4 0x142a66460  shared/pathfinding/searches/PathingRequestHide.cpp:19
 extern int icrc_PathingRequestHide;

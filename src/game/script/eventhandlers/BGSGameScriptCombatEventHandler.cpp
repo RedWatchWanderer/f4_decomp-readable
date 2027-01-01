@@ -318,7 +318,7 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
@@ -3051,9 +3051,9 @@ unsigned char GameScript_MagicEffectApplyFilter_PassesFilter(unsigned __int64, u
 unsigned int BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call(Object* apThis, unsigned __int64 aFilter, Arg2* arbRemove)
 {
 	unsigned char u182 = GameScript_MagicEffectApplyFilter_PassesFilter(aFilter, apThis->aCaster, apThis->apEffect->u0, apThis->aHandlePolicy);
-	apThis->bretVal->u0 = (unsigned char)u182;
-	unsigned int v0 = (unsigned char)u182;
-	arbRemove->u0 = (unsigned char)u182;
+	apThis->bretVal->u0 = u182;
+	unsigned int v0 = u182;
+	arbRemove->u0 = u182;
 	return !(unsigned char)v0;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call
@@ -5781,7 +5781,7 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
         BSStaticStringT_64* value2 = apArg1->indentedPrefix;
         tmp.m8 = aDamageTarget;
         void* value3 = value2->pString;
-        tmp.m0 = (value2->pString != 0 ? (void*)(value2->pString) : (void*)(""));
+        tmp.m0 = (value2->pString != 0 ? value2->pString : (void*)(""));
         tmp.m10 = apArg1->aObject;
         tmp.m18 = apArg1->aScriptName;
         tmp.m20 = apArg1->aVM;

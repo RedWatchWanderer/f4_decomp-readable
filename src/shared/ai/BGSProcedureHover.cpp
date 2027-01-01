@@ -379,7 +379,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
             return callResult2;
         }
         *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-        const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue9 != 0) {
             return callResult2;
         }
@@ -393,7 +393,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         return callResult2;
     }
     *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         return callResult2;
     }

@@ -659,12 +659,12 @@ void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(O
 void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
 {
     void* tmp;
-    if ((unsigned int)apArg2 < (unsigned int)m_kPools_m_usSize)
+    if (apArg2 < (unsigned int)m_kPools_m_usSize)
     {
-        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
-        if ((((void**)m_kPools_m_pBase)[(unsigned int)apArg2]) != 0)
+        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
+        if ((((void**)m_kPools_m_pBase)[apArg2]) != 0)
         {
-            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
+            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
             int value7 = 0;
             if (0 < pkPool->m_usMaxSize)
             {
@@ -688,7 +688,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                         }
                     }
                     ++uiLoop;
-                } while (((unsigned int)(uiLoop)) < (unsigned int)pkPool->m_usMaxSize);
+                } while (uiLoop < (unsigned int)pkPool->m_usMaxSize);
                 value7 = uiLoop;
             }
             value8 = pkPool;

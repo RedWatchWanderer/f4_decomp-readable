@@ -76,21 +76,21 @@ void BSAnimNoteListener_dtor(__int64 obj)
     __int64 value3;
     __int64 value4;
     __int64 ptr;
-    unsigned int uiRecASize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+    unsigned int uiRecASize = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
     if (uiRecASize != 0) {
         count = uiRecASize;
         do {
-            value2 = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+            value2 = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
             if ((unsigned short)value2 == 0) {
                 value3 = 0;
             } else {
                 value4 = (unsigned int)(unsigned short)((unsigned short)value2 - 1);
                 ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
-                *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
+                *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
                 value3 = *(__int64*)(ptr + value4 * 8);
                 *(__int64*)(ptr + value4 * 8) = 0;
                 if (value3 != 0) {
-                    *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
+                    *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
                 }
             }
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {

@@ -415,7 +415,7 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 {
     // Q4: the shared TESObjectREFR layout omits the Get3D virtual slot.
     unsigned int result = 1;
-    NiAVObject* pobject = reinterpret_cast<TESObjectREFR*>(&arReference)->Get3D();
+    NiAVObject* pobject = (&arReference)->Get3D();
     if (pobject) {
         BSFlattenedBoneRef refData;
         if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData) && refData.spBaseObj) {

@@ -394,7 +394,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
             iIndex) {
       spSmartPointerOut = 0;
     }
@@ -1527,7 +1527,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
   if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
     if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
     }
@@ -1537,7 +1537,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
   if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
     if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
     }

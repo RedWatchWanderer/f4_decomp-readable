@@ -961,7 +961,7 @@ void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_
 
 void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64 auiArg0, unsigned __int64 apNPC, unsigned __int64 ap3D, unsigned __int64 abUpdateBodyTint, bool abInitialize, unsigned __int64 aspFaceGenData)
 {
-	BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(auiArg0, apNPC, ap3D, abUpdateBodyTint, (unsigned char)((unsigned char)abInitialize), 0, 0, 0, 0, aspFaceGenData);
+	BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(auiArg0, apNPC, ap3D, abUpdateBodyTint, (unsigned char)abInitialize, 0, 0, 0, 0, aspFaceGenData);
 }
 }   // namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC
 
@@ -2124,7 +2124,7 @@ void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t self,uint64_t *t)
   if ((int)value4 != 0) {
     do {
       if (*value3 != 0) {
-        BSFaceGenManager_ApplyCharGenMorphToHeadPart((uint64_t)(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager), (uint64_t)(*t), (uint64_t)(*value3), (uint64_t)(t[2]), *(float *)(t + 3));
+        BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *t, (uint64_t)(*value3), t[2], *(float *)(t + 3));
       }
       ++value3;
       --value4;
@@ -4399,7 +4399,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB()
 // @f4 0x14067e290  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* apPage) { return (Obj*)(apPage + 0x1c00); }
+Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* apPage) { return apPage + 0x1c00; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager
 
 // @f4 0x14067e2a0  bssystem/BSTMessageQueue.h:298

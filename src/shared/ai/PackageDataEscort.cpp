@@ -94,7 +94,7 @@ Object3* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
 {
-    Object3* pcopy = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESEscortPackageData_RTTI_Type_Descriptor, 0));
+    Object3* pcopy = RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESEscortPackageData_RTTI_Type_Descriptor, 0);
     void* value9 = 0;
     if (pcopy != 0)
     {

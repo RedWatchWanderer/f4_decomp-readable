@@ -1868,9 +1868,9 @@ uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *self,int64_t *
     value2 = *arItem;
     for (value1 = arItem[1]; value1 != 0; value1 = *(int64_t *)(value1 + 0x10)) {
       if ((*(char *)self[1] != '\0') ||
-         (destination3 = (int *)ExtraDataList_GetOriginalReference((uint64_t)(*(uint64_t *)(value1 + 0x18)),(uint64_t)(auStackX_8)),
+         (destination3 = (int *)ExtraDataList_GetOriginalReference(*(uint64_t *)(value1 + 0x18),(uint64_t)(auStackX_8)),
          *destination3 == BSUntypedPointerHandle_21_5_hNull)) {
-        BGSInventoryItem_StackDataWriteFunctor_WriteData((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(value1));
+        BGSInventoryItem_StackDataWriteFunctor_WriteData(self[2],(uint64_t)(value2),(uint64_t)(value1));
       }
     }
   }
@@ -2039,13 +2039,13 @@ unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, un
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
-	v1->u4 = (unsigned int)aP1;
+	v1->u0 = aP0;
+	v1->u4 = aP1;
 	}
 	}
 	return iindex;

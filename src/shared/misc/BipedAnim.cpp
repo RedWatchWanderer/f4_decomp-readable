@@ -340,7 +340,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t3 = *(uint64_t*)(arAssignFrom + 0x30);
     if (t2 != t3) {
         if (t3 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
             v1 = t3;
         } else {
             v1 = (uint64_t)0;
@@ -354,14 +354,14 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t6 = *(uint64_t*)(self + 0x40);
     if (t5 != t6) {
         if (t5 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t5 + 0x10));
+            _InterlockedIncrement((long*)((uint8_t*)t5 + 0x10));
             v2 = t5;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x40) = v2;
         if (t6 != (uint64_t)0) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t6 + 0x10));
             if (interlockedDecrement2 == 0) {
                 delete (WeaponAnimationGraphManagerHolder *)t6;
             }
@@ -371,7 +371,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t9 = *(uint64_t*)(arAssignFrom + 0x48);
     if (t8 != t9) {
         if (t9 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t9 + 0x8));
             v3 = t9;
         } else {
             v3 = (uint64_t)0;
@@ -381,7 +381,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)(self + 0x50) = (uint8_t)*(uint8_t*)(arAssignFrom + 0x50);
+    *(self + 0x50) = *(arAssignFrom + 0x50);
     uint64_t t11 = *(uint64_t*)(arAssignFrom + 0x38);
     *(uint64_t*)(arAssignFrom + 0x38) = *(uint64_t*)(self + 0x38);
     *(uint64_t*)(self + 0x38) = t11;
@@ -1164,7 +1164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut.reset(static_cast<T *>(rEntry.pObject));
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut.reset(0);
     }
@@ -1210,7 +1210,6 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
             }
         }
     }
-
 }
 }   // namespace ns_BipedAnim_LoadFaceBonesModel
 
@@ -2719,7 +2718,6 @@ struct Type4_0;
 
 class NiObject
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -2761,7 +2759,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
-	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, (unsigned char)apThis->abFirstPerson->u0);
+	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
 	apThis->pskinObj->u0 = r1;
 	}
 	}

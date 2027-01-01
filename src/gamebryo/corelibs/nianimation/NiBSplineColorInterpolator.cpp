@@ -216,7 +216,7 @@ void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineColorInterpolator* self,uint64_t pkData,uint32_t kColorACPHandle,uint64_t pkBasisData)
 
 {
-  NiBSplineInterpolator_ctor((uint64_t)(self),(uint64_t)(pkData),(uint64_t)(pkBasisData));
+  NiBSplineInterpolator_ctor((uint64_t)(self),pkData,pkBasisData);
   *reinterpret_cast<uint64_t*>(self) = (uint64_t)NiBSplineColorInterpolator_vftable;
   *reinterpret_cast<uint64_t*>(&self->m_kColorAValue) = 0;
   reinterpret_cast<uint64_t*>(self)[7] = 0;

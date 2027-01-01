@@ -531,7 +531,7 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext,uint64_t aKey,int64_t *aValue)
 
 {
-  BSFixedString_ctor_2((uint64_t)(self),(uint64_t)(aKey));
+  BSFixedString_ctor_2((uint64_t)(self),aKey);
   *(int64_t *)(self + 8) = *aValue;
   int64_t value1 = *aValue;
   if (value1 != 0) {
@@ -663,7 +663,7 @@ uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
     if (value2 == 0) {
         return BSFixedString_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return BSFixedString_dtor(self);
     }

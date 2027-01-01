@@ -701,11 +701,11 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
-    *(uint64_t*)(l30) = (uint64_t)0;
+    *l30 = (uint64_t)0;
     NiObject_CreateDeepCopy(self, ((uint8_t*)l30));
-    uint64_t t0 = *(uint64_t*)(l30);
+    uint64_t t0 = *l30;
     if (t0 != (uint64_t)0) {
-        _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        _InterlockedIncrement((long*)((uint8_t*)t0 + 0x8));
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -713,22 +713,22 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     uint16_t t1 = ((fields::NiTransformData *)self)->m_usNumRotKeys;
     uint64_t l38 = (uint64_t)0;
     uint32_t h8 = 0;
-    if ((uint16_t)t1 != (uint16_t)0x0) {
-        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkRotKeys, (uint32_t)(uint16_t)t1, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+    if (t1 != (uint16_t)0x0) {
+        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkRotKeys, (uint32_t)t1, fStartTime, fEndTime, (uint8_t*)&l38, (uint8_t*)&h8);
         NiTransformData_ReplaceRotAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType);
     }
-    if ((uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys != (uint16_t)0x0) {
-        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkPosKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+    if (((fields::NiTransformData *)self)->m_usNumPosKeys != (uint16_t)0x0) {
+        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkPosKeys, (uint32_t)((fields::NiTransformData *)self)->m_usNumPosKeys, fStartTime, fEndTime, (uint8_t*)&l38, (uint8_t*)&h8);
         NiTransformData_ReplacePosAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType);
     }
-    if ((uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys != (uint16_t)0x0) {
-        NiAnimationKey_CopySequence(NiAnimationKey::FLOATKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkScaleKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+    if (((fields::NiTransformData *)self)->m_usNumScaleKeys != (uint16_t)0x0) {
+        NiAnimationKey_CopySequence(NiAnimationKey::FLOATKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkScaleKeys, (uint32_t)((fields::NiTransformData *)self)->m_usNumScaleKeys, fStartTime, fEndTime, (uint8_t*)&l38, (uint8_t*)&h8);
         NiTransformData_ReplaceScaleAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType);
     }
     uint64_t t2 = *(uint64_t*)(aspTransformData);
     if (t2 != v0) {
         if (v0 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v0 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)v0 + 0x8));
             v1 = v0;
         } else {
             v1 = (uint64_t)0;
@@ -747,7 +747,7 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     } else {
         v3 = (uint64_t)0;
     }
-    uint64_t t5 = *(uint64_t*)(l30);
+    uint64_t t5 = *l30;
     if (t5 != (uint64_t)0) {
         ((NiRefObject *)t5)->DecRefCount();
         v4 = t5;

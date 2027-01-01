@@ -5531,15 +5531,15 @@ void SplineUtils_ConnectSpline(int64_t *arEndpoint0,uint32_t aLinkType0,int64_t 
                   int64_t *arSpline)
 
 {
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint0[0x20]),(uint64_t)(arSpline),(uint32_t)(aLinkType0));
+  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint0[0x20]),(uint64_t)(arSpline),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arEndpoint0)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint1[0x20]),(uint64_t)(arSpline),(uint32_t)(aLinkType1));
+  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint1[0x20]),(uint64_t)(arSpline),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arEndpoint1)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint0),(uint32_t)(aLinkType0));
+  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint0),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint1),(uint32_t)(aLinkType1));
+  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint1),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(arEndpoint0[0x20]),(uint64_t)(Workshop_WorkshopItemKeyword_pForm),(uint8_t)(1));
+  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(arEndpoint0[0x20]),Workshop_WorkshopItemKeyword_pForm,(uint8_t)(1));
   if (linkedRef != nullptr) {
     reinterpret_cast<TESObjectREFR*>(linkedRef)->AddChange(0x200);
   }
@@ -10998,7 +10998,7 @@ void TESObjectREFR::Workshop_CreateSharedWorkshopContainer()
     BSPointerHandle_TESObjectREFR* __restrict result6;
     {
         __int64 tmp;
-        result6 = (BSPointerHandle_TESObjectREFR*)(TESObjectREFR_GetHandle(pcontainer, &tmp));
+        result6 = TESObjectREFR_GetHandle(pcontainer, &tmp);
     }
     Workshop_hSharedWorkshopContainer = result6->iBits;
     auto t1 = result6->iBits;
@@ -12847,7 +12847,7 @@ bool Workshop_SkipHit(const hknpBSWorld& arWorld, const hknpCollisionResult& arH
         std::atomic_signal_fence(std::memory_order_seq_cst);
         typeA &= 0x7f;
         if (typeA == 8 ||
-            (uint32_t)(typeA - 0x20) <= 1 ||
+            (typeA - 0x20) <= 1 ||
             ((typeA - 0x16) & 0xfffffff7) == 0)
         {
             goto Done;
@@ -12855,7 +12855,7 @@ bool Workshop_SkipHit(const hknpBSWorld& arWorld, const hknpCollisionResult& arH
 
         typeB &= 0x7f;
         if (typeB == 8 ||
-            (uint32_t)(typeB - 0x20) <= 1 ||
+            (typeB - 0x20) <= 1 ||
             ((typeB - 0x16) & 0xfffffff7) == 0)
         {
             goto Done;

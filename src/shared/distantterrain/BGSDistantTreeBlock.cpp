@@ -560,23 +560,23 @@ unsigned short BSUtilities_ConvertFloatToHalf(float);
 void BGSDistantTreeBlock_CompressInstance(StoredInstanceData* aSourceInstance, InstanceData* aDestInstance)
 {
 	unsigned short r0 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_x);
-	aDestInstance->x = (unsigned short)r0;
+	aDestInstance->x = r0;
 	unsigned __int64 v0 = r0;
 	unsigned short r1 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_y);
-	aDestInstance->y = (unsigned short)r1;
+	aDestInstance->y = r1;
 	unsigned __int64 v1 = r1;
 	unsigned short r2 = BSUtilities_ConvertFloatToHalf(aSourceInstance->Pos_z);
-	aDestInstance->z = (unsigned short)r2;
+	aDestInstance->z = r2;
 	unsigned __int64 v2 = r2;
 	unsigned short f102 = BSUtilities_ConvertFloatToHalf(aSourceInstance->fScale);
-	aDestInstance->fScale = (unsigned short)f102;
+	aDestInstance->fScale = f102;
 	unsigned __int64 v3 = f102;
 	float v4 = aSourceInstance->fRotZ;
 	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(v4);
-	aDestInstance->fRotZ = (unsigned short)convertFloatToHalf;
+	aDestInstance->fRotZ = convertFloatToHalf;
 	aDestInstance->id = aSourceInstance->id;
 	unsigned char u1c2 = aSourceInstance->bHidden;
-	aDestInstance->bHidden = (unsigned char)u1c2;
+	aDestInstance->bHidden = u1c2;
 }
 }   // namespace ns_BGSDistantTreeBlock_CompressInstance
 
@@ -4425,10 +4425,10 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->uiNumber;

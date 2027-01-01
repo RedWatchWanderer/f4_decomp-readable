@@ -454,7 +454,7 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* arSource)
 	apThis->pScopeQuest = arSource->pScopeQuest;
 	apThis->pScopeEvent = arSource->pScopeEvent;
 	apThis->pScopeActor = arSource->pScopeActor;
-	apThis->bOutDispFailure = (unsigned char)arSource->bOutDispFailure;
+	apThis->bOutDispFailure = arSource->bOutDispFailure;
 	apThis->pRunningPackageData = arSource->pRunningPackageData;
 	apThis->pObjectTemplateItem = arSource->pObjectTemplateItem;
 	apThis->u38 = arSource->u38;
@@ -664,7 +664,6 @@ bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* cons
 
 // @f4 0x14072ad90  shared/ai/TESCondition.cpp:455
 namespace ns_TESCondition_RemoveConditionItem_TESConditionItem {
-
 struct ListNode
 {
     ListNode* next;
@@ -692,9 +691,9 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
             TESConditionItem_dtor(pitem);
 
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)pitem, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)pitem, false);
             return;
         }
         previous = pitem;

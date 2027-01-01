@@ -1635,8 +1635,6 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 
 // @f4 0x1406d08c0  shared/ai/BGSProcedureEscort.cpp:1450
 namespace ns_BGSProcedureEscortExecState_InitLoadGame {
-
-
 struct BGSLoadFormData {
     Actor* GetActor();
 };
@@ -1693,7 +1691,7 @@ void BGSProcedureEscortExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
         }
     }
     if (pDestination) {
-        ((IAIWorldLocation *)pDestination)->InitLoadGame((::BGSLoadFormBuffer *)apLoadGameBuffer);
+        pDestination->InitLoadGame((::BGSLoadFormBuffer *)apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSProcedureEscortExecState_InitLoadGame

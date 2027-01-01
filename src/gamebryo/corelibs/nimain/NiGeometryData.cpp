@@ -345,9 +345,9 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     v1[1] += v2;
     if ((bHasNormal != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
-        v1[1] += ((NiBinaryStream *)v1)->DoWrite((const void *)(*(uint64_t *)(self + 0x38)), (uint64_t)(uint32_t)(uiNumberOfNormals * 12));
+        v1[1] += ((NiBinaryStream *)v1)->DoWrite((const void *)(*(uint64_t *)(self + 0x38)), (uint64_t)(uiNumberOfNormals * 12));
     }
-    ((NiBound *)((uint8_t *)(self + 0x20)))->SaveBinary(*(NiStream *)(a1));
+    ((NiBound *)(self + 0x20))->SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
     unsigned char bHasColor = *(int64_t *)(self + 0x40) != 0;
     v2 = ((NiBinaryStream *)v1)->DoWrite(&bHasColor, 1);
@@ -1056,7 +1056,7 @@ void NiGeometryData::SetData(
     TextureA = pkTexture;
     NormalA = pkNormal;
     m_usDataFlags &= 0xFFEu;
-    m_usDataFlags |= (unsigned short)eNBTMethod | (usNumTextureSets & 1);
+    m_usDataFlags |= eNBTMethod | (usNumTextureSets & 1);
     unsigned short usActiveVertices = ((::NiGeometryData *)this)->GetActiveVertexCount();
     if (usActiveVertices != 0) {
         Ptr = VertexA.Ptr;
@@ -2074,7 +2074,7 @@ struct NiGeometryData
 void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short eNBTMethod)
 {
 	m_usDataFlags &= 0xfff;
-	m_usDataFlags |= (unsigned short)eNBTMethod;
+	m_usDataFlags |= eNBTMethod;
 }
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 

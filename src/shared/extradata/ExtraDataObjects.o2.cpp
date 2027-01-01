@@ -1006,8 +1006,8 @@ struct IAnimationGraphManagerHolder {
 
 void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IAnimationGraphManagerHolder*)((__int64)(self)))->GetAnimationGraphManagerImpl();
+    (*(__int64*)((char*)(self)));
+    ((IAnimationGraphManagerHolder*)(self))->GetAnimationGraphManagerImpl();
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
 
@@ -2188,7 +2188,7 @@ void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* ap
 // @f4 0x1400dabb0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xe00); }
+Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return apPage + 0xe00; }
 }   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x1400dabc0  bscore/BSTObjectArena.h:68
@@ -2951,7 +2951,7 @@ public:
 
 Iter NodeArray::BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

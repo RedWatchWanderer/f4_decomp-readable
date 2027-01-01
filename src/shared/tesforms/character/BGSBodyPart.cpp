@@ -649,13 +649,13 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     int64_t *v4;
     struct { uint32_t f0; uint32_t f4; uint8_t f1; } m_s18;
 
-    uint32_t v2 = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
+    uint32_t v2 = ((BSFixedString *)(self + 0x58))->QLength();
     if (v2 != 0) {
         m_s18.f0 = 1;
         m_s18.f4 = 0;
         m_s18.f1 = m_s18.f1 & 0xed | 0x2d;
         animationSystemUtils = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
-        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)((uint8_t *)(self + 0x50)), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
+        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)(self + 0x50), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
     }
     int64_t v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
     if (v1 != 0) {
@@ -765,9 +765,9 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(lambda_692286e6* self, int64_t
             return BSVisit::Continue;
         do
         {
-            if (*(uint8_t*)self->auIndex == uisegmentIndex)
+            if (*self->auIndex == uisegmentIndex)
             {
-                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)self->auIndex, 0xff, 1);
+                BSGeometrySegmentData_DisableSegment(geometry, *self->auIndex, 0xff, 1);
             }
             ++uisegmentIndex;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
@@ -1589,10 +1589,10 @@ void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr*
   BSTListNode_ModelReferenceEffect* value1 = self->pList;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(value1));
     self->pList = nullptr;
   }
 }

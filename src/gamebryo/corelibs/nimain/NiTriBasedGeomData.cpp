@@ -129,9 +129,9 @@ void NiGeometryData_ctor_ushort(NiTriBasedGeomData*, unsigned __int64, unsigned 
 
 NiTriBasedGeomData* NiTriBasedGeomData_ctor_ushort(NiTriBasedGeomData* apThis, unsigned __int64 usVertices, unsigned __int64 pkVertex, unsigned __int64 pkNormal, unsigned __int64 pkColor, unsigned __int64 pkTexture, unsigned short usNumTextureSets, unsigned int eNBTMethod, unsigned short usTriangles)
 {
-	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, (unsigned short)((unsigned short)usNumTextureSets), (unsigned int)eNBTMethod);
+	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
-	apThis->m_usTriangles = (unsigned short)((unsigned short)usTriangles);
+	apThis->m_usTriangles = usTriangles;
 	return apThis;
 }
 }   // namespace ns_NiTriBasedGeomData_ctor_ushort

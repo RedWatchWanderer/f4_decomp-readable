@@ -171,7 +171,7 @@ unsigned char png_get_compression_type(unsigned __int64 auiArg0, Arg1* apArg1)
 	{
 	if (apArg1)
 	{
-	return (unsigned char)apArg1->u26;
+	return apArg1->u26;
 	}
 	}
 	return 0;
@@ -279,7 +279,7 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	if (u8c2 <= 0x7fffffff)
 	{
 	unsigned int muldiv = png_muldiv(&kLocal8, u8c2, 0x186a0, u882);
-	if ((unsigned int)muldiv)
+	if (muldiv)
 	{
 	return kLocal8.u0;
 	}
@@ -838,7 +838,7 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 {
 	if (apThis)
 	{
-	return (unsigned char)apThis->u421;
+	return apThis->u421;
 	}
 	return 0;
 }

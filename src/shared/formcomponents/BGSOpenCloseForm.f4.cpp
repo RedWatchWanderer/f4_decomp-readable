@@ -290,17 +290,17 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     bool v10;
     uint64_t home_8;
 
-    if ((a1 != nullptr) && (v4 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x460)))(), v4 != 0)) {
+    if ((a1 != nullptr) && (v4 = (**(vfunc_t **)(*(int64_t *)a1 + 0x460))(), v4 != 0)) {
         self = (uint8_t *)((TESObjectREFR *)a1)->Get3D();
-        v5 = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)((uint8_t *)&BSAutoCloseController_ms_RTTI))));
+        v5 = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)(&BSAutoCloseController_ms_RTTI))));
         if (v5 == nullptr) {
             v10 = MemoryManager_Instance_uiinitFence != 2;
             v4 = (int64_t)&tls_start;
             MemoryContextScope ctx0(0x74);
             if (v10) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v6 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
+            v6 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
             if (v6 != nullptr) {
                 handle = TESObjectREFR_GetHandle(a1,(uint8_t *)(&home_8));
                 v8 = (int64_t *)BSAutoCloseController_ctor(v6,handle);

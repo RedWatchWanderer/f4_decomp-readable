@@ -611,8 +611,7 @@ struct StripData
 
 unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short ausParticle, unsigned short ausPoint)
 {
-
-	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0x90);
+	return pStripList->a0[(unsigned __int64)(ausParticle) * 5] + (((unsigned __int64)(ausPoint) * 0xb8) + 0x90);
 }
 }   // namespace ns_BSStripPSysData_GetPointVelocity
 
@@ -621,7 +620,7 @@ extern "C" void* NiColorA_WHITE;
 
 extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t ausParticle, uint16_t ausPoint)
 {
-    if (*(void* *)&((fields::BSStripPSysData *)self)->pColors != nullptr) {
+    if (*&((fields::BSStripPSysData *)self)->pColors != nullptr) {
         uint64_t idx = (uint64_t)ausParticle + (uint64_t)ausParticle * 4;
         uint8_t* base = *(uint8_t* *)&((fields::BSStripPSysData *)self)->pStripList;
         uint8_t* entry = *(uint8_t**)(base + idx * 8);
@@ -694,8 +693,7 @@ struct StripData
 
 unsigned __int64 BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsigned short ausPoint)
 {
-
-	return pStripList->a0[(unsigned __int64)((unsigned short)ausParticle) * 5] + (((unsigned __int64)((unsigned short)ausPoint) * 0xb8) + 0xc);
+	return pStripList->a0[(unsigned __int64)(ausParticle) * 5] + (((unsigned __int64)(ausPoint) * 0xb8) + 0xc);
 }
 }   // namespace ns_BSStripPSysData_GetPointVerts
 

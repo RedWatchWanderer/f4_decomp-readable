@@ -152,7 +152,7 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
     uint32_t val_rdx = *(uint32_t*)rdx;
     *field_170 = val_rdx;
 
-    uint8_t* field_174 = (uint8_t*)((uint8_t*)rcx + 0x174);
+    uint8_t* field_174 = (uint8_t*)rcx + 0x174;
     TargetData* data_rdx = (TargetData*)rdx;
     *field_174 = data_rdx->flag & 1;
 

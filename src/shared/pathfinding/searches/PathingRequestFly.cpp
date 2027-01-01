@@ -177,7 +177,7 @@ void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 	apDest->hRef = apThis->hRef;
 	apDest->u148 = apThis->pIdle;
 	apDest->fIdleTargetSpeed = apThis->fIdleTargetSpeed;
-	apDest->u15c = (unsigned char)apThis->bUseHeightOffset;
+	apDest->u15c = apThis->bUseHeightOffset;
 	apDest->fHeightOffsetMin = apThis->fHeightOffsetMin;
 	apDest->fHeightOffsetMax = apThis->fHeightOffsetMax;
 	BSPathingRequest_CopyTo();
@@ -751,7 +751,7 @@ namespace ns_PathingRequestFly_QRef {
     struct PathingRequestFly { char m_pad[1];
     PathingRequestFly* QRef();
 };
-PathingRequestFly* PathingRequestFly::QRef() { return (PathingRequestFly*)(this + 0x140); }
+PathingRequestFly* PathingRequestFly::QRef() { return this + 0x140; }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0  bspathfinding/BSPathingRequest.h:122

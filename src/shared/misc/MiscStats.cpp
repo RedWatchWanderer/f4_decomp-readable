@@ -283,7 +283,7 @@ void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned 
 
 void MiscStatManager_AddStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiInitial, bool abShowIfZero)
 {
-	AddStatPriv(aeType, astrID, apDisplayName, aiInitial, (unsigned char)((unsigned char)abShowIfZero), 0);
+	AddStatPriv(aeType, astrID, apDisplayName, aiInitial, (unsigned char)abShowIfZero, 0);
 }
 }   // namespace ns_MiscStatManager_AddStat
 
@@ -293,7 +293,7 @@ void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned 
 
 void MiscStatManager_SetStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiValue, bool abShowIfZero)
 {
-	AddStatPriv(aeType, astrID, apDisplayName, aiValue, (unsigned char)((unsigned char)abShowIfZero), 1);
+	AddStatPriv(aeType, astrID, apDisplayName, aiValue, (unsigned char)abShowIfZero, 1);
 }
 }   // namespace ns_MiscStatManager_SetStat
 
@@ -340,7 +340,7 @@ void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
         MiscStatEntry& e = *(MiscStatEntry*)(cur - 0x10);
         if (arVisitor.Visit(e.name, e.displayName, e.type, e.value, e.flag) != 1) break;
         cur += 0x20;
-    } while ((char*)(cur - 0x10) != (char*)end);
+    } while ((cur - 0x10) != (char*)end);
 }
 }   // namespace ns_MiscStatManager_VisitStats
 
@@ -753,7 +753,6 @@ struct Object
 
 class IMiscStatVisitor
 {
-
 public:
 	virtual void Visit(Arg1*, void*, unsigned int, unsigned int, unsigned char);
 };
@@ -761,7 +760,7 @@ public:
 void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* arMiscStat)
 {
 	unsigned int u102 = arMiscStat->iValue;
-	apThis->rVisitor->Visit(arMiscStat, &arMiscStat->strDisplayName, arMiscStat->eType, u102, (unsigned char)arMiscStat->bShowIfZero);
+	apThis->rVisitor->Visit(arMiscStat, &arMiscStat->strDisplayName, arMiscStat->eType, u102, arMiscStat->bShowIfZero);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 

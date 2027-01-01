@@ -326,7 +326,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVal)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)abVal);
+	TESForm_SetInGameFormFlags(auiArg0, 4, abVal);
 }
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157

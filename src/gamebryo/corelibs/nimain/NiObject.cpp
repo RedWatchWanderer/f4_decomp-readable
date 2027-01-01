@@ -528,8 +528,8 @@ struct vc0 {
 
 void NiObject_GetStreamableRTTI(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetRTTI();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->GetRTTI();
 }
 
 // @f4 0x141b94ea0  gamebryo/corelibs/nimain/NiObject.cpp:107

@@ -780,7 +780,7 @@ void Sky::ResetWeather()
 	if (udb82)
 	{
 	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
-	if ((unsigned char)spellTarget)
+	if (spellTarget)
 	{
 	kLocal8.u0 = BSUntypedPointerHandle_21_5_hNull;
 	MagicTarget_Dispel_BSPointerHandle(&pPlayer->k110, udb82, &kLocal8, 0);
@@ -853,7 +853,7 @@ unsigned int Sky::ForceWeather(unsigned __int64 apWeather, bool abOverride)
 {
 	Sky_ResetWeather();
 	pCurrentWeather = apWeather;
-	if ((unsigned char)((unsigned char)abOverride))
+	if ((unsigned char)abOverride)
 	{
 	pOverrideWeather = apWeather;
 	pDefaultWeather = 0;
@@ -1179,7 +1179,7 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t *v1 = a1 + 0x14;
     float v4 = ((Sky *)(self))->GetEndSunsetColors();
     float v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)(a1 + 0x10), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x18) = v2;
@@ -1231,7 +1231,7 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t *v1 = a1 + 0x14;
     float v4 = ((Sky *)(self))->GetEndSunsetColors();
     float v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)(a1 + 0x10), *(float *)(v1), v5, v3, v2, v4);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x10) = v2 * aWeatherPct;
@@ -2614,13 +2614,13 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
     int32_t interlockedDecrement2;
     uint64_t t0 = Sky_pInstance;
     if (t0 != (uint64_t)0) {
-        if (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect) {
-            t1 = ((Vol_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
+        if (*(uint64_t*)((uint8_t*)t0 + 0x420) == (uint64_t)apEffect) {
+            t1 = ((Vol_420_uint64_t*)((uint8_t*)t0))->f;
             if (t1 != (uint64_t)0) {
                 ((Sky*)t0)->spCurrentReferenceEffect = (uint64_t)0;
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
                 if (interlockedDecrement == 0) {
-                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
+                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))(t1);
                     return;
                 } else {
                     return;
@@ -2629,14 +2629,14 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
                 return;
             }
         } else {
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428);
+            t3 = *(uint64_t*)((uint8_t*)t0 + 0x428);
             if (t3 == (uint64_t)apEffect) {
-                t4 = ((Vol_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
+                t4 = ((Vol_428_uint64_t*)((uint8_t*)t0))->f;
                 if (t4 != (uint64_t)0) {
                     ((Sky*)t0)->spLastReferenceEffect = (uint64_t)0;
-                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t4 + 0x8));
                     if (interlockedDecrement2 == 0) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);
+                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t4) + 0x8))(t4);
                         return;
                     } else {
                         return;
@@ -3775,9 +3775,9 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       BSSoundHandle_Release((uint64_t)(*destination4),(uint8_t)(1));
       value1 = *destination4;
       if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+      MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
       destination4 = (int64_t *)destination4[1];
     } while (destination4 != nullptr);
     destination2 = *(uint64_t * *)&((fields::Sky *)self)->pSkySoundList;
@@ -3789,22 +3789,22 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
       if (value3 != 0) {
         BSSimpleList_SkySound_dtor((uint64_t)(value3));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value3),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value3),(uint64_t)(0));
       }
       destination2[1] = value1;
     }
     *destination2 = 0;
     SkySound_ucThunderCount = 0;
-    if (abDestruct != '\0') {
+    if (abDestruct) {
       value1 = *(int64_t *)&((fields::Sky *)self)->pSkySoundList;
       if (value1 != 0) {
         BSSimpleList_SkySound_dtor((uint64_t)(value1));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
       }
       *(uint64_t *)&((fields::Sky *)self)->pSkySoundList = 0;
     }
@@ -4957,10 +4957,10 @@ void Sky_ClearSavedWeatherState(uint64_t self)
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), value1, (uint64_t)(0));
   holdBuffer = 0;
   uibufferSize = 0;
-  Sky_ClearStoredCloudTextures((uint64_t)(self));
+  Sky_ClearStoredCloudTextures(self);
 }
 }   // namespace ns_Sky_ClearSavedWeatherState
 

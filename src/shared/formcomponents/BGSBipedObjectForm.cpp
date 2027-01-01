@@ -542,7 +542,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm() {
     int i = 0x1fffff;
-    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

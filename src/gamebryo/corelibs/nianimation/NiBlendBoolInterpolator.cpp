@@ -31,7 +31,7 @@ void NiBlendBoolInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBlendInterpolator_CopyMembers();
 	unsigned char u482 = m_bBoolValue;
-	pkDest->m_bBoolValue = (unsigned char)u482;
+	pkDest->m_bBoolValue = u482;
 }
 }   // namespace ns_NiBlendBoolInterpolator_CopyMembers
 
@@ -277,7 +277,7 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor_bool(NiBlendBoolInterpolat
 {
 	NiBlendInterpolator_ctor_bool();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
-	apThis->m_bBoolValue = (unsigned char)NiInterpolator_INVALID_BOOL;
+	apThis->m_bBoolValue = NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
 }   // namespace ns_NiBlendBoolInterpolator_ctor_bool
@@ -309,7 +309,7 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor(NiBlendBoolInterpolator* a
 {
 	NiBlendInterpolator_ctor();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
-	apThis->m_bBoolValue = (unsigned char)NiInterpolator_INVALID_BOOL;
+	apThis->m_bBoolValue = NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
 }   // namespace ns_NiBlendBoolInterpolator_ctor

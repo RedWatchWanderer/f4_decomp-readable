@@ -521,7 +521,7 @@ struct ObjectState {
 uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -748,7 +748,7 @@ struct ObjectState {
 uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -1566,13 +1566,13 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	}
 	}
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v1 = apThis->ua;
 	unsigned int v2 = 0x20;
-	if ((unsigned short)v1 != 0xffff)
+	if (v1 != 0xffff)
 	{
-	v2 = (unsigned short)v1;
+	v2 = v1;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);
@@ -2257,7 +2257,7 @@ void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigne
 
 void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)((unsigned int)key), (int)((unsigned int)def));
+	hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
@@ -2720,7 +2720,7 @@ void hkMapBase_remove_uint64_hkMapOperations(unsigned __int64, unsigned __int64,
 
 unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int key)
 {
-	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)((unsigned int)key));
+	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)(key));
 	return auiArg1;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
@@ -2834,7 +2834,7 @@ void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 void HavokError_setEnabled(HavokError* apThis, int id, unsigned char enabled)
 {
 	Local20 kLocal20;
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
 	hkMapBase_remove_uint64_hkMapOperations(&apThis->k20, &kLocal20, (int)((unsigned int)id));
 	return;

@@ -222,7 +222,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
     {
         if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apEffect->data.eArchetype) != NO_FORM)
         {
-            if (((unsigned char)((unsigned int)apEffect->data.iFlags >> 0x12)) & 1)
+            if (((unsigned char)(apEffect->data.iFlags >> 0x12)) & 1)
             {
                 return MagicItem_HasEffect_EffectFlag(a_this, ::EffectSetting::USE_ASSOCIATED_WEAPON) == 0;
             }

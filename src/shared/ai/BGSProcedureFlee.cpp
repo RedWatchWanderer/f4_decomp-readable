@@ -1315,7 +1315,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     BSTArrayHeapAllocator_dtor(self + 0x40);
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value691 != 0) {
-        const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue781 = reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue781 == 0) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
             delete reinterpret_cast<BSPathingRequest*>(value691);
@@ -1432,7 +1432,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         void* value = apArg1->pLocation;
         void* result = apArg1->pLocation->QType();
         void* result2 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-        Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IAIWorldLocation(result2, result));
+        Object3* result3 = BSTFactoryManager_GetFactory_IAIWorldLocation(result2, result);
         if (result3 != 0)
         {
             result3->Destroy(value);
@@ -1443,7 +1443,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         void* pTravelExecState2 = apArg1->pTravelExecState;
         void* result5 = apArg1->pTravelExecState->QType();
         void* result6 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-        Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5));
+        Object5* result7 = BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5);
         if (result7 != 0)
         {
             result7->Destroy(pTravelExecState2);
@@ -3671,8 +3671,8 @@ struct vc0 {
 
 void IMovementState_GetMovementRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetMovementRadius();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetMovementRadius();
 }
 
 // @f4 0x1406d85a0  shared/ai/BGSProcedure.h:354

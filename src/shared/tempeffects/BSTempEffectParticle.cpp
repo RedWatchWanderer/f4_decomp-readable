@@ -646,21 +646,21 @@ void BSSoundHandle_Release(void*, unsigned char);
 void BSTempEffectParticle::StopSounds()
 {
 	unsigned char kf02 = BSSoundHandle_IsValid(&Sound1);
-	if ((unsigned char)kf02)
+	if (kf02)
 	{
 	BSSoundHandle_Stop(&Sound1);
 	unsigned char kf03 = BSSoundHandle_IsValid(&Sound1);
-	if ((unsigned char)kf03)
+	if (kf03)
 	{
 	BSSoundHandle_Release(&Sound1, 1);
 	}
 	}
 	unsigned char kf82 = BSSoundHandle_IsValid(&Sound2);
-	if ((unsigned char)kf82)
+	if (kf82)
 	{
 	BSSoundHandle_Stop(&Sound2);
 	unsigned char kf83 = BSSoundHandle_IsValid(&Sound2);
-	if ((unsigned char)kf83)
+	if (kf83)
 	{
 	BSSoundHandle_Release(&Sound2, 1);
 	}
@@ -1479,7 +1479,7 @@ void CloneFromModelHandle(NiPointer_NiAVObject* arspResult, BSResource_RHandleTy
             cloneProcess.setTable.m_kProcessMap_uiFree = 0;
             cloneProcess.setTable.m_kProcessMap_uiLastFree = 0;
             cloneProcess.setTable.m_kProcessMap_pTable = 0;
-            cloneProcess.setTable.m_cAppendChar = (*(uint8_t*)(str_A0x6f4c581a + 0x10));
+            cloneProcess.setTable.m_cAppendChar = (*(str_A0x6f4c581a + 0x10));
             cloneProcess.Scale_z = 1.0f;
             cloneProcess.Scale_y = 1.0f;
             cloneProcess.Scale_x = 1.0f;

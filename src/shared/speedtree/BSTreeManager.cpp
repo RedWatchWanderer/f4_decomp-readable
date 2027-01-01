@@ -966,17 +966,17 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* ap
     if ((uint64_t)apTreeNode != (uint64_t)0) {
             v0 = (*(uint64_t*)(apTreeNode + 0x110) != (uint64_t)0) ? ((const Acce0_uint64_t*)(*(uint64_t*)(apTreeNode + 0x110)))->Get() : (uint64_t)0;
         if (v0 != (uint64_t)0) {
-            t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x108);
+            t0 = *(uint64_t*)((uint8_t*)v0 + 0x108);
             if (t0 != (uint64_t)0) {
                 *(float*)(apTreeNode + 0x1cc) = (*(float*)(apTreeNode + 0x1cc) + *(float*)(self));
-                UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
+                UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x20), *(float*)((uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
                 *(uint64_t*)(apTreeNode + 0x108) = (*(uint64_t*)(apTreeNode + 0x108) | (uint64_t)0x10);
                 *(float*)(UpdateData) = 0.0f;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x8) = (uint64_t)0;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x14) = (uint64_t)0;
                 *(uint32_t*)((uint8_t*)UpdateData + 0x10) = 0x200;
                 NiAVObject_UpdateSelected(apTreeNode, ((uint8_t*)UpdateData));
-                *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8)) + 1);
+                *(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x8)) = (*(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x8)) + 1);
             }
         }
     }

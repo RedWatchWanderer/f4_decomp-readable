@@ -1009,7 +1009,7 @@ struct NiBillboardNode
 void NiBillboardNode::SetMode(unsigned short eMode)
 {
 	m_uFlags &= 0xfff8;
-	m_uFlags |= (unsigned short)eMode;
+	m_uFlags |= eMode;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 

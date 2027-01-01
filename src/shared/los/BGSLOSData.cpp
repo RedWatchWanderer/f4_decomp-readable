@@ -176,8 +176,8 @@ void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataS
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
 	pLOSData = apLOSData;
-	uiLOSDataSize = (unsigned int)auiLOSDataSize;
-	usIndexCount = (unsigned short)((unsigned short)ausIndexCount);
+	uiLOSDataSize = auiLOSDataSize;
+	usIndexCount = ausIndexCount;
 }
 }   // namespace ns_BGSLOSData_SetLOSData
 

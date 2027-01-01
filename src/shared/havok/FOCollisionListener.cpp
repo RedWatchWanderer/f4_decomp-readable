@@ -737,7 +737,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         if (value2 == 0) {
             return;
         }
-        const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue3 != 0) {
             return;
         }
@@ -750,7 +750,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
     if (value3 == 0) {
         return;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }

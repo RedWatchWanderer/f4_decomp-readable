@@ -1347,9 +1347,9 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
     uint8_t *this_01;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xd0, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0xd0, 0, false)));
     uint64_t v5 = 0;
     if (this_00 != nullptr) {
         dATA = (uint8_t *)BSTempEffectGeometryDecal_ctor_DECAL_CREATION_DATA(this_00,arDecalData,BGSDecalManager_fDecalLifetime_uValue_str,apGeom);
@@ -1362,9 +1362,9 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
     }
     if (*(int64_t *)(arDecalData + 0xa8) == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_01 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x140, 0x10, true)));
+        this_01 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x140, 0x10, true)));
         if (this_01 != nullptr) {
             v5 = NiNode_ctor(this_01,0);
         }
@@ -5553,7 +5553,7 @@ uint32_t NiAlphaProperty::NiAlphaProperty_GetAlphaTesting() const
 namespace ns_NiAVObject_GetAppCulled {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt108By1(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[66]) & 0x1;
+    return fields[66] & 0x1;
 }
 }   // namespace ns_NiAVObject_GetAppCulled
 
@@ -6097,7 +6097,7 @@ namespace ns_NiAVObject_GetWorldBound {
     struct NiAVObject { char m_pad[1];
     NiAVObject* GetWorldBound();
 };
-NiAVObject* NiAVObject::GetWorldBound() { return (NiAVObject*)(this + 0xb0); }
+NiAVObject* NiAVObject::GetWorldBound() { return this + 0xb0; }
 }   // namespace ns_NiAVObject_GetWorldBound
 
 // @f4 0x1401877a0  bshavok/bhkconvert.h:94
@@ -6621,7 +6621,7 @@ namespace ns_BGSDecalNode_QDecalA {
     struct BGSDecalNode { char m_pad[1];
     BGSDecalNode* QDecalA();
 };
-BGSDecalNode* BGSDecalNode::QDecalA() { return (BGSDecalNode*)(this + 0x140); }
+BGSDecalNode* BGSDecalNode::QDecalA() { return this + 0x140; }
 }   // namespace ns_BGSDecalNode_QDecalA
 
 // @f4 0x140188180  bsshader/ShadowSceneNode.h:90
@@ -6885,7 +6885,7 @@ namespace ns_BSDeferredDecal_BSDFDecal_QOrigin {
     struct BSDFDecal { char m_pad[1];
     BSDFDecal* QOrigin();
 };
-BSDFDecal* BSDFDecal::QOrigin() { return (BSDFDecal*)(this + 0xa0); }
+BSDFDecal* BSDFDecal::QOrigin() { return this + 0xa0; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QOrigin
 
 // @f4 0x1401882d0  shared/misc/BGSDecalManager.h:474

@@ -347,8 +347,7 @@ unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int 
 	unsigned __int64 v0 = pitem;
 	if (v0)
 	{
-	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiStackID);
-
+	return BGSInventoryItem_GetQuickkeyIndex(v0, auiStackID);
 	}
 	return 0xfe;
 }

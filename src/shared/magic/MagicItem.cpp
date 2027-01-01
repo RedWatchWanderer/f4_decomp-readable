@@ -1344,14 +1344,14 @@ void MagicItem::Preload()
 
 // @f4 0x140078300  shared/magic/MagicItem.cpp:358
 uint8_t MagicItem_IsLoaded(void* self) {
-    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
+    void* p = *&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     if (p) return *(int*)((char*)p + 0x34) == 5;
     return 0;
 }
 
 // @f4 0x140078320  shared/magic/MagicItem.cpp:365
 bool MagicItem_IsLoading(void* self) {
-    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
+    void* p = *&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
 
@@ -3539,7 +3539,7 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator
 extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
 int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* apItem)
 {
-    MagicItem_CheckItemCost(apItem, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
+    MagicItem_CheckItemCost(apItem, *(uint32_t*)(self + 0x1c), *(self + 0x20), self + 0x10, self + 0x18);
     return true;
 }
 
@@ -4349,7 +4349,7 @@ bool FindEqualsFunctor::MatchCondition(__int64 apItem)
 // @f4 0x14007b410  shared/magic/MagicItem.cpp:119
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
     if (other) {
-        void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
+        void* p = *&((fields::EffectItem *)other)->pEffectSetting;
         int v;
         if (p) v = *(int*)((char*)p + 0xf4);
         else v = 5;

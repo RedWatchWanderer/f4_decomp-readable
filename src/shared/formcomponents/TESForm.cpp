@@ -3310,8 +3310,8 @@ void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 
   FormComponentCollection_ctor((uint64_t)(components));
   FormComponentCollection_ctor((uint64_t)(copyComponents));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(components),(uint64_t)(self));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),(uint64_t)(apCopy));
+  FormComponentCollection_InitFormComponentArray((uint64_t)(components),self);
+  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),apCopy);
   FormComponentCollection_CopyAllComponents((uint64_t)(components),(uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(components));
@@ -3749,9 +3749,9 @@ void TESForm::FreeFormBuffer()
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     if (v4) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
     etMemContextS = w_v1.v;
     TESForm_pFormBuffer = nullptr;
 }
@@ -4159,9 +4159,9 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     *arpPairs = 0;
     return;
   }
@@ -5765,9 +5765,9 @@ struct LoadTask { void* vtable; char pad[0x58]; };
 LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* apBuffer, unsigned int auiBufferSize, void* akObjHandle, void* apDestFile, char abReference)
 {
     IOTask_ctor(self, abReference != 0, true);
-    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
+    *&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
     self->vtable = BSVMLoadTask_vftable;
-    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
+    *&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
     *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)auiBufferSize;
     *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = akObjHandle;
     return self;

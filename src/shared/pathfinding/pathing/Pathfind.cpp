@@ -693,7 +693,7 @@ uint64_t Pathing_MakePathingLocation_TESObjectREFR(uint64_t arg1, uint64_t arg2,
     BSPathingLocation_ctor_BSTSmartPointer(arg2, apRef + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value581 = outputValue1;
     if (value581 != 0) {
-        const uint32_t atomicValue681 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value581 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue681 = reinterpret_cast<std::atomic<uint32_t>*>(value581 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue681 == 0) {
             const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value581);
             delete reinterpret_cast<BSPathingCell*>(value581);
@@ -720,7 +720,7 @@ uint64_t Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(uint64_t arg1, uint6
     BSPathingLocation_ctor_BSTSmartPointer(arg2, arLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value541 = outputValue1;
     if (value541 != 0) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue641 = reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue641 == 0) {
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value541);
             delete reinterpret_cast<BSPathingCell*>(value541);
@@ -751,7 +751,7 @@ uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8
 
     TESObjectCELL* v2 = apRef->pParentCell;
     uint64_t *home_10 = nullptr;
-    Pathing_GetPathingCell_NiPoint3_TESObjectCELL(self,arLocation,v2,(((uint8_t *)(((TESObjectREFR *)(apRef))->GetWorldSpace()))), (uint8_t *)&home_10);
+    Pathing_GetPathingCell_NiPoint3_TESObjectCELL(self,arLocation,v2,(((uint8_t *)(apRef->GetWorldSpace()))), (uint8_t *)&home_10);
     BSPathingLocation_ctor_BSTSmartPointer(a1,arLocation, (uint8_t *)&home_10) ;
     if (home_10 != nullptr) {
         v1 = (int *)(home_10 + 1);
@@ -838,7 +838,7 @@ uint64_t Pathing_MakePathingLocation_TESWorldSpace(uint64_t arg1, uint64_t arg2,
     BSPathingLocation_ctor_BSTSmartPointer(arg2, arLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value701 = outputValue1;
     if (value701 != 0) {
-        const uint32_t atomicValue801 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value701 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue801 = reinterpret_cast<std::atomic<uint32_t>*>(value701 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue801 == 0) {
             const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
             delete reinterpret_cast<BSPathingCell*>(value701);
@@ -1377,7 +1377,6 @@ struct Localm48
 
 class BSPathingCell
 {
-
 public:
 	virtual void V0(unsigned int);
 	volatile long u8;
@@ -1403,7 +1402,7 @@ unsigned char Pathing_GetNavMeshZForLocation(unsigned __int64 auiArg0, unsigned 
 	}
 	}
 	unsigned char navMeshZForLocation = BSPathing_GetNavMeshZForLocation(auiArg0, &kLocalm48.k8, aRetHeight);
-	unsigned int v1 = (unsigned char)navMeshZForLocation;
+	unsigned int v1 = navMeshZForLocation;
 	BSPathingLocation_dtor(&kLocalm48.k8);
 	return (unsigned char)v1;
 }
@@ -1637,7 +1636,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
             if (v3 == classType) {
                 this_01 = ((uint8_t *)(((PathingCell *)(this_00))->GetWorldSpace()));
                 if (this_01 != nullptr) {
-                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)(arLocation), *(float *)(&fret));
+                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)(arLocation), *&fret);
                 }
                 else {
                     this_02 = ((uint8_t *)(((PathingCell *)(this_00))->GetInteriorCell()));
@@ -2060,7 +2059,7 @@ void Pathing_GetPathingCell_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, uns
 	etMemContextS = 0x47;
 	newCellInfo.WorldSpaceID = apArg2->iFormID;
 	unsigned int keyForWorldCoord = TESWorldSpace_GetKeyForWorldCoord(arLocation);
-	newCellInfo.u4 = (unsigned int)keyForWorldCoord;
+	newCellInfo.u4 = keyForWorldCoord;
 	Pathing_GetPathingCell_PathingCellInfo(auiArg0, &newCellInfo, aspRetCell);
 	etMemContextS = v0;
 }

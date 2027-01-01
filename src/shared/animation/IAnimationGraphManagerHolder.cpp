@@ -335,7 +335,7 @@ public:
 bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom)
 {
     Holder* self = (Holder*)this;
-    IAnimationStreamRead* arRead = (IAnimationStreamRead*)&arReadFrom;
+    IAnimationStreamRead* arRead = &arReadFrom;
     BSAnimationGraphManager* spmanager = 0;
     self->GetAnimationGraphManagerImpl(&spmanager);
     self->PreLoadAnimationGraphManager(&spmanager);

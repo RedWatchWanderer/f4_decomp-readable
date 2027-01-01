@@ -16043,7 +16043,6 @@ struct Arg4
 
 class hknpCollisionFilter
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -16059,7 +16058,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	hknpCollisionFilter* v0 = query->m_filter;
 	if (v0)
 	{
-	shapeFilterInputB.u38 = (unsigned short)query->m_filterData_m_materialId;
+	shapeFilterInputB.u38 = query->m_filterData_m_materialId;
 	shapeFilterInputB.u3c = query->m_filterData_m_collisionFilterInfo;
 	shapeFilterInputB.u40 = query->m_filterData_m_userData;
 	shapeFilterInputB.u48 = queryShapeInfo->m_body;
@@ -16067,7 +16066,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	shapeFilterInputB.u58 = queryShapeInfo->m_parentShape;
 	shapeFilterInputB.u60 = queryShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u68 = query->m_shape;
-	shapeFilterInputB.u0 = (unsigned short)targetShapeFilterData->m_materialId;
+	shapeFilterInputB.u0 = targetShapeFilterData->m_materialId;
 	shapeFilterInputB.u4 = targetShapeFilterData->m_collisionFilterInfo;
 	shapeFilterInputB.u8 = targetShapeFilterData->m_userData;
 	shapeFilterInputB.u10 = targetShapeInfo->m_body;
@@ -16075,10 +16074,10 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	shapeFilterInputB.u20 = targetShapeInfo->m_parentShape;
 	shapeFilterInputB.u28 = targetShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
-	if (!(unsigned char)r0)
+	unsigned char r0 = v0->isCollisionEnabled(4, !queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	if (!r0)
 	{
-	return (unsigned char)r0;
+	return r0;
 	}
 	}
 	return 1;

@@ -480,12 +480,12 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t pcFilename
   uint8_t value4 [1792];
 
   NiStream_ctor((uint64_t)(value4));
-  char value1 = (char)(NiStream_Load_char((uint64_t)(value4), (uint64_t)(pcFilename)));
+  char value1 = (char)(NiStream_Load_char((uint64_t)(value4), pcFilename));
   if (value1 == 0) {
     value2 = 0;
   }
   else {
-    niStream = NiControllerSequence_CreateAllSequencesFromFile_NiStream((uint64_t)(value4), (uint64_t)(kSequences));
+    niStream = NiControllerSequence_CreateAllSequencesFromFile_NiStream((uint64_t)(value4), kSequences);
     value2 = (uint8_t)niStream;
   }
   NiStream_dtor((uint64_t)(value4));
@@ -654,9 +654,9 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
     uint64_t v2;
     uint64_t v3;
     uint64_t t0 = *(uint64_t *)&((fields::NiControllerSequence *)self)->m_pkInterpArray;
-    uint64_t t1 = *(uint64_t*)(((uint8_t*)(uint8_t*)((uint64_t)uiIndex << (uint8_t)0x5) + t0));
+    uint64_t t1 = *(uint64_t*)(((uint8_t*)((uint64_t)uiIndex << (uint8_t)0x5) + t0));
     if (t1 != (uint64_t)0) {
-        _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+        _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
         v0 = t1;
     } else {
         v0 = (uint64_t)0;
@@ -666,7 +666,7 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
     uint64_t t2 = *(uint64_t*)(aspInterpolator);
     if (t2 != v0) {
         if (v0 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v0 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)v0 + 0x8));
             v1 = v0;
         } else {
             v1 = (uint64_t)0;
@@ -1144,22 +1144,22 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,NiString
     }
     if (uiPropertyType != 0xffffffff) {
         pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiPropertyType + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
-        BSFixedString_operator_assign_2((uint8_t *)(self + 8),pcBuffer);
+        BSFixedString_operator_assign_2(self + 8,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiCtlrType != 0xffffffff) {
         pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrType + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
-        BSFixedString_operator_assign_2((uint8_t *)(self + 0x10),pcBuffer);
+        BSFixedString_operator_assign_2(self + 0x10,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiCtlrID != 0xffffffff) {
         pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiCtlrID + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
-        BSFixedString_operator_assign_2((uint8_t *)(self + 0x18),pcBuffer);
+        BSFixedString_operator_assign_2(self + 0x18,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (uiInterpolatorID != 0xffffffff) {
         pcBuffer = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)uiInterpolatorID + reinterpret_cast<int64_t>(pkPalette->m_pcBuffer)));
-        BSFixedString_operator_assign_2((uint8_t *)(self + 0x20),pcBuffer);
+        BSFixedString_operator_assign_2(self + 0x20,pcBuffer);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     BSFixedString_dtor(home_20);
@@ -3967,8 +3967,8 @@ InterpArrayItem* NiControllerSequence_InterpArrayItem_operator_assign(InterpArra
         }
     }
     self->m_pkBlendInterp = a1->m_pkBlendInterp;
-    self->m_ucBlendIdx = (uint8_t)a1->m_ucBlendIdx;
-    self->m_ucPriority = (uint8_t)a1->m_ucPriority;
+    self->m_ucBlendIdx = a1->m_ucBlendIdx;
+    self->m_ucPriority = a1->m_ucPriority;
     return self;
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_operator_assign

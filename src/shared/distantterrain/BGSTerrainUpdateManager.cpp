@@ -330,7 +330,7 @@ uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
   self[3] = 0;
   *(uint32_t *)(self + 2) = 1;
   self[1] = apNode;
-  BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), (uint32_t)(((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
+  BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), ((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc, (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
   return self;
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_ctor

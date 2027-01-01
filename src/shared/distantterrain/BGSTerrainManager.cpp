@@ -470,7 +470,7 @@ void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* apCamera)
 {
 	BSCullingProcess kcullproc;
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)enabled)
+	if (!enabled)
 	{
 	if (pRootNode)
 	{
@@ -963,7 +963,7 @@ unsigned __int64 BGSTerrainManager_SetupActiveCullState();
 void BGSTerrainManager::RestoreCullState()
 {
 	u35 = u30;
-	ActiveCullState_bCullInstanced = (unsigned char)SavedCullState_bCullInstanced;
+	ActiveCullState_bCullInstanced = SavedCullState_bCullInstanced;
 	unsigned char u342 = SavedCullState_bCullInstanced;
 	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
 	unsigned __int64 v1 = setupActiveCullState;

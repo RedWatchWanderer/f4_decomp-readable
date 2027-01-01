@@ -31,7 +31,7 @@ uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* 
     if (*aspGraph) {
         visitor->bSuccess = visitor->bSuccess || (*aspGraph)->HasRagdollImpl();
     }
-    return visitor->bSuccess == false;
+    return !visitor->bSuccess;
 }
 
 // @f4 0x1408210c0  shared/animation/RagdollSystemUtils.cpp:26

@@ -704,7 +704,7 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
   arOutEuler->x = NiPoint3_ZERO;
   arOutEuler->y = NiPoint3_ZERO_y;
   arOutEuler->z = NiPoint3_ZERO_z;
-  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*reinterpret_cast<NiPoint3*>(arOutEuler));
+  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*arOutEuler);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 
@@ -1356,8 +1356,8 @@ struct IMovementState {
 
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetCurrentMaxSpeeds();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetCurrentMaxSpeeds();
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
@@ -1374,8 +1374,8 @@ struct IMovementState {
 
 void IMovementState_GetEulerAngles(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetEulerAngles();
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetEulerAngles();
 }
 }   // namespace ns_IMovementState_GetEulerAngles
 
@@ -1558,8 +1558,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 

@@ -37,8 +37,8 @@ struct vc0 {
 
 void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearDataComponent();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearDataComponent();
 }
 
 // @f4 0x140054500  shared/formcomponents/BGSNativeTerminalForm.cpp:42

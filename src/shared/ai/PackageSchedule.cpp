@@ -56,11 +56,11 @@ struct PackageSchedule
 
 PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apPSData)
 {
-	apThis->PSData_eMonth = (unsigned char)apPSData->eMonth;
-	apThis->PSData_eDayOfWeek = (unsigned char)apPSData->eDayOfWeek;
-	apThis->PSData_cDate = (unsigned char)apPSData->cDate;
-	apThis->PSData_cHour = (unsigned char)apPSData->cHour;
-	apThis->PSData_cMin = (unsigned char)apPSData->cMin;
+	apThis->PSData_eMonth = apPSData->eMonth;
+	apThis->PSData_eDayOfWeek = apPSData->eDayOfWeek;
+	apThis->PSData_cDate = apPSData->cDate;
+	apThis->PSData_cHour = apPSData->cHour;
+	apThis->PSData_cMin = apPSData->cMin;
 	apThis->PSData_iDuration = apPSData->iDuration;
 	return apThis;
 }

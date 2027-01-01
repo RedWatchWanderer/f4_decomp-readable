@@ -30,9 +30,9 @@ void NiBackToFrontAccumulator_CopyMembers();
 void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->m_bObserveNoSortHint = (unsigned char)apThis->u50;
+	apArg1->m_bObserveNoSortHint = apThis->u50;
 	unsigned char u512 = apThis->u51;
-	apArg1->m_bSortByClosestPoint = (unsigned char)u512;
+	apArg1->m_bSortByClosestPoint = u512;
 }
 
 // @f4 0x141bcf8a0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:65

@@ -2723,9 +2723,9 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
         v3 = nullptr;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
     }
@@ -2777,9 +2777,9 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
         v2 = nullptr;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
     }
@@ -4128,11 +4128,11 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
     if (ahChild->iBits != 0) {
         v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('7')));
         if (v2 != nullptr) {
-            BSSimpleList_Remove((uint8_t *)(v2 + 0x18),ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
+            BSSimpleList_Remove(v2 + 0x18,ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
             if ((*(int64_t *)(v2 + 0x20) == 0) && (*(int *)(v2 + 0x18) == 0)) {
-                w_this_00.v = (uint8_t *)(self + 0x20);
+                w_this_00.v = self + 0x20;
                 ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-                v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
+                v2 = ((uint8_t *)(((BaseExtraList *)(self + 8))->UnlinkExtra(v2[0x12])));
                 if (v2 != nullptr) {
                     delete (::BSExtraData *)v2;
                 }
@@ -7757,7 +7757,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -8043,7 +8043,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -8262,9 +8262,9 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
     uint8_t *v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
     if (v4 == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
         if (this_00 != nullptr) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }
